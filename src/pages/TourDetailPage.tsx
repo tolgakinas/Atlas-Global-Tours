@@ -20,7 +20,13 @@ import {
   Compass,
   SlidersHorizontal
 } from 'lucide-react';
-import { Tour, TOURS_DATA, RoomingSelection } from '../data/toursData';
+import {
+  Tour,
+  TOURS_DATA,
+  RoomingSelection,
+  filterUpcomingDepartures,
+  isPastDepartureDate,
+} from '../data/toursData';
 import { useTours } from '../context/ToursContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { useReviews } from '../context/ReviewsContext';
@@ -81,10 +87,10 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
   // Synchronize Open Graph & Twitter card meta tags for this specific tour page
   useTourSEO(tour, ratingStats);
 
-  // Set default selected departure
+  // Only expose upcoming departure dates (today or later)
   const availableDepartures = useMemo(() => {
-    return tour.departuresList || [];
-  }, [tour]);
+    return filterUpcomingDepartures(tour.departuresList);
+  }, [tour.departuresList]);
 
   const selectedDeparture = useMemo(() => {
     if (selectedDepartureId) {
@@ -95,6 +101,10 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
       availableDepartures[0]
     );
   }, [availableDepartures, selectedDepartureId]);
+
+  const isSelectedDatePast = Boolean(
+    selectedDeparture && isPastDepartureDate(selectedDeparture.start_date)
+  );
 
   const availableSeats = useMemo(() => {
     if (!selectedDeparture) return tour.max_pax || 12;
@@ -920,19 +930,26 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
             <div className="space-y-2.5">
               <button
                 type="button"
-                disabled={availableSeats <= 0}
-                onClick={() =>
+                disabled={availableSeats <= 0 || isSelectedDatePast}
+                onClick={() => {
+                  if (isSelectedDatePast) return;
                   onBookTour(
                     tour.slug,
                     selectedDeparture?.id,
                     Math.min(passengers, availableSeats),
                     isDayTour ? [] : roomSelections.slice(0, Math.min(passengers, availableSeats))
-                  )
-                }
+                  );
+                }}
                 className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-primary py-3 text-sm font-bold text-primary-foreground shadow hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
               >
-                <span>{availableSeats <= 0 ? 'Departure Sold Out' : 'Book this tour'}</span>
-                {availableSeats > 0 && <ArrowRight className="size-4" />}
+                <span>
+                  {isSelectedDatePast
+                    ? 'Past Date Unavailable'
+                    : availableSeats <= 0
+                    ? 'Departure Sold Out'
+                    : 'Book this tour'}
+                </span>
+                {availableSeats > 0 && !isSelectedDatePast && <ArrowRight className="size-4" />}
               </button>
 
               <button

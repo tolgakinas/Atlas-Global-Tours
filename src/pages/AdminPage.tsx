@@ -48,6 +48,7 @@ import { calculateDayTourPricing, DAY_TOUR_GROUP_TIERS } from '../utils/dayTourP
 import { useCurrency } from '../context/CurrencyContext';
 import { useAuth, Booking, ClientPassengerInfo, RegisteredAdvisor } from '../context/AuthContext';
 import { TikTokIcon, LinkedInIcon, FacebookIcon, InstagramIcon } from '../components/Footer';
+import { AdminEmailDiagnosticsCard } from '../components/AdminEmailDiagnosticsCard';
 import { useReviews } from '../context/ReviewsContext';
 import { Review } from '../data/reviewsData';
 import { AdvisorClientVoucher } from '../components/AdvisorClientVoucher';
@@ -874,20 +875,38 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block uppercase font-bold text-muted-foreground mb-1">
-                      Background Vimeo Video ID
+                      Hero Video URL — Desktop / Landscape (MP4)
                     </label>
                     <input
-                      type="text"
-                      value={siteContent.vimeoId}
-                      onChange={(e) => updateSiteContent({ vimeoId: e.target.value })}
-                      placeholder="e.g. 347747035"
+                      type="url"
+                      value={
+                        siteContent.heroVideoUrl ??
+                        'https://d25tul17qsylcj.cloudfront.net/asw_public_landscape_20241029.mp4'
+                      }
+                      onChange={(e) => updateSiteContent({ heroVideoUrl: e.target.value })}
+                      placeholder="https://d25tul17qsylcj.cloudfront.net/asw_public_landscape_20241029.mp4"
                       className="w-full rounded-md border border-input bg-background p-2 text-foreground font-mono"
                     />
                   </div>
                   <div>
+                    <label className="block uppercase font-bold text-muted-foreground mb-1">
+                      Hero Video URL — Mobile / Portrait (MP4)
+                    </label>
+                    <input
+                      type="url"
+                      value={
+                        siteContent.heroVideoMobileUrl ??
+                        'https://d25tul17qsylcj.cloudfront.net/asw_public_portrait_20241029.mp4'
+                      }
+                      onChange={(e) => updateSiteContent({ heroVideoMobileUrl: e.target.value })}
+                      placeholder="https://d25tul17qsylcj.cloudfront.net/asw_public_portrait_20241029.mp4"
+                      className="w-full rounded-md border border-input bg-background p-2 text-foreground font-mono"
+                    />
+                  </div>
+                  <div className="sm:col-span-2">
                     <label className="block uppercase font-bold text-muted-foreground mb-1">
                       Video Poster Fallback Image URL
                     </label>
@@ -2512,6 +2531,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
                 </button>
               </div>
             </div>
+
+            <AdminEmailDiagnosticsCard onBanner={triggerBanner} />
 
             <div className="rounded-xl border border-border bg-card p-6 shadow-xs space-y-4">
               <h3 className="font-display text-lg font-bold text-foreground">

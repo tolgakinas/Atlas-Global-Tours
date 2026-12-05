@@ -2,6 +2,9 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { generateBookingReference, resolveTourCode } from '../utils/bookingReference';
 import { TOURS_DATA } from '../data/toursData';
 import type { InstallmentItem, InstallmentTerms } from '../utils/paymentPlans';
+import type { BookingFlightDetails, BookingTraveller } from '../utils/travellerDetails';
+
+export type { BookingFlightDetails, BookingTraveller, FlightLeg } from '../utils/travellerDetails';
 
 export type UserRole = 'traveller' | 'operations' | 'admin' | 'advisor';
 
@@ -55,6 +58,7 @@ export interface Booking {
   id: string;
   reference: string;
   tourCode?: string;
+  tourType?: 'multi_day' | 'day';
   tourId: string;
   tourSlug: string;
   tourTitle: string;
@@ -70,6 +74,8 @@ export interface Booking {
   emergencyContactName?: string;
   emergencyContactPhone?: string;
   dietaryNotes?: string;
+  travellers?: BookingTraveller[];
+  flightDetails?: BookingFlightDetails;
   paymentStatus: 'paid' | 'deposit_paid' | 'pending' | 'refunded';
   paymentPlan?: 'deposit_installments' | 'full_pay' | 'wire';
   installmentTerms?: InstallmentTerms;

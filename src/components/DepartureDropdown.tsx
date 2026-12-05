@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Calendar, ChevronDown, Check, Clock, Users, Sparkles, Flame, AlertCircle } from 'lucide-react';
-import { TourDeparture } from '../data/toursData';
+import { TourDeparture, filterUpcomingDepartures } from '../data/toursData';
 import { useCurrency } from '../context/CurrencyContext';
 
 interface DepartureDropdownProps {
@@ -29,20 +29,25 @@ export const DepartureDropdown: React.FC<DepartureDropdownProps> = ({
   const dropdownRef = useRef<HTMLDivElement>(null);
   const { formatPrice } = useCurrency();
 
+  const upcomingDepartures = React.useMemo(
+    () => filterUpcomingDepartures(departures),
+    [departures]
+  );
+
   const availableYears = React.useMemo(() => {
     const years = new Set<string>();
-    departures.forEach((d) => {
+    upcomingDepartures.forEach((d) => {
       if (d.start_date && d.start_date.length >= 4) {
         years.add(d.start_date.slice(0, 4));
       }
     });
     return Array.from(years).sort();
-  }, [departures]);
+  }, [upcomingDepartures]);
 
   const filteredDepartures = React.useMemo(() => {
-    if (selectedYear === 'ALL') return departures;
-    return departures.filter((d) => d.start_date.startsWith(selectedYear));
-  }, [departures, selectedYear]);
+    if (selectedYear === 'ALL') return upcomingDepartures;
+    return upcomingDepartures.filter((d) => d.start_date.startsWith(selectedYear));
+  }, [upcomingDepartures, selectedYear]);
 
   const yearRangeLabel =
     availableYears.length > 1
@@ -52,7 +57,7 @@ export const DepartureDropdown: React.FC<DepartureDropdownProps> = ({
       : 'Upcoming Dates';
 
   const selectedDeparture =
-    departures.find((d) => d.id === selectedDepartureId) || departures[0];
+    upcomingDepartures.find((d) => d.id === selectedDepartureId) || upcomingDepartures[0];
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -84,7 +89,7 @@ export const DepartureDropdown: React.FC<DepartureDropdownProps> = ({
     return start;
   };
 
-  if (!departures || departures.length === 0) {
+  if (!upcomingDepartures || upcomingDepartures.length === 0) {
     return (
       <div className={`rounded-xl border border-border bg-muted/30 p-3.5 text-xs text-muted-foreground ${className}`}>
         Flexible departures upon request. Contact us for custom dates.
@@ -92,7 +97,7 @@ export const DepartureDropdown: React.FC<DepartureDropdownProps> = ({
     );
   }
 
-  const openDeparturesCount = departures.filter(
+  const openDeparturesCount = upcomingDepartures.filter(
     (d) => d.status !== 'sold_out' && Math.max(0, d.capacity - d.seats_booked) > 0
   ).length;
   const selectedSpotsLeft = selectedDeparture
@@ -200,10 +205,10 @@ export const DepartureDropdown: React.FC<DepartureDropdownProps> = ({
                     : 'bg-muted/70 text-muted-foreground hover:text-foreground'
                 }`}
               >
-                All ({departures.length})
+                All ({upcomingDepartures.length})
               </button>
               {availableYears.map((yr) => {
-                const yrCount = departures.filter((d) => d.start_date.startsWith(yr)).length;
+                const yrCount = upcomingDepartures.filter((d) => d.start_date.startsWith(yr)).length;
                 return (
                   <button
                     key={yr}

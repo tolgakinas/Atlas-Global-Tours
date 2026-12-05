@@ -32,6 +32,11 @@ import { DepartureDropdown } from '../components/DepartureDropdown';
 import { calculateDayTourPricing } from '../utils/dayTourPricing';
 import { sendAdminBookingNotification } from '../utils/bookingNotifications';
 import { resolveTourCode } from '../utils/bookingReference';
+import {
+  filterUpcomingDepartures,
+  getTodayIsoDate,
+  isPastDepartureDate,
+} from '../data/toursData';
 
 interface AdvisorPageProps {
   onNavigate: (path: string) => void;
@@ -164,15 +169,15 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
   }, [tours, selectedTourSlug]);
 
   const availableDepartures = useMemo(() => {
-    return selectedTour?.departuresList || [];
+    return filterUpcomingDepartures(selectedTour?.departuresList);
   }, [selectedTour]);
 
-  // Set default date when tour changes
+  // Set default date when tour changes (never a past date)
   React.useEffect(() => {
     if (availableDepartures.length > 0) {
       setSelectedDate(availableDepartures[0].start_date);
     } else {
-      setSelectedDate('2026-10-25');
+      setSelectedDate(getTodayIsoDate());
     }
   }, [availableDepartures]);
 
@@ -265,7 +270,10 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
       return;
     }
 
-    const departureDateStr = selectedDate || '2026-10-25';
+    const departureDateStr = selectedDate || getTodayIsoDate();
+    if (isPastDepartureDate(departureDateStr)) {
+      return;
+    }
     const cardLast4 = cardNumber.replace(/\D/g, '').slice(-4) || '4242';
 
     // Decrement live tour departure availability by number of passengers
@@ -776,8 +784,13 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                     </label>
                     <input
                       type="date"
+                      min={getTodayIsoDate()}
                       value={selectedDate}
-                      onChange={(e) => setSelectedDate(e.target.value)}
+                      onChange={(e) => {
+                        const nextVal = e.target.value;
+                        if (nextVal && isPastDepartureDate(nextVal)) return;
+                        setSelectedDate(nextVal);
+                      }}
                       className="w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm font-mono text-foreground"
                     />
                   </div>

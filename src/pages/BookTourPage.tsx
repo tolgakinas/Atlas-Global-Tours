@@ -19,7 +19,12 @@ import {
   Tag,
   X,
 } from 'lucide-react';
-import { TOURS_DATA, RoomingSelection } from '../data/toursData';
+import {
+  TOURS_DATA,
+  RoomingSelection,
+  filterUpcomingDepartures,
+  isPastDepartureDate,
+} from '../data/toursData';
 import { useTours } from '../context/ToursContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { useAuth, Booking } from '../context/AuthContext';
@@ -29,6 +34,7 @@ import { DayTourCalendarPicker } from '../components/DayTourCalendarPicker';
 import { DayTourPricingSelector } from '../components/DayTourPricingSelector';
 import { AdvisorClientVoucher } from '../components/AdvisorClientVoucher';
 import { StripePaymentForm } from '../components/StripePaymentForm';
+import { MultiDayTravellersForm } from '../components/MultiDayTravellersForm';
 import { calculateDayTourPricing } from '../utils/dayTourPricing';
 import { sendAdminBookingNotification } from '../utils/bookingNotifications';
 import { generateBookingReference, resolveTourCode } from '../utils/bookingReference';
@@ -47,6 +53,16 @@ import {
   normalizePromoCode,
   type PublicPromoSummary,
 } from '../utils/promoCodes';
+import {
+  createEmptyFlightDetails,
+  formatFlightLegText,
+  formatTravellerManifestSummary,
+  hasFlightDetails,
+  syncTravellersWithGuests,
+  validateMultiDayTravellers,
+  type BookingFlightDetails,
+  type BookingTraveller,
+} from '../utils/travellerDetails';
 
 interface BookTourPageProps {
   slug: string;
@@ -63,6 +79,7 @@ interface PendingStripeDraft {
   tourTitle: string;
   tourImage: string;
   tourCode: string;
+  tourType: 'multi_day' | 'day';
   departureId?: string;
   departureDate: string;
   guests: number;
@@ -72,6 +89,8 @@ interface PendingStripeDraft {
   leadNationality: string;
   specialRequests: string;
   roomSummary: string;
+  travellers?: BookingTraveller[];
+  flightDetails?: BookingFlightDetails;
   paymentPlan: PaymentPlanType;
   installmentTerms: InstallmentTerms;
   grossTotalCents: number;
@@ -96,14 +115,21 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
     return tours.find((t) => t.slug === slug) || TOURS_DATA.find((t) => t.slug === slug) || TOURS_DATA[0];
   }, [tours, slug]);
 
+  const upcomingDepartures = useMemo(
+    () => filterUpcomingDepartures(tour.departuresList),
+    [tour.departuresList]
+  );
+
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [guests, setGuests] = useState(initialGuests);
   const [selectedDepartureId, setSelectedDepartureId] = useState(() => {
-    if (initialDepartureId) return initialDepartureId;
-    const firstOpen = tour.departuresList?.find(
+    if (initialDepartureId && upcomingDepartures.some((d) => d.id === initialDepartureId)) {
+      return initialDepartureId;
+    }
+    const firstOpen = upcomingDepartures.find(
       (d) => d.status !== 'sold_out' && d.capacity - d.seats_booked > 0
     );
-    return firstOpen?.id || tour.departuresList?.[0]?.id || '';
+    return firstOpen?.id || upcomingDepartures[0]?.id || '';
   });
 
   const [roomSelections, setRoomSelections] = useState<RoomingSelection[]>(() => {
@@ -127,6 +153,20 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
   const [leadNationality, setLeadNationality] = useState('United States');
   const [specialRequests, setSpecialRequests] = useState('');
 
+  // Multi-day per-traveller credentials & optional flight details
+  const [travellers, setTravellers] = useState<BookingTraveller[]>(() =>
+    syncTravellersWithGuests(initialGuests, [], {
+      fullName: user?.name || '',
+      email: user?.email || '',
+      phone: user?.phone || '',
+      nationality: 'United States',
+    })
+  );
+  const [flightDetails, setFlightDetails] = useState<BookingFlightDetails>(() =>
+    createEmptyFlightDetails()
+  );
+  const [showStep2Errors, setShowStep2Errors] = useState(false);
+
   // Payment plan & method state
   const [paymentPlan, setPaymentPlan] = useState<PaymentPlanType>('deposit_installments');
   const [installmentTerms, setInstallmentTerms] = useState<InstallmentTerms>(3);
@@ -147,16 +187,21 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
   const [confirmedBooking, setConfirmedBooking] = useState<Booking | null>(null);
   const [showVoucherModal, setShowVoucherModal] = useState(false);
   const [confirmedRemainingSeats, setConfirmedRemainingSeats] = useState<number | null>(null);
+  const [confirmedEmailSent, setConfirmedEmailSent] = useState<boolean | null>(null);
   const [copiedLinkIndex, setCopiedLinkIndex] = useState<number | null>(null);
 
   const finalizedPiRef = useRef<Set<string>>(new Set());
 
   const selectedDeparture = useMemo(() => {
-    if (selectedDepartureId && tour.departuresList) {
-      return tour.departuresList.find((d) => d.id === selectedDepartureId) || tour.departuresList[0];
+    if (selectedDepartureId && upcomingDepartures.length > 0) {
+      return upcomingDepartures.find((d) => d.id === selectedDepartureId) || upcomingDepartures[0];
     }
-    return tour.departuresList?.[0];
-  }, [tour, selectedDepartureId]);
+    return upcomingDepartures[0];
+  }, [upcomingDepartures, selectedDepartureId]);
+
+  const isSelectedDatePast = Boolean(
+    selectedDeparture && isPastDepartureDate(selectedDeparture.start_date)
+  );
 
   const availableSeats = useMemo(() => {
     if (!selectedDeparture) return tour.max_pax || 10;
@@ -176,6 +221,38 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
 
   const isDayTour = tour.tour_type === 'day' || tour.days === 1;
   const isMultiDay = !isDayTour;
+
+  const leadDefaultsRef = useRef({
+    fullName: leadName,
+    email: leadEmail,
+    phone: leadPhone,
+    nationality: leadNationality,
+  });
+  leadDefaultsRef.current = {
+    fullName: leadName,
+    email: leadEmail,
+    phone: leadPhone,
+    nationality: leadNationality,
+  };
+
+  useEffect(() => {
+    if (!isMultiDay) return;
+    setTravellers((prev) => syncTravellersWithGuests(guests, prev, leadDefaultsRef.current));
+  }, [guests, isMultiDay]);
+
+  const handleMultiDayTravellersChange = useCallback(
+    (next: BookingTraveller[]) => {
+      setTravellers(next);
+      const lead = next[0];
+      if (lead) {
+        setLeadName(lead.fullName);
+        setLeadEmail(lead.email);
+        setLeadPhone(lead.phone);
+        setLeadNationality(lead.nationality);
+      }
+    },
+    []
+  );
 
   const pricePerPersonCents = selectedDeparture?.price_cents || tour.price_cents;
 
@@ -365,6 +442,11 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
     return parts.join(', ') || 'Standard rooming';
   }, [isDayTour, doubleCount, twinCount, singleRoomsCount, singleSupplementPercent]);
 
+  const multiDayValidation = useMemo(
+    () => validateMultiDayTravellers(travellers, resolvedDepartureDate),
+    [travellers, resolvedDepartureDate]
+  );
+
   const savePendingStripeDraft = useCallback(
     (paymentIntentId: string) => {
       const draft: PendingStripeDraft = {
@@ -373,6 +455,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
         tourTitle: tour.title,
         tourImage: tour.hero_image,
         tourCode: resolveTourCode(tour),
+        tourType: isMultiDay ? 'multi_day' : 'day',
         departureId: selectedDeparture?.id,
         departureDate: resolvedDepartureDate,
         guests,
@@ -382,6 +465,8 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
         leadNationality,
         specialRequests,
         roomSummary: roomSummaryString,
+        travellers: isMultiDay ? travellers : undefined,
+        flightDetails: isMultiDay ? flightDetails : undefined,
         paymentPlan,
         installmentTerms,
         grossTotalCents,
@@ -395,6 +480,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
     },
     [
       tour,
+      isMultiDay,
       selectedDeparture,
       resolvedDepartureDate,
       guests,
@@ -404,6 +490,8 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
       leadNationality,
       specialRequests,
       roomSummaryString,
+      travellers,
+      flightDetails,
       paymentPlan,
       installmentTerms,
       grossTotalCents,
@@ -419,6 +507,9 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
       setAvailabilityError(null);
 
       const activeTourCode = draftOverride?.tourCode || resolveTourCode(tour);
+      const activeTourType: 'multi_day' | 'day' =
+        draftOverride?.tourType || (isMultiDay ? 'multi_day' : 'day');
+      const activeIsMultiDay = activeTourType === 'multi_day';
       const activeDepartureDate = draftOverride?.departureDate || resolvedDepartureDate;
       const activeGuests = draftOverride?.guests ?? guests;
       const activeLeadName = draftOverride?.leadName || leadName;
@@ -428,6 +519,9 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
       const activeRoomSummary = draftOverride?.roomSummary || roomSummaryString;
       const activeSpecialReq = draftOverride?.specialRequests ?? specialRequests;
       const activeDepartureId = draftOverride?.departureId || selectedDeparture?.id;
+      const activeTravellers = activeIsMultiDay ? (draftOverride?.travellers || travellers) : undefined;
+      const activeFlightDetails = activeIsMultiDay ? (draftOverride?.flightDetails || flightDetails) : undefined;
+      const leadTraveller = activeTravellers?.[0];
 
       const preGeneratedRef = generateBookingReference(activeTourCode, activeDepartureDate);
 
@@ -482,6 +576,13 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
           .filter(Boolean)
           .join('\n');
 
+        const combinedDietary = activeTravellers
+          ?.map((t, i) =>
+            t.dietaryNotes?.trim() ? `${i === 0 ? 'Lead' : `Traveller ${i + 1}`}: ${t.dietaryNotes.trim()}` : null
+          )
+          .filter(Boolean)
+          .join('; ');
+
         // 1. Reduce live seat availability on selected departure
         const seatUpdate =
           activeDepartureId || activeDepartureDate !== 'Flexible'
@@ -496,6 +597,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
         const newBooking = addBooking({
           reference: preGeneratedRef,
           tourCode: activeTourCode,
+          tourType: activeTourType,
           tourId: draftOverride?.tourId || tour.id,
           tourSlug: draftOverride?.tourSlug || tour.slug,
           tourTitle: draftOverride?.tourTitle || tour.title,
@@ -514,6 +616,11 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
           leadEmail: activeLeadEmail,
           leadPhone: activeLeadPhone,
           specialRequests: fullSpecialRequests,
+          dietaryNotes: combinedDietary || undefined,
+          emergencyContactName: leadTraveller?.nextOfKinName || undefined,
+          emergencyContactPhone: leadTraveller?.nextOfKinPhone || undefined,
+          travellers: activeTravellers,
+          flightDetails: activeFlightDetails,
           paymentStatus: verifiedPlan === 'full_pay' ? 'paid' : 'deposit_paid',
           paymentPlan: verifiedPlan,
           installmentTerms: data.installmentTerms,
@@ -543,8 +650,21 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                 verifiedInstallments.length === 1 ? '' : 's'
               }`;
 
-        // 3. Notify operations team with full Stripe payment + installment links
-        await sendAdminBookingNotification({
+        const manifestSummary =
+          activeIsMultiDay && activeTravellers && activeTravellers.length > 0
+            ? formatTravellerManifestSummary(activeTravellers, activeFlightDetails)
+            : undefined;
+
+        const flightSummary = activeIsMultiDay
+          ? hasFlightDetails(activeFlightDetails) || activeFlightDetails?.notes?.trim()
+            ? `Arrival: ${formatFlightLegText(activeFlightDetails?.arrival)}\nDeparture: ${formatFlightLegText(
+                activeFlightDetails?.departure
+              )}${activeFlightDetails?.notes?.trim() ? `\nNotes: ${activeFlightDetails.notes.trim()}` : ''}`
+            : 'Pending (traveller can complete later in Traveller Portal)'
+          : undefined;
+
+        // 3. Notify operations team & send traveler confirmation email
+        const notifyResult = await sendAdminBookingNotification({
           reference: newBooking.reference,
           tourCode: activeTourCode,
           tourTitle: draftOverride?.tourTitle || tour.title,
@@ -579,7 +699,10 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
           paymentMethod: 'Stripe (Card / Apple Pay / Google Pay / Klarna)',
           roomSummary: activeRoomSummary,
           specialRequests: fullSpecialRequests,
+          travellerManifestSummary: manifestSummary,
+          flightSummary,
         });
+        setConfirmedEmailSent(notifyResult.travelerDelivered);
 
         try {
           sessionStorage.removeItem(`${STRIPE_DRAFT_PREFIX}${paymentIntentId}`);
@@ -592,6 +715,8 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
           setLeadEmail(draftOverride.leadEmail);
           setLeadPhone(draftOverride.leadPhone);
           setGuests(draftOverride.guests);
+          if (draftOverride.travellers) setTravellers(draftOverride.travellers);
+          if (draftOverride.flightDetails) setFlightDetails(draftOverride.flightDetails);
         }
 
         setConfirmedRemainingSeats(seatUpdate ? seatUpdate.remainingSeats : null);
@@ -611,6 +736,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
     },
     [
       tour,
+      isMultiDay,
       resolvedDepartureDate,
       guests,
       leadName,
@@ -619,6 +745,8 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
       leadNationality,
       roomSummaryString,
       specialRequests,
+      travellers,
+      flightDetails,
       selectedDeparture,
       activeBreakdown,
       grossTotalCents,
@@ -664,6 +792,11 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
     e.preventDefault();
     if (!agreeTerms || isSubmitting || paymentMethod !== 'wire') return;
 
+    if (isSelectedDatePast || isPastDepartureDate(resolvedDepartureDate)) {
+      setAvailabilityError('Cannot book a past departure date. Please choose an upcoming departure date.');
+      return;
+    }
+
     if (selectedDeparture && (availableSeats <= 0 || guests > availableSeats)) {
       setAvailabilityError(
         availableSeats <= 0
@@ -688,8 +821,18 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
       : null;
 
     const tourCode = resolveTourCode(tour);
+    const activeTravellers = isMultiDay ? travellers : undefined;
+    const activeFlightDetails = isMultiDay ? flightDetails : undefined;
+    const combinedDietary = activeTravellers
+      ?.map((t, i) =>
+        t.dietaryNotes?.trim() ? `${i === 0 ? 'Lead' : `Traveller ${i + 1}`}: ${t.dietaryNotes.trim()}` : null
+      )
+      .filter(Boolean)
+      .join('; ');
+
     const newBooking = addBooking({
       tourCode,
+      tourType: isMultiDay ? 'multi_day' : 'day',
       tourId: tour.id,
       tourSlug: tour.slug,
       tourTitle: tour.title,
@@ -708,13 +851,31 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
       leadEmail,
       leadPhone,
       specialRequests: fullSpecialRequests,
+      dietaryNotes: combinedDietary || undefined,
+      emergencyContactName: activeTravellers?.[0]?.nextOfKinName || undefined,
+      emergencyContactPhone: activeTravellers?.[0]?.nextOfKinPhone || undefined,
+      travellers: activeTravellers,
+      flightDetails: activeFlightDetails,
       paymentStatus: 'pending',
       paymentPlan: 'wire',
       installmentTerms: activeBreakdown.paymentPlan === 'deposit_installments' ? activeBreakdown.installmentTerms : undefined,
       installments: activeBreakdown.installmentSchedule,
     });
 
-    await sendAdminBookingNotification({
+    const manifestSummary =
+      isMultiDay && activeTravellers && activeTravellers.length > 0
+        ? formatTravellerManifestSummary(activeTravellers, activeFlightDetails)
+        : undefined;
+
+    const flightSummary = isMultiDay
+      ? hasFlightDetails(activeFlightDetails) || activeFlightDetails?.notes?.trim()
+        ? `Arrival: ${formatFlightLegText(activeFlightDetails?.arrival)}\nDeparture: ${formatFlightLegText(
+            activeFlightDetails?.departure
+          )}${activeFlightDetails?.notes?.trim() ? `\nNotes: ${activeFlightDetails.notes.trim()}` : ''}`
+        : 'Pending (traveller can complete later in Traveller Portal)'
+      : undefined;
+
+    const notifyResult = await sendAdminBookingNotification({
       reference: newBooking.reference,
       tourCode,
       tourTitle: tour.title,
@@ -746,7 +907,10 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
       paymentMethod: 'Bank Wire Transfer (Invoice Requested)',
       roomSummary: roomSummaryString,
       specialRequests: fullSpecialRequests,
+      travellerManifestSummary: manifestSummary,
+      flightSummary,
     });
+    setConfirmedEmailSent(notifyResult.travelerDelivered);
 
     setConfirmedRemainingSeats(seatUpdate ? seatUpdate.remainingSeats : null);
     setConfirmedBooking(newBooking);
@@ -805,8 +969,17 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
               You're heading on your journey!
             </h1>
             <p className="mt-3 text-sm text-muted-foreground max-w-md mx-auto">
-              Your reservation has been confirmed. A confirmation receipt and detailed travel briefing has been sent to{' '}
-              <strong className="text-foreground">{confirmedBooking.leadEmail || leadEmail}</strong>.
+              {confirmedEmailSent === false ? (
+                <>
+                  Your reservation has been confirmed and saved to your Traveller Portal under{' '}
+                  <strong className="text-foreground">{confirmedBooking.leadEmail || leadEmail}</strong>. You can print or download your official voucher below.
+                </>
+              ) : (
+                <>
+                  Your reservation has been confirmed. A confirmation receipt and detailed travel briefing has been sent to{' '}
+                  <strong className="text-foreground">{confirmedBooking.leadEmail || leadEmail}</strong>.
+                </>
+              )}
             </p>
 
             <div className="my-7 rounded-xl border border-primary/20 bg-primary/5 p-6 text-left space-y-3">
@@ -854,6 +1027,18 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                   {confirmedBooking.guests} guest{confirmedBooking.guests > 1 ? 's' : ''}
                 </span>
               </div>
+
+              {(confirmedBooking.tourType === 'multi_day' || (confirmedBooking.travellers && confirmedBooking.travellers.length > 0)) && (
+                <div className="flex items-center justify-between text-xs sm:text-sm">
+                  <span className="text-muted-foreground">Credentials &amp; Flights:</span>
+                  <span className="font-semibold text-foreground text-right">
+                    Passport, Insurance &amp; Next of Kin saved ·{' '}
+                    {hasFlightDetails(confirmedBooking.flightDetails)
+                      ? 'Flights recorded'
+                      : 'Flights editable in Traveller Portal'}
+                  </span>
+                </div>
+              )}
 
               {confirmedBooking.stripePaymentIntentId && (
                 <div className="flex items-center justify-between text-xs sm:text-sm">
@@ -1099,7 +1284,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                 {isDayTour ? (
                   <>
                     <DayTourCalendarPicker
-                      departures={tour.departuresList || []}
+                      departures={upcomingDepartures}
                       selectedDepartureId={selectedDeparture?.id}
                       onSelectDeparture={(depId) => setSelectedDepartureId(depId)}
                       currency={tour.currency}
@@ -1117,7 +1302,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                 ) : (
                   <>
                     <DepartureDropdown
-                      departures={tour.departuresList || []}
+                      departures={upcomingDepartures}
                       selectedDepartureId={selectedDeparture?.id}
                       onSelectDeparture={(depId) => setSelectedDepartureId(depId)}
                       currency={tour.currency}
@@ -1185,11 +1370,21 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                   </div>
                 )}
 
+                {isSelectedDatePast && (
+                  <div className="flex items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/10 px-3.5 py-2.5 text-xs font-medium text-destructive">
+                    <AlertCircle className="size-4 shrink-0" />
+                    <span>Past dates cannot be booked. Please select an upcoming departure date.</span>
+                  </div>
+                )}
+
                 <div className="flex justify-end pt-4 border-t border-border">
                   <button
                     type="button"
-                    disabled={availableSeats <= 0}
-                    onClick={() => setStep(2)}
+                    disabled={availableSeats <= 0 || isSelectedDatePast}
+                    onClick={() => {
+                      if (isSelectedDatePast) return;
+                      setStep(2);
+                    }}
                     className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-2.5 text-xs font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                   >
                     <span>Next: Traveller Details</span>
@@ -1203,88 +1398,126 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
               <div className="rounded-xl border border-border bg-card p-6 shadow-sm space-y-6">
                 <div>
                   <h2 className="font-display text-xl font-bold text-foreground">
-                    2. Lead Traveller Information
+                    {isMultiDay ? '2. Traveller Details & Mandatory Credentials' : '2. Lead Traveller Information'}
                   </h2>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    We will send the official vouchers, payment links, airport transfer instructions, and guide contact details to this email.
+                    {isMultiDay
+                      ? 'Enter required passport, travel insurance, and next of kin details for every traveller. Arrival and departure flight details are optional and can also be completed anytime in your Traveller Portal.'
+                      : 'Keep it quick — we will send your day tour voucher, pickup point, and licensed guide contact details to this email.'}
                   </p>
                 </div>
 
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
-                      Full Name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={leadName}
-                      onChange={(e) => setLeadName(e.target.value)}
-                      placeholder="e.g. Johnathan Smith"
-                      className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                {isMultiDay ? (
+                  <>
+                    <MultiDayTravellersForm
+                      travellers={travellers}
+                      departureDate={resolvedDepartureDate}
+                      flightDetails={flightDetails}
+                      errors={multiDayValidation.errors}
+                      showErrors={showStep2Errors}
+                      onChangeTravellers={handleMultiDayTravellersChange}
+                      onChangeFlightDetails={setFlightDetails}
                     />
-                  </div>
 
-                  <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
-                      Email Address *
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      value={leadEmail}
-                      onChange={(e) => setLeadEmail(e.target.value)}
-                      placeholder="john@example.com"
-                      className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
-                    />
-                  </div>
+                    <div>
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+                        General Group Rooming or Special Requests <span className="font-normal lowercase text-muted-foreground/80">(optional)</span>
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={specialRequests}
+                        onChange={(e) => setSpecialRequests(e.target.value)}
+                        placeholder="e.g. Adjoining hotel rooms requested, anniversary celebration"
+                        className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary resize-none"
+                      />
+                    </div>
 
-                  <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
-                      Phone Number (with country code) *
-                    </label>
-                    <input
-                      type="tel"
-                      required
-                      value={leadPhone}
-                      onChange={(e) => setLeadPhone(e.target.value)}
-                      placeholder="+1 (555) 000-0000"
-                      className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
-                    />
-                  </div>
+                    {showStep2Errors && !multiDayValidation.valid && multiDayValidation.firstErrorMessage && (
+                      <div className="flex items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/10 px-3.5 py-2.5 text-xs font-medium text-destructive">
+                        <AlertCircle className="size-4 shrink-0" />
+                        <span>{multiDayValidation.firstErrorMessage}</span>
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div>
+                        <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+                          Full Name *
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={leadName}
+                          onChange={(e) => setLeadName(e.target.value)}
+                          placeholder="e.g. Johnathan Smith"
+                          className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                        />
+                      </div>
 
-                  <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
-                      Nationality / Passport Country
-                    </label>
-                    <select
-                      value={leadNationality}
-                      onChange={(e) => setLeadNationality(e.target.value)}
-                      className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
-                    >
-                      <option value="United States">United States</option>
-                      <option value="United Kingdom">United Kingdom</option>
-                      <option value="Canada">Canada</option>
-                      <option value="Australia">Australia</option>
-                      <option value="Germany">Germany</option>
-                      <option value="France">France</option>
-                      <option value="Other">Other Country</option>
-                    </select>
-                  </div>
-                </div>
+                      <div>
+                        <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+                          Email Address *
+                        </label>
+                        <input
+                          type="email"
+                          required
+                          value={leadEmail}
+                          onChange={(e) => setLeadEmail(e.target.value)}
+                          placeholder="john@example.com"
+                          className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                        />
+                      </div>
 
-                <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
-                    Special Dietary, Medical or Room Requests
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={specialRequests}
-                    onChange={(e) => setSpecialRequests(e.target.value)}
-                    placeholder="e.g. Vegetarian diet, twin beds preferred, arriving 1 day early in Istanbul"
-                    className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary resize-none"
-                  />
-                </div>
+                      <div>
+                        <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+                          Phone Number (with country code) *
+                        </label>
+                        <input
+                          type="tel"
+                          required
+                          value={leadPhone}
+                          onChange={(e) => setLeadPhone(e.target.value)}
+                          placeholder="+1 (555) 000-0000"
+                          className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+                          Country / Nationality
+                        </label>
+                        <select
+                          value={leadNationality}
+                          onChange={(e) => setLeadNationality(e.target.value)}
+                          className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                        >
+                          <option value="United States">United States</option>
+                          <option value="United Kingdom">United Kingdom</option>
+                          <option value="Canada">Canada</option>
+                          <option value="Australia">Australia</option>
+                          <option value="Germany">Germany</option>
+                          <option value="France">France</option>
+                          <option value="Other">Other Country</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+                        Dietary Notes or Pickup Requests <span className="font-normal lowercase text-muted-foreground/80">(optional)</span>
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={specialRequests}
+                        onChange={(e) => setSpecialRequests(e.target.value)}
+                        placeholder="e.g. Vegetarian lunch, hotel pickup location"
+                        className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary resize-none"
+                      />
+                    </div>
+                  </>
+                )}
 
                 <div className="flex items-center justify-between pt-4 border-t border-border">
                   <button
@@ -1296,8 +1529,17 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                   </button>
                   <button
                     type="button"
-                    disabled={!leadName.trim() || !leadEmail.trim() || !leadPhone.trim()}
-                    onClick={() => setStep(3)}
+                    disabled={isDayTour && (!leadName.trim() || !leadEmail.trim() || !leadPhone.trim())}
+                    onClick={() => {
+                      if (isMultiDay) {
+                        if (!multiDayValidation.valid) {
+                          setShowStep2Errors(true);
+                          return;
+                        }
+                        setShowStep2Errors(false);
+                      }
+                      setStep(3);
+                    }}
                     className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-2.5 text-xs font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-40 transition-colors cursor-pointer"
                   >
                     <span>Next: Payment & Checkout</span>
@@ -1693,7 +1935,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                       leadEmail={leadEmail}
                       leadPhone={leadPhone}
                       agreeTerms={agreeTerms}
-                      disabled={availableSeats <= 0 || isSubmitting}
+                      disabled={availableSeats <= 0 || isSubmitting || isSelectedDatePast}
                       localBreakdown={activeBreakdown}
                       onBeforeRedirect={savePendingStripeDraft}
                       onPaymentSuccess={(piId) => finalizeStripeBooking(piId)}

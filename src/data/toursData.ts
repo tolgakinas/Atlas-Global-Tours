@@ -179,9 +179,39 @@ const DAY_TOUR_OPERATING_WEEKDAYS: Record<string, number[]> = {
   ]
 };
 
+export function getTodayIsoDate(referenceNow: Date = new Date()): string {
+  const y = referenceNow.getFullYear();
+  const m = String(referenceNow.getMonth() + 1).padStart(2, '0');
+  const d = String(referenceNow.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+export function isPastDepartureDate(
+  dateStr?: string | null,
+  referenceNow: Date = new Date()
+): boolean {
+  if (!dateStr || typeof dateStr !== 'string') return false;
+  const trimmed = dateStr.trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return false;
+  return trimmed < getTodayIsoDate(referenceNow);
+}
+
+export function filterUpcomingDepartures(
+  departures?: TourDeparture[] | null,
+  referenceNow: Date = new Date()
+): TourDeparture[] {
+  if (!Array.isArray(departures)) return [];
+  const todayIso = getTodayIsoDate(referenceNow);
+  return departures.filter(
+    (dep) => dep && typeof dep.start_date === 'string' && dep.start_date.trim() >= todayIso
+  );
+}
+
 function buildDayTourDeparturesThrough2028(tour: Tour): TourDeparture[] {
   const allowed = new Set(DAY_TOUR_OPERATING_WEEKDAYS[tour.slug] || [0, 1, 2, 3, 4, 5, 6]);
-  const startWindow = Date.UTC(2026, 10, 24); // 2026-11-24
+  const now = new Date();
+  const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const startWindow = Math.max(Date.UTC(2026, 10, 24), todayUtc);
   const endWindow = Date.UTC(2028, 11, 31);   // 2028-12-31
   const priceCents = tour.price_cents;
   const depositCents = tour.deposit_cents || Math.round(priceCents * 0.2);
@@ -39915,13 +39945,14 @@ const RAW_TOURS_DATA: Tour[] = [
 ];
 
 export const TOURS_DATA: Tour[] = RAW_TOURS_DATA.map((tour) => {
-  if ((tour.tour_type === 'day' || tour.days === 1) && (!tour.departuresList || tour.departuresList.length === 0)) {
-    return {
-      ...tour,
-      departuresList: buildDayTourDeparturesThrough2028(tour),
-    };
-  }
-  return tour;
+  const rawDepartures =
+    (tour.tour_type === 'day' || tour.days === 1) && (!tour.departuresList || tour.departuresList.length === 0)
+      ? buildDayTourDeparturesThrough2028(tour)
+      : tour.departuresList || [];
+  return {
+    ...tour,
+    departuresList: filterUpcomingDepartures(rawDepartures),
+  };
 });
 
 export interface DestinationRegion {

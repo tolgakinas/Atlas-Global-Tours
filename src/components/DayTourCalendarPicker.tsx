@@ -9,7 +9,12 @@ import {
   Flame,
   Info,
 } from 'lucide-react';
-import { TourDeparture } from '../data/toursData';
+import {
+  TourDeparture,
+  filterUpcomingDepartures,
+  getTodayIsoDate,
+  isPastDepartureDate,
+} from '../data/toursData';
 import { useCurrency } from '../context/CurrencyContext';
 
 interface DayTourCalendarPickerProps {
@@ -64,22 +69,28 @@ export const DayTourCalendarPicker: React.FC<DayTourCalendarPickerProps> = ({
   label = 'Select Tour Date',
 }) => {
   const { formatPrice } = useCurrency();
+  const todayIso = getTodayIsoDate();
 
-  // Map departures by YYYY-MM-DD for O(1) lookup
+  const upcomingDepartures = useMemo(
+    () => filterUpcomingDepartures(departures),
+    [departures]
+  );
+
+  // Map upcoming departures by YYYY-MM-DD for O(1) lookup
   const departuresByDate = useMemo(() => {
     const map = new Map<string, TourDeparture>();
-    departures.forEach((dep) => {
-      if (dep.start_date) {
+    upcomingDepartures.forEach((dep) => {
+      if (dep.start_date && !isPastDepartureDate(dep.start_date)) {
         map.set(dep.start_date, dep);
       }
     });
     return map;
-  }, [departures]);
+  }, [upcomingDepartures]);
 
-  // List of all months that have at least one departure
+  // List of all months that have at least one upcoming departure
   const availableMonths = useMemo(() => {
     const map = new Map<string, { year: number; month: number; label: string; count: number }>();
-    departures.forEach((dep) => {
+    upcomingDepartures.forEach((dep) => {
       const parsed = parseDateParts(dep.start_date);
       if (parsed) {
         const key = `${parsed.year}-${parsed.month}`;
@@ -99,16 +110,16 @@ export const DayTourCalendarPicker: React.FC<DayTourCalendarPickerProps> = ({
       if (a.year !== b.year) return a.year - b.year;
       return a.month - b.month;
     });
-  }, [departures]);
+  }, [upcomingDepartures]);
 
-  // Find currently selected departure
+  // Find currently selected departure (never a past date)
   const selectedDeparture = useMemo(() => {
     return (
-      departures.find((d) => d.id === selectedDepartureId) ||
-      departures[0] ||
+      upcomingDepartures.find((d) => d.id === selectedDepartureId) ||
+      upcomingDepartures[0] ||
       null
     );
-  }, [departures, selectedDepartureId]);
+  }, [upcomingDepartures, selectedDepartureId]);
 
   // Month & year currently viewed on the calendar
   const [viewDate, setViewDate] = useState<{ year: number; month: number }>(() => {
@@ -164,13 +175,14 @@ export const DayTourCalendarPicker: React.FC<DayTourCalendarPickerProps> = ({
       });
     }
 
-    // Days in current month
+      // Days in current month
     for (let d = 1; d <= daysInMonth; d++) {
       const dateString = formatDateString(year, month, d);
-      const departure = departuresByDate.get(dateString) || null;
-      const isSelected = selectedDeparture?.start_date === dateString;
+      const isPast = dateString < todayIso;
+      const departure = isPast ? null : departuresByDate.get(dateString) || null;
+      const isSelected = !isPast && selectedDeparture?.start_date === dateString;
       const spotsLeft = departure ? Math.max(0, departure.capacity - departure.seats_booked) : 0;
-      const isAvailable = !!departure && departure.status !== 'sold_out' && spotsLeft > 0;
+      const isAvailable = !isPast && !!departure && departure.status !== 'sold_out' && spotsLeft > 0;
 
       days.push({
         day: d,
@@ -183,9 +195,17 @@ export const DayTourCalendarPicker: React.FC<DayTourCalendarPickerProps> = ({
     }
 
     return days;
-  }, [viewDate, departuresByDate, selectedDeparture?.start_date]);
+  }, [viewDate, departuresByDate, selectedDeparture?.start_date, todayIso]);
+
+  const now = new Date();
+  const currentYear = now.getFullYear();
+  const currentMonth = now.getMonth();
+  const canGoPrevMonth =
+    viewDate.year > currentYear ||
+    (viewDate.year === currentYear && viewDate.month > currentMonth);
 
   const handlePrevMonth = () => {
+    if (!canGoPrevMonth) return;
     setViewDate((prev) => {
       if (prev.month === 0) {
         return { year: prev.year - 1, month: 11 };
@@ -204,7 +224,7 @@ export const DayTourCalendarPicker: React.FC<DayTourCalendarPickerProps> = ({
   };
 
   const handleSelectDay = (dayItem: (typeof calendarDays)[0]) => {
-    if (!dayItem.isAvailable || !dayItem.departure) return;
+    if (!dayItem.isAvailable || !dayItem.departure || isPastDepartureDate(dayItem.dateString)) return;
     onSelectDeparture(dayItem.departure.id);
   };
 
@@ -225,7 +245,7 @@ export const DayTourCalendarPicker: React.FC<DayTourCalendarPickerProps> = ({
     return calendarDays.filter((d) => d.isAvailable).length;
   }, [calendarDays]);
 
-  if (!departures || departures.length === 0) {
+  if (!upcomingDepartures || upcomingDepartures.length === 0) {
     return (
       <div className={`rounded-xl border border-border bg-muted/30 p-4 text-xs text-muted-foreground ${className}`}>
         Flexible departures available upon inquiry. Contact our operations team for custom day tour scheduling.
@@ -244,7 +264,7 @@ export const DayTourCalendarPicker: React.FC<DayTourCalendarPickerProps> = ({
         <span className="text-[0.68rem] font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
           <Sparkles className="size-2.5" />
           <span>
-            {departures.filter((d) => d.status !== 'sold_out' && d.capacity - d.seats_booked > 0).length} Dates Available
+            {upcomingDepartures.filter((d) => d.status !== 'sold_out' && d.capacity - d.seats_booked > 0).length} Dates Available
           </span>
         </span>
       </div>
@@ -278,9 +298,10 @@ export const DayTourCalendarPicker: React.FC<DayTourCalendarPickerProps> = ({
         <div className="flex items-center justify-between mb-3">
           <button
             type="button"
+            disabled={!canGoPrevMonth}
             onClick={handlePrevMonth}
             aria-label="Previous month"
-            className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
           >
             <ChevronLeft className="size-4" />
           </button>

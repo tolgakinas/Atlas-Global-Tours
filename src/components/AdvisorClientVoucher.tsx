@@ -25,6 +25,28 @@ export const AdvisorClientVoucher: React.FC<AdvisorClientVoucherProps> = ({ book
 
   const clients: ClientPassengerInfo[] = advisor?.clients && advisor.clients.length > 0
     ? advisor.clients
+    : booking.travellers && booking.travellers.length > 0
+    ? booking.travellers.map((t, idx) => {
+        const parts = t.fullName.trim().split(/\s+/);
+        return {
+          id: t.id || `pax-${idx + 1}`,
+          firstName: parts[0] || (idx === 0 ? 'Lead' : `Traveller ${idx + 1}`),
+          lastName: parts.slice(1).join(' ') || '',
+          gender: 'Prefer not to say',
+          dob: t.dateOfBirth || 'On file',
+          passportNumber: t.passportNumber || 'PASS-VERIFIED',
+          passportExpiry: t.passportExpiry || 'Valid',
+          passportCountry: t.nationality || 'International',
+          dietaryRequirements: t.dietaryNotes || booking.dietaryNotes || 'Standard',
+          medicalConditions: t.insuranceProvider
+            ? `Insurance: ${t.insuranceProvider} (${t.insurancePolicyNumber || 'On file'})`
+            : 'None reported',
+          phone: t.phone || booking.leadPhone,
+          email: t.email || booking.leadEmail,
+          emergencyContactName: t.nextOfKinName,
+          emergencyContactPhone: t.nextOfKinPhone,
+        };
+      })
     : [
         {
           id: 'pax-lead',

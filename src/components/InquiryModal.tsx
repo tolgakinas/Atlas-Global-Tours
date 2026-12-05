@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, Send, Check } from 'lucide-react';
 import { Tour } from '../data/toursData';
 import { useAuth } from '../context/AuthContext';
+import { sendInquiryNotification } from '../utils/bookingNotifications';
 
 interface InquiryModalProps {
   tour?: Tour | null;
@@ -23,11 +24,22 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ tour, isOpen, onClos
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const destinationLabel = tour ? tour.title : 'General Expedition Inquiry';
     addMessage({
       name,
       email,
       phone,
-      destination: tour ? tour.title : 'General Expedition Inquiry',
+      destination: destinationLabel,
+      travelDate,
+      guests,
+      message,
+    });
+    void sendInquiryNotification({
+      source: tour ? 'Tour Inquiry Modal' : 'General Inquiry Modal',
+      name,
+      email,
+      phone,
+      destination: destinationLabel,
       travelDate,
       guests,
       message,

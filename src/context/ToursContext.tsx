@@ -1,11 +1,21 @@
 import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
-import { Tour, TOURS_DATA, DestinationRegion, DESTINATION_REGIONS, TourDay } from '../data/toursData';
+import {
+  Tour,
+  TOURS_DATA,
+  DestinationRegion,
+  DESTINATION_REGIONS,
+  TourDay,
+  filterUpcomingDepartures,
+  isPastDepartureDate,
+} from '../data/toursData';
 import { Post, POSTS_DATA } from '../data/postsData';
 
 export interface SiteContent {
   heroTagline: string;
   heroHeadline: string;
   heroSubtitle: string;
+  heroVideoUrl?: string;
+  heroVideoMobileUrl?: string;
   vimeoId: string;
   vimeoPoster: string;
   brandEthosTitle: string;
@@ -47,6 +57,8 @@ const DEFAULT_SITE_CONTENT: SiteContent = {
   heroTagline: 'Türkiye specialists & Worldwide Journeys · Since 2012',
   heroHeadline: 'Small group immersive tours run by locals.',
   heroSubtitle: 'Multi-day journeys categorized regarding continents & places — spanning Europe (Istanbul, Aegean, Balkans), Asia (Cappadocia, Mesopotamia, Caucasus, Middle East, Vietnam), and Africa (Egypt, Morocco, Kenya).',
+  heroVideoUrl: 'https://d25tul17qsylcj.cloudfront.net/asw_public_landscape_20241029.mp4',
+  heroVideoMobileUrl: 'https://d25tul17qsylcj.cloudfront.net/asw_public_portrait_20241029.mp4',
   vimeoId: '347747035',
   vimeoPoster: 'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1600&q=80',
   brandEthosTitle: 'Travel designed like you are visiting old friends.',
@@ -186,7 +198,10 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       // Include custom newly added tours first
       Object.values(overrides.updated || {}).forEach((customTour) => {
         if (!baseMap.has(customTour.id) && !deletedSet.has(customTour.id)) {
-          merged.push(customTour);
+          merged.push({
+            ...customTour,
+            departuresList: filterUpcomingDepartures(customTour.departuresList),
+          });
         }
       });
 
@@ -195,23 +210,29 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         if (deletedSet.has(defaultTour.id)) return;
         const override = overrides.updated?.[defaultTour.id];
         if (!override) {
-          merged.push(defaultTour);
+          merged.push({
+            ...defaultTour,
+            departuresList: filterUpcomingDepartures(defaultTour.departuresList),
+          });
         } else {
           const departuresList =
             override.departuresList && override.departuresList.length > 0
-              ? override.departuresList
-              : defaultTour.departuresList;
+              ? filterUpcomingDepartures(override.departuresList)
+              : filterUpcomingDepartures(defaultTour.departuresList);
           merged.push({ ...defaultTour, ...override, departuresList });
         }
       });
 
       // Apply live seat overrides
       return merged.map((t) => {
+        const upcoming = filterUpcomingDepartures(t.departuresList);
         const tourSeats = seatOverrides[t.id];
-        if (!tourSeats || !t.departuresList || t.departuresList.length === 0) return t;
+        if (!tourSeats || upcoming.length === 0) {
+          return { ...t, departuresList: upcoming };
+        }
         return {
           ...t,
-          departuresList: t.departuresList.map((dep) => {
+          departuresList: upcoming.map((dep) => {
             const booked = tourSeats[dep.id];
             if (typeof booked !== 'number') return dep;
             const clamped = Math.min(dep.capacity, Math.max(0, booked));
@@ -478,11 +499,18 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const pax = Math.max(1, Math.floor(passengers));
     let result: { remainingSeats: number; capacity: number; departureId: string } | null = null;
 
+    if (isPastDepartureDate(departureIdOrStartDate)) {
+      return null;
+    }
+
     const currentTour = tours.find((t) => t.id === tourIdOrSlug || t.slug === tourIdOrSlug);
     const currentDep = currentTour?.departuresList?.find(
       (d) => d.id === departureIdOrStartDate || d.start_date === departureIdOrStartDate
     );
     if (currentDep) {
+      if (isPastDepartureDate(currentDep.start_date)) {
+        return null;
+      }
       const nextBooked = Math.min(currentDep.capacity, currentDep.seats_booked + pax);
       result = {
         remainingSeats: Math.max(0, currentDep.capacity - nextBooked),

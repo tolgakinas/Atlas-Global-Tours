@@ -19,12 +19,18 @@ import {
   QrCode,
   ExternalLink,
   CalendarClock,
+  PlaneLanding,
+  FileCheck2,
 } from 'lucide-react';
 import { useAuth, Booking } from '../context/AuthContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { useTours } from '../context/ToursContext';
 import { resolveTourCode } from '../utils/bookingReference';
 import { formatExactCurrency, formatShortUtcDate } from '../utils/paymentPlans';
+import { TOURS_DATA } from '../data/toursData';
+import { TravellerFlightModal } from '../components/TravellerFlightModal';
+import { formatFlightLegText, hasFlightDetails } from '../utils/travellerDetails';
+import { sendInquiryNotification } from '../utils/bookingNotifications';
 
 interface AccountPageProps {
   onNavigate: (path: string) => void;
@@ -32,13 +38,14 @@ interface AccountPageProps {
 }
 
 export const AccountPage: React.FC<AccountPageProps> = ({ onNavigate, onSelectTour }) => {
-  const { user, bookings, updateBooking, cancelBooking, logout } = useAuth();
+  const { user, bookings, updateBooking, cancelBooking, addMessage, logout } = useAuth();
   const { formatPrice } = useCurrency();
-  const { releaseDepartureSeats } = useTours();
+  const { tours, releaseDepartureSeats } = useTours();
 
   // Active modal state
   const [selectedVoucher, setSelectedVoucher] = useState<Booking | null>(null);
   const [editingBooking, setEditingBooking] = useState<Booking | null>(null);
+  const [travellerModalBooking, setTravellerModalBooking] = useState<Booking | null>(null);
   const [messageBooking, setMessageBooking] = useState<Booking | null>(null);
   
   // Edit form state
@@ -176,7 +183,29 @@ export const AccountPage: React.FC<AccountPageProps> = ({ onNavigate, onSelectTo
 
   const handleSendMessage = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!msgContent || !messageBooking) return;
+    if (!msgContent.trim() || !messageBooking) return;
+    const senderName = user?.name || messageBooking.leadName;
+    const senderEmail = user?.email || messageBooking.leadEmail;
+    addMessage({
+      name: senderName,
+      email: senderEmail,
+      phone: messageBooking.leadPhone,
+      destination: `${messageBooking.tourTitle} (${messageBooking.reference})`,
+      travelDate: messageBooking.departureDate,
+      guests: String(messageBooking.guests),
+      message: msgContent.trim(),
+    });
+    void sendInquiryNotification({
+      source: 'Traveller Portal — Guide / Manager Message',
+      name: senderName,
+      email: senderEmail,
+      phone: messageBooking.leadPhone,
+      destination: messageBooking.tourTitle,
+      travelDate: messageBooking.departureDate,
+      guests: String(messageBooking.guests),
+      bookingReference: messageBooking.reference,
+      message: msgContent.trim(),
+    });
     setMsgSent(true);
     setTimeout(() => {
       setMsgSent(false);
@@ -259,6 +288,17 @@ export const AccountPage: React.FC<AccountPageProps> = ({ onNavigate, onSelectTo
               {userBookings.map((booking) => {
                 const isConfirmed = booking.status === 'confirmed';
                 const isCancelled = booking.status === 'cancelled';
+                const matchedTour =
+                  tours.find((t) => t.id === booking.tourId || t.slug === booking.tourSlug) ||
+                  TOURS_DATA.find((t) => t.id === booking.tourId || t.slug === booking.tourSlug);
+                const isDayTourBooking =
+                  booking.tourType === 'day' ||
+                  matchedTour?.tour_type === 'day' ||
+                  matchedTour?.days === 1 ||
+                  booking.specialRequests?.includes('Day Excursion');
+                const isMultiDayBooking = !isDayTourBooking;
+                const flightsAdded = hasFlightDetails(booking.flightDetails);
+                const travellersRecorded = booking.travellers?.length || 0;
 
                 return (
                   <div
@@ -329,6 +369,50 @@ export const AccountPage: React.FC<AccountPageProps> = ({ onNavigate, onSelectTo
                               <div className="text-muted-foreground text-[0.7rem]">
                                 Requests: {booking.specialRequests}
                               </div>
+                            )}
+                          </div>
+                        )}
+
+                        {/* Multi-Day Traveller Manifest & Arrival/Departure Flight Status */}
+                        {isMultiDayBooking && !isCancelled && (
+                          <div className="mt-2 rounded-lg border border-border/80 bg-background p-3 space-y-1.5 text-xs">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="font-semibold text-foreground inline-flex items-center gap-1.5">
+                                <FileCheck2 className="size-3.5 text-primary" />
+                                Traveller Credentials ({travellersRecorded > 0 ? `${travellersRecorded}/${booking.guests} saved` : 'Pending'})
+                              </span>
+                              {flightsAdded ? (
+                                <span className="rounded bg-emerald-500/15 px-2 py-0.5 text-[0.65rem] font-bold text-emerald-700 dark:text-emerald-300 inline-flex items-center gap-1">
+                                  <PlaneLanding className="size-3" />
+                                  Flights Recorded
+                                </span>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={() => setTravellerModalBooking(booking)}
+                                  className="rounded bg-amber-500/15 px-2 py-0.5 text-[0.65rem] font-bold text-amber-800 dark:text-amber-300 hover:bg-amber-500/25 transition-colors cursor-pointer inline-flex items-center gap-1"
+                                >
+                                  <PlaneLanding className="size-3" />
+                                  Add Arrival / Departure Flights
+                                </button>
+                              )}
+                            </div>
+
+                            {flightsAdded ? (
+                              <div className="text-[0.7rem] text-muted-foreground grid sm:grid-cols-2 gap-1.5 pt-1">
+                                <div>
+                                  <strong className="text-foreground">Arrival:</strong>{' '}
+                                  {formatFlightLegText(booking.flightDetails?.arrival)}
+                                </div>
+                                <div>
+                                  <strong className="text-foreground">Departure:</strong>{' '}
+                                  {formatFlightLegText(booking.flightDetails?.departure)}
+                                </div>
+                              </div>
+                            ) : (
+                              <p className="text-[0.7rem] text-muted-foreground">
+                                Complete or update your arrival/departure flight details, passport info, insurance, and next of kin anytime before departure.
+                              </p>
                             )}
                           </div>
                         )}
@@ -418,13 +502,24 @@ export const AccountPage: React.FC<AccountPageProps> = ({ onNavigate, onSelectTo
                         Travel Voucher & Ticket
                       </button>
 
+                      {/* Multi-Day Traveller & Flight Details */}
+                      {isMultiDayBooking && (
+                        <button
+                          onClick={() => setTravellerModalBooking(booking)}
+                          className="inline-flex items-center justify-center gap-1.5 rounded-md border border-primary/40 bg-primary/5 px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary/10 transition-colors cursor-pointer"
+                        >
+                          <PlaneLanding className="size-3.5" />
+                          Traveller &amp; Flight Details
+                        </button>
+                      )}
+
                       {/* Edit Preferences */}
                       <button
                         onClick={() => openEditModal(booking)}
                         className="inline-flex items-center justify-center gap-1.5 rounded-md border border-input bg-card px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition-colors cursor-pointer"
                       >
                         <Utensils className="size-3.5 text-primary" />
-                        Dietary & Requests
+                        Dietary &amp; Requests
                       </button>
 
                       {/* Message Tour Manager */}
@@ -802,6 +897,16 @@ export const AccountPage: React.FC<AccountPageProps> = ({ onNavigate, onSelectTo
             )}
           </div>
         </div>
+      )}
+      {/* 4. Multi-Day Traveller Credentials & Flight Details Modal */}
+      {travellerModalBooking && (
+        <TravellerFlightModal
+          booking={travellerModalBooking}
+          onClose={() => setTravellerModalBooking(null)}
+          onSave={(reference, payload) => {
+            updateBooking(reference, payload);
+          }}
+        />
       )}
     </div>
   );

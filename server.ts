@@ -5,7 +5,11 @@ import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 import Stripe from 'stripe';
-import { TOURS_DATA } from './src/data/toursData.ts';
+import {
+  TOURS_DATA,
+  filterUpcomingDepartures,
+  isPastDepartureDate,
+} from './src/data/toursData.ts';
 import { calculateDayTourPricing } from './src/utils/dayTourPricing.ts';
 import {
   calculatePaymentPlan,
@@ -23,21 +27,24 @@ import {
   type PublicPromoSummary,
 } from './src/utils/promoCodes.ts';
 import { registerJournalAndSoroRoutes } from './server/journalStore.ts';
+import {
+  buildAdminEmailContent,
+  buildInquiryEmailContent,
+  buildTravelerConfirmationEmail,
+  escapeHtml,
+  getEmailConfig,
+  getResendDiagnostics,
+  sendResendEmail,
+  type BookingNotificationPayload,
+} from './server/emailService.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
-const LEGACY_INFO_EMAIL = 'info@atlasglobaltours.com';
-const rawAdminEmail = (process.env.ADMIN_BOOKING_EMAIL || '').trim();
-const ADMIN_BOOKING_EMAIL =
-  !rawAdminEmail || rawAdminEmail.toLowerCase() === LEGACY_INFO_EMAIL
-    ? 'bookings@atlasglobaltours.com'
-    : rawAdminEmail;
-const DEFAULT_EMAIL_FROM = 'Atlas Global Tours <bookings@atlasglobaltours.com>';
 
-// Simple in-memory rate limiter for booking notifications (15 requests per 15 minutes per IP)
+// Simple in-memory rate limiter for booking & inquiry email notifications (15 requests per 15 minutes per IP)
 const RATE_WINDOW_MS = 15 * 60 * 1000;
 const RATE_MAX_REQUESTS = 15;
 const rateBuckets = new Map<string, { count: number; resetAt: number }>();
@@ -51,15 +58,6 @@ function isRateLimited(ip: string): boolean {
   }
   entry.count += 1;
   return entry.count > RATE_MAX_REQUESTS;
-}
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
 }
 
 function cleanSingleLine(value: unknown, maxLen = 200): string {
@@ -416,12 +414,34 @@ function resolveAuthoritativeOrder(body: Record<string, unknown>):
     return { ok: false, status: 404, error: 'Selected tour could not be found.' };
   }
 
-  const matchedDeparture = tour.departuresList?.find(
+  if (departureDateInput && isPastDepartureDate(departureDateInput)) {
+    return {
+      ok: false,
+      status: 400,
+      error: 'Cannot book a past departure date. Please select an upcoming departure date.',
+    };
+  }
+
+  const anyMatchedDeparture = tour.departuresList?.find(
     (d) =>
       (departureId && d.id === departureId) ||
       (departureDateInput && d.start_date === departureDateInput)
   );
-  const departure = matchedDeparture || tour.departuresList?.[0];
+  if (anyMatchedDeparture && isPastDepartureDate(anyMatchedDeparture.start_date)) {
+    return {
+      ok: false,
+      status: 400,
+      error: 'Cannot book a past departure date. Please select an upcoming departure date.',
+    };
+  }
+
+  const upcomingDepartures = filterUpcomingDepartures(tour.departuresList);
+  const matchedDeparture = upcomingDepartures.find(
+    (d) =>
+      (departureId && d.id === departureId) ||
+      (departureDateInput && d.start_date === departureDateInput)
+  );
+  const departure = matchedDeparture || upcomingDepartures[0];
 
   const isDayTour = tour.tour_type === 'day' || tour.days === 1;
   const isMultiDay = !isDayTour;
@@ -451,6 +471,14 @@ function resolveAuthoritativeOrder(body: Record<string, unknown>):
     departure?.start_date ||
     'Flexible';
 
+  if (resolvedDepartureDate !== 'Flexible' && isPastDepartureDate(resolvedDepartureDate)) {
+    return {
+      ok: false,
+      status: 400,
+      error: 'Cannot book a past departure date. Please select an upcoming departure date.',
+    };
+  }
+
   return {
     ok: true,
     order: {
@@ -462,145 +490,6 @@ function resolveAuthoritativeOrder(body: Record<string, unknown>):
       resolvedDepartureDate,
     },
   };
-}
-
-interface BookingNotificationPayload {
-  reference: string;
-  tourCode?: string;
-  tourTitle: string;
-  tourSlug: string;
-  departureDate: string;
-  guests: number;
-  remainingSeats?: number;
-  capacity?: number;
-  totalPriceFormatted: string;
-  depositFormatted?: string;
-  amountPaidFormatted?: string;
-  remainingBalanceFormatted?: string;
-  discountFormatted?: string;
-  promoCode?: string;
-  promoDiscountFormatted?: string;
-  paymentPlanLabel?: string;
-  stripePaymentIntentId?: string;
-  installmentSummary?: string;
-  currency: string;
-  leadName: string;
-  leadEmail: string;
-  leadPhone: string;
-  leadNationality?: string;
-  paymentMethod?: string;
-  roomSummary?: string;
-  specialRequests?: string;
-  isAdvisorBooking?: boolean;
-  advisorName?: string;
-  agencyName?: string;
-  commissionRatePercent?: number;
-}
-
-function buildAdminEmailContent(data: BookingNotificationPayload): { subject: string; html: string; text: string } {
-  const bookingTypeLabel = data.isAdvisorBooking ? 'B2B Advisor Booking' : 'Direct Traveler Booking';
-  const codeTag = data.tourCode ? `${data.tourCode} · ` : '';
-  const subject = `[New Booking ${data.reference}] ${codeTag}${data.tourTitle} (${data.guests} pax · ${data.departureDate})`;
-
-  const availabilityLine =
-    typeof data.remainingSeats === 'number' && typeof data.capacity === 'number'
-      ? `${data.remainingSeats} of ${data.capacity} seats remaining`
-      : typeof data.remainingSeats === 'number'
-      ? `${data.remainingSeats} seats remaining`
-      : 'Updated in system';
-
-  const rows: Array<[string, string]> = [
-    ['Booking / Voucher Ref', data.reference],
-    ...(data.tourCode ? [['Tour Code', data.tourCode] as [string, string]] : []),
-    ['Channel', bookingTypeLabel],
-    ['Tour', data.tourTitle],
-    ['Departure Date', data.departureDate],
-    ['Passengers', `${data.guests} ${data.guests === 1 ? 'guest' : 'guests'}`],
-    ['Updated Availability', availabilityLine],
-    ['Total Tour Fare', data.totalPriceFormatted],
-    ...(data.paymentPlanLabel ? [['Payment Plan', data.paymentPlanLabel] as [string, string]] : []),
-    ...(data.promoCode && data.promoDiscountFormatted
-      ? [[`Promo Code (${data.promoCode})`, data.promoDiscountFormatted] as [string, string]]
-      : []),
-    ...(data.discountFormatted ? [['Full-Pay Discount (5%)', data.discountFormatted] as [string, string]] : []),
-    ...(data.amountPaidFormatted
-      ? [['Paid Today', data.amountPaidFormatted] as [string, string]]
-      : data.depositFormatted
-      ? [['Deposit (10%)', data.depositFormatted] as [string, string]]
-      : []),
-    ...(data.remainingBalanceFormatted
-      ? [['Remaining Balance', data.remainingBalanceFormatted] as [string, string]]
-      : []),
-    ['Payment Method', data.paymentMethod || 'Stripe'],
-    ...(data.stripePaymentIntentId
-      ? [['Stripe Payment Ref', data.stripePaymentIntentId] as [string, string]]
-      : []),
-    ...(data.installmentSummary
-      ? [['Installment Schedule & Links', data.installmentSummary] as [string, string]]
-      : []),
-    ...(data.roomSummary ? [['Rooming / Lodging', data.roomSummary] as [string, string]] : []),
-    ['Lead Traveler', data.leadName],
-    ['Traveler Email', data.leadEmail],
-    ['Traveler Phone', data.leadPhone || 'Not provided'],
-    ...(data.leadNationality ? [['Nationality', data.leadNationality] as [string, string]] : []),
-    ...(data.isAdvisorBooking && data.advisorName
-      ? [
-          ['Travel Advisor', `${data.advisorName}${data.agencyName ? ` (${data.agencyName})` : ''}`] as [string, string],
-          ...(typeof data.commissionRatePercent === 'number'
-            ? [['Advisor Commission', `${data.commissionRatePercent}%`] as [string, string]]
-            : []),
-        ]
-      : []),
-    ...(data.specialRequests ? [['Special Requests / Notes', data.specialRequests] as [string, string]] : []),
-  ];
-
-  const htmlRows = rows
-    .map(
-      ([label, val]) => `
-        <tr>
-          <td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;font-size:13px;font-weight:600;color:#4b5563;width:36%;vertical-align:top;">
-            ${escapeHtml(label)}
-          </td>
-          <td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;font-size:13px;color:#111827;white-space:pre-line;">
-            ${escapeHtml(val)}
-          </td>
-        </tr>`
-    )
-    .join('');
-
-  const html = `
-    <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:640px;margin:0 auto;background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;">
-      <div style="background:#1e6b52;padding:24px 28px;color:#ffffff;">
-        <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;opacity:0.85;font-weight:600;">
-          Atlas Global Tours · Operations Alert
-        </div>
-        <h1 style="margin:6px 0 0;font-size:22px;line-height:1.3;">
-          New Booking Confirmed — ${escapeHtml(data.reference)}
-        </h1>
-      </div>
-      <div style="padding:24px 28px;">
-        <p style="margin:0 0 16px;font-size:14px;color:#374151;line-height:1.5;">
-          A new reservation has been completed on Atlas Global Tours and departure availability has been automatically reduced by <strong>${data.guests}</strong> ${data.guests === 1 ? 'seat' : 'seats'}.
-        </p>
-        <table style="width:100%;border-collapse:collapse;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;">
-          <tbody>
-            ${htmlRows}
-          </tbody>
-        </table>
-        <p style="margin:18px 0 0;font-size:12px;color:#6b7280;">
-          Reply directly to this email to contact the lead traveler (${escapeHtml(data.leadEmail)}).
-        </p>
-      </div>
-    </div>
-  `;
-
-  const text = [
-    `NEW BOOKING CONFIRMED — ${data.reference}`,
-    '========================================',
-    ...rows.map(([label, val]) => `${label}: ${val}`),
-  ].join('\n');
-
-  return { subject, html, text };
 }
 
 async function startServer() {
@@ -1396,6 +1285,8 @@ async function startServer() {
       paymentMethod: cleanSingleLine(body.paymentMethod, 60) || undefined,
       roomSummary: cleanSingleLine(body.roomSummary, 240) || undefined,
       specialRequests: cleanMultiLine(body.specialRequests, 1200) || undefined,
+      travellerManifestSummary: cleanMultiLine(body.travellerManifestSummary, 4000) || undefined,
+      flightSummary: cleanMultiLine(body.flightSummary, 800) || undefined,
       isAdvisorBooking: Boolean(body.isAdvisorBooking),
       advisorName: cleanSingleLine(body.advisorName, 120) || undefined,
       agencyName: cleanSingleLine(body.agencyName, 140) || undefined,
@@ -1404,105 +1295,172 @@ async function startServer() {
         : undefined,
     };
 
-    const resendApiKey = (process.env.RESEND_API_KEY || '').trim();
-    const rawEmailFrom = (process.env.EMAIL_FROM || '').trim();
-    const emailFrom =
-      !rawEmailFrom || rawEmailFrom.toLowerCase() === LEGACY_INFO_EMAIL
-        ? DEFAULT_EMAIL_FROM
-        : rawEmailFrom;
-    const { subject, html, text } = buildAdminEmailContent(payload);
-
-    if (!resendApiKey) {
+    const config = getEmailConfig();
+    if (!config.configured) {
       console.info(
-        `[Booking Notify] RESEND_API_KEY not configured; queued notification for ${reference} -> ${ADMIN_BOOKING_EMAIL}`
+        `[Booking Notify] RESEND_API_KEY not configured; queued notification for ${reference} -> ${config.adminRecipient}`
       );
       res.status(200).json({
         ok: true,
         delivered: false,
+        travelerDelivered: false,
         configured: false,
-        recipient: ADMIN_BOOKING_EMAIL,
+        recipient: config.adminRecipient,
+        hint: 'Add RESEND_API_KEY in Settings -> Secrets to enable transactional emails.',
       });
       return;
     }
 
-    try {
-      const sendViaResend = async (fromAddress: string) => {
-        return fetch('https://api.resend.com/emails', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${resendApiKey}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            from: fromAddress,
-            to: [ADMIN_BOOKING_EMAIL],
-            reply_to: payload.leadEmail,
-            subject,
-            html,
-            text,
-          }),
-        });
-      };
+    const adminEmail = buildAdminEmailContent(payload);
+    const travelerEmail = buildTravelerConfirmationEmail(payload, getSafeAppBaseUrl(req));
 
-      let usedFrom = emailFrom;
-      let resendRes = await sendViaResend(usedFrom);
-      let primaryError: string | undefined;
+    const [adminDelivery, travelerDelivery] = await Promise.all([
+      sendResendEmail({
+        to: config.adminRecipient,
+        replyTo: payload.leadEmail,
+        subject: adminEmail.subject,
+        html: adminEmail.html,
+        text: adminEmail.text,
+      }),
+      sendResendEmail({
+        to: payload.leadEmail,
+        replyTo: config.adminRecipient,
+        subject: travelerEmail.subject,
+        html: travelerEmail.html,
+        text: travelerEmail.text,
+      }),
+    ]);
 
-      // If custom domain isn't verified yet in Resend, capture primary error and retry once with onboarding@resend.dev
-      if (!resendRes.ok && (resendRes.status === 403 || resendRes.status === 422) && !usedFrom.includes('onboarding@resend.dev')) {
-        try {
-          const firstJson = (await resendRes.json()) as { message?: string };
-          primaryError = typeof firstJson.message === 'string' ? firstJson.message.trim().slice(0, 240) : undefined;
-        } catch {
-          primaryError = `HTTP ${resendRes.status}`;
-        }
-        console.warn(`[Booking Notify] Primary sender (${usedFrom}) rejected (${resendRes.status}): ${primaryError}. Retrying with onboarding@resend.dev...`);
-        usedFrom = 'Atlas Global Tours <onboarding@resend.dev>';
-        resendRes = await sendViaResend(usedFrom);
-      }
+    const anyDelivered = adminDelivery.delivered || travelerDelivery.delivered;
+    res.status(anyDelivered ? 200 : 502).json({
+      ok: anyDelivered,
+      delivered: adminDelivery.delivered,
+      travelerDelivered: travelerDelivery.delivered,
+      configured: true,
+      recipient: config.adminRecipient,
+      from: adminDelivery.from,
+      messageId: adminDelivery.messageId,
+      travelerMessageId: travelerDelivery.messageId,
+      primaryFrom: adminDelivery.primaryFrom,
+      primaryError: adminDelivery.primaryError,
+      providerStatus: adminDelivery.providerStatus,
+      error: adminDelivery.error || travelerDelivery.error,
+      hint: adminDelivery.hint || travelerDelivery.hint,
+      adminDelivery,
+      travelerDelivery,
+    });
+  });
 
-      if (!resendRes.ok) {
-        let providerMessage = 'Email provider rejected the notification request.';
-        try {
-          const errJson = (await resendRes.json()) as { message?: string };
-          if (typeof errJson.message === 'string' && errJson.message.trim()) {
-            providerMessage = errJson.message.trim().slice(0, 240);
-          }
-        } catch {
-          // keep generic message
-        }
-        console.error(`[Booking Notify] Resend rejected email (${resendRes.status}): ${providerMessage}`);
-        res.status(502).json({
-          ok: false,
-          delivered: false,
-          configured: true,
-          recipient: ADMIN_BOOKING_EMAIL,
-          primaryFrom: emailFrom,
-          primaryError: primaryError || providerMessage,
-          providerStatus: resendRes.status,
-          error: providerMessage,
-        });
-        return;
-      }
+  // Public inquiry / contact / guide-message notification endpoint (strictly emails server-configured admin inbox)
+  app.post('/api/inquiries/notify', async (req: Request, res: Response) => {
+    const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+    if (isRateLimited(clientIp)) {
+      res.status(429).json({ ok: false, error: 'Too many inquiry requests. Please try again shortly.' });
+      return;
+    }
 
-      const data = (await resendRes.json()) as { id?: string };
+    const body = req.body ?? {};
+    const source = cleanSingleLine(body.source, 80) || 'Website Inquiry';
+    const name = cleanSingleLine(body.name, 120);
+    const email = cleanSingleLine(body.email, 254);
+    const phone = cleanSingleLine(body.phone, 60) || undefined;
+    const destination = cleanSingleLine(body.destination, 160) || undefined;
+    const travelDate = cleanSingleLine(body.travelDate, 80) || undefined;
+    const guests = cleanSingleLine(body.guests, 40) || undefined;
+    const bookingReference = cleanSingleLine(body.bookingReference, 60) || undefined;
+    const message = cleanMultiLine(body.message, 2500);
+
+    if (!name || !isValidEmail(email) || !message) {
+      res.status(400).json({ ok: false, error: 'Name, valid email address, and message are required.' });
+      return;
+    }
+
+    const config = getEmailConfig();
+    if (!config.configured) {
+      console.info(`[Inquiry Notify] RESEND_API_KEY not configured; inquiry from ${email} saved locally only.`);
       res.status(200).json({
         ok: true,
-        delivered: true,
-        configured: true,
-        recipient: ADMIN_BOOKING_EMAIL,
-        from: usedFrom,
-        messageId: data.id || null,
-      });
-    } catch (err) {
-      console.error('[Booking Notify] Failed to reach Resend API:', err instanceof Error ? err.message : 'Unknown error');
-      res.status(502).json({
-        ok: false,
         delivered: false,
-        configured: true,
-        error: 'Unable to reach email service.',
+        configured: false,
+        recipient: config.adminRecipient,
       });
+      return;
     }
+
+    const content = buildInquiryEmailContent({
+      source,
+      name,
+      email,
+      phone,
+      destination,
+      travelDate,
+      guests,
+      bookingReference,
+      message,
+    });
+
+    const result = await sendResendEmail({
+      to: config.adminRecipient,
+      replyTo: email,
+      subject: content.subject,
+      html: content.html,
+      text: content.text,
+    });
+
+    res.status(result.delivered ? 200 : 502).json(result);
+  });
+
+  // Protected Admin Resend Diagnostics & Live Test Email Endpoints
+  app.get('/api/admin/email/status', requireAdminAuth, async (_req: Request, res: Response) => {
+    const diagnostics = await getResendDiagnostics();
+    res.status(200).json({ ok: true, ...diagnostics });
+  });
+
+  app.post('/api/admin/email/test', requireAdminAuth, async (req: Request, res: Response) => {
+    const config = getEmailConfig();
+    const rawRecipient = cleanSingleLine(req.body?.recipient, 254);
+    const targetRecipient = rawRecipient || config.adminRecipient;
+
+    if (!isValidEmail(targetRecipient)) {
+      res.status(400).json({ ok: false, delivered: false, error: 'Please enter a valid recipient email address.' });
+      return;
+    }
+
+    const timestamp = new Date().toISOString();
+    const html = `
+      <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:560px;margin:0 auto;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;">
+        <div style="background:#1e6b52;padding:20px 24px;color:#ffffff;">
+          <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;opacity:0.85;font-weight:600;">
+            Atlas Global Tours · Email Delivery Test
+          </div>
+          <h1 style="margin:6px 0 0;font-size:20px;">Resend Test Email Delivered</h1>
+        </div>
+        <div style="padding:20px 24px;font-size:14px;color:#374151;line-height:1.6;">
+          <p style="margin:0 0 12px;">Your Resend transactional email integration is working.</p>
+          <p style="margin:0;font-size:12px;color:#6b7280;">
+            Recipient: ${escapeHtml(targetRecipient)}<br/>
+            Configured Sender: ${escapeHtml(config.emailFrom)}<br/>
+            Sent At (UTC): ${escapeHtml(timestamp)}
+          </p>
+        </div>
+      </div>
+    `;
+
+    const text = [
+      'ATLAS GLOBAL TOURS — RESEND TEST EMAIL',
+      `Recipient: ${targetRecipient}`,
+      `Configured Sender: ${config.emailFrom}`,
+      `Sent At (UTC): ${timestamp}`,
+    ].join('\n');
+
+    const result = await sendResendEmail({
+      to: targetRecipient,
+      subject: '[Atlas Global Tours] Resend Transactional Email Test',
+      html,
+      text,
+    });
+
+    res.status(result.delivered ? 200 : 502).json(result);
   });
 
   registerJournalAndSoroRoutes(app, requireAdminAuth, getSafeAppBaseUrl);

@@ -3,6 +3,7 @@ import { Mail, Phone, MapPin, MessageSquare, Send, Check } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTours } from '../context/ToursContext';
 import { TikTokIcon, LinkedInIcon, InstagramIcon, FacebookIcon } from '../components/Footer';
+import { sendInquiryNotification } from '../utils/bookingNotifications';
 
 export const ContactPage: React.FC = () => {
   const { addMessage, user } = useAuth();
@@ -18,6 +19,15 @@ export const ContactPage: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     addMessage({
+      name,
+      email,
+      phone,
+      destination,
+      travelDate,
+      message,
+    });
+    void sendInquiryNotification({
+      source: 'Contact Page',
       name,
       email,
       phone,

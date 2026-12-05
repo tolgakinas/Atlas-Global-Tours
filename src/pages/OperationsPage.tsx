@@ -1155,14 +1155,30 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
                     <tbody className="divide-y divide-border">
                       {manifestTravelers.map((t) => (
                         <tr key={t.id}>
-                          <td className="px-3 py-2 font-mono font-bold text-primary">{t.reference}</td>
-                          <td className="px-3 py-2 font-bold text-foreground">{t.leadName}</td>
-                          <td className="px-3 py-2 font-mono">{t.leadPhone}</td>
-                          <td className="px-3 py-2">{t.guests} pax</td>
-                          <td className="px-3 py-2 text-foreground/80">
+                          <td className="px-3 py-2 font-mono font-bold text-primary align-top">{t.reference}</td>
+                          <td className="px-3 py-2 align-top">
+                            <div className="font-bold text-foreground">{t.leadName}</div>
+                            {t.travellers && t.travellers.length > 0 && (
+                              <div className="mt-1 space-y-0.5 text-[0.65rem] text-muted-foreground">
+                                {t.travellers.map((pax, idx) => (
+                                  <div key={pax.id || idx}>
+                                    {idx + 1}. {pax.fullName} · PP: <span className="font-mono">{pax.passportNumber}</span> (Exp {pax.passportExpiry}) · Ins: {pax.insuranceProvider} #{pax.insurancePolicyNumber}
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+                            {t.flightDetails?.arrival?.airlineFlightNumber && (
+                              <div className="mt-1 text-[0.65rem] text-primary font-medium">
+                                Arr: {t.flightDetails.arrival.airlineFlightNumber} {t.flightDetails.arrival.date} {t.flightDetails.arrival.time}
+                              </div>
+                            )}
+                          </td>
+                          <td className="px-3 py-2 font-mono align-top">{t.leadPhone}</td>
+                          <td className="px-3 py-2 align-top">{t.guests} pax</td>
+                          <td className="px-3 py-2 text-foreground/80 align-top">
                             {t.dietaryNotes || t.specialRequests || 'Standard'}
                           </td>
-                          <td className="px-3 py-2 text-muted-foreground text-[0.7rem]">
+                          <td className="px-3 py-2 text-muted-foreground text-[0.7rem] align-top">
                             {t.emergencyContactName ? `${t.emergencyContactName} (${t.emergencyContactPhone})` : 'On file'}
                           </td>
                         </tr>

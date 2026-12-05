@@ -59,35 +59,48 @@ export const StarRating: React.FC<StarRatingProps> = ({
       <div
         className="flex items-center gap-0.5"
         onMouseLeave={handleMouseLeave}
+        role={!interactive ? 'img' : undefined}
+        aria-label={!interactive ? `${activeRating.toFixed(1)} out of ${maxRating} stars` : undefined}
       >
         {Array.from({ length: maxRating }).map((_, index) => {
           const starValue = index + 1;
           const isFilled = starValue <= activeRating;
           const isHalf = !isFilled && starValue - 0.5 <= activeRating;
 
+          const starIcon = (
+            <Star
+              className={`${starIconSize} transition-colors ${
+                isFilled
+                  ? 'fill-amber-400 text-amber-400'
+                  : isHalf
+                  ? 'fill-amber-400/50 text-amber-400'
+                  : 'fill-muted text-muted-foreground/30'
+              }`}
+            />
+          );
+
+          if (!interactive) {
+            return (
+              <span
+                key={index}
+                className="inline-flex items-center p-0.5 cursor-default pointer-events-none"
+                aria-hidden="true"
+              >
+                {starIcon}
+              </span>
+            );
+          }
+
           return (
             <button
               key={index}
               type="button"
-              disabled={!interactive}
               onClick={() => handleClick(starValue)}
               onMouseEnter={() => handleMouseEnter(starValue)}
-              className={`transition-transform ${
-                interactive
-                  ? 'cursor-pointer hover:scale-115 focus:outline-none'
-                  : 'cursor-default pointer-events-none'
-              } p-0.5`}
-              aria-label={interactive ? `Rate ${starValue} stars` : `${activeRating} stars`}
+              className="inline-flex items-center p-0.5 transition-transform cursor-pointer hover:scale-115 focus:outline-none"
+              aria-label={`Rate ${starValue} stars`}
             >
-              <Star
-                className={`${starIconSize} transition-colors ${
-                  isFilled
-                    ? 'fill-amber-400 text-amber-400'
-                    : isHalf
-                    ? 'fill-amber-400/50 text-amber-400'
-                    : 'fill-muted text-muted-foreground/30'
-                }`}
-              />
+              {starIcon}
             </button>
           );
         })}

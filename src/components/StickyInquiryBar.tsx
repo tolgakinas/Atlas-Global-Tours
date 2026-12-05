@@ -17,6 +17,7 @@ import {
   Compass
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { sendInquiryNotification } from '../utils/bookingNotifications';
 
 interface StickyInquiryBarProps {
   onSuccess?: (inquiryId: string) => void;
@@ -153,13 +154,24 @@ export const StickyInquiryBar: React.FC<StickyInquiryBarProps> = ({ onSuccess })
     setTimeout(() => {
       // Dispatch to AuthContext messages
       try {
+        const inquiryBody = `General Inquiry [${ref}]: Duration: ${duration}. Requested bespoke route & guaranteed departure pricing.`;
+        const senderName = user?.name || email.split('@')[0];
         addMessage({
-          name: user?.name || email.split('@')[0],
+          name: senderName,
           email: email.trim(),
           destination,
           travelDate: dates,
           guests: pax,
-          message: `General Inquiry [${ref}]: Duration: ${duration}. Requested bespoke route & guaranteed departure pricing.`,
+          message: inquiryBody,
+        });
+        void sendInquiryNotification({
+          source: 'Sticky Route Planner Bar',
+          name: senderName,
+          email: email.trim(),
+          destination,
+          travelDate: dates,
+          guests: pax,
+          message: inquiryBody,
         });
       } catch (err) {
         console.error('Failed to dispatch inquiry message', err);
