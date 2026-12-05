@@ -15,6 +15,15 @@ import {
   toJournalSummary,
   type JournalPost,
 } from '../src/utils/journalPosts.ts';
+import { isSqlConfigured } from '../src/db/index.ts';
+import {
+  deleteAppSettingDb,
+  deleteJournalPostDb,
+  getAppSettingDb,
+  listJournalPostsDb,
+  saveAppSettingDb,
+  upsertJournalPostDb,
+} from '../src/db/repository.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -22,6 +31,7 @@ const __dirname = path.dirname(__filename);
 const DATA_DIR = path.resolve(__dirname, '..', '.data');
 const JOURNAL_STORE_FILE = path.join(DATA_DIR, 'journal-posts.json');
 const INDEXNOW_STORE_FILE = path.join(DATA_DIR, 'soro-indexnow.json');
+const SORO_CONFIG_FILE = path.join(DATA_DIR, 'soro-config.json');
 
 // Strictly allowlisted WordPress origin for importing already-published Soro posts
 const WORDPRESS_POSTS_ENDPOINT = 'https://atlasglobaltours.com/wp-json/wp/v2/posts';
@@ -35,6 +45,13 @@ interface JournalStoreData {
 interface IndexNowStoreData {
   key: string;
   createdAt: string;
+}
+
+interface StoredSoroConfig {
+  saltHex: string;
+  hashHex: string;
+  maskedPreview: string;
+  updatedAt: string;
 }
 
 interface WpRawPost {
@@ -101,6 +118,20 @@ function writeJournalStore(store: JournalStoreData): void {
     JSON.stringify({ lastSyncedAt: store.lastSyncedAt, posts: sorted }, null, 2),
     'utf8'
   );
+  if (isSqlConfigured()) {
+    void (async () => {
+      try {
+        for (const post of sorted.slice(0, 250)) {
+          await upsertJournalPostDb(post);
+        }
+        await saveAppSettingDb('journal_sync_meta', {
+          lastSyncedAt: store.lastSyncedAt || new Date().toISOString(),
+        });
+      } catch (err) {
+        console.warn('[Journal] DB sync skipped:', err instanceof Error ? err.message : 'Unknown error');
+      }
+    })();
+  }
 }
 
 function readIndexNowKey(): IndexNowStoreData | null {
@@ -267,6 +298,25 @@ async function getPopulatedJournalStore(): Promise<JournalStoreData> {
     return current;
   }
 
+  // Hydrate from PostgreSQL first if available (survives container redeploys)
+  if (isSqlConfigured()) {
+    try {
+      const dbPosts = await listJournalPostsDb();
+      if (dbPosts.length > 0) {
+        const meta = await getAppSettingDb<{ lastSyncedAt?: string }>('journal_sync_meta');
+        const hydrated = {
+          lastSyncedAt: meta?.lastSyncedAt || null,
+          posts: dbPosts,
+        };
+        ensureDataDir();
+        fs.writeFileSync(JOURNAL_STORE_FILE, JSON.stringify(hydrated, null, 2), 'utf8');
+        return hydrated;
+      }
+    } catch (err) {
+      console.warn('[Journal] DB hydration skipped:', err instanceof Error ? err.message : 'Unknown error');
+    }
+  }
+
   // First-run automatic import of existing published articles from atlasglobaltours.com
   try {
     await syncWordPressJournalPosts();
@@ -284,9 +334,98 @@ function getConfiguredSoroApiKey(): string {
   return (process.env.SORO_API_KEY || '').trim();
 }
 
-function verifySoroRequest(req: Request): boolean {
+function maskSoroKey(key: string): string {
+  const clean = key.trim();
+  if (clean.length <= 12) return '••••••••';
+  return `${clean.slice(0, 9)}••••••••${clean.slice(-4)}`;
+}
+
+function readStoredSoroConfig(): StoredSoroConfig | null {
+  try {
+    if (!fs.existsSync(SORO_CONFIG_FILE)) return null;
+    const raw = JSON.parse(fs.readFileSync(SORO_CONFIG_FILE, 'utf8')) as Partial<StoredSoroConfig>;
+    if (typeof raw.saltHex === 'string' && typeof raw.hashHex === 'string') {
+      return {
+        saltHex: raw.saltHex,
+        hashHex: raw.hashHex,
+        maskedPreview: typeof raw.maskedPreview === 'string' ? raw.maskedPreview : 'soro_••••••••',
+        updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : new Date().toISOString(),
+      };
+    }
+  } catch {
+    // ignore corrupt config file
+  }
+  return null;
+}
+
+function saveStoredSoroConfig(apiKey: string): StoredSoroConfig {
+  ensureDataDir();
+  const saltHex = crypto.randomBytes(16).toString('hex');
+  const hashHex = crypto.scryptSync(apiKey, saltHex, 64).toString('hex');
+  const record: StoredSoroConfig = {
+    saltHex,
+    hashHex,
+    maskedPreview: maskSoroKey(apiKey),
+    updatedAt: new Date().toISOString(),
+  };
+  fs.writeFileSync(SORO_CONFIG_FILE, JSON.stringify(record, null, 2), { mode: 0o600 });
+  if (isSqlConfigured()) {
+    void saveAppSettingDb('soro_config', record as unknown as Record<string, unknown>).catch(() => {});
+  }
+  return record;
+}
+
+function clearStoredSoroConfig(): void {
+  try {
+    if (fs.existsSync(SORO_CONFIG_FILE)) {
+      fs.unlinkSync(SORO_CONFIG_FILE);
+    }
+  } catch {
+    // ignore unlink error
+  }
+  if (isSqlConfigured()) {
+    void deleteAppSettingDb('soro_config').catch(() => {});
+  }
+}
+
+function getSoroKeySource(): 'env' | 'admin' | null {
+  if (getConfiguredSoroApiKey()) return 'env';
+  if (readStoredSoroConfig()) return 'admin';
+  return null;
+}
+
+function hasSoroKeyConfigured(): boolean {
+  return getSoroKeySource() !== null;
+}
+
+function getSoroKeyMaskedPreview(): string | null {
+  const envKey = getConfiguredSoroApiKey();
+  if (envKey) return maskSoroKey(envKey);
+  const stored = readStoredSoroConfig();
+  return stored ? stored.maskedPreview : null;
+}
+
+function verifySoroCandidate(candidate: string): boolean {
+  const cleanCandidate = candidate.trim();
+  if (!cleanCandidate) return false;
+
   const configuredKey = getConfiguredSoroApiKey();
-  if (!configuredKey) return false;
+  if (configuredKey) {
+    const expectedHash = crypto.createHash('sha256').update(configuredKey, 'utf8').digest();
+    const providedHash = crypto.createHash('sha256').update(cleanCandidate, 'utf8').digest();
+    return crypto.timingSafeEqual(expectedHash, providedHash);
+  }
+
+  const stored = readStoredSoroConfig();
+  if (!stored) return false;
+  const derived = crypto.scryptSync(cleanCandidate, stored.saltHex, 64);
+  const storedBuf = Buffer.from(stored.hashHex, 'hex');
+  if (derived.length !== storedBuf.length) return false;
+  return crypto.timingSafeEqual(derived, storedBuf);
+}
+
+function verifySoroRequest(req: Request): boolean {
+  if (!hasSoroKeyConfigured()) return false;
 
   const headerKey =
     (typeof req.headers['x-soro-key'] === 'string' ? req.headers['x-soro-key'].trim() : '') ||
@@ -295,11 +434,7 @@ function verifySoroRequest(req: Request): boolean {
       : '');
 
   if (!headerKey) return false;
-
-  const expectedBuf = Buffer.from(configuredKey, 'utf8');
-  const providedBuf = Buffer.from(headerKey, 'utf8');
-  if (expectedBuf.length !== providedBuf.length) return false;
-  return crypto.timingSafeEqual(expectedBuf, providedBuf);
+  return verifySoroCandidate(headerKey);
 }
 
 // Separate rate limiter for Soro webhook routes (60 requests / 15 min per IP)
@@ -325,10 +460,10 @@ function requireSoroAuth(req: Request, res: Response, next: NextFunction): void 
     return;
   }
 
-  if (!getConfiguredSoroApiKey()) {
+  if (!hasSoroKeyConfigured()) {
     res.status(503).json({
       success: false,
-      error: 'SORO_API_KEY is not configured in server environment secrets.',
+      error: 'Soro API key is not configured yet. Add SORO_API_KEY in Secrets or save it in Admin -> Journal.',
     });
     return;
   }
@@ -448,7 +583,9 @@ export function registerJournalAndSoroRoutes(
 
     res.status(200).json({
       ok: true,
-      soroConfigured: Boolean(getConfiguredSoroApiKey()),
+      soroConfigured: hasSoroKeyConfigured(),
+      soroSource: getSoroKeySource(),
+      soroKeyMasked: getSoroKeyMaskedPreview(),
       siteUrl: baseUrl,
       verifyEndpoint: `${baseUrl}/wp-json/soro/v1/verify`,
       publishEndpoint: `${baseUrl}/wp-json/soro/v1/publish`,
@@ -458,6 +595,83 @@ export function registerJournalAndSoroRoutes(
       draftCount,
       lastSyncedAt: store.lastSyncedAt,
       posts: store.posts.map(toJournalSummary),
+    });
+  });
+
+  app.post('/api/admin/journal/soro-key', requireAdminAuth, (req: Request, res: Response) => {
+    const rawKey = typeof req.body?.apiKey === 'string' ? req.body.apiKey.trim() : '';
+    if (rawKey.length < 16 || rawKey.length > 256 || /\s/.test(rawKey)) {
+      res.status(400).json({
+        ok: false,
+        error: 'Enter a valid Soro API key (16–256 characters, no spaces).',
+      });
+      return;
+    }
+
+    const saved = saveStoredSoroConfig(rawKey);
+    const overriddenByEnv = Boolean(getConfiguredSoroApiKey());
+    res.status(200).json({
+      ok: true,
+      soroConfigured: true,
+      soroSource: overriddenByEnv ? 'env' : 'admin',
+      soroKeyMasked: overriddenByEnv ? getSoroKeyMaskedPreview() : saved.maskedPreview,
+      overriddenByEnv,
+    });
+  });
+
+  app.delete('/api/admin/journal/soro-key', requireAdminAuth, (_req: Request, res: Response) => {
+    clearStoredSoroConfig();
+    res.status(200).json({
+      ok: true,
+      soroConfigured: hasSoroKeyConfigured(),
+      soroSource: getSoroKeySource(),
+      soroKeyMasked: getSoroKeyMaskedPreview(),
+    });
+  });
+
+  app.post('/api/admin/journal/soro-test', requireAdminAuth, (req: Request, res: Response) => {
+    const baseUrl = getSafeAppBaseUrl(req);
+    const configured = hasSoroKeyConfigured();
+    const source = getSoroKeySource();
+    const candidate = typeof req.body?.apiKey === 'string' ? req.body.apiKey.trim() : '';
+
+    if (!configured) {
+      res.status(200).json({
+        ok: false,
+        configured: false,
+        matched: false,
+        source: null,
+        message: 'No Soro API key is configured on the server yet. Save your Soro key above or add SORO_API_KEY in Secrets.',
+      });
+      return;
+    }
+
+    if (candidate) {
+      const matched = verifySoroCandidate(candidate);
+      res.status(200).json({
+        ok: matched,
+        configured: true,
+        matched,
+        source,
+        verifyEndpoint: `${baseUrl}/wp-json/soro/v1/verify`,
+        publishEndpoint: `${baseUrl}/wp-json/soro/v1/publish`,
+        version: SORO_CONNECTOR_VERSION,
+        message: matched
+          ? `Key verified! Soro requests with this key will authenticate and publish directly to ${baseUrl}.`
+          : `That key does not match the active ${source === 'env' ? 'Secrets (SORO_API_KEY)' : 'Admin-saved'} key on the server.`,
+      });
+      return;
+    }
+
+    res.status(200).json({
+      ok: true,
+      configured: true,
+      matched: true,
+      source,
+      verifyEndpoint: `${baseUrl}/wp-json/soro/v1/verify`,
+      publishEndpoint: `${baseUrl}/wp-json/soro/v1/publish`,
+      version: SORO_CONNECTOR_VERSION,
+      message: `Soro connector (${SORO_CONNECTOR_VERSION}) is active via ${source === 'env' ? 'Environment Secrets' : 'Admin Config'} and ready for Soro webhooks.`,
     });
   });
 
@@ -473,7 +687,7 @@ export function registerJournalAndSoroRoutes(
     }
   });
 
-  app.delete('/api/admin/journal/posts/:id', requireAdminAuth, (req: Request, res: Response) => {
+  app.delete('/api/admin/journal/posts/:id', requireAdminAuth, async (req: Request, res: Response) => {
     const targetId = typeof req.params.id === 'string' ? req.params.id.trim() : '';
     if (!targetId) {
       res.status(400).json({ ok: false, error: 'Article ID is required.' });
@@ -488,6 +702,9 @@ export function registerJournalAndSoroRoutes(
     }
 
     writeJournalStore({ lastSyncedAt: store.lastSyncedAt, posts: nextPosts });
+    if (isSqlConfigured()) {
+      await deleteJournalPostDb(targetId).catch(() => {});
+    }
     res.status(200).json({ ok: true, total: nextPosts.length });
   });
 

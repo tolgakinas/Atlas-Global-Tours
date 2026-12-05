@@ -15,6 +15,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import type { JournalPostSummary } from '../utils/journalPosts';
+import { getActiveBearerToken } from '../utils/adminSession';
 
 interface AdminSoroJournalPanelProps {
   onBanner: (msg: string) => void;
@@ -29,6 +30,8 @@ interface AuthStatus {
 
 interface JournalAdminStatus {
   soroConfigured: boolean;
+  soroSource?: 'env' | 'admin' | null;
+  soroKeyMasked?: string | null;
   siteUrl: string;
   verifyEndpoint: string;
   publishEndpoint: string;
@@ -60,11 +63,18 @@ export const AdminSoroJournalPanel: React.FC<AdminSoroJournalPanelProps> = ({
   const [copiedField, setCopiedField] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [soroKeyInput, setSoroKeyInput] = useState('');
+  const [savingSoroKey, setSavingSoroKey] = useState(false);
+  const [testingSoroKey, setTestingSoroKey] = useState(false);
+  const [soroTestResult, setSoroTestResult] = useState<{ ok: boolean; message: string } | null>(null);
 
   const fetchAuthStatus = useCallback(async () => {
     setAuthLoading(true);
     try {
-      const res = await fetch('/api/admin/auth/status');
+      const [activeToken, res] = await Promise.all([
+        getActiveBearerToken(),
+        fetch('/api/admin/auth/status'),
+      ]);
       const data = await res.json();
       if (res.ok && data.ok) {
         setAuthStatus({
@@ -72,6 +82,9 @@ export const AdminSoroJournalPanel: React.FC<AdminSoroJournalPanelProps> = ({
           claimed: Boolean(data.claimed),
           needsFirstRunSetup: Boolean(data.needsFirstRunSetup),
         });
+      }
+      if (activeToken) {
+        setAdminToken(activeToken);
       }
     } catch {
       setAuthError('Unable to reach server authentication endpoint.');
@@ -81,7 +94,7 @@ export const AdminSoroJournalPanel: React.FC<AdminSoroJournalPanelProps> = ({
   }, []);
 
   useEffect(() => {
-    fetchAuthStatus();
+    void fetchAuthStatus();
   }, [fetchAuthStatus]);
 
   const fetchJournalStatus = useCallback(async (token: string) => {
@@ -188,6 +201,110 @@ export const AdminSoroJournalPanel: React.FC<AdminSoroJournalPanelProps> = ({
       setErrorMsg('Unable to sync articles from WordPress right now.');
     } finally {
       setSyncing(false);
+    }
+  };
+
+  const handleSaveSoroKey = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!adminToken || savingSoroKey) return;
+    const clean = soroKeyInput.trim();
+    if (clean.length < 16) {
+      setErrorMsg('Please enter a valid Soro API key (at least 16 characters).');
+      return;
+    }
+
+    setSavingSoroKey(true);
+    setErrorMsg(null);
+    setSoroTestResult(null);
+    try {
+      const res = await fetch('/api/admin/journal/soro-key', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${adminToken}`,
+        },
+        body: JSON.stringify({ apiKey: clean }),
+      });
+      if (res.status === 401) {
+        setAdminToken(null);
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        setErrorMsg(data.error || 'Could not save Soro API key.');
+        return;
+      }
+      setSoroKeyInput('');
+      onBanner(
+        data.overriddenByEnv
+          ? 'Note: SORO_API_KEY in Secrets currently overrides Admin-saved keys.'
+          : 'Soro API key saved and activated on the server!'
+      );
+      await fetchJournalStatus(adminToken);
+    } catch {
+      setErrorMsg('Network error saving Soro API key.');
+    } finally {
+      setSavingSoroKey(false);
+    }
+  };
+
+  const handleClearSoroKey = async () => {
+    if (!adminToken) return;
+    setSavingSoroKey(true);
+    setErrorMsg(null);
+    setSoroTestResult(null);
+    try {
+      const res = await fetch('/api/admin/journal/soro-key', {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${adminToken}` },
+      });
+      if (res.status === 401) {
+        setAdminToken(null);
+        return;
+      }
+      if (res.ok) {
+        onBanner('Removed Admin-saved Soro API key.');
+        await fetchJournalStatus(adminToken);
+      }
+    } catch {
+      setErrorMsg('Unable to clear Soro API key.');
+    } finally {
+      setSavingSoroKey(false);
+    }
+  };
+
+  const handleTestSoroConnection = async () => {
+    if (!adminToken || testingSoroKey) return;
+    setTestingSoroKey(true);
+    setErrorMsg(null);
+    setSoroTestResult(null);
+    try {
+      const res = await fetch('/api/admin/journal/soro-test', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${adminToken}`,
+        },
+        body: JSON.stringify({
+          apiKey: soroKeyInput.trim() || undefined,
+        }),
+      });
+      if (res.status === 401) {
+        setAdminToken(null);
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      setSoroTestResult({
+        ok: Boolean(data.ok),
+        message: data.message || 'Unable to verify Soro connector.',
+      });
+    } catch {
+      setSoroTestResult({
+        ok: false,
+        message: 'Network error testing Soro connector.',
+      });
+    } finally {
+      setTestingSoroKey(false);
     }
   };
 
@@ -373,21 +490,28 @@ export const AdminSoroJournalPanel: React.FC<AdminSoroJournalPanelProps> = ({
             {status?.soroConfigured ? (
               <>
                 <CheckCircle2 className="size-4 text-emerald-600 shrink-0" />
-                <span className="text-emerald-700 dark:text-emerald-400">Active (Secrets)</span>
+                <span className="text-emerald-700 dark:text-emerald-400">
+                  Active ({status.soroSource === 'env' ? 'Secrets' : 'Admin Config'})
+                </span>
               </>
             ) : (
               <>
                 <AlertCircle className="size-4 text-amber-600 shrink-0" />
-                <span className="text-amber-700 dark:text-amber-400">Add SORO_API_KEY</span>
+                <span className="text-amber-700 dark:text-amber-400">Configure Below</span>
               </>
             )}
           </div>
+          {status?.soroKeyMasked && (
+            <span className="mt-0.5 block font-mono text-[0.65rem] text-muted-foreground truncate">
+              {status.soroKeyMasked}
+            </span>
+          )}
         </div>
       </div>
 
       {/* Soro Connection Endpoints Box */}
       {status && (
-        <div className="rounded-lg border border-border bg-paper/60 p-4 space-y-2.5 text-xs">
+        <div className="rounded-lg border border-border bg-paper/60 p-4 space-y-3 text-xs">
           <div className="flex items-center justify-between gap-2">
             <span className="font-bold text-foreground flex items-center gap-1.5">
               <Globe className="size-3.5 text-primary" />
@@ -448,10 +572,72 @@ export const AdminSoroJournalPanel: React.FC<AdminSoroJournalPanelProps> = ({
             </div>
           </div>
 
-          {!status.soroConfigured && (
-            <p className="text-[0.72rem] text-amber-800 dark:text-amber-300">
-              To receive future posts directly from Soro, add <span className="font-mono font-bold">SORO_API_KEY</span> in <strong>Settings → Secrets</strong> with your Soro connector key, then point Soro to this app&apos;s domain.
+          <form onSubmit={handleSaveSoroKey} className="pt-2 border-t border-border/70 space-y-2">
+            <label className="block text-[0.68rem] font-bold uppercase tracking-wider text-muted-foreground">
+              {status.soroConfigured
+                ? 'Update or Test Soro Connector API Key'
+                : 'Activate Soro Connector API Key'}
+            </label>
+            <div className="flex flex-col sm:flex-row gap-2">
+              <input
+                type="password"
+                value={soroKeyInput}
+                onChange={(e) => setSoroKeyInput(e.target.value)}
+                placeholder={
+                  status.soroConfigured
+                    ? 'Paste a Soro key to rotate or verify...'
+                    : 'Paste your soro_... API key'
+                }
+                className="flex-1 rounded-md border border-input bg-background px-3 py-2 text-xs font-mono text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+              />
+              <button
+                type="submit"
+                disabled={savingSoroKey || !soroKeyInput.trim()}
+                className="inline-flex items-center justify-center gap-1.5 rounded-md bg-primary px-3.5 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 disabled:opacity-45 cursor-pointer shrink-0"
+              >
+                {savingSoroKey ? <Loader2 className="size-3.5 animate-spin" /> : <KeyRound className="size-3.5" />}
+                <span>Save Soro Key</span>
+              </button>
+              <button
+                type="button"
+                disabled={testingSoroKey}
+                onClick={handleTestSoroConnection}
+                className="inline-flex items-center justify-center gap-1.5 rounded-md border border-input bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted disabled:opacity-45 cursor-pointer shrink-0"
+              >
+                {testingSoroKey ? <Loader2 className="size-3.5 animate-spin" /> : <CheckCircle2 className="size-3.5" />}
+                <span>Test Verify</span>
+              </button>
+              {status.soroSource === 'admin' && (
+                <button
+                  type="button"
+                  disabled={savingSoroKey}
+                  onClick={handleClearSoroKey}
+                  className="inline-flex items-center justify-center rounded-md border border-destructive/30 px-3 py-2 text-xs font-semibold text-destructive hover:bg-destructive/10 disabled:opacity-45 cursor-pointer shrink-0"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+            <p className="text-[0.68rem] text-muted-foreground">
+              Keys saved here are hashed server-side before storage. For permanent persistence across clean deployments, you can also set <span className="font-mono font-semibold text-foreground">SORO_API_KEY</span> in <strong>Settings → Secrets</strong>.
             </p>
+          </form>
+
+          {soroTestResult && (
+            <div
+              className={`rounded-md border px-3 py-2 text-xs flex items-center gap-2 ${
+                soroTestResult.ok
+                  ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300'
+                  : 'border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300'
+              }`}
+            >
+              {soroTestResult.ok ? (
+                <CheckCircle2 className="size-4 shrink-0" />
+              ) : (
+                <AlertCircle className="size-4 shrink-0" />
+              )}
+              <span>{soroTestResult.message}</span>
+            </div>
           )}
         </div>
       )}

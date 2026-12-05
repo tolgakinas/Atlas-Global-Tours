@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import {
   Shield,
   Layers,
@@ -40,6 +40,11 @@ import {
   Star,
   Bed,
   Tag,
+  LayoutDashboard,
+  Lock,
+  Menu,
+  UserCog,
+  Download,
 } from 'lucide-react';
 import { Tour, DestinationRegion, TourDay } from '../data/toursData';
 import { Post } from '../data/postsData';
@@ -55,12 +60,46 @@ import { AdvisorClientVoucher } from '../components/AdvisorClientVoucher';
 import { StarRating } from '../components/StarRating';
 import { AdminPromoCodesTab } from '../components/AdminPromoCodesTab';
 import { AdminSoroJournalPanel } from '../components/AdminSoroJournalPanel';
+import { AdminMediaLibraryCard } from '../components/AdminMediaLibraryCard';
+import { AdminTeamRolesCard } from '../components/AdminTeamRolesCard';
+import { AdminCockpitGate, type VerifiedAdminSession } from '../components/AdminCockpitGate';
+import { clearAdminSessionToken } from '../utils/adminSession';
 import { resolveTourCode } from '../utils/bookingReference';
+import { printBookingManifest, downloadBookingManifest } from '../utils/manifestPrint';
 
 interface AdminPageProps {
   onSelectTour: (slug: string) => void;
   onNavigate: (path: string) => void;
 }
+
+type AdminSectionId =
+  | 'overview'
+  | 'tours'
+  | 'destinations'
+  | 'media'
+  | 'site_content'
+  | 'blog'
+  | 'promo_codes'
+  | 'advisor_bookings'
+  | 'reviews'
+  | 'team_access'
+  | 'settings';
+
+const SECTION_TITLES: Record<AdminSectionId, string> = {
+  overview: 'Master Overview',
+  tours: 'Tours & Itineraries',
+  destinations: 'Destinations & Continents',
+  media: 'Media & Image Library',
+  site_content: 'Homepage & Brand Content',
+  blog: 'Journal & Soro Dispatches',
+  promo_codes: 'Promo Codes',
+  advisor_bookings: 'Advisors & Finance',
+  reviews: 'Traveler Reviews',
+  team_access: 'Team & Access Control',
+  settings: 'System & Email',
+};
+
+const IDLE_LOCK_MS = 30 * 60 * 1000; // 30 minutes inactivity lock
 
 export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }) => {
   const {
@@ -85,15 +124,68 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
   const { formatPrice } = useCurrency();
   const {
     bookings,
+    inquiries,
     registeredAdvisors,
     notifyFinanceForBooking,
     advisorRegister,
+    refreshFromDatabase,
+    logout,
   } = useAuth();
 
   const { reviews, deleteReview, addHostReply } = useReviews();
 
-  // Admin Sub-tabs
-  const [activeTab, setActiveTab] = useState<'tours' | 'destinations' | 'promo_codes' | 'advisor_bookings' | 'reviews' | 'site_content' | 'blog' | 'settings'>('tours');
+  // High-Security Separate Master Cockpit Session State
+  const [cockpitSession, setCockpitSession] = useState<VerifiedAdminSession | null>(null);
+  const [lockedNotice, setLockedNotice] = useState<string | null>(null);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+
+  // Admin Workspace Section
+  const [activeTab, setActiveTab] = useState<AdminSectionId>('overview');
+
+  const handleCockpitAuthorized = useCallback(
+    (session: VerifiedAdminSession) => {
+      setLockedNotice(null);
+      setCockpitSession(session);
+      void refreshFromDatabase();
+    },
+    [refreshFromDatabase]
+  );
+
+  const handleLockCockpit = useCallback(
+    async (reason?: string) => {
+      const currentMethod = cockpitSession?.method;
+      await clearAdminSessionToken();
+      if (currentMethod === 'google') {
+        await logout();
+      }
+      setCockpitSession(null);
+      setMobileNavOpen(false);
+      setLockedNotice(reason || 'Master Cockpit locked. Sign in again to resume.');
+    },
+    [cockpitSession?.method, logout]
+  );
+
+  // Auto-lock Master Cockpit after 30 minutes of inactivity
+  useEffect(() => {
+    if (!cockpitSession) return;
+    let timerId = window.setTimeout(() => {
+      void handleLockCockpit('Session automatically locked after 30 minutes of inactivity.');
+    }, IDLE_LOCK_MS);
+
+    const resetIdleTimer = () => {
+      window.clearTimeout(timerId);
+      timerId = window.setTimeout(() => {
+        void handleLockCockpit('Session automatically locked after 30 minutes of inactivity.');
+      }, IDLE_LOCK_MS);
+    };
+
+    const events: Array<keyof WindowEventMap> = ['pointerdown', 'keydown', 'scroll'];
+    events.forEach((evt) => window.addEventListener(evt, resetIdleTimer, { passive: true }));
+    return () => {
+      window.clearTimeout(timerId);
+      events.forEach((evt) => window.removeEventListener(evt, resetIdleTimer));
+    };
+  }, [cockpitSession, handleLockCockpit]);
 
   // Reviews State
   const [reviewSearch, setReviewSearch] = useState('');
@@ -110,6 +202,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
   const [financeModalBooking, setFinanceModalBooking] = useState<Booking | null>(null);
   const [financeNotes, setFinanceNotes] = useState('');
   const [manifestModalBooking, setManifestModalBooking] = useState<Booking | null>(null);
+  const [adminManifestFeedback, setAdminManifestFeedback] = useState<string | null>(null);
+  const [adminPrintingManifest, setAdminPrintingManifest] = useState(false);
   const [voucherModalBooking, setVoucherModalBooking] = useState<Booking | null>(null);
   const [showAddAdvisorModal, setShowAddAdvisorModal] = useState(false);
 
@@ -395,163 +489,513 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
     setIsNewTourModal(true);
   };
 
-  return (
-    <div className="min-h-screen py-10 lg:py-14 bg-background">
-      <div className="container-page">
-        {/* Banner Alert */}
-        {saveBanner && (
-          <div className="mb-6 rounded-xl border border-success-border bg-success-soft p-4 text-xs font-semibold text-success flex items-center justify-between shadow-xs">
-            <span className="flex items-center gap-2">
-              <CheckCircle className="size-4 shrink-0" />
-              {saveBanner}
+  // Executive Overview Metrics
+  const overviewStats = useMemo(() => {
+    const activeBookings = bookings.filter((b) => b.status !== 'cancelled');
+    const grossRevenueCents = activeBookings.reduce((sum, b) => sum + (b.totalPriceCents || 0), 0);
+    const publishedTours = tours.filter((t) => t.is_published).length;
+    const openInquiries = inquiries.filter(
+      (i) => i.status === 'new' || i.status === 'contacted' || i.status === 'quoted'
+    ).length;
+    return {
+      totalBookings: activeBookings.length,
+      grossRevenueCents,
+      publishedTours,
+      openInquiries,
+    };
+  }, [bookings, tours, inquiries]);
+
+  // Separate High-Security Gate: never render admin workspace until server-verified
+  if (!cockpitSession) {
+    return (
+      <AdminCockpitGate
+        onAuthorized={handleCockpitAuthorized}
+        onNavigate={onNavigate}
+        lockedNotice={lockedNotice}
+      />
+    );
+  }
+
+  const navGroups: Array<{
+    label: string;
+    items: Array<{
+      id: AdminSectionId;
+      label: string;
+      icon: React.ReactNode;
+      count?: number;
+    }>;
+  }> = [
+    {
+      label: 'Command',
+      items: [
+        { id: 'overview', label: 'Master Overview', icon: <LayoutDashboard className="size-4" /> },
+      ],
+    },
+    {
+      label: 'Catalog & Media',
+      items: [
+        { id: 'tours', label: 'Tours & Trips', icon: <Layers className="size-4" />, count: tours.length },
+        { id: 'destinations', label: 'Destinations', icon: <Globe className="size-4" />, count: destinationRegions.length },
+        { id: 'media', label: 'Media Library', icon: <ImageIcon className="size-4" /> },
+        { id: 'site_content', label: 'Site Content', icon: <Sparkles className="size-4" /> },
+        { id: 'blog', label: 'Journal & Soro', icon: <FileText className="size-4" />, count: posts.length },
+      ],
+    },
+    {
+      label: 'Commercial & Guests',
+      items: [
+        { id: 'promo_codes', label: 'Promo Codes', icon: <Tag className="size-4" /> },
+        {
+          id: 'advisor_bookings',
+          label: 'Advisors & Finance',
+          icon: <Briefcase className="size-4" />,
+          count: advisorStats.pendingFinanceCount > 0 ? advisorStats.pendingFinanceCount : advisorBookings.length,
+        },
+        { id: 'reviews', label: 'Traveler Reviews', icon: <Star className="size-4" />, count: reviews.length },
+      ],
+    },
+    {
+      label: 'Governance',
+      items: [
+        { id: 'team_access', label: 'Team & Access', icon: <UserCog className="size-4" /> },
+        { id: 'settings', label: 'System & Email', icon: <Settings className="size-4" /> },
+      ],
+    },
+  ];
+
+  const selectSection = (id: AdminSectionId) => {
+    setActiveTab(id);
+    setMobileNavOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const renderSidebarContent = () => (
+    <div className="flex h-full flex-col justify-between bg-slate-950 text-slate-200">
+      <div>
+        {/* Cockpit Brand Header */}
+        <div className="flex h-16 items-center justify-between px-5 border-b border-slate-800/80">
+          <button
+            type="button"
+            onClick={() => selectSection('overview')}
+            className="flex items-center gap-2.5 text-left cursor-pointer"
+          >
+            <img
+              src="/atlas-logo.png"
+              alt="Atlas Global Tours"
+              className="h-6 w-auto object-contain brightness-0 invert"
+            />
+            <span className="text-xs font-semibold tracking-wider text-slate-300 whitespace-nowrap">
+              Master Cockpit
             </span>
-            <button onClick={() => setSaveBanner('')} className="cursor-pointer">
-              <X className="size-4" />
-            </button>
-          </div>
-        )}
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileNavOpen(false)}
+            className="lg:hidden rounded-md p-1 text-slate-400 hover:text-white cursor-pointer"
+            aria-label="Close navigation"
+          >
+            <X className="size-4" />
+          </button>
+        </div>
 
-        {/* Admin Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-border pb-6">
-          <div>
-            <div className="flex items-center gap-2 text-primary">
-              <Shield className="size-5" />
-              <span className="eyebrow">Content Management Suite</span>
+        {/* Grouped Navigation */}
+        <nav className="p-4 space-y-6 overflow-y-auto">
+          {navGroups.map((group) => (
+            <div key={group.label}>
+              <p className="px-3 mb-2 text-[0.68rem] font-semibold tracking-wider text-slate-500 uppercase">
+                {group.label}
+              </p>
+              <div className="space-y-0.5">
+                {group.items.map((item) => {
+                  const isActive = activeTab === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => selectSection(item.id)}
+                      className={`w-full flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                        isActive
+                          ? 'bg-slate-800 text-white font-semibold'
+                          : 'text-slate-400 hover:bg-slate-900 hover:text-slate-100'
+                      }`}
+                    >
+                      <span className="flex items-center gap-2.5 truncate">
+                        {item.icon}
+                        <span className="truncate">{item.label}</span>
+                      </span>
+                      {typeof item.count === 'number' && (
+                        <span className="text-[0.68rem] font-mono tabular-nums text-slate-500">
+                          {item.count}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+                {group.label === 'Command' && (
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/operations')}
+                    className="w-full flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-900 hover:text-slate-100 transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    <span className="flex items-center gap-2.5 truncate">
+                      <Calendar className="size-4" />
+                      <span className="truncate">Operations Desk</span>
+                    </span>
+                    <ExternalLink className="size-3 text-slate-600" />
+                  </button>
+                )}
+              </div>
             </div>
-            <h1 className="mt-1 font-display text-3xl font-bold text-foreground">
-              Atlas Website Master Admin
-            </h1>
-            <p className="mt-1 text-xs text-muted-foreground">
-              Edit all tours, itineraries, destinations, homepage banners, journal dispatches, and global website content in real time.
-            </p>
-          </div>
+          ))}
+        </nav>
+      </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <button
-              onClick={() => onNavigate('/operations')}
-              className="rounded-md border border-primary/30 bg-primary/10 px-3.5 py-2 text-xs font-semibold text-primary hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer flex items-center gap-1.5"
-            >
-              <Calendar className="size-3.5" />
-              Operations Dashboard
-            </button>
-            <button
-              onClick={() => onNavigate('/')}
-              className="rounded-md bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer"
-            >
-              View Live Website
-            </button>
-          </div>
+      {/* Operator Session Footer */}
+      <div className="border-t border-slate-800/80 p-4 space-y-3">
+        <div className="px-2">
+          <p className="text-xs font-semibold text-white truncate">{cockpitSession.displayName}</p>
+          <p className="text-[0.7rem] text-slate-400 truncate">
+            {cockpitSession.email || 'Master Passcode Session'} ·{' '}
+            <span className="capitalize">{cockpitSession.role}</span>
+          </p>
         </div>
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={() => onNavigate('/')}
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+          >
+            <ExternalLink className="size-3.5" />
+            <span>Live Site</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => void handleLockCockpit()}
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-2 text-xs font-medium text-amber-400 hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap"
+          >
+            <Lock className="size-3.5" />
+            <span>Lock</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
 
-        {/* Admin Top Navigation */}
-        <div className="mt-8 flex border-b border-border overflow-x-auto scrollbar-none">
-          <button
-            onClick={() => setActiveTab('tours')}
-            className={`flex items-center gap-2 border-b-2 px-5 py-3 text-xs font-bold uppercase tracking-wider cursor-pointer whitespace-nowrap transition-colors ${
-              activeTab === 'tours'
-                ? 'border-primary text-primary'
-                : 'border-transparent text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            <Layers className="size-4" />
-            Tours & Trips ({tours.length})
-          </button>
-          <button
-            onClick={() => setActiveTab('destinations')}
-            className={`flex items-center gap-2 border-b-2 px-5 py-3 text-xs font-bold uppercase tracking-wider cursor-pointer whitespace-nowrap transition-colors ${
-              activeTab === 'destinations'
-                ? 'border-primary text-primary'
-                : 'border-transparent text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            <Globe className="size-4" />
-            Destinations & Continents ({destinationRegions.length})
-          </button>
-          <button
-            onClick={() => setActiveTab('promo_codes')}
-            className={`flex items-center gap-2 border-b-2 px-5 py-3 text-xs font-bold uppercase tracking-wider cursor-pointer whitespace-nowrap transition-colors ${
-              activeTab === 'promo_codes'
-                ? 'border-primary text-primary'
-                : 'border-transparent text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            <Tag className="size-4" />
-            Promo Codes
-          </button>
-          <button
-            onClick={() => setActiveTab('advisor_bookings')}
-            className={`flex items-center gap-2 border-b-2 px-5 py-3 text-xs font-bold uppercase tracking-wider cursor-pointer whitespace-nowrap transition-colors ${
-              activeTab === 'advisor_bookings'
-                ? 'border-primary text-primary'
-                : 'border-transparent text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            <Briefcase className="size-4" />
-            <span>Consultant Bookings & Finance ({advisorBookings.length})</span>
-            {advisorStats.pendingFinanceCount > 0 && (
-              <span className="rounded-full bg-amber-500 text-white px-1.5 py-0.2 text-[0.6rem] font-bold">
-                {advisorStats.pendingFinanceCount} pending
+  return (
+    <div className="flex min-h-screen bg-slate-50 dark:bg-slate-950 text-foreground">
+      {/* Desktop Fixed Sidebar */}
+      <aside className="hidden lg:block w-64 shrink-0 border-r border-slate-800 sticky top-0 h-screen">
+        {renderSidebarContent()}
+      </aside>
+
+      {/* Mobile Sidebar Drawer */}
+      {mobileNavOpen && (
+        <div className="fixed inset-0 z-50 flex lg:hidden">
+          <div
+            className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"
+            onClick={() => setMobileNavOpen(false)}
+          />
+          <aside className="relative z-10 w-68 max-w-[82vw] h-full border-r border-slate-800">
+            {renderSidebarContent()}
+          </aside>
+        </div>
+      )}
+
+      {/* Main Master Cockpit Viewport */}
+      <div className="flex-1 min-w-0 flex flex-col">
+        {/* Top Contextual Breadcrumb Bar */}
+        <header className="sticky top-0 z-30 h-16 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm px-5 sm:px-8 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => setMobileNavOpen(true)}
+              aria-label="Open cockpit menu"
+              className="lg:hidden inline-flex size-9 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer shrink-0"
+            >
+              <Menu className="size-4" />
+            </button>
+            <div className="flex items-center gap-2 text-xs sm:text-sm truncate">
+              <span className="text-slate-400 dark:text-slate-500 hidden sm:inline">
+                Master Cockpit
               </span>
+              <span className="text-slate-300 dark:text-slate-700 hidden sm:inline">/</span>
+              <span className="font-semibold text-slate-900 dark:text-white truncate">
+                {SECTION_TITLES[activeTab]}
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2.5 shrink-0">
+            {(activeTab === 'overview' || activeTab === 'tours') && (
+              <button
+                type="button"
+                onClick={startNewTour}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 dark:bg-white px-3.5 py-2 text-xs font-semibold text-white dark:text-slate-900 hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <Plus className="size-3.5" />
+                <span>New Tour</span>
+              </button>
             )}
-          </button>
-          <button
-            onClick={() => setActiveTab('reviews')}
-            className={`flex items-center gap-2 border-b-2 px-5 py-3 text-xs font-bold uppercase tracking-wider cursor-pointer whitespace-nowrap transition-colors ${
-              activeTab === 'reviews'
-                ? 'border-primary text-primary'
-                : 'border-transparent text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            <Star className="size-4 fill-amber-400 text-amber-400" />
-            <span>Traveler Reviews ({reviews.length})</span>
-          </button>
-          <button
-            onClick={() => setActiveTab('site_content')}
-            className={`flex items-center gap-2 border-b-2 px-5 py-3 text-xs font-bold uppercase tracking-wider cursor-pointer whitespace-nowrap transition-colors ${
-              activeTab === 'site_content'
-                ? 'border-primary text-primary'
-                : 'border-transparent text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            <Sparkles className="size-4" />
-            Homepage & Brand Content
-          </button>
-          <button
-            onClick={() => setActiveTab('blog')}
-            className={`flex items-center gap-2 border-b-2 px-5 py-3 text-xs font-bold uppercase tracking-wider cursor-pointer whitespace-nowrap transition-colors ${
-              activeTab === 'blog'
-                ? 'border-primary text-primary'
-                : 'border-transparent text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            <FileText className="size-4" />
-            Journal & Dispatches ({posts.length})
-          </button>
-          <button
-            onClick={() => setActiveTab('settings')}
-            className={`flex items-center gap-2 border-b-2 px-5 py-3 text-xs font-bold uppercase tracking-wider cursor-pointer whitespace-nowrap transition-colors ${
-              activeTab === 'settings'
-                ? 'border-primary text-primary'
-                : 'border-transparent text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            <Settings className="size-4" />
-            System & Reset
-          </button>
-        </div>
+            <button
+              type="button"
+              onClick={() => void handleLockCockpit()}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              <Lock className="size-3.5" />
+              <span className="hidden sm:inline">Lock Cockpit</span>
+            </button>
+          </div>
+        </header>
 
-        {/* ============================================================== */}
-        {/* TAB: PROMO CODES MANAGEMENT & GENERATOR                        */}
-        {/* ============================================================== */}
-        {activeTab === 'promo_codes' && (
-          <AdminPromoCodesTab onBanner={triggerBanner} />
-        )}
+        {/* Main Content Workspace */}
+        <main className="flex-1 p-5 sm:p-8 max-w-[1360px] w-full mx-auto">
+          {/* Save Banner Alert */}
+          {saveBanner && (
+            <div className="mb-6 rounded-lg border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50 dark:bg-emerald-950/40 px-4 py-3 text-xs font-medium text-emerald-800 dark:text-emerald-200 flex items-center justify-between">
+              <span className="flex items-center gap-2">
+                <CheckCircle className="size-4 shrink-0" />
+                {saveBanner}
+              </span>
+              <button
+                type="button"
+                onClick={() => setSaveBanner('')}
+                className="cursor-pointer p-0.5 hover:opacity-75"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+          )}
 
-        {/* ============================================================== */}
-        {/* TAB 1: TOURS & TRIPS CMS                                      */}
-        {/* ============================================================== */}
-        {activeTab === 'tours' && (
-          <div className="mt-6 space-y-6">
+          {/* ============================================================== */}
+          {/* TAB: MASTER OVERVIEW                                           */}
+          {/* ============================================================== */}
+          {activeTab === 'overview' && (
+            <div className="space-y-8">
+              <div>
+                <h1 className="font-display text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-white">
+                  Executive Overview
+                </h1>
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                  Live snapshot across reservations, published tours, partner commissions, and team
+                  operations.
+                </p>
+              </div>
+
+              {/* 4-Column KPI Strip (Clean hairline-separated grid, tabular numerals) */}
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                    Active Reservations
+                  </p>
+                  <p className="mt-2 font-mono text-2xl font-semibold tabular-nums text-slate-900 dark:text-white">
+                    {overviewStats.totalBookings}
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                    {advisorBookings.length} advisor bookings
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                    Gross Booking Volume
+                  </p>
+                  <p className="mt-2 font-mono text-2xl font-semibold tabular-nums text-slate-900 dark:text-white">
+                    {formatPrice(overviewStats.grossRevenueCents)}
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                    {advisorStats.pendingFinanceCount} finance payouts pending
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                    Published Catalog
+                  </p>
+                  <p className="mt-2 font-mono text-2xl font-semibold tabular-nums text-slate-900 dark:text-white">
+                    {overviewStats.publishedTours} / {tours.length}
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                    {destinationRegions.length} regions · {posts.length} journal articles
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                    Guest Rating &amp; Inquiries
+                  </p>
+                  <p className="mt-2 font-mono text-2xl font-semibold tabular-nums text-slate-900 dark:text-white">
+                    {reviewStats.avg.toFixed(1)} / 5.0
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                    {reviews.length} reviews · {overviewStats.openInquiries} open inquiries
+                  </p>
+                </div>
+              </div>
+
+              {/* Direct Workspace Shortcuts */}
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <button
+                  type="button"
+                  onClick={() => selectSection('media')}
+                  className="text-left rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-slate-400 dark:hover:border-slate-600 transition-colors cursor-pointer"
+                >
+                  <div className="flex items-center justify-between">
+                    <ImageIcon className="size-4 text-slate-600 dark:text-slate-300" />
+                    <ArrowRight className="size-3.5 text-slate-400" />
+                  </div>
+                  <p className="mt-3 text-sm font-semibold text-slate-900 dark:text-white">
+                    Media &amp; Image Library
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                    Upload photos, save CDN links, and copy permanent URLs.
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => selectSection('team_access')}
+                  className="text-left rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-slate-400 dark:hover:border-slate-600 transition-colors cursor-pointer"
+                >
+                  <div className="flex items-center justify-between">
+                    <UserCog className="size-4 text-slate-600 dark:text-slate-300" />
+                    <ArrowRight className="size-3.5 text-slate-400" />
+                  </div>
+                  <p className="mt-3 text-sm font-semibold text-slate-900 dark:text-white">
+                    Team &amp; Role Access
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                    Grant Admin, Operations, or Advisor roles to Google accounts.
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => selectSection('promo_codes')}
+                  className="text-left rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-slate-400 dark:hover:border-slate-600 transition-colors cursor-pointer"
+                >
+                  <div className="flex items-center justify-between">
+                    <Tag className="size-4 text-slate-600 dark:text-slate-300" />
+                    <ArrowRight className="size-3.5 text-slate-400" />
+                  </div>
+                  <p className="mt-3 text-sm font-semibold text-slate-900 dark:text-white">
+                    Promo Campaigns
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                    Create percentage or fixed discount codes and track redemptions.
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/operations')}
+                  className="text-left rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-slate-400 dark:hover:border-slate-600 transition-colors cursor-pointer"
+                >
+                  <div className="flex items-center justify-between">
+                    <Calendar className="size-4 text-slate-600 dark:text-slate-300" />
+                    <ArrowRight className="size-3.5 text-slate-400" />
+                  </div>
+                  <p className="mt-3 text-sm font-semibold text-slate-900 dark:text-white">
+                    Operations Desk
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                    Manage departure dates, manifests, guides, and guest inquiries.
+                  </p>
+                </button>
+              </div>
+
+              {/* Recent Reservations Table */}
+              <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+                <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+                  <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+                    Recent Reservations
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/operations')}
+                    className="text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                  >
+                    Open full manifest
+                  </button>
+                </div>
+
+                {bookings.length === 0 ? (
+                  <div className="px-5 py-10 text-center text-xs text-slate-500 dark:text-slate-400">
+                    No reservations recorded yet.
+                  </div>
+                ) : (
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-xs">
+                      <thead className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 text-slate-500 dark:text-slate-400">
+                        <tr>
+                          <th className="px-5 py-3 font-semibold">Reference</th>
+                          <th className="px-5 py-3 font-semibold">Lead Traveler</th>
+                          <th className="px-5 py-3 font-semibold">Journey</th>
+                          <th className="px-5 py-3 font-semibold">Departure</th>
+                          <th className="px-5 py-3 font-semibold">Status</th>
+                          <th className="px-5 py-3 font-semibold text-right">Amount</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                        {bookings.slice(0, 8).map((bk) => (
+                          <tr
+                            key={bk.id}
+                            className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors"
+                          >
+                            <td className="px-5 py-3 font-mono font-semibold text-slate-900 dark:text-white whitespace-nowrap">
+                              {bk.reference}
+                            </td>
+                            <td className="px-5 py-3 text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                              {bk.leadName}
+                            </td>
+                            <td className="px-5 py-3 text-slate-700 dark:text-slate-300 max-w-xs truncate">
+                              {bk.tourTitle}
+                            </td>
+                            <td className="px-5 py-3 font-mono tabular-nums text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                              {bk.departureDate}
+                            </td>
+                            <td className="px-5 py-3 capitalize text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                              {bk.status}
+                            </td>
+                            <td className="px-5 py-3 text-right font-mono tabular-nums font-semibold text-slate-900 dark:text-white whitespace-nowrap">
+                              {formatPrice(bk.totalPriceCents)}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* ============================================================== */}
+          {/* TAB: MEDIA & IMAGE LIBRARY (DEDICATED TOP-LEVEL WORKSPACE)     */}
+          {/* ============================================================== */}
+          {activeTab === 'media' && <AdminMediaLibraryCard onBanner={triggerBanner} />}
+
+          {/* ============================================================== */}
+          {/* TAB: TEAM ACCOUNTS & ROLE ACCESS (DEDICATED TOP-LEVEL VIEW)    */}
+          {/* ============================================================== */}
+          {activeTab === 'team_access' && (
+            <AdminTeamRolesCard
+              onBanner={triggerBanner}
+              currentOperatorUid={cockpitSession.uid}
+            />
+          )}
+
+          {/* ============================================================== */}
+          {/* TAB: PROMO CODES MANAGEMENT & GENERATOR                        */}
+          {/* ============================================================== */}
+          {activeTab === 'promo_codes' && (
+            <AdminPromoCodesTab onBanner={triggerBanner} />
+          )}
+
+          {/* ============================================================== */}
+          {/* TAB 1: TOURS & TRIPS CMS                                      */}
+          {/* ============================================================== */}
+          {activeTab === 'tours' && (
+            <div className="space-y-6">
             {/* Filter & Action Bar */}
             <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between rounded-xl border border-border bg-card p-4 shadow-xs">
               <div className="relative flex-1 max-w-md">
@@ -2539,7 +2983,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
                 Data Persistence & Factory Reset
               </h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                All custom edits made across tours, destinations, day-by-day itineraries, and site texts are saved live to the browser's storage and immediately reflected across the website.
+                All custom edits made across tours, destinations, day-by-day itineraries, images, and site texts are saved securely to your cloud workspace and immediately reflected across the website.
               </p>
               <div className="pt-2">
                 <button
@@ -2554,6 +2998,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
             </div>
           </div>
         )}
+        </main>
       </div>
 
       {/* ============================================================== */}
@@ -3563,12 +4008,73 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
               )}
             </div>
 
-            <div className="mt-6 flex justify-end">
+            {adminManifestFeedback && (
+              <div className="mt-4 rounded-lg border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50 dark:bg-emerald-950/40 px-3.5 py-2.5 text-xs text-emerald-800 dark:text-emerald-200">
+                {adminManifestFeedback}
+              </div>
+            )}
+
+            <div className="mt-6 flex flex-wrap justify-end gap-2 pt-3 border-t border-border">
               <button
-                onClick={() => setManifestModalBooking(null)}
+                type="button"
+                onClick={() => {
+                  setAdminManifestFeedback(null);
+                  setManifestModalBooking(null);
+                }}
                 className="rounded-md bg-muted px-4 py-2 text-xs font-semibold text-foreground hover:bg-muted/80 cursor-pointer"
               >
                 Close Manifest
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const isDay =
+                    tours.find(
+                      (t) =>
+                        t.slug === manifestModalBooking.tourSlug ||
+                        t.id === manifestModalBooking.tourId
+                    )?.tour_type === 'day' ||
+                    manifestModalBooking.tourTitle.toLowerCase().includes('day') ||
+                    manifestModalBooking.tourSlug.includes('day');
+                  const filename = downloadBookingManifest(manifestModalBooking, isDay);
+                  setAdminManifestFeedback(
+                    `Downloaded printable manifest "${filename}". Open it to print or save as PDF.`
+                  );
+                }}
+                className="rounded-md border border-input bg-card px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted cursor-pointer inline-flex items-center gap-1.5"
+              >
+                <Download className="size-3.5" />
+                Download
+              </button>
+              <button
+                type="button"
+                disabled={adminPrintingManifest}
+                onClick={async () => {
+                  setAdminPrintingManifest(true);
+                  setAdminManifestFeedback(null);
+                  try {
+                    const isDay =
+                      tours.find(
+                        (t) =>
+                          t.slug === manifestModalBooking.tourSlug ||
+                          t.id === manifestModalBooking.tourId
+                      )?.tour_type === 'day' ||
+                      manifestModalBooking.tourTitle.toLowerCase().includes('day') ||
+                      manifestModalBooking.tourSlug.includes('day');
+                    const result = await printBookingManifest(manifestModalBooking, isDay);
+                    setAdminManifestFeedback(
+                      result.mode === 'printed'
+                        ? 'Print dialog opened for Client Manifest.'
+                        : `Browser preview blocked direct printing — downloaded printable manifest "${result.filename}". Open it to print or save as PDF.`
+                    );
+                  } finally {
+                    setAdminPrintingManifest(false);
+                  }
+                }}
+                className="rounded-md bg-slate-900 dark:bg-white px-4 py-2 text-xs font-semibold text-white dark:text-slate-900 hover:opacity-90 disabled:opacity-50 cursor-pointer inline-flex items-center gap-1.5"
+              >
+                <Printer className="size-3.5" />
+                {adminPrintingManifest ? 'Preparing...' : 'Print Manifest'}
               </button>
             </div>
           </div>

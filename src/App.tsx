@@ -46,6 +46,23 @@ const AppLayout: React.FC<{
   const { isComparisonModalOpen, closeComparisonModal } = useComparison();
 
   const isBookingFlow = currentPath.includes('/book');
+  const isCockpitRoute =
+    currentPath === '/admin' ||
+    currentPath === '/admin/' ||
+    currentPath === '/admin/login' ||
+    currentPath === '/admin/login/' ||
+    currentPath === '/operations' ||
+    currentPath === '/operations/' ||
+    currentPath === '/operations/login' ||
+    currentPath === '/operations/login/';
+
+  if (isCockpitRoute) {
+    return (
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-foreground">
+        {renderCurrentPage()}
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -224,9 +241,13 @@ export default function App() {
         return <AccountPage onNavigate={navigate} onSelectTour={handleSelectTour} />;
       case '/operations':
       case '/operations/':
+      case '/operations/login':
+      case '/operations/login/':
         return <OperationsPage onNavigate={navigate} onSelectTour={handleSelectTour} />;
       case '/admin':
       case '/admin/':
+      case '/admin/login':
+      case '/admin/login/':
         return <AdminPage onSelectTour={handleSelectTour} onNavigate={navigate} />;
       case '/advisor':
       case '/advisor/':

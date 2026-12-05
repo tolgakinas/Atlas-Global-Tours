@@ -10,6 +10,8 @@ import {
   Send,
 } from 'lucide-react';
 
+import { getActiveBearerToken } from '../utils/adminSession';
+
 interface AdminEmailDiagnosticsCardProps {
   onBanner: (msg: string) => void;
 }
@@ -66,7 +68,10 @@ export const AdminEmailDiagnosticsCard: React.FC<AdminEmailDiagnosticsCardProps>
   const fetchAuthStatus = useCallback(async () => {
     setAuthLoading(true);
     try {
-      const res = await fetch('/api/admin/auth/status');
+      const [activeToken, res] = await Promise.all([
+        getActiveBearerToken(),
+        fetch('/api/admin/auth/status'),
+      ]);
       const data = await res.json();
       if (res.ok && data.ok) {
         setAuthStatus({
@@ -74,6 +79,9 @@ export const AdminEmailDiagnosticsCard: React.FC<AdminEmailDiagnosticsCardProps>
           claimed: Boolean(data.claimed),
           needsFirstRunSetup: Boolean(data.needsFirstRunSetup),
         });
+      }
+      if (activeToken) {
+        setAdminToken(activeToken);
       }
     } catch {
       setAuthError('Unable to reach server authentication endpoint.');
@@ -83,7 +91,7 @@ export const AdminEmailDiagnosticsCard: React.FC<AdminEmailDiagnosticsCardProps>
   }, []);
 
   useEffect(() => {
-    fetchAuthStatus();
+    void fetchAuthStatus();
   }, [fetchAuthStatus]);
 
   const fetchDiagnostics = useCallback(async (token: string) => {

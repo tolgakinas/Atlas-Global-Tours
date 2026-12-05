@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useMemo, useCallback } from 'react';
 import { Review, INITIAL_REVIEWS, generateFallbackReviews, CategoryRatings } from '../data/reviewsData';
+import { apiFetchJson } from '../utils/apiClient';
 
 interface RatingStats {
   averageRating: number;
@@ -59,7 +60,28 @@ export const ReviewsProvider: React.FC<{ children: React.ReactNode }> = ({ child
     return new Set<string>();
   });
 
-  // Persist reviews to localStorage
+  // Hydrate persisted reviews from server database
+  useEffect(() => {
+    let active = true;
+    void apiFetchJson<{ ok?: boolean; reviews?: Review[] }>('/api/db/bootstrap').then((res) => {
+      if (!active || !res.ok || !Array.isArray(res.data.reviews) || res.data.reviews.length === 0) {
+        return;
+      }
+      setReviews((prev) => {
+        const byId = new Map<string, Review>();
+        res.data.reviews!.forEach((r) => byId.set(r.id, r));
+        prev.forEach((r) => {
+          if (!byId.has(r.id)) byId.set(r.id, r);
+        });
+        return Array.from(byId.values());
+      });
+    }).catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Persist reviews to localStorage cache
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(reviews));
@@ -157,8 +179,6 @@ export const ReviewsProvider: React.FC<{ children: React.ReactNode }> = ({ child
       };
 
       setReviews((prev) => {
-        // Check if there are generated fallback reviews for this tour in view;
-        // If user is adding the first custom review, also keep the initial fallback so it doesn't suddenly drop to 1 review unless intended, or prepend cleanly.
         const hasExistingReal = prev.some((r) => r.tourSlug === reviewData.tourSlug);
         if (!hasExistingReal) {
           const fallbacks = generateFallbackReviews(reviewData.tourSlug, 'Atlas Global Tour');
@@ -167,6 +187,7 @@ export const ReviewsProvider: React.FC<{ children: React.ReactNode }> = ({ child
         return [newReview, ...prev];
       });
 
+      void apiFetchJson('/api/db/reviews', { method: 'POST', body: newReview }).catch(() => {});
       return newReview;
     },
     []
@@ -179,20 +200,26 @@ export const ReviewsProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
       if (isAlreadyVoted) {
         next.delete(reviewId);
-        // decrement helpful count
         setReviews((revList) =>
           revList.map((r) =>
             r.id === reviewId ? { ...r, helpfulCount: Math.max(0, r.helpfulCount - 1) } : r
           )
         );
+        void apiFetchJson(`/api/db/reviews/${encodeURIComponent(reviewId)}/helpful`, {
+          method: 'POST',
+          body: { delta: -1 },
+        }).catch(() => {});
       } else {
         next.add(reviewId);
-        // increment helpful count
         setReviews((revList) =>
           revList.map((r) =>
             r.id === reviewId ? { ...r, helpfulCount: r.helpfulCount + 1 } : r
           )
         );
+        void apiFetchJson(`/api/db/reviews/${encodeURIComponent(reviewId)}/helpful`, {
+          method: 'POST',
+          body: { delta: 1 },
+        }).catch(() => {});
       }
 
       return next;
@@ -208,6 +235,7 @@ export const ReviewsProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   const deleteReview = useCallback((reviewId: string) => {
     setReviews((prev) => prev.filter((r) => r.id !== reviewId));
+    void apiFetchJson(`/api/db/reviews/${encodeURIComponent(reviewId)}`, { method: 'DELETE' }).catch(() => {});
   }, []);
 
   const addHostReply = useCallback(
@@ -227,6 +255,10 @@ export const ReviewsProvider: React.FC<{ children: React.ReactNode }> = ({ child
             : r
         )
       );
+      void apiFetchJson(`/api/db/reviews/${encodeURIComponent(reviewId)}/reply`, {
+        method: 'PATCH',
+        body: reply,
+      }).catch(() => {});
     },
     []
   );

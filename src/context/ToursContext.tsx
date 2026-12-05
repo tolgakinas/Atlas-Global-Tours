@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
+import React, { createContext, useContext, useState, useEffect, useMemo, useRef } from 'react';
 import {
   Tour,
   TOURS_DATA,
@@ -9,6 +9,7 @@ import {
   isPastDepartureDate,
 } from '../data/toursData';
 import { Post, POSTS_DATA } from '../data/postsData';
+import { apiFetchJson } from '../utils/apiClient';
 
 export interface SiteContent {
   heroTagline: string;
@@ -421,6 +422,130 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   }, [siteContent]);
 
+  // Hydrate CMS site content and tour overrides/seat counts from cloud database on mount
+  const siteContentSyncTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      const res = await apiFetchJson<{
+        ok: boolean;
+        siteContent?: Partial<SiteContent> | null;
+        tourOverrides?: Array<{
+          tourId: string;
+          deleted?: boolean;
+          dataJson?: Partial<Tour> | null;
+          seatOverridesJson?: Record<string, number> | null;
+        }>;
+      }>('/api/db/bootstrap');
+
+      if (!active || !res.ok || !res.data?.ok) return;
+
+      if (res.data.siteContent && typeof res.data.siteContent === 'object') {
+        setSiteContent((prev) => ({ ...DEFAULT_SITE_CONTENT, ...prev, ...res.data!.siteContent! }));
+      }
+
+      if (Array.isArray(res.data.tourOverrides) && res.data.tourOverrides.length > 0) {
+        const dbOverrides = res.data.tourOverrides;
+        const deletedSet = new Set(dbOverrides.filter((o) => o.deleted).map((o) => o.tourId));
+        const overrideById = new Map(dbOverrides.map((o) => [o.tourId, o]));
+        const baseMap = new Map(TOURS_DATA.map((t) => [t.id, t]));
+        const merged: Tour[] = [];
+
+        // Custom tours saved in DB that are not part of static TOURS_DATA
+        dbOverrides.forEach((ov) => {
+          if (ov.deleted || baseMap.has(ov.tourId)) return;
+          if (ov.dataJson && typeof ov.dataJson === 'object' && ov.dataJson.id && ov.dataJson.title) {
+            const customTour = ov.dataJson as Tour;
+            merged.push({
+              ...customTour,
+              departuresList: filterUpcomingDepartures(customTour.departuresList),
+            });
+          }
+        });
+
+        // Default tours merged with any DB dataJson overrides
+        TOURS_DATA.forEach((defaultTour) => {
+          if (deletedSet.has(defaultTour.id)) return;
+          const ov = overrideById.get(defaultTour.id);
+          const dataOverride =
+            ov?.dataJson && typeof ov.dataJson === 'object' ? (ov.dataJson as Partial<Tour>) : null;
+          if (!dataOverride) {
+            merged.push({
+              ...defaultTour,
+              departuresList: filterUpcomingDepartures(defaultTour.departuresList),
+            });
+          } else {
+            const departuresList =
+              Array.isArray(dataOverride.departuresList) && dataOverride.departuresList.length > 0
+                ? filterUpcomingDepartures(dataOverride.departuresList)
+                : filterUpcomingDepartures(defaultTour.departuresList);
+            merged.push({ ...defaultTour, ...dataOverride, departuresList });
+          }
+        });
+
+        // Apply DB seat overrides
+        const withSeats = merged.map((t) => {
+          const upcoming = filterUpcomingDepartures(t.departuresList);
+          const seatMap = overrideById.get(t.id)?.seatOverridesJson;
+          if (!seatMap || typeof seatMap !== 'object' || upcoming.length === 0) {
+            return { ...t, departuresList: upcoming };
+          }
+          return {
+            ...t,
+            departuresList: upcoming.map((dep) => {
+              const booked = seatMap[dep.id];
+              if (typeof booked !== 'number') return dep;
+              const clamped = Math.min(dep.capacity, Math.max(0, booked));
+              const remaining = Math.max(0, dep.capacity - clamped);
+              return {
+                ...dep,
+                seats_booked: clamped,
+                status: remaining <= 0 ? 'sold_out' : remaining <= 3 ? 'filling_fast' : 'guaranteed',
+              };
+            }),
+          };
+        });
+
+        setTours(withSeats);
+      }
+    })();
+
+    return () => {
+      active = false;
+      if (siteContentSyncTimerRef.current) {
+        window.clearTimeout(siteContentSyncTimerRef.current);
+      }
+    };
+  }, []);
+
+  const syncTourOverrideToDb = (tour: Tour) => {
+    const isDefault = defaultToursById.has(tour.id);
+    const payload = isDefault ? { ...tour, departuresList: [] } : tour;
+    void apiFetchJson('/api/db/cms/tour-override', {
+      method: 'PUT',
+      body: { tourId: tour.id, deleted: false, dataJson: payload },
+    });
+  };
+
+  const syncTourSeatsToDb = (tour: Tour) => {
+    const defaultTour = defaultToursById.get(tour.id);
+    const defaultDepSeats = new Map(
+      (defaultTour?.departuresList || []).map((d) => [d.id, d.seats_booked])
+    );
+    const seatOverridesJson: Record<string, number> = {};
+    (tour.departuresList || []).forEach((dep) => {
+      const defSeats = defaultDepSeats.get(dep.id) ?? 0;
+      if (dep.seats_booked !== defSeats) {
+        seatOverridesJson[dep.id] = dep.seats_booked;
+      }
+    });
+    void apiFetchJson('/api/db/cms/tour-seats', {
+      method: 'POST',
+      body: { tourId: tour.id, seatOverridesJson },
+    });
+  };
+
   // Helper
   const getTourBySlug = (slug: string) => {
     return tours.find((t) => t.slug === slug);
@@ -429,21 +554,36 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   // Tour actions
   const addTour = (newTour: Tour) => {
     setTours((prev) => [newTour, ...prev]);
+    syncTourOverrideToDb(newTour);
   };
 
   const updateTour = (id: string, updated: Partial<Tour>) => {
     setTours((prev) =>
-      prev.map((t) => (t.id === id ? { ...t, ...updated, updated_at: new Date().toISOString() } : t))
+      prev.map((t) => {
+        if (t.id !== id) return t;
+        const nextTour = { ...t, ...updated, updated_at: new Date().toISOString() };
+        syncTourOverrideToDb(nextTour);
+        return nextTour;
+      })
     );
   };
 
   const deleteTour = (id: string) => {
     setTours((prev) => prev.filter((t) => t.id !== id));
+    void apiFetchJson('/api/db/cms/tour-override', {
+      method: 'PUT',
+      body: { tourId: id, deleted: true },
+    });
   };
 
   const togglePublishTour = (id: string) => {
     setTours((prev) =>
-      prev.map((t) => (t.id === id ? { ...t, is_published: !t.is_published } : t))
+      prev.map((t) => {
+        if (t.id !== id) return t;
+        const nextTour = { ...t, is_published: !t.is_published };
+        syncTourOverrideToDb(nextTour);
+        return nextTour;
+      })
     );
   };
 
@@ -455,7 +595,9 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         const updatedDays = (t.daysList || []).map((d) =>
           d.day_number === dayNumber ? { ...d, ...dayData } : d
         );
-        return { ...t, daysList: updatedDays };
+        const nextTour = { ...t, daysList: updatedDays };
+        syncTourOverrideToDb(nextTour);
+        return nextTour;
       })
     );
   };
@@ -465,11 +607,13 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       prev.map((t) => {
         if (t.id !== tourId) return t;
         const currentDays = t.daysList || [];
-        return {
+        const nextTour = {
           ...t,
           days: currentDays.length + 1,
           daysList: [...currentDays, newDay],
         };
+        syncTourOverrideToDb(nextTour);
+        return nextTour;
       })
     );
   };
@@ -481,11 +625,13 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         const filtered = (t.daysList || [])
           .filter((d) => d.day_number !== dayNumber)
           .map((d, idx) => ({ ...d, day_number: idx + 1 }));
-        return {
+        const nextTour = {
           ...t,
           days: filtered.length,
           daysList: filtered,
         };
+        syncTourOverrideToDb(nextTour);
+        return nextTour;
       })
     );
   };
@@ -540,11 +686,13 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           };
         });
 
-        return {
+        const nextTour = {
           ...t,
           departuresList: updatedDepartures,
           updated_at: new Date().toISOString(),
         };
+        syncTourSeatsToDb(nextTour);
+        return nextTour;
       })
     );
 
@@ -579,11 +727,13 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           };
         });
 
-        return {
+        const nextTour = {
           ...t,
           departuresList: updatedDepartures,
           updated_at: new Date().toISOString(),
         };
+        syncTourSeatsToDb(nextTour);
+        return nextTour;
       })
     );
   };
@@ -603,9 +753,21 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setDestinationRegions((prev) => prev.filter((r) => r.id !== id));
   };
 
-  // Site content
+  // Site content (debounced database sync so typing in Admin CMS stays smooth)
   const updateSiteContent = (updated: Partial<SiteContent>) => {
-    setSiteContent((prev) => ({ ...prev, ...updated }));
+    setSiteContent((prev) => {
+      const next = { ...prev, ...updated };
+      if (siteContentSyncTimerRef.current) {
+        window.clearTimeout(siteContentSyncTimerRef.current);
+      }
+      siteContentSyncTimerRef.current = window.setTimeout(() => {
+        void apiFetchJson('/api/db/cms/site-content', {
+          method: 'PUT',
+          body: { data: next },
+        });
+      }, 600);
+      return next;
+    });
   };
 
   // Posts actions
@@ -716,6 +878,7 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setPosts(POSTS_DATA);
       setSiteContent(DEFAULT_SITE_CONTENT);
       clearFilters();
+      void apiFetchJson('/api/db/cms/reset', { method: 'POST' });
     }
   };
 

@@ -22,12 +22,17 @@ import {
   Info,
   DollarSign,
   Compass,
-  AlertCircle
+  AlertCircle,
+  Clock,
+  Eye,
+  EyeOff,
+  Loader2,
 } from 'lucide-react';
 import { useAuth, RegisteredAdvisor, ClientPassengerInfo, Booking } from '../context/AuthContext';
 import { useTours } from '../context/ToursContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { AdvisorClientVoucher } from '../components/AdvisorClientVoucher';
+import { AccountRegistrationForm } from '../components/AccountRegistrationForm';
 import { DepartureDropdown } from '../components/DepartureDropdown';
 import { calculateDayTourPricing } from '../utils/dayTourPricing';
 import { sendAdminBookingNotification } from '../utils/bookingNotifications';
@@ -48,8 +53,9 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
     currentAdvisor,
     registeredAdvisors,
     advisorLogin,
-    advisorRegister,
     advisorLogout,
+    signInWithEmailPassword,
+    logout,
     bookings,
     createAdvisorBooking,
   } = useAuth();
@@ -59,16 +65,12 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
 
   // Login & Registration state
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
-  const [loginEmail, setLoginEmail] = useState('advisor@atlasglobaltours.com');
+  const [loginEmail, setLoginEmail] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
+  const [showLoginPassword, setShowLoginPassword] = useState(false);
+  const [loginLoading, setLoginLoading] = useState(false);
   const [loginError, setLoginError] = useState('');
-
-  // Register Form
-  const [regName, setRegName] = useState('');
-  const [regEmail, setRegEmail] = useState('');
-  const [regAgency, setRegAgency] = useState('');
-  const [regIata, setRegIata] = useState('');
-  const [regPhone, setRegPhone] = useState('');
-  const [regCountry, setRegCountry] = useState('United States');
+  const [loginPendingNotice, setLoginPendingNotice] = useState('');
 
   // Active Dashboard Tab
   const [activeTab, setActiveTab] = useState<'book' | 'bookings' | 'terms'>('book');
@@ -226,36 +228,48 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
     return { totalBookings, grossVolume, earnedCommission, paxCount };
   }, [advisorBookings]);
 
-  // Handle Login
-  const handleLoginSubmit = (e: React.FormEvent) => {
+  // Handle Login (server-verified email + password; also supports legacy pre-seeded partner roster)
+  const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoginError('');
-    const advisor = advisorLogin(loginEmail);
+    setLoginPendingNotice('');
+
+    const trimmedEmail = loginEmail.trim();
+    if (!trimmedEmail) {
+      setLoginError('Please enter your advisor email address.');
+      return;
+    }
+
+    if (loginPassword) {
+      setLoginLoading(true);
+      try {
+        const result = await signInWithEmailPassword(trimmedEmail, loginPassword, 'advisor');
+        if (result.ok) {
+          setLoginPassword('');
+          if (result.advisor) {
+            setCardholderName(`${result.advisor.name} (${result.advisor.agencyName})`);
+          }
+          return;
+        }
+        if (result.approvalStatus === 'pending') {
+          setLoginPendingNotice(result.error);
+        } else {
+          setLoginError(result.error);
+        }
+        return;
+      } finally {
+        setLoginLoading(false);
+      }
+    }
+
+    const advisor = advisorLogin(trimmedEmail);
     if (!advisor) {
       setLoginError(
-        'Email not found in registered advisor roster. Please check spelling or register your agency below.'
+        'Enter your account password to sign in, or apply below to register your travel agency for Master Admin approval.'
       );
     } else {
       setCardholderName(`${advisor.name} (${advisor.agencyName})`);
     }
-  };
-
-  // Handle Register
-  const handleRegisterSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!regName || !regEmail || !regAgency) return;
-
-    const newAdvisor = advisorRegister({
-      name: regName,
-      email: regEmail,
-      agencyName: regAgency,
-      iataClia: regIata || 'IATA-APPLIED',
-      phone: regPhone,
-      country: regCountry,
-      defaultCommissionRate: 20,
-    });
-
-    setCardholderName(`${newAdvisor.name} (${newAdvisor.agencyName})`);
   };
 
   // Handle Booking Submission
@@ -350,11 +364,13 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
           {/* Login / Register Card */}
           <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-xl">
             {/* Tab switch */}
-            <div className="flex border-b border-border pb-4 mb-6 gap-3">
+            <div className="flex border-b border-border pb-4 mb-6 gap-4">
               <button
+                type="button"
                 onClick={() => {
                   setAuthMode('login');
                   setLoginError('');
+                  setLoginPendingNotice('');
                 }}
                 className={`text-sm font-bold pb-2 transition-colors cursor-pointer border-b-2 ${
                   authMode === 'login'
@@ -365,9 +381,11 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                 Advisor Sign In
               </button>
               <button
+                type="button"
                 onClick={() => {
                   setAuthMode('register');
                   setLoginError('');
+                  setLoginPendingNotice('');
                 }}
                 className={`text-sm font-bold pb-2 transition-colors cursor-pointer border-b-2 ${
                   authMode === 'register'
@@ -381,7 +399,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
 
             {authMode === 'login' ? (
               /* LOGIN FORM */
-              <form onSubmit={handleLoginSubmit} className="space-y-5">
+              <form onSubmit={(e) => void handleLoginSubmit(e)} className="space-y-4">
                 <div>
                   <label className="block text-xs font-bold text-foreground mb-1.5 uppercase tracking-wider">
                     Authorized Consultant Email
@@ -391,16 +409,52 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                     <input
                       type="email"
                       required
+                      autoComplete="email"
                       value={loginEmail}
                       onChange={(e) => setLoginEmail(e.target.value)}
-                      placeholder="e.g. advisor@atlasglobaltours.com"
+                      placeholder="e.g. sarah@luxetravel.com"
                       className="w-full rounded-lg border border-input bg-background pl-10 pr-3.5 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
                     />
                   </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-foreground mb-1.5 uppercase tracking-wider">
+                    Account Password
+                  </label>
+                  <div className="relative">
+                    <Lock className="absolute left-3.5 top-3 size-4 text-muted-foreground" />
+                    <input
+                      type={showLoginPassword ? 'text' : 'password'}
+                      autoComplete="current-password"
+                      value={loginPassword}
+                      onChange={(e) => setLoginPassword(e.target.value)}
+                      placeholder="Enter your approved advisor password"
+                      className="w-full rounded-lg border border-input bg-background pl-10 pr-10 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowLoginPassword((v) => !v)}
+                      aria-label={showLoginPassword ? 'Hide password' : 'Show password'}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground cursor-pointer"
+                    >
+                      {showLoginPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                    </button>
+                  </div>
                   <p className="mt-1 text-[0.7rem] text-muted-foreground">
-                    Enter the authorized email address registered with your IATA/CLIA travel agency.
+                    Sign in with your approved agency account credentials, or use one of the demo partner accounts below.
                   </p>
                 </div>
+
+                {loginPendingNotice && (
+                  <div className="rounded-lg bg-amber-500/10 border border-amber-500/30 p-3.5 text-xs text-amber-800 dark:text-amber-200 flex items-start gap-2.5">
+                    <Clock className="size-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+                    <div>
+                      <p className="font-bold">Agency Application Pending Approval</p>
+                      <p className="mt-0.5 leading-relaxed">{loginPendingNotice}</p>
+                    </div>
+                  </div>
+                )}
 
                 {loginError && (
                   <div className="rounded-lg bg-destructive/10 border border-destructive/20 p-3 text-xs text-destructive flex items-start gap-2">
@@ -412,7 +466,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                 {/* Pre-Registered Quick Demo Credentials */}
                 <div className="rounded-xl border border-border/80 bg-muted/40 p-3.5 space-y-2">
                   <span className="text-[0.68rem] font-bold uppercase tracking-wider text-muted-foreground block">
-                    Quick Sign-In with Registered Partner Accounts:
+                    Quick Sign-In with Demo Partner Accounts:
                   </span>
                   <div className="flex flex-wrap gap-2">
                     {registeredAdvisors.slice(0, 3).map((adv) => (
@@ -421,6 +475,9 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                         type="button"
                         onClick={() => {
                           setLoginEmail(adv.email);
+                          setLoginPassword('');
+                          setLoginError('');
+                          setLoginPendingNotice('');
                           advisorLogin(adv.email);
                         }}
                         className="rounded-md border border-border bg-background px-2.5 py-1 text-xs font-semibold text-foreground hover:bg-primary/10 hover:border-primary/40 transition-colors cursor-pointer text-left"
@@ -434,118 +491,32 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
 
                 <button
                   type="submit"
-                  className="w-full rounded-lg bg-primary py-3 text-sm font-bold text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer shadow-md flex items-center justify-center gap-2"
+                  disabled={loginLoading}
+                  className="w-full rounded-lg bg-primary py-3 text-sm font-bold text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
                 >
-                  <Lock className="size-4" />
-                  <span>Access Advisor Panel</span>
+                  {loginLoading ? (
+                    <>
+                      <Loader2 className="size-4 animate-spin" />
+                      <span>Verifying Credentials...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Lock className="size-4" />
+                      <span>Access Advisor Panel</span>
+                    </>
+                  )}
                 </button>
               </form>
             ) : (
-              /* REGISTRATION FORM */
-              <form onSubmit={handleRegisterSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold text-foreground mb-1">
-                      Consultant Full Name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={regName}
-                      onChange={(e) => setRegName(e.target.value)}
-                      placeholder="e.g. Sarah Jenkins"
-                      className="w-full rounded-lg border border-input bg-background px-3.5 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-foreground mb-1">
-                      Advisor Email Address *
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      value={regEmail}
-                      onChange={(e) => setRegEmail(e.target.value)}
-                      placeholder="e.g. sarah@luxetravel.com"
-                      className="w-full rounded-lg border border-input bg-background px-3.5 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold text-foreground mb-1">
-                      Travel Agency / Company Name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={regAgency}
-                      onChange={(e) => setRegAgency(e.target.value)}
-                      placeholder="e.g. Virtuoso Member Agency"
-                      className="w-full rounded-lg border border-input bg-background px-3.5 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-foreground mb-1">
-                      IATA / CLIA / ARC / True ID
-                    </label>
-                    <input
-                      type="text"
-                      value={regIata}
-                      onChange={(e) => setRegIata(e.target.value)}
-                      placeholder="e.g. IATA-0928419"
-                      className="w-full rounded-lg border border-input bg-background px-3.5 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold text-foreground mb-1">
-                      Phone Number
-                    </label>
-                    <input
-                      type="tel"
-                      value={regPhone}
-                      onChange={(e) => setRegPhone(e.target.value)}
-                      placeholder="e.g. +1 (212) 849-2041"
-                      className="w-full rounded-lg border border-input bg-background px-3.5 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-foreground mb-1">
-                      Operating Country
-                    </label>
-                    <select
-                      value={regCountry}
-                      onChange={(e) => setRegCountry(e.target.value)}
-                      className="w-full rounded-lg border border-input bg-background px-3.5 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                    >
-                      <option value="United States">United States</option>
-                      <option value="United Kingdom">United Kingdom</option>
-                      <option value="Canada">Canada</option>
-                      <option value="Australia">Australia</option>
-                      <option value="New Zealand">New Zealand</option>
-                      <option value="Germany">Germany</option>
-                      <option value="France">France</option>
-                      <option value="Other">Other International</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div className="rounded-lg bg-primary/10 border border-primary/20 p-3 text-xs text-primary leading-relaxed">
-                  ✓ Instant activation: Registered consultants receive up to <strong>20% flexible commission</strong>, direct operator rate access, and white-label voucher issuance.
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full rounded-lg bg-primary py-3 text-sm font-bold text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer shadow-md flex items-center justify-center gap-2"
-                >
-                  <Briefcase className="size-4" />
-                  <span>Register & Open Advisor Panel</span>
-                </button>
-              </form>
+              /* REGISTRATION FORM (Requires Master Admin Approval) */
+              <AccountRegistrationForm
+                role="advisor"
+                onBackToSignIn={() => {
+                  setAuthMode('login');
+                  setLoginError('');
+                  setLoginPendingNotice('');
+                }}
+              />
             )}
           </div>
         </div>
@@ -587,7 +558,11 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
 
           <div className="flex items-center gap-3">
             <button
-              onClick={() => advisorLogout()}
+              type="button"
+              onClick={() => {
+                advisorLogout();
+                logout();
+              }}
               className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-muted-foreground hover:text-destructive hover:border-destructive/30 transition-colors cursor-pointer"
             >
               <LogOut className="size-3.5" />

@@ -1,4 +1,12 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { onAuthStateChanged, signInWithPopup, signOut } from 'firebase/auth';
+import { auth, googleProvider } from '../firebase';
+import { apiFetchJson } from '../utils/apiClient';
+import {
+  clearUserSessionToken,
+  getUserSessionToken,
+  setUserSessionToken,
+} from '../utils/adminSession';
 import { generateBookingReference, resolveTourCode } from '../utils/bookingReference';
 import { TOURS_DATA } from '../data/toursData';
 import type { InstallmentItem, InstallmentTerms } from '../utils/paymentPlans';
@@ -7,13 +15,49 @@ import type { BookingFlightDetails, BookingTraveller } from '../utils/travellerD
 export type { BookingFlightDetails, BookingTraveller, FlightLeg } from '../utils/travellerDetails';
 
 export type UserRole = 'traveller' | 'operations' | 'admin' | 'advisor';
+export type AccountApprovalStatus = 'pending' | 'approved' | 'rejected';
+
+export interface RegistrationProfileData {
+  // Traveller fields
+  emergencyContactName?: string;
+  emergencyContactPhone?: string;
+  passportCountry?: string;
+  travelInterests?: string;
+  dietaryNotes?: string;
+  // Operations fields
+  department?: string;
+  jobTitle?: string;
+  baseCity?: string;
+  employeeCode?: string;
+  experienceNotes?: string;
+  // Advisor fields
+  agencyName?: string;
+  iataClia?: string;
+  website?: string;
+  yearsExperience?: string;
+  specialization?: string;
+}
+
+export interface RegisterAccountPayload {
+  fullName: string;
+  email: string;
+  password: string;
+  phone: string;
+  country?: string;
+  requestedRole: 'traveller' | 'operations' | 'advisor';
+  registrationProfile?: RegistrationProfileData;
+}
 
 export interface User {
   id: string;
+  uid?: string;
   name: string;
   email: string;
   phone?: string;
+  country?: string;
+  photoUrl?: string | null;
   role: UserRole;
+  approvalStatus?: AccountApprovalStatus;
 }
 
 export interface ClientPassengerInfo {
@@ -153,9 +197,24 @@ export interface RegisteredAdvisor {
 
 interface AuthContextType {
   user: User | null;
+  authLoading: boolean;
+  signInWithGoogle: () => Promise<User | null>;
+  signInWithEmailPassword: (
+    email: string,
+    password: string,
+    portal?: 'traveller' | 'operations' | 'advisor' | 'admin'
+  ) => Promise<
+    | { ok: true; user: User; advisor: RegisteredAdvisor | null }
+    | { ok: false; error: string; approvalStatus?: AccountApprovalStatus }
+  >;
+  registerAccount: (
+    payload: RegisterAccountPayload
+  ) => Promise<{ ok: true; pendingApproval: boolean; message: string } | { ok: false; error: string }>;
   login: (email: string, name?: string, role?: UserRole) => void;
   logout: () => void;
   lookupBooking: (reference: string, email: string) => Booking | null;
+  lookupBookingRemote: (reference: string, email: string) => Promise<Booking | null>;
+  refreshFromDatabase: () => Promise<void>;
   bookings: Booking[];
   addBooking: (
     booking: Omit<Booking, 'id' | 'reference' | 'status' | 'createdAt' | 'paymentStatus'> & {
@@ -559,15 +618,9 @@ const INITIAL_INQUIRIES: Inquiry[] = [
 ];
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // User Session
-  const [user, setUser] = useState<User | null>(() => {
-    try {
-      const saved = localStorage.getItem('agt_user_session_v2');
-      return saved ? JSON.parse(saved) : null;
-    } catch {
-      return null;
-    }
-  });
+  // User Session (synced from Firebase Auth + PostgreSQL users table)
+  const [user, setUser] = useState<User | null>(null);
+  const [authLoading, setAuthLoading] = useState<boolean>(true);
 
   // Registered Advisors List
   const [registeredAdvisors, setRegisteredAdvisors] = useState<RegisteredAdvisor[]>(() => {
@@ -631,14 +684,96 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   });
 
-  // LocalStorage Sync
-  useEffect(() => {
-    if (user) {
-      localStorage.setItem('agt_user_session_v2', JSON.stringify(user));
-    } else {
-      localStorage.removeItem('agt_user_session_v2');
+  const refreshFromDatabase = useCallback(async () => {
+    try {
+      const res = await apiFetchJson<{
+        ok?: boolean;
+        user?: {
+          uid: string;
+          email: string;
+          displayName?: string | null;
+          phone?: string | null;
+          photoUrl?: string | null;
+          role: UserRole;
+        } | null;
+        bookings?: Booking[];
+        departures?: Departure[];
+        inquiries?: Inquiry[];
+        guides?: Guide[];
+        advisors?: RegisteredAdvisor[];
+      }>('/api/db/bootstrap');
+
+      if (!res.ok || !res.data.ok) return;
+
+      if (res.data.user) {
+        setUser({
+          id: res.data.user.uid,
+          uid: res.data.user.uid,
+          email: res.data.user.email,
+          name: res.data.user.displayName || res.data.user.email.split('@')[0],
+          phone: res.data.user.phone || undefined,
+          photoUrl: res.data.user.photoUrl || null,
+          role: res.data.user.role,
+        });
+      }
+
+      if (Array.isArray(res.data.bookings) && res.data.bookings.length > 0) {
+        setBookings((prev) => {
+          const byRef = new Map<string, Booking>();
+          res.data.bookings!.forEach((b) => byRef.set(b.reference.toUpperCase(), b));
+          prev.forEach((b) => {
+            const key = b.reference.toUpperCase();
+            if (!byRef.has(key)) byRef.set(key, b);
+          });
+          return Array.from(byRef.values());
+        });
+      }
+
+      if (Array.isArray(res.data.departures) && res.data.departures.length > 0) {
+        setDepartures(res.data.departures);
+      }
+      if (Array.isArray(res.data.inquiries) && res.data.inquiries.length > 0) {
+        setInquiries(res.data.inquiries);
+      }
+      if (Array.isArray(res.data.guides) && res.data.guides.length > 0) {
+        setGuides(res.data.guides);
+      }
+      if (Array.isArray(res.data.advisors) && res.data.advisors.length > 0) {
+        setRegisteredAdvisors((prev) => {
+          const byEmail = new Map<string, RegisteredAdvisor>();
+          res.data.advisors!.forEach((a) => byEmail.set(a.email.toLowerCase(), a));
+          prev.forEach((a) => {
+            if (!byEmail.has(a.email.toLowerCase())) byEmail.set(a.email.toLowerCase(), a);
+          });
+          return Array.from(byEmail.values());
+        });
+      }
+    } catch {
+      // Retain responsive UI state if offline
     }
-  }, [user]);
+  }, []);
+
+  // Listen to Firebase Auth state changes (never stores auth tokens in localStorage)
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
+      if (fbUser) {
+        setUser({
+          id: fbUser.uid,
+          uid: fbUser.uid,
+          email: fbUser.email || '',
+          name: fbUser.displayName || fbUser.email?.split('@')[0] || 'Traveler',
+          photoUrl: fbUser.photoURL,
+          role: 'traveller',
+        });
+        await refreshFromDatabase();
+      } else if (!getUserSessionToken()) {
+        setUser(null);
+        await refreshFromDatabase();
+      }
+      setAuthLoading(false);
+    });
+    return () => unsubscribe();
+  }, [refreshFromDatabase]);
 
   useEffect(() => {
     if (currentAdvisor) {
@@ -668,7 +803,141 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     localStorage.setItem('agt_guides_v2', JSON.stringify(guides));
   }, [guides]);
 
-  // Auth Actions
+  // Real Firebase Google Sign-In
+  const signInWithGoogle = async (): Promise<User | null> => {
+    const credential = await signInWithPopup(auth, googleProvider);
+    const fbUser = credential.user;
+    const res = await apiFetchJson<{
+      ok?: boolean;
+      user?: {
+        uid: string;
+        email: string;
+        displayName?: string | null;
+        phone?: string | null;
+        photoUrl?: string | null;
+        role: UserRole;
+      };
+    }>('/api/auth/me');
+
+    const syncedUser: User = res.ok && res.data.user
+      ? {
+          id: res.data.user.uid,
+          uid: res.data.user.uid,
+          email: res.data.user.email,
+          name: res.data.user.displayName || fbUser.displayName || res.data.user.email.split('@')[0],
+          phone: res.data.user.phone || undefined,
+          photoUrl: res.data.user.photoUrl || fbUser.photoURL,
+          role: res.data.user.role,
+        }
+      : {
+          id: fbUser.uid,
+          uid: fbUser.uid,
+          email: fbUser.email || '',
+          name: fbUser.displayName || fbUser.email?.split('@')[0] || 'Traveler',
+          photoUrl: fbUser.photoURL,
+          role: 'traveller',
+        };
+
+    setUser(syncedUser);
+    await refreshFromDatabase();
+    return syncedUser;
+  };
+
+  // Server-verified Email + Password Registration (Pending Master Admin Approval)
+  const registerAccount = async (
+    payload: RegisterAccountPayload
+  ): Promise<{ ok: true; pendingApproval: boolean; message: string } | { ok: false; error: string }> => {
+    try {
+      const res = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        return {
+          ok: false,
+          error: data.error || 'Could not submit registration. Please verify your details.',
+        };
+      }
+      return {
+        ok: true,
+        pendingApproval: Boolean(data.pendingApproval),
+        message:
+          data.message ||
+          'Registration submitted. Your account will be activated once approved by an administrator.',
+      };
+    } catch {
+      return {
+        ok: false,
+        error: 'Network error while submitting registration. Please try again.',
+      };
+    }
+  };
+
+  // Server-verified Email + Password Sign-In (Enforces Admin Approval)
+  const signInWithEmailPassword = async (
+    email: string,
+    password: string,
+    portal?: 'traveller' | 'operations' | 'advisor' | 'admin'
+  ): Promise<
+    | { ok: true; user: User; advisor: RegisteredAdvisor | null }
+    | { ok: false; error: string; approvalStatus?: AccountApprovalStatus }
+  > => {
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password, portal }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok || typeof data.token !== 'string' || !data.user) {
+        return {
+          ok: false,
+          error: data.error || 'Sign-in failed.',
+          approvalStatus: data.approvalStatus,
+        };
+      }
+
+      const expiresAt = Number(data.expiresAt) || Date.now() + 12 * 60 * 60 * 1000;
+      setUserSessionToken(data.token, expiresAt);
+
+      const syncedUser: User = {
+        id: data.user.uid,
+        uid: data.user.uid,
+        email: data.user.email,
+        name: data.user.displayName || data.user.email.split('@')[0],
+        phone: data.user.phone || undefined,
+        country: data.user.country || undefined,
+        photoUrl: data.user.photoUrl || null,
+        role: data.user.role,
+        approvalStatus: data.user.approvalStatus,
+      };
+      setUser(syncedUser);
+
+      let syncedAdvisor: RegisteredAdvisor | null = null;
+      if (data.advisor) {
+        syncedAdvisor = data.advisor as RegisteredAdvisor;
+        setCurrentAdvisor(syncedAdvisor);
+        setRegisteredAdvisors((prev) => {
+          const exists = prev.some(
+            (a) => a.email.toLowerCase() === syncedAdvisor!.email.toLowerCase()
+          );
+          return exists ? prev : [syncedAdvisor!, ...prev];
+        });
+      }
+
+      await refreshFromDatabase();
+      return { ok: true, user: syncedUser, advisor: syncedAdvisor };
+    } catch {
+      return {
+        ok: false,
+        error: 'Network error while contacting authentication server.',
+      };
+    }
+  };
+
+  // Fallback session setter (used after verified booking reference lookup)
   const login = (email: string, name?: string, role: UserRole = 'traveller') => {
     const newUser: User = {
       id: 'usr-' + Math.random().toString(36).substring(2, 9),
@@ -680,6 +949,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const logout = () => {
+    void clearUserSessionToken();
+    void signOut(auth).catch(() => {});
     setUser(null);
   };
 
@@ -699,12 +970,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const advisorRegister = (data: Omit<RegisteredAdvisor, 'id' | 'joinedDate'>): RegisteredAdvisor => {
     const newAdvisor: RegisteredAdvisor = {
       id: 'adv-' + Math.random().toString(36).substring(2, 9),
-      joinedDate: new Date().toISOString(),
+      joinedDate: new Date().toISOString().slice(0, 10),
       ...data,
       defaultCommissionRate: data.defaultCommissionRate ?? 20,
     };
     setRegisteredAdvisors((prev) => [newAdvisor, ...prev]);
     setCurrentAdvisor(newAdvisor);
+    void apiFetchJson('/api/db/advisors', { method: 'POST', body: newAdvisor }).catch(() => {});
     return newAdvisor;
   };
 
@@ -805,6 +1077,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
 
     setBookings((prev) => [newBooking, ...prev]);
+    void apiFetchJson('/api/db/bookings', { method: 'POST', body: newBooking }).catch(() => {});
 
     // Update departure seats
     setDepartures((prev) =>
@@ -829,15 +1102,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setBookings((prev) =>
       prev.map((b) => {
         if (b.reference === reference && b.advisorDetails) {
+          const nextAdvisorDetails = {
+            ...b.advisorDetails,
+            financeNotified: true,
+            financeNotifiedAt: new Date().toISOString(),
+            financeNotificationNotes: notes || 'Automated reconciliation notice transmitted to finance@atlasglobaltours.com',
+          };
+          const nextNotes =
+            (b.internalNotes || '') + ` | Finance Department notified on ${new Date().toLocaleDateString()}.`;
+          void apiFetchJson(`/api/db/bookings/${encodeURIComponent(reference)}`, {
+            method: 'PATCH',
+            body: { advisorDetails: nextAdvisorDetails, internalNotes: nextNotes },
+          }).catch(() => {});
           return {
             ...b,
-            advisorDetails: {
-              ...b.advisorDetails,
-              financeNotified: true,
-              financeNotifiedAt: new Date().toISOString(),
-              financeNotificationNotes: notes || 'Automated reconciliation notice transmitted to finance@atlasglobaltours.com',
-            },
-            internalNotes: (b.internalNotes || '') + ` | Finance Department notified on ${new Date().toLocaleDateString()}.`,
+            advisorDetails: nextAdvisorDetails,
+            internalNotes: nextNotes,
           };
         }
         return b;
@@ -855,6 +1135,35 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           b.advisorDetails?.advisorEmail.toLowerCase() === cleanEmail)
     );
     return found || null;
+  };
+
+  const lookupBookingRemote = async (reference: string, email: string): Promise<Booking | null> => {
+    try {
+      const res = await apiFetchJson<{ ok?: boolean; booking?: Booking }>('/api/db/bookings/lookup', {
+        method: 'POST',
+        body: { reference, email },
+      });
+      if (res.ok && res.data.ok && res.data.booking) {
+        const remote = res.data.booking;
+        setBookings((prev) => {
+          const exists = prev.some((b) => b.reference.toUpperCase() === remote.reference.toUpperCase());
+          return exists
+            ? prev.map((b) => (b.reference.toUpperCase() === remote.reference.toUpperCase() ? remote : b))
+            : [remote, ...prev];
+        });
+        if (!user) {
+          login(remote.leadEmail, remote.leadName, 'traveller');
+        }
+        return remote;
+      }
+    } catch {
+      // Fallback to local lookup if offline
+    }
+    const localFound = lookupBooking(reference, email);
+    if (localFound && !user) {
+      login(localFound.leadEmail, localFound.leadName, 'traveller');
+    }
+    return localFound;
   };
 
   const addBooking = (
@@ -882,6 +1191,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
 
     setBookings((prev) => [newBooking, ...prev]);
+    void apiFetchJson('/api/db/bookings', { method: 'POST', body: newBooking }).catch(() => {});
 
     // Automatically update departure booked seats if matched
     setDepartures((prev) =>
@@ -902,9 +1212,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const updateBooking = (reference: string, updated: Partial<Booking>) => {
+    const existing = bookings.find((b) => b.reference === reference);
     setBookings((prev) =>
       prev.map((b) => (b.reference === reference ? { ...b, ...updated } : b))
     );
+    void apiFetchJson(`/api/db/bookings/${encodeURIComponent(reference)}`, {
+      method: 'PATCH',
+      body: {
+        ...updated,
+        verifyEmail: user?.email || existing?.leadEmail,
+      },
+    }).catch(() => {});
   };
 
   const cancelBooking = (reference: string) => {
@@ -930,16 +1248,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   // Departure Actions
   const addDeparture = (dep: Departure) => {
     setDepartures((prev) => [dep, ...prev]);
+    void apiFetchJson('/api/db/departures', { method: 'POST', body: dep }).catch(() => {});
   };
 
   const updateDeparture = (id: string, updated: Partial<Departure>) => {
     setDepartures((prev) =>
-      prev.map((d) => (d.id === id ? { ...d, ...updated } : d))
+      prev.map((d) => {
+        if (d.id !== id) return d;
+        const merged = { ...d, ...updated };
+        void apiFetchJson('/api/db/departures', { method: 'POST', body: merged }).catch(() => {});
+        return merged;
+      })
     );
   };
 
   const deleteDeparture = (id: string) => {
     setDepartures((prev) => prev.filter((d) => d.id !== id));
+    void apiFetchJson(`/api/db/departures/${encodeURIComponent(id)}`, { method: 'DELETE' }).catch(() => {});
   };
 
   // Inquiry Actions
@@ -951,6 +1276,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       createdAt: new Date().toISOString(),
     };
     setInquiries((prev) => [newInquiry, ...prev]);
+    void apiFetchJson('/api/db/inquiries', { method: 'POST', body: newInquiry }).catch(() => {});
   };
 
   const addMessage = addInquiry;
@@ -959,20 +1285,31 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setInquiries((prev) =>
       prev.map((i) => (i.id === id ? { ...i, ...updated } : i))
     );
+    void apiFetchJson(`/api/db/inquiries/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: updated,
+    }).catch(() => {});
   };
 
   const deleteInquiry = (id: string) => {
     setInquiries((prev) => prev.filter((i) => i.id !== id));
+    void apiFetchJson(`/api/db/inquiries/${encodeURIComponent(id)}`, { method: 'DELETE' }).catch(() => {});
   };
 
   // Guide Actions
   const addGuide = (guide: Guide) => {
     setGuides((prev) => [guide, ...prev]);
+    void apiFetchJson('/api/db/guides', { method: 'POST', body: guide }).catch(() => {});
   };
 
   const updateGuide = (id: string, updated: Partial<Guide>) => {
     setGuides((prev) =>
-      prev.map((g) => (g.id === id ? { ...g, ...updated } : g))
+      prev.map((g) => {
+        if (g.id !== id) return g;
+        const merged = { ...g, ...updated };
+        void apiFetchJson('/api/db/guides', { method: 'POST', body: merged }).catch(() => {});
+        return merged;
+      })
     );
   };
 
@@ -980,9 +1317,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     <AuthContext.Provider
       value={{
         user,
+        authLoading,
+        signInWithGoogle,
+        signInWithEmailPassword,
+        registerAccount,
         login,
         logout,
         lookupBooking,
+        lookupBookingRemote,
+        refreshFromDatabase,
         bookings,
         addBooking,
         updateBooking,

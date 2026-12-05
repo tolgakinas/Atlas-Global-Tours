@@ -27,6 +27,17 @@ import {
   type PublicPromoSummary,
 } from './src/utils/promoCodes.ts';
 import { registerJournalAndSoroRoutes } from './server/journalStore.ts';
+import { registerDatabaseRoutes } from './server/databaseRoutes.ts';
+import { tryAuthenticateFirebaseRequest, type AuthRequest } from './src/middleware/auth.ts';
+import { isSqlConfigured } from './src/db/index.ts';
+import {
+  deletePromoCodeDb,
+  getAppSettingDb,
+  incrementPromoRedemptionDb,
+  listPromoCodesDb,
+  saveAppSettingDb,
+  upsertPromoCodeDb,
+} from './src/db/repository.ts';
 import {
   buildAdminEmailContent,
   buildInquiryEmailContent,
@@ -126,13 +137,26 @@ const countedPromoRedemptions = new Set<string>();
 const DATA_DIR = path.resolve(__dirname, '.data');
 const PROMO_CODES_FILE = path.join(DATA_DIR, 'promo-codes.json');
 const ADMIN_AUTH_FILE = path.join(DATA_DIR, 'admin-auth.json');
+const OPS_AUTH_FILE = path.join(DATA_DIR, 'ops-auth.json');
 
 const SESSION_SIGNING_SECRET =
   (process.env.ADMIN_SESSION_SECRET || '').trim() || crypto.randomBytes(32).toString('hex');
-const ADMIN_TOKEN_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
+const ADMIN_TOKEN_TTL_MS = 8 * 60 * 60 * 1000; // 8 hours
+const ADMIN_AUTH_SETTING_KEY = 'admin_passcode_auth';
+const OPS_AUTH_SETTING_KEY = 'ops_passcode_auth';
 
-// Rate limiter for admin login & promo validation (20 requests / 15 min per IP)
-const AUTH_RATE_MAX = 20;
+// Server-side revocation registry for signed-out / locked Cockpit tokens (jti -> exp)
+const revokedAdminTokens = new Map<string, number>();
+
+function pruneRevokedTokens(): void {
+  const now = Date.now();
+  for (const [jti, exp] of revokedAdminTokens.entries()) {
+    if (exp <= now) revokedAdminTokens.delete(jti);
+  }
+}
+
+// Rate limiter for admin/ops login & claim attempts (10 requests / 15 min per IP)
+const AUTH_RATE_MAX = 10;
 const authRateBuckets = new Map<string, { count: number; resetAt: number }>();
 
 function isAuthRateLimited(ip: string): boolean {
@@ -158,10 +182,13 @@ interface StoredAdminAuth {
   claimedAt: string;
 }
 
-function readClaimedAdminAuth(): StoredAdminAuth | null {
+let cachedClaimedAdminAuth: StoredAdminAuth | null = null;
+let cachedClaimedOpsAuth: StoredAdminAuth | null = null;
+
+function readStoredAuthLocal(filePath: string): StoredAdminAuth | null {
   try {
-    if (!fs.existsSync(ADMIN_AUTH_FILE)) return null;
-    const raw = JSON.parse(fs.readFileSync(ADMIN_AUTH_FILE, 'utf-8')) as Partial<StoredAdminAuth>;
+    if (!fs.existsSync(filePath)) return null;
+    const raw = JSON.parse(fs.readFileSync(filePath, 'utf-8')) as Partial<StoredAdminAuth>;
     if (typeof raw.saltHex === 'string' && typeof raw.hashHex === 'string') {
       return {
         saltHex: raw.saltHex,
@@ -175,8 +202,57 @@ function readClaimedAdminAuth(): StoredAdminAuth | null {
   return null;
 }
 
-function saveClaimedAdminAuth(passcode: string): StoredAdminAuth {
-  ensureDataDir();
+async function readClaimedAdminAuth(): Promise<StoredAdminAuth | null> {
+  if (cachedClaimedAdminAuth) return cachedClaimedAdminAuth;
+  const local = readStoredAuthLocal(ADMIN_AUTH_FILE);
+  if (local) {
+    cachedClaimedAdminAuth = local;
+    return local;
+  }
+  if (isSqlConfigured()) {
+    try {
+      const fromDb = await getAppSettingDb<Partial<StoredAdminAuth>>(ADMIN_AUTH_SETTING_KEY);
+      if (fromDb && typeof fromDb.saltHex === 'string' && typeof fromDb.hashHex === 'string') {
+        cachedClaimedAdminAuth = {
+          saltHex: fromDb.saltHex,
+          hashHex: fromDb.hashHex,
+          claimedAt: typeof fromDb.claimedAt === 'string' ? fromDb.claimedAt : new Date().toISOString(),
+        };
+        return cachedClaimedAdminAuth;
+      }
+    } catch {
+      // fall through
+    }
+  }
+  return null;
+}
+
+async function readClaimedOpsAuth(): Promise<StoredAdminAuth | null> {
+  if (cachedClaimedOpsAuth) return cachedClaimedOpsAuth;
+  const local = readStoredAuthLocal(OPS_AUTH_FILE);
+  if (local) {
+    cachedClaimedOpsAuth = local;
+    return local;
+  }
+  if (isSqlConfigured()) {
+    try {
+      const fromDb = await getAppSettingDb<Partial<StoredAdminAuth>>(OPS_AUTH_SETTING_KEY);
+      if (fromDb && typeof fromDb.saltHex === 'string' && typeof fromDb.hashHex === 'string') {
+        cachedClaimedOpsAuth = {
+          saltHex: fromDb.saltHex,
+          hashHex: fromDb.hashHex,
+          claimedAt: typeof fromDb.claimedAt === 'string' ? fromDb.claimedAt : new Date().toISOString(),
+        };
+        return cachedClaimedOpsAuth;
+      }
+    } catch {
+      // fall through
+    }
+  }
+  return null;
+}
+
+async function saveClaimedAdminAuth(passcode: string): Promise<StoredAdminAuth> {
   const saltHex = crypto.randomBytes(16).toString('hex');
   const hashHex = crypto.scryptSync(passcode, saltHex, 64).toString('hex');
   const record: StoredAdminAuth = {
@@ -184,7 +260,37 @@ function saveClaimedAdminAuth(passcode: string): StoredAdminAuth {
     hashHex,
     claimedAt: new Date().toISOString(),
   };
-  fs.writeFileSync(ADMIN_AUTH_FILE, JSON.stringify(record, null, 2), { mode: 0o600 });
+  cachedClaimedAdminAuth = record;
+  try {
+    ensureDataDir();
+    fs.writeFileSync(ADMIN_AUTH_FILE, JSON.stringify(record, null, 2), { mode: 0o600 });
+  } catch {
+    // ignore local FS write failure if container FS is ephemeral
+  }
+  if (isSqlConfigured()) {
+    await saveAppSettingDb(ADMIN_AUTH_SETTING_KEY, record as unknown as Record<string, unknown>);
+  }
+  return record;
+}
+
+async function saveClaimedOpsAuth(passcode: string): Promise<StoredAdminAuth> {
+  const saltHex = crypto.randomBytes(16).toString('hex');
+  const hashHex = crypto.scryptSync(passcode, saltHex, 64).toString('hex');
+  const record: StoredAdminAuth = {
+    saltHex,
+    hashHex,
+    claimedAt: new Date().toISOString(),
+  };
+  cachedClaimedOpsAuth = record;
+  try {
+    ensureDataDir();
+    fs.writeFileSync(OPS_AUTH_FILE, JSON.stringify(record, null, 2), { mode: 0o600 });
+  } catch {
+    // ignore local FS write failure if container FS is ephemeral
+  }
+  if (isSqlConfigured()) {
+    await saveAppSettingDb(OPS_AUTH_SETTING_KEY, record as unknown as Record<string, unknown>);
+  }
   return record;
 }
 
@@ -194,12 +300,12 @@ function timingSafeCompareStrings(a: string, b: string): boolean {
   return crypto.timingSafeEqual(hashA, hashB);
 }
 
-function verifyAdminPasscode(candidate: string): boolean {
+async function verifyAdminPasscode(candidate: string): Promise<boolean> {
   const envPasscode = (process.env.ADMIN_PASSCODE || '').trim();
   if (envPasscode) {
     return timingSafeCompareStrings(candidate, envPasscode);
   }
-  const claimed = readClaimedAdminAuth();
+  const claimed = await readClaimedAdminAuth();
   if (!claimed) return false;
   const derived = crypto.scryptSync(candidate, claimed.saltHex, 64);
   const stored = Buffer.from(claimed.hashHex, 'hex');
@@ -207,21 +313,41 @@ function verifyAdminPasscode(candidate: string): boolean {
   return crypto.timingSafeEqual(derived, stored);
 }
 
-function signAdminToken(): { token: string; expiresAt: number } {
+async function verifyOpsPasscode(candidate: string): Promise<boolean> {
+  const envPasscode = (process.env.OPS_PASSCODE || '').trim();
+  if (envPasscode) {
+    return timingSafeCompareStrings(candidate, envPasscode);
+  }
+  const claimed = await readClaimedOpsAuth();
+  if (!claimed) return false;
+  const derived = crypto.scryptSync(candidate, claimed.saltHex, 64);
+  const stored = Buffer.from(claimed.hashHex, 'hex');
+  if (derived.length !== stored.length) return false;
+  return crypto.timingSafeEqual(derived, stored);
+}
+
+function signStaffToken(role: 'admin' | 'operations'): { token: string; expiresAt: number } {
   const expiresAt = Date.now() + ADMIN_TOKEN_TTL_MS;
-  const payload = Buffer.from(JSON.stringify({ role: 'admin', exp: expiresAt })).toString('base64url');
+  const jti = crypto.randomBytes(12).toString('hex');
+  const payload = Buffer.from(JSON.stringify({ role, exp: expiresAt, jti })).toString('base64url');
   const sig = crypto.createHmac('sha256', SESSION_SIGNING_SECRET).update(payload).digest('base64url');
   return { token: `${payload}.${sig}`, expiresAt };
 }
 
-function verifyAdminBearerToken(req: Request): boolean {
+function signAdminToken(): { token: string; expiresAt: number } {
+  return signStaffToken('admin');
+}
+
+function parseStaffBearerToken(
+  req: Request
+): { role: 'admin' | 'operations'; exp: number; jti?: string } | null {
   const authHeader = req.headers.authorization;
   if (typeof authHeader !== 'string' || !authHeader.startsWith('Bearer ')) {
-    return false;
+    return null;
   }
   const token = authHeader.slice(7).trim();
   const dotIdx = token.indexOf('.');
-  if (dotIdx <= 0) return false;
+  if (dotIdx <= 0) return null;
   const payload = token.slice(0, dotIdx);
   const sig = token.slice(dotIdx + 1);
   const expectedSig = crypto
@@ -232,26 +358,64 @@ function verifyAdminBearerToken(req: Request): boolean {
   const sigBuf = Buffer.from(sig);
   const expectedBuf = Buffer.from(expectedSig);
   if (sigBuf.length !== expectedBuf.length || !crypto.timingSafeEqual(sigBuf, expectedBuf)) {
-    return false;
+    return null;
   }
 
   try {
     const parsed = JSON.parse(Buffer.from(payload, 'base64url').toString('utf-8')) as {
       role?: string;
       exp?: number;
+      jti?: string;
     };
-    return parsed.role === 'admin' && typeof parsed.exp === 'number' && parsed.exp > Date.now();
+    if (
+      (parsed.role !== 'admin' && parsed.role !== 'operations') ||
+      typeof parsed.exp !== 'number' ||
+      parsed.exp <= Date.now()
+    ) {
+      return null;
+    }
+    if (parsed.jti && revokedAdminTokens.has(parsed.jti)) {
+      return null;
+    }
+    return { role: parsed.role, exp: parsed.exp, jti: parsed.jti };
   } catch {
-    return false;
+    return null;
   }
 }
 
-function requireAdminAuth(req: Request, res: Response, next: NextFunction): void {
-  if (!verifyAdminBearerToken(req)) {
-    res.status(401).json({ ok: false, error: 'Admin authorization required.' });
+function parseAdminBearerToken(req: Request): { role: 'admin'; exp: number; jti?: string } | null {
+  const parsed = parseStaffBearerToken(req);
+  if (!parsed || parsed.role !== 'admin') return null;
+  return { role: 'admin', exp: parsed.exp, jti: parsed.jti };
+}
+
+function verifyAdminBearerToken(req: Request): boolean {
+  return Boolean(parseAdminBearerToken(req));
+}
+
+function verifyStaffBearerToken(req: Request): boolean {
+  return Boolean(parseStaffBearerToken(req));
+}
+
+// Strict Master Admin middleware: Operations accounts & Ops tokens are blocked from /api/admin/*
+async function requireAdminAuth(req: Request, res: Response, next: NextFunction): Promise<void> {
+  if (verifyAdminBearerToken(req)) {
+    next();
     return;
   }
-  next();
+  const dbUser = await tryAuthenticateFirebaseRequest(req as AuthRequest);
+  if (dbUser && dbUser.role === 'admin') {
+    next();
+    return;
+  }
+  if (dbUser && dbUser.role === 'operations') {
+    res.status(403).json({
+      ok: false,
+      error: 'Restricted: Operations accounts cannot access Master Admin settings.',
+    });
+    return;
+  }
+  res.status(401).json({ ok: false, error: 'Master Admin authorization required.' });
 }
 
 const DEFAULT_PROMO_CODES: PromoCode[] = [
@@ -307,6 +471,11 @@ function loadPromoCodes(): PromoCode[] {
 function savePromoCodes(list: PromoCode[]): void {
   ensureDataDir();
   fs.writeFileSync(PROMO_CODES_FILE, JSON.stringify(list, null, 2), 'utf-8');
+  if (isSqlConfigured()) {
+    void Promise.all(list.map((p) => upsertPromoCodeDb(p))).catch((err) => {
+      console.warn('[DB] Promo sync skipped:', err instanceof Error ? err.message : 'Unknown error');
+    });
+  }
 }
 
 function toPublicPromoSummary(promo: PromoCode): PublicPromoSummary {
@@ -381,6 +550,9 @@ function incrementPromoUsageOnce(paymentIntentId: string, rawCode?: string): voi
       usedCount: (allPromos[idx].usedCount || 0) + 1,
     };
     savePromoCodes(allPromos);
+  }
+  if (isSqlConfigured()) {
+    void incrementPromoRedemptionDb(code).catch(() => {});
   }
 }
 
@@ -550,12 +722,14 @@ async function startServer() {
     res.status(200).json({ received: true });
   });
 
-  // Soro article publish endpoints allow up to 1MB rich HTML payloads; all other JSON routes stay capped at 64kb
+  // Soro article publish endpoints allow up to 1MB rich HTML payloads; media uploads allow up to 4MB; all other JSON routes stay capped at 64kb
   app.use(
     ['/wp-json/soro/v1/publish', '/api/soro/v1/publish'],
     express.json({ limit: '1mb' }),
     express.urlencoded({ extended: false, limit: '1mb' })
   );
+
+  app.use('/api/media', express.json({ limit: '4mb' }));
 
   app.use(express.json({ limit: '64kb' }));
 
@@ -581,9 +755,9 @@ async function startServer() {
   // ============================================================================
   // Admin Auth & Promo Code Management Endpoints
   // ============================================================================
-  app.get('/api/admin/auth/status', (req: Request, res: Response) => {
+  app.get('/api/admin/auth/status', async (req: Request, res: Response) => {
     const configuredViaEnv = Boolean((process.env.ADMIN_PASSCODE || '').trim());
-    const claimed = Boolean(readClaimedAdminAuth());
+    const claimed = Boolean(await readClaimedAdminAuth());
     res.status(200).json({
       ok: true,
       configuredViaEnv,
@@ -593,30 +767,92 @@ async function startServer() {
     });
   });
 
-  app.post('/api/admin/auth/claim', (req: Request, res: Response) => {
+  app.get('/api/admin/auth/session', async (req: Request, res: Response) => {
+    const passcodePayload = parseAdminBearerToken(req);
+    if (passcodePayload) {
+      res.status(200).json({
+        ok: true,
+        authorized: true,
+        method: 'passcode',
+        role: 'admin',
+        email: null,
+        displayName: 'Master Administrator',
+        expiresAt: passcodePayload.exp,
+      });
+      return;
+    }
+
+    const opsPayload = parseStaffBearerToken(req);
+    if (opsPayload && opsPayload.role === 'operations') {
+      res.status(403).json({
+        ok: false,
+        authorized: false,
+        role: 'operations',
+        error: 'Operations Department sessions cannot enter Master Cockpit. Sign in at /operations or use Master Admin credentials.',
+      });
+      return;
+    }
+
+    const dbUser = await tryAuthenticateFirebaseRequest(req as AuthRequest);
+    if (dbUser && dbUser.role === 'admin') {
+      res.status(200).json({
+        ok: true,
+        authorized: true,
+        method: 'google',
+        role: 'admin',
+        uid: dbUser.uid,
+        email: dbUser.email,
+        displayName: dbUser.displayName || dbUser.email,
+        expiresAt: null,
+      });
+      return;
+    }
+
+    if (dbUser) {
+      res.status(403).json({
+        ok: false,
+        authorized: false,
+        role: dbUser.role,
+        email: dbUser.email,
+        error:
+          dbUser.role === 'operations'
+            ? 'Operations accounts are restricted to the Operations Desk (/operations) and cannot open the Master Cockpit.'
+            : 'This Google account does not have Master Cockpit administrator privileges.',
+      });
+      return;
+    }
+
+    res.status(401).json({
+      ok: false,
+      authorized: false,
+      error: 'Administrator authentication required.',
+    });
+  });
+
+  app.post('/api/admin/auth/claim', async (req: Request, res: Response) => {
     const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
     if (isAuthRateLimited(clientIp)) {
       res.status(429).json({ ok: false, error: 'Too many attempts. Please wait a few minutes.' });
       return;
     }
 
-    if ((process.env.ADMIN_PASSCODE || '').trim() || readClaimedAdminAuth()) {
+    if ((process.env.ADMIN_PASSCODE || '').trim() || (await readClaimedAdminAuth())) {
       res.status(409).json({ ok: false, error: 'Admin passcode is already configured. Please sign in.' });
       return;
     }
 
     const passcode = typeof req.body?.passcode === 'string' ? req.body.passcode.trim() : '';
-    if (passcode.length < 6 || passcode.length > 128) {
-      res.status(400).json({ ok: false, error: 'Passcode must be between 6 and 128 characters.' });
+    if (passcode.length < 8 || passcode.length > 128) {
+      res.status(400).json({ ok: false, error: 'Passcode must be between 8 and 128 characters.' });
       return;
     }
 
-    saveClaimedAdminAuth(passcode);
+    await saveClaimedAdminAuth(passcode);
     const { token, expiresAt } = signAdminToken();
     res.status(201).json({ ok: true, token, expiresAt });
   });
 
-  app.post('/api/admin/auth/login', (req: Request, res: Response) => {
+  app.post('/api/admin/auth/login', async (req: Request, res: Response) => {
     const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
     if (isAuthRateLimited(clientIp)) {
       res.status(429).json({ ok: false, error: 'Too many login attempts. Please try again later.' });
@@ -624,13 +860,153 @@ async function startServer() {
     }
 
     const passcode = typeof req.body?.passcode === 'string' ? req.body.passcode.trim() : '';
-    if (!passcode || !verifyAdminPasscode(passcode)) {
-      res.status(401).json({ ok: false, error: 'Incorrect admin passcode.' });
+    if (!passcode || !(await verifyAdminPasscode(passcode))) {
+      res.status(401).json({ ok: false, error: 'Incorrect administrator passcode.' });
       return;
     }
 
     const { token, expiresAt } = signAdminToken();
     res.status(200).json({ ok: true, token, expiresAt });
+  });
+
+  app.post('/api/admin/auth/logout', (req: Request, res: Response) => {
+    pruneRevokedTokens();
+    const parsed = parseStaffBearerToken(req);
+    if (parsed?.jti) {
+      revokedAdminTokens.set(parsed.jti, parsed.exp);
+    }
+    res.status(200).json({ ok: true });
+  });
+
+  // ============================================================================
+  // Operations Department Auth Endpoints (Role-Scoped & Restricted)
+  // ============================================================================
+  app.get('/api/ops/auth/status', async (req: Request, res: Response) => {
+    const configuredViaEnv = Boolean((process.env.OPS_PASSCODE || '').trim());
+    const claimed = Boolean(await readClaimedOpsAuth());
+    res.status(200).json({
+      ok: true,
+      configuredViaEnv,
+      claimed,
+      needsFirstRunSetup: !configuredViaEnv && !claimed,
+      authenticated: verifyStaffBearerToken(req),
+    });
+  });
+
+  app.get('/api/ops/auth/session', async (req: Request, res: Response) => {
+    const staffToken = parseStaffBearerToken(req);
+    if (staffToken) {
+      const isAdmin = staffToken.role === 'admin';
+      res.status(200).json({
+        ok: true,
+        authorized: true,
+        method: 'passcode',
+        role: staffToken.role,
+        uid: null,
+        email: null,
+        displayName: isAdmin ? 'Master Administrator' : 'Operations Desk Officer',
+        expiresAt: staffToken.exp,
+        permissions: {
+          canDeleteDepartures: isAdmin,
+          canDeleteInquiries: isAdmin,
+          canModifyPayments: isAdmin,
+          canDispatchFinance: isAdmin,
+          canCancelPaidBookings: isAdmin,
+          canAccessMasterAdmin: isAdmin,
+        },
+      });
+      return;
+    }
+
+    const dbUser = await tryAuthenticateFirebaseRequest(req as AuthRequest);
+    if (dbUser && (dbUser.role === 'operations' || dbUser.role === 'admin')) {
+      const isAdmin = dbUser.role === 'admin';
+      res.status(200).json({
+        ok: true,
+        authorized: true,
+        method: 'google',
+        role: dbUser.role,
+        uid: dbUser.uid,
+        email: dbUser.email,
+        displayName: dbUser.displayName || dbUser.email,
+        expiresAt: null,
+        permissions: {
+          canDeleteDepartures: isAdmin,
+          canDeleteInquiries: isAdmin,
+          canModifyPayments: isAdmin,
+          canDispatchFinance: isAdmin,
+          canCancelPaidBookings: isAdmin,
+          canAccessMasterAdmin: isAdmin,
+        },
+      });
+      return;
+    }
+
+    if (dbUser) {
+      res.status(403).json({
+        ok: false,
+        authorized: false,
+        role: dbUser.role,
+        email: dbUser.email,
+        error: 'This Google account does not have Operations Department access.',
+      });
+      return;
+    }
+
+    res.status(401).json({
+      ok: false,
+      authorized: false,
+      error: 'Operations Department sign-in required.',
+    });
+  });
+
+  app.post('/api/ops/auth/claim', async (req: Request, res: Response) => {
+    const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+    if (isAuthRateLimited(clientIp)) {
+      res.status(429).json({ ok: false, error: 'Too many attempts. Please wait a few minutes.' });
+      return;
+    }
+
+    if ((process.env.OPS_PASSCODE || '').trim() || (await readClaimedOpsAuth())) {
+      res.status(409).json({ ok: false, error: 'Operations passcode is already configured. Please sign in.' });
+      return;
+    }
+
+    const passcode = typeof req.body?.passcode === 'string' ? req.body.passcode.trim() : '';
+    if (passcode.length < 8 || passcode.length > 128) {
+      res.status(400).json({ ok: false, error: 'Passcode must be between 8 and 128 characters.' });
+      return;
+    }
+
+    await saveClaimedOpsAuth(passcode);
+    const { token, expiresAt } = signStaffToken('operations');
+    res.status(201).json({ ok: true, token, expiresAt, role: 'operations' });
+  });
+
+  app.post('/api/ops/auth/login', async (req: Request, res: Response) => {
+    const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+    if (isAuthRateLimited(clientIp)) {
+      res.status(429).json({ ok: false, error: 'Too many login attempts. Please try again later.' });
+      return;
+    }
+
+    const passcode = typeof req.body?.passcode === 'string' ? req.body.passcode.trim() : '';
+    if (!passcode || !(await verifyOpsPasscode(passcode))) {
+      res.status(401).json({ ok: false, error: 'Incorrect Operations Department passcode.' });
+      return;
+    }
+
+    const { token, expiresAt } = signStaffToken('operations');
+    res.status(200).json({ ok: true, token, expiresAt, role: 'operations' });
+  });
+
+  app.post('/api/ops/auth/logout', (req: Request, res: Response) => {
+    pruneRevokedTokens();
+    const parsed = parseStaffBearerToken(req);
+    if (parsed?.jti) {
+      revokedAdminTokens.set(parsed.jti, parsed.exp);
+    }
+    res.status(200).json({ ok: true });
   });
 
   // Public rate-limited promo code validation for booking checkout
@@ -690,7 +1066,22 @@ async function startServer() {
   });
 
   // Protected Admin Promo Code CRUD
-  app.get('/api/admin/promo-codes', requireAdminAuth, (_req: Request, res: Response) => {
+  app.get('/api/admin/promo-codes', requireAdminAuth, async (_req: Request, res: Response) => {
+    if (isSqlConfigured()) {
+      try {
+        const dbPromos = await listPromoCodesDb();
+        if (dbPromos.length > 0) {
+          res.status(200).json({ ok: true, promoCodes: dbPromos });
+          return;
+        }
+        const seeded = loadPromoCodes();
+        await Promise.all(seeded.map((p) => upsertPromoCodeDb(p)));
+        res.status(200).json({ ok: true, promoCodes: seeded });
+        return;
+      } catch (err) {
+        console.warn('[DB] Falling back to local promo codes:', err instanceof Error ? err.message : 'Unknown');
+      }
+    }
     const promoCodes = loadPromoCodes();
     res.status(200).json({ ok: true, promoCodes });
   });
@@ -834,7 +1225,7 @@ async function startServer() {
     res.status(200).json({ ok: true, promoCode: updated, promoCodes: allPromos });
   });
 
-  app.delete('/api/admin/promo-codes/:id', requireAdminAuth, (req: Request, res: Response) => {
+  app.delete('/api/admin/promo-codes/:id', requireAdminAuth, async (req: Request, res: Response) => {
     const id = cleanSingleLine(req.params.id, 60);
     const allPromos = loadPromoCodes();
     const next = allPromos.filter((p) => p.id !== id);
@@ -843,6 +1234,9 @@ async function startServer() {
       return;
     }
     savePromoCodes(next);
+    if (isSqlConfigured()) {
+      await deletePromoCodeDb(id).catch(() => {});
+    }
     res.status(200).json({ ok: true, promoCodes: next });
   });
 
@@ -1463,6 +1857,7 @@ async function startServer() {
     res.status(result.delivered ? 200 : 502).json(result);
   });
 
+  registerDatabaseRoutes(app, verifyAdminBearerToken, verifyStaffBearerToken);
   registerJournalAndSoroRoutes(app, requireAdminAuth, getSafeAppBaseUrl);
 
   if (!IS_PROD) {
