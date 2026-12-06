@@ -28,6 +28,7 @@ import {
 } from './src/utils/promoCodes.ts';
 import { registerJournalAndSoroRoutes } from './server/journalStore.ts';
 import { registerDatabaseRoutes } from './server/databaseRoutes.ts';
+import { registerAgentReadyRoutes, createSpaHandler } from './server/agentReady.ts';
 import { tryAuthenticateFirebaseRequest, type AuthRequest } from './src/middleware/auth.ts';
 import { isSqlConfigured } from './src/db/index.ts';
 import {
@@ -732,6 +733,9 @@ async function startServer() {
   app.use('/api/media', express.json({ limit: '4mb' }));
 
   app.use(express.json({ limit: '64kb' }));
+
+  // Agent-readiness: robots.txt, sitemap.xml, llms.txt, MCP server + card, Markdown negotiation
+  registerAgentReadyRoutes(app, getSafeAppBaseUrl);
 
   // Public Stripe client configuration (exposes only publishable key, never secret key)
   app.get('/api/stripe/config', (_req: Request, res: Response) => {
@@ -1864,14 +1868,31 @@ async function startServer() {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
-      appType: 'spa',
+      appType: 'custom',
     });
     app.use(vite.middlewares);
+    // Serve the SPA shell ourselves so every page gets server-rendered fallback content + head tags
+    app.use(
+      createSpaHandler(getSafeAppBaseUrl, async (url) =>
+        vite.transformIndexHtml(url, fs.readFileSync(path.resolve(__dirname, 'index.html'), 'utf-8'))
+      )
+    );
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir));
+    const indexPath = path.join(distDir, 'index.html');
+    let cachedTemplate: string | null = null;
+    // index: false so "/" goes through the SPA handler (which injects content) instead of the raw file
+    app.use(express.static(distDir, { index: false }));
+    app.use(
+      createSpaHandler(getSafeAppBaseUrl, async () => {
+        if (cachedTemplate === null) {
+          if (!fs.existsSync(indexPath)) return null;
+          cachedTemplate = fs.readFileSync(indexPath, 'utf-8');
+        }
+        return cachedTemplate;
+      })
+    );
     app.get('*', (_req, res) => {
-      const indexPath = path.join(distDir, 'index.html');
       if (fs.existsSync(indexPath)) {
         res.sendFile(indexPath);
       } else {
