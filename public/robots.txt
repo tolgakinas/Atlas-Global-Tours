@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+# Exclude private portals, authentication & backend APIs
+Disallow: /api/
+Disallow: /admin
+Disallow: /operations
+Disallow: /account
+Disallow: /login
+Disallow: /auth
+
+Sitemap: https://www.atlasglobaltours.com/sitemap.xml

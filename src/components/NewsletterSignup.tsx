@@ -74,7 +74,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setTouched(true);
     const validationError = validate(email);
@@ -86,40 +86,53 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
     setError(null);
     setIsSubmitting(true);
 
-    // Simulate API call and store in localStorage
-    setTimeout(() => {
-      try {
-        const stored = localStorage.getItem('atlas_newsletter_subscribers');
-        const subscribers = stored ? JSON.parse(stored) : [];
-        const newSubscriber = {
-          email: email.trim().toLowerCase(),
+    const normalizedEmail = email.trim().toLowerCase();
+
+    try {
+      await fetch('/api/newsletter/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: normalizedEmail,
           topic: selectedTopic,
           source,
-          voucherCode: VOUCHER_CODE,
-          subscribedAt: new Date().toISOString(),
-        };
+        }),
+      });
+    } catch {
+      // Keep local backup even if network call fails
+    }
 
-        const existingIdx = subscribers.findIndex(
-          (s: { email: string }) => s.email === newSubscriber.email
-        );
-        if (existingIdx >= 0) {
-          subscribers[existingIdx] = newSubscriber;
-        } else {
-          subscribers.push(newSubscriber);
-        }
+    try {
+      const stored = localStorage.getItem('atlas_newsletter_subscribers');
+      const subscribers = stored ? JSON.parse(stored) : [];
+      const newSubscriber = {
+        email: normalizedEmail,
+        topic: selectedTopic,
+        source,
+        voucherCode: VOUCHER_CODE,
+        subscribedAt: new Date().toISOString(),
+      };
 
-        localStorage.setItem('atlas_newsletter_subscribers', JSON.stringify(subscribers));
-        localStorage.setItem('atlas_newsletter_subscribed', 'true');
-      } catch (err) {
-        console.error('Failed to store newsletter subscriber', err);
+      const existingIdx = subscribers.findIndex(
+        (s: { email: string }) => s.email === newSubscriber.email
+      );
+      if (existingIdx >= 0) {
+        subscribers[existingIdx] = newSubscriber;
+      } else {
+        subscribers.push(newSubscriber);
       }
 
-      setIsSubmitting(false);
-      setIsSuccess(true);
-      if (onSuccess) {
-        onSuccess(email.trim(), VOUCHER_CODE);
-      }
-    }, 550);
+      localStorage.setItem('atlas_newsletter_subscribers', JSON.stringify(subscribers));
+      localStorage.setItem('atlas_newsletter_subscribed', 'true');
+    } catch (err) {
+      console.error('Failed to store newsletter subscriber', err);
+    }
+
+    setIsSubmitting(false);
+    setIsSuccess(true);
+    if (onSuccess) {
+      onSuccess(email.trim(), VOUCHER_CODE);
+    }
   };
 
   const handleCopyCode = async () => {

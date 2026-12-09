@@ -52,7 +52,15 @@ import { useTours, SiteContent } from '../context/ToursContext';
 import { calculateDayTourPricing, DAY_TOUR_GROUP_TIERS } from '../utils/dayTourPricing';
 import { useCurrency } from '../context/CurrencyContext';
 import { useAuth, Booking, ClientPassengerInfo, RegisteredAdvisor } from '../context/AuthContext';
-import { TikTokIcon, LinkedInIcon, FacebookIcon, InstagramIcon } from '../components/Footer';
+import {
+  TikTokIcon,
+  LinkedInIcon,
+  FacebookIcon,
+  InstagramIcon,
+  PinterestIcon,
+  XIcon,
+  YouTubeIcon,
+} from '../components/Footer';
 import { AdminEmailDiagnosticsCard } from '../components/AdminEmailDiagnosticsCard';
 import { useReviews } from '../context/ReviewsContext';
 import { Review } from '../data/reviewsData';
@@ -60,11 +68,15 @@ import { AdvisorClientVoucher } from '../components/AdvisorClientVoucher';
 import { StarRating } from '../components/StarRating';
 import { AdminPromoCodesTab } from '../components/AdminPromoCodesTab';
 import { AdminSoroJournalPanel } from '../components/AdminSoroJournalPanel';
+import { BlogPostEditorModal } from '../components/BlogPostEditorModal';
 import { AdminMediaLibraryCard } from '../components/AdminMediaLibraryCard';
 import { AdminTeamRolesCard } from '../components/AdminTeamRolesCard';
+import { DeparturePricingManager } from '../components/DeparturePricingManager';
+import { getTourPriceRange } from '../utils/departurePricing';
 import { AdminCockpitGate, type VerifiedAdminSession } from '../components/AdminCockpitGate';
 import { clearAdminSessionToken } from '../utils/adminSession';
 import { resolveTourCode } from '../utils/bookingReference';
+import { estimateReadingTimeMinutes, type JournalPost } from '../utils/journalPosts';
 import { printBookingManifest, downloadBookingManifest } from '../utils/manifestPrint';
 
 interface AdminPageProps {
@@ -109,6 +121,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
     siteContent,
     addTour,
     updateTour,
+    updateTourDepartures,
     deleteTour,
     togglePublishTour,
     updateDestinationRegion,
@@ -356,10 +369,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
   // Modals state
   const [editingTour, setEditingTour] = useState<Tour | null>(null);
   const [isNewTourModal, setIsNewTourModal] = useState(false);
+  const [pricingTour, setPricingTour] = useState<Tour | null>(null);
   const [editingRegion, setEditingRegion] = useState<DestinationRegion | null>(null);
   const [isNewRegionModal, setIsNewRegionModal] = useState(false);
-  const [editingPost, setEditingPost] = useState<Post | null>(null);
+  const [editingPost, setEditingPost] = useState<JournalPost | null>(null);
   const [isNewPostModal, setIsNewPostModal] = useState(false);
+  const [confirmDeletePostId, setConfirmDeletePostId] = useState<string | null>(null);
 
   // Success Notification banner
   const [saveBanner, setSaveBanner] = useState('');
@@ -748,7 +763,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
         </header>
 
         {/* Main Content Workspace */}
-        <main className="flex-1 p-5 sm:p-8 max-w-[1360px] w-full mx-auto">
+        <main className="flex-1 p-4 sm:p-6 max-w-[1600px] w-full mx-auto">
           {/* Save Banner Alert */}
           {saveBanner && (
             <div className="mb-6 rounded-lg border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50 dark:bg-emerald-950/40 px-4 py-3 text-xs font-medium text-emerald-800 dark:text-emerald-200 flex items-center justify-between">
@@ -995,182 +1010,215 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
           {/* TAB 1: TOURS & TRIPS CMS                                      */}
           {/* ============================================================== */}
           {activeTab === 'tours' && (
-            <div className="space-y-6">
-            {/* Filter & Action Bar */}
-            <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between rounded-xl border border-border bg-card p-4 shadow-xs">
-              <div className="relative flex-1 max-w-md">
-                <Search className="absolute left-3 top-2.5 size-4 text-muted-foreground" />
-                <input
-                  type="text"
-                  value={tourSearch}
-                  onChange={(e) => setTourSearch(e.target.value)}
-                  placeholder="Search tours by title, slug, place, region..."
-                  className="w-full rounded-md border border-input bg-background pl-9 pr-3 py-2 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
-                />
+            <div className="space-y-4">
+              {/* Filter & Action Bar */}
+              <div className="flex flex-col lg:flex-row gap-3 lg:items-center lg:justify-between rounded-xl border border-border bg-card p-3.5 shadow-xs">
+                <div className="relative flex-1 min-w-0 lg:max-w-md">
+                  <Search className="absolute left-3 top-2.5 size-4 text-muted-foreground" />
+                  <input
+                    type="text"
+                    value={tourSearch}
+                    onChange={(e) => setTourSearch(e.target.value)}
+                    placeholder="Search tours by title, slug, place, region..."
+                    className="w-full rounded-md border border-input bg-background pl-9 pr-3 py-2 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                  />
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <span className="text-[0.7rem] font-medium text-muted-foreground mr-1 tabular-nums">
+                    {filteredTours.length} of {tours.length} tours
+                  </span>
+
+                  <select
+                    value={tourContinentFilter}
+                    onChange={(e) => setTourContinentFilter(e.target.value)}
+                    className="rounded-md border border-input bg-background px-2.5 py-2 text-xs font-medium text-foreground"
+                  >
+                    <option value="All">All Continents</option>
+                    <option value="Europe">Europe</option>
+                    <option value="Asia">Asia</option>
+                    <option value="Africa">Africa</option>
+                  </select>
+
+                  <select
+                    value={tourTypeFilter}
+                    onChange={(e) => setTourTypeFilter(e.target.value)}
+                    className="rounded-md border border-input bg-background px-2.5 py-2 text-xs font-medium text-foreground"
+                  >
+                    <option value="All">All Types</option>
+                    <option value="multi_day">Multi-day</option>
+                    <option value="day">Day Tours</option>
+                  </select>
+
+                  <button
+                    onClick={startNewTour}
+                    className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3.5 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer shadow-xs whitespace-nowrap"
+                  >
+                    <Plus className="size-3.5" />
+                    Add New Tour
+                  </button>
+                </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5">
-                <select
-                  value={tourContinentFilter}
-                  onChange={(e) => setTourContinentFilter(e.target.value)}
-                  className="rounded-md border border-input bg-background px-3 py-2 text-xs font-medium text-foreground"
-                >
-                  <option value="All">All Continents</option>
-                  <option value="Europe">Europe</option>
-                  <option value="Asia">Asia</option>
-                  <option value="Africa">Africa</option>
-                </select>
-
-                <select
-                  value={tourTypeFilter}
-                  onChange={(e) => setTourTypeFilter(e.target.value)}
-                  className="rounded-md border border-input bg-background px-3 py-2 text-xs font-medium text-foreground"
-                >
-                  <option value="All">All Types</option>
-                  <option value="multi_day">Multi-day</option>
-                  <option value="day">Day Tours</option>
-                </select>
-
-                <button
-                  onClick={startNewTour}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3.5 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer shadow-xs"
-                >
-                  <Plus className="size-3.5" />
-                  Add New Tour
-                </button>
-              </div>
-            </div>
-
-            {/* Tours Table */}
-            <div className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs">
-                  <thead className="border-b border-border bg-muted/50 font-semibold text-muted-foreground">
-                    <tr>
-                      <th className="px-4 py-3">Tour Details</th>
-                      <th className="px-4 py-3">Continent & Place</th>
-                      <th className="px-4 py-3">Duration & Type</th>
-                      <th className="px-4 py-3">Pricing & Rooming / Rates</th>
-                      <th className="px-4 py-3">Itinerary Days</th>
-                      <th className="px-4 py-3">Published</th>
-                      <th className="px-4 py-3 text-right">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border font-medium">
-                    {filteredTours.map((t) => (
-                      <tr key={t.id} className="hover:bg-muted/30 transition-colors">
-                        <td className="px-4 py-3 max-w-xs">
-                          <div className="flex items-center gap-3">
-                            <img
-                              src={t.hero_image}
-                              alt={t.title}
-                              className="size-11 rounded-md object-cover shrink-0 border border-border"
-                            />
-                            <div>
-                              <span
-                                onClick={() => onSelectTour(t.slug)}
-                                className="font-bold text-foreground hover:text-primary transition-colors cursor-pointer line-clamp-1 block"
-                              >
-                                {t.title}
-                              </span>
-                              <span className="font-mono text-[0.65rem] text-muted-foreground">
-                                /{t.slug}
-                              </span>
-                            </div>
-                          </div>
-                        </td>
-                        <td className="px-4 py-3 whitespace-nowrap">
-                          <span className="font-semibold text-foreground block">
-                            {t.continent} · {t.region}
-                          </span>
-                          <span className="text-[0.65rem] text-muted-foreground">
-                            {t.place}
-                          </span>
-                        </td>
-                        <td className="px-4 py-3 whitespace-nowrap">
-                          <span className="block font-semibold text-foreground">
-                            {t.tour_type === 'day' ? `${t.duration_hours || 4} Hours` : `${t.days} Days / ${t.nights} Nights`}
-                          </span>
-                          <span className="text-[0.65rem] text-muted-foreground uppercase">
-                            {t.tour_type}
-                          </span>
-                        </td>
-                        <td className="px-4 py-3 whitespace-nowrap">
-                          <span className="font-mono font-bold text-primary block">
-                            {formatPrice(t.price_cents, t.currency)}
-                          </span>
-                          {t.tour_type === 'day' || t.days === 1 ? (
-                            <span className="text-[0.65rem] text-emerald-700 dark:text-emerald-400 font-semibold block">
-                              Day Excursion · Group Tiers (No Rooming)
-                            </span>
-                          ) : (
-                            <span className="text-[0.65rem] text-amber-700 dark:text-amber-400 font-semibold block">
-                              Single: +{t.single_supplement_percent ?? 15}%
-                            </span>
-                          )}
-                        </td>
-                        <td className="px-4 py-3 whitespace-nowrap">
-                          <span className="font-semibold text-foreground">
-                            {t.daysList?.length || t.days} Days
-                          </span>
-                        </td>
-                        <td className="px-4 py-3 whitespace-nowrap">
-                          <button
-                            onClick={() => togglePublishTour(t.id)}
-                            className={`rounded-full px-2.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider cursor-pointer transition-colors ${
-                              t.is_published
-                                ? 'bg-success-soft text-success border border-success-border'
-                                : 'bg-muted text-muted-foreground'
-                            }`}
-                          >
-                            {t.is_published ? 'Live' : 'Draft'}
-                          </button>
-                        </td>
-                        <td className="px-4 py-3 text-right whitespace-nowrap">
-                          <div className="flex items-center justify-end gap-1.5">
-                            {/* Edit Button */}
-                            <button
-                              onClick={() => {
-                                setEditingTour(JSON.parse(JSON.stringify(t)));
-                                setIsNewTourModal(false);
-                              }}
-                              className="rounded bg-primary/10 text-primary px-2.5 py-1 text-[0.7rem] font-bold hover:bg-primary hover:text-primary-foreground cursor-pointer transition-colors"
-                            >
-                              Edit Full Tour
-                            </button>
-
-                            {/* Duplicate Button */}
-                            <button
-                              onClick={() => handleDuplicateTour(t)}
-                              className="p-1 text-muted-foreground hover:text-foreground cursor-pointer"
-                              title="Duplicate Tour"
-                            >
-                              <Copy className="size-3.5" />
-                            </button>
-
-                            {/* Delete Button */}
-                            <button
-                              onClick={() => {
-                                if (window.confirm(`Delete tour "${t.title}" permanently?`)) {
-                                  deleteTour(t.id);
-                                  triggerBanner(`Deleted tour "${t.title}"`);
-                                }
-                              }}
-                              className="p-1 text-muted-foreground hover:text-destructive cursor-pointer"
-                              title="Delete Tour"
-                            >
-                              <Trash2 className="size-3.5" />
-                            </button>
-                          </div>
-                        </td>
+              {/* Tours Table */}
+              <div className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead className="border-b border-border bg-muted/50 font-semibold text-muted-foreground">
+                      <tr>
+                        <th className="px-3.5 py-2.5">Tour Details</th>
+                        <th className="px-3 py-2.5">Continent &amp; Place</th>
+                        <th className="px-3 py-2.5 whitespace-nowrap">Duration &amp; Itinerary</th>
+                        <th className="px-3 py-2.5">Rates &amp; Rooming</th>
+                        <th className="px-3 py-2.5 text-center whitespace-nowrap">Status</th>
+                        <th className="px-3.5 py-2.5 text-right whitespace-nowrap">Actions</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody className="divide-y divide-border font-medium">
+                      {filteredTours.map((t) => (
+                        <tr key={t.id} className="hover:bg-muted/30 transition-colors">
+                          <td className="px-3.5 py-2.5 min-w-[230px] max-w-[310px]">
+                            <div className="flex items-center gap-3 min-w-0">
+                              <img
+                                src={t.hero_image}
+                                alt={t.title}
+                                className="size-10 rounded-md object-cover shrink-0 border border-border"
+                              />
+                              <div className="min-w-0 flex-1">
+                                <span
+                                  onClick={() => onSelectTour(t.slug)}
+                                  title={t.title}
+                                  className="font-bold text-foreground hover:text-primary transition-colors cursor-pointer line-clamp-2 leading-snug block"
+                                >
+                                  {t.title}
+                                </span>
+                                <span
+                                  title={`/${t.slug}`}
+                                  className="font-mono text-[0.65rem] text-muted-foreground truncate block mt-0.5"
+                                >
+                                  /{t.slug}
+                                </span>
+                              </div>
+                            </div>
+                          </td>
+                          <td className="px-3 py-2.5 min-w-[140px] max-w-[190px]">
+                            <span className="font-semibold text-foreground block truncate">
+                              {t.continent} · {t.region}
+                            </span>
+                            <span className="text-[0.65rem] text-muted-foreground block truncate mt-0.5">
+                              {t.place}
+                            </span>
+                          </td>
+                          <td className="px-3 py-2.5 whitespace-nowrap">
+                            <span className="block font-semibold text-foreground tabular-nums">
+                              {t.tour_type === 'day'
+                                ? `${t.duration_hours || 4} Hours`
+                                : `${t.days} Days / ${t.nights} Nights`}
+                            </span>
+                            <span className="text-[0.65rem] text-muted-foreground uppercase block mt-0.5">
+                              {t.tour_type === 'day' ? 'Day' : 'Multi-Day'} · {t.daysList?.length || t.days}d plan
+                            </span>
+                          </td>
+                          <td className="px-3 py-2.5 whitespace-nowrap">
+                            {(() => {
+                              const range = getTourPriceRange(t);
+                              return (
+                                <>
+                                  <span className="font-mono font-bold text-primary block tabular-nums">
+                                    {range.hasSeasonalVariation
+                                      ? `${formatPrice(range.minPriceCents, t.currency)} – ${formatPrice(range.maxPriceCents, t.currency)}`
+                                      : formatPrice(range.minPriceCents, t.currency)}
+                                  </span>
+                                  {range.pricedDepartureCount > 0 ? (
+                                    <span className="text-[0.65rem] text-indigo-700 dark:text-indigo-300 font-semibold block mt-0.5">
+                                      {range.pricedDepartureCount} seasonal date{range.pricedDepartureCount === 1 ? '' : 's'}
+                                    </span>
+                                  ) : t.tour_type === 'day' || t.days === 1 ? (
+                                    <span className="text-[0.65rem] text-emerald-700 dark:text-emerald-400 font-semibold block mt-0.5">
+                                      Day · Group Tiers
+                                    </span>
+                                  ) : (
+                                    <span className="text-[0.65rem] text-amber-700 dark:text-amber-400 font-semibold block mt-0.5">
+                                      Single: +{t.single_supplement_percent ?? 15}%
+                                    </span>
+                                  )}
+                                </>
+                              );
+                            })()}
+                          </td>
+                          <td className="px-3 py-2.5 text-center whitespace-nowrap">
+                            <button
+                              onClick={() => togglePublishTour(t.id)}
+                              className={`rounded-full px-2.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider cursor-pointer transition-colors ${
+                                t.is_published
+                                  ? 'bg-success-soft text-success border border-success-border'
+                                  : 'bg-muted text-muted-foreground'
+                              }`}
+                            >
+                              {t.is_published ? 'Live' : 'Draft'}
+                            </button>
+                          </td>
+                          <td className="px-3.5 py-2.5 text-right whitespace-nowrap">
+                            <div className="inline-flex items-center justify-end gap-1.5">
+                              {/* Quick Departure & Seasonal Pricing Button */}
+                              <button
+                                type="button"
+                                onClick={() => setPricingTour(JSON.parse(JSON.stringify(t)))}
+                                className="inline-flex items-center gap-1 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 px-2 py-1 text-[0.68rem] font-bold hover:bg-amber-500 hover:text-white cursor-pointer transition-colors"
+                                title="Price individual departures by season or holiday period"
+                              >
+                                <DollarSign className="size-3" />
+                                <span>Pricing</span>
+                              </button>
+
+                              {/* Edit Button */}
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setEditingTour(JSON.parse(JSON.stringify(t)));
+                                  setIsNewTourModal(false);
+                                }}
+                                className="inline-flex items-center gap-1 rounded bg-primary/10 text-primary px-2 py-1 text-[0.68rem] font-bold hover:bg-primary hover:text-primary-foreground cursor-pointer transition-colors"
+                                title="Edit full tour details, itinerary & departures"
+                              >
+                                <Edit2 className="size-3" />
+                                <span>Edit</span>
+                              </button>
+
+                              {/* Duplicate Button */}
+                              <button
+                                type="button"
+                                onClick={() => handleDuplicateTour(t)}
+                                className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted cursor-pointer transition-colors"
+                                title="Duplicate Tour"
+                              >
+                                <Copy className="size-3.5" />
+                              </button>
+
+                              {/* Delete Button */}
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  if (window.confirm(`Delete tour "${t.title}" permanently?`)) {
+                                    deleteTour(t.id);
+                                    triggerBanner(`Deleted tour "${t.title}"`);
+                                  }
+                                }}
+                                className="p-1.5 rounded text-muted-foreground hover:text-destructive hover:bg-destructive/10 cursor-pointer transition-colors"
+                                title="Delete Tour"
+                              >
+                                <Trash2 className="size-3.5" />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
-          </div>
-        )}
+          )}
 
         {/* ============================================================== */}
         {/* TAB 2: DESTINATIONS & REGIONS CMS                              */}
@@ -1444,7 +1492,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
               <div className="space-y-4 text-xs">
                 <div>
                   <label className="block uppercase font-bold text-muted-foreground mb-1">
-                    Istanbul Operations Office Address
+                    Türkiye Operation Office
                   </label>
                   <input
                     type="text"
@@ -1456,7 +1504,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
 
                 <div>
                   <label className="block uppercase font-bold text-muted-foreground mb-1">
-                    United States Operations Office Address
+                    USA Headquarter Office
                   </label>
                   <input
                     type="text"
@@ -1466,7 +1514,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
                   />
                 </div>
 
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div>
                     <label className="block uppercase font-bold text-muted-foreground mb-1">
                       Support Email
@@ -1633,6 +1681,87 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
                     value={siteContent.facebookUrl ?? ''}
                     placeholder="https://facebook.com/atlasglobaltours"
                     onChange={(e) => updateSiteContent({ facebookUrl: e.target.value })}
+                    className="w-full rounded-md border border-input bg-background p-2 text-foreground font-mono text-xs"
+                  />
+                </div>
+
+                {/* Pinterest */}
+                <div className="space-y-1 rounded-lg border border-border/80 bg-background/50 p-3">
+                  <div className="flex items-center justify-between">
+                    <label className="flex items-center gap-1.5 font-bold uppercase text-foreground">
+                      <PinterestIcon className="size-3.5 text-[#E60023]" />
+                      <span>Pinterest Profile Link</span>
+                    </label>
+                    {siteContent.pinterestUrl && (
+                      <a
+                        href={siteContent.pinterestUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[0.68rem] text-primary hover:underline flex items-center gap-1 cursor-pointer"
+                      >
+                        Preview <ExternalLink className="size-2.5" />
+                      </a>
+                    )}
+                  </div>
+                  <input
+                    type="url"
+                    value={siteContent.pinterestUrl ?? ''}
+                    placeholder="https://www.pinterest.com/atlasglobaltours"
+                    onChange={(e) => updateSiteContent({ pinterestUrl: e.target.value })}
+                    className="w-full rounded-md border border-input bg-background p-2 text-foreground font-mono text-xs"
+                  />
+                </div>
+
+                {/* X (Twitter) */}
+                <div className="space-y-1 rounded-lg border border-border/80 bg-background/50 p-3">
+                  <div className="flex items-center justify-between">
+                    <label className="flex items-center gap-1.5 font-bold uppercase text-foreground">
+                      <XIcon className="size-3.5 text-foreground" />
+                      <span>X (Twitter) Profile Link</span>
+                    </label>
+                    {siteContent.xUrl && (
+                      <a
+                        href={siteContent.xUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[0.68rem] text-primary hover:underline flex items-center gap-1 cursor-pointer"
+                      >
+                        Preview <ExternalLink className="size-2.5" />
+                      </a>
+                    )}
+                  </div>
+                  <input
+                    type="url"
+                    value={siteContent.xUrl ?? ''}
+                    placeholder="https://x.com/atlasglobaltours"
+                    onChange={(e) => updateSiteContent({ xUrl: e.target.value })}
+                    className="w-full rounded-md border border-input bg-background p-2 text-foreground font-mono text-xs"
+                  />
+                </div>
+
+                {/* YouTube */}
+                <div className="space-y-1 rounded-lg border border-border/80 bg-background/50 p-3 md:col-span-2">
+                  <div className="flex items-center justify-between">
+                    <label className="flex items-center gap-1.5 font-bold uppercase text-foreground">
+                      <YouTubeIcon className="size-3.5 text-[#FF0000]" />
+                      <span>YouTube Channel Link</span>
+                    </label>
+                    {siteContent.youtubeUrl && (
+                      <a
+                        href={siteContent.youtubeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[0.68rem] text-primary hover:underline flex items-center gap-1 cursor-pointer"
+                      >
+                        Preview <ExternalLink className="size-2.5" />
+                      </a>
+                    )}
+                  </div>
+                  <input
+                    type="url"
+                    value={siteContent.youtubeUrl ?? ''}
+                    placeholder="https://youtube.com/@atlasglobaltours"
+                    onChange={(e) => updateSiteContent({ youtubeUrl: e.target.value })}
                     className="w-full rounded-md border border-input bg-background p-2 text-foreground font-mono text-xs"
                   />
                 </div>
@@ -2016,6 +2145,43 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
                     </p>
                   </div>
                 </div>
+
+                {/* Bookmundi */}
+                <div className="space-y-1.5 rounded-lg border border-border/60 bg-muted/20 p-3.5">
+                  <div className="flex items-center justify-between">
+                    <label className="text-xs font-semibold text-foreground flex items-center gap-1.5">
+                      <span className="size-2 rounded-full bg-[#3da663]"></span>
+                      Bookmundi Profile URL
+                    </label>
+                    <a
+                      href={siteContent.bookmundiUrl || "https://bookmundi.com/"}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[0.68rem] text-primary hover:underline flex items-center gap-1 cursor-pointer"
+                    >
+                      Test Link <ExternalLink className="size-2.5" />
+                    </a>
+                  </div>
+                  <input
+                    type="url"
+                    value={siteContent.bookmundiUrl ?? ''}
+                    placeholder="https://bookmundi.com/"
+                    onChange={(e) => updateSiteContent({ bookmundiUrl: e.target.value })}
+                    className="w-full rounded-md border border-input bg-background p-2 text-foreground font-mono text-xs"
+                  />
+                  <div className="flex items-center gap-3 pt-1">
+                    <div className="rounded-md bg-white border border-border p-2 flex items-center justify-center h-10 w-28 shrink-0">
+                      <img
+                        src="/logos/bookmundi-logo.png"
+                        alt="Bookmundi Preview"
+                        className="max-h-5 max-w-full object-contain"
+                      />
+                    </div>
+                    <p className="text-[0.65rem] text-muted-foreground leading-relaxed">
+                      Bookmundi verified global tours &amp; travel marketplace partner.
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -2149,25 +2315,15 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
                 </p>
               </div>
               <button
+                type="button"
                 onClick={() => {
-                  const newPost: Post = {
-                    id: 'post-' + Math.random().toString(36).substring(2, 8),
-                    slug: 'new-dispatch-' + Math.floor(100 + Math.random() * 900),
-                    title: 'New Dispatch Title',
-                    excerpt: 'Brief teaser excerpt explaining the route or cultural tradition.',
-                    body: 'Full editorial content for the travel journal article.',
-                    cover_image: 'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1200&q=80',
-                    tags: ['culture', 'planning'],
-                    status: 'published',
-                    published_at: new Date().toISOString(),
-                  };
-                  addPost(newPost);
-                  triggerBanner('New article created');
+                  setEditingPost(null);
+                  setIsNewPostModal(true);
                 }}
                 className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3.5 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer shadow-xs"
               >
                 <Plus className="size-3.5" />
-                Add Article
+                Write New Article
               </button>
             </div>
 
@@ -2193,7 +2349,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
                         {post.excerpt}
                       </p>
                       <div className="mt-2 flex items-center gap-2 text-[0.65rem] text-muted-foreground">
-                        <span className="font-mono">/{post.slug}</span>
+                        <span className="font-mono">/blog/{post.slug}</span>
                         <span>·</span>
                         <span>{new Date(post.published_at).toLocaleDateString()}</span>
                         <span>·</span>
@@ -2206,22 +2362,52 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
 
                   <div className="flex items-center gap-2">
                     <button
-                      onClick={() => setEditingPost(JSON.parse(JSON.stringify(post)))}
+                      type="button"
+                      onClick={() => {
+                        setIsNewPostModal(false);
+                        setEditingPost({
+                          ...post,
+                          source: 'local',
+                          contentFormat: /<[a-z][\s\S]*>/i.test(post.body) ? 'html' : 'plain',
+                          readingTimeMinutes: estimateReadingTimeMinutes(post.body),
+                          authorName: 'Atlas Global Tours Editorial',
+                        });
+                      }}
                       className="rounded bg-primary/10 text-primary px-3 py-1.5 text-xs font-semibold hover:bg-primary hover:text-primary-foreground cursor-pointer transition-colors"
                     >
                       Edit Article
                     </button>
-                    <button
-                      onClick={() => {
-                        if (window.confirm(`Delete article "${post.title}"?`)) {
-                          deletePost(post.id);
-                          triggerBanner(`Deleted article "${post.title}"`);
-                        }
-                      }}
-                      className="p-1.5 text-muted-foreground hover:text-destructive cursor-pointer"
-                    >
-                      <Trash2 className="size-4" />
-                    </button>
+                    {confirmDeletePostId === post.id ? (
+                      <div className="inline-flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            deletePost(post.id);
+                            setConfirmDeletePostId(null);
+                            triggerBanner(`Deleted article "${post.title}"`);
+                          }}
+                          className="rounded bg-destructive px-2.5 py-1 text-[0.7rem] font-bold text-white cursor-pointer"
+                        >
+                          Confirm
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setConfirmDeletePostId(null)}
+                          className="rounded border border-border px-2 py-1 text-[0.7rem] text-muted-foreground hover:text-foreground cursor-pointer"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setConfirmDeletePostId(post.id)}
+                        className="p-1.5 text-muted-foreground hover:text-destructive cursor-pointer"
+                        title="Delete local dispatch"
+                      >
+                        <Trash2 className="size-4" />
+                      </button>
+                    )}
                   </div>
                 </div>
               ))}
@@ -3439,6 +3625,15 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
                 </div>
               )}
 
+              {/* 2.6 Per-Departure & Seasonal / Holiday Pricing */}
+              <DeparturePricingManager
+                tour={editingTour}
+                departures={editingTour.departuresList || []}
+                onChangeDepartures={(nextDepartures) =>
+                  setEditingTour({ ...editingTour, departuresList: nextDepartures })
+                }
+              />
+
               {/* 3. Hero Image & Descriptions */}
               <div className="rounded-xl border border-border p-4 bg-muted/20 space-y-4">
                 <h4 className="font-display text-sm font-bold text-foreground">3. Imagery & Story</h4>
@@ -3694,81 +3889,52 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
       )}
 
       {/* ============================================================== */}
-      {/* MODAL: POST EDITOR                                             */}
+      {/* MODAL: RICH-TEXT BLOG & JOURNAL EDITOR                         */}
       {/* ============================================================== */}
-      {editingPost && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/75 backdrop-blur-xs p-4">
-          <div className="relative w-full max-w-lg rounded-2xl bg-card border border-border p-6 shadow-2xl">
-            <button
-              onClick={() => setEditingPost(null)}
-              className="absolute right-4 top-4 rounded-full p-1 text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
-            >
-              <X className="size-5" />
-            </button>
-
-            <h3 className="font-display text-lg font-bold text-foreground mb-1">
-              Edit Journal Article
-            </h3>
-
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                updatePost(editingPost.id, editingPost);
-                triggerBanner(`Updated article "${editingPost.title}"`);
-                setEditingPost(null);
-              }}
-              className="space-y-4 text-xs"
-            >
-              <div>
-                <label className="block uppercase font-bold text-muted-foreground mb-1">Title</label>
-                <input
-                  type="text"
-                  required
-                  value={editingPost.title}
-                  onChange={(e) => setEditingPost({ ...editingPost, title: e.target.value })}
-                  className="w-full rounded border border-input bg-background p-2 text-foreground font-semibold"
-                />
-              </div>
-
-              <div>
-                <label className="block uppercase font-bold text-muted-foreground mb-1">Excerpt</label>
-                <input
-                  type="text"
-                  value={editingPost.excerpt}
-                  onChange={(e) => setEditingPost({ ...editingPost, excerpt: e.target.value })}
-                  className="w-full rounded border border-input bg-background p-2 text-foreground"
-                />
-              </div>
-
-              <div>
-                <label className="block uppercase font-bold text-muted-foreground mb-1">Body Text</label>
-                <textarea
-                  rows={5}
-                  value={editingPost.body}
-                  onChange={(e) => setEditingPost({ ...editingPost, body: e.target.value })}
-                  className="w-full rounded border border-input bg-background p-2 text-foreground"
-                />
-              </div>
-
-              <div className="flex justify-end gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setEditingPost(null)}
-                  className="rounded border border-input px-3.5 py-1.5 font-semibold text-foreground hover:bg-muted cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="rounded bg-primary px-5 py-1.5 font-bold text-primary-foreground hover:bg-primary/90 cursor-pointer shadow-xs"
-                >
-                  Save Article
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+      <BlogPostEditorModal
+        isOpen={Boolean(editingPost) || isNewPostModal}
+        mode={isNewPostModal ? 'create' : 'edit'}
+        initialPost={editingPost}
+        postIdOrSlug={editingPost?.id || editingPost?.slug || null}
+        onClose={() => {
+          setEditingPost(null);
+          setIsNewPostModal(false);
+        }}
+        onSaved={(savedPost) => {
+          const existsLocal = posts.some((p) => p.id === savedPost.id || p.slug === savedPost.slug);
+          if (existsLocal) {
+            updatePost(savedPost.id, {
+              slug: savedPost.slug,
+              title: savedPost.title,
+              excerpt: savedPost.excerpt,
+              body: savedPost.body,
+              cover_image: savedPost.cover_image,
+              tags: savedPost.tags,
+              status: savedPost.status,
+              published_at: savedPost.published_at,
+            });
+          } else {
+            addPost({
+              id: savedPost.id,
+              slug: savedPost.slug,
+              title: savedPost.title,
+              excerpt: savedPost.excerpt,
+              body: savedPost.body,
+              cover_image: savedPost.cover_image,
+              tags: savedPost.tags,
+              status: savedPost.status,
+              published_at: savedPost.published_at,
+            });
+          }
+          triggerBanner(
+            isNewPostModal
+              ? `Published article "${savedPost.title}"`
+              : `Updated article "${savedPost.title}"`
+          );
+          setEditingPost(null);
+          setIsNewPostModal(false);
+        }}
+      />
 
       {/* ============================================================== */}
       {/* MODAL: NOTIFY FINANCE DEPARTMENT                               */}
@@ -4341,6 +4507,69 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Focused Modal: Per-Departure & Seasonal / Holiday Pricing */}
+      {pricingTour && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/75 backdrop-blur-sm p-4 overflow-y-auto">
+          <div className="w-full max-w-4xl rounded-2xl border border-border bg-card shadow-2xl overflow-hidden my-8">
+            <div className="flex items-center justify-between gap-4 border-b border-border bg-muted/30 px-6 py-4">
+              <div className="min-w-0">
+                <span className="eyebrow text-primary text-[0.65rem]">Dynamic Seasonal &amp; Holiday Rates</span>
+                <h3 className="font-display text-lg font-bold text-foreground truncate">
+                  {pricingTour.title}
+                </h3>
+                <p className="text-xs text-muted-foreground">
+                  Base tour price: <strong className="font-mono text-foreground">{formatPrice(pricingTour.price_cents, pricingTour.currency)}</strong> · Override individual departure dates or apply seasonal rules below.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPricingTour(null)}
+                className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
+              >
+                <X className="size-5" />
+              </button>
+            </div>
+
+            <div className="p-6 max-h-[75vh] overflow-y-auto custom-scrollbar">
+              <DeparturePricingManager
+                tour={pricingTour}
+                departures={pricingTour.departuresList || []}
+                onChangeDepartures={(nextDepartures) =>
+                  setPricingTour({ ...pricingTour, departuresList: nextDepartures })
+                }
+              />
+            </div>
+
+            <div className="flex items-center justify-between gap-3 border-t border-border bg-muted/20 px-6 py-3.5 text-xs">
+              <span className="text-muted-foreground">
+                Changes save to Cloud SQL and apply immediately to Tour Cards, Booking Pages, and Stripe Checkout.
+              </span>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setPricingTour(null)}
+                  className="rounded-md border border-input bg-background px-4 py-2 font-semibold text-foreground hover:bg-muted cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    updateTourDepartures(pricingTour.id, pricingTour.departuresList || []);
+                    triggerBanner(`Saved seasonal & departure pricing for "${pricingTour.title}"`);
+                    setPricingTour(null);
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-md bg-primary px-5 py-2 font-bold text-primary-foreground hover:bg-primary/90 shadow-xs cursor-pointer"
+                >
+                  <Check className="size-3.5" />
+                  <span>Save Departure Prices</span>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       )}

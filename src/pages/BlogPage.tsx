@@ -1,10 +1,12 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
   Calendar,
   Clock,
   Loader2,
+  Pencil,
+  Plus,
   Search,
   Tag,
   X,
@@ -14,6 +16,9 @@ import {
   estimateReadingTimeMinutes,
   type JournalPostSummary,
 } from '../utils/journalPosts';
+import { useAuth } from '../context/AuthContext';
+import { getAdminSessionToken } from '../utils/adminSession';
+import { BlogPostEditorModal } from '../components/BlogPostEditorModal';
 
 interface BlogPageProps {
   onSelectPost: (slug: string) => void;
@@ -45,35 +50,41 @@ function formatTagLabel(tag: string): string {
 }
 
 export const BlogPage: React.FC<BlogPageProps> = ({ onSelectPost }) => {
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'admin' || Boolean(getAdminSessionToken());
+
   const [posts, setPosts] = useState<JournalPostSummary[]>(LOCAL_FALLBACK_SUMMARIES);
   const [tagCounts, setTagCounts] = useState<Record<string, number>>({});
   const [loading, setLoading] = useState(true);
   const [selectedTag, setSelectedTag] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [editorState, setEditorState] = useState<{
+    open: boolean;
+    mode: 'create' | 'edit';
+    postIdOrSlug: string | null;
+  }>({ open: false, mode: 'edit', postIdOrSlug: null });
+
+  const loadJournalPosts = useCallback(async () => {
+    try {
+      const res = await fetch('/api/journal/posts');
+      const data = await res.json();
+      if (res.ok && Array.isArray(data.posts) && data.posts.length > 0) {
+        setPosts(data.posts as JournalPostSummary[]);
+        if (data.tagCounts && typeof data.tagCounts === 'object') {
+          setTagCounts(data.tagCounts as Record<string, number>);
+        }
+      }
+    } catch {
+      // Keep local fallback articles seamlessly
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        const res = await fetch('/api/journal/posts');
-        const data = await res.json();
-        if (!cancelled && res.ok && Array.isArray(data.posts) && data.posts.length > 0) {
-          setPosts(data.posts as JournalPostSummary[]);
-          if (data.tagCounts && typeof data.tagCounts === 'object') {
-            setTagCounts(data.tagCounts as Record<string, number>);
-          }
-        }
-      } catch {
-        // Keep local fallback articles seamlessly
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+    void loadJournalPosts();
+  }, [loadJournalPosts]);
 
   // Build top filter tags ordered by frequency
   const topTags = useMemo(() => {
@@ -134,9 +145,19 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onSelectPost }) => {
             </p>
           </div>
 
-          {/* Live Search */}
-          <div className="w-full lg:w-80">
-            <div className="relative">
+          {/* Live Search + Admin New Article */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
+            {isAdmin && (
+              <button
+                type="button"
+                onClick={() => setEditorState({ open: true, mode: 'create', postIdOrSlug: null })}
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-primary px-4 py-2.5 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer shadow-xs whitespace-nowrap shrink-0"
+              >
+                <Plus className="size-3.5" />
+                <span>Write Article</span>
+              </button>
+            )}
+            <div className="relative w-full lg:w-80">
               <Search className="size-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="search"
@@ -242,9 +263,28 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onSelectPost }) => {
                 {featuredPost.excerpt}
               </p>
 
-              <div className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
-                <span>Read full article</span>
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+              <div className="mt-6 flex items-center justify-between gap-3">
+                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
+                  <span>Read full article</span>
+                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                </div>
+                {isAdmin && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setEditorState({
+                        open: true,
+                        mode: 'edit',
+                        postIdOrSlug: featuredPost.id || featuredPost.slug,
+                      });
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-bold text-primary hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer"
+                  >
+                    <Pencil className="size-3.5" />
+                    <span>Edit Blog</span>
+                  </button>
+                )}
               </div>
             </div>
           </article>
@@ -330,9 +370,28 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onSelectPost }) => {
                       {post.excerpt}
                     </p>
 
-                    <div className="mt-auto pt-5 flex items-center justify-between border-t border-border text-xs font-semibold text-primary">
-                      <span>Read dispatch</span>
-                      <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+                    <div className="mt-auto pt-5 flex items-center justify-between gap-2 border-t border-border text-xs font-semibold text-primary">
+                      <span className="inline-flex items-center gap-1.5">
+                        <span>Read dispatch</span>
+                        <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+                      </span>
+                      {isAdmin && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setEditorState({
+                              open: true,
+                              mode: 'edit',
+                              postIdOrSlug: post.id || post.slug,
+                            });
+                          }}
+                          className="inline-flex items-center gap-1 rounded-md border border-primary/30 bg-primary/10 px-2.5 py-1 text-[0.7rem] font-bold text-primary hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer"
+                        >
+                          <Pencil className="size-3" />
+                          <span>Edit</span>
+                        </button>
+                      )}
                     </div>
                   </div>
                 </article>
@@ -357,6 +416,18 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onSelectPost }) => {
           </>
         )}
       </div>
+
+      {isAdmin && (
+        <BlogPostEditorModal
+          isOpen={editorState.open}
+          mode={editorState.mode}
+          postIdOrSlug={editorState.postIdOrSlug}
+          onClose={() => setEditorState({ open: false, mode: 'edit', postIdOrSlug: null })}
+          onSaved={() => {
+            void loadJournalPosts();
+          }}
+        />
+      )}
     </div>
   );
 };

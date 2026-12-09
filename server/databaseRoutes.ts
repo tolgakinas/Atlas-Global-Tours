@@ -7,6 +7,7 @@ import {
   requireStaffRole,
   type AuthRequest,
 } from '../src/middleware/auth.ts';
+import { evaluateBookingCutoff } from '../src/utils/paymentPlans.ts';
 import {
   getUserByEmailWithPassword,
   listAllUsers,
@@ -671,6 +672,21 @@ export function registerDatabaseRoutes(
       if (isPastDepartureDate(departureDate)) {
         res.status(400).json({ ok: false, error: 'Bookings cannot be created for past departure dates.' });
         return;
+      }
+
+      const isStaffOverride =
+        req.dbUser?.role === 'admin' || req.dbUser?.role === 'operations';
+      if (!isStaffOverride) {
+        const cutoff = evaluateBookingCutoff(departureDate);
+        if (!cutoff.instantBookingAllowed) {
+          res.status(400).json({
+            ok: false,
+            inquiryOnly: cutoff.inquiryOnly,
+            cutoffDate: cutoff.cutoffDate,
+            error: cutoff.reason,
+          });
+          return;
+        }
       }
 
       const id = cleanStr(body.id, 100) || `bk-${crypto.randomBytes(6).toString('hex')}`;

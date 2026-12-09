@@ -414,6 +414,11 @@ export const AdminEmailDiagnosticsCard: React.FC<AdminEmailDiagnosticsCardProps>
                     <span>Send Test Email</span>
                   </button>
                 </div>
+                {diagnostics.senderDomainVerified === false && (
+                  <p className="text-[0.68rem] text-muted-foreground">
+                    Note: Until <span className="font-mono font-semibold text-foreground">{diagnostics.senderDomain}</span> DNS records are verified in Resend → Domains, Resend restricts test deliveries to your Resend account owner email.
+                  </p>
+                )}
               </form>
 
               {testResult && (

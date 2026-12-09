@@ -17,6 +17,7 @@ export interface TourDeparture {
   capacity: number;
   seats_booked: number;
   status: string;
+  season_label?: string;
   created_at?: string;
   [key: string]: any;
 }

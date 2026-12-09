@@ -1,7 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Calendar, ChevronDown, Check, Clock, Users, Sparkles, Flame, AlertCircle } from 'lucide-react';
+import { Calendar, ChevronDown, Check, Clock, Users, Sparkles, Flame, AlertCircle, MessageSquare, Tag } from 'lucide-react';
 import { TourDeparture, filterUpcomingDepartures } from '../data/toursData';
 import { useCurrency } from '../context/CurrencyContext';
+import { evaluateBookingCutoff } from '../utils/paymentPlans';
 
 interface DepartureDropdownProps {
   departures: TourDeparture[];
@@ -105,6 +106,28 @@ export const DepartureDropdown: React.FC<DepartureDropdownProps> = ({
     : 0;
   const isSelectedSoldOut =
     !selectedDeparture || selectedDeparture.status === 'sold_out' || selectedSpotsLeft <= 0;
+  const selectedCutoff = selectedDeparture
+    ? evaluateBookingCutoff(selectedDeparture.start_date)
+    : null;
+  const isSelectedInquiryOnly = Boolean(selectedCutoff?.inquiryOnly);
+
+  const seasonalStats = React.useMemo(() => {
+    const open = upcomingDepartures.filter(
+      (d) => d.status !== 'sold_out' && Math.max(0, d.capacity - d.seats_booked) > 0
+    );
+    if (open.length === 0) return { minPrice: 0, maxPrice: 0, varies: false };
+    let minPrice = Number.POSITIVE_INFINITY;
+    let maxPrice = 0;
+    open.forEach((d) => {
+      if (d.price_cents < minPrice) minPrice = d.price_cents;
+      if (d.price_cents > maxPrice) maxPrice = d.price_cents;
+    });
+    return {
+      minPrice: Number.isFinite(minPrice) ? minPrice : 0,
+      maxPrice,
+      varies: maxPrice > minPrice,
+    };
+  }, [upcomingDepartures]);
 
   return (
     <div className={`relative ${className}`} ref={dropdownRef}>
@@ -145,11 +168,20 @@ export const DepartureDropdown: React.FC<DepartureDropdownProps> = ({
                 <span className="inline-flex items-center gap-1 text-[0.62rem] font-bold text-destructive bg-destructive/10 border border-destructive/30 px-1.5 py-0.2 rounded">
                   <AlertCircle className="size-2.5" /> Sold Out
                 </span>
+              ) : isSelectedInquiryOnly ? (
+                <span className="inline-flex items-center gap-1 text-[0.62rem] font-bold text-amber-800 dark:text-amber-300 bg-amber-500/15 border border-amber-500/35 px-1.5 py-0.2 rounded">
+                  <MessageSquare className="size-2.5" /> Inquiry Only (&le; 7d)
+                </span>
               ) : (
                 <>
                   <span className="inline-flex items-center gap-0.5 text-[0.62rem] font-semibold text-success bg-success/10 px-1.5 py-0.2 rounded">
                     <Sparkles className="size-2.5" /> Guaranteed
                   </span>
+                  {selectedDeparture?.season_label && (
+                    <span className="inline-flex items-center gap-1 text-[0.62rem] font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-500/15 border border-indigo-500/25 px-1.5 py-0.2 rounded">
+                      <Tag className="size-2.5" /> {selectedDeparture.season_label}
+                    </span>
+                  )}
                   {selectedSpotsLeft < 4 && (
                     <span className="inline-flex items-center gap-1 text-[0.62rem] font-bold text-amber-700 dark:text-amber-300 bg-amber-500/15 border border-amber-500/30 px-1.5 py-0.2 rounded animate-pulse">
                       <Flame className="size-2.5 text-amber-600 dark:text-amber-400" /> Filling fast ({selectedSpotsLeft} left)
@@ -163,6 +195,13 @@ export const DepartureDropdown: React.FC<DepartureDropdownProps> = ({
                 <span className="font-semibold text-primary">
                   {formatPrice(selectedDeparture.price_cents, currency)}
                 </span>
+                {seasonalStats.varies &&
+                  !isSelectedSoldOut &&
+                  selectedDeparture.price_cents === seasonalStats.minPrice && (
+                    <span className="text-[0.6rem] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 px-1.5 py-0.2 rounded">
+                      Best Rate
+                    </span>
+                  )}
                 {showSpotCount && (
                   <>
                     <span>•</span>
@@ -232,7 +271,9 @@ export const DepartureDropdown: React.FC<DepartureDropdownProps> = ({
               const isSelected = selectedDeparture?.id === dep.id;
               const spotsLeft = Math.max(0, dep.capacity - dep.seats_booked);
               const isSoldOut = dep.status === 'sold_out' || spotsLeft <= 0;
-              const isFillingFast = !isSoldOut && spotsLeft < 4;
+              const depCutoff = evaluateBookingCutoff(dep.start_date);
+              const isInquiryOnly = !isSoldOut && depCutoff.inquiryOnly;
+              const isFillingFast = !isSoldOut && !isInquiryOnly && spotsLeft < 4;
 
               return (
                 <button
@@ -261,6 +302,8 @@ export const DepartureDropdown: React.FC<DepartureDropdownProps> = ({
                           ? 'bg-destructive/10 text-destructive'
                           : isSelected
                           ? 'bg-primary text-primary-foreground font-bold'
+                          : isInquiryOnly
+                          ? 'bg-amber-500/15 text-amber-700 dark:text-amber-400'
                           : isFillingFast
                           ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
                           : 'bg-muted text-muted-foreground'
@@ -270,6 +313,8 @@ export const DepartureDropdown: React.FC<DepartureDropdownProps> = ({
                         <AlertCircle className="size-3.5" />
                       ) : isSelected ? (
                         <Check className="size-3.5" />
+                      ) : isInquiryOnly ? (
+                        <Clock className="size-3.5" />
                       ) : isFillingFast ? (
                         <Flame className="size-3.5 text-amber-600 dark:text-amber-400" />
                       ) : (
@@ -286,6 +331,16 @@ export const DepartureDropdown: React.FC<DepartureDropdownProps> = ({
                             Sold Out
                           </span>
                         )}
+                        {isInquiryOnly && (
+                          <span className="inline-flex items-center gap-1 text-[0.6rem] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 bg-amber-500/15 border border-amber-500/35 px-1.5 py-0.2 rounded">
+                            <MessageSquare className="size-2.5" /> Inquiry Only
+                          </span>
+                        )}
+                        {!isSoldOut && dep.season_label && (
+                          <span className="inline-flex items-center gap-0.5 text-[0.6rem] font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-500/15 border border-indigo-500/25 px-1.5 py-0.2 rounded">
+                            <Tag className="size-2.5" /> {dep.season_label}
+                          </span>
+                        )}
                         {isFillingFast && (
                           <span className="inline-flex items-center gap-1 text-[0.6rem] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 bg-amber-500/15 border border-amber-500/30 px-1.5 py-0.2 rounded">
                             <Flame className="size-2.5 text-amber-600 dark:text-amber-400" /> Filling fast
@@ -295,6 +350,10 @@ export const DepartureDropdown: React.FC<DepartureDropdownProps> = ({
                       <div className="flex items-center gap-2 text-[0.68rem] text-muted-foreground mt-0.5">
                         {isSoldOut ? (
                           <span className="text-destructive font-medium">No spots remaining</span>
+                        ) : isInquiryOnly ? (
+                          <span className="text-amber-700 dark:text-amber-400 font-medium">
+                            Within 7-day cutoff · Contact to book
+                          </span>
                         ) : (
                           <>
                             <span className="text-success font-medium">Guaranteed</span>
@@ -312,7 +371,13 @@ export const DepartureDropdown: React.FC<DepartureDropdownProps> = ({
                     <span className={`text-xs font-bold block ${isSelected ? 'text-primary' : 'text-foreground'}`}>
                       {formatPrice(dep.price_cents, currency)}
                     </span>
-                    <span className="text-[0.62rem] text-muted-foreground block">per traveler</span>
+                    {seasonalStats.varies && !isSoldOut && dep.price_cents === seasonalStats.minPrice ? (
+                      <span className="text-[0.6rem] font-bold text-emerald-700 dark:text-emerald-400 block">
+                        Best seasonal rate
+                      </span>
+                    ) : (
+                      <span className="text-[0.62rem] text-muted-foreground block">per traveler</span>
+                    )}
                   </div>
                 </button>
               );

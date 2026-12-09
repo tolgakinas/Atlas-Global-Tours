@@ -671,7 +671,7 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({
                     <div className="rounded-xl border border-border bg-card p-4 mt-2">
                       <p className="text-xs font-bold text-foreground uppercase tracking-wider">Confidential Ethics Channel</p>
                       <p className="text-xs text-muted-foreground mt-1">
-                        Email: <strong className="text-foreground">compliance@atlasglobaltours.com</strong> or phone: <strong className="text-foreground">+1 505 581 67 07</strong>
+                        Email: <strong className="text-foreground">compliance@atlasglobaltours.com</strong> or phone: <strong className="text-foreground">+1(505) 581 6707</strong>
                       </p>
                       <p className="text-[0.6875rem] text-muted-foreground mt-1">
                         AGT Group LLC, 1209 Mountain Road Pl NE Ste N, Albuquerque, NM 87110, USA.
@@ -745,7 +745,7 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({
                         <h4 className="font-display font-bold text-base text-foreground">Smaller Groups, Lighter Footprint</h4>
                       </div>
                       <p className="text-xs text-muted-foreground leading-relaxed">
-                        Our small-group approach strictly limits departures to an average of 10–12 guests. Smaller groups reduce pressure on historic village streets, cause less environmental erosion, enable respectful cultural dialogues, produce lower carbon emissions per guest, and significantly elevate experience quality.
+                        Our small-group approach strictly limits departures to an average of 6–8 guests (maximum 10). Smaller groups reduce pressure on historic village streets, cause less environmental erosion, enable respectful cultural dialogues, produce lower carbon emissions per guest, and significantly elevate experience quality.
                       </p>
                     </div>
 
@@ -1072,7 +1072,7 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({
                     className="text-foreground hover:text-primary flex items-center gap-1 mt-0.5"
                   >
                     <Phone className="size-3 text-muted-foreground" />
-                    +1 505 581 67 07
+                    +1(505) 581 6707
                   </a>
                 </div>
                 <div>

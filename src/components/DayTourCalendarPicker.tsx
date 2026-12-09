@@ -16,6 +16,7 @@ import {
   isPastDepartureDate,
 } from '../data/toursData';
 import { useCurrency } from '../context/CurrencyContext';
+import { evaluateBookingCutoff } from '../utils/paymentPlans';
 
 interface DayTourCalendarPickerProps {
   departures: TourDeparture[];
@@ -349,15 +350,27 @@ export const DayTourCalendarPicker: React.FC<DayTourCalendarPickerProps> = ({
               : 0;
 
             if (item.isAvailable && item.departure) {
+              const dayCutoff = evaluateBookingCutoff(item.departure.start_date);
+              const isInquiryOnly = dayCutoff.inquiryOnly;
               return (
                 <button
                   key={item.dateString}
                   type="button"
                   onClick={() => handleSelectDay(item)}
-                  title={`${item.dateString}: ${formatPrice(item.departure.price_cents, currency)} (${spotsLeft} spots available)`}
+                  title={
+                    isInquiryOnly
+                      ? `${item.dateString}: Inquiry Only (within 7-day cutoff)`
+                      : `${item.dateString}: ${formatPrice(item.departure.price_cents, currency)}${
+                          item.departure.season_label ? ` · ${item.departure.season_label}` : ''
+                        } (${spotsLeft} spots available)`
+                  }
                   className={`h-9 sm:h-10 w-full rounded-lg text-xs font-semibold flex flex-col items-center justify-center relative transition-all duration-150 cursor-pointer ${
                     item.isSelected
-                      ? 'bg-primary text-primary-foreground font-bold shadow-md ring-2 ring-primary/30 z-10 scale-[1.04]'
+                      ? isInquiryOnly
+                        ? 'bg-amber-600 text-white font-bold shadow-md ring-2 ring-amber-500/30 z-10 scale-[1.04]'
+                        : 'bg-primary text-primary-foreground font-bold shadow-md ring-2 ring-primary/30 z-10 scale-[1.04]'
+                      : isInquiryOnly
+                      ? 'border border-amber-500/40 bg-amber-500/5 text-amber-800 dark:text-amber-300 hover:border-amber-500 hover:bg-amber-500/15'
                       : 'border border-border/80 bg-background text-foreground hover:border-primary/60 hover:bg-primary/10 hover:text-primary'
                   }`}
                 >
@@ -365,7 +378,9 @@ export const DayTourCalendarPicker: React.FC<DayTourCalendarPickerProps> = ({
                   <span
                     className={`mt-0.5 size-1 rounded-full ${
                       item.isSelected
-                        ? 'bg-primary-foreground'
+                        ? 'bg-white'
+                        : isInquiryOnly
+                        ? 'bg-amber-500'
                         : spotsLeft <= 4
                         ? 'bg-amber-500'
                         : 'bg-emerald-500'
@@ -388,10 +403,14 @@ export const DayTourCalendarPicker: React.FC<DayTourCalendarPickerProps> = ({
         </div>
 
         {/* Legend */}
-        <div className="mt-3 pt-2.5 border-t border-border/60 flex items-center justify-between text-[0.65rem] text-muted-foreground px-1">
+        <div className="mt-3 pt-2.5 border-t border-border/60 flex flex-wrap items-center justify-between gap-2 text-[0.65rem] text-muted-foreground px-1">
           <div className="flex items-center gap-1.5">
             <span className="size-1.5 rounded-full bg-emerald-500" />
-            <span>Available</span>
+            <span>Instant Book</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <span className="size-1.5 rounded-full bg-amber-500" />
+            <span>Inquiry Only (&le; 7d)</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="size-1.5 rounded-full bg-primary" />
@@ -399,49 +418,71 @@ export const DayTourCalendarPicker: React.FC<DayTourCalendarPickerProps> = ({
           </div>
           <div className="flex items-center gap-1.5">
             <span className="size-1.5 rounded-full bg-muted-foreground/30" />
-            <span>No departure</span>
+            <span>Unavailable</span>
           </div>
         </div>
       </div>
 
       {/* Selected Departure Summary Banner */}
-      {selectedDeparture && (
-        <div className="rounded-xl border border-primary/30 bg-primary/5 p-3 flex items-start justify-between gap-3 text-xs">
-          <div className="space-y-0.5 min-w-0">
-            <span className="text-[0.65rem] font-bold uppercase tracking-wider text-primary flex items-center gap-1">
-              <Check className="size-3" />
-              <span>Selected Day Tour Date</span>
-            </span>
-            <div className="font-semibold text-foreground text-xs sm:text-sm truncate">
-              {selectedDateFormatted}
-            </div>
-            <div className="text-[0.7rem] text-muted-foreground flex items-center gap-2">
-              {Math.max(0, selectedDeparture.capacity - selectedDeparture.seats_booked) > 0 ? (
-                <>
-                  <span className="text-success font-medium">Guaranteed Departure</span>
-                  <span>•</span>
-                  <span className="flex items-center gap-1 font-medium text-foreground">
-                    <Users className="size-3 text-primary" />
-                    <span>
-                      {Math.max(0, selectedDeparture.capacity - selectedDeparture.seats_booked)} spot
-                      {Math.max(0, selectedDeparture.capacity - selectedDeparture.seats_booked) === 1 ? '' : 's'} remaining
+      {selectedDeparture && (() => {
+        const selectedCutoff = evaluateBookingCutoff(selectedDeparture.start_date);
+        const isSelectedInquiryOnly = selectedCutoff.inquiryOnly;
+        return (
+          <div
+            className={`rounded-xl border p-3 flex items-start justify-between gap-3 text-xs ${
+              isSelectedInquiryOnly
+                ? 'border-amber-500/40 bg-amber-500/10'
+                : 'border-primary/30 bg-primary/5'
+            }`}
+          >
+            <div className="space-y-0.5 min-w-0">
+              <span
+                className={`text-[0.65rem] font-bold uppercase tracking-wider flex items-center gap-1 ${
+                  isSelectedInquiryOnly ? 'text-amber-800 dark:text-amber-300' : 'text-primary'
+                }`}
+              >
+                {isSelectedInquiryOnly ? <Info className="size-3" /> : <Check className="size-3" />}
+                <span>{isSelectedInquiryOnly ? 'Within 7-Day Cutoff · Inquiry Only' : 'Selected Day Tour Date'}</span>
+              </span>
+              <div className="font-semibold text-foreground text-xs sm:text-sm truncate">
+                {selectedDateFormatted}
+              </div>
+              <div className="text-[0.7rem] text-muted-foreground flex items-center gap-2">
+                {Math.max(0, selectedDeparture.capacity - selectedDeparture.seats_booked) > 0 ? (
+                  isSelectedInquiryOnly ? (
+                    <span className="text-amber-800 dark:text-amber-300 font-medium">
+                      Instant booking closed 7 days prior — inquiry contact required
                     </span>
-                  </span>
-                </>
-              ) : (
-                <span className="text-destructive font-semibold">Sold Out — please select another date</span>
-              )}
+                  ) : (
+                    <>
+                      <span className="text-success font-medium">Guaranteed Departure</span>
+                      <span>•</span>
+                      <span className="flex items-center gap-1 font-medium text-foreground">
+                        <Users className="size-3 text-primary" />
+                        <span>
+                          {Math.max(0, selectedDeparture.capacity - selectedDeparture.seats_booked)} spot
+                          {Math.max(0, selectedDeparture.capacity - selectedDeparture.seats_booked) === 1 ? '' : 's'} remaining
+                        </span>
+                      </span>
+                    </>
+                  )
+                ) : (
+                  <span className="text-destructive font-semibold">Sold Out — please select another date</span>
+                )}
+              </div>
             </div>
-          </div>
 
-          <div className="text-right shrink-0">
-            <div className="text-[0.65rem] uppercase text-muted-foreground">Adult Base</div>
-            <div className="font-bold text-primary text-sm sm:text-base">
-              {formatPrice(selectedDeparture.price_cents, currency)}
+            <div className="text-right shrink-0">
+              <div className="text-[0.65rem] uppercase text-muted-foreground">
+                {selectedDeparture.season_label || 'Adult Base'}
+              </div>
+              <div className="font-bold text-primary text-sm sm:text-base">
+                {formatPrice(selectedDeparture.price_cents, currency)}
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
     </div>
   );
 };

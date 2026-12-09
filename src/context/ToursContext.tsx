@@ -5,11 +5,16 @@ import {
   DestinationRegion,
   DESTINATION_REGIONS,
   TourDay,
+  TourDeparture,
   filterUpcomingDepartures,
   isPastDepartureDate,
 } from '../data/toursData';
 import { Post, POSTS_DATA } from '../data/postsData';
 import { apiFetchJson } from '../utils/apiClient';
+import {
+  applyDepartureOverridesToTour,
+  extractDepartureDeltas,
+} from '../utils/departurePricing';
 
 export interface SiteContent {
   heroTagline: string;
@@ -39,6 +44,7 @@ export interface SiteContent {
   instagramUrl?: string;
   xUrl?: string;
   youtubeUrl?: string;
+  pinterestUrl?: string;
   whatsappUrl?: string;
   astaLogoUrl?: string;
   irsLogoUrl?: string;
@@ -50,6 +56,7 @@ export interface SiteContent {
   trustpilotUrl?: string;
   responsibleTravelUrl?: string;
   tripadvisorUrl?: string;
+  bookmundiUrl?: string;
   trustedSiteUrl?: string;
   trustedSiteLogoUrl?: string;
 }
@@ -63,15 +70,15 @@ const DEFAULT_SITE_CONTENT: SiteContent = {
   vimeoId: '347747035',
   vimeoPoster: 'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1600&q=80',
   brandEthosTitle: 'Travel designed like you are visiting old friends.',
-  brandEthosText1: 'We started Atlas Global Tours with one principle: skip the megaphone bus tours. Instead, we travel in groups of 8 to 12 with guides who grew up in the valleys they show you.',
-  brandEthosText2: 'You will dine in village homes, sip çay in Ottoman caravanserai courtyards, and walk ancient trails long after the day-tripper coaches have departed.',
+  brandEthosText1: 'We started Atlas Global Tours with one principle: skip the megaphone bus tours. Instead, we travel in small groups of up to 10 guests with local guides who grew up in the cities, coastlines, and regions they share with you.',
+  brandEthosText2: 'Across continents, you will share meals at family tables, linger in historic old-town squares and local cafés, and explore iconic trails long after the day-tripper coaches have departed.',
   licensedGuideStat: '100% Licensed Ministry Guides',
   maxPaxStat: 'Max 10 Travellers per group',
-  officeIstanbul: 'Sultanahmet Mah., Divanyolu Cad. No: 42, Fatih, Istanbul, Türkiye',
-  officeUS: '1201 3rd Ave, Suite 2200, Seattle, WA 98101, United States',
+  officeIstanbul: 'Blackout 211-67 Sisli ISTANBUL',
+  officeUS: '1209 MOUNTAIN ROAD PL NE STE N., NM 87110, ALBUQUERQUE',
   contactEmail: 'info@atlasglobaltours.com',
-  contactPhone: '+90 (212) 518 84 92',
-  emergencyPhone: '+90 (532) 745 19 82 (24/7 Operations Duty Manager)',
+  contactPhone: '+1(505) 581 6707',
+  emergencyPhone: '+1(505) 581 6707',
   defaultSingleSupplementPercent: 15,
   roomPolicyNoteDouble: 'Double room for couples (1 large bed).',
   roomPolicyNoteTwin: 'Twin share can be shared by two same-gender travellers or friends (2 single beds).',
@@ -82,7 +89,8 @@ const DEFAULT_SITE_CONTENT: SiteContent = {
   instagramUrl: 'https://instagram.com/atlasglobaltours',
   xUrl: 'https://x.com/atlasglobaltours',
   youtubeUrl: 'https://youtube.com/@atlasglobaltours',
-  whatsappUrl: 'https://wa.me/905067088939',
+  pinterestUrl: 'https://www.pinterest.com/atlasglobaltours',
+  whatsappUrl: 'https://wa.me/15055816707',
   astaLogoUrl: 'https://www.astanyc.com/uploads/1/3/1/3/131383421/astalogonew_4.png',
   irsLogoUrl: 'https://1000logos.net/wp-content/uploads/2022/03/IRS-Logo-1862-500x281.png',
   tourRadarUrl: 'https://www.tourradar.com/o/atlas-global-tours',
@@ -93,6 +101,7 @@ const DEFAULT_SITE_CONTENT: SiteContent = {
   trustpilotUrl: 'https://www.trustpilot.com/review/atlasglobaltours.com',
   responsibleTravelUrl: 'https://www.responsibletravel.com/',
   tripadvisorUrl: 'https://www.tripadvisor.com/',
+  bookmundiUrl: 'https://bookmundi.com/',
   trustedSiteUrl: 'https://www.trustedsite.com/verify?host=atlasglobaltours.com',
   trustedSiteLogoUrl: '/logos/trustedsite-certified-secure.svg',
 };
@@ -107,6 +116,7 @@ interface ToursContextType {
   getTourBySlug: (slug: string) => Tour | undefined;
   addTour: (newTour: Tour) => void;
   updateTour: (id: string, updated: Partial<Tour>) => void;
+  updateTourDepartures: (tourId: string, departuresList: TourDeparture[]) => void;
   deleteTour: (id: string) => void;
   togglePublishTour: (id: string) => void;
   updateItineraryDay: (tourId: string, dayNumber: number, dayData: Partial<TourDay>) => void;
@@ -206,7 +216,7 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         }
       });
 
-      // Merge default tours with any saved overrides
+      // Merge default tours with any saved overrides (including per-departure seasonal prices)
       TOURS_DATA.forEach((defaultTour) => {
         if (deletedSet.has(defaultTour.id)) return;
         const override = overrides.updated?.[defaultTour.id];
@@ -216,11 +226,15 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             departuresList: filterUpcomingDepartures(defaultTour.departuresList),
           });
         } else {
-          const departuresList =
+          const baseDeps =
             override.departuresList && override.departuresList.length > 0
-              ? filterUpcomingDepartures(override.departuresList)
-              : filterUpcomingDepartures(defaultTour.departuresList);
-          merged.push({ ...defaultTour, ...override, departuresList });
+              ? override.departuresList
+              : defaultTour.departuresList;
+          const combined = applyDepartureOverridesToTour(
+            { ...defaultTour, ...override },
+            baseDeps
+          );
+          merged.push(combined);
         }
       });
 
@@ -290,19 +304,62 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   });
 
+  const normalizeLegacySiteContent = (parsed: Partial<SiteContent>): SiteContent => {
+    const next = { ...parsed };
+    if (
+      !next.irsLogoUrl ||
+      next.irsLogoUrl === 'https://logos-world.net/wp-content/uploads/2021/02/IRS-Logo-700x394.png'
+    ) {
+      next.irsLogoUrl = 'https://1000logos.net/wp-content/uploads/2022/03/IRS-Logo-1862-500x281.png';
+    }
+    if (
+      next.brandEthosText1 ===
+      'We started Atlas Global Tours with one principle: skip the megaphone bus tours. Instead, we travel in groups of 8 to 12 with guides who grew up in the valleys they show you.'
+    ) {
+      next.brandEthosText1 = DEFAULT_SITE_CONTENT.brandEthosText1;
+    }
+    if (
+      next.brandEthosText2 ===
+      'You will dine in village homes, sip çay in Ottoman caravanserai courtyards, and walk ancient trails long after the day-tripper coaches have departed.'
+    ) {
+      next.brandEthosText2 = DEFAULT_SITE_CONTENT.brandEthosText2;
+    }
+    if (
+      next.officeIstanbul ===
+      'Sultanahmet Mah., Divanyolu Cad. No: 42, Fatih, Istanbul, Türkiye'
+    ) {
+      next.officeIstanbul = DEFAULT_SITE_CONTENT.officeIstanbul;
+    }
+    if (
+      next.officeUS ===
+      '1201 3rd Ave, Suite 2200, Seattle, WA 98101, United States'
+    ) {
+      next.officeUS = DEFAULT_SITE_CONTENT.officeUS;
+    }
+    if (next.contactEmail === 'contact@atlasglobaltours.com') {
+      next.contactEmail = DEFAULT_SITE_CONTENT.contactEmail;
+    }
+    if (next.contactPhone === '+90 (212) 518 84 92') {
+      next.contactPhone = DEFAULT_SITE_CONTENT.contactPhone;
+    }
+    if (
+      next.emergencyPhone === '+90 (532) 745 19 82 (24/7 Operations Duty Manager)' ||
+      next.emergencyPhone === '+90 (532) 745 19 82'
+    ) {
+      next.emergencyPhone = DEFAULT_SITE_CONTENT.emergencyPhone;
+    }
+    if (next.whatsappUrl === 'https://wa.me/905067088939') {
+      next.whatsappUrl = DEFAULT_SITE_CONTENT.whatsappUrl;
+    }
+    return { ...DEFAULT_SITE_CONTENT, ...next };
+  };
+
   // 4. Site Content State
   const [siteContent, setSiteContent] = useState<SiteContent>(() => {
     try {
       const saved = localStorage.getItem('agt_site_content_v2');
       if (saved) {
-        const parsed = JSON.parse(saved);
-        if (
-          !parsed.irsLogoUrl ||
-          parsed.irsLogoUrl === 'https://logos-world.net/wp-content/uploads/2021/02/IRS-Logo-700x394.png'
-        ) {
-          parsed.irsLogoUrl = 'https://1000logos.net/wp-content/uploads/2022/03/IRS-Logo-1862-500x281.png';
-        }
-        return { ...DEFAULT_SITE_CONTENT, ...parsed };
+        return normalizeLegacySiteContent(JSON.parse(saved));
       }
       return DEFAULT_SITE_CONTENT;
     } catch {
@@ -339,11 +396,33 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           // Newly created custom tour
           updatedTours[t.id] = t;
         } else {
-          // Only persist if fields outside departuresList changed
-          const { departuresList: _curDeps, ...curRest } = t;
-          const { departuresList: _defDeps, ...defRest } = defaultTour;
-          if (JSON.stringify(curRest) !== JSON.stringify(defRest)) {
-            updatedTours[t.id] = { ...t, departuresList: [] };
+          // Persist if tour fields OR per-departure seasonal prices/custom departures changed
+          const deltas = extractDepartureDeltas(t, defaultTour);
+          const hasDepartureDeltas = Boolean(
+            deltas.departure_price_overrides ||
+              deltas.custom_departures ||
+              deltas.removed_departure_ids
+          );
+          const {
+            departuresList: _curDeps,
+            departure_price_overrides: _curOv,
+            custom_departures: _curCust,
+            removed_departure_ids: _curRem,
+            ...curRest
+          } = t;
+          const {
+            departuresList: _defDeps,
+            departure_price_overrides: _defOv,
+            custom_departures: _defCust,
+            removed_departure_ids: _defRem,
+            ...defRest
+          } = defaultTour;
+          if (hasDepartureDeltas || JSON.stringify(curRest) !== JSON.stringify(defRest)) {
+            updatedTours[t.id] = {
+              ...t,
+              ...deltas,
+              departuresList: [],
+            };
           }
         }
       });
@@ -437,16 +516,32 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           dataJson?: Partial<Tour> | null;
           seatOverridesJson?: Record<string, number> | null;
         }>;
+        departures?: Array<{
+          id: string;
+          tourId: string;
+          startDate: string;
+          endDate: string;
+          capacity: number;
+          bookedSeats: number;
+          priceCents: number;
+          depositCents: number;
+          status: string;
+          notes?: string | null;
+        }>;
       }>('/api/db/bootstrap');
 
       if (!active || !res.ok || !res.data?.ok) return;
 
       if (res.data.siteContent && typeof res.data.siteContent === 'object') {
-        setSiteContent((prev) => ({ ...DEFAULT_SITE_CONTENT, ...prev, ...res.data!.siteContent! }));
+        setSiteContent((prev) =>
+          normalizeLegacySiteContent({ ...prev, ...res.data!.siteContent! })
+        );
       }
 
-      if (Array.isArray(res.data.tourOverrides) && res.data.tourOverrides.length > 0) {
-        const dbOverrides = res.data.tourOverrides;
+      const dbOverrides = Array.isArray(res.data.tourOverrides) ? res.data.tourOverrides : [];
+      const dbDepartures = Array.isArray(res.data.departures) ? res.data.departures : [];
+
+      if (dbOverrides.length > 0 || dbDepartures.length > 0) {
         const deletedSet = new Set(dbOverrides.filter((o) => o.deleted).map((o) => o.tourId));
         const overrideById = new Map(dbOverrides.map((o) => [o.tourId, o]));
         const baseMap = new Map(TOURS_DATA.map((t) => [t.id, t]));
@@ -457,14 +552,11 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           if (ov.deleted || baseMap.has(ov.tourId)) return;
           if (ov.dataJson && typeof ov.dataJson === 'object' && ov.dataJson.id && ov.dataJson.title) {
             const customTour = ov.dataJson as Tour;
-            merged.push({
-              ...customTour,
-              departuresList: filterUpcomingDepartures(customTour.departuresList),
-            });
+            merged.push(applyDepartureOverridesToTour(customTour));
           }
         });
 
-        // Default tours merged with any DB dataJson overrides
+        // Default tours merged with any DB dataJson overrides (including per-departure seasonal pricing)
         TOURS_DATA.forEach((defaultTour) => {
           if (deletedSet.has(defaultTour.id)) return;
           const ov = overrideById.get(defaultTour.id);
@@ -476,24 +568,74 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               departuresList: filterUpcomingDepartures(defaultTour.departuresList),
             });
           } else {
-            const departuresList =
+            const baseDeps =
               Array.isArray(dataOverride.departuresList) && dataOverride.departuresList.length > 0
-                ? filterUpcomingDepartures(dataOverride.departuresList)
-                : filterUpcomingDepartures(defaultTour.departuresList);
-            merged.push({ ...defaultTour, ...dataOverride, departuresList });
+                ? dataOverride.departuresList
+                : defaultTour.departuresList;
+            merged.push(
+              applyDepartureOverridesToTour({ ...defaultTour, ...dataOverride }, baseDeps)
+            );
           }
         });
 
-        // Apply DB seat overrides
+        // Group operations-managed DB departures by tourId
+        const opsDepsByTour = new Map<string, typeof dbDepartures>();
+        dbDepartures.forEach((d) => {
+          if (!d.tourId || !d.startDate) return;
+          const list = opsDepsByTour.get(d.tourId) || [];
+          list.push(d);
+          opsDepsByTour.set(d.tourId, list);
+        });
+
+        // Apply Operations DB departures + DB seat overrides
         const withSeats = merged.map((t) => {
-          const upcoming = filterUpcomingDepartures(t.departuresList);
+          let depList = filterUpcomingDepartures(t.departuresList);
+
+          // Merge any Operations Panel departure overrides/additions for this tour
+          const opsDeps = opsDepsByTour.get(t.id);
+          if (opsDeps && opsDeps.length > 0) {
+            const byIdOrDate = new Map<string, TourDeparture>();
+            depList.forEach((dep) => byIdOrDate.set(dep.id, dep));
+            opsDeps.forEach((od) => {
+              const existing =
+                byIdOrDate.get(od.id) ||
+                Array.from(byIdOrDate.values()).find((d) => d.start_date === od.startDate);
+              const priceCents =
+                typeof od.priceCents === 'number' && od.priceCents > 0
+                  ? od.priceCents
+                  : existing?.price_cents || t.price_cents;
+              const mergedDep: TourDeparture = {
+                id: existing?.id || od.id,
+                tour_id: t.id,
+                start_date: od.startDate,
+                end_date: od.endDate || existing?.end_date || od.startDate,
+                price_cents: priceCents,
+                deposit_cents:
+                  typeof od.depositCents === 'number' && od.depositCents > 0
+                    ? od.depositCents
+                    : Math.round(priceCents * 0.1),
+                capacity: od.capacity || existing?.capacity || t.max_pax || 12,
+                seats_booked:
+                  typeof od.bookedSeats === 'number'
+                    ? od.bookedSeats
+                    : existing?.seats_booked || 0,
+                status: od.status || existing?.status || 'guaranteed',
+                season_label: existing?.season_label,
+              };
+              byIdOrDate.set(mergedDep.id, mergedDep);
+            });
+            depList = filterUpcomingDepartures(
+              Array.from(byIdOrDate.values()).sort((a, b) => a.start_date.localeCompare(b.start_date))
+            );
+          }
+
           const seatMap = overrideById.get(t.id)?.seatOverridesJson;
-          if (!seatMap || typeof seatMap !== 'object' || upcoming.length === 0) {
-            return { ...t, departuresList: upcoming };
+          if (!seatMap || typeof seatMap !== 'object' || depList.length === 0) {
+            return { ...t, departuresList: depList };
           }
           return {
             ...t,
-            departuresList: upcoming.map((dep) => {
+            departuresList: depList.map((dep) => {
               const booked = seatMap[dep.id];
               if (typeof booked !== 'number') return dep;
               const clamped = Math.min(dep.capacity, Math.max(0, booked));
@@ -520,8 +662,10 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, []);
 
   const syncTourOverrideToDb = (tour: Tour) => {
-    const isDefault = defaultToursById.has(tour.id);
-    const payload = isDefault ? { ...tour, departuresList: [] } : tour;
+    const defaultTour = defaultToursById.get(tour.id);
+    const isDefault = Boolean(defaultTour);
+    const deltas = isDefault ? extractDepartureDeltas(tour, defaultTour) : {};
+    const payload = isDefault ? { ...tour, ...deltas, departuresList: [] } : tour;
     void apiFetchJson('/api/db/cms/tour-override', {
       method: 'PUT',
       body: { tourId: tour.id, deleted: false, dataJson: payload },
@@ -562,6 +706,22 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       prev.map((t) => {
         if (t.id !== id) return t;
         const nextTour = { ...t, ...updated, updated_at: new Date().toISOString() };
+        syncTourOverrideToDb(nextTour);
+        return nextTour;
+      })
+    );
+  };
+
+  const updateTourDepartures = (tourId: string, departuresList: TourDeparture[]) => {
+    const sorted = [...departuresList].sort((a, b) => a.start_date.localeCompare(b.start_date));
+    setTours((prev) =>
+      prev.map((t) => {
+        if (t.id !== tourId) return t;
+        const nextTour = {
+          ...t,
+          departuresList: filterUpcomingDepartures(sorted),
+          updated_at: new Date().toISOString(),
+        };
         syncTourOverrideToDb(nextTour);
         return nextTour;
       })
@@ -892,6 +1052,7 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         getTourBySlug,
         addTour,
         updateTour,
+        updateTourDepartures,
         deleteTour,
         togglePublishTour,
         updateItineraryDay,

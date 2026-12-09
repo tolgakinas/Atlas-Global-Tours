@@ -6,16 +6,21 @@ import {
   Check,
   Clock,
   Loader2,
+  Pencil,
   Share2,
   Tag,
 } from 'lucide-react';
 import { POSTS_DATA } from '../data/postsData';
 import { SafeArticleContent } from '../components/SafeArticleContent';
+import { BlogPostEditorModal } from '../components/BlogPostEditorModal';
+import { useAuth } from '../context/AuthContext';
+import { getAdminSessionToken } from '../utils/adminSession';
 import {
   estimateReadingTimeMinutes,
   type JournalPost,
   type JournalPostSummary,
 } from '../utils/journalPosts';
+import { resetDefaultSEO, updateBlogPostSEO } from '../utils/tourSeo';
 
 interface BlogPostPageProps {
   slug: string;
@@ -40,11 +45,16 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
   onNavigate,
   onSelectPost,
 }) => {
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'admin' || Boolean(getAdminSessionToken());
+
   const [post, setPost] = useState<JournalPost | null>(() => findLocalPost(slug));
   const [related, setRelated] = useState<JournalPostSummary[]>([]);
   const [loading, setLoading] = useState<boolean>(() => !findLocalPost(slug));
   const [notFound, setNotFound] = useState(false);
   const [copiedShare, setCopiedShare] = useState(false);
+  const [editorOpen, setEditorOpen] = useState(false);
+  const [savedNotice, setSavedNotice] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -82,18 +92,9 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
 
   useEffect(() => {
     if (!post) return;
-    const prevTitle = document.title;
-    document.title = `${post.title} | Atlas Global Tours Journal`;
-    const metaEl = document.querySelector('meta[name="description"]');
-    const prevDesc = metaEl?.getAttribute('content') || '';
-    if (metaEl && (post.metaDescription || post.excerpt)) {
-      metaEl.setAttribute('content', post.metaDescription || post.excerpt);
-    }
+    updateBlogPostSEO(post);
     return () => {
-      document.title = prevTitle;
-      if (metaEl && prevDesc) {
-        metaEl.setAttribute('content', prevDesc);
-      }
+      resetDefaultSEO();
     };
   }, [post]);
 
@@ -155,14 +156,35 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
   return (
     <div className="min-h-screen py-12 lg:py-16">
       <div className="container-page max-w-3xl">
-        <button
-          type="button"
-          onClick={() => onNavigate('/blog')}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors mb-6 cursor-pointer"
-        >
-          <ArrowLeft className="size-3.5" />
-          Back to journal
-        </button>
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <button
+            type="button"
+            onClick={() => onNavigate('/blog')}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+          >
+            <ArrowLeft className="size-3.5" />
+            Back to journal
+          </button>
+
+          {isAdmin && (
+            <div className="flex items-center gap-2">
+              {savedNotice && (
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                  <Check className="size-3.5" />
+                  <span>Saved</span>
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={() => setEditorOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-primary/30 bg-primary/10 px-3.5 py-1.5 text-xs font-bold text-primary hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer shadow-2xs"
+              >
+                <Pencil className="size-3.5" />
+                <span>Edit Article</span>
+              </button>
+            </div>
+          )}
+        </div>
 
         <header className="mb-8">
           <div className="flex flex-wrap items-center gap-2.5 text-xs text-muted-foreground mb-3">
@@ -288,6 +310,24 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
           </section>
         )}
       </div>
+
+      {isAdmin && post && (
+        <BlogPostEditorModal
+          isOpen={editorOpen}
+          mode="edit"
+          initialPost={post}
+          postIdOrSlug={post.id || post.slug}
+          onClose={() => setEditorOpen(false)}
+          onSaved={(updatedPost) => {
+            setPost(updatedPost);
+            setSavedNotice(true);
+            window.setTimeout(() => setSavedNotice(false), 3000);
+            if (updatedPost.slug && updatedPost.slug !== slug) {
+              onSelectPost(updatedPost.slug);
+            }
+          }}
+        />
+      )}
     </div>
   );
 };

@@ -4,6 +4,9 @@ import {
   Compass,
   Globe,
   ExternalLink,
+  ArrowUpRight,
+  Mail,
+  Phone,
   Lock,
   CreditCard,
 } from 'lucide-react';
@@ -96,6 +99,18 @@ export const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = 'si
     className={className}
   >
     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.888 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+  </svg>
+);
+
+// Authentic Official Pinterest Brand Mark
+export const PinterestIcon: React.FC<{ className?: string }> = ({ className = 'size-4' }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+    className={className}
+  >
+    <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z" />
   </svg>
 );
 
@@ -324,352 +339,400 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         </div>
       </div>
 
-      {/* Main Footer Navigation: 5 Balanced Columns with Even Baselines */}
-      <div className="container-page grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-7 py-10">
-        {/* Column 1: Brand & Social */}
-        <div className="space-y-4">
-          <button
-            type="button"
-            onClick={() => onNavigate('/')}
-            className="cursor-pointer text-left inline-block transition-opacity hover:opacity-90"
-            aria-label="Atlas Global Tours Home"
-          >
-            <img
-              src="/atlas-logo.png"
-              alt="Atlas Global Tours"
-              className="h-7 w-auto brightness-0 invert"
-            />
-          </button>
-
-          <p className="text-xs text-sidebar-foreground/75 leading-relaxed max-w-xs">
-            Direct boutique tour operator running small group multi-day expeditions and day journeys led exclusively by licensed local guides across Europe, Asia, Africa, the Mediterranean, and the Americas.
-          </p>
-
-          {/* Social Media Channels Evenly Sized & Lined Up */}
-          <div className="space-y-2 pt-1">
-            <span className="text-[0.6875rem] uppercase tracking-wider font-semibold text-sidebar-primary block">
-              Connect With Us
-            </span>
-            <div className="flex flex-wrap items-center gap-2">
-              {/* Facebook */}
-              <a
-                href={siteContent.facebookUrl || "https://facebook.com/atlasglobaltours"}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Follow Atlas Global Tours on Facebook"
-                title="Facebook"
-                className="size-9 rounded-lg border border-sidebar-border/80 bg-[#252d37]/90 hover:bg-[#1877F2] hover:border-[#1877F2] hover:text-white text-sidebar-foreground flex items-center justify-center transition-all cursor-pointer shadow-xs"
+      {/* Main Footer Navigation: Proportional Editorial Grid with Balanced Baselines */}
+      <div className="container-page py-12 lg:py-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.75fr_1fr_1fr_1.1fr_1.2fr] gap-x-7 xl:gap-x-8 gap-y-10 items-start">
+          {/* Column 1: Brand Identity, Contact & Social */}
+          <div className="space-y-5 sm:col-span-2 lg:col-span-1">
+            <div className="space-y-3.5">
+              <button
+                type="button"
+                onClick={() => onNavigate('/')}
+                className="cursor-pointer text-left inline-flex items-center transition-opacity duration-150 hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-primary rounded-sm"
+                aria-label="Atlas Global Tours Home"
               >
-                <FacebookIcon className="size-4" />
-              </a>
+                <img
+                  src="/atlas-logo.png"
+                  alt="Atlas Global Tours"
+                  className="h-7 w-auto brightness-0 invert"
+                />
+              </button>
 
-              {/* Instagram */}
-              <a
-                href={siteContent.instagramUrl || "https://instagram.com/atlasglobaltours"}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Follow Atlas Global Tours on Instagram"
-                title="Instagram"
-                className="size-9 rounded-lg border border-sidebar-border/80 bg-[#252d37]/90 hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#dc2743] hover:to-[#bc1888] hover:border-[#dc2743] hover:text-white text-sidebar-foreground flex items-center justify-center transition-all cursor-pointer shadow-xs"
-              >
-                <InstagramIcon className="size-4" />
-              </a>
+              <p className="text-[0.8125rem] text-sidebar-foreground/70 leading-relaxed max-w-sm">
+                Direct boutique tour operator running small-group multi-day expeditions and day journeys led exclusively by licensed local guides across Europe, Asia, Africa, the Mediterranean, and the Americas.
+              </p>
 
-              {/* WhatsApp */}
-              <a
-                href={siteContent.whatsappUrl || "https://wa.me/905067088939"}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Chat with Atlas Global Tours on WhatsApp"
-                title="WhatsApp Direct Inquiry"
-                className="size-9 rounded-lg border border-sidebar-border/80 bg-[#252d37]/90 hover:bg-[#25D366] hover:border-[#25D366] hover:text-white text-sidebar-foreground flex items-center justify-center transition-all cursor-pointer shadow-xs"
-              >
-                <WhatsAppIcon className="size-4" />
-              </a>
+              {/* Direct Contact Quick Links */}
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-sidebar-foreground/70 pt-0.5">
+                <a
+                  href={`mailto:${siteContent.contactEmail || 'info@atlasglobaltours.com'}`}
+                  className="inline-flex items-center gap-1.5 hover:text-sidebar-primary transition-colors duration-150"
+                >
+                  <Mail className="size-3.5 text-sidebar-primary/80 shrink-0" />
+                  <span>{siteContent.contactEmail || 'info@atlasglobaltours.com'}</span>
+                </a>
+                <a
+                  href={`tel:${(siteContent.contactPhone || '+1(505) 581 6707').replace(/[^+\d]/g, '')}`}
+                  className="inline-flex items-center gap-1.5 hover:text-sidebar-primary transition-colors duration-150 tabular-nums"
+                >
+                  <Phone className="size-3.5 text-sidebar-primary/80 shrink-0" />
+                  <span>{siteContent.contactPhone || '+1(505) 581 6707'}</span>
+                </a>
+              </div>
+            </div>
 
-              {/* TikTok */}
-              <a
-                href={siteContent.tiktokUrl || "https://www.tiktok.com/@atlasglobaltours"}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Follow Atlas Global Tours on TikTok"
-                title="TikTok"
-                className="size-9 rounded-lg border border-sidebar-border/80 bg-[#252d37]/90 hover:bg-black hover:border-[#25F4EE] hover:text-[#25F4EE] text-sidebar-foreground flex items-center justify-center transition-all cursor-pointer shadow-xs"
-              >
-                <TikTokIcon className="size-4" />
-              </a>
+            {/* Social Media Channels: Symmetrical 4x2 on compact, single 8x1 row on wide desktop */}
+            <div className="space-y-2.5 pt-1">
+              <span className="text-[0.6875rem] uppercase tracking-[0.18em] font-semibold text-sidebar-primary/90 block">
+                Connect With Us
+              </span>
+              <div className="grid grid-cols-4 xl:flex xl:flex-nowrap items-center gap-2 xl:gap-1.5 w-fit">
+                {/* Facebook */}
+                <a
+                  href={siteContent.facebookUrl || "https://facebook.com/atlasglobaltours"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow Atlas Global Tours on Facebook"
+                  title="Facebook"
+                  className="size-9 xl:size-8.5 rounded-lg border border-white/10 bg-white/[0.04] hover:bg-[#1877F2] hover:border-[#1877F2] hover:text-white hover:-translate-y-0.5 text-sidebar-foreground/80 flex items-center justify-center transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-primary"
+                >
+                  <FacebookIcon className="size-4" />
+                </a>
 
-              {/* LinkedIn */}
-              <a
-                href={siteContent.linkedinUrl || "https://www.linkedin.com/company/atlasglobaltours"}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Follow Atlas Global Tours on LinkedIn"
-                title="LinkedIn"
-                className="size-9 rounded-lg border border-sidebar-border/80 bg-[#252d37]/90 hover:bg-[#0A66C2] hover:border-[#0A66C2] hover:text-white text-sidebar-foreground flex items-center justify-center transition-all cursor-pointer shadow-xs"
-              >
-                <LinkedInIcon className="size-4" />
-              </a>
+                {/* Instagram */}
+                <a
+                  href={siteContent.instagramUrl || "https://instagram.com/atlasglobaltours"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow Atlas Global Tours on Instagram"
+                  title="Instagram"
+                  className="size-9 xl:size-8.5 rounded-lg border border-white/10 bg-white/[0.04] hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#dc2743] hover:to-[#bc1888] hover:border-[#dc2743] hover:text-white hover:-translate-y-0.5 text-sidebar-foreground/80 flex items-center justify-center transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-primary"
+                >
+                  <InstagramIcon className="size-4" />
+                </a>
 
-              {/* Twitter / X */}
-              <a
-                href={siteContent.xUrl || "https://x.com/atlasglobaltours"}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Follow Atlas Global Tours on Twitter/X"
-                title="Twitter / X"
-                className="size-9 rounded-lg border border-sidebar-border/80 bg-[#252d37]/90 hover:bg-black hover:border-sidebar-foreground/50 hover:text-white text-sidebar-foreground flex items-center justify-center transition-all cursor-pointer shadow-xs"
-              >
-                <XIcon className="size-3.5" />
-              </a>
+                {/* WhatsApp */}
+                <a
+                  href={siteContent.whatsappUrl || "https://wa.me/15055816707"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat with Atlas Global Tours on WhatsApp"
+                  title="WhatsApp Direct Inquiry"
+                  className="size-9 xl:size-8.5 rounded-lg border border-white/10 bg-white/[0.04] hover:bg-[#25D366] hover:border-[#25D366] hover:text-white hover:-translate-y-0.5 text-sidebar-foreground/80 flex items-center justify-center transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-primary"
+                >
+                  <WhatsAppIcon className="size-4" />
+                </a>
 
-              {/* YouTube */}
-              <a
-                href={siteContent.youtubeUrl || "https://youtube.com/@atlasglobaltours"}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Follow Atlas Global Tours on YouTube"
-                title="YouTube"
-                className="size-9 rounded-lg border border-sidebar-border/80 bg-[#252d37]/90 hover:bg-[#FF0000] hover:border-[#FF0000] hover:text-white text-sidebar-foreground flex items-center justify-center transition-all cursor-pointer shadow-xs"
-              >
-                <YouTubeIcon className="size-4" />
-              </a>
+                {/* TikTok */}
+                <a
+                  href={siteContent.tiktokUrl || "https://www.tiktok.com/@atlasglobaltours"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow Atlas Global Tours on TikTok"
+                  title="TikTok"
+                  className="size-9 xl:size-8.5 rounded-lg border border-white/10 bg-white/[0.04] hover:bg-black hover:border-[#25F4EE] hover:text-[#25F4EE] hover:-translate-y-0.5 text-sidebar-foreground/80 flex items-center justify-center transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-primary"
+                >
+                  <TikTokIcon className="size-4" />
+                </a>
+
+                {/* LinkedIn */}
+                <a
+                  href={siteContent.linkedinUrl || "https://www.linkedin.com/company/atlasglobaltours"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow Atlas Global Tours on LinkedIn"
+                  title="LinkedIn"
+                  className="size-9 xl:size-8.5 rounded-lg border border-white/10 bg-white/[0.04] hover:bg-[#0A66C2] hover:border-[#0A66C2] hover:text-white hover:-translate-y-0.5 text-sidebar-foreground/80 flex items-center justify-center transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-primary"
+                >
+                  <LinkedInIcon className="size-4" />
+                </a>
+
+                {/* Twitter / X */}
+                <a
+                  href={siteContent.xUrl || "https://x.com/atlasglobaltours"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow Atlas Global Tours on Twitter/X"
+                  title="Twitter / X"
+                  className="size-9 xl:size-8.5 rounded-lg border border-white/10 bg-white/[0.04] hover:bg-black hover:border-white/40 hover:text-white hover:-translate-y-0.5 text-sidebar-foreground/80 flex items-center justify-center transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-primary"
+                >
+                  <XIcon className="size-3.5" />
+                </a>
+
+                {/* YouTube */}
+                <a
+                  href={siteContent.youtubeUrl || "https://youtube.com/@atlasglobaltours"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow Atlas Global Tours on YouTube"
+                  title="YouTube"
+                  className="size-9 xl:size-8.5 rounded-lg border border-white/10 bg-white/[0.04] hover:bg-[#FF0000] hover:border-[#FF0000] hover:text-white hover:-translate-y-0.5 text-sidebar-foreground/80 flex items-center justify-center transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-primary"
+                >
+                  <YouTubeIcon className="size-4" />
+                </a>
+
+                {/* Pinterest */}
+                <a
+                  href={siteContent.pinterestUrl || "https://www.pinterest.com/atlasglobaltours"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow Atlas Global Tours on Pinterest"
+                  title="Pinterest"
+                  className="size-9 xl:size-8.5 rounded-lg border border-white/10 bg-white/[0.04] hover:bg-[#E60023] hover:border-[#E60023] hover:text-white hover:-translate-y-0.5 text-sidebar-foreground/80 flex items-center justify-center transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-primary"
+                >
+                  <PinterestIcon className="size-4" />
+                </a>
+              </div>
+            </div>
+
+            {/* Active Display Currency Metadata */}
+            <div className="flex items-center gap-2 text-xs text-sidebar-foreground/65 pt-3 border-t border-white/[0.08] max-w-xs">
+              <Globe className="size-3.5 text-sidebar-primary/90 shrink-0" />
+              <span>Display Currency</span>
+              <span aria-hidden="true" className="text-sidebar-foreground/30">·</span>
+              <strong className="text-sidebar-foreground font-semibold">{currency}</strong>
+              <span className="text-sidebar-foreground/50">(OANDA)</span>
             </div>
           </div>
 
-          {/* Active Display Currency */}
-          <div className="flex items-center gap-2 text-xs text-sidebar-foreground/70 pt-1">
-            <Globe className="size-3.5 text-sidebar-primary shrink-0" />
-            <span>
-              Display Currency: <strong className="text-sidebar-foreground font-semibold">{currency}</strong> (OANDA)
-            </span>
-          </div>
-        </div>
-
-        {/* Column 2: Journeys */}
-        <div className="space-y-3">
-          <h3 className="eyebrow text-sidebar-primary tracking-wider">Journeys</h3>
-          <ul className="space-y-1.5 text-sm text-sidebar-foreground/80">
-            <li>
-              <button
-                type="button"
-                onClick={() => onNavigate('/tours')}
-                className="h-7.5 flex items-center hover:text-sidebar-primary transition-colors cursor-pointer text-left"
-              >
-                Multi-day expeditions
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => onNavigate('/day-tours')}
-                className="h-7.5 flex items-center hover:text-sidebar-primary transition-colors cursor-pointer text-left"
-              >
-                Day tours & excursions
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => onNavigate('/compare')}
-                className="h-7.5 flex items-center hover:text-sidebar-primary transition-colors cursor-pointer text-left"
-              >
-                Compare Journeys
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => onNavigate('/blog')}
-                className="h-7.5 flex items-center hover:text-sidebar-primary transition-colors cursor-pointer text-left"
-              >
-                Journal & Field Guides
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => onNavigate('/about')}
-                className="h-7.5 flex items-center hover:text-sidebar-primary transition-colors cursor-pointer text-left"
-              >
-                About our mission
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => onNavigate('/contact')}
-                className="h-7.5 flex items-center hover:text-sidebar-primary transition-colors cursor-pointer text-left"
-              >
-                Custom trip inquiry
-              </button>
-            </li>
-          </ul>
-        </div>
-
-        {/* Column 3: Impact & Ethics */}
-        <div className="space-y-3">
-          <h3 className="eyebrow text-sidebar-primary tracking-wider">Impact & Care</h3>
-          <ul className="space-y-1.5 text-sm text-sidebar-foreground/80">
-            <li>
-              <button
-                type="button"
-                onClick={() => onNavigate('/sustainable-tourism')}
-                className="h-7.5 flex items-center hover:text-sidebar-primary transition-colors cursor-pointer text-left"
-              >
-                Sustainable Tourism
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => onNavigate('/responsible-travel')}
-                className="h-7.5 flex items-center hover:text-sidebar-primary transition-colors cursor-pointer text-left"
-              >
-                Responsible Travel
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => onNavigate('/atlas-cares')}
-                className="h-7.5 flex items-center hover:text-sidebar-primary transition-colors cursor-pointer text-left text-primary font-medium"
-              >
-                Atlas Cares Initiative
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => onNavigate('/modern-slavery-act')}
-                className="h-7.5 flex items-center hover:text-sidebar-primary transition-colors cursor-pointer text-left"
-              >
-                Modern Slavery Act
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => onNavigate('/about')}
-                className="h-7.5 flex items-center hover:text-sidebar-primary transition-colors cursor-pointer text-left text-xs"
-              >
-                Safety & Standards
-              </button>
-            </li>
-          </ul>
-        </div>
-
-        {/* Column 4: Travelers & Legal */}
-        <div className="space-y-3">
-          <h3 className="eyebrow text-sidebar-primary tracking-wider">Travelers & Legal</h3>
-          <ul className="space-y-1.5 text-sm text-sidebar-foreground/80">
-            <li>
-              <button
-                type="button"
-                onClick={() => onNavigate('/login')}
-                className="h-7.5 flex items-center hover:text-sidebar-primary transition-colors cursor-pointer text-left"
-              >
-                Traveler portal login
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => onNavigate('/account')}
-                className="h-7.5 flex items-center hover:text-sidebar-primary transition-colors cursor-pointer text-left"
-              >
-                My Bookings & Vouchers
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => onNavigate('/advisor')}
-                className="h-7.5 flex items-center hover:text-sidebar-primary transition-colors cursor-pointer text-left"
-              >
-                Advisor Portal (20% Comm)
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => onNavigate('/terms')}
-                className="h-7.5 flex items-center hover:text-sidebar-primary transition-colors cursor-pointer text-left"
-              >
-                Terms & Conditions
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => onNavigate('/privacy')}
-                className="h-7.5 flex items-center hover:text-sidebar-primary transition-colors cursor-pointer text-left"
-              >
-                Privacy Policy
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => onNavigate('/sitemap')}
-                className="h-7.5 flex items-center hover:text-sidebar-primary transition-colors cursor-pointer text-left font-medium"
-              >
-                Sitemap & Directory
-              </button>
-            </li>
-          </ul>
-        </div>
-
-        {/* Column 5: Staff Operations */}
-        <div className="space-y-3">
-          <h3 className="eyebrow text-sidebar-primary tracking-wider">Operations</h3>
-          <p className="text-xs text-sidebar-foreground/60 leading-relaxed">
-            Consoles for certified guides and logistics teams.
-          </p>
-
-          {/* Operations and Admin buttons placed side-by-side on an Even Line */}
-          <div className="grid grid-cols-2 gap-2 pt-1">
-            <button
-              type="button"
-              onClick={() => onNavigate('/operations')}
-              className="h-9 rounded-lg border border-sidebar-border/80 bg-[#252d37]/90 hover:bg-sidebar-primary hover:text-sidebar-primary-foreground px-2 text-xs font-semibold transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-xs"
-              title="Operations & Departures Dashboard"
-            >
-              <Compass className="size-3 text-sidebar-primary group-hover:text-sidebar-primary-foreground shrink-0" />
-              <span className="truncate">Ops</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onNavigate('/admin')}
-              className="h-9 rounded-lg border border-sidebar-border/80 bg-[#252d37]/90 hover:bg-sidebar-primary hover:text-sidebar-primary-foreground px-2 text-xs font-semibold transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-xs"
-              title="Website Admin Content Management System"
-            >
-              <Shield className="size-3 text-sidebar-primary group-hover:text-sidebar-primary-foreground shrink-0" />
-              <span className="truncate">Admin</span>
-            </button>
+          {/* Column 2: Journeys */}
+          <div className="space-y-4">
+            <div className="pb-2.5 border-b border-white/[0.08]">
+              <h3 className="eyebrow text-sidebar-primary tracking-[0.18em]">Journeys</h3>
+            </div>
+            <ul className="space-y-2.5 text-[0.84rem] text-sidebar-foreground/80">
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/tours')}
+                  className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
+                >
+                  Multi-Day Expeditions
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/day-tours')}
+                  className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
+                >
+                  Day Tours & Excursions
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/compare')}
+                  className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
+                >
+                  Compare Journeys
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/blog')}
+                  className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
+                >
+                  Journal & Field Guides
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/about')}
+                  className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
+                >
+                  About Our Mission
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/contact')}
+                  className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
+                >
+                  Custom Trip Inquiry
+                </button>
+              </li>
+            </ul>
           </div>
 
-          <ul className="space-y-1.5 text-sm text-sidebar-foreground/80 pt-1">
-            <li>
-              <button
-                type="button"
-                onClick={() => onNavigate('/operations')}
-                className="h-7 flex items-center hover:text-sidebar-primary transition-colors cursor-pointer text-left text-xs"
-              >
-                Guide Network Roster
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => onNavigate('/contact')}
-                className="h-7 flex items-center hover:text-sidebar-primary transition-colors cursor-pointer text-left text-xs"
-              >
-                Direct Support Desk
-              </button>
-            </li>
-          </ul>
+          {/* Column 3: Impact & Care */}
+          <div className="space-y-4">
+            <div className="pb-2.5 border-b border-white/[0.08]">
+              <h3 className="eyebrow text-sidebar-primary tracking-[0.18em]">Impact & Care</h3>
+            </div>
+            <ul className="space-y-2.5 text-[0.84rem] text-sidebar-foreground/80">
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/sustainable-tourism')}
+                  className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
+                >
+                  Sustainable Tourism
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/responsible-travel')}
+                  className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
+                >
+                  Responsible Travel
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/atlas-cares')}
+                  className="inline-flex items-center text-left text-emerald-300 font-medium hover:text-emerald-200 hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-emerald-200"
+                >
+                  Atlas Cares Initiative
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/modern-slavery-act')}
+                  className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
+                >
+                  Modern Slavery Act
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/about')}
+                  className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
+                >
+                  Safety & Standards
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 4: Travelers & Legal */}
+          <div className="space-y-4">
+            <div className="pb-2.5 border-b border-white/[0.08]">
+              <h3 className="eyebrow text-sidebar-primary tracking-[0.18em]">Travelers & Legal</h3>
+            </div>
+            <ul className="space-y-2.5 text-[0.84rem] text-sidebar-foreground/80">
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/login')}
+                  className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
+                >
+                  Traveler Portal Login
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/account')}
+                  className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
+                >
+                  My Bookings & Vouchers
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/advisor')}
+                  className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary whitespace-nowrap"
+                >
+                  Advisor Portal (20% Comm)
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/terms')}
+                  className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
+                >
+                  Terms & Conditions
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/privacy')}
+                  className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
+                >
+                  Privacy Policy
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/sitemap')}
+                  className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
+                >
+                  Sitemap & Directory
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 5: Operations & Staff Consoles */}
+          <div className="space-y-4">
+            <div className="pb-2.5 border-b border-white/[0.08]">
+              <h3 className="eyebrow text-sidebar-primary tracking-[0.18em]">Operations</h3>
+            </div>
+
+            <div className="rounded-xl border border-white/[0.09] bg-white/[0.03] p-4 space-y-3.5">
+              <p className="text-xs text-sidebar-foreground/65 leading-relaxed">
+                Internal portals for certified guides and logistics teams.
+              </p>
+
+              {/* Operations and Admin buttons side-by-side */}
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/operations')}
+                  className="group h-9 rounded-lg border border-white/12 bg-white/[0.05] hover:bg-sidebar-primary hover:border-sidebar-primary hover:text-sidebar-primary-foreground px-2.5 text-xs font-semibold text-sidebar-foreground transition-all duration-150 cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-primary"
+                  title="Operations & Departures Dashboard"
+                >
+                  <Compass className="size-3.5 text-sidebar-primary group-hover:text-sidebar-primary-foreground transition-colors shrink-0" />
+                  <span>Ops</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/admin')}
+                  className="group h-9 rounded-lg border border-white/12 bg-white/[0.05] hover:bg-sidebar-primary hover:border-sidebar-primary hover:text-sidebar-primary-foreground px-2.5 text-xs font-semibold text-sidebar-foreground transition-all duration-150 cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-primary"
+                  title="Website Admin Content Management System"
+                >
+                  <Shield className="size-3.5 text-sidebar-primary group-hover:text-sidebar-primary-foreground transition-colors shrink-0" />
+                  <span>Admin</span>
+                </button>
+              </div>
+
+              <ul className="space-y-2 pt-2.5 border-t border-white/[0.08] text-[0.8125rem] text-sidebar-foreground/75">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/operations')}
+                    className="group w-full flex items-center justify-between hover:text-sidebar-primary transition-colors duration-150 cursor-pointer text-left"
+                  >
+                    <span>Guide Network Roster</span>
+                    <ArrowUpRight className="size-3.5 opacity-45 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-150 shrink-0" />
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/contact')}
+                    className="group w-full flex items-center justify-between hover:text-sidebar-primary transition-colors duration-150 cursor-pointer text-left"
+                  >
+                    <span>Direct Support Desk</span>
+                    <ArrowUpRight className="size-3.5 opacity-45 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-150 shrink-0" />
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -690,8 +753,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </p>
           </div>
 
-          {/* 8 Logos Spread & Lined Up Evenly Across 8 Columns on XL Desktop (4x2 on Tablet/Laptop) */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-3 items-stretch">
+          {/* 9 Logos Spread & Lined Up Evenly Across 9 Columns on XL Desktop (3x3 on Tablet/Laptop) */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-9 gap-3 items-stretch">
             {/* 1. Trustpilot */}
             <a
               href={siteContent.trustpilotUrl || "https://www.trustpilot.com/review/atlasglobaltours.com"}
@@ -875,6 +938,27 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <span className="text-[0.625rem] text-[#005128] font-semibold mt-1 flex items-center gap-1">
                 Traveler Reviews
                 <ExternalLink className="size-2 text-neutral-400 group-hover:text-[#34E0A1]" />
+              </span>
+            </a>
+
+            {/* 9. Bookmundi */}
+            <a
+              href={siteContent.bookmundiUrl || "https://bookmundi.com/"}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-col items-center justify-center p-3 rounded-xl border border-white/20 bg-white shadow-xs transition-all hover:border-[#3da663] hover:shadow-md hover:-translate-y-0.5 cursor-pointer group h-16 w-full text-center"
+              title="Bookmundi - Atlas Global Tours Marketplace Partner"
+              aria-label="Bookmundi"
+            >
+              <img
+                src="/logos/bookmundi-logo.png"
+                alt="Bookmundi"
+                className="h-4.5 w-auto max-w-[100px] object-contain transition-transform group-hover:scale-105"
+                loading="lazy"
+              />
+              <span className="text-[0.625rem] text-[#236f40] font-semibold mt-1.5 flex items-center gap-1">
+                Verified Partner
+                <ExternalLink className="size-2 text-neutral-400 group-hover:text-[#3da663]" />
               </span>
             </a>
           </div>

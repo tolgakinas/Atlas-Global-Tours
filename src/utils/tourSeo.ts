@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { Tour } from '../data/toursData';
+import { Tour, filterUpcomingDepartures } from '../data/toursData';
+import type { JournalPost } from './journalPosts';
 
 export interface TourSeoData {
   title: string;
@@ -13,6 +14,24 @@ export interface TourSeoData {
   reviewCount?: number;
 }
 
+export interface SchemaFaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface PageSeoOptions {
+  path: string;
+  title: string;
+  description: string;
+  pageType?: 'WebPage' | 'CollectionPage' | 'AboutPage' | 'ContactPage';
+  breadcrumbs?: Array<{ name: string; path: string }>;
+  imageUrl?: string;
+  itemList?: Array<{ name: string; url: string }>;
+  noindex?: boolean;
+}
+
+const DEFAULT_ORIGIN = 'https://www.atlasglobaltours.com';
+
 const DEFAULT_SEO = {
   title: 'Atlas Global Tours | Authentic Small Group Journeys Worldwide',
   description:
@@ -20,42 +39,82 @@ const DEFAULT_SEO = {
   imageUrl:
     'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1200&q=80',
   siteName: 'Atlas Global Tours',
-  url: typeof window !== 'undefined' ? window.location.origin : 'https://atlasglobaltours.com',
 };
+
+function getOrigin(): string {
+  if (typeof window !== 'undefined' && window.location?.origin) {
+    return window.location.origin.replace(/\/+$/, '');
+  }
+  return DEFAULT_ORIGIN;
+}
+
+function getOrganizationSchema(origin: string) {
+  return {
+    '@type': 'TravelAgency',
+    '@id': `${origin}/#organization`,
+    name: 'Atlas Global Tours',
+    url: origin,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${origin}/atlas-logo.png`,
+    },
+    telephone: '+1-505-581-6707',
+    email: 'bookings@atlasglobaltours.com',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '1209 Mountain Road Pl NE Ste N',
+      addressLocality: 'Albuquerque',
+      addressRegion: 'NM',
+      postalCode: '87110',
+      addressCountry: 'US',
+    },
+    sameAs: [
+      'https://facebook.com/atlasglobaltours',
+      'https://instagram.com/atlasglobaltours',
+      'https://www.tiktok.com/@atlasglobaltours',
+      'https://www.linkedin.com/company/atlasglobaltours',
+      'https://www.pinterest.com/atlasglobaltours',
+      'https://x.com/atlasglobaltours',
+      'https://youtube.com/@atlasglobaltours',
+      'https://www.trustpilot.com/review/atlasglobaltours.com',
+    ],
+  };
+}
+
+function stripMarkup(raw: string): string {
+  return (raw || '')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&[a-z0-9#]+;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function clampMetaDescription(raw: string, fallback: string): string {
+  const clean = stripMarkup(raw) || fallback;
+  if (clean.length <= 160) return clean;
+  const cut = clean.slice(0, 155);
+  const lastSpace = cut.lastIndexOf(' ');
+  return (lastSpace > 100 ? cut.slice(0, lastSpace) : cut) + '...';
+}
 
 /**
  * Extracts and formats clean, social-optimized Open Graph and Twitter card meta tag data for a tour.
- * Follows Google & social card guidelines: 30-60 char title, 120-160 char description, high-res image.
  */
 export function getTourSeoData(
   tour: Tour,
   ratingStats?: { averageRating: number; totalReviews: number }
 ): TourSeoData {
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://atlasglobaltours.com';
+  const origin = getOrigin();
   const pageUrl = `${origin}/tours/${tour.slug}`;
-
-  // Formulate a branded, compelling title (30-60 chars)
   const title = `${tour.title} | Atlas Global Tours`;
 
-  // Create clean, crisp 120-160 character description without HTML tags or markdown
-  let rawDesc = (tour.summary || tour.description || '').trim();
-  rawDesc = rawDesc
-    .replace(/<[^>]*>/g, '') // remove HTML tags
-    .replace(/&[a-z0-9#]+;/gi, ' ') // remove HTML entities
-    .replace(/\s+/g, ' ') // collapse whitespaces
-    .trim();
+  const tourTypeLabel =
+    tour.tour_type === 'day' ? 'guided day tour' : `${tour.days}-day small group expedition`;
+  const fallbackDesc = `Experience ${tour.title} — an authentic ${tourTypeLabel} led by licensed local guides. Guaranteed departures and curated boutique itineraries.`;
+  const rawDesc = stripMarkup(tour.summary || tour.description || '');
+  const description =
+    rawDesc.length < 50 ? fallbackDesc : clampMetaDescription(rawDesc, fallbackDesc);
 
-  let description = rawDesc;
-  if (description.length > 158) {
-    const cut = description.slice(0, 155);
-    const lastSpace = cut.lastIndexOf(' ');
-    description = (lastSpace > 100 ? cut.slice(0, lastSpace) : cut) + '...';
-  } else if (description.length < 50) {
-    const tourTypeLabel = tour.tour_type === 'day' ? 'guided day tour' : `${tour.days}-day small group expedition`;
-    description = `Experience the ${tour.title} — an authentic ${tourTypeLabel} led by licensed local guides. Guaranteed departures and curated boutique itineraries.`;
-  }
-
-  // Ensure high-resolution image URL for summary_large_image card
   const imageUrl =
     tour.hero_image ||
     (tour.gallery && tour.gallery.length > 0 ? tour.gallery[0] : DEFAULT_SEO.imageUrl);
@@ -73,9 +132,6 @@ export function getTourSeoData(
   };
 }
 
-/**
- * Dynamically sets or creates a meta tag in document.head
- */
 function setMetaTag(selector: string, attrName: string, attrValue: string, content: string) {
   if (typeof document === 'undefined') return;
   let element = document.head.querySelector(selector) as HTMLMetaElement | null;
@@ -87,9 +143,14 @@ function setMetaTag(selector: string, attrName: string, attrValue: string, conte
   element.setAttribute('content', content);
 }
 
-/**
- * Sets or creates a <link> tag (e.g. canonical) in document.head
- */
+function removeMetaTag(selector: string) {
+  if (typeof document === 'undefined') return;
+  const element = document.head.querySelector(selector);
+  if (element && element.parentNode) {
+    element.parentNode.removeChild(element);
+  }
+}
+
 function setLinkTag(rel: string, href: string) {
   if (typeof document === 'undefined') return;
   let element = document.head.querySelector(`link[rel="${rel}"]`) as HTMLLinkElement | null;
@@ -101,9 +162,6 @@ function setLinkTag(rel: string, href: string) {
   element.setAttribute('href', href);
 }
 
-/**
- * Injects or updates Schema.org JSON-LD structured data in document.head
- */
 function setJsonLdScript(id: string, schemaData: object) {
   if (typeof document === 'undefined') return;
   let script = document.getElementById(id) as HTMLScriptElement | null;
@@ -116,22 +174,43 @@ function setJsonLdScript(id: string, schemaData: object) {
   script.textContent = JSON.stringify(schemaData, null, 2);
 }
 
+function removeJsonLdScript(id: string) {
+  if (typeof document === 'undefined') return;
+  const script = document.getElementById(id);
+  if (script && script.parentNode) {
+    script.parentNode.removeChild(script);
+  }
+}
+
+function buildBreadcrumbSchema(origin: string, items: Array<{ name: string; path: string }>) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: item.path.startsWith('http') ? item.path : `${origin}${item.path}`,
+    })),
+  };
+}
+
 /**
- * Updates all Open Graph, Twitter card, canonical, and Schema.org tags for an individual tour page.
+ * Updates Open Graph, Twitter card, canonical, and Schema.org JSON-LD (@graph) for a tour page.
  */
 export function updateTourSEO(
   tour: Tour,
-  ratingStats?: { averageRating: number; totalReviews: number }
+  ratingStats?: { averageRating: number; totalReviews: number },
+  faqItems?: SchemaFaqItem[]
 ) {
   if (typeof document === 'undefined' || !tour) return;
 
+  const origin = getOrigin();
   const data = getTourSeoData(tour, ratingStats);
 
-  // 1. Standard HTML Title & Description
   document.title = data.title;
   setMetaTag('meta[name="description"]', 'name', 'description', data.description);
+  removeMetaTag('meta[name="robots"]');
 
-  // 2. OpenGraph Meta Tags (Facebook, LinkedIn, Slack, WhatsApp, Discord, iMessage)
   setMetaTag('meta[property="og:title"]', 'property', 'og:title', data.title);
   setMetaTag('meta[property="og:description"]', 'property', 'og:description', data.description);
   setMetaTag('meta[property="og:image"]', 'property', 'og:image', data.imageUrl);
@@ -144,7 +223,6 @@ export function updateTourSEO(
   setMetaTag('meta[property="og:site_name"]', 'property', 'og:site_name', data.siteName);
   setMetaTag('meta[property="og:locale"]', 'property', 'og:locale', 'en_US');
 
-  // 3. Twitter / X Card Meta Tags
   setMetaTag('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
   setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', data.title);
   setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', data.description);
@@ -153,42 +231,270 @@ export function updateTourSEO(
   setMetaTag('meta[name="twitter:site"]', 'name', 'twitter:site', '@atlasglobaltours');
   setMetaTag('meta[name="twitter:creator"]', 'name', 'twitter:creator', '@atlasglobaltours');
 
-  // 4. Canonical URL Link
   setLinkTag('canonical', data.pageUrl);
 
-  // 5. Schema.org JSON-LD Structured Data (TouristTrip & Product)
+  // Compute seasonal departure price range across upcoming departures
+  const upcoming = filterUpcomingDepartures(tour.departuresList);
+  const priceCandidatesCents = upcoming
+    .map((d) => d.price_cents)
+    .filter((p) => typeof p === 'number' && p > 0);
+  if (priceCandidatesCents.length === 0) {
+    priceCandidatesCents.push(tour.price_cents);
+  }
+  const minPriceCents = Math.min(...priceCandidatesCents);
+  const maxPriceCents = Math.max(...priceCandidatesCents);
+
+  const offersSchema =
+    maxPriceCents > minPriceCents
+      ? {
+          '@type': 'AggregateOffer',
+          lowPrice: (minPriceCents / 100).toFixed(2),
+          highPrice: (maxPriceCents / 100).toFixed(2),
+          priceCurrency: data.currency,
+          offerCount: upcoming.length || 1,
+          availability: 'https://schema.org/InStock',
+          url: data.pageUrl,
+        }
+      : {
+          '@type': 'Offer',
+          price: (minPriceCents / 100).toFixed(2),
+          priceCurrency: data.currency,
+          availability: 'https://schema.org/InStock',
+          url: data.pageUrl,
+        };
+
+  const itineraryItems =
+    Array.isArray(tour.itinerary) && tour.itinerary.length > 0
+      ? tour.itinerary.slice(0, 20).map((day, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: `Day ${day.day || idx + 1}: ${day.title}`,
+          description: stripMarkup(day.body || day.description || '').slice(0, 240),
+        }))
+      : undefined;
+
+  const isDay = tour.tour_type === 'day' || tour.days <= 1;
+  const breadcrumbItems = [
+    { name: 'Home', path: '/' },
+    {
+      name: isDay ? 'Day Tours & Excursions' : 'Multi-Day Expeditions',
+      path: isDay ? '/day-tours' : '/tours',
+    },
+    { name: tour.title, path: `/tours/${tour.slug}` },
+  ];
+
+  const graph: object[] = [
+    {
+      '@type': 'TouristTrip',
+      '@id': `${data.pageUrl}#trip`,
+      name: tour.title,
+      description: data.description,
+      url: data.pageUrl,
+      image: [data.imageUrl, ...(tour.gallery || []).slice(0, 4)],
+      touristType: 'Small Group Travel',
+      ...(tour.country || tour.region || tour.continent
+        ? {
+            subjectOf: {
+              '@type': 'WebPage',
+              '@id': data.pageUrl,
+            },
+          }
+        : {}),
+      ...(itineraryItems
+        ? {
+            itinerary: {
+              '@type': 'ItemList',
+              numberOfItems: itineraryItems.length,
+              itemListElement: itineraryItems,
+            },
+          }
+        : {}),
+      offers: offersSchema,
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: data.ratingValue?.toFixed(1) || '4.9',
+        reviewCount: data.reviewCount || 15,
+        bestRating: '5',
+        worstRating: '1',
+      },
+      provider: getOrganizationSchema(origin),
+    },
+    buildBreadcrumbSchema(origin, breadcrumbItems),
+  ];
+
+  if (Array.isArray(faqItems) && faqItems.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${data.pageUrl}#faq`,
+      mainEntity: faqItems.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: stripMarkup(item.answer),
+        },
+      })),
+    });
+  }
+
+  removeJsonLdScript('page-seo-schema-jsonld');
+  removeJsonLdScript('blog-seo-schema-jsonld');
+  setJsonLdScript('tour-seo-schema-jsonld', {
+    '@context': 'https://schema.org',
+    '@graph': graph,
+  });
+}
+
+/**
+ * Updates meta tags and injects BlogPosting + BreadcrumbList JSON-LD for individual journal posts.
+ */
+export function updateBlogPostSEO(post: JournalPost) {
+  if (typeof document === 'undefined' || !post) return;
+
+  const origin = getOrigin();
+  const pageUrl = `${origin}/blog/${post.slug}`;
+  const title = `${post.title} | Atlas Global Tours Journal`;
+  const description = clampMetaDescription(
+    post.metaDescription || post.excerpt || post.body,
+    DEFAULT_SEO.description
+  );
+  const imageUrl = post.cover_image || DEFAULT_SEO.imageUrl;
+  const wordCount = stripMarkup(post.body).split(/\s+/).filter(Boolean).length;
+
+  document.title = title;
+  setMetaTag('meta[name="description"]', 'name', 'description', description);
+  removeMetaTag('meta[name="robots"]');
+
+  setMetaTag('meta[property="og:title"]', 'property', 'og:title', title);
+  setMetaTag('meta[property="og:description"]', 'property', 'og:description', description);
+  setMetaTag('meta[property="og:image"]', 'property', 'og:image', imageUrl);
+  setMetaTag('meta[property="og:url"]', 'property', 'og:url', pageUrl);
+  setMetaTag('meta[property="og:type"]', 'property', 'og:type', 'article');
+  setMetaTag('meta[property="og:site_name"]', 'property', 'og:site_name', DEFAULT_SEO.siteName);
+
+  setMetaTag('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
+  setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', title);
+  setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', description);
+  setMetaTag('meta[name="twitter:image"]', 'name', 'twitter:image', imageUrl);
+
+  setLinkTag('canonical', pageUrl);
+
   const schema = {
     '@context': 'https://schema.org',
-    '@type': 'TouristTrip',
-    name: tour.title,
-    description: data.description,
-    image: [data.imageUrl, ...(tour.gallery || []).slice(0, 3)],
-    touristType: 'Small Group Travel',
-    touristTripDuration: tour.days > 1 ? `P${tour.days}D` : 'PT8H',
-    offers: {
-      '@type': 'Offer',
-      price: (tour.price_cents / 100).toFixed(2),
-      priceCurrency: data.currency,
-      availability: 'https://schema.org/InStock',
-      url: data.pageUrl,
-      validFrom: '2026-01-01',
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        '@id': `${pageUrl}#article`,
+        headline: post.title,
+        description,
+        image: [imageUrl],
+        datePublished: post.published_at || post.created_at,
+        dateModified: post.updated_at || post.published_at || post.created_at,
+        ...(wordCount > 0 ? { wordCount } : {}),
+        ...(post.readingTimeMinutes ? { timeRequired: `PT${post.readingTimeMinutes}M` } : {}),
+        ...(post.category ? { articleSection: post.category } : {}),
+        ...(post.tags && post.tags.length > 0 ? { keywords: post.tags.join(', ') } : {}),
+        author: {
+          '@type': 'Organization',
+          name: post.authorName || 'Atlas Global Tours Editorial',
+          url: origin,
+        },
+        publisher: getOrganizationSchema(origin),
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': pageUrl,
+        },
+      },
+      buildBreadcrumbSchema(origin, [
+        { name: 'Home', path: '/' },
+        { name: 'Journal & Field Notes', path: '/blog' },
+        { name: post.title, path: `/blog/${post.slug}` },
+      ]),
+    ],
+  };
+
+  removeJsonLdScript('page-seo-schema-jsonld');
+  removeJsonLdScript('tour-seo-schema-jsonld');
+  setJsonLdScript('blog-seo-schema-jsonld', schema);
+}
+
+/**
+ * Updates SEO meta tags and injects route-level Schema.org JSON-LD for standard pages.
+ */
+export function updatePageSEO(options: PageSeoOptions) {
+  if (typeof document === 'undefined') return;
+
+  const origin = getOrigin();
+  const normalizedPath = options.path === '/' ? '/' : options.path.replace(/\/+$/, '');
+  const pageUrl = `${origin}${normalizedPath}`;
+  const description = clampMetaDescription(options.description, DEFAULT_SEO.description);
+  const imageUrl = options.imageUrl || DEFAULT_SEO.imageUrl;
+
+  document.title = options.title;
+  setMetaTag('meta[name="description"]', 'name', 'description', description);
+  if (options.noindex) {
+    setMetaTag('meta[name="robots"]', 'name', 'robots', 'noindex, nofollow');
+  } else {
+    removeMetaTag('meta[name="robots"]');
+  }
+
+  setMetaTag('meta[property="og:title"]', 'property', 'og:title', options.title);
+  setMetaTag('meta[property="og:description"]', 'property', 'og:description', description);
+  setMetaTag('meta[property="og:image"]', 'property', 'og:image', imageUrl);
+  setMetaTag('meta[property="og:url"]', 'property', 'og:url', pageUrl);
+  setMetaTag('meta[property="og:type"]', 'property', 'og:type', 'website');
+  setMetaTag('meta[property="og:site_name"]', 'property', 'og:site_name', DEFAULT_SEO.siteName);
+
+  setMetaTag('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
+  setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', options.title);
+  setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', description);
+  setMetaTag('meta[name="twitter:image"]', 'name', 'twitter:image', imageUrl);
+
+  setLinkTag('canonical', pageUrl);
+
+  const webPageNode: Record<string, unknown> = {
+    '@type': options.pageType || 'WebPage',
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: options.title,
+    description,
+    isPartOf: {
+      '@id': `${origin}/#website`,
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: data.ratingValue?.toFixed(1) || '4.9',
-      reviewCount: data.reviewCount || 15,
-      bestRating: '5',
-      worstRating: '1',
-    },
-    provider: {
-      '@type': 'TravelAgency',
-      name: 'Atlas Global Tours',
-      url: typeof window !== 'undefined' ? window.location.origin : 'https://atlasglobaltours.com',
-      telephone: '+90 532 123 4567',
-      email: 'info@atlasglobaltours.com',
+    about: {
+      '@id': `${origin}/#organization`,
     },
   };
-  setJsonLdScript('tour-seo-schema-jsonld', schema);
+
+  if (options.itemList && options.itemList.length > 0) {
+    webPageNode.mainEntity = {
+      '@type': 'ItemList',
+      numberOfItems: options.itemList.length,
+      itemListElement: options.itemList.slice(0, 50).map((item, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: item.name,
+        url: item.url.startsWith('http') ? item.url : `${origin}${item.url}`,
+      })),
+    };
+  }
+
+  const graph: object[] = [webPageNode];
+
+  if (options.pageType === 'ContactPage' || options.pageType === 'AboutPage') {
+    graph.push(getOrganizationSchema(origin));
+  }
+
+  if (options.breadcrumbs && options.breadcrumbs.length > 0) {
+    graph.push(buildBreadcrumbSchema(origin, options.breadcrumbs));
+  }
+
+  removeJsonLdScript('tour-seo-schema-jsonld');
+  removeJsonLdScript('blog-seo-schema-jsonld');
+  setJsonLdScript('page-seo-schema-jsonld', {
+    '@context': 'https://schema.org',
+    '@graph': graph,
+  });
 }
 
 /**
@@ -197,13 +503,14 @@ export function updateTourSEO(
 export function resetDefaultSEO() {
   if (typeof document === 'undefined') return;
 
+  const origin = getOrigin();
   document.title = DEFAULT_SEO.title;
   setMetaTag('meta[name="description"]', 'name', 'description', DEFAULT_SEO.description);
 
   setMetaTag('meta[property="og:title"]', 'property', 'og:title', DEFAULT_SEO.title);
   setMetaTag('meta[property="og:description"]', 'property', 'og:description', DEFAULT_SEO.description);
   setMetaTag('meta[property="og:image"]', 'property', 'og:image', DEFAULT_SEO.imageUrl);
-  setMetaTag('meta[property="og:url"]', 'property', 'og:url', DEFAULT_SEO.url);
+  setMetaTag('meta[property="og:url"]', 'property', 'og:url', origin);
   setMetaTag('meta[property="og:type"]', 'property', 'og:type', 'website');
   setMetaTag('meta[property="og:site_name"]', 'property', 'og:site_name', DEFAULT_SEO.siteName);
 
@@ -212,28 +519,27 @@ export function resetDefaultSEO() {
   setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', DEFAULT_SEO.description);
   setMetaTag('meta[name="twitter:image"]', 'name', 'twitter:image', DEFAULT_SEO.imageUrl);
 
-  setLinkTag('canonical', DEFAULT_SEO.url);
+  setLinkTag('canonical', origin);
 
-  const script = document.getElementById('tour-seo-schema-jsonld');
-  if (script && script.parentNode) {
-    script.parentNode.removeChild(script);
-  }
+  removeJsonLdScript('tour-seo-schema-jsonld');
+  removeJsonLdScript('blog-seo-schema-jsonld');
 }
 
 /**
- * React hook to synchronize Open Graph and Twitter Card tags with the currently viewed tour
+ * React hook to synchronize Open Graph, Twitter Card tags, and Schema.org JSON-LD with the currently viewed tour
  */
 export function useTourSEO(
   tour: Tour | undefined,
-  ratingStats?: { averageRating: number; totalReviews: number }
+  ratingStats?: { averageRating: number; totalReviews: number },
+  faqItems?: SchemaFaqItem[]
 ) {
   useEffect(() => {
     if (!tour) return;
 
-    updateTourSEO(tour, ratingStats);
+    updateTourSEO(tour, ratingStats, faqItems);
 
     return () => {
       resetDefaultSEO();
     };
-  }, [tour, ratingStats]);
+  }, [tour, ratingStats, faqItems]);
 }

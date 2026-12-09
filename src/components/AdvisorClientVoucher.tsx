@@ -315,9 +315,9 @@ export const AdvisorClientVoucher: React.FC<AdvisorClientVoucherProps> = ({ book
           <div className="border-t border-zinc-200 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-zinc-600">
             <div>
               <strong className="text-zinc-900 block font-semibold">24/7 Operations Duty Manager</strong>
-              <span>Phone: +90 (532) 745 19 82 · Email: operations@atlasglobaltours.com</span>
+              <span>Phone: +1(505) 581 6707 · Email: info@atlasglobaltours.com</span>
               <span className="block text-[0.7rem] text-zinc-400 mt-0.5">
-                Global Operations & Regional Hubs: Sultanahmet Mah., Divanyolu Cad. No: 42, Fatih | Expeditions Worldwide
+                Türkiye Operation Office: Blackout 211-67 Sisli ISTANBUL | USA Headquarter Office: 1209 MOUNTAIN ROAD PL NE STE N., NM 87110, ALBUQUERQUE
               </span>
             </div>
 

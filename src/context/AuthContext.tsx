@@ -259,6 +259,13 @@ interface AuthContextType {
     cardLast4: string;
     cardholderName: string;
     specialRequests?: string;
+    promoCode?: string;
+    promoDiscountCents?: number;
+    fullPayDiscountCents?: number;
+    grossTotalBeforeDiscountCents?: number;
+    publishedRetailCents?: number;
+    commissionAmountCents?: number;
+    netOperatorAmountCents?: number;
   }) => Booking;
   notifyFinanceForBooking: (reference: string, notes?: string) => void;
 }
@@ -1001,6 +1008,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     cardLast4: string;
     cardholderName: string;
     specialRequests?: string;
+    promoCode?: string;
+    promoDiscountCents?: number;
+    fullPayDiscountCents?: number;
+    grossTotalBeforeDiscountCents?: number;
+    publishedRetailCents?: number;
+    commissionAmountCents?: number;
+    netOperatorAmountCents?: number;
   }): Booking => {
     const resolvedTourCode = resolveTourCode({
       tourCode: params.tourCode,
@@ -1020,9 +1034,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
 
     const commRate = Math.min(20, Math.max(0, params.commissionRatePercent));
+    const publishedRetail = params.publishedRetailCents ?? params.totalPriceCents;
+    const standardMaxCommissionCents = Math.round(publishedRetail * 0.2);
+    const fixedNetOperatorCents = publishedRetail - standardMaxCommissionCents;
+    const clientDiscountCents = Math.round(publishedRetail * ((20 - commRate) / 100));
     const grossCents = params.totalPriceCents;
-    const commissionCents = Math.round(grossCents * (commRate / 100));
-    const netOperatorCents = grossCents - commissionCents;
+    const commissionCents =
+      typeof params.commissionAmountCents === 'number'
+        ? params.commissionAmountCents
+        : standardMaxCommissionCents - clientDiscountCents;
+    const netOperatorCents =
+      typeof params.netOperatorAmountCents === 'number'
+        ? params.netOperatorAmountCents
+        : fixedNetOperatorCents;
 
     const leadClient = params.clients[0] || {
       firstName: 'Lead',
@@ -1054,10 +1078,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       specialRequests: params.specialRequests || '',
       dietaryNotes: allDietary || 'No dietary restrictions submitted',
       paymentStatus: 'paid',
+      paymentPlan: params.fullPayDiscountCents ? 'full_pay' : undefined,
+      grossTotalCents: params.grossTotalBeforeDiscountCents ?? grossCents,
+      promoCode: params.promoCode,
+      promoDiscountCents: params.promoDiscountCents,
+      fullPayDiscountCents: params.fullPayDiscountCents,
       status: 'confirmed',
       createdAt: new Date().toISOString(),
       isAdvisorBooking: true,
-      internalNotes: `Booked by Advisor: ${advisor.name} (${advisor.agencyName}). Commission: ${commRate}%. Retained: ${commissionCents / 100} ${params.currency}. Net remitted: ${netOperatorCents / 100} ${params.currency}.`,
+      internalNotes: `Booked by Advisor: ${advisor.name} (${advisor.agencyName}). Commission: ${commRate}%. Retained: ${commissionCents / 100} ${params.currency}. Net remitted: ${netOperatorCents / 100} ${params.currency}.${params.promoCode ? ` Promo: ${params.promoCode} (-${(params.promoDiscountCents || 0) / 100} ${params.currency}).` : ''}${params.fullPayDiscountCents ? ` Pay-in-full -5%: -${params.fullPayDiscountCents / 100} ${params.currency}.` : ''}`,
       advisorDetails: {
         advisorId: advisor.id,
         advisorName: advisor.name,

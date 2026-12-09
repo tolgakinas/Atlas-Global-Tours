@@ -5,6 +5,7 @@ import { useCurrency } from '../context/CurrencyContext';
 import { useReviews } from '../context/ReviewsContext';
 import { useComparison } from '../context/ComparisonContext';
 import { getTourFallbackImage } from '../utils/tourImageFallback';
+import { getTourPriceRange } from '../utils/departurePricing';
 
 interface TourCardProps {
   tour: Tour;
@@ -18,6 +19,7 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onSelect }) => {
 
   const isCompared = isTourInComparison(tour.slug);
   const ratingStats = getTourRatingStats(tour.slug, tour.title);
+  const priceRange = getTourPriceRange(tour);
 
   const durationLabel = tour.tour_type === 'day'
     ? (tour.duration_hours ? `${tour.duration_hours}H` : 'Half / full day')
@@ -194,16 +196,20 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onSelect }) => {
               {tour.tour_type === 'day' ? 'Adult Fare from' : 'Starting from'}
             </span>
             <span className="font-display text-lg font-bold text-primary">
-              {formatPrice(tour.price_cents, tour.currency)}
+              {formatPrice(priceRange.minPriceCents, tour.currency)}
               <span className="ml-1 text-xs font-normal text-muted-foreground">
                 {tour.tour_type === 'day' ? '/ adult' : 'per person'}
               </span>
             </span>
-            {tour.tour_type === 'day' && (
+            {priceRange.hasSeasonalVariation ? (
+              <span className="block text-[0.62rem] font-medium text-amber-700 dark:text-amber-400">
+                Seasonal rates · up to {formatPrice(priceRange.maxPriceCents, tour.currency)}
+              </span>
+            ) : tour.tour_type === 'day' ? (
               <span className="block text-[0.62rem] font-medium text-emerald-600 dark:text-emerald-400">
                 Group discount up to 12
               </span>
-            )}
+            ) : null}
           </div>
 
           <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary transition-all group-hover:bg-primary group-hover:text-primary-foreground">

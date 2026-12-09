@@ -289,7 +289,7 @@ export const HeaderSearchBar: React.FC<HeaderSearchBarProps> = ({ onNavigate, cl
                       </div>
                       <div className="text-right shrink-0">
                         <span className="text-xs font-bold text-foreground block">
-                          {formatPrice(tour.price_cents)}
+                          {formatPrice(tour.price_cents, tour.currency)}
                         </span>
                       </div>
                     </div>
@@ -450,7 +450,7 @@ export const HeaderSearchBar: React.FC<HeaderSearchBarProps> = ({ onNavigate, cl
 
                       <div className="text-right shrink-0">
                         <span className="text-xs font-bold text-foreground block">
-                          {formatPrice(tour.price_cents)}
+                          {formatPrice(tour.price_cents, tour.currency)}
                         </span>
                         <span className="text-[0.62rem] text-muted-foreground">per person</span>
                       </div>

@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="p:domain_verify" content="9345dfd46e9b58e2f6afd4870ed44306"/>
     <!-- Google Analytics / Google Tag Manager -->
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TKGL32FJ"></script>
     <script>
@@ -29,10 +30,80 @@
     <meta name="twitter:description" content="Small group multi-day expeditions and day tours worldwide across Europe, Asia, Africa, the Mediterranean, and the Americas — run exclusively by licensed local guides." />
     <meta name="twitter:image" content="https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1200&q=80" />
     <link rel="icon" type="image/png" href="/atlas-logo.png" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    <link rel="canonical" href="https://www.atlasglobaltours.com/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Karla:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script id="atlas-base-schema-jsonld" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TravelAgency",
+            "@id": "https://www.atlasglobaltours.com/#organization",
+            "name": "Atlas Global Tours",
+            "url": "https://www.atlasglobaltours.com",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://www.atlasglobaltours.com/atlas-logo.png"
+            },
+            "image": "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1200&q=80",
+            "description": "Direct boutique tour operator running small group multi-day expeditions and day journeys led exclusively by licensed local guides across Europe, Asia, Africa, the Mediterranean, and the Americas.",
+            "email": "bookings@atlasglobaltours.com",
+            "telephone": "+1-505-581-6707",
+            "foundingDate": "2012",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "1209 Mountain Road Pl NE Ste N",
+              "addressLocality": "Albuquerque",
+              "addressRegion": "NM",
+              "postalCode": "87110",
+              "addressCountry": "US"
+            },
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "telephone": "+1-505-581-6707",
+                "contactType": "reservations",
+                "email": "bookings@atlasglobaltours.com",
+                "availableLanguage": ["English"]
+              }
+            ],
+            "memberOf": {
+              "@type": "Organization",
+              "name": "American Society of Travel Advisors (ASTA)",
+              "url": "https://www.asta.org"
+            },
+            "sameAs": [
+              "https://facebook.com/atlasglobaltours",
+              "https://instagram.com/atlasglobaltours",
+              "https://www.tiktok.com/@atlasglobaltours",
+              "https://www.linkedin.com/company/atlasglobaltours",
+              "https://www.pinterest.com/atlasglobaltours",
+              "https://x.com/atlasglobaltours",
+              "https://youtube.com/@atlasglobaltours",
+              "https://www.trustpilot.com/review/atlasglobaltours.com"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.atlasglobaltours.com/#website",
+            "url": "https://www.atlasglobaltours.com",
+            "name": "Atlas Global Tours",
+            "publisher": {
+              "@id": "https://www.atlasglobaltours.com/#organization"
+            },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://www.atlasglobaltours.com/tours?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body class="bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary">
     <div id="root"></div>

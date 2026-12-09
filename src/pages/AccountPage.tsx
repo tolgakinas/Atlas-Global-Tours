@@ -586,7 +586,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({ onNavigate, onSelectTo
             </div>
             <div>
               <strong className="text-foreground block mb-0.5">24/7 Duty Manager Support</strong>
-              Call +90 (532) 745 19 82 for urgent on-tour assistance or hotel arrival updates.
+              Call +1(505) 581 6707 for urgent on-tour assistance or hotel arrival updates.
             </div>
           </div>
         </div>
@@ -707,7 +707,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({ onNavigate, onSelectTo
               <div className="flex items-center justify-between border-t border-border pt-4 text-[0.7rem] text-muted-foreground">
                 <div className="space-y-0.5">
                   <span className="block font-semibold text-foreground">24/7 Operations Hotline:</span>
-                  <span className="font-mono text-primary font-bold">+90 (532) 745 19 82</span>
+                  <span className="font-mono text-primary font-bold">+1(505) 581 6707</span>
                   <span className="block text-[0.65rem]">TÜRSAB Licensed Operator No: 9482</span>
                 </div>
                 <div className="size-16 bg-card border border-border rounded flex flex-col items-center justify-center text-[0.6rem] font-mono text-muted-foreground">

@@ -636,7 +636,7 @@ export function buildTravelerConfirmationEmail(
         </table>
         ${portalSectionHtml}
         <p style="margin:18px 0 0;font-size:12px;color:#6b7280;line-height:1.5;">
-          Need help or want to update your flights or dietary notes? Reply directly to this email and our Istanbul operations team will assist you.
+          Need help or want to update your flights or dietary notes? Reply directly to this email and our operations team will assist you.
         </p>
       </div>
     </div>
@@ -716,6 +716,102 @@ export function buildInquiryEmailContent(data: InquiryNotificationPayload): {
     `NEW TRAVELER INQUIRY (${data.source})`,
     '========================================',
     ...rows.map(([label, val]) => `${label}: ${val}`),
+  ].join('\n');
+
+  return { subject, html, text };
+}
+
+export function buildNewsletterWelcomeEmail(params: {
+  email: string;
+  topic: string;
+  voucherCode: string;
+  siteUrl?: string;
+}): { subject: string; html: string; text: string } {
+  const safeSiteUrl =
+    params.siteUrl && /^https?:\/\//i.test(params.siteUrl)
+      ? params.siteUrl.replace(/\/+$/, '')
+      : 'https://www.atlasglobaltours.com';
+
+  const topicLabelMap: Record<string, string> = {
+    all: 'All Small-Group Journeys',
+    multiday: 'Small Group Expeditions',
+    cultural: 'Cultural Heritage',
+    nature: 'Active & Nature',
+  };
+  const interestLabel = topicLabelMap[params.topic] || 'All Small-Group Journeys';
+  const subject = `Your $150 Atlas Global Tours Welcome Credit (${params.voucherCode})`;
+
+  const html = `
+    <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;">
+      <div style="background:#1e6b52;padding:24px 28px;color:#ffffff;">
+        <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;opacity:0.85;font-weight:600;">
+          Atlas Explorer Circle · Welcome Credit
+        </div>
+        <h1 style="margin:6px 0 0;font-size:22px;line-height:1.3;">
+          Welcome — Here Is Your $150 Expedition Credit
+        </h1>
+      </div>
+      <div style="padding:24px 28px;color:#374151;font-size:14px;line-height:1.6;">
+        <p style="margin:0 0 14px;">
+          Thank you for joining the Atlas Explorer Circle (${escapeHtml(interestLabel)}). Use the code below at checkout on any multi-day small-group tour for $150 off your reservation:
+        </p>
+        <div style="margin:18px 0;padding:16px 20px;background:#f8faf9;border:1px dashed #1e6b52;border-radius:10px;text-align:center;">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:#6b7280;font-weight:700;">Promo Code</div>
+          <div style="margin-top:4px;font-size:24px;font-family:monospace;font-weight:800;letter-spacing:0.14em;color:#1e6b52;">${escapeHtml(params.voucherCode)}</div>
+        </div>
+        <p style="margin:0 0 18px;">
+          <a href="${escapeHtml(safeSiteUrl)}/tours" style="display:inline-block;background:#1e6b52;color:#ffffff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:8px;font-size:13px;">
+            Explore Small-Group Departures
+          </a>
+        </p>
+        <p style="margin:0;font-size:12px;color:#6b7280;">
+          Subscribed address: ${escapeHtml(params.email)}. Reply directly to this email anytime to speak with a destination specialist.
+        </p>
+      </div>
+    </div>
+  `;
+
+  const text = [
+    'ATLAS GLOBAL TOURS — WELCOME TO THE ATLAS EXPLORER CIRCLE',
+    '==========================================================',
+    `Interest focus: ${interestLabel}`,
+    `Your $150 Expedition Credit Promo Code: ${params.voucherCode}`,
+    `Browse departures: ${safeSiteUrl}/tours`,
+  ].join('\n');
+
+  return { subject, html, text };
+}
+
+export function buildNewsletterAdminAlertEmail(params: {
+  email: string;
+  topic: string;
+  source: string;
+  voucherCode: string;
+}): { subject: string; html: string; text: string } {
+  const subject = `[Newsletter Signup] ${params.email} (${params.source})`;
+  const html = `
+    <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;">
+      <div style="background:#1e6b52;padding:18px 24px;color:#ffffff;">
+        <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;opacity:0.85;font-weight:600;">
+          Atlas Explorer Circle · New Subscriber
+        </div>
+        <h1 style="margin:6px 0 0;font-size:18px;">${escapeHtml(params.email)}</h1>
+      </div>
+      <div style="padding:18px 24px;font-size:13px;color:#374151;line-height:1.6;">
+        <p style="margin:0;"><strong>Email:</strong> ${escapeHtml(params.email)}</p>
+        <p style="margin:6px 0 0;"><strong>Interest:</strong> ${escapeHtml(params.topic)}</p>
+        <p style="margin:6px 0 0;"><strong>Source:</strong> ${escapeHtml(params.source)}</p>
+        <p style="margin:6px 0 0;"><strong>Welcome Code Issued:</strong> ${escapeHtml(params.voucherCode)}</p>
+      </div>
+    </div>
+  `;
+
+  const text = [
+    'NEW NEWSLETTER SUBSCRIBER',
+    `Email: ${params.email}`,
+    `Interest: ${params.topic}`,
+    `Source: ${params.source}`,
+    `Voucher Code: ${params.voucherCode}`,
   ].join('\n');
 
   return { subject, html, text };

@@ -1,24 +1,46 @@
-import React, { useState } from 'react';
-import { X, Send, Check } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { X, Send, Check, Clock } from 'lucide-react';
 import { Tour } from '../data/toursData';
 import { useAuth } from '../context/AuthContext';
 import { sendInquiryNotification } from '../utils/bookingNotifications';
+import { MonthYearSelect } from './MonthYearSelect';
 
 interface InquiryModalProps {
   tour?: Tour | null;
   isOpen: boolean;
   onClose: () => void;
+  initialTravelDate?: string;
+  initialGuests?: number;
+  cutoffNotice?: string;
 }
 
-export const InquiryModal: React.FC<InquiryModalProps> = ({ tour, isOpen, onClose }) => {
+export const InquiryModal: React.FC<InquiryModalProps> = ({
+  tour,
+  isOpen,
+  onClose,
+  initialTravelDate,
+  initialGuests,
+  cutoffNotice,
+}) => {
   const { addMessage, user } = useAuth();
   const [name, setName] = useState(user?.name || '');
   const [email, setEmail] = useState(user?.email || '');
   const [phone, setPhone] = useState('');
-  const [travelDate, setTravelDate] = useState('');
-  const [guests, setGuests] = useState('2');
+  const [travelDate, setTravelDate] = useState(initialTravelDate || '');
+  const [guests, setGuests] = useState(initialGuests ? String(Math.min(8, Math.max(1, initialGuests))) : '2');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      if (user?.name && !name) setName(user.name);
+      if (user?.email && !email) setEmail(user.email);
+      if (initialTravelDate) setTravelDate(initialTravelDate);
+      if (initialGuests) {
+        setGuests(initialGuests >= 9 ? '9+' : String(Math.max(1, initialGuests)));
+      }
+    }
+  }, [isOpen, initialTravelDate, initialGuests, user?.name, user?.email]);
 
   if (!isOpen) return null;
 
@@ -32,17 +54,17 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ tour, isOpen, onClos
       destination: destinationLabel,
       travelDate,
       guests,
-      message,
+      message: cutoffNotice ? `[Within 7-Day Cutoff Inquiry]\n${message}` : message,
     });
     void sendInquiryNotification({
-      source: tour ? 'Tour Inquiry Modal' : 'General Inquiry Modal',
+      source: cutoffNotice ? 'Last-Minute Departure Inquiry (<= 7 Days)' : tour ? 'Tour Inquiry Modal' : 'General Inquiry Modal',
       name,
       email,
       phone,
       destination: destinationLabel,
       travelDate,
       guests,
-      message,
+      message: cutoffNotice ? `[Within 7-Day Cutoff Inquiry]\n${message}` : message,
     });
     setSubmitted(true);
     setTimeout(() => {
@@ -74,13 +96,23 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ tour, isOpen, onClos
         ) : (
           <>
             <div className="mb-5">
-              <span className="eyebrow text-primary">Personalized Service</span>
+              <span className="eyebrow text-primary">
+                {cutoffNotice ? 'Last-Minute Departure Desk' : 'Personalized Service'}
+              </span>
               <h2 className="mt-1 font-display text-xl font-bold text-foreground">
                 {tour ? `Inquire about ${tour.title}` : 'Plan Your Global Expedition'}
               </h2>
               <p className="mt-1 text-xs text-muted-foreground">
-                Ask about custom dates, private groups, or personalized route adjustments.
+                {cutoffNotice
+                  ? 'Submit your details below and our operations team will check live seat and hotel availability for this departure.'
+                  : 'Ask about custom dates, private groups, or personalized route adjustments.'}
               </p>
+              {cutoffNotice && (
+                <div className="mt-3 flex items-start gap-2 rounded-lg border border-amber-500/35 bg-amber-500/10 p-3 text-xs text-amber-900 dark:text-amber-200">
+                  <Clock className="size-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+                  <span>{cutoffNotice}</span>
+                </div>
+              )}
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -146,14 +178,11 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ tour, isOpen, onClos
 
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
-                  Estimated Travel Dates / Season
+                  Estimated Travel Month &amp; Year
                 </label>
-                <input
-                  type="text"
+                <MonthYearSelect
                   value={travelDate}
-                  onChange={(e) => setTravelDate(e.target.value)}
-                  placeholder="e.g. October 2026 or Spring 2027"
-                  className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                  onChange={setTravelDate}
                 />
               </div>
 

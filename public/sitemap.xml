@@ -17,29 +17,29 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.atlasglobaltours.com/about</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.atlasglobaltours.com/contact</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.atlasglobaltours.com/blog</loc>
+    <loc>https://www.atlasglobaltours.com/compare</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.atlasglobaltours.com/advisor</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://www.atlasglobaltours.com/blog</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.atlasglobaltours.com/login</loc>
+    <loc>https://www.atlasglobaltours.com/about</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/contact</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/advisor</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
   </url>
   <url>
     <loc>https://www.atlasglobaltours.com/sitemap</loc>
@@ -80,50 +80,145 @@
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
-
-  <!-- Featured Multi-Day Expeditions -->
   <url>
-    <loc>https://www.atlasglobaltours.com/tours/classic-turkey-highlights-10-days</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.atlasglobaltours.com/tours/cappadocia-valleys-hot-air-balloon-explorer-4-days</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.atlasglobaltours.com/tours/aegean-wonders-ephesus-pamukkale-7-days</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.atlasglobaltours.com/tours/balkan-heritage-cultural-discovery-12-days</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.atlasglobaltours.com/tours/grand-anatolia-mesopotamia-expedition-14-days</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.atlasglobaltours.com/tours/silk-road-caucasus-georgia-armenia-11-days</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.atlasglobaltours.com/tours/egypt-nile-wonders-cairo-luxor-aswan-9-days</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.atlasglobaltours.com/tours/moroccan-imperial-cities-sahara-10-days</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.atlasglobaltours.com/policies</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
 
-  <!-- Day Tours -->
+  <!-- Multi-Day Expeditions -->
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/immersive-eastern-turkiye</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/hike-bike-kayak-in-kas-turkey</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/immersive-aegean-turkiye-culinary-cultural-tour</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/seven-churches-turkey</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/shortbreak-eastern-turkiye</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/immersive-western-turkiye</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/immersive-eastern-western-turkey</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/istanbul-short-break-tour</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/cappadocia-hiking-adventure</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/lycian-way-hike-in-turkey</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/6-day-istanbul-adventure-culture-nature-sea</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/immersive-all-turkiye-culinary-cultural-tour</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/immersive-western-turkiye-tour-gallipoli-dalyan-aphrodisias</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/turkiye-by-rail</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/immersive-classic-vietnam</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/immersive-kenya-safari</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/immersive-sri-lanka-tour</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/immersive-jordan</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/immersive-egypt-jordan</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/immersive-transylvania</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/immersive-tunisia</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/immersive-morocco</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/immersive-balkans</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/immersive-georgia-armenia-azarbaijan</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/immersive-egypt</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/immersive-oman-emirates</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Day Tours & Excursions -->
   <url>
     <loc>https://www.atlasglobaltours.com/tours/istanbul-small-group-city-and-secret-streets-tour-with-guide</loc>
     <changefreq>weekly</changefreq>
@@ -135,7 +230,37 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.atlasglobaltours.com/tours/istanbul-kick-start-tour-first-time-visitor-essentials</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/topkapi-palace-with-harem-blue-mosque-guided-tour</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/multi-cultural-istanbul-galata-tower-fener-and-balat-golden-horn-by-ferry</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.atlasglobaltours.com/tours/best-of-istanbul-basilica-cistern-blue-mosque-grand-bazaar</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/istanbul-modern-city-walking-taksim-to-galata-with-secret-passages</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/byzantium-hagia-sophia-and-basilica-cistern-shared-tour</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/tours/sunrise-walking-tour-of-istanbul-with-traditional-breakfast</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -150,15 +275,20 @@
     <priority>0.8</priority>
   </url>
 
-  <!-- Blog & Journal Posts -->
+  <!-- Journal & Field Notes -->
   <url>
     <loc>https://www.atlasglobaltours.com/blog/best-time-to-visit-turkey</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://www.atlasglobaltours.com/blog/hidden-valleys-of-cappadocia</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.atlasglobaltours.com/blog/culinary-journey-gaziantep-urfa</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
   </url>
 </urlset>

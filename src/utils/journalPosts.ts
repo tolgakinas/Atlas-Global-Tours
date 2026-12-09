@@ -13,6 +13,7 @@ export interface JournalPost extends Post {
   wpId?: number;
   readingTimeMinutes: number;
   authorName?: string;
+  adminEdited?: boolean;
 }
 
 export interface JournalPostSummary {
@@ -28,6 +29,7 @@ export interface JournalPostSummary {
   source: JournalPostSource;
   readingTimeMinutes: number;
   authorName?: string;
+  adminEdited?: boolean;
 }
 
 export function isSafeHttpUrl(rawUrl: unknown): rawUrl is string {
@@ -54,6 +56,70 @@ export function isSafeHttpUrl(rawUrl: unknown): rawUrl is string {
   } catch {
     return false;
   }
+}
+
+export function isSafeInternalPath(rawUrl: unknown): rawUrl is string {
+  if (typeof rawUrl !== 'string') return false;
+  const trimmed = rawUrl.trim();
+  if (!trimmed || trimmed.length > 1024) return false;
+  if (!trimmed.startsWith('/') || trimmed.startsWith('//') || trimmed.startsWith('/\\')) {
+    return false;
+  }
+  // Disallow control characters or embedded protocol/script tricks
+  if (/[\u0000-\u001F\s<>]/.test(trimmed)) return false;
+  return true;
+}
+
+export function isSafeLinkUrl(rawUrl: unknown): rawUrl is string {
+  return isSafeInternalPath(rawUrl) || isSafeHttpUrl(rawUrl);
+}
+
+export function isSafeImageUrl(rawUrl: unknown): rawUrl is string {
+  if (isSafeHttpUrl(rawUrl)) return true;
+  if (typeof rawUrl !== 'string') return false;
+  const trimmed = rawUrl.trim();
+  // Allow app-hosted uploaded media library assets and static public assets
+  if (
+    isSafeInternalPath(trimmed) &&
+    (trimmed.startsWith('/api/media/') ||
+      /\.(png|jpe?g|webp|gif|avif)(\?.*)?$/i.test(trimmed))
+  ) {
+    return true;
+  }
+  return false;
+}
+
+export function escapeHtmlText(input: string): string {
+  return input
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+export function plainTextToArticleHtml(content: string): string {
+  const trimmed = (content || '').trim();
+  if (!trimmed) return '<p></p>';
+  if (/<[a-z][\s\S]*>/i.test(trimmed)) {
+    return trimmed;
+  }
+  return trimmed
+    .split(/\n\s*\n/)
+    .map((block) => {
+      const clean = block.trim();
+      if (!clean) return '';
+      if (clean.startsWith('- ')) {
+        const items = clean
+          .split(/\n-\s+/)
+          .map((item) => `<li>${escapeHtmlText(item.replace(/^-\s+/, '').trim())}</li>`)
+          .join('');
+        return `<ul>${items}</ul>`;
+      }
+      return `<p>${escapeHtmlText(clean).replace(/\n/g, '<br />')}</p>`;
+    })
+    .filter(Boolean)
+    .join('');
 }
 
 const NAMED_ENTITIES: Record<string, string> = {
@@ -138,21 +204,18 @@ export function sanitizeJournalHtml(rawHtml: string): string {
     .replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
     .replace(/\s+(?:style|srcdoc|formaction)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
 
-  // Neutralize javascript:, data:, vbscript: schemes in href/src attributes
+  // Validate href/src attributes strictly against safe external or internal paths
   cleaned = cleaned.replace(
     /\b(href|src)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi,
     (_match, attr: string, dq?: string, sq?: string, bare?: string) => {
       const rawVal = (dq ?? sq ?? bare ?? '').trim();
-      const lower = rawVal.replace(/[\u0000-\u001F\s]+/g, '').toLowerCase();
-      if (
-        lower.startsWith('javascript:') ||
-        lower.startsWith('data:') ||
-        lower.startsWith('vbscript:')
-      ) {
+      const attrLower = attr.toLowerCase();
+      const valid = attrLower === 'src' ? isSafeImageUrl(rawVal) : isSafeLinkUrl(rawVal);
+      if (!valid) {
         return '';
       }
       const escaped = rawVal.replace(/"/g, '&quot;');
-      return `${attr.toLowerCase()}="${escaped}"`;
+      return `${attrLower}="${escaped}"`;
     }
   );
 
@@ -208,5 +271,6 @@ export function toJournalSummary(post: JournalPost): JournalPostSummary {
     source: post.source,
     readingTimeMinutes: post.readingTimeMinutes || estimateReadingTimeMinutes(post.body),
     authorName: post.authorName,
+    adminEdited: post.adminEdited,
   };
 }

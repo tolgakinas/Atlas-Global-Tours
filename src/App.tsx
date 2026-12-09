@@ -21,6 +21,7 @@ import { ToursPage } from './pages/ToursPage';
 import { DayToursPage } from './pages/DayToursPage';
 import { TourDetailPage } from './pages/TourDetailPage';
 import { BookTourPage } from './pages/BookTourPage';
+import type { InstallmentTerms, PaymentPlanType } from './utils/paymentPlans';
 import { BlogPage } from './pages/BlogPage';
 import { BlogPostPage } from './pages/BlogPostPage';
 import { AboutPage } from './pages/AboutPage';
@@ -34,6 +35,7 @@ import { PoliciesPage, PolicyTab } from './pages/PoliciesPage';
 import { SitemapPage } from './pages/SitemapPage';
 import { ComparePage } from './pages/ComparePage';
 import { RoomingSelection } from './data/toursData';
+import { updatePageSEO } from './utils/tourSeo';
 
 // Inner layout component to access comparison context
 const AppLayout: React.FC<{
@@ -95,6 +97,8 @@ export default function App() {
     departureId?: string;
     guests?: number;
     roomSelections?: RoomingSelection[];
+    paymentPlan?: PaymentPlanType;
+    installmentTerms?: InstallmentTerms;
   }>({});
 
   const [selectedContinent, setSelectedContinent] = useState<string>('All');
@@ -130,6 +134,244 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
+  useEffect(() => {
+    // Tour detail & blog post detail pages manage their own richer entity Schema.org JSON-LD
+    if (
+      (currentPath.startsWith('/tours/') && currentPath !== '/tours/') ||
+      (currentPath.startsWith('/blog/') && currentPath !== '/blog/')
+    ) {
+      return;
+    }
+
+    const clean = currentPath === '/' ? '/' : currentPath.replace(/\/+$/, '');
+    switch (clean) {
+      case '/tours':
+        updatePageSEO({
+          path: '/tours',
+          title: 'Multi-Day Small Group Expeditions | Atlas Global Tours',
+          description:
+            'Explore small-group multi-day journeys across Europe, Asia, Africa, and the Middle East led exclusively by licensed local guides.',
+          pageType: 'CollectionPage',
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'Multi-Day Expeditions', path: '/tours' },
+          ],
+        });
+        break;
+      case '/day-tours':
+        updatePageSEO({
+          path: '/day-tours',
+          title: 'Day Tours & Guided Excursions | Atlas Global Tours',
+          description:
+            'Small-group day tours and cultural walking excursions led by licensed local historians with skip-the-line access.',
+          pageType: 'CollectionPage',
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'Day Tours & Excursions', path: '/day-tours' },
+          ],
+        });
+        break;
+      case '/compare':
+        updatePageSEO({
+          path: '/compare',
+          title: 'Compare Small Group Tours Side by Side | Atlas Global Tours',
+          description:
+            'Compare itineraries, group sizes, departure dates, inclusions, and seasonal pricing side by side.',
+          pageType: 'WebPage',
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'Compare Tours', path: '/compare' },
+          ],
+        });
+        break;
+      case '/blog':
+        updatePageSEO({
+          path: '/blog',
+          title: 'Travel Journal & Field Notes | Atlas Global Tours',
+          description:
+            'Seasonal guides, hiking notes, culinary stories, and expedition dispatches from Atlas Global Tours field leaders.',
+          pageType: 'CollectionPage',
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'Journal & Field Notes', path: '/blog' },
+          ],
+        });
+        break;
+      case '/about':
+        updatePageSEO({
+          path: '/about',
+          title: 'About Our Mission & Licensed Local Guides | Atlas Global Tours',
+          description:
+            'Founded in 2012, Atlas Global Tours operates small-group journeys of up to 10 guests with 100% licensed local guides.',
+          pageType: 'AboutPage',
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'About Us', path: '/about' },
+          ],
+        });
+        break;
+      case '/contact':
+        updatePageSEO({
+          path: '/contact',
+          title: 'Contact & Custom Trip Inquiry | Atlas Global Tours',
+          description:
+            'Speak directly with our expedition specialists by email, phone, or WhatsApp for tailored itineraries and group departures.',
+          pageType: 'ContactPage',
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'Contact', path: '/contact' },
+          ],
+        });
+        break;
+      case '/advisor':
+      case '/consultant':
+        updatePageSEO({
+          path: '/advisor',
+          title: 'Travel Advisor & Agent Portal | Atlas Global Tours',
+          description:
+            'Partner with Atlas Global Tours: dedicated travel advisor portal with competitive commissions and direct support.',
+          pageType: 'WebPage',
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'Advisor Portal', path: '/advisor' },
+          ],
+        });
+        break;
+      case '/sustainable-tourism':
+      case '/sustainability':
+        updatePageSEO({
+          path: '/sustainable-tourism',
+          title: 'Sustainable Tourism Policy | Atlas Global Tours',
+          description:
+            'Our commitment to low-impact small-group travel, heritage preservation, and local community partnerships.',
+          pageType: 'WebPage',
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'Sustainable Tourism', path: '/sustainable-tourism' },
+          ],
+        });
+        break;
+      case '/responsible-travel':
+      case '/responsibletravel':
+      case '/fairtravels':
+      case '/fair-travels':
+        updatePageSEO({
+          path: '/responsible-travel',
+          title: 'Responsible Travel Charter | Atlas Global Tours',
+          description:
+            'Fair wages for licensed local guides, micro-economy support, and ethical wildlife and cultural practices.',
+          pageType: 'WebPage',
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'Responsible Travel', path: '/responsible-travel' },
+          ],
+        });
+        break;
+      case '/atlas-cares':
+      case '/cares':
+        updatePageSEO({
+          path: '/atlas-cares',
+          title: 'Atlas Cares Community Initiative | Atlas Global Tours',
+          description:
+            'Direct community giveback supporting local education, artisans, and regional conservation initiatives.',
+          pageType: 'WebPage',
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'Atlas Cares', path: '/atlas-cares' },
+          ],
+        });
+        break;
+      case '/modern-slavery':
+      case '/modern-slavery-act':
+        updatePageSEO({
+          path: '/modern-slavery-act',
+          title: 'Modern Slavery & Human Trafficking Statement | Atlas Global Tours',
+          description:
+            'Transparency statement on ethical labor standards and human rights across our global supply chain.',
+          pageType: 'WebPage',
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'Modern Slavery Act', path: '/modern-slavery-act' },
+          ],
+        });
+        break;
+      case '/terms':
+      case '/bookingterms':
+      case '/booking-terms':
+      case '/terms-and-conditions':
+        updatePageSEO({
+          path: '/terms',
+          title: 'Booking Terms & Conditions | Atlas Global Tours',
+          description:
+            'Review deposit schedules, installment terms, cancellation windows, and traveler responsibilities.',
+          pageType: 'WebPage',
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'Terms & Conditions', path: '/terms' },
+          ],
+        });
+        break;
+      case '/privacy':
+      case '/privacypolicy':
+      case '/privacy-policy':
+        updatePageSEO({
+          path: '/privacy',
+          title: 'Privacy & Cookie Policy | Atlas Global Tours',
+          description:
+            'How Atlas Global Tours safeguards traveler personal data, encrypted bookings, and privacy rights.',
+          pageType: 'WebPage',
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'Privacy Policy', path: '/privacy' },
+          ],
+        });
+        break;
+      case '/policies':
+        updatePageSEO({
+          path: '/policies',
+          title: 'Policies, Ethics & Legal Charters | Atlas Global Tours',
+          description:
+            'Booking terms, privacy policy, sustainable tourism, responsible travel, and compliance standards.',
+          pageType: 'WebPage',
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'Policies', path: '/policies' },
+          ],
+        });
+        break;
+      case '/login':
+      case '/auth':
+      case '/account':
+      case '/operations':
+      case '/operations/login':
+      case '/admin':
+      case '/admin/login':
+        updatePageSEO({
+          path: clean,
+          title: 'Account & Portal Access | Atlas Global Tours',
+          description: 'Secure sign-in portal for Atlas Global Tours.',
+          pageType: 'WebPage',
+          noindex: true,
+        });
+        break;
+      case '/sitemap':
+      case '/sitemap.html':
+        // SitemapPage manages its own CollectionPage + ItemList schema once tours & posts hydrate
+        break;
+      case '/':
+      default:
+        updatePageSEO({
+          path: '/',
+          title: 'Atlas Global Tours | Authentic Small Group Journeys Worldwide',
+          description:
+            'Small group multi-day expeditions and day tours worldwide across Europe, Asia, Africa, the Mediterranean, and the Americas — run exclusively by licensed local guides.',
+          pageType: 'WebPage',
+          breadcrumbs: [{ name: 'Home', path: '/' }],
+        });
+        break;
+    }
+  }, [currentPath]);
+
   const navigate = (path: string) => {
     if (path !== currentPath) {
       window.history.pushState({}, '', path);
@@ -146,9 +388,11 @@ export default function App() {
     slug: string,
     departureId?: string,
     guests?: number,
-    roomSelections?: RoomingSelection[]
+    roomSelections?: RoomingSelection[],
+    paymentPlan?: PaymentPlanType,
+    installmentTerms?: InstallmentTerms
   ) => {
-    setBookingParams({ departureId, guests, roomSelections });
+    setBookingParams({ departureId, guests, roomSelections, paymentPlan, installmentTerms });
     navigate(`/tours/${slug}/book`);
   };
 
@@ -168,6 +412,8 @@ export default function App() {
           initialDepartureId={bookingParams.departureId}
           initialGuests={bookingParams.guests}
           initialRoomSelections={bookingParams.roomSelections}
+          initialPaymentPlan={bookingParams.paymentPlan}
+          initialInstallmentTerms={bookingParams.installmentTerms}
           onNavigate={navigate}
           onSelectTour={handleSelectTour}
         />

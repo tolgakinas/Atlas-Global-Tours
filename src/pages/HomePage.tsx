@@ -406,7 +406,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="absolute bottom-4 left-4 right-4 rounded-xl bg-ink/85 backdrop-blur-md p-4 text-xs text-background border border-background/10">
               <p className="font-semibold text-sand">Direct Boutique Operator</p>
               <p className="mt-1 text-background/80">
-                Istanbul Operations Desk: Sultanahmet Mah., Divanyolu Cad. No: 42, Fatih.
+                Türkiye Operation Office: {siteContent.officeIstanbul}
               </p>
             </div>
           </div>

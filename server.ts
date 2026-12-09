@@ -14,6 +14,7 @@ import { calculateDayTourPricing } from './src/utils/dayTourPricing.ts';
 import {
   calculatePaymentPlan,
   clampInstallmentTerms,
+  evaluateBookingCutoff,
   type AppliedPromoInput,
   type InstallmentItem,
   type PaymentPlanType,
@@ -26,7 +27,10 @@ import {
   type PromoScope,
   type PublicPromoSummary,
 } from './src/utils/promoCodes.ts';
-import { registerJournalAndSoroRoutes } from './server/journalStore.ts';
+import {
+  getPublishedJournalPosts,
+  registerJournalAndSoroRoutes,
+} from './server/journalStore.ts';
 import { registerDatabaseRoutes } from './server/databaseRoutes.ts';
 import { tryAuthenticateFirebaseRequest, type AuthRequest } from './src/middleware/auth.ts';
 import { isSqlConfigured } from './src/db/index.ts';
@@ -34,13 +38,18 @@ import {
   deletePromoCodeDb,
   getAppSettingDb,
   incrementPromoRedemptionDb,
+  listDeparturesDb,
   listPromoCodesDb,
+  listTourOverridesDb,
   saveAppSettingDb,
   upsertPromoCodeDb,
 } from './src/db/repository.ts';
+import { applyDepartureOverridesToTour } from './src/utils/departurePricing.ts';
 import {
   buildAdminEmailContent,
   buildInquiryEmailContent,
+  buildNewsletterAdminAlertEmail,
+  buildNewsletterWelcomeEmail,
   buildTravelerConfirmationEmail,
   escapeHtml,
   getEmailConfig,
@@ -565,9 +574,10 @@ interface ResolvedAuthoritativeOrder {
   resolvedDepartureDate: string;
 }
 
-function resolveAuthoritativeOrder(body: Record<string, unknown>):
+async function resolveAuthoritativeOrder(body: Record<string, unknown>): Promise<
   | { ok: true; order: ResolvedAuthoritativeOrder }
-  | { ok: false; status: number; error: string } {
+  | { ok: false; status: number; error: string }
+> {
   const tourId = cleanSingleLine(body.tourId, 80);
   const tourSlug = cleanSingleLine(body.tourSlug, 160);
   const departureId = cleanSingleLine(body.departureId, 80);
@@ -579,11 +589,102 @@ function resolveAuthoritativeOrder(body: Record<string, unknown>):
     return { ok: false, status: 400, error: 'Invalid guest count.' };
   }
 
-  const tour = TOURS_DATA.find(
+  let baseTour = TOURS_DATA.find(
     (t) => (tourId && t.id === tourId) || (tourSlug && t.slug === tourSlug)
   );
+
+  // Hydrate with live Cloud SQL tour overrides (per-departure seasonal prices, custom tours, etc.)
+  let tour = baseTour;
+  let opsDeparturesForTour: Array<{
+    id: string;
+    tourId: string;
+    startDate: string;
+    endDate: string;
+    capacity: number;
+    bookedSeats: number;
+    priceCents: number;
+    depositCents: number;
+    status: string;
+  }> = [];
+
+  if (isSqlConfigured()) {
+    try {
+      const [overrides, dbDeps] = await Promise.all([
+        listTourOverridesDb(),
+        listDeparturesDb(),
+      ]);
+
+      const matchedOverride = overrides.find((ov) => {
+        if (ov.deleted) return false;
+        if (tourId && ov.tourId === tourId) return true;
+        const d = ov.dataJson as Partial<(typeof TOURS_DATA)[number]> | null;
+        if (tourSlug && d && d.slug === tourSlug) return true;
+        return false;
+      });
+
+      if (!tour && matchedOverride?.dataJson && typeof matchedOverride.dataJson === 'object') {
+        const customTour = matchedOverride.dataJson as (typeof TOURS_DATA)[number];
+        if (customTour.id && customTour.title) {
+          tour = applyDepartureOverridesToTour(customTour);
+        }
+      } else if (tour && matchedOverride?.dataJson && typeof matchedOverride.dataJson === 'object') {
+        const dataOverride = matchedOverride.dataJson as Partial<(typeof TOURS_DATA)[number]>;
+        const baseDeps =
+          Array.isArray(dataOverride.departuresList) && dataOverride.departuresList.length > 0
+            ? dataOverride.departuresList
+            : tour.departuresList;
+        tour = applyDepartureOverridesToTour({ ...tour, ...dataOverride }, baseDeps);
+      }
+
+      if (tour) {
+        opsDeparturesForTour = dbDeps.filter((d) => d.tourId === tour!.id);
+      }
+    } catch (err) {
+      console.warn('[Pricing] Could not load DB tour/departure overrides, falling back to base data:', err instanceof Error ? err.message : err);
+    }
+  }
+
   if (!tour) {
     return { ok: false, status: 404, error: 'Selected tour could not be found.' };
+  }
+
+  // Merge any Operations Panel departure rows for this tour
+  if (opsDeparturesForTour.length > 0) {
+    const byId = new Map((tour.departuresList || []).map((d) => [d.id, d]));
+    opsDeparturesForTour.forEach((od) => {
+      const existing =
+        byId.get(od.id) ||
+        Array.from(byId.values()).find((d) => d.start_date === od.startDate);
+      const priceCents =
+        typeof od.priceCents === 'number' && od.priceCents > 0
+          ? od.priceCents
+          : existing?.price_cents || tour!.price_cents;
+      const mergedId = existing?.id || od.id;
+      byId.set(mergedId, {
+        id: mergedId,
+        tour_id: tour!.id,
+        start_date: od.startDate,
+        end_date: od.endDate || existing?.end_date || od.startDate,
+        price_cents: priceCents,
+        deposit_cents:
+          typeof od.depositCents === 'number' && od.depositCents > 0
+            ? od.depositCents
+            : Math.round(priceCents * 0.1),
+        capacity: od.capacity || existing?.capacity || tour!.max_pax || 12,
+        seats_booked:
+          typeof od.bookedSeats === 'number'
+            ? od.bookedSeats
+            : existing?.seats_booked || 0,
+        status: od.status || existing?.status || 'guaranteed',
+        season_label: existing?.season_label,
+      });
+    });
+    tour = {
+      ...tour,
+      departuresList: Array.from(byId.values()).sort((a, b) =>
+        a.start_date.localeCompare(b.start_date)
+      ),
+    };
   }
 
   if (departureDateInput && isPastDepartureDate(departureDateInput)) {
@@ -1010,7 +1111,7 @@ async function startServer() {
   });
 
   // Public rate-limited promo code validation for booking checkout
-  app.post('/api/promo-codes/validate', (req: Request, res: Response) => {
+  app.post('/api/promo-codes/validate', async (req: Request, res: Response) => {
     const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
     if (isAuthRateLimited(clientIp)) {
       res.status(429).json({ ok: false, valid: false, error: 'Too many promo attempts. Please try again shortly.' });
@@ -1018,7 +1119,7 @@ async function startServer() {
     }
 
     const body = (req.body ?? {}) as Record<string, unknown>;
-    const resolved = resolveAuthoritativeOrder(body);
+    const resolved = await resolveAuthoritativeOrder(body);
     if (!resolved.ok) {
       res.status(resolved.status).json({ ok: false, valid: false, error: resolved.error });
       return;
@@ -1273,13 +1374,25 @@ async function startServer() {
       return;
     }
 
-    const resolved = resolveAuthoritativeOrder(body);
+    const resolved = await resolveAuthoritativeOrder(body);
     if (!resolved.ok) {
       res.status(resolved.status).json({ ok: false, error: resolved.error });
       return;
     }
 
     const { tour, isDayTour, isMultiDay, grossTotalCents, stripeCurrency, resolvedDepartureDate } = resolved.order;
+
+    // Enforce 7-day instant booking cutoff on server (1-7 days before departure is inquiry-only)
+    const bookingCutoff = evaluateBookingCutoff(resolvedDepartureDate);
+    if (!bookingCutoff.instantBookingAllowed) {
+      res.status(400).json({
+        ok: false,
+        inquiryOnly: bookingCutoff.inquiryOnly,
+        cutoffDate: bookingCutoff.cutoffDate,
+        error: bookingCutoff.reason,
+      });
+      return;
+    }
 
     let appliedPromo: AppliedPromoInput | null = null;
     if (rawPromoCode) {
@@ -1804,6 +1917,80 @@ async function startServer() {
     res.status(result.delivered ? 200 : 502).json(result);
   });
 
+  // Public newsletter signup endpoint (sends welcome voucher + admin alert via Resend)
+  app.post('/api/newsletter/subscribe', async (req: Request, res: Response) => {
+    const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+    if (isRateLimited(clientIp)) {
+      res.status(429).json({ ok: false, error: 'Too many subscription requests. Please try again shortly.' });
+      return;
+    }
+
+    const email = cleanSingleLine(req.body?.email, 254).toLowerCase();
+    const topic = cleanSingleLine(req.body?.topic, 40) || 'all';
+    const source = cleanSingleLine(req.body?.source, 80) || 'website';
+    const voucherCode = 'ATLAS150';
+
+    if (!isValidEmail(email)) {
+      res.status(400).json({ ok: false, error: 'Please enter a valid email address.' });
+      return;
+    }
+
+    const config = getEmailConfig();
+    if (!config.configured) {
+      res.status(200).json({
+        ok: true,
+        configured: false,
+        subscriberDelivered: false,
+        adminDelivered: false,
+        voucherCode,
+      });
+      return;
+    }
+
+    const welcomeContent = buildNewsletterWelcomeEmail({
+      email,
+      topic,
+      voucherCode,
+      siteUrl: getSafeAppBaseUrl(req),
+    });
+    const adminContent = buildNewsletterAdminAlertEmail({
+      email,
+      topic,
+      source,
+      voucherCode,
+    });
+
+    const [subscriberResult, adminResult] = await Promise.all([
+      sendResendEmail({
+        to: email,
+        replyTo: config.adminRecipient,
+        subject: welcomeContent.subject,
+        html: welcomeContent.html,
+        text: welcomeContent.text,
+      }),
+      sendResendEmail({
+        to: config.adminRecipient,
+        replyTo: email,
+        subject: adminContent.subject,
+        html: adminContent.html,
+        text: adminContent.text,
+      }),
+    ]);
+
+    res.status(200).json({
+      ok: true,
+      configured: true,
+      voucherCode,
+      subscriberDelivered: subscriberResult.delivered,
+      adminDelivered: adminResult.delivered,
+      from: subscriberResult.from,
+      messageId: subscriberResult.messageId,
+      adminMessageId: adminResult.messageId,
+      error: subscriberResult.error || adminResult.error,
+      hint: subscriberResult.hint || adminResult.hint,
+    });
+  });
+
   // Protected Admin Resend Diagnostics & Live Test Email Endpoints
   app.get('/api/admin/email/status', requireAdminAuth, async (_req: Request, res: Response) => {
     const diagnostics = await getResendDiagnostics();
@@ -1859,6 +2046,157 @@ async function startServer() {
 
   registerDatabaseRoutes(app, verifyAdminBearerToken, verifyStaffBearerToken);
   registerJournalAndSoroRoutes(app, requireAdminAuth, getSafeAppBaseUrl);
+
+  const escapeXml = (str: string): string =>
+    String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;');
+
+  const toAbsoluteMediaUrl = (baseUrl: string, raw: string | null | undefined): string | null => {
+    if (!raw || typeof raw !== 'string') return null;
+    const trimmed = raw.trim();
+    if (!trimmed) return null;
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    if (trimmed.startsWith('/')) return `${baseUrl}${trimmed}`;
+    return null;
+  };
+
+  app.get('/robots.txt', (req: Request, res: Response) => {
+    const baseUrl = getSafeAppBaseUrl(req);
+    const lines = [
+      'User-agent: *',
+      'Allow: /',
+      '',
+      '# Exclude private portals, authentication & backend APIs',
+      'Disallow: /api/',
+      'Disallow: /admin',
+      'Disallow: /operations',
+      'Disallow: /account',
+      'Disallow: /login',
+      'Disallow: /auth',
+      '',
+      `Sitemap: ${baseUrl}/sitemap.xml`,
+      '',
+    ];
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.status(200).send(lines.join('\n'));
+  });
+
+  app.get('/sitemap.xml', async (req: Request, res: Response) => {
+    const baseUrl = getSafeAppBaseUrl(req);
+    const todayIso = new Date().toISOString().split('T')[0];
+
+    const staticRoutes: Array<{ path: string; changefreq: string; priority: string }> = [
+      { path: '/', changefreq: 'daily', priority: '1.0' },
+      { path: '/tours', changefreq: 'daily', priority: '0.9' },
+      { path: '/day-tours', changefreq: 'weekly', priority: '0.85' },
+      { path: '/compare', changefreq: 'weekly', priority: '0.8' },
+      { path: '/blog', changefreq: 'weekly', priority: '0.85' },
+      { path: '/about', changefreq: 'monthly', priority: '0.75' },
+      { path: '/contact', changefreq: 'monthly', priority: '0.75' },
+      { path: '/advisor', changefreq: 'monthly', priority: '0.65' },
+      { path: '/sustainable-tourism', changefreq: 'monthly', priority: '0.75' },
+      { path: '/responsible-travel', changefreq: 'monthly', priority: '0.75' },
+      { path: '/atlas-cares', changefreq: 'monthly', priority: '0.75' },
+      { path: '/modern-slavery-act', changefreq: 'yearly', priority: '0.6' },
+      { path: '/terms', changefreq: 'monthly', priority: '0.5' },
+      { path: '/privacy', changefreq: 'monthly', priority: '0.5' },
+      { path: '/policies', changefreq: 'monthly', priority: '0.5' },
+      { path: '/sitemap', changefreq: 'weekly', priority: '0.6' },
+    ];
+
+    // Hydrate tours with live Cloud SQL overrides (excluding deleted tours, adding custom ones)
+    let liveTours = [...TOURS_DATA];
+    if (isSqlConfigured()) {
+      try {
+        const overrides = await listTourOverridesDb();
+        const deletedIds = new Set(overrides.filter((o) => o.deleted).map((o) => o.tourId));
+        const byId = new Map(liveTours.filter((t) => !deletedIds.has(t.id)).map((t) => [t.id, t]));
+        for (const ov of overrides) {
+          if (ov.deleted || !ov.dataJson || typeof ov.dataJson !== 'object') continue;
+          const data = ov.dataJson as Partial<(typeof TOURS_DATA)[number]>;
+          const existing = byId.get(ov.tourId);
+          if (existing) {
+            byId.set(ov.tourId, { ...existing, ...data });
+          } else if (data.slug && data.title) {
+            byId.set(ov.tourId, { ...(data as (typeof TOURS_DATA)[number]), id: ov.tourId });
+          }
+        }
+        liveTours = Array.from(byId.values());
+      } catch (err) {
+        console.warn('[Sitemap] Tour DB hydration skipped:', err instanceof Error ? err.message : err);
+      }
+    }
+
+    const publishedPosts = await getPublishedJournalPosts();
+
+    const urlEntries: string[] = [];
+
+    for (const route of staticRoutes) {
+      urlEntries.push(
+        `  <url>\n` +
+          `    <loc>${escapeXml(`${baseUrl}${route.path}`)}</loc>\n` +
+          `    <lastmod>${todayIso}</lastmod>\n` +
+          `    <changefreq>${route.changefreq}</changefreq>\n` +
+          `    <priority>${route.priority}</priority>\n` +
+          `  </url>`
+      );
+    }
+
+    for (const tour of liveTours) {
+      if (!tour.slug) continue;
+      const priority = tour.days > 1 ? '0.85' : '0.8';
+      const imageUrl = toAbsoluteMediaUrl(baseUrl, tour.hero_image || tour.gallery?.[0]);
+      const imageBlock = imageUrl
+        ? `\n    <image:image>\n      <image:loc>${escapeXml(imageUrl)}</image:loc>\n      <image:title>${escapeXml(tour.title || tour.slug)}</image:title>\n    </image:image>`
+        : '';
+      urlEntries.push(
+        `  <url>\n` +
+          `    <loc>${escapeXml(`${baseUrl}/tours/${tour.slug}`)}</loc>\n` +
+          `    <lastmod>${todayIso}</lastmod>\n` +
+          `    <changefreq>weekly</changefreq>\n` +
+          `    <priority>${priority}</priority>${imageBlock}\n` +
+          `  </url>`
+      );
+    }
+
+    for (const post of publishedPosts) {
+      if (!post.slug) continue;
+      const rawDate = post.updated_at || post.published_at;
+      const parsedDate = rawDate ? new Date(rawDate) : null;
+      const lastmod =
+        parsedDate && !Number.isNaN(parsedDate.getTime())
+          ? parsedDate.toISOString().split('T')[0]
+          : todayIso;
+      const imageUrl = toAbsoluteMediaUrl(baseUrl, post.cover_image);
+      const imageBlock = imageUrl
+        ? `\n    <image:image>\n      <image:loc>${escapeXml(imageUrl)}</image:loc>\n      <image:title>${escapeXml(post.title || post.slug)}</image:title>\n    </image:image>`
+        : '';
+      urlEntries.push(
+        `  <url>\n` +
+          `    <loc>${escapeXml(`${baseUrl}/blog/${post.slug}`)}</loc>\n` +
+          `    <lastmod>${lastmod}</lastmod>\n` +
+          `    <changefreq>monthly</changefreq>\n` +
+          `    <priority>0.75</priority>${imageBlock}\n` +
+          `  </url>`
+      );
+    }
+
+    const xml =
+      `<?xml version="1.0" encoding="UTF-8"?>\n` +
+      `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n` +
+      `        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
+      `${urlEntries.join('\n')}\n` +
+      `</urlset>\n`;
+
+    res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=300');
+    res.status(200).send(xml);
+  });
 
   if (!IS_PROD) {
     const { createServer: createViteServer } = await import('vite');

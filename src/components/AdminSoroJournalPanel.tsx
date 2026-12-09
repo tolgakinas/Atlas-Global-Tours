@@ -3,12 +3,15 @@ import {
   AlertCircle,
   Check,
   CheckCircle2,
+  Clock,
   Copy,
   ExternalLink,
   Globe,
   KeyRound,
   Loader2,
   Lock,
+  Pencil,
+  Plus,
   RefreshCw,
   Search,
   Sparkles,
@@ -16,6 +19,7 @@ import {
 } from 'lucide-react';
 import type { JournalPostSummary } from '../utils/journalPosts';
 import { getActiveBearerToken } from '../utils/adminSession';
+import { BlogPostEditorModal } from './BlogPostEditorModal';
 
 interface AdminSoroJournalPanelProps {
   onBanner: (msg: string) => void;
@@ -40,6 +44,10 @@ interface JournalAdminStatus {
   wordpressCount: number;
   draftCount: number;
   lastSyncedAt: string | null;
+  autoSyncEnabled?: boolean;
+  autoSyncIntervalHours?: number;
+  nextSyncAt?: string | null;
+  lastAutoSyncError?: string | null;
   posts: JournalPostSummary[];
 }
 
@@ -67,6 +75,11 @@ export const AdminSoroJournalPanel: React.FC<AdminSoroJournalPanelProps> = ({
   const [savingSoroKey, setSavingSoroKey] = useState(false);
   const [testingSoroKey, setTestingSoroKey] = useState(false);
   const [soroTestResult, setSoroTestResult] = useState<{ ok: boolean; message: string } | null>(null);
+  const [editorModal, setEditorModal] = useState<{
+    open: boolean;
+    mode: 'create' | 'edit';
+    postIdOrSlug: string | null;
+  }>({ open: false, mode: 'edit', postIdOrSlug: null });
 
   const fetchAuthStatus = useCallback(async () => {
     setAuthLoading(true);
@@ -438,15 +451,34 @@ export const AdminSoroJournalPanel: React.FC<AdminSoroJournalPanelProps> = ({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={handleSyncNow}
-          disabled={syncing}
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-xs font-bold text-primary-foreground hover:bg-primary/90 disabled:opacity-50 transition-colors cursor-pointer shadow-xs shrink-0"
-        >
-          <RefreshCw className={`size-3.5 ${syncing ? 'animate-spin' : ''}`} />
-          <span>{syncing ? 'Syncing Posts...' : 'Sync Published Posts Now'}</span>
-        </button>
+        <div className="flex flex-col items-start sm:items-end gap-1.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setEditorModal({ open: true, mode: 'create', postIdOrSlug: null })}
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-primary/40 bg-primary/10 px-3.5 py-2.5 text-xs font-bold text-primary hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer shrink-0"
+            >
+              <Plus className="size-3.5" />
+              <span>Write New Blog</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleSyncNow}
+              disabled={syncing}
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-xs font-bold text-primary-foreground hover:bg-primary/90 disabled:opacity-50 transition-colors cursor-pointer shadow-xs shrink-0"
+            >
+              <RefreshCw className={`size-3.5 ${syncing ? 'animate-spin' : ''}`} />
+              <span>{syncing ? 'Syncing Posts...' : 'Sync Published Posts Now'}</span>
+            </button>
+          </div>
+          <span className="inline-flex items-center gap-1.5 text-[0.68rem] font-medium text-emerald-700 dark:text-emerald-400">
+            <Clock className="size-3 shrink-0" />
+            <span>
+              Auto-sync active every {status?.autoSyncIntervalHours ?? 24}h
+              {status?.nextSyncAt ? ` · Next: ${new Date(status.nextSyncAt).toLocaleString()}` : ''}
+            </span>
+          </span>
+        </div>
       </div>
 
       {errorMsg && (
@@ -512,17 +544,28 @@ export const AdminSoroJournalPanel: React.FC<AdminSoroJournalPanelProps> = ({
       {/* Soro Connection Endpoints Box */}
       {status && (
         <div className="rounded-lg border border-border bg-paper/60 p-4 space-y-3 text-xs">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-bold text-foreground flex items-center gap-1.5">
               <Globe className="size-3.5 text-primary" />
               Soro Auto-Publish Connection Details
             </span>
-            {status.lastSyncedAt && (
-              <span className="text-[0.68rem] text-muted-foreground">
-                Last synced: {new Date(status.lastSyncedAt).toLocaleString()}
-              </span>
-            )}
+            <div className="flex flex-wrap items-center gap-3 text-[0.68rem] text-muted-foreground">
+              {status.lastSyncedAt && (
+                <span>Last synced: {new Date(status.lastSyncedAt).toLocaleString()}</span>
+              )}
+              {status.nextSyncAt && (
+                <span className="font-medium text-emerald-700 dark:text-emerald-400">
+                  Next auto-sync: {new Date(status.nextSyncAt).toLocaleString()}
+                </span>
+              )}
+            </div>
           </div>
+          {status.lastAutoSyncError && (
+            <div className="flex items-center gap-2 rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-[0.7rem] text-amber-800 dark:text-amber-300">
+              <AlertCircle className="size-3.5 shrink-0" />
+              <span>Last automatic sync warning: {status.lastAutoSyncError}</span>
+            </div>
+          )}
 
           <div className="grid gap-2 sm:grid-cols-2">
             <div className="flex items-center justify-between gap-2 rounded-md border border-border bg-background px-3 py-2">
@@ -686,6 +729,16 @@ export const AdminSoroJournalPanel: React.FC<AdminSoroJournalPanelProps> = ({
                 </div>
 
                 <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setEditorModal({ open: true, mode: 'edit', postIdOrSlug: post.id })
+                    }
+                    className="inline-flex items-center gap-1 rounded border border-primary/30 bg-primary/10 px-2.5 py-1 text-[0.68rem] font-bold text-primary hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer"
+                  >
+                    <Pencil className="size-3" />
+                    <span>Edit</span>
+                  </button>
                   {onPreviewPost && (
                     <button
                       type="button"
@@ -720,6 +773,23 @@ export const AdminSoroJournalPanel: React.FC<AdminSoroJournalPanelProps> = ({
           )}
         </div>
       )}
+
+      <BlogPostEditorModal
+        isOpen={editorModal.open}
+        mode={editorModal.mode}
+        postIdOrSlug={editorModal.postIdOrSlug}
+        onClose={() => setEditorModal({ open: false, mode: 'edit', postIdOrSlug: null })}
+        onSaved={(savedPost) => {
+          onBanner(
+            editorModal.mode === 'create'
+              ? `Published new article "${savedPost.title}"`
+              : `Saved edits to "${savedPost.title}"`
+          );
+          if (adminToken) {
+            void fetchJournalStatus(adminToken);
+          }
+        }}
+      />
     </div>
   );
 };

@@ -972,6 +972,38 @@ export async function listJournalPostsDb(): Promise<JournalPost[]> {
 
 export async function upsertJournalPostDb(post: JournalPost): Promise<JournalPost> {
   try {
+    const existingById = await db
+      .select({ id: journalPosts.id })
+      .from(journalPosts)
+      .where(eq(journalPosts.id, post.id))
+      .limit(1);
+
+    if (existingById.length > 0) {
+      const updated = await db
+        .update(journalPosts)
+        .set({
+          slug: post.slug,
+          title: post.title,
+          excerpt: post.excerpt,
+          body: post.body,
+          coverImage: post.cover_image ?? null,
+          tagsJson: post.tags || [],
+          category: post.category || 'Travel Journal',
+          metaDescription: post.metaDescription ?? null,
+          focusKeyword: post.focusKeyword ?? null,
+          status: post.status || 'published',
+          source: post.source || 'local',
+          contentFormat: post.contentFormat || 'html',
+          readingTimeMinutes: post.readingTimeMinutes || 4,
+          authorName: post.authorName || 'Atlas Global Tours Editorial',
+          publishedAt: post.published_at || new Date().toISOString(),
+          updatedAt: new Date(),
+        })
+        .where(eq(journalPosts.id, post.id))
+        .returning();
+      return mapDbJournalPost(updated[0]);
+    }
+
     const rows = await db
       .insert(journalPosts)
       .values({

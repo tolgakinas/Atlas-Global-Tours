@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { isSafeHttpUrl } from '../utils/journalPosts';
+import { isSafeHttpUrl, isSafeImageUrl, isSafeInternalPath } from '../utils/journalPosts';
 
 interface SafeArticleContentProps {
   content: string;
@@ -230,23 +230,17 @@ function renderDomNode(
     case 'a': {
       const href = (el.getAttribute('href') || '').trim();
       const internal = resolveInternalPath(href);
-      if (internal && onNavigate) {
-        // Map known Atlas Global Tours routes or open cleanly
-        const mappedPath = internal.startsWith('/tours') || internal.startsWith('/blog') || internal.startsWith('/contact')
-          ? internal
-          : null;
-        if (mappedPath) {
-          return (
-            <button
-              key={key}
-              type="button"
-              onClick={() => onNavigate(mappedPath)}
-              className="text-primary font-medium underline underline-offset-2 hover:text-primary/80 cursor-pointer text-left inline"
-            >
-              {children}
-            </button>
-          );
-        }
+      if (internal && isSafeInternalPath(internal) && onNavigate) {
+        return (
+          <button
+            key={key}
+            type="button"
+            onClick={() => onNavigate(internal)}
+            className="text-primary font-medium underline underline-offset-2 hover:text-primary/80 cursor-pointer text-left inline"
+          >
+            {children}
+          </button>
+        );
       }
       if (!isSafeHttpUrl(href)) {
         return <span key={key}>{children}</span>;
@@ -265,7 +259,7 @@ function renderDomNode(
     }
     case 'img': {
       const src = (el.getAttribute('src') || '').trim();
-      if (!isSafeHttpUrl(src)) return null;
+      if (!isSafeImageUrl(src)) return null;
       const alt = (el.getAttribute('alt') || 'Travel journal photograph').trim();
       return (
         <img

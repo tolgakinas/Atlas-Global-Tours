@@ -9,11 +9,20 @@ export interface AppliedPromoInput {
   stackableWithFullPayDiscount: boolean;
 }
 
+export interface BookingCutoffStatus {
+  instantBookingAllowed: boolean;
+  inquiryOnly: boolean;
+  isPast: boolean;
+  daysUntilDeparture: number | null;
+  cutoffDate: string | null; // YYYY-MM-DD (7 days before departure)
+  reason: string;
+}
+
 export interface InstallmentEligibility {
   eligible: boolean;
   daysUntilDeparture: number | null;
   maxAllowedTerms: 0 | 1 | 2 | 3 | 4;
-  finalDueDate: string | null; // YYYY-MM-DD (14 days before trip)
+  finalDueDate: string | null; // YYYY-MM-DD (7 days before trip)
   reason: string;
 }
 
@@ -50,8 +59,9 @@ export interface PaymentPlanBreakdown {
 export const DEPOSIT_PERCENT = 10;
 export const MULTI_DAY_FULL_PAY_DISCOUNT_PERCENT = 5;
 export const MAX_INSTALLMENT_TERMS = 4;
-export const MIN_DAYS_FOR_INSTALLMENTS = 30;
-export const FINAL_PAYMENT_LEAD_DAYS = 14;
+export const BOOKING_CUTOFF_DAYS = 7;
+export const MIN_DAYS_FOR_INSTALLMENTS = 8;
+export const FINAL_PAYMENT_LEAD_DAYS = 7;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -97,14 +107,94 @@ function convertCentsBetweenCurrencies(amountCents: number, fromCurrency: string
 }
 
 /**
+ * Evaluates the 7-day booking cutoff rule for a departure date:
+ * - Cutoff date is 7 days before departure.
+ * - Between 7 and 1 day before departure (and same-day departures): instant online booking is disabled;
+ *   only direct inquiry contact is permitted.
+ * - 8+ days before departure: instant online booking is allowed (deposit + installments or full pay).
+ * - Past dates (< 0 days): cannot be booked.
+ */
+export function evaluateBookingCutoff(
+  departureDateStr?: string,
+  referenceNow: Date = new Date()
+): BookingCutoffStatus {
+  const todayUtc = new Date(
+    Date.UTC(referenceNow.getUTCFullYear(), referenceNow.getUTCMonth(), referenceNow.getUTCDate())
+  );
+
+  if (!departureDateStr || !/^\d{4}-\d{2}-\d{2}$/.test(departureDateStr.trim())) {
+    return {
+      instantBookingAllowed: true,
+      inquiryOnly: false,
+      isPast: false,
+      daysUntilDeparture: null,
+      cutoffDate: null,
+      reason: 'Instant booking is available up to 7 days before departure.',
+    };
+  }
+
+  const depUtc = new Date(`${departureDateStr.trim()}T00:00:00Z`);
+  if (Number.isNaN(depUtc.getTime())) {
+    return {
+      instantBookingAllowed: true,
+      inquiryOnly: false,
+      isPast: false,
+      daysUntilDeparture: null,
+      cutoffDate: null,
+      reason: 'Instant booking is available up to 7 days before departure.',
+    };
+  }
+
+  const daysUntilDeparture = Math.floor((depUtc.getTime() - todayUtc.getTime()) / DAY_MS);
+  const cutoffUtc = addDaysUtc(depUtc, -BOOKING_CUTOFF_DAYS);
+  const cutoffDate = toIsoDate(cutoffUtc);
+
+  if (daysUntilDeparture < 0) {
+    return {
+      instantBookingAllowed: false,
+      inquiryOnly: false,
+      isPast: true,
+      daysUntilDeparture,
+      cutoffDate,
+      reason: 'This departure date has already passed. Please select an upcoming departure date.',
+    };
+  }
+
+  if (daysUntilDeparture <= BOOKING_CUTOFF_DAYS) {
+    const dayLabel =
+      daysUntilDeparture === 0
+        ? 'departs today'
+        : `is in ${daysUntilDeparture} day${daysUntilDeparture === 1 ? '' : 's'}`;
+    return {
+      instantBookingAllowed: false,
+      inquiryOnly: true,
+      isPast: false,
+      daysUntilDeparture,
+      cutoffDate,
+      reason: `Instant online booking closes 7 days before departure (cutoff ${formatShortUtcDate(cutoffDate)}). Because this trip ${dayLabel}, please contact us via inquiry so our team can confirm last-minute availability.`,
+    };
+  }
+
+  return {
+    instantBookingAllowed: true,
+    inquiryOnly: false,
+    isPast: false,
+    daysUntilDeparture,
+    cutoffDate,
+    reason: `Instant booking open until ${formatShortUtcDate(cutoffDate)} (7 days before departure).`,
+  };
+}
+
+/**
  * Evaluates installment eligibility and allowed term count based on departure date:
- * - Less than 30 days (< 1 month) to departure: installments NOT allowed (full payment required).
- * - Full payment must be completed at least 14 days before departure.
- * - Available terms scale dynamically with lead time before the 14-day payoff deadline:
- *   - 30–44 days out (16–30 day window): up to 1 installment
- *   - 45–74 days out (31–60 day window): up to 2 installments
- *   - 75–104 days out (61–90 day window): up to 3 installments
- *   - 105+ days out (91+ day window): up to 4 installments
+ * - Cutoff date is 7 days before departure.
+ * - Between 7 and 1 day before departure (<= 7 days): instant booking & installments are disabled (inquiry only).
+ * - 8+ days before departure: 10% deposit + installments available, with final balance always due 7 days before departure.
+ * - Available terms scale dynamically with lead time before the 7-day cutoff date:
+ *   - 8–20 days out (1–13 day window): 1 installment (balance due on 7-day cutoff)
+ *   - 21–36 days out (14–29 day window): up to 2 installments
+ *   - 37–66 days out (30–59 day window): up to 3 installments
+ *   - 67+ days out (60+ day window): up to 4 installments
  */
 export function evaluateInstallmentEligibility(
   departureDateStr?: string,
@@ -120,7 +210,7 @@ export function evaluateInstallmentEligibility(
       daysUntilDeparture: null,
       maxAllowedTerms: 4,
       finalDueDate: null,
-      reason: 'Up to 4 installments available (full balance due 14 days prior to confirmed trip date).',
+      reason: 'Up to 4 installments available — final cutoff is 7 days before departure.',
     };
   }
 
@@ -131,7 +221,7 @@ export function evaluateInstallmentEligibility(
       daysUntilDeparture: null,
       maxAllowedTerms: 4,
       finalDueDate: null,
-      reason: 'Up to 4 installments available (full balance due 14 days prior to trip).',
+      reason: 'Up to 4 installments available — final cutoff is 7 days before departure.',
     };
   }
 
@@ -139,27 +229,27 @@ export function evaluateInstallmentEligibility(
   const finalDueUtc = addDaysUtc(depUtc, -FINAL_PAYMENT_LEAD_DAYS);
   const finalDueDate = toIsoDate(finalDueUtc);
 
-  if (daysUntilDeparture < MIN_DAYS_FOR_INSTALLMENTS) {
+  if (daysUntilDeparture <= BOOKING_CUTOFF_DAYS) {
     return {
       eligible: false,
       daysUntilDeparture,
       maxAllowedTerms: 0,
       finalDueDate,
       reason:
-        daysUntilDeparture <= 0
-          ? 'Installments are unavailable for imminent departures. Full payment is required today.'
-          : `Departures within 30 days (${daysUntilDeparture} day${daysUntilDeparture === 1 ? '' : 's'} away) require full payment today.`,
+        daysUntilDeparture < 0
+          ? 'This departure date has passed.'
+          : `Instant booking and installments close 7 days before departure (cutoff ${formatShortUtcDate(finalDueDate)}). Please submit an inquiry for departures within 7 days.`,
     };
   }
 
-  // Remaining window until the mandatory 14-day pre-trip payoff deadline
+  // Remaining window until the mandatory 7-day pre-trip cutoff deadline
   const paymentWindowDays = daysUntilDeparture - FINAL_PAYMENT_LEAD_DAYS;
   let maxAllowedTerms: 1 | 2 | 3 | 4;
-  if (paymentWindowDays >= 91) {
+  if (paymentWindowDays >= 60) {
     maxAllowedTerms = 4;
-  } else if (paymentWindowDays >= 61) {
+  } else if (paymentWindowDays >= 30) {
     maxAllowedTerms = 3;
-  } else if (paymentWindowDays >= 31) {
+  } else if (paymentWindowDays >= 14) {
     maxAllowedTerms = 2;
   } else {
     maxAllowedTerms = 1;
@@ -170,13 +260,13 @@ export function evaluateInstallmentEligibility(
     daysUntilDeparture,
     maxAllowedTerms,
     finalDueDate,
-    reason: `Up to ${maxAllowedTerms} installment${maxAllowedTerms === 1 ? '' : 's'} available — full balance due by ${formatShortUtcDate(finalDueDate)} (14 days before trip).`,
+    reason: `Up to ${maxAllowedTerms} installment${maxAllowedTerms === 1 ? '' : 's'} available — final payment due by ${formatShortUtcDate(finalDueDate)} (7-day cutoff before departure).`,
   };
 }
 
 /**
  * Generates evenly spaced due dates for 1..maxAllowedTerms installments,
- * always landing the final payment exactly 14 days before the departure date.
+ * always landing the final payment exactly 7 days before the departure date (cutoff date).
  */
 export function computeInstallmentDueDates(
   terms: InstallmentTerms,

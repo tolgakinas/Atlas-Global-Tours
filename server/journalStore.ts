@@ -9,6 +9,7 @@ import {
   estimateReadingTimeMinutes,
   inferJournalTags,
   isSafeHttpUrl,
+  isSafeImageUrl,
   sanitizeJournalHtml,
   slugifyTitle,
   stripHtmlTags,
@@ -36,6 +37,9 @@ const SORO_CONFIG_FILE = path.join(DATA_DIR, 'soro-config.json');
 // Strictly allowlisted WordPress origin for importing already-published Soro posts
 const WORDPRESS_POSTS_ENDPOINT = 'https://atlasglobaltours.com/wp-json/wp/v2/posts';
 const SORO_CONNECTOR_VERSION = '1.5.0';
+const JOURNAL_AUTO_SYNC_INTERVAL_MS = 24 * 60 * 60 * 1000; // 24 hours
+const INITIAL_BOOT_SYNC_DELAY_MS = 8_000;
+const STALE_RETRY_COOLDOWN_MS = 15 * 60 * 1000; // 15 minutes retry cooldown on network errors
 
 interface JournalStoreData {
   lastSyncedAt: string | null;
@@ -219,6 +223,11 @@ function mapWpPostToJournal(wp: WpRawPost): JournalPost {
 }
 
 let inFlightSync: Promise<{ imported: number; updated: number; total: number; syncedAt: string }> | null = null;
+let autoSyncSchedulerStarted = false;
+let nextScheduledSyncAt: string | null = null;
+let lastAutoSyncError: string | null = null;
+let lastAutoSyncAttemptMs = 0;
+let autoSyncTimeout: NodeJS.Timeout | null = null;
 
 export async function syncWordPressJournalPosts(): Promise<{
   imported: number;
@@ -271,11 +280,11 @@ export async function syncWordPressJournalPosts(): Promise<{
       if (!existing) {
         bySlug.set(mapped.slug, mapped);
         imported += 1;
-      } else if (existing.source === 'wordpress') {
+      } else if (existing.source === 'wordpress' && !existing.adminEdited) {
         bySlug.set(mapped.slug, mapped);
         updated += 1;
       }
-      // If existing.source === 'soro', keep the newer direct Soro-pushed version intact
+      // Keep direct Soro-pushed posts and any Admin-edited articles intact during sync
     }
 
     const syncedAt = new Date().toISOString();
@@ -327,6 +336,102 @@ async function getPopulatedJournalStore(): Promise<JournalStoreData> {
       err instanceof Error ? err.message : 'Unknown error'
     );
     return { lastSyncedAt: null, posts: localFallbackPosts() };
+  }
+}
+
+function scheduleNextAutoSyncCycle(delayMs: number): void {
+  const safeDelay = Math.max(1_000, Math.min(delayMs, JOURNAL_AUTO_SYNC_INTERVAL_MS));
+  nextScheduledSyncAt = new Date(Date.now() + safeDelay).toISOString();
+
+  if (autoSyncTimeout) {
+    clearTimeout(autoSyncTimeout);
+    autoSyncTimeout = null;
+  }
+
+  autoSyncTimeout = setTimeout(() => {
+    autoSyncTimeout = null;
+    void runScheduledJournalSync();
+  }, safeDelay);
+  autoSyncTimeout.unref?.();
+}
+
+async function runScheduledJournalSync(): Promise<void> {
+  if (inFlightSync) return;
+  lastAutoSyncAttemptMs = Date.now();
+  try {
+    const result = await syncWordPressJournalPosts();
+    lastAutoSyncError = null;
+    console.log(
+      `[Journal Auto-Sync] Synced ${result.total} published posts (${result.imported} new, ${result.updated} updated) at ${result.syncedAt}`
+    );
+  } catch (err) {
+    lastAutoSyncError = err instanceof Error ? err.message : 'Scheduled sync failed.';
+    console.warn('[Journal Auto-Sync] Scheduled sync failed:', lastAutoSyncError);
+  } finally {
+    scheduleNextAutoSyncCycle(JOURNAL_AUTO_SYNC_INTERVAL_MS);
+  }
+}
+
+function maybeTriggerStaleBackgroundSync(lastSyncedAt: string | null): void {
+  if (inFlightSync) return;
+  const now = Date.now();
+  if (now - lastAutoSyncAttemptMs < STALE_RETRY_COOLDOWN_MS) return;
+
+  const lastMs = lastSyncedAt ? Date.parse(lastSyncedAt) : NaN;
+  if (!Number.isNaN(lastMs) && now - lastMs < JOURNAL_AUTO_SYNC_INTERVAL_MS) {
+    return;
+  }
+  void runScheduledJournalSync();
+}
+
+function startJournalAutoSyncScheduler(): void {
+  if (autoSyncSchedulerStarted) return;
+  autoSyncSchedulerStarted = true;
+
+  const startupTimer = setTimeout(() => {
+    void (async () => {
+      try {
+        const store = await getPopulatedJournalStore();
+        const lastMs = store.lastSyncedAt ? Date.parse(store.lastSyncedAt) : NaN;
+        const elapsed = Number.isNaN(lastMs) ? Infinity : Date.now() - lastMs;
+
+        if (!Number.isFinite(elapsed) || elapsed >= JOURNAL_AUTO_SYNC_INTERVAL_MS) {
+          await runScheduledJournalSync();
+        } else {
+          const remainingMs = JOURNAL_AUTO_SYNC_INTERVAL_MS - elapsed;
+          scheduleNextAutoSyncCycle(remainingMs);
+          console.log(
+            `[Journal Auto-Sync] Active (24h interval). Next sync scheduled at ${nextScheduledSyncAt}`
+          );
+        }
+      } catch (err) {
+        lastAutoSyncError = err instanceof Error ? err.message : 'Auto-sync initialization error.';
+        console.warn('[Journal Auto-Sync] Startup check failed:', lastAutoSyncError);
+        scheduleNextAutoSyncCycle(JOURNAL_AUTO_SYNC_INTERVAL_MS);
+      }
+    })();
+  }, INITIAL_BOOT_SYNC_DELAY_MS);
+  startupTimer.unref?.();
+}
+
+export async function getPublishedJournalPosts(): Promise<JournalPost[]> {
+  try {
+    const store = await getPopulatedJournalStore();
+    const bySlug = new Map<string, JournalPost>();
+    for (const p of store.posts) {
+      if (p.slug) bySlug.set(p.slug.toLowerCase(), p);
+    }
+    for (const p of localFallbackPosts()) {
+      const key = p.slug.toLowerCase();
+      if (!bySlug.has(key)) {
+        bySlug.set(key, p);
+      }
+    }
+    return Array.from(bySlug.values()).filter(
+      (p) => p.status === 'published' || p.status === 'publish'
+    );
+  } catch {
+    return localFallbackPosts();
   }
 }
 
@@ -481,12 +586,15 @@ export function registerJournalAndSoroRoutes(
   requireAdminAuth: (req: Request, res: Response, next: NextFunction) => void,
   getSafeAppBaseUrl: (req: Request) => string
 ): void {
+  startJournalAutoSyncScheduler();
+
   // ============================================================================
   // PUBLIC JOURNAL API (Listing summaries + full single article)
   // ============================================================================
   app.get('/api/journal/posts', async (req: Request, res: Response) => {
     try {
       const store = await getPopulatedJournalStore();
+      maybeTriggerStaleBackgroundSync(store.lastSyncedAt);
       const publishedPosts = store.posts.filter((p) => p.status === 'published' || p.status === 'publish');
 
       const search = typeof req.query.search === 'string' ? req.query.search.trim().toLowerCase() : '';
@@ -572,14 +680,20 @@ export function registerJournalAndSoroRoutes(
   });
 
   // ============================================================================
-  // ADMIN JOURNAL MANAGEMENT & WORDPRESS SYNC (Protected by Admin Passcode Auth)
+  // ADMIN JOURNAL MANAGEMENT, RICH EDITOR CRUD & WORDPRESS SYNC (Master Admin Only)
   // ============================================================================
   app.get('/api/admin/journal/status', requireAdminAuth, async (req: Request, res: Response) => {
-    const store = readJournalStore();
+    const store = await getPopulatedJournalStore();
+    maybeTriggerStaleBackgroundSync(store.lastSyncedAt);
     const baseUrl = getSafeAppBaseUrl(req);
     const soroCount = store.posts.filter((p) => p.source === 'soro').length;
     const wpCount = store.posts.filter((p) => p.source === 'wordpress').length;
     const draftCount = store.posts.filter((p) => p.status !== 'published' && p.status !== 'publish').length;
+    const computedNextSyncAt =
+      nextScheduledSyncAt ||
+      (store.lastSyncedAt && !Number.isNaN(Date.parse(store.lastSyncedAt))
+        ? new Date(Date.parse(store.lastSyncedAt) + JOURNAL_AUTO_SYNC_INTERVAL_MS).toISOString()
+        : new Date(Date.now() + JOURNAL_AUTO_SYNC_INTERVAL_MS).toISOString());
 
     res.status(200).json({
       ok: true,
@@ -594,8 +708,305 @@ export function registerJournalAndSoroRoutes(
       wordpressCount: wpCount,
       draftCount,
       lastSyncedAt: store.lastSyncedAt,
+      autoSyncEnabled: true,
+      autoSyncIntervalHours: 24,
+      nextSyncAt: computedNextSyncAt,
+      lastAutoSyncError,
       posts: store.posts.map(toJournalSummary),
     });
+  });
+
+  app.get('/api/admin/journal/posts/:idOrSlug', requireAdminAuth, async (req: Request, res: Response) => {
+    try {
+      const target = typeof req.params.idOrSlug === 'string' ? req.params.idOrSlug.trim() : '';
+      if (!target) {
+        res.status(400).json({ ok: false, error: 'Article ID or slug is required.' });
+        return;
+      }
+      const lower = target.toLowerCase();
+      const store = await getPopulatedJournalStore();
+      const match =
+        store.posts.find((p) => p.id === target || p.slug.toLowerCase() === lower) ||
+        localFallbackPosts().find((p) => p.id === target || p.slug.toLowerCase() === lower);
+
+      if (!match) {
+        res.status(404).json({ ok: false, error: 'Article not found.' });
+        return;
+      }
+
+      res.status(200).json({ ok: true, post: match });
+    } catch (err) {
+      res.status(500).json({
+        ok: false,
+        error: err instanceof Error ? err.message : 'Unable to fetch article for editing.',
+      });
+    }
+  });
+
+  app.post('/api/admin/journal/posts', requireAdminAuth, async (req: Request, res: Response) => {
+    try {
+      const body = (req.body ?? {}) as Record<string, unknown>;
+      const rawTitle = typeof body.title === 'string' ? decodeHtmlEntities(body.title).trim() : '';
+      const rawBody = typeof body.body === 'string' ? body.body.trim() : '';
+
+      if (!rawTitle || rawTitle.length < 2) {
+        res.status(400).json({ ok: false, error: 'Article title is required.' });
+        return;
+      }
+      if (rawBody.length > 500_000) {
+        res.status(413).json({ ok: false, error: 'Article content exceeds maximum allowed size.' });
+        return;
+      }
+
+      const store = await getPopulatedJournalStore();
+      const requestedSlug =
+        typeof body.slug === 'string' && body.slug.trim()
+          ? slugifyTitle(body.slug)
+          : slugifyTitle(rawTitle);
+      let finalSlug = requestedSlug || `dispatch-${Date.now().toString(36)}`;
+      if (store.posts.some((p) => p.slug.toLowerCase() === finalSlug.toLowerCase())) {
+        finalSlug = `${finalSlug}-${Date.now().toString(36).slice(-4)}`;
+      }
+
+      const sanitizedBody = sanitizeJournalHtml(rawBody || '<p></p>');
+      const rawExcerpt =
+        typeof body.excerpt === 'string' && body.excerpt.trim()
+          ? stripHtmlTags(body.excerpt)
+          : stripHtmlTags(sanitizedBody).slice(0, 220);
+
+      const coverCandidate = typeof body.cover_image === 'string' ? body.cover_image.trim() : '';
+      const coverImage = coverCandidate && isSafeImageUrl(coverCandidate) ? coverCandidate : null;
+
+      const rawTags: string[] = Array.isArray(body.tags)
+        ? body.tags.filter((t): t is string => typeof t === 'string' && Boolean(t.trim())).map((t) => t.trim().toLowerCase())
+        : typeof body.tags === 'string'
+        ? body.tags.split(',').map((t) => t.trim().toLowerCase()).filter(Boolean)
+        : [];
+
+      const category =
+        typeof body.category === 'string' && body.category.trim()
+          ? body.category.trim().slice(0, 60)
+          : 'Travel Journal';
+
+      const statusRaw = typeof body.status === 'string' ? body.status.trim().toLowerCase() : 'published';
+      const status = statusRaw === 'draft' ? 'draft' : 'published';
+
+      const authorName =
+        typeof body.authorName === 'string' && body.authorName.trim()
+          ? body.authorName.trim().slice(0, 100)
+          : 'Atlas Global Tours Editorial';
+
+      const publishedAt =
+        typeof body.published_at === 'string' && !Number.isNaN(Date.parse(body.published_at))
+          ? new Date(body.published_at).toISOString()
+          : new Date().toISOString();
+
+      const metaDescription =
+        typeof body.metaDescription === 'string' && body.metaDescription.trim()
+          ? stripHtmlTags(body.metaDescription).slice(0, 320)
+          : rawExcerpt.slice(0, 320);
+
+      const focusKeyword =
+        typeof body.focusKeyword === 'string' && body.focusKeyword.trim()
+          ? body.focusKeyword.trim().slice(0, 120)
+          : undefined;
+
+      const nowIso = new Date().toISOString();
+      const newPost: JournalPost = {
+        id: `post-${crypto.randomBytes(6).toString('hex')}`,
+        slug: finalSlug,
+        title: rawTitle.slice(0, 220),
+        excerpt: rawExcerpt.slice(0, 360),
+        body: sanitizedBody,
+        cover_image: coverImage,
+        tags: rawTags.length > 0 ? Array.from(new Set(rawTags)).slice(0, 8) : inferJournalTags(rawTitle, rawExcerpt, [category]),
+        category,
+        metaDescription,
+        focusKeyword,
+        status,
+        published_at: publishedAt,
+        created_at: nowIso,
+        updated_at: nowIso,
+        source: 'local',
+        contentFormat: 'html',
+        readingTimeMinutes: estimateReadingTimeMinutes(sanitizedBody),
+        authorName,
+        adminEdited: true,
+      };
+
+      writeJournalStore({
+        lastSyncedAt: store.lastSyncedAt || nowIso,
+        posts: [newPost, ...store.posts],
+      });
+
+      if (isSqlConfigured()) {
+        await upsertJournalPostDb(newPost);
+      }
+
+      res.status(201).json({ ok: true, post: newPost });
+    } catch (err) {
+      res.status(500).json({
+        ok: false,
+        error: err instanceof Error ? err.message : 'Unable to create blog post.',
+      });
+    }
+  });
+
+  app.put('/api/admin/journal/posts/:idOrSlug', requireAdminAuth, async (req: Request, res: Response) => {
+    try {
+      const target = typeof req.params.idOrSlug === 'string' ? req.params.idOrSlug.trim() : '';
+      if (!target) {
+        res.status(400).json({ ok: false, error: 'Article ID or slug is required.' });
+        return;
+      }
+
+      const body = (req.body ?? {}) as Record<string, unknown>;
+      const rawTitle = typeof body.title === 'string' ? decodeHtmlEntities(body.title).trim() : '';
+      const rawBody = typeof body.body === 'string' ? body.body.trim() : '';
+
+      if (!rawTitle || rawTitle.length < 2) {
+        res.status(400).json({ ok: false, error: 'Article title is required.' });
+        return;
+      }
+      if (rawBody.length > 500_000) {
+        res.status(413).json({ ok: false, error: 'Article content exceeds maximum allowed size.' });
+        return;
+      }
+
+      const store = await getPopulatedJournalStore();
+      const lower = target.toLowerCase();
+      let existingIndex = store.posts.findIndex(
+        (p) => p.id === target || p.slug.toLowerCase() === lower
+      );
+
+      let existing: JournalPost | undefined = existingIndex >= 0 ? store.posts[existingIndex] : undefined;
+      if (!existing) {
+        existing = localFallbackPosts().find(
+          (p) => p.id === target || p.slug.toLowerCase() === lower
+        );
+      }
+
+      if (!existing) {
+        res.status(404).json({ ok: false, error: 'Article not found.' });
+        return;
+      }
+
+      const requestedSlug =
+        typeof body.slug === 'string' && body.slug.trim()
+          ? slugifyTitle(body.slug)
+          : existing.slug;
+      const nextSlug = requestedSlug || existing.slug;
+
+      const slugConflict = store.posts.some(
+        (p) => p.id !== existing!.id && p.slug.toLowerCase() === nextSlug.toLowerCase()
+      );
+      if (slugConflict) {
+        res.status(409).json({
+          ok: false,
+          error: `The URL slug "/blog/${nextSlug}" is already used by another article. Please choose a unique link.`,
+        });
+        return;
+      }
+
+      const sanitizedBody = sanitizeJournalHtml(rawBody || existing.body);
+      const rawExcerpt =
+        typeof body.excerpt === 'string' && body.excerpt.trim()
+          ? stripHtmlTags(body.excerpt)
+          : stripHtmlTags(sanitizedBody).slice(0, 220);
+
+      let coverImage: string | null = existing.cover_image;
+      if (body.cover_image === null || body.cover_image === '') {
+        coverImage = null;
+      } else if (typeof body.cover_image === 'string') {
+        const candidate = body.cover_image.trim();
+        if (!isSafeImageUrl(candidate)) {
+          res.status(400).json({
+            ok: false,
+            error: 'Cover image must be a valid https:// URL or an uploaded Media Library asset.',
+          });
+          return;
+        }
+        coverImage = candidate;
+      }
+
+      const rawTags: string[] = Array.isArray(body.tags)
+        ? body.tags.filter((t): t is string => typeof t === 'string' && Boolean(t.trim())).map((t) => t.trim().toLowerCase())
+        : typeof body.tags === 'string'
+        ? body.tags.split(',').map((t) => t.trim().toLowerCase()).filter(Boolean)
+        : existing.tags;
+
+      const category =
+        typeof body.category === 'string' && body.category.trim()
+          ? body.category.trim().slice(0, 60)
+          : existing.category || 'Travel Journal';
+
+      const statusRaw = typeof body.status === 'string' ? body.status.trim().toLowerCase() : existing.status;
+      const status = statusRaw === 'draft' ? 'draft' : 'published';
+
+      const authorName =
+        typeof body.authorName === 'string' && body.authorName.trim()
+          ? body.authorName.trim().slice(0, 100)
+          : existing.authorName || 'Atlas Global Tours Editorial';
+
+      const publishedAt =
+        typeof body.published_at === 'string' && !Number.isNaN(Date.parse(body.published_at))
+          ? new Date(body.published_at).toISOString()
+          : existing.published_at;
+
+      const metaDescription =
+        typeof body.metaDescription === 'string'
+          ? stripHtmlTags(body.metaDescription).slice(0, 320) || rawExcerpt.slice(0, 320)
+          : existing.metaDescription || rawExcerpt.slice(0, 320);
+
+      const focusKeyword =
+        typeof body.focusKeyword === 'string'
+          ? body.focusKeyword.trim().slice(0, 120) || undefined
+          : existing.focusKeyword;
+
+      const nowIso = new Date().toISOString();
+      const updatedPost: JournalPost = {
+        ...existing,
+        slug: nextSlug,
+        title: rawTitle.slice(0, 220),
+        excerpt: rawExcerpt.slice(0, 360),
+        body: sanitizedBody,
+        cover_image: coverImage,
+        tags: rawTags.length > 0 ? Array.from(new Set(rawTags)).slice(0, 8) : existing.tags,
+        category,
+        metaDescription,
+        focusKeyword,
+        status,
+        published_at: publishedAt,
+        updated_at: nowIso,
+        contentFormat: 'html',
+        readingTimeMinutes: estimateReadingTimeMinutes(sanitizedBody),
+        authorName,
+        adminEdited: true,
+      };
+
+      const nextPosts = [...store.posts];
+      if (existingIndex >= 0) {
+        nextPosts[existingIndex] = updatedPost;
+      } else {
+        nextPosts.unshift(updatedPost);
+      }
+
+      writeJournalStore({
+        lastSyncedAt: store.lastSyncedAt || nowIso,
+        posts: nextPosts,
+      });
+
+      if (isSqlConfigured()) {
+        await upsertJournalPostDb(updatedPost);
+      }
+
+      res.status(200).json({ ok: true, post: updatedPost });
+    } catch (err) {
+      res.status(500).json({
+        ok: false,
+        error: err instanceof Error ? err.message : 'Unable to save article edits.',
+      });
+    }
   });
 
   app.post('/api/admin/journal/soro-key', requireAdminAuth, (req: Request, res: Response) => {
@@ -678,7 +1089,9 @@ export function registerJournalAndSoroRoutes(
   app.post('/api/admin/journal/sync', requireAdminAuth, async (_req: Request, res: Response) => {
     try {
       const result = await syncWordPressJournalPosts();
-      res.status(200).json({ ok: true, ...result });
+      lastAutoSyncError = null;
+      scheduleNextAutoSyncCycle(JOURNAL_AUTO_SYNC_INTERVAL_MS);
+      res.status(200).json({ ok: true, ...result, nextSyncAt: nextScheduledSyncAt });
     } catch (err) {
       res.status(502).json({
         ok: false,

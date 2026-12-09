@@ -27,6 +27,8 @@ import {
   Eye,
   EyeOff,
   Loader2,
+  Tag,
+  X,
 } from 'lucide-react';
 import { useAuth, RegisteredAdvisor, ClientPassengerInfo, Booking } from '../context/AuthContext';
 import { useTours } from '../context/ToursContext';
@@ -35,6 +37,17 @@ import { AdvisorClientVoucher } from '../components/AdvisorClientVoucher';
 import { AccountRegistrationForm } from '../components/AccountRegistrationForm';
 import { DepartureDropdown } from '../components/DepartureDropdown';
 import { calculateDayTourPricing } from '../utils/dayTourPricing';
+import {
+  computePromoDiscountCents,
+  formatExactCurrency,
+  MULTI_DAY_FULL_PAY_DISCOUNT_PERCENT,
+  type AppliedPromoInput,
+} from '../utils/paymentPlans';
+import {
+  formatPromoBenefitLabel,
+  normalizePromoCode,
+  type PublicPromoSummary,
+} from '../utils/promoCodes';
 import { sendAdminBookingNotification } from '../utils/bookingNotifications';
 import { resolveTourCode } from '../utils/bookingReference';
 import {
@@ -60,8 +73,8 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
     createAdvisorBooking,
   } = useAuth();
 
-  const { tours, bookDepartureSeats } = useTours();
-  const { formatPrice, currency } = useCurrency();
+  const { tours, siteContent, bookDepartureSeats } = useTours();
+  const { formatPrice, currency, rates } = useCurrency();
 
   // Login & Registration state
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
@@ -82,6 +95,11 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
   const [commissionRate, setCommissionRate] = useState<number>(20); // 0 to 20%
   const [commissionAgreed, setCommissionAgreed] = useState<boolean>(true);
   const [specialRequests, setSpecialRequests] = useState<string>('');
+  const [applyFullPayDiscount, setApplyFullPayDiscount] = useState<boolean>(false);
+  const [promoInput, setPromoInput] = useState<string>('');
+  const [appliedPromo, setAppliedPromo] = useState<PublicPromoSummary | null>(null);
+  const [promoLoading, setPromoLoading] = useState<boolean>(false);
+  const [promoError, setPromoError] = useState<string | null>(null);
 
   // Clients / Passenger Manifest (Array of length guestCount)
   const [clients, setClients] = useState<ClientPassengerInfo[]>([
@@ -183,26 +201,167 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
     }
   }, [availableDepartures]);
 
-  // Financial calculations
+  const selectedDeparture = useMemo(() => {
+    if (availableDepartures.length === 0) return undefined;
+    return availableDepartures.find((d) => d.start_date === selectedDate) || availableDepartures[0];
+  }, [availableDepartures, selectedDate]);
+
+  // Financial calculations (synchronized 1:1 with published website pricing, currency & discounts)
   const isDayTour = selectedTour?.tour_type === 'day' || selectedTour?.days === 1;
-  const pricePerPersonCents = selectedTour?.price_cents || 210000;
+  const isMultiDay = !isDayTour;
+  const maxGuestOption = isDayTour ? 12 : Math.max(10, selectedTour?.max_pax || 10);
+
+  React.useEffect(() => {
+    if (guestCount > maxGuestOption) {
+      handleGuestCountChange(maxGuestOption);
+    }
+  }, [maxGuestOption, guestCount]);
+  const tourCurrency = (selectedTour?.currency || 'USD').toUpperCase();
+  const pricePerPersonCents = selectedDeparture?.price_cents || selectedTour?.price_cents || 210000;
   const dayTourPricing = useMemo(() => {
     return isDayTour ? calculateDayTourPricing(pricePerPersonCents, guestCount) : null;
   }, [isDayTour, pricePerPersonCents, guestCount]);
 
-  const singleSupplementPercent = selectedTour?.single_supplement_percent ?? 15;
+  const singleSupplementPercent =
+    selectedTour?.single_supplement_percent ?? siteContent.defaultSingleSupplementPercent ?? 15;
   const singleSupplementAmountPerPersonCents =
     typeof selectedTour?.single_supplement_cents === 'number' && selectedTour.single_supplement_cents > 0
       ? selectedTour.single_supplement_cents
       : Math.round(pricePerPersonCents * (singleSupplementPercent / 100));
-  const singlePaxCount = isDayTour ? 0 : clients.filter((c) => c.roomPreference === 'Single').length;
+  const singlePaxCount = isDayTour
+    ? 0
+    : clients.slice(0, guestCount).filter((c) => c.roomPreference === 'Single').length;
   const totalSingleSupplementCents = isDayTour ? 0 : singlePaxCount * singleSupplementAmountPerPersonCents;
-  const grossTotalCents = isDayTour && dayTourPricing
-    ? dayTourPricing.totalCents
+
+  const standardGrossBeforeDiscountsCents = isDayTour
+    ? pricePerPersonCents * guestCount
     : pricePerPersonCents * guestCount + totalSingleSupplementCents;
+
+  const dayTourGroupDiscountCents =
+    isDayTour && dayTourPricing ? dayTourPricing.totalSavingsCents : 0;
+
+  const subtotalAfterTierCents =
+    isDayTour && dayTourPricing
+      ? dayTourPricing.totalPriceCents
+      : standardGrossBeforeDiscountsCents;
+
+  const appliedPromoInput: AppliedPromoInput | null = useMemo(() => {
+    if (!appliedPromo) return null;
+    return {
+      code: appliedPromo.code,
+      discountType: appliedPromo.discountType,
+      discountValue: appliedPromo.discountValue,
+      currency: appliedPromo.currency,
+      stackableWithFullPayDiscount: appliedPromo.stackableWithFullPayDiscount,
+    };
+  }, [appliedPromo]);
+
+  const promoDiscountCents = useMemo(
+    () => computePromoDiscountCents(subtotalAfterTierCents, tourCurrency, appliedPromoInput),
+    [subtotalAfterTierCents, tourCurrency, appliedPromoInput]
+  );
+
+  const activePromoCode =
+    promoDiscountCents > 0 && appliedPromoInput ? appliedPromoInput.code.toUpperCase() : null;
+
+  const subtotalAfterPromoCents = Math.max(100, subtotalAfterTierCents - promoDiscountCents);
+
+  const canApplyFullPayDiscount =
+    isMultiDay &&
+    applyFullPayDiscount &&
+    (!activePromoCode || Boolean(appliedPromoInput?.stackableWithFullPayDiscount));
+
+  const fullPayDiscountCents = canApplyFullPayDiscount
+    ? Math.round(subtotalAfterPromoCents * (MULTI_DAY_FULL_PAY_DISCOUNT_PERCENT / 100))
+    : 0;
+
+  const publishedWebsiteRetailCents = Math.max(100, subtotalAfterPromoCents - fullPayDiscountCents);
+  const totalWebsiteDiscountsCents =
+    dayTourGroupDiscountCents + promoDiscountCents + fullPayDiscountCents;
+
+  // Net operator amount stays fixed at 20% off the published website retail price (80% of published retail).
+  // Adjusting the 0%-20% slider reduces the advisor's retained commission and passes that discount directly to the Gross Retail Price.
+  const standardMaxCommissionCents = Math.round(publishedWebsiteRetailCents * 0.2);
+  const netOperatorPayableCents = publishedWebsiteRetailCents - standardMaxCommissionCents;
+
   const commissionPercent = Math.min(20, Math.max(0, commissionRate));
-  const commissionAmountCents = Math.round(grossTotalCents * (commissionPercent / 100));
-  const netOperatorPayableCents = grossTotalCents - commissionAmountCents;
+  const advisorClientDiscountPercent = 20 - commissionPercent;
+  const advisorClientDiscountCents = Math.round(
+    publishedWebsiteRetailCents * (advisorClientDiscountPercent / 100)
+  );
+  const commissionAmountCents = standardMaxCommissionCents - advisorClientDiscountCents;
+  const grossTotalCents = netOperatorPayableCents + commissionAmountCents;
+  const totalAppliedDiscountsCents = totalWebsiteDiscountsCents + advisorClientDiscountCents;
+
+  // Clear applied promo if cart subtotal drops below minimum order or tour scope changes
+  React.useEffect(() => {
+    if (!appliedPromo) return;
+    if (appliedPromo.minOrderCents && subtotalAfterTierCents < appliedPromo.minOrderCents) {
+      setAppliedPromo(null);
+      setPromoError(
+        `Promo code ${appliedPromo.code} requires a minimum booking total of ${formatExactCurrency(
+          appliedPromo.minOrderCents,
+          tourCurrency
+        )}.`
+      );
+      return;
+    }
+    if (appliedPromo.appliesTo === 'multi_day' && !isMultiDay) {
+      setAppliedPromo(null);
+      setPromoError(`Promo code ${appliedPromo.code} is only valid for multi-day tours.`);
+      return;
+    }
+    if (appliedPromo.appliesTo === 'day_tour' && isMultiDay) {
+      setAppliedPromo(null);
+      setPromoError(`Promo code ${appliedPromo.code} is only valid for day tours.`);
+    }
+  }, [appliedPromo, subtotalAfterTierCents, isMultiDay, tourCurrency]);
+
+  const handleApplyPromoCode = async () => {
+    const cleanCode = normalizePromoCode(promoInput);
+    if (!cleanCode) {
+      setPromoError('Please enter a promo code.');
+      return;
+    }
+    setPromoLoading(true);
+    setPromoError(null);
+    try {
+      const res = await fetch('/api/promo-codes/validate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          code: cleanCode,
+          tourId: selectedTour.id,
+          tourSlug: selectedTour.slug,
+          departureId: selectedDeparture?.id,
+          departureDate: selectedDeparture?.start_date || selectedDate,
+          guests: guestCount,
+          singleRoomsCount: singlePaxCount,
+          paymentPlan: applyFullPayDiscount ? 'full_pay' : 'deposit_installments',
+          installmentTerms: 1,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.valid || !data.promo) {
+        setAppliedPromo(null);
+        setPromoError(typeof data.error === 'string' ? data.error : 'Invalid promo code.');
+        return;
+      }
+      setAppliedPromo(data.promo as PublicPromoSummary);
+      setPromoInput((data.promo as PublicPromoSummary).code);
+      setPromoError(null);
+    } catch {
+      setPromoError('Unable to validate promo code right now. Please try again.');
+    } finally {
+      setPromoLoading(false);
+    }
+  };
+
+  const handleRemovePromoCode = () => {
+    setAppliedPromo(null);
+    setPromoInput('');
+    setPromoError(null);
+  };
 
   // Filter bookings created by current advisor
   const advisorBookings = useMemo(() => {
@@ -215,18 +374,28 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
     );
   }, [bookings, currentAdvisor]);
 
-  // Overall Advisor Statistics
+  // Overall Advisor Statistics (normalized accurately to active display currency)
   const advisorStats = useMemo(() => {
+    const toDisplayCents = (amountCents: number, origCurrency?: string) => {
+      const orig = (origCurrency || 'USD').toUpperCase() as keyof typeof rates;
+      const baseRate = rates[orig] || rates.USD || 1.0;
+      const targetRate = rates[currency] || 1.0;
+      return Math.round((amountCents / baseRate) * targetRate);
+    };
+
     const totalBookings = advisorBookings.length;
-    const grossVolume = advisorBookings.reduce((sum, b) => sum + b.totalPriceCents, 0);
+    const grossVolume = advisorBookings.reduce(
+      (sum, b) => sum + toDisplayCents(b.totalPriceCents, b.currency),
+      0
+    );
     const earnedCommission = advisorBookings.reduce(
-      (sum, b) => sum + (b.advisorDetails?.commissionAmountCents || 0),
+      (sum, b) => sum + toDisplayCents(b.advisorDetails?.commissionAmountCents || 0, b.currency),
       0
     );
     const paxCount = advisorBookings.reduce((sum, b) => sum + b.guests, 0);
 
     return { totalBookings, grossVolume, earnedCommission, paxCount };
-  }, [advisorBookings]);
+  }, [advisorBookings, currency, rates]);
 
   // Handle Login (server-verified email + password; also supports legacy pre-seeded partner roster)
   const handleLoginSubmit = async (e: React.FormEvent) => {
@@ -303,13 +472,20 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
       departureDate: departureDateStr,
       guests: guestCount,
       totalPriceCents: grossTotalCents,
-      currency: selectedTour.currency || 'USD',
+      currency: tourCurrency,
       commissionRatePercent: commissionPercent,
       clients,
       paymentMethod: cardType,
       cardLast4,
       cardholderName: cardholderName || currentAdvisor?.name || 'Authorized Advisor',
       specialRequests,
+      promoCode: activePromoCode || undefined,
+      promoDiscountCents: promoDiscountCents > 0 ? promoDiscountCents : undefined,
+      fullPayDiscountCents: fullPayDiscountCents > 0 ? fullPayDiscountCents : undefined,
+      grossTotalBeforeDiscountCents: standardGrossBeforeDiscountsCents,
+      publishedRetailCents: publishedWebsiteRetailCents,
+      commissionAmountCents,
+      netOperatorAmountCents: netOperatorPayableCents,
     });
 
     // Notify admin email (bookings@atlasglobaltours.com)
@@ -322,8 +498,17 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
       guests: guestCount,
       remainingSeats: seatUpdate?.remainingSeats,
       capacity: seatUpdate?.capacity,
-      totalPriceFormatted: formatPrice(grossTotalCents, selectedTour.currency || 'USD'),
-      currency: selectedTour.currency || 'USD',
+      totalPriceFormatted: formatPrice(grossTotalCents, tourCurrency),
+      discountFormatted:
+        fullPayDiscountCents > 0
+          ? `-${formatPrice(fullPayDiscountCents, tourCurrency)} (5% Pay-in-Full)`
+          : undefined,
+      promoCode: activePromoCode || undefined,
+      promoDiscountFormatted:
+        promoDiscountCents > 0
+          ? `-${formatPrice(promoDiscountCents, tourCurrency)}`
+          : undefined,
+      currency: tourCurrency,
       leadName: `${clients[0].firstName} ${clients[0].lastName}`.trim(),
       leadEmail: clients[0].email || currentAdvisor?.email || 'bookings@atlasglobaltours.com',
       leadPhone: clients[0].phone || currentAdvisor?.phone || '',
@@ -590,7 +775,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
               Gross Client Volume
             </span>
             <span className="text-2xl font-display font-bold text-foreground mt-1 block">
-              {formatPrice(advisorStats.grossVolume)}
+              {formatPrice(advisorStats.grossVolume, currency)}
             </span>
             <span className="text-[0.7rem] text-muted-foreground">Retail booking value</span>
           </div>
@@ -600,7 +785,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
               Commissions Earned
             </span>
             <span className="text-2xl font-display font-bold text-primary mt-1 block">
-              {formatPrice(advisorStats.earnedCommission)}
+              {formatPrice(advisorStats.earnedCommission, currency)}
             </span>
             <span className="text-[0.7rem] text-muted-foreground">Retained by agency</span>
           </div>
@@ -725,7 +910,10 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                     onChange={(e) => handleGuestCountChange(Number(e.target.value))}
                     className="w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
                   >
-                    {[1, 2, 3, 4, 5, 6, 8, 10, 12].map((num) => (
+                    {Array.from(
+                      { length: isDayTour ? 12 : Math.max(10, selectedTour?.max_pax || 10) },
+                      (_, idx) => idx + 1
+                    ).map((num) => (
                       <option key={num} value={num}>
                         {num} Guest{num !== 1 ? 's' : ''}
                       </option>
@@ -748,7 +936,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                         setSelectedDate(dep.start_date);
                       }
                     }}
-                    currency={selectedTour?.currency}
+                    currency={tourCurrency}
                     label="Select Departure Date"
                     departureSchedule={selectedTour?.departure_days}
                   />
@@ -771,6 +959,26 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                   </div>
                 )}
               </div>
+
+              {/* Published Website Rate Sync Strip */}
+              <div className="rounded-xl border border-border/80 bg-muted/30 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="flex items-center gap-2 text-muted-foreground">
+                  <span className="font-bold uppercase tracking-wider text-[0.68rem] text-foreground">
+                    Published Website Rate:
+                  </span>
+                  <span className="font-mono font-bold text-primary">
+                    {formatPrice(pricePerPersonCents, tourCurrency)} / person
+                  </span>
+                  {selectedDeparture?.season_label && (
+                    <span className="rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 text-[0.65rem] font-semibold">
+                      {selectedDeparture.season_label}
+                    </span>
+                  )}
+                </div>
+                <span className="text-[0.68rem] text-muted-foreground">
+                  Synced directly from live website tour & seasonal departure rates ({tourCurrency})
+                </span>
+              </div>
             </div>
 
             {/* Step 2: COMMISSION ADJUSTMENT SLIDER (0% – 20%) */}
@@ -791,7 +999,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
 
               <div className="space-y-4">
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  As an authorized travel consultant, you earn up to <strong>20% standard commission</strong>. You may adjust your retained rate between 0% and 20% to pass savings to preferred clients or retain full earnings.
+                  As an authorized travel consultant, your net operator rate is fixed at <strong>20% off</strong> the published website retail price. Adjust your retained commission between 0% and 20% to pass savings directly onto the Gross Retail Price for preferred clients while the Net Operator Amount stays fixed.
                 </p>
 
                 {/* Slider Input */}
@@ -828,20 +1036,182 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                   </div>
                 </div>
 
+                {/* Website Discounts & Price Adjustments (Reflected Directly on Gross Retail Price) */}
+                <div className="rounded-xl border border-border bg-card/80 p-4 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[0.7rem] font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5">
+                      <Tag className="size-3.5 text-primary" />
+                      Website Discounts & Rate Adjustments
+                    </span>
+                    <span className="text-[0.68rem] text-muted-foreground">
+                      Any applied promo or website discount reduces Gross Retail Price directly
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-start">
+                    {/* Promo Code Input */}
+                    <div className="space-y-1.5">
+                      <label className="block text-[0.68rem] font-bold uppercase tracking-wider text-muted-foreground">
+                        Website Promo Code
+                      </label>
+                      {appliedPromo ? (
+                        <div className="flex items-center justify-between gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <span className="font-mono font-bold text-emerald-700 dark:text-emerald-300">
+                              {appliedPromo.code}
+                            </span>
+                            <span className="rounded bg-emerald-600/15 px-1.5 py-0.5 text-[0.65rem] font-bold text-emerald-700 dark:text-emerald-300">
+                              {formatPromoBenefitLabel(appliedPromo)}
+                            </span>
+                            {promoDiscountCents > 0 && (
+                              <span className="font-semibold text-emerald-700 dark:text-emerald-300">
+                                (-{formatPrice(promoDiscountCents, tourCurrency)})
+                              </span>
+                            )}
+                          </div>
+                          <button
+                            type="button"
+                            onClick={handleRemovePromoCode}
+                            className="p-1 text-muted-foreground hover:text-destructive cursor-pointer shrink-0"
+                            title="Remove promo code"
+                          >
+                            <X className="size-3.5" />
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="text"
+                            value={promoInput}
+                            onChange={(e) => {
+                              setPromoInput(e.target.value.toUpperCase());
+                              if (promoError) setPromoError(null);
+                            }}
+                            placeholder="Enter promo code (e.g. ATLAS10)"
+                            className="flex-1 rounded-lg border border-input bg-background px-3 py-1.5 text-xs font-mono text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                          />
+                          <button
+                            type="button"
+                            disabled={promoLoading}
+                            onClick={() => void handleApplyPromoCode()}
+                            className="rounded-lg border border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-bold text-primary hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer disabled:opacity-50"
+                          >
+                            {promoLoading ? 'Checking...' : 'Apply'}
+                          </button>
+                        </div>
+                      )}
+                      {promoError && (
+                        <p className="text-[0.68rem] text-destructive font-medium">{promoError}</p>
+                      )}
+                    </div>
+
+                    {/* Multi-Day 5% Website Pay-in-Full Discount Toggle */}
+                    {isMultiDay ? (
+                      <div className="space-y-1.5">
+                        <span className="block text-[0.68rem] font-bold uppercase tracking-wider text-muted-foreground">
+                          Website Full-Payment Rate
+                        </span>
+                        <label
+                          className={`flex items-start gap-2.5 rounded-lg border px-3 py-2 text-xs transition-colors ${
+                            activePromoCode && !appliedPromoInput?.stackableWithFullPayDiscount
+                              ? 'border-border/60 bg-muted/40 opacity-60 cursor-not-allowed'
+                              : applyFullPayDiscount
+                              ? 'border-emerald-500/40 bg-emerald-500/10 cursor-pointer'
+                              : 'border-border bg-background hover:bg-muted/30 cursor-pointer'
+                          }`}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={applyFullPayDiscount}
+                            disabled={Boolean(activePromoCode && !appliedPromoInput?.stackableWithFullPayDiscount)}
+                            onChange={(e) => setApplyFullPayDiscount(e.target.checked)}
+                            className="rounded border-input text-primary mt-0.5 size-3.5"
+                          />
+                          <div className="flex-1">
+                            <span className="font-bold text-foreground block">
+                              Apply Website Pay-in-Full Discount (-5%)
+                            </span>
+                            <span className="text-[0.66rem] text-muted-foreground">
+                              {activePromoCode && !appliedPromoInput?.stackableWithFullPayDiscount
+                                ? `Not stackable with promo ${activePromoCode}`
+                                : fullPayDiscountCents > 0
+                                ? `Saves -${formatPrice(fullPayDiscountCents, tourCurrency)} on Gross Retail Price`
+                                : 'Mirrors the 5% full-payment discount shown on the tour checkout page'}
+                            </span>
+                          </div>
+                        </label>
+                      </div>
+                    ) : (
+                      <div className="space-y-1.5">
+                        <span className="block text-[0.68rem] font-bold uppercase tracking-wider text-muted-foreground">
+                          Day Tour Group Tier Pricing
+                        </span>
+                        <div className="rounded-lg border border-border bg-background px-3 py-2 text-xs">
+                          <span className="font-semibold text-foreground block">
+                            {dayTourPricing?.tier.label} · {dayTourPricing?.tier.badge}
+                          </span>
+                          <span className="text-[0.66rem] text-muted-foreground">
+                            {dayTourGroupDiscountCents > 0
+                              ? `Group discount (-${dayTourPricing?.discountPercent}%): -${formatPrice(dayTourGroupDiscountCents, tourCurrency)} applied to Gross Retail Price`
+                              : '4+ guests automatically unlock 10%–20% tiered website discounts'}
+                          </span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
                 {/* Real-Time Transparent Pricing Breakdown */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-xl border border-border bg-card p-4 text-xs">
                   <div>
                     <span className="text-muted-foreground block text-[0.7rem] uppercase font-bold">
-                      Gross Retail Price
+                      {advisorClientDiscountCents > 0
+                        ? 'Gross Retail Price (Client Adjusted)'
+                        : 'Gross Retail Price (Website Published)'}
                     </span>
-                    <span className="font-display text-xl font-bold text-foreground mt-0.5 block">
-                      {formatPrice(grossTotalCents)}
-                    </span>
-                    <span className="text-[0.65rem] text-muted-foreground">
+                    <div className="flex items-baseline gap-2 mt-0.5">
+                      <span className="font-display text-xl font-bold text-foreground">
+                        {formatPrice(grossTotalCents, tourCurrency)}
+                      </span>
+                      {totalAppliedDiscountsCents > 0 && (
+                        <span className="text-xs font-mono text-muted-foreground line-through">
+                          {formatPrice(standardGrossBeforeDiscountsCents, tourCurrency)}
+                        </span>
+                      )}
+                    </div>
+                    <span className="text-[0.65rem] text-muted-foreground block mt-0.5">
                       {isDayTour && dayTourPricing
-                        ? `${guestCount} pax · ${dayTourPricing.tier.label} (${formatPrice(dayTourPricing.effectivePricePerPersonCents)}/pax, No Rooming)`
-                        : `${guestCount} pax @ ${formatPrice(pricePerPersonCents)}`}
+                        ? `${guestCount} pax · ${dayTourPricing.tier.label} (${formatPrice(dayTourPricing.effectivePricePerPersonCents, tourCurrency)}/pax, No Rooming)`
+                        : `${guestCount} pax @ ${formatPrice(pricePerPersonCents, tourCurrency)}${
+                            totalSingleSupplementCents > 0
+                              ? ` + ${singlePaxCount} Single (${formatPrice(totalSingleSupplementCents, tourCurrency)})`
+                              : ''
+                          }`}
                     </span>
+                    {totalAppliedDiscountsCents > 0 && (
+                      <div className="mt-1 space-y-0.5 text-[0.64rem] font-semibold text-emerald-700 dark:text-emerald-400">
+                        {dayTourGroupDiscountCents > 0 && (
+                          <div>
+                            Group Discount (-{dayTourPricing?.discountPercent}%): -{formatPrice(dayTourGroupDiscountCents, tourCurrency)}
+                          </div>
+                        )}
+                        {promoDiscountCents > 0 && activePromoCode && (
+                          <div>
+                            Promo ({activePromoCode}): -{formatPrice(promoDiscountCents, tourCurrency)}
+                          </div>
+                        )}
+                        {fullPayDiscountCents > 0 && (
+                          <div>
+                            Pay-in-Full (-5%): -{formatPrice(fullPayDiscountCents, tourCurrency)}
+                          </div>
+                        )}
+                        {advisorClientDiscountCents > 0 && (
+                          <div>
+                            Advisor Client Discount (-{advisorClientDiscountPercent}%): -{formatPrice(advisorClientDiscountCents, tourCurrency)}
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </div>
 
                   <div className="border-t sm:border-t-0 sm:border-l border-border sm:pl-4 pt-2 sm:pt-0">
@@ -849,10 +1219,12 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                       Your Advisor Commission ({commissionPercent}%)
                     </span>
                     <span className="font-display text-xl font-bold text-primary mt-0.5 block">
-                      {formatPrice(commissionAmountCents)}
+                      {formatPrice(commissionAmountCents, tourCurrency)}
                     </span>
                     <span className="text-[0.65rem] text-muted-foreground">
-                      Retained / earned by {currentAdvisor.agencyName}
+                      {advisorClientDiscountPercent > 0
+                        ? `Retained by ${currentAdvisor.agencyName} (${advisorClientDiscountPercent}% passed to client)`
+                        : `Retained / earned by ${currentAdvisor.agencyName}`}
                     </span>
                   </div>
 
@@ -861,10 +1233,10 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                       Net Operator Amount to Pay
                     </span>
                     <span className="font-display text-xl font-bold text-foreground mt-0.5 block">
-                      {formatPrice(netOperatorPayableCents)}
+                      {formatPrice(netOperatorPayableCents, tourCurrency)}
                     </span>
                     <span className="text-[0.65rem] text-muted-foreground">
-                      Charged to agency card today
+                      Fixed at 20% off published retail · Charged today
                     </span>
                   </div>
                 </div>
@@ -879,7 +1251,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                     className="rounded border-input text-primary mt-0.5 size-4"
                   />
                   <span>
-                    I confirm and agree with the commission rate of <strong>{commissionPercent}%</strong> ({formatPrice(commissionAmountCents)} retained). The operator net remittance of <strong>{formatPrice(netOperatorPayableCents)}</strong> will be charged to the agency payment method below.
+                    I confirm and agree with the commission rate of <strong>{commissionPercent}%</strong> ({formatPrice(commissionAmountCents, tourCurrency)} retained{advisorClientDiscountCents > 0 ? `, ${advisorClientDiscountPercent}% passed as client discount` : ''}). The fixed operator net remittance of <strong>{formatPrice(netOperatorPayableCents, tourCurrency)}</strong> (20% off published retail) will be charged to the agency payment method below.
                   </span>
                 </label>
               </div>
@@ -1187,7 +1559,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                     4
                   </span>
                   <h2 className="font-display text-lg font-bold text-foreground">
-                    Agency Card Payment (Net Remittance: {formatPrice(netOperatorPayableCents)})
+                    Agency Card Payment (Net Remittance: {formatPrice(netOperatorPayableCents, tourCurrency)})
                   </h2>
                 </div>
                 <div className="flex items-center gap-2 text-xs">
@@ -1276,10 +1648,10 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                     Total Amount Being Charged to Agency Card:
                   </span>
                   <span className="font-display text-2xl font-bold text-foreground">
-                    {formatPrice(netOperatorPayableCents)}
+                    {formatPrice(netOperatorPayableCents, tourCurrency)}
                   </span>
                   <span className="text-[0.7rem] text-primary block mt-0.5 font-medium">
-                    (Gross {formatPrice(grossTotalCents)} minus {commissionPercent}% Retained Commission: {formatPrice(commissionAmountCents)})
+                    (Gross {formatPrice(grossTotalCents, tourCurrency)} minus {commissionPercent}% Retained Commission: {formatPrice(commissionAmountCents, tourCurrency)} · Fixed Net 20% off published retail)
                   </span>
                 </div>
 
@@ -1362,7 +1734,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                         <div>
                           <span className="block text-[0.68rem] uppercase font-bold text-muted-foreground/80">Commission Retained</span>
                           <span className="font-semibold text-primary font-mono">
-                            {b.advisorDetails?.commissionRatePercent || 20}% ({formatPrice(b.advisorDetails?.commissionAmountCents || 0)})
+                            {b.advisorDetails?.commissionRatePercent ?? 20}% ({formatPrice(b.advisorDetails?.commissionAmountCents || 0, b.currency || 'USD')})
                           </span>
                         </div>
                         <div>
