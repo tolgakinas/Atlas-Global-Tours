@@ -12,6 +12,7 @@ interface InquiryModalProps {
   initialTravelDate?: string;
   initialGuests?: number;
   cutoffNotice?: string;
+  cutoffLabel?: string;
 }
 
 export const InquiryModal: React.FC<InquiryModalProps> = ({
@@ -21,6 +22,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
   initialTravelDate,
   initialGuests,
   cutoffNotice,
+  cutoffLabel,
 }) => {
   const { addMessage, user } = useAuth();
   const [name, setName] = useState(user?.name || '');
@@ -47,6 +49,9 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const destinationLabel = tour ? tour.title : 'General Expedition Inquiry';
+    const effectiveCutoffLabel =
+      cutoffLabel || (tour?.tour_type === 'day' ? '48-Hour Cutoff' : '7-Day Cutoff');
+    const cutoffShort = tour?.tour_type === 'day' ? '<= 48 Hours' : '<= 7 Days';
     addMessage({
       name,
       email,
@@ -54,17 +59,21 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
       destination: destinationLabel,
       travelDate,
       guests,
-      message: cutoffNotice ? `[Within 7-Day Cutoff Inquiry]\n${message}` : message,
+      message: cutoffNotice ? `[Within ${effectiveCutoffLabel} Inquiry]\n${message}` : message,
     });
     void sendInquiryNotification({
-      source: cutoffNotice ? 'Last-Minute Departure Inquiry (<= 7 Days)' : tour ? 'Tour Inquiry Modal' : 'General Inquiry Modal',
+      source: cutoffNotice
+        ? `Last-Minute Departure Inquiry (${cutoffShort})`
+        : tour
+        ? 'Tour Inquiry Modal'
+        : 'General Inquiry Modal',
       name,
       email,
       phone,
       destination: destinationLabel,
       travelDate,
       guests,
-      message: cutoffNotice ? `[Within 7-Day Cutoff Inquiry]\n${message}` : message,
+      message: cutoffNotice ? `[Within ${effectiveCutoffLabel} Inquiry]\n${message}` : message,
     });
     setSubmitted(true);
     setTimeout(() => {

@@ -9,12 +9,27 @@ export interface AppliedPromoInput {
   stackableWithFullPayDiscount: boolean;
 }
 
+export interface BookingCutoffOptions {
+  tourType?: 'day' | 'multi_day' | string;
+  isDayTour?: boolean;
+  departureTime?: string | null; // "HH:MM" (24-hour clock), defaults to "09:00" for day tours
+  timezoneOffsetMinutes?: number; // Destination UTC offset in minutes (e.g. +180 for Türkiye, +120 for Egypt)
+}
+
 export interface BookingCutoffStatus {
   instantBookingAllowed: boolean;
   inquiryOnly: boolean;
   isPast: boolean;
   daysUntilDeparture: number | null;
-  cutoffDate: string | null; // YYYY-MM-DD (7 days before departure)
+  hoursUntilDeparture: number | null;
+  cutoffDate: string | null; // YYYY-MM-DD (in destination timezone for day tours, UTC for multi-day)
+  cutoffTime: string | null; // "HH:MM" for day tours, null for multi-day
+  cutoffDateTimeIso: string | null; // UTC ISO timestamp of cutoff moment
+  cutoffLabel: string; // "48-Hour Cutoff" | "7-Day Cutoff"
+  cutoffShortBadge: string; // "≤ 48h" | "≤ 7d"
+  cutoffWindowText: string; // "48 hours before departure" | "7 days before departure"
+  departureTime: string | null; // "HH:MM" for day tours
+  isDayTour: boolean;
   reason: string;
 }
 
@@ -60,10 +75,13 @@ export const DEPOSIT_PERCENT = 10;
 export const MULTI_DAY_FULL_PAY_DISCOUNT_PERCENT = 5;
 export const MAX_INSTALLMENT_TERMS = 4;
 export const BOOKING_CUTOFF_DAYS = 7;
+export const DAY_TOUR_BOOKING_CUTOFF_HOURS = 48;
+export const DEFAULT_DAY_TOUR_DEPARTURE_TIME = '09:00';
 export const MIN_DAYS_FOR_INSTALLMENTS = 8;
 export const FINAL_PAYMENT_LEAD_DAYS = 7;
 
-const DAY_MS = 24 * 60 * 60 * 1000;
+const HOUR_MS = 60 * 60 * 1000;
+const DAY_MS = 24 * HOUR_MS;
 
 // Benchmark rates aligned with CurrencyContext (1 EUR base) for cross-currency fixed promo amounts
 const BENCHMARK_EUR_RATES: Record<string, number> = {
@@ -97,6 +115,84 @@ function addDaysUtc(baseDate: Date, days: number): Date {
   return copy;
 }
 
+function parseClockTime(raw?: string | null): { hours: number; minutes: number; normalized: string } {
+  const fallback = { hours: 9, minutes: 0, normalized: DEFAULT_DAY_TOUR_DEPARTURE_TIME };
+  if (!raw || typeof raw !== 'string') return fallback;
+  const trimmed = raw.trim();
+  const match = /^([01]?\d|2[0-3]):([0-5]\d)(?:\s*(am|pm))?$/i.exec(trimmed);
+  if (!match) return fallback;
+  let hours = parseInt(match[1], 10);
+  const minutes = parseInt(match[2], 10);
+  const meridiem = match[3]?.toLowerCase();
+  if (meridiem === 'pm' && hours < 12) hours += 12;
+  if (meridiem === 'am' && hours === 12) hours = 0;
+  return {
+    hours,
+    minutes,
+    normalized: `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`,
+  };
+}
+
+/**
+ * Resolves the standard destination UTC offset (in minutes) for consistent client/server
+ * 48-hour day-tour cutoff checks regardless of the user's or server's local clock.
+ */
+export function resolveTourTimezoneOffsetMinutes(tour?: {
+  countries?: string[];
+  region?: string;
+  place?: string;
+  slug?: string;
+  title?: string;
+} | null): number {
+  if (!tour) return 180; // Default to Türkiye (UTC+3) where primary day tours operate
+  const haystack = [
+    ...(Array.isArray(tour.countries) ? tour.countries : []),
+    tour.region || '',
+    tour.place || '',
+    tour.slug || '',
+    tour.title || '',
+  ]
+    .join(' ')
+    .toLowerCase();
+
+  if (/\b(turkey|türkiye|turkiye|istanbul|ephesus|cappadocia|izmir|antalya)\b/.test(haystack)) return 180;
+  if (/\b(egypt|cairo|luxor|giza|aswan|alexandria)\b/.test(haystack)) return 120;
+  if (/\b(jordan|amman|petra|wadi rum)\b/.test(haystack)) return 180;
+  if (/\b(greece|athens|santorini|crete)\b/.test(haystack)) return 120;
+  if (/\b(morocco|marrakech|marrakesh|casablanca|fez)\b/.test(haystack)) return 60;
+  if (/\b(oman|muscat|uae|dubai|abu dhabi|georgia|tbilisi|armenia)\b/.test(haystack)) return 240;
+  if (/\b(japan|tokyo|kyoto|osaka)\b/.test(haystack)) return 540;
+  if (/\b(italy|rome|spain|madrid|france|paris|croatia|balkans)\b/.test(haystack)) return 60;
+  if (/\b(portugal|lisbon|uk|london|scotland|ireland|iceland)\b/.test(haystack)) return 0;
+  if (/\b(peru|lima|cusco|colombia|mexico)\b/.test(haystack)) return -300;
+  return 180;
+}
+
+/**
+ * Resolves the default local departure time ("HH:MM") for a day tour when not explicitly stored on the departure.
+ */
+export function resolveDayTourDepartureTime(
+  tour?: { departure_time?: string | null; slug?: string; title?: string } | null,
+  departure?: { start_time?: string | null; departure_time?: string | null } | null
+): string {
+  const explicit = departure?.start_time || departure?.departure_time || tour?.departure_time;
+  if (explicit && /^\s*([01]?\d|2[0-3]):[0-5]\d/.test(explicit)) {
+    return parseClockTime(explicit).normalized;
+  }
+  const label = `${tour?.slug || ''} ${tour?.title || ''}`.toLowerCase();
+  if (label.includes('sunrise')) return '06:30';
+  return DEFAULT_DAY_TOUR_DEPARTURE_TIME;
+}
+
+export function formatCutoffDeadline(status: BookingCutoffStatus): string {
+  if (!status.cutoffDate) return status.isDayTour ? '48 hours prior' : '7 days prior';
+  const datePart = formatShortUtcDate(status.cutoffDate);
+  if (status.isDayTour && status.cutoffTime) {
+    return `${datePart} at ${status.cutoffTime}`;
+  }
+  return datePart;
+}
+
 function convertCentsBetweenCurrencies(amountCents: number, fromCurrency: string, toCurrency: string): number {
   const from = (fromCurrency || 'USD').toUpperCase();
   const to = (toCurrency || 'USD').toUpperCase();
@@ -107,20 +203,26 @@ function convertCentsBetweenCurrencies(amountCents: number, fromCurrency: string
 }
 
 /**
- * Evaluates the 7-day booking cutoff rule for a departure date:
- * - Cutoff date is 7 days before departure.
- * - Between 7 and 1 day before departure (and same-day departures): instant online booking is disabled;
- *   only direct inquiry contact is permitted.
- * - 8+ days before departure: instant online booking is allowed (deposit + installments or full pay).
- * - Past dates (< 0 days): cannot be booked.
+ * Evaluates booking cutoff rules for a departure date:
+ * - Day Tours (`isDayTour` / `tourType === 'day'`):
+ *   - Cutoff is exactly 48 hours before the departure date and time (default 09:00 local destination time).
+ *   - Within 48 hours of departure date & time: instant online booking is disabled; direct inquiry contact only.
+ *   - 48+ hours before departure date & time: instant online booking is allowed.
+ * - Multi-Day Tours:
+ *   - Cutoff date is 7 days before departure.
+ *   - Between 7 and 1 day before departure (and same-day departures): instant online booking is disabled; inquiry only.
+ *   - 8+ days before departure: instant online booking is allowed (deposit + installments or full pay).
+ * - Past departures: cannot be booked.
  */
 export function evaluateBookingCutoff(
   departureDateStr?: string,
-  referenceNow: Date = new Date()
+  referenceNow: Date = new Date(),
+  options?: BookingCutoffOptions
 ): BookingCutoffStatus {
-  const todayUtc = new Date(
-    Date.UTC(referenceNow.getUTCFullYear(), referenceNow.getUTCMonth(), referenceNow.getUTCDate())
-  );
+  const isDayTour = Boolean(options?.isDayTour || options?.tourType === 'day');
+  const cutoffLabel = isDayTour ? '48-Hour Cutoff' : '7-Day Cutoff';
+  const cutoffShortBadge = isDayTour ? '≤ 48h' : '≤ 7d';
+  const cutoffWindowText = isDayTour ? '48 hours before departure' : '7 days before departure';
 
   if (!departureDateStr || !/^\d{4}-\d{2}-\d{2}$/.test(departureDateStr.trim())) {
     return {
@@ -128,26 +230,155 @@ export function evaluateBookingCutoff(
       inquiryOnly: false,
       isPast: false,
       daysUntilDeparture: null,
+      hoursUntilDeparture: null,
       cutoffDate: null,
-      reason: 'Instant booking is available up to 7 days before departure.',
+      cutoffTime: null,
+      cutoffDateTimeIso: null,
+      cutoffLabel,
+      cutoffShortBadge,
+      cutoffWindowText,
+      departureTime: isDayTour ? parseClockTime(options?.departureTime).normalized : null,
+      isDayTour,
+      reason: `Instant booking is available up to ${cutoffWindowText}.`,
     };
   }
 
-  const depUtc = new Date(`${departureDateStr.trim()}T00:00:00Z`);
+  const trimmedDate = departureDateStr.trim();
+
+  if (isDayTour) {
+    const [yStr, mStr, dStr] = trimmedDate.split('-');
+    const year = parseInt(yStr, 10);
+    const month = parseInt(mStr, 10);
+    const day = parseInt(dStr, 10);
+    const clock = parseClockTime(options?.departureTime);
+    const tzOffsetMinutes =
+      typeof options?.timezoneOffsetMinutes === 'number' && Number.isFinite(options.timezoneOffsetMinutes)
+        ? options.timezoneOffsetMinutes
+        : 180; // Default Türkiye (UTC+3)
+
+    const depWallUtcMs = Date.UTC(year, month - 1, day, clock.hours, clock.minutes, 0, 0);
+    if (Number.isNaN(depWallUtcMs)) {
+      return {
+        instantBookingAllowed: true,
+        inquiryOnly: false,
+        isPast: false,
+        daysUntilDeparture: null,
+        hoursUntilDeparture: null,
+        cutoffDate: null,
+        cutoffTime: null,
+        cutoffDateTimeIso: null,
+        cutoffLabel,
+        cutoffShortBadge,
+        cutoffWindowText,
+        departureTime: clock.normalized,
+        isDayTour: true,
+        reason: 'Instant booking is available up to 48 hours before departure.',
+      };
+    }
+
+    const departureEpochMs = depWallUtcMs - tzOffsetMinutes * 60_000;
+    const cutoffEpochMs = departureEpochMs - DAY_TOUR_BOOKING_CUTOFF_HOURS * HOUR_MS;
+    const cutoffWallDate = new Date(depWallUtcMs - DAY_TOUR_BOOKING_CUTOFF_HOURS * HOUR_MS);
+    const cutoffDate = toIsoDate(cutoffWallDate);
+    const cutoffTime = `${String(cutoffWallDate.getUTCHours()).padStart(2, '0')}:${String(
+      cutoffWallDate.getUTCMinutes()
+    ).padStart(2, '0')}`;
+    const cutoffDateTimeIso = new Date(cutoffEpochMs).toISOString();
+
+    const msUntilDeparture = departureEpochMs - referenceNow.getTime();
+    const hoursUntilDeparture = Math.floor(msUntilDeparture / HOUR_MS);
+    const daysUntilDeparture = Math.floor(msUntilDeparture / DAY_MS);
+
+    if (msUntilDeparture <= 0) {
+      return {
+        instantBookingAllowed: false,
+        inquiryOnly: false,
+        isPast: true,
+        daysUntilDeparture: Math.min(-1, daysUntilDeparture),
+        hoursUntilDeparture,
+        cutoffDate,
+        cutoffTime,
+        cutoffDateTimeIso,
+        cutoffLabel,
+        cutoffShortBadge,
+        cutoffWindowText,
+        departureTime: clock.normalized,
+        isDayTour: true,
+        reason: 'This departure date and time has already passed. Please select an upcoming departure date.',
+      };
+    }
+
+    if (msUntilDeparture < DAY_TOUR_BOOKING_CUTOFF_HOURS * HOUR_MS) {
+      const remainingHours = Math.max(1, Math.ceil(msUntilDeparture / HOUR_MS));
+      const timeLabel =
+        remainingHours < 24
+          ? `departs in ${remainingHours} hour${remainingHours === 1 ? '' : 's'}`
+          : `departs in ${remainingHours} hours`;
+      return {
+        instantBookingAllowed: false,
+        inquiryOnly: true,
+        isPast: false,
+        daysUntilDeparture: Math.max(0, daysUntilDeparture),
+        hoursUntilDeparture: remainingHours,
+        cutoffDate,
+        cutoffTime,
+        cutoffDateTimeIso,
+        cutoffLabel,
+        cutoffShortBadge,
+        cutoffWindowText,
+        departureTime: clock.normalized,
+        isDayTour: true,
+        reason: `Instant online booking for Day Tours closes 48 hours before departure (cutoff ${formatShortUtcDate(cutoffDate)} at ${cutoffTime}). Because this tour ${timeLabel}, please contact us via inquiry so our operations desk can confirm last-minute availability.`,
+      };
+    }
+
+    return {
+      instantBookingAllowed: true,
+      inquiryOnly: false,
+      isPast: false,
+      daysUntilDeparture,
+      hoursUntilDeparture,
+      cutoffDate,
+      cutoffTime,
+      cutoffDateTimeIso,
+      cutoffLabel,
+      cutoffShortBadge,
+      cutoffWindowText,
+      departureTime: clock.normalized,
+      isDayTour: true,
+      reason: `Instant booking open until ${formatShortUtcDate(cutoffDate)} at ${cutoffTime} (48 hours before departure).`,
+    };
+  }
+
+  const todayUtc = new Date(
+    Date.UTC(referenceNow.getUTCFullYear(), referenceNow.getUTCMonth(), referenceNow.getUTCDate())
+  );
+
+  const depUtc = new Date(`${trimmedDate}T00:00:00Z`);
   if (Number.isNaN(depUtc.getTime())) {
     return {
       instantBookingAllowed: true,
       inquiryOnly: false,
       isPast: false,
       daysUntilDeparture: null,
+      hoursUntilDeparture: null,
       cutoffDate: null,
+      cutoffTime: null,
+      cutoffDateTimeIso: null,
+      cutoffLabel,
+      cutoffShortBadge,
+      cutoffWindowText,
+      departureTime: null,
+      isDayTour: false,
       reason: 'Instant booking is available up to 7 days before departure.',
     };
   }
 
   const daysUntilDeparture = Math.floor((depUtc.getTime() - todayUtc.getTime()) / DAY_MS);
+  const hoursUntilDeparture = daysUntilDeparture * 24;
   const cutoffUtc = addDaysUtc(depUtc, -BOOKING_CUTOFF_DAYS);
   const cutoffDate = toIsoDate(cutoffUtc);
+  const cutoffDateTimeIso = cutoffUtc.toISOString();
 
   if (daysUntilDeparture < 0) {
     return {
@@ -155,7 +386,15 @@ export function evaluateBookingCutoff(
       inquiryOnly: false,
       isPast: true,
       daysUntilDeparture,
+      hoursUntilDeparture,
       cutoffDate,
+      cutoffTime: null,
+      cutoffDateTimeIso,
+      cutoffLabel,
+      cutoffShortBadge,
+      cutoffWindowText,
+      departureTime: null,
+      isDayTour: false,
       reason: 'This departure date has already passed. Please select an upcoming departure date.',
     };
   }
@@ -170,7 +409,15 @@ export function evaluateBookingCutoff(
       inquiryOnly: true,
       isPast: false,
       daysUntilDeparture,
+      hoursUntilDeparture,
       cutoffDate,
+      cutoffTime: null,
+      cutoffDateTimeIso,
+      cutoffLabel,
+      cutoffShortBadge,
+      cutoffWindowText,
+      departureTime: null,
+      isDayTour: false,
       reason: `Instant online booking closes 7 days before departure (cutoff ${formatShortUtcDate(cutoffDate)}). Because this trip ${dayLabel}, please contact us via inquiry so our team can confirm last-minute availability.`,
     };
   }
@@ -180,15 +427,24 @@ export function evaluateBookingCutoff(
     inquiryOnly: false,
     isPast: false,
     daysUntilDeparture,
+    hoursUntilDeparture,
     cutoffDate,
+    cutoffTime: null,
+    cutoffDateTimeIso,
+    cutoffLabel,
+    cutoffShortBadge,
+    cutoffWindowText,
+    departureTime: null,
+    isDayTour: false,
     reason: `Instant booking open until ${formatShortUtcDate(cutoffDate)} (7 days before departure).`,
   };
 }
 
 /**
  * Evaluates installment eligibility and allowed term count based on departure date:
- * - Cutoff date is 7 days before departure.
- * - Between 7 and 1 day before departure (<= 7 days): instant booking & installments are disabled (inquiry only).
+ * - Multi-Day Tours: cutoff date is 7 days before departure (<= 7 days is inquiry only).
+ * - Day Tours: instant booking stays open up to 48 hours before departure date & time,
+ *   while installments require 8+ days lead time (within 7 days of departure, Pay in Full applies).
  * - 8+ days before departure: 10% deposit + installments available, with final balance always due 7 days before departure.
  * - Available terms scale dynamically with lead time before the 7-day cutoff date:
  *   - 8–20 days out (1–13 day window): 1 installment (balance due on 7-day cutoff)
@@ -198,8 +454,10 @@ export function evaluateBookingCutoff(
  */
 export function evaluateInstallmentEligibility(
   departureDateStr?: string,
-  referenceNow: Date = new Date()
+  referenceNow: Date = new Date(),
+  options?: BookingCutoffOptions
 ): InstallmentEligibility {
+  const isDayTour = Boolean(options?.isDayTour || options?.tourType === 'day');
   const todayUtc = new Date(
     Date.UTC(referenceNow.getUTCFullYear(), referenceNow.getUTCMonth(), referenceNow.getUTCDate())
   );
@@ -210,7 +468,7 @@ export function evaluateInstallmentEligibility(
       daysUntilDeparture: null,
       maxAllowedTerms: 4,
       finalDueDate: null,
-      reason: 'Up to 4 installments available — final cutoff is 7 days before departure.',
+      reason: 'Up to 4 installments available — final balance due 7 days before departure.',
     };
   }
 
@@ -221,7 +479,7 @@ export function evaluateInstallmentEligibility(
       daysUntilDeparture: null,
       maxAllowedTerms: 4,
       finalDueDate: null,
-      reason: 'Up to 4 installments available — final cutoff is 7 days before departure.',
+      reason: 'Up to 4 installments available — final balance due 7 days before departure.',
     };
   }
 
@@ -238,11 +496,13 @@ export function evaluateInstallmentEligibility(
       reason:
         daysUntilDeparture < 0
           ? 'This departure date has passed.'
+          : isDayTour
+          ? 'Full payment is required for Day Tours within 7 days of departure. Instant booking remains open until 48 hours before departure.'
           : `Instant booking and installments close 7 days before departure (cutoff ${formatShortUtcDate(finalDueDate)}). Please submit an inquiry for departures within 7 days.`,
     };
   }
 
-  // Remaining window until the mandatory 7-day pre-trip cutoff deadline
+  // Remaining window until the mandatory 7-day pre-trip balance deadline
   const paymentWindowDays = daysUntilDeparture - FINAL_PAYMENT_LEAD_DAYS;
   let maxAllowedTerms: 1 | 2 | 3 | 4;
   if (paymentWindowDays >= 60) {
@@ -260,13 +520,13 @@ export function evaluateInstallmentEligibility(
     daysUntilDeparture,
     maxAllowedTerms,
     finalDueDate,
-    reason: `Up to ${maxAllowedTerms} installment${maxAllowedTerms === 1 ? '' : 's'} available — final payment due by ${formatShortUtcDate(finalDueDate)} (7-day cutoff before departure).`,
+    reason: `Up to ${maxAllowedTerms} installment${maxAllowedTerms === 1 ? '' : 's'} available — final payment due by ${formatShortUtcDate(finalDueDate)} (7 days before departure).`,
   };
 }
 
 /**
  * Generates evenly spaced due dates for 1..maxAllowedTerms installments,
- * always landing the final payment exactly 7 days before the departure date (cutoff date).
+ * always landing the final payment exactly 7 days before the departure date.
  */
 export function computeInstallmentDueDates(
   terms: InstallmentTerms,
@@ -352,7 +612,9 @@ export function calculatePaymentPlan(params: {
   const grossTotalCents = Math.max(0, Math.round(params.grossTotalCents));
   const currency = (params.currency || 'USD').toUpperCase();
   const isMultiDay = Boolean(params.isMultiDay);
-  const eligibility = evaluateInstallmentEligibility(params.departureDate, params.referenceNow);
+  const eligibility = evaluateInstallmentEligibility(params.departureDate, params.referenceNow, {
+    isDayTour: !isMultiDay,
+  });
 
   // Enforce < 30 days rule: force full payment whenever installments are not eligible
   const requestedPlan: PaymentPlanType =

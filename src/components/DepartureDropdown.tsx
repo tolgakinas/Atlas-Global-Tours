@@ -13,6 +13,9 @@ interface DepartureDropdownProps {
   label?: string;
   departureSchedule?: string;
   showSpotCount?: boolean;
+  isDayTour?: boolean;
+  departureTime?: string;
+  timezoneOffsetMinutes?: number;
 }
 
 export const DepartureDropdown: React.FC<DepartureDropdownProps> = ({
@@ -24,6 +27,9 @@ export const DepartureDropdown: React.FC<DepartureDropdownProps> = ({
   label = 'Select Departure Date',
   departureSchedule,
   showSpotCount = true,
+  isDayTour = false,
+  departureTime,
+  timezoneOffsetMinutes,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedYear, setSelectedYear] = useState<string>('ALL');
@@ -107,7 +113,11 @@ export const DepartureDropdown: React.FC<DepartureDropdownProps> = ({
   const isSelectedSoldOut =
     !selectedDeparture || selectedDeparture.status === 'sold_out' || selectedSpotsLeft <= 0;
   const selectedCutoff = selectedDeparture
-    ? evaluateBookingCutoff(selectedDeparture.start_date)
+    ? evaluateBookingCutoff(selectedDeparture.start_date, new Date(), {
+        isDayTour,
+        departureTime: selectedDeparture.start_time || departureTime,
+        timezoneOffsetMinutes,
+      })
     : null;
   const isSelectedInquiryOnly = Boolean(selectedCutoff?.inquiryOnly);
 
@@ -170,7 +180,7 @@ export const DepartureDropdown: React.FC<DepartureDropdownProps> = ({
                 </span>
               ) : isSelectedInquiryOnly ? (
                 <span className="inline-flex items-center gap-1 text-[0.62rem] font-bold text-amber-800 dark:text-amber-300 bg-amber-500/15 border border-amber-500/35 px-1.5 py-0.2 rounded">
-                  <MessageSquare className="size-2.5" /> Inquiry Only (&le; 7d)
+                  <MessageSquare className="size-2.5" /> Inquiry Only ({selectedCutoff?.cutoffShortBadge || (isDayTour ? '≤ 48h' : '≤ 7d')})
                 </span>
               ) : (
                 <>
@@ -271,7 +281,11 @@ export const DepartureDropdown: React.FC<DepartureDropdownProps> = ({
               const isSelected = selectedDeparture?.id === dep.id;
               const spotsLeft = Math.max(0, dep.capacity - dep.seats_booked);
               const isSoldOut = dep.status === 'sold_out' || spotsLeft <= 0;
-              const depCutoff = evaluateBookingCutoff(dep.start_date);
+              const depCutoff = evaluateBookingCutoff(dep.start_date, new Date(), {
+                isDayTour,
+                departureTime: dep.start_time || departureTime,
+                timezoneOffsetMinutes,
+              });
               const isInquiryOnly = !isSoldOut && depCutoff.inquiryOnly;
               const isFillingFast = !isSoldOut && !isInquiryOnly && spotsLeft < 4;
 
@@ -352,7 +366,7 @@ export const DepartureDropdown: React.FC<DepartureDropdownProps> = ({
                           <span className="text-destructive font-medium">No spots remaining</span>
                         ) : isInquiryOnly ? (
                           <span className="text-amber-700 dark:text-amber-400 font-medium">
-                            Within 7-day cutoff · Contact to book
+                            Within {depCutoff.cutoffLabel.toLowerCase()} · Contact to book
                           </span>
                         ) : (
                           <>

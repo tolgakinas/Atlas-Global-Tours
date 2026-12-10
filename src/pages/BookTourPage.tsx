@@ -45,8 +45,11 @@ import {
   calculatePaymentPlan,
   evaluateBookingCutoff,
   evaluateInstallmentEligibility,
+  formatCutoffDeadline,
   formatExactCurrency,
   formatShortUtcDate,
+  resolveDayTourDepartureTime,
+  resolveTourTimezoneOffsetMinutes,
   type AppliedPromoInput,
   type InstallmentItem,
   type InstallmentTerms,
@@ -210,15 +213,34 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
 
   const finalizedPiRef = useRef<Set<string>>(new Set());
 
+  const isDayTour = tour.tour_type === 'day' || tour.days === 1;
+  const isMultiDay = !isDayTour;
+
   const selectedDeparture = useMemo(() => {
     if (selectedDepartureId && upcomingDepartures.length > 0) {
       return upcomingDepartures.find((d) => d.id === selectedDepartureId) || upcomingDepartures[0];
     }
-    return upcomingDepartures[0];
-  }, [upcomingDepartures, selectedDepartureId]);
+    const tzOffset = resolveTourTimezoneOffsetMinutes(tour);
+    const firstInstant = upcomingDepartures.find((d) => {
+      if (d.status === 'sold_out' || d.capacity - d.seats_booked <= 0) return false;
+      return evaluateBookingCutoff(d.start_date, new Date(), {
+        isDayTour,
+        departureTime: isDayTour ? resolveDayTourDepartureTime(tour, d) : null,
+        timezoneOffsetMinutes: tzOffset,
+      }).instantBookingAllowed;
+    });
+    return firstInstant || upcomingDepartures[0];
+  }, [upcomingDepartures, selectedDepartureId, tour, isDayTour]);
 
   const isSelectedDatePast = Boolean(
-    selectedDeparture && isPastDepartureDate(selectedDeparture.start_date)
+    selectedDeparture &&
+      (isPastDepartureDate(selectedDeparture.start_date) ||
+        (isDayTour &&
+          evaluateBookingCutoff(selectedDeparture.start_date, new Date(), {
+            isDayTour: true,
+            departureTime: resolveDayTourDepartureTime(tour, selectedDeparture),
+            timezoneOffsetMinutes: resolveTourTimezoneOffsetMinutes(tour),
+          }).isPast))
   );
 
   const availableSeats = useMemo(() => {
@@ -236,9 +258,6 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
   useEffect(() => {
     setAvailabilityError(null);
   }, [selectedDepartureId, guests]);
-
-  const isDayTour = tour.tour_type === 'day' || tour.days === 1;
-  const isMultiDay = !isDayTour;
 
   const leadDefaultsRef = useRef({
     fullName: leadName,
@@ -305,23 +324,37 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
     : pricePerPersonCents * guests + totalSupplementCents;
 
   const resolvedDepartureDate = selectedDeparture ? selectedDeparture.start_date : 'Flexible';
-
-  // 7-day booking cutoff rule (1-7 days before departure -> Inquiry Only, no instant booking)
-  const bookingCutoff = useMemo(
-    () => evaluateBookingCutoff(resolvedDepartureDate),
-    [resolvedDepartureDate]
+  const tourTzOffsetMinutes = useMemo(() => resolveTourTimezoneOffsetMinutes(tour), [tour]);
+  const selectedDepartureTime = useMemo(
+    () => (isDayTour ? resolveDayTourDepartureTime(tour, selectedDeparture) : null),
+    [isDayTour, tour, selectedDeparture]
   );
 
-  // Next instant-bookable departure (> 7 days out with open seats) for quick date switching
+  // Booking cutoff rule: 48h before departure date & time for Day Tours, 7 days before departure for Multi-Day Tours
+  const bookingCutoff = useMemo(
+    () =>
+      evaluateBookingCutoff(resolvedDepartureDate, new Date(), {
+        isDayTour,
+        departureTime: selectedDepartureTime,
+        timezoneOffsetMinutes: tourTzOffsetMinutes,
+      }),
+    [resolvedDepartureDate, isDayTour, selectedDepartureTime, tourTzOffsetMinutes]
+  );
+
+  // Next instant-bookable departure with open seats for quick date switching
   const nextInstantBookableDeparture = useMemo(() => {
     return upcomingDepartures.find((d) => {
       const spots = Math.max(0, d.capacity - d.seats_booked);
       if (d.status === 'sold_out' || spots <= 0) return false;
-      return evaluateBookingCutoff(d.start_date).instantBookingAllowed;
+      return evaluateBookingCutoff(d.start_date, new Date(), {
+        isDayTour,
+        departureTime: isDayTour ? resolveDayTourDepartureTime(tour, d) : null,
+        timezoneOffsetMinutes: tourTzOffsetMinutes,
+      }).instantBookingAllowed;
     });
-  }, [upcomingDepartures]);
+  }, [upcomingDepartures, isDayTour, tour, tourTzOffsetMinutes]);
 
-  // Reset to Step 1 and reset inquiry confirmation if user switches to a 1-7 day inquiry-only date
+  // Reset to Step 1 and reset inquiry confirmation if user switches to a within-cutoff inquiry-only date
   useEffect(() => {
     setInquirySubmitted(false);
     setInquiryError(null);
@@ -330,10 +363,13 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
     }
   }, [resolvedDepartureDate, bookingCutoff.inquiryOnly, step]);
 
-  // Departure-date-based installment eligibility (cutoff 7 days before departure; final balance due 7 days before trip)
+  // Departure-date-based installment eligibility (final balance due 7 days before trip)
   const installmentEligibility = useMemo(
-    () => evaluateInstallmentEligibility(resolvedDepartureDate),
-    [resolvedDepartureDate]
+    () =>
+      evaluateInstallmentEligibility(resolvedDepartureDate, new Date(), {
+        isDayTour,
+      }),
+    [resolvedDepartureDate, isDayTour]
   );
 
   // Automatically enforce departure-date installment rules when departure changes
@@ -358,14 +394,20 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
     setInquirySubmitting(true);
     setInquiryError(null);
 
+    const leadTimeDetail = isDayTour
+      ? bookingCutoff.hoursUntilDeparture !== null
+        ? ` (${bookingCutoff.hoursUntilDeparture} hour${bookingCutoff.hoursUntilDeparture === 1 ? '' : 's'} away)`
+        : ''
+      : bookingCutoff.daysUntilDeparture !== null
+      ? ` (${bookingCutoff.daysUntilDeparture} day${bookingCutoff.daysUntilDeparture === 1 ? '' : 's'} away)`
+      : '';
+
     const formattedMessage = [
-      `[Within 7-Day Cutoff Inquiry — Instant Booking Closed]`,
+      `[Within ${bookingCutoff.cutoffLabel} Inquiry — Instant Booking Closed]`,
       `Tour: ${tour.title}`,
       `Requested Departure: ${resolvedDepartureDate}${
-        bookingCutoff.daysUntilDeparture !== null
-          ? ` (${bookingCutoff.daysUntilDeparture} day${bookingCutoff.daysUntilDeparture === 1 ? '' : 's'} away)`
-          : ''
-      }`,
+        selectedDepartureTime ? ` at ${selectedDepartureTime}` : ''
+      }${leadTimeDetail}`,
       `Guests: ${guests} ${isDayTour ? (guests === 1 ? 'adult' : 'adults') : guests === 1 ? 'traveller' : 'travellers'}`,
       !isDayTour ? `Preferred Rooming: ${roomSummaryString}` : '',
       inquiryNotes.trim() ? `Notes / Questions: ${inquiryNotes.trim()}` : '',
@@ -385,7 +427,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
       });
 
       await sendInquiryNotification({
-        source: 'Booking Page — Last-Minute Cutoff Inquiry (<= 7 Days)',
+        source: `Booking Page — Last-Minute Cutoff Inquiry (${isDayTour ? '<= 48 Hours' : '<= 7 Days'})`,
         name: leadName.trim(),
         email: leadEmail.trim(),
         phone: leadPhone.trim(),
@@ -1308,7 +1350,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
 
   return (
     <div className="min-h-screen py-10 lg:py-14 bg-background">
-      <div className="container-page max-w-4xl">
+      <div className="container-page max-w-5xl">
         {/* Back Link */}
         <button
           onClick={() => onSelectTour(tour.slug)}
@@ -1364,11 +1406,11 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
           </div>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-[1fr_340px]">
+        <div className="grid gap-6 lg:gap-8 lg:grid-cols-[minmax(0,1fr)_340px] items-start">
           {/* Main Form Steps */}
-          <div className="space-y-6">
+          <div className="space-y-6 min-w-0">
             {step === 1 && (
-              <div className="rounded-xl border border-border bg-card p-6 shadow-sm space-y-6">
+              <div className="rounded-xl border border-border bg-card p-5 sm:p-6 shadow-sm space-y-5 min-w-0">
                 <div>
                   <h2 className="font-display text-xl font-bold text-foreground">
                     1. Choose Departure Date
@@ -1390,6 +1432,8 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                       onSelectDeparture={(depId) => setSelectedDepartureId(depId)}
                       currency={tour.currency}
                       label="Choose Tour Date"
+                      departureTime={selectedDepartureTime || undefined}
+                      timezoneOffsetMinutes={tourTzOffsetMinutes}
                     />
 
                     <DayTourPricingSelector
@@ -1478,8 +1522,8 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                   </div>
                 )}
 
-                {/* 7-Day Cutoff Enforcement: 1–7 Days Before Departure -> Inquiry Contact Only */}
-                {bookingCutoff.inquiryOnly && !isSelectedDatePast ? (
+                {/* Cutoff Enforcement: <= 48h for Day Tours, <= 7 Days for Multi-Day -> Inquiry Contact Only */}
+                {bookingCutoff.inquiryOnly && !isSelectedDatePast && !bookingCutoff.isPast ? (
                   <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-5 space-y-4">
                     <div className="flex items-start gap-3">
                       <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-amber-500/20 text-amber-700 dark:text-amber-300">
@@ -1491,7 +1535,9 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                             Last-Minute Departure — Inquiry Contact Only
                           </h3>
                           <span className="rounded bg-amber-600/20 px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider text-amber-900 dark:text-amber-200">
-                            {bookingCutoff.daysUntilDeparture === 0
+                            {isDayTour && bookingCutoff.hoursUntilDeparture !== null
+                              ? `${bookingCutoff.hoursUntilDeparture} Hour${bookingCutoff.hoursUntilDeparture === 1 ? '' : 's'} to Departure`
+                              : bookingCutoff.daysUntilDeparture === 0
                               ? 'Departs Today'
                               : `${bookingCutoff.daysUntilDeparture} Day${bookingCutoff.daysUntilDeparture === 1 ? '' : 's'} to Departure`}
                           </span>
@@ -1550,7 +1596,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                               <span>Direct Inquiry Contact Form</span>
                             </h4>
                             <p className="text-[0.7rem] text-muted-foreground mt-0.5">
-                              Instant checkout is disabled within 7 days of departure. Send your request directly to our team.
+                              Instant checkout is disabled within {isDayTour ? '48 hours' : '7 days'} of departure. Send your request directly to our team.
                             </p>
                           </div>
                           {nextInstantBookableDeparture && (
@@ -1681,7 +1727,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                           </label>
                           {bookingCutoff.cutoffDate && (
                             <span className="text-[0.7rem] font-medium text-muted-foreground bg-muted/60 px-2.5 py-0.5 rounded-full">
-                              7-Day Cutoff: {formatShortUtcDate(bookingCutoff.cutoffDate)}
+                              {bookingCutoff.cutoffLabel}: {formatCutoffDeadline(bookingCutoff)}
                             </span>
                           )}
                         </div>
@@ -2464,7 +2510,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
           </div>
 
           {/* Right Column: Order Summary Card */}
-          <div className="h-fit rounded-xl border border-border bg-card p-5 shadow-sm space-y-4">
+          <div className="h-fit min-w-0 rounded-xl border border-border bg-card p-5 shadow-sm space-y-4 lg:sticky lg:top-24">
             <h3 className="font-display text-base font-bold text-foreground border-b border-border pb-3">
               Journey Summary
             </h3>
@@ -2573,11 +2619,15 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                 <div className="rounded-lg bg-amber-500/10 border border-amber-500/35 p-3 space-y-1">
                   <div className="flex items-center gap-1.5 text-xs font-bold text-amber-900 dark:text-amber-200">
                     <Clock className="size-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
-                    <span>Inquiry Only (&le; 7 Days to Departure)</span>
+                    <span>
+                      Inquiry Only ({bookingCutoff.cutoffShortBadge} to Departure)
+                    </span>
                   </div>
                   <p className="text-[0.68rem] text-amber-900/90 dark:text-amber-200/90 leading-relaxed">
                     Instant online checkout closed on{' '}
-                    {bookingCutoff.cutoffDate ? formatShortUtcDate(bookingCutoff.cutoffDate) : 'the 7-day cutoff'}.
+                    {bookingCutoff.cutoffDate
+                      ? formatCutoffDeadline(bookingCutoff)
+                      : `the ${bookingCutoff.cutoffLabel.toLowerCase()}`}.
                     Submit the inquiry form to confirm availability with our desk.
                   </p>
                 </div>

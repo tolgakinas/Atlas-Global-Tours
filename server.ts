@@ -15,6 +15,8 @@ import {
   calculatePaymentPlan,
   clampInstallmentTerms,
   evaluateBookingCutoff,
+  resolveDayTourDepartureTime,
+  resolveTourTimezoneOffsetMinutes,
   type AppliedPromoInput,
   type InstallmentItem,
   type PaymentPlanType,
@@ -1382,8 +1384,17 @@ async function startServer() {
 
     const { tour, isDayTour, isMultiDay, grossTotalCents, stripeCurrency, resolvedDepartureDate } = resolved.order;
 
-    // Enforce 7-day instant booking cutoff on server (1-7 days before departure is inquiry-only)
-    const bookingCutoff = evaluateBookingCutoff(resolvedDepartureDate);
+    // Enforce instant booking cutoff on server (48h before departure date & time for Day Tours, 7 days for Multi-Day Tours)
+    const matchedDepForCutoff = tour.departuresList?.find(
+      (d) => d.start_date === resolvedDepartureDate
+    );
+    const bookingCutoff = evaluateBookingCutoff(resolvedDepartureDate, new Date(), {
+      isDayTour,
+      departureTime: isDayTour
+        ? resolveDayTourDepartureTime(tour, matchedDepForCutoff)
+        : null,
+      timezoneOffsetMinutes: resolveTourTimezoneOffsetMinutes(tour),
+    });
     if (!bookingCutoff.instantBookingAllowed) {
       res.status(400).json({
         ok: false,

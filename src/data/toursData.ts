@@ -18,6 +18,8 @@ export interface TourDeparture {
   seats_booked: number;
   status: string;
   season_label?: string;
+  start_time?: string;
+  departure_time?: string;
   created_at?: string;
   [key: string]: any;
 }
@@ -81,6 +83,7 @@ export interface Tour {
   room_policy_notes?: RoomPolicyNotes;
   daysList: TourDay[];
   departure_days?: string;
+  departure_time?: string;
   departuresList: TourDeparture[];
   created_at?: string;
   updated_at?: string;

@@ -7,7 +7,11 @@ import {
   requireStaffRole,
   type AuthRequest,
 } from '../src/middleware/auth.ts';
-import { evaluateBookingCutoff } from '../src/utils/paymentPlans.ts';
+import {
+  evaluateBookingCutoff,
+  resolveDayTourDepartureTime,
+  resolveTourTimezoneOffsetMinutes,
+} from '../src/utils/paymentPlans.ts';
 import {
   getUserByEmailWithPassword,
   listAllUsers,
@@ -57,7 +61,7 @@ import {
   upsertTourOverrideDb,
   setReviewHostReplyDb,
 } from '../src/db/repository.ts';
-import { isPastDepartureDate } from '../src/data/toursData.ts';
+import { TOURS_DATA, isPastDepartureDate } from '../src/data/toursData.ts';
 
 const ALLOWED_IMAGE_MIMES = new Set([
   'image/jpeg',
@@ -677,7 +681,25 @@ export function registerDatabaseRoutes(
       const isStaffOverride =
         req.dbUser?.role === 'admin' || req.dbUser?.role === 'operations';
       if (!isStaffOverride) {
-        const cutoff = evaluateBookingCutoff(departureDate);
+        const matchedTour = TOURS_DATA.find(
+          (t) => t.id === tourId || t.slug === tourSlug
+        );
+        const requestedTourType = cleanStr(body.tourType, 24).toLowerCase();
+        const isDayTour =
+          requestedTourType === 'day' ||
+          matchedTour?.tour_type === 'day' ||
+          matchedTour?.days === 1;
+        const matchedDep = matchedTour?.departuresList?.find(
+          (d) => d.start_date === departureDate
+        );
+        const cutoff = evaluateBookingCutoff(departureDate, new Date(), {
+          isDayTour,
+          departureTime: isDayTour
+            ? cleanStr(body.departureTime, 16) ||
+              resolveDayTourDepartureTime(matchedTour, matchedDep)
+            : null,
+          timezoneOffsetMinutes: resolveTourTimezoneOffsetMinutes(matchedTour),
+        });
         if (!cutoff.instantBookingAllowed) {
           res.status(400).json({
             ok: false,

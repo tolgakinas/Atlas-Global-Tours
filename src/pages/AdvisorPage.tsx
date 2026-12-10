@@ -41,6 +41,8 @@ import {
   computePromoDiscountCents,
   formatExactCurrency,
   MULTI_DAY_FULL_PAY_DISCOUNT_PERCENT,
+  resolveDayTourDepartureTime,
+  resolveTourTimezoneOffsetMinutes,
   type AppliedPromoInput,
 } from '../utils/paymentPlans';
 import {
@@ -939,6 +941,13 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                     currency={tourCurrency}
                     label="Select Departure Date"
                     departureSchedule={selectedTour?.departure_days}
+                    isDayTour={selectedTour?.tour_type === 'day' || selectedTour?.days === 1}
+                    departureTime={
+                      selectedTour?.tour_type === 'day' || selectedTour?.days === 1
+                        ? resolveDayTourDepartureTime(selectedTour, selectedDeparture)
+                        : undefined
+                    }
+                    timezoneOffsetMinutes={resolveTourTimezoneOffsetMinutes(selectedTour)}
                   />
                 ) : (
                   <div>
