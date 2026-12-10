@@ -34,9 +34,13 @@ function findLocalPost(slug: string): JournalPost | null {
   return {
     ...match,
     source: 'local',
-    contentFormat: 'plain',
+    contentFormat: match.contentFormat === 'html' ? 'html' : 'plain',
+    category: match.category || 'Travel Journal',
+    metaDescription: match.metaDescription || match.excerpt,
+    focusKeyword: match.focusKeyword,
     readingTimeMinutes: estimateReadingTimeMinutes(match.body),
-    authorName: 'Atlas Global Tours Editorial',
+    authorName: match.authorName || 'Atlas Global Tours Editorial',
+    adminEdited: match.adminEdited,
   };
 }
 

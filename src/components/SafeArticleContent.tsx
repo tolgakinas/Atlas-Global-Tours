@@ -173,7 +173,7 @@ function renderDomNode(
       );
     case 'li':
       return (
-        <li key={key} className="leading-relaxed">
+        <li key={key} className="leading-relaxed [&>p]:my-0">
           {children}
         </li>
       );

@@ -44,6 +44,7 @@ const STALE_RETRY_COOLDOWN_MS = 15 * 60 * 1000; // 15 minutes retry cooldown on 
 interface JournalStoreData {
   lastSyncedAt: string | null;
   posts: JournalPost[];
+  seededCuratedIds?: string[];
 }
 
 interface IndexNowStoreData {
@@ -86,9 +87,13 @@ function localFallbackPosts(): JournalPost[] {
   return POSTS_DATA.map((p) => ({
     ...p,
     source: 'local',
-    contentFormat: 'plain',
+    contentFormat: p.contentFormat === 'html' ? 'html' : 'plain',
+    category: p.category || 'Travel Journal',
+    metaDescription: p.metaDescription || p.excerpt,
+    focusKeyword: p.focusKeyword,
     readingTimeMinutes: estimateReadingTimeMinutes(p.body),
-    authorName: 'Atlas Global Tours Editorial',
+    authorName: p.authorName || 'Atlas Global Tours Editorial',
+    adminEdited: p.adminEdited,
   }));
 }
 
@@ -101,17 +106,24 @@ function readJournalStore(): JournalStoreData {
         return {
           lastSyncedAt: typeof parsed.lastSyncedAt === 'string' ? parsed.lastSyncedAt : null,
           posts: parsed.posts,
+          seededCuratedIds: Array.isArray(parsed.seededCuratedIds)
+            ? parsed.seededCuratedIds.filter((id): id is string => typeof id === 'string')
+            : [],
         };
       }
     }
   } catch (err) {
     console.warn('[Journal] Failed to read journal store:', err instanceof Error ? err.message : 'Unknown error');
   }
-  return { lastSyncedAt: null, posts: [] };
+  return { lastSyncedAt: null, posts: [], seededCuratedIds: [] };
 }
 
 function writeJournalStore(store: JournalStoreData): void {
   ensureDataDir();
+  const existing = readJournalStore();
+  const seededCuratedIds = Array.from(
+    new Set([...(existing.seededCuratedIds || []), ...(store.seededCuratedIds || [])])
+  );
   const sorted = [...store.posts].sort((a, b) => {
     const tA = new Date(a.published_at || 0).getTime();
     const tB = new Date(b.published_at || 0).getTime();
@@ -119,7 +131,7 @@ function writeJournalStore(store: JournalStoreData): void {
   });
   fs.writeFileSync(
     JOURNAL_STORE_FILE,
-    JSON.stringify({ lastSyncedAt: store.lastSyncedAt, posts: sorted }, null, 2),
+    JSON.stringify({ lastSyncedAt: store.lastSyncedAt, seededCuratedIds, posts: sorted }, null, 2),
     'utf8'
   );
   if (isSqlConfigured()) {
@@ -130,12 +142,76 @@ function writeJournalStore(store: JournalStoreData): void {
         }
         await saveAppSettingDb('journal_sync_meta', {
           lastSyncedAt: store.lastSyncedAt || new Date().toISOString(),
+          seededCuratedIds,
         });
       } catch (err) {
         console.warn('[Journal] DB sync skipped:', err instanceof Error ? err.message : 'Unknown error');
       }
     })();
   }
+}
+
+async function ensureCuratedEditorialPosts(store: JournalStoreData): Promise<JournalStoreData> {
+  const curatedPosts = POSTS_DATA.filter((p) => p.curatedSeed === true);
+  if (curatedPosts.length === 0) return store;
+
+  let seededIds = new Set<string>(store.seededCuratedIds || []);
+  if (isSqlConfigured() && seededIds.size === 0) {
+    try {
+      const meta = await getAppSettingDb<{ seededCuratedIds?: string[] }>('journal_sync_meta');
+      if (Array.isArray(meta?.seededCuratedIds)) {
+        for (const id of meta.seededCuratedIds) {
+          if (typeof id === 'string') seededIds.add(id);
+        }
+      }
+    } catch {
+      // ignore metadata lookup errors
+    }
+  }
+
+  const existingIds = new Set(store.posts.map((p) => p.id));
+  const existingSlugs = new Set(store.posts.map((p) => p.slug.toLowerCase()));
+  const newlySeeded: JournalPost[] = [];
+  let changed = false;
+
+  for (const raw of curatedPosts) {
+    if (seededIds.has(raw.id)) continue;
+    seededIds.add(raw.id);
+    changed = true;
+    if (existingIds.has(raw.id) || existingSlugs.has(raw.slug.toLowerCase())) {
+      continue;
+    }
+    const normalized: JournalPost = {
+      ...raw,
+      source: 'local',
+      contentFormat: raw.contentFormat === 'html' ? 'html' : 'plain',
+      category: raw.category || 'Travel Journal',
+      metaDescription: raw.metaDescription || raw.excerpt,
+      focusKeyword: raw.focusKeyword,
+      readingTimeMinutes: estimateReadingTimeMinutes(raw.body),
+      authorName: raw.authorName || 'Atlas Global Tours Editorial',
+      adminEdited: true,
+    };
+    newlySeeded.push(normalized);
+  }
+
+  if (!changed) return store;
+
+  const updatedStore: JournalStoreData = {
+    lastSyncedAt: store.lastSyncedAt,
+    seededCuratedIds: Array.from(seededIds),
+    posts: [...newlySeeded, ...store.posts].sort(
+      (a, b) => new Date(b.published_at || 0).getTime() - new Date(a.published_at || 0).getTime()
+    ),
+  };
+
+  writeJournalStore(updatedStore);
+  if (isSqlConfigured() && newlySeeded.length > 0) {
+    for (const post of newlySeeded) {
+      await upsertJournalPostDb(post).catch(() => {});
+    }
+  }
+  return updatedStore;
 }
 
 function readIndexNowKey(): IndexNowStoreData | null {
@@ -304,7 +380,7 @@ export async function syncWordPressJournalPosts(): Promise<{
 async function getPopulatedJournalStore(): Promise<JournalStoreData> {
   const current = readJournalStore();
   if (current.posts.length > 0) {
-    return current;
+    return ensureCuratedEditorialPosts(current);
   }
 
   // Hydrate from PostgreSQL first if available (survives container redeploys)
@@ -312,14 +388,17 @@ async function getPopulatedJournalStore(): Promise<JournalStoreData> {
     try {
       const dbPosts = await listJournalPostsDb();
       if (dbPosts.length > 0) {
-        const meta = await getAppSettingDb<{ lastSyncedAt?: string }>('journal_sync_meta');
-        const hydrated = {
+        const meta = await getAppSettingDb<{ lastSyncedAt?: string; seededCuratedIds?: string[] }>(
+          'journal_sync_meta'
+        );
+        const hydrated: JournalStoreData = {
           lastSyncedAt: meta?.lastSyncedAt || null,
+          seededCuratedIds: Array.isArray(meta?.seededCuratedIds) ? meta.seededCuratedIds : [],
           posts: dbPosts,
         };
         ensureDataDir();
         fs.writeFileSync(JOURNAL_STORE_FILE, JSON.stringify(hydrated, null, 2), 'utf8');
-        return hydrated;
+        return ensureCuratedEditorialPosts(hydrated);
       }
     } catch (err) {
       console.warn('[Journal] DB hydration skipped:', err instanceof Error ? err.message : 'Unknown error');
@@ -329,7 +408,7 @@ async function getPopulatedJournalStore(): Promise<JournalStoreData> {
   // First-run automatic import of existing published articles from atlasglobaltours.com
   try {
     await syncWordPressJournalPosts();
-    return readJournalStore();
+    return ensureCuratedEditorialPosts(readJournalStore());
   } catch (err) {
     console.warn(
       '[Journal] Initial WordPress sync failed, falling back to local posts:',
