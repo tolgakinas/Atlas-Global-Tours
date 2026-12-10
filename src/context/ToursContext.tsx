@@ -155,7 +155,7 @@ interface ToursContextType {
 
 const ToursContext = createContext<ToursContextType | undefined>(undefined);
 
-const TOURS_OVERRIDES_KEY = 'agt_tours_overrides_v9';
+const TOURS_OVERRIDES_KEY = 'agt_tours_overrides_v10';
 const POSTS_OVERRIDES_KEY = 'agt_posts_overrides_v3';
 const SEAT_BOOKINGS_KEY = 'agt_seat_bookings_v1';
 const LEGACY_STORAGE_KEYS = [
@@ -167,6 +167,7 @@ const LEGACY_STORAGE_KEYS = [
   'agt_tours_data_v6',
   'agt_tours_data_v7',
   'agt_tours_data_v8',
+  'agt_tours_overrides_v9',
   'agt_posts_data_v1',
   'agt_posts_data_v2',
 ];
@@ -560,8 +561,13 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         TOURS_DATA.forEach((defaultTour) => {
           if (deletedSet.has(defaultTour.id)) return;
           const ov = overrideById.get(defaultTour.id);
-          const dataOverride =
+          const rawOverride =
             ov?.dataJson && typeof ov.dataJson === 'object' ? (ov.dataJson as Partial<Tour>) : null;
+          // Ignore legacy pre-update override for turkiye-by-rail ("Discover Turkiye By Rail")
+          const isStaleRailOverride =
+            defaultTour.id === 'tour-turkiye-by-rail' &&
+            rawOverride?.title === 'Discover Turkiye By Rail';
+          const dataOverride = isStaleRailOverride ? null : rawOverride;
           if (!dataOverride) {
             merged.push({
               ...defaultTour,

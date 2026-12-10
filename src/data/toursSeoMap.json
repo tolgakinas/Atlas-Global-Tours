@@ -147,9 +147,16 @@
     "tour_type": "multi_day"
   },
   "turkiye-by-rail": {
-    "title": "Discover Turkiye By Rail",
-    "summary": "Experience Türkiye by train on an extraordinary journey from Istanbul to the far east and back. Travel scenic rail routes through Anatolia, including the Kars–Erzurum and overnight Divriği–Ankara journeys, before returning to Istanbul by high-speed train. Along the way, discover ancient Ani, Erzurum, Trabzon and Sümela Monastery, UNESCO-listed Divriği, Ankara and the Hittite capital of Hattusa.",
+    "title": "Eastern Turkiye By Rail",
+    "summary": "Discover a different side of Türkiye on an immersive journey combining iconic cities, ancient civilizations, dramatic landscapes, and unforgettable railway experiences—from Istanbul to Ankara, UNESCO-listed Divriği, Trabzon, Sümela Monastery, Erzurum, and ancient Ani in Kars.",
     "hero_image": "https://atlasglobaltours.com/wp-content/uploads/2026/09/train-going-over-the-glenfinnan-railway-viaduct-in-2026-03-18-06-58-09-utc-scaled.jpeg",
+    "days": 10,
+    "tour_type": "multi_day"
+  },
+  "western-turkiye-by-rail": {
+    "title": "Western Turkiye By Rail",
+    "summary": "Discover Türkiye by rail on an unforgettable 10-day journey through rich history, diverse landscapes, and living traditions—spanning Istanbul, high-speed rail to Ankara, Cappadocia, Konya, overnight train to Ephesus, Pamukkale, Troy, and Gallipoli.",
+    "hero_image": "https://atlasglobaltours.com/wp-content/uploads/2026/09/train-traveling-through-autumn-scenery-by-turquois-2026-03-16-01-25-58-utc-scaled.jpg",
     "days": 10,
     "tour_type": "multi_day"
   },

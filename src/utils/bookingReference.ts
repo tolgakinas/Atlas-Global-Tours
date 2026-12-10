@@ -7,6 +7,7 @@ export const OFFICIAL_TOUR_CODES_BY_SLUG: Record<string, string> = {
   'cappadocia-hiking-adventure': 'CAT',
   'seven-churches-turkey': '7CR',
   'turkiye-by-rail': 'DTR',
+  'western-turkiye-by-rail': 'WTR',
   'immersive-aegean-turkiye-culinary-cultural-tour': 'IAT',
   'immersive-all-turkiye-culinary-cultural-tour': 'IAlT',
   'immersive-balkans': 'IBT',
