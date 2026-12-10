@@ -1349,12 +1349,12 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
   }
 
   return (
-    <div className="min-h-screen py-10 lg:py-14 bg-background">
+    <div className="min-h-screen py-10 lg:py-14 bg-paper">
       <div className="container-page max-w-5xl">
         {/* Back Link */}
         <button
           onClick={() => onSelectTour(tour.slug)}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors mb-6 cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-primary/80 transition-colors mb-6 cursor-pointer"
         >
           <ArrowLeft className="size-3.5" />
           Back to tour details

@@ -279,16 +279,16 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
         </div>
       )}
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-2.5">
+      <form onSubmit={handleSubmit} noValidate className="space-y-3">
         <div className="relative">
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            <div className="relative flex-1">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <div className="relative flex-1 min-w-0">
               <Mail
-                className={`pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 transition-colors ${
+                className={`pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 transition-colors ${
                   error
                     ? 'text-destructive'
                     : isFooter
-                    ? 'text-sidebar-foreground/40'
+                    ? 'text-sidebar-foreground/50'
                     : 'text-muted-foreground'
                 }`}
               />
@@ -303,12 +303,12 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
                 onBlur={handleBlur}
                 aria-invalid={!!error}
                 aria-describedby={error ? `newsletter-email-error-${variant}` : undefined}
-                className={`h-10 w-full rounded-lg pl-9 pr-3 text-sm transition-all outline-none ${
+                className={`h-11 w-full rounded-lg pl-10 pr-3.5 text-sm transition-all outline-none ${
                   isFooter
-                    ? 'border bg-sidebar/80 text-sidebar-foreground placeholder:text-sidebar-foreground/45 focus:ring-1 ' +
+                    ? 'border bg-white/[0.06] text-sidebar-foreground placeholder:text-sidebar-foreground/50 focus:bg-white/[0.1] focus:ring-2 ' +
                       (error
-                        ? 'border-destructive/80 focus:border-destructive focus:ring-destructive/50'
-                        : 'border-sidebar-border/80 focus:border-sidebar-primary focus:ring-sidebar-primary')
+                        ? 'border-destructive/80 focus:border-destructive focus:ring-destructive/40'
+                        : 'border-white/18 focus:border-sidebar-primary focus:ring-sidebar-primary/30')
                     : 'border bg-background text-foreground placeholder:text-muted-foreground focus:ring-2 ' +
                       (error
                         ? 'border-destructive focus:border-destructive focus:ring-destructive/30'
@@ -320,10 +320,10 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
             <button
               type="submit"
               disabled={isSubmitting}
-              className={`h-10 inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-5 text-sm font-semibold transition-all cursor-pointer shrink-0 disabled:opacity-60 disabled:cursor-not-allowed shadow-xs ${
+              className={`h-11 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg px-5 text-sm font-bold transition-all cursor-pointer shrink-0 disabled:opacity-60 disabled:cursor-not-allowed shadow-xs ${
                 isFooter
-                  ? 'bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary/90 focus-visible:ring-2 focus-visible:ring-sidebar-primary'
-                  : 'bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-primary'
+                  ? 'bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-primary focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar'
+                  : 'bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'
               }`}
             >
               {isSubmitting ? (
@@ -333,8 +333,8 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
                 </>
               ) : (
                 <>
-                  <span>Subscribe & Get $150</span>
-                  <ArrowRight className="size-3.5" />
+                  <span>Subscribe &amp; Get $150</span>
+                  <ArrowRight className="size-4" />
                 </>
               )}
             </button>
@@ -345,7 +345,9 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
             <div
               id={`newsletter-email-error-${variant}`}
               role="alert"
-              className="mt-1.5 flex items-center gap-1.5 text-xs text-destructive animate-in fade-in slide-in-from-top-1"
+              className={`mt-1.5 flex items-center gap-1.5 text-xs ${
+                isFooter ? 'text-amber-300' : 'text-destructive'
+              }`}
             >
               <AlertCircle className="size-3.5 shrink-0" />
               <span>{error}</span>
@@ -353,84 +355,58 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
           )}
         </div>
 
-        {/* Travel Interest Preferences */}
-        <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+        {/* Travel Interest Preferences: Symmetrical 2x2 on mobile, single even 4-column row on sm+ (zero orphan wrap) */}
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2">
           <span
-            className={`text-xs font-medium mr-1 ${
+            className={`text-[0.7rem] font-semibold uppercase tracking-wider shrink-0 ${
               isFooter ? 'text-sidebar-foreground/60' : 'text-muted-foreground'
             }`}
           >
-            Interests:
+            Interests
           </span>
-          <button
-            type="button"
-            onClick={() => setSelectedTopic('all')}
-            className={`h-6.5 rounded-md px-2.5 text-xs font-medium transition-colors cursor-pointer border flex items-center justify-center ${
-              selectedTopic === 'all'
-                ? isFooter
-                  ? 'border-sidebar-primary bg-sidebar-primary/25 text-sidebar-primary'
-                  : 'border-primary bg-primary/10 text-primary'
-                : isFooter
-                ? 'border-sidebar-border/70 text-sidebar-foreground/70 hover:text-sidebar-foreground bg-sidebar/50 hover:bg-sidebar'
-                : 'border-border text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            All Journeys
-          </button>
-          <button
-            type="button"
-            onClick={() => setSelectedTopic('multiday')}
-            className={`h-6.5 rounded-md px-2.5 text-xs font-medium transition-colors cursor-pointer border flex items-center justify-center ${
-              selectedTopic === 'multiday'
-                ? isFooter
-                  ? 'border-sidebar-primary bg-sidebar-primary/25 text-sidebar-primary'
-                  : 'border-primary bg-primary/10 text-primary'
-                : isFooter
-                ? 'border-sidebar-border/70 text-sidebar-foreground/70 hover:text-sidebar-foreground bg-sidebar/50 hover:bg-sidebar'
-                : 'border-border text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            Small Group Expeditions
-          </button>
-          <button
-            type="button"
-            onClick={() => setSelectedTopic('cultural')}
-            className={`h-6.5 rounded-md px-2.5 text-xs font-medium transition-colors cursor-pointer border flex items-center justify-center ${
-              selectedTopic === 'cultural'
-                ? isFooter
-                  ? 'border-sidebar-primary bg-sidebar-primary/25 text-sidebar-primary'
-                  : 'border-primary bg-primary/10 text-primary'
-                : isFooter
-                ? 'border-sidebar-border/70 text-sidebar-foreground/70 hover:text-sidebar-foreground bg-sidebar/50 hover:bg-sidebar'
-                : 'border-border text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            Cultural Heritage
-          </button>
-          <button
-            type="button"
-            onClick={() => setSelectedTopic('nature')}
-            className={`h-6.5 rounded-md px-2.5 text-xs font-medium transition-colors cursor-pointer border flex items-center justify-center ${
-              selectedTopic === 'nature'
-                ? isFooter
-                  ? 'border-sidebar-primary bg-sidebar-primary/25 text-sidebar-primary'
-                  : 'border-primary bg-primary/10 text-primary'
-                : isFooter
-                ? 'border-sidebar-border/70 text-sidebar-foreground/70 hover:text-sidebar-foreground bg-sidebar/50 hover:bg-sidebar'
-                : 'border-border text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            Active & Nature
-          </button>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 flex-1">
+            {(
+              [
+                { id: 'all', label: 'All Journeys' },
+                { id: 'multiday', label: 'Small Groups' },
+                { id: 'cultural', label: 'Cultural' },
+                { id: 'nature', label: 'Active & Nature' },
+              ] as const
+            ).map((item) => {
+              const isSelected = selectedTopic === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setSelectedTopic(item.id)}
+                  className={`h-8 rounded-md px-2.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer border flex items-center justify-center ${
+                    isSelected
+                      ? isFooter
+                        ? 'border-sidebar-primary bg-sidebar-primary/20 text-sidebar-primary font-semibold'
+                        : 'border-primary bg-primary/10 text-primary font-semibold'
+                      : isFooter
+                      ? 'border-white/14 bg-white/[0.03] text-sidebar-foreground/75 hover:text-sidebar-foreground hover:border-white/25 hover:bg-white/[0.07]'
+                      : 'border-border text-muted-foreground hover:text-foreground hover:bg-muted/60'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Privacy Note & Guarantee */}
         <div
           className={`flex items-center gap-1.5 text-xs ${
-            isFooter ? 'text-sidebar-foreground/55' : 'text-muted-foreground/80'
+            isFooter ? 'text-sidebar-foreground/65' : 'text-muted-foreground/80'
           }`}
         >
-          <ShieldCheck className="size-3.5 text-primary shrink-0" />
+          <ShieldCheck
+            className={`size-3.5 shrink-0 ${
+              isFooter ? 'text-sidebar-primary/85' : 'text-primary'
+            }`}
+          />
           <span>Strict privacy. No third-party sharing. One-click unsubscribe at any time.</span>
         </div>
       </form>

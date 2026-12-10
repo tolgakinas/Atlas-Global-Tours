@@ -124,11 +124,21 @@ export const TravelerLoginPage: React.FC<TravelerLoginPageProps> = ({ onNavigate
       >
         {/* Header */}
         <div className="text-center mb-6">
-          <img
-            src="/atlas-logo.png"
-            alt="Atlas Global Tours"
-            className="h-8 w-auto mx-auto mb-3"
-          />
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/');
+            }}
+            className="inline-block mb-3 cursor-pointer hover:opacity-90 transition-opacity"
+            aria-label="Atlas Global Tours Home"
+          >
+            <img
+              src="/atlas-logo.png"
+              alt="Atlas Global Tours"
+              className="h-[37px] w-auto mx-auto"
+            />
+          </a>
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-foreground">
             Traveler Journey Portal
           </h1>

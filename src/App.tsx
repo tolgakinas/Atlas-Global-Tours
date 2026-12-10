@@ -376,8 +376,8 @@ export default function App() {
     if (path !== currentPath) {
       window.history.pushState({}, '', path);
       setCurrentPath(path);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSelectTour = (slug: string) => {

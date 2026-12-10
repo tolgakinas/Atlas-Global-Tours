@@ -202,119 +202,118 @@ export const ToursPage: React.FC<ToursPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen py-10 lg:py-14">
-      <div className="container-page">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="max-w-2xl">
-            <span className="eyebrow text-primary">Destinations & Places by Continent</span>
-            <h1 className="mt-2 text-4xl font-display font-bold sm:text-5xl text-foreground">
-              Small group journeys by country
-            </h1>
-            <p className="mt-3 text-muted-foreground text-sm sm:text-base leading-relaxed">
-              Curated small group journeys categorized regarding continents and their respective countries. Cross-border expeditions and multi-country itineraries are featured under every country visited.
-            </p>
-          </div>
+    <div className="min-h-screen bg-background">
+      {/* Collette-Style Architectural Navy Page Banner */}
+      <section className="bg-ink text-white border-b border-white/10">
+        <div className="container-page py-12 lg:py-16">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <span className="eyebrow text-sand">Small Group Explorations</span>
+              <h1 className="mt-2.5 text-4xl font-display font-bold sm:text-5xl text-white leading-tight">
+                Guided multi-day tours worldwide
+              </h1>
+              <p className="mt-3 text-white/80 text-sm sm:text-base leading-relaxed">
+                Explore curated small-group journeys organized by continent and country. Multi-country routes appear under every destination visited.
+              </p>
+            </div>
 
-          {/* View Mode Switch */}
-          <div className="flex items-center gap-1.5 rounded-lg border border-border bg-card p-1 self-start md:self-auto shrink-0 shadow-xs">
-            <button
-              onClick={() => setViewMode('grouped')}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors ${
-                viewMode === 'grouped'
-                  ? 'bg-primary text-primary-foreground shadow-xs'
-                  : 'text-muted-foreground hover:text-foreground hover:bg-muted'
-              }`}
-              title="View trips organized regarding continents & countries"
-            >
-              <Layers className="size-3.5" />
-              By Continent & Country
-            </button>
-            <button
-              onClick={() => setViewMode('grid')}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors ${
-                viewMode === 'grid'
-                  ? 'bg-primary text-primary-foreground shadow-xs'
-                  : 'text-muted-foreground hover:text-foreground hover:bg-muted'
-              }`}
-              title="View all trips in a standard catalog grid"
-            >
-              <LayoutGrid className="size-3.5" />
-              All Trips Grid
-            </button>
-            {comparedSlugs.length > 0 && (
+            {/* View Mode Switch */}
+            <div className="flex items-center gap-1 rounded-lg border border-white/15 bg-white/10 p-1 self-start md:self-auto shrink-0 backdrop-blur-xs">
               <button
                 type="button"
-                onClick={openComparisonModal}
-                className="inline-flex items-center gap-1.5 rounded-md bg-primary/10 hover:bg-primary/20 text-primary border border-primary/30 px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors"
-                title="Open side-by-side comparison"
+                onClick={() => setViewMode('grouped')}
+                className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap ${
+                  viewMode === 'grouped'
+                    ? 'bg-white text-ink shadow-xs'
+                    : 'text-white/80 hover:text-white hover:bg-white/10'
+                }`}
+                title="View trips organized by continents and countries"
               >
-                <SlidersHorizontal className="size-3.5" />
-                <span>Compare ({comparedSlugs.length})</span>
+                <Layers className="size-3.5" />
+                <span>By Country</span>
               </button>
-            )}
+              <button
+                type="button"
+                onClick={() => setViewMode('grid')}
+                className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap ${
+                  viewMode === 'grid'
+                    ? 'bg-white text-ink shadow-xs'
+                    : 'text-white/80 hover:text-white hover:bg-white/10'
+                }`}
+                title="View all trips in a standard catalog grid"
+              >
+                <LayoutGrid className="size-3.5" />
+                <span>All Tours Grid</span>
+              </button>
+              {comparedSlugs.length > 0 && (
+                <button
+                  type="button"
+                  onClick={openComparisonModal}
+                  className="inline-flex items-center gap-1.5 rounded-md bg-sand text-ink hover:bg-sand/90 px-3 py-2 text-xs font-bold cursor-pointer transition-colors whitespace-nowrap"
+                  title="Open side-by-side comparison"
+                >
+                  <SlidersHorizontal className="size-3.5" />
+                  <span>Compare ({comparedSlugs.length})</span>
+                </button>
+              )}
+            </div>
           </div>
         </div>
+      </section>
 
+      <div className="container-page py-8 lg:py-10">
         {/* 1. Continents Navigation Tabs */}
-        <div className="mt-8 border-b border-border pb-4">
-          <div className="flex items-center justify-between mb-2.5">
-            <span className="text-xs uppercase tracking-wider font-semibold text-muted-foreground flex items-center gap-1.5">
-              <Globe className="size-3.5 text-primary" /> Filter by Continent:
-            </span>
-            <span className="text-xs text-muted-foreground">
-              Showing {filteredTours.length} trip{filteredTours.length !== 1 ? 's' : ''}
-            </span>
-          </div>
+        <div className="border-b border-border pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {continents.map((cont) => {
+                const count =
+                  cont === 'All' ? multiDayTours.length : continentCounts[cont] || 0;
+                const isSelected = selectedContinent === cont;
 
-          <div className="flex flex-wrap items-center gap-2">
-            {continents.map((cont) => {
-              const count =
-                cont === 'All' ? multiDayTours.length : continentCounts[cont] || 0;
-              const isSelected = selectedContinent === cont;
-
-              return (
-                <button
-                  key={cont}
-                  onClick={() => {
-                    setSelectedContinent(cont);
-                    setSelectedCountry('All'); // Reset country when changing continent
-                  }}
-                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap cursor-pointer transition-all ${
-                    isSelected
-                      ? 'bg-primary text-primary-foreground shadow-sm'
-                      : 'border border-border bg-card hover:bg-muted text-muted-foreground hover:text-foreground'
-                  }`}
-                >
-                  <Globe className="size-3.5" />
-                  <span>{cont === 'All' ? 'All Continents' : cont}</span>
-                  <span
-                    className={`rounded-full px-1.5 py-0.2 text-[0.65rem] ${
+                return (
+                  <button
+                    key={cont}
+                    type="button"
+                    onClick={() => {
+                      setSelectedContinent(cont);
+                      setSelectedCountry('All');
+                    }}
+                    className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors ${
                       isSelected
-                        ? 'bg-primary-foreground/20 text-primary-foreground'
-                        : 'bg-muted text-muted-foreground'
+                        ? 'bg-primary text-primary-foreground shadow-xs'
+                        : 'border border-border bg-white hover:bg-paper text-foreground'
                     }`}
                   >
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
+                    <Globe className="size-3.5" />
+                    <span>{cont === 'All' ? 'All Regions' : cont}</span>
+                    <span className={`tabular-nums text-[0.7rem] ${isSelected ? 'text-white/80' : 'text-muted-foreground'}`}>
+                      ({count})
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <span className="text-xs font-semibold text-muted-foreground tabular-nums">
+              Showing <strong className="text-ink">{filteredTours.length}</strong> guided tour{filteredTours.length !== 1 ? 's' : ''}
+            </span>
           </div>
         </div>
 
         {/* 2. Countries Selector under selected continent */}
-        <div className="mt-4 flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-          <span className="text-[0.7rem] uppercase font-bold text-muted-foreground shrink-0 flex items-center gap-1 mr-1">
-            <MapPin className="size-3 text-primary" /> Country:
+        <div className="mt-4 flex items-center gap-1.5 overflow-x-auto pb-2 scrollbar-none">
+          <span className="text-[0.7rem] uppercase font-bold tracking-wider text-muted-foreground shrink-0 flex items-center gap-1 mr-1.5">
+            <MapPin className="size-3.5 text-primary" /> Country:
           </span>
 
           <button
+            type="button"
             onClick={() => setSelectedCountry('All')}
-            className={`rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap cursor-pointer transition-all ${
+            className={`rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors ${
               selectedCountry === 'All'
-                ? 'bg-ink text-background shadow-xs'
-                : 'border border-border bg-card hover:bg-muted text-muted-foreground hover:text-foreground'
+                ? 'bg-ink text-white'
+                : 'border border-border bg-white hover:bg-paper text-muted-foreground hover:text-ink'
             }`}
           >
             All {selectedContinent !== 'All' ? selectedContinent : ''} Countries
@@ -330,23 +329,24 @@ export const ToursPage: React.FC<ToursPageProps> = ({
             return (
               <button
                 key={country.id}
+                type="button"
                 onClick={() => setSelectedCountry(country.name)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap cursor-pointer transition-all ${
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors ${
                   isSelected
-                    ? 'bg-ink text-background shadow-xs'
-                    : 'border border-border bg-card hover:bg-muted text-muted-foreground hover:text-foreground'
+                    ? 'bg-ink text-white'
+                    : 'border border-border bg-white hover:bg-paper text-muted-foreground hover:text-ink'
                 }`}
               >
                 <span>{country.flag}</span>
                 <span>{country.name}</span>
-                <span className="text-[0.65rem] opacity-75">({count})</span>
+                <span className="text-[0.68rem] opacity-75 tabular-nums">({count})</span>
               </button>
             );
           })}
         </div>
 
         {/* Filter Controls Bar */}
-        <div className="mt-6 rounded-xl border border-border bg-card p-4 sm:p-5 shadow-sm space-y-4">
+        <div className="mt-5 rounded-xl border border-border bg-paper/70 p-4 sm:p-5 space-y-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             {/* Search Input */}
             <div className="relative flex-1 max-w-md">

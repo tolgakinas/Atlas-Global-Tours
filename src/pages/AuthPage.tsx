@@ -33,11 +33,21 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onNavigate }) => {
     <div className="min-h-screen py-16 flex items-center justify-center bg-paper/40 px-4">
       <div className="w-full max-w-md rounded-2xl border border-border bg-card p-8 shadow-xl">
         <div className="text-center mb-6">
-          <img
-            src="/atlas-logo.png"
-            alt="Atlas Global Tours"
-            className="h-8 w-auto mx-auto mb-3"
-          />
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/');
+            }}
+            className="inline-block mb-3 cursor-pointer hover:opacity-90 transition-opacity"
+            aria-label="Atlas Global Tours Home"
+          >
+            <img
+              src="/atlas-logo.png"
+              alt="Atlas Global Tours"
+              className="h-[37px] w-auto mx-auto"
+            />
+          </a>
           <h1 className="font-display text-2xl font-bold text-foreground">
             {isSignUp ? 'Create your traveller account' : 'Traveller portal login'}
           </h1>

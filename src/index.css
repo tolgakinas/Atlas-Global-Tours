@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
-  --font-sans: "Karla", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-paper: var(--paper);
@@ -15,10 +15,14 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+  --color-cta: var(--cta);
+  --color-cta-foreground: var(--cta-foreground);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
   --color-success-soft: var(--success-soft);
   --color-success-border: var(--success-border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
@@ -37,51 +41,69 @@
 
 :root {
   --radius: 0.5rem;
-  --background: #fbf9f5;
-  --foreground: #22272e;
-  --paper: #f4efe6;
-  --ink: #192028;
+  /* 60% Crisp White & Cool Alabaster Canvas (Collette Guided Travel Aesthetic) */
+  --background: #ffffff;
+  --foreground: #10243d;
+  --paper: #f4f7fb;
+  --ink: #0b2545;
   --card: #ffffff;
-  --card-foreground: #22272e;
+  --card-foreground: #10243d;
   --popover: #ffffff;
-  --popover-foreground: #22272e;
-  --primary: #1e6b52;
-  --primary-foreground: #fbf9f5;
-  --secondary: #edf3f0;
-  --secondary-foreground: #1e6b52;
-  --success: #1e6b52;
-  --success-foreground: #fbf9f5;
-  --success-soft: #eef7f3;
-  --success-border: #b8e0d0;
-  --muted: #eeeae0;
-  --muted-foreground: #67717e;
-  --accent: #cf9b52;
-  --accent-foreground: #192028;
-  --sand: #d8a664;
-  --sand-foreground: #192028;
-  --border: #e4ddcf;
-  --input: #ded6c6;
-  --ring: #1e6b52;
-  --sidebar: #1e252e;
-  --sidebar-foreground: #f4efe6;
-  --sidebar-primary: #d8a664;
-  --sidebar-primary-foreground: #192028;
-  --sidebar-border: rgba(255, 255, 255, 0.12);
+  --popover-foreground: #10243d;
+
+  /* 10% Focused Accents: Collette Ocean Blue + Warm Coral-Crimson CTA + Sunlit Gold */
+  --primary: #005596;
+  --primary-foreground: #ffffff;
+  --secondary: #eaf2fa;
+  --secondary-foreground: #00447a;
+  --cta: #c83e2b;
+  --cta-foreground: #ffffff;
+
+  /* Semantic Status Tokens */
+  --success: #0f7657;
+  --success-foreground: #ffffff;
+  --success-soft: #ecfaf4;
+  --success-border: #a7e0cb;
+  --destructive: #c42b2b;
+  --destructive-foreground: #ffffff;
+
+  /* 30% Cool-Slate Structural Surfaces & Hairline Borders */
+  --muted: #eef3f8;
+  --muted-foreground: #506176;
+  --accent: #e8a838;
+  --accent-foreground: #0b2545;
+  --sand: #f0b43c;
+  --sand-foreground: #0b2545;
+  --border: #dde5ef;
+  --input: #cbd7e6;
+  --ring: #005596;
+
+  /* Deep Maritime Navy Footer & Dark Surfaces */
+  --sidebar: #0b2545;
+  --sidebar-foreground: #f4f7fb;
+  --sidebar-primary: #f0b43c;
+  --sidebar-primary-foreground: #0b2545;
+  --sidebar-border: rgba(255, 255, 255, 0.14);
 }
 
 body {
   font-family: var(--font-sans);
   background-color: var(--background);
   color: var(--foreground);
+  text-rendering: optimizeLegibility;
 }
 
 h1, h2, h3, .font-display {
   font-family: var(--font-display);
 }
 
+h1, h2 {
+  text-wrap: balance;
+}
+
 .container-page {
   width: 100%;
-  max-width: 80rem;
+  max-width: 82rem;
   margin-inline: auto;
   padding-inline: 1.25rem;
 }
@@ -99,10 +121,11 @@ h1, h2, h3, .font-display {
 }
 
 .eyebrow {
-  letter-spacing: 0.22em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  font-size: 0.6875rem;
+  font-size: 0.72rem;
   font-weight: 700;
+  font-family: var(--font-sans);
 }
 
 .image-fade {
@@ -111,10 +134,20 @@ h1, h2, h3, .font-display {
 
 .image-fade::after {
   content: "";
-  background: linear-gradient(to top, var(--ink), transparent 55%);
+  background: linear-gradient(to top, rgba(11, 37, 69, 0.88), rgba(11, 37, 69, 0.28) 48%, transparent 72%);
   position: absolute;
   inset: 0;
   pointer-events: none;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Leaflet Custom Route Map Styling & Tailwind v4 img reset overrides */
@@ -123,7 +156,7 @@ h1, h2, h3, .font-display {
   width: 100% !important;
   height: 100% !important;
   z-index: 10 !important;
-  background-color: #f1ede4 !important;
+  background-color: #edf3f8 !important;
 }
 
 /* Crucial: Tailwind v4 reset applies max-width: 100% and height: auto to img, which breaks Leaflet tiles! */
@@ -181,11 +214,11 @@ h1, h2, h3, .font-display {
 
 .leaflet-popup-content-wrapper {
   border-radius: 0.75rem !important;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 12px 28px -6px rgba(11, 37, 69, 0.18), 0 4px 12px -4px rgba(11, 37, 69, 0.08) !important;
   padding: 0.35rem !important;
   border: 1px solid var(--border) !important;
   background-color: #ffffff !important;
-  color: #192028 !important;
+  color: #10243d !important;
 }
 
 .leaflet-popup-tip {
@@ -197,4 +230,3 @@ h1, h2, h3, .font-display {
   background: transparent !important;
   border: none !important;
 }
-

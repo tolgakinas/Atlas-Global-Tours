@@ -71,29 +71,34 @@ export const DayToursPage: React.FC<DayToursPageProps> = ({ onSelectTour }) => {
   }, [dayTours, search, durationFilter, selectedPlace]);
 
   return (
-    <div className="min-h-screen py-10 lg:py-14">
-      <div className="container-page">
-        {/* Header */}
-        <div className="max-w-2xl">
-          <span className="eyebrow text-primary">Day Walks &amp; Private Shore Excursions</span>
-          <h1 className="mt-2 text-4xl font-display font-bold sm:text-5xl text-foreground">
-            Day tours &amp; shore excursions
-          </h1>
-          <p className="mt-3 text-muted-foreground text-sm sm:text-base leading-relaxed">
-            Curated 2 to 6-hour immersive walking tours and zero-shopping shore excursions led by licensed historian guides across Istanbul, Ephesus (Kuşadası Port), and Cairo.
-          </p>
+    <div className="min-h-screen bg-background">
+      {/* Collette-Style Architectural Navy Page Banner */}
+      <section className="bg-ink text-white border-b border-white/10">
+        <div className="container-page py-12 lg:py-16">
+          <div className="max-w-2xl">
+            <span className="eyebrow text-sand">Guided Day Walks &amp; Shore Excursions</span>
+            <h1 className="mt-2.5 text-4xl font-display font-bold sm:text-5xl text-white leading-tight">
+              Day tours &amp; shore excursions
+            </h1>
+            <p className="mt-3 text-white/80 text-sm sm:text-base leading-relaxed">
+              Curated 2 to 6-hour walking tours and zero-shopping shore excursions led by licensed historian guides across Istanbul, Ephesus (Kuşadası Port), and Cairo.
+            </p>
+          </div>
         </div>
+      </section>
 
-        {/* Place Quick Pills */}
-        <div className="mt-8 flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+      <div className="container-page py-8 lg:py-10">
+        {/* Place Filter Tabs */}
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-2 scrollbar-none">
           {places.map((pl) => (
             <button
               key={pl}
+              type="button"
               onClick={() => setSelectedPlace(pl)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap cursor-pointer transition-all ${
+              className={`rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors ${
                 selectedPlace === pl
-                  ? 'bg-primary text-primary-foreground shadow-sm'
-                  : 'border border-border bg-card hover:bg-muted text-muted-foreground hover:text-foreground'
+                  ? 'bg-primary text-primary-foreground shadow-xs'
+                  : 'border border-border bg-white hover:bg-paper text-muted-foreground hover:text-ink'
               }`}
             >
               {pl === 'All' ? `All Day Tours (${dayTours.length})` : pl}
@@ -102,7 +107,7 @@ export const DayToursPage: React.FC<DayToursPageProps> = ({ onSelectTour }) => {
         </div>
 
         {/* Filter Bar */}
-        <div className="mt-6 rounded-xl border border-border bg-card p-4 sm:p-5 shadow-sm">
+        <div className="mt-5 rounded-xl border border-border bg-paper/70 p-4 sm:p-5">
           <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
             <div className="relative flex-1 max-w-md">
               <Search className="absolute left-3 top-2.5 size-4 text-muted-foreground" />
@@ -111,7 +116,7 @@ export const DayToursPage: React.FC<DayToursPageProps> = ({ onSelectTour }) => {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search day tours (e.g. Topkapi, Ephesus, Cairo, Galata, Sunrise)..."
-                className="w-full rounded-md border border-input bg-background pl-9 pr-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                className="w-full rounded-lg border border-input bg-white pl-9 pr-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
               />
             </div>
 

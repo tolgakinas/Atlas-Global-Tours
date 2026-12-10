@@ -318,22 +318,22 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
   return (
     <footer className="mt-0 border-t border-sidebar-border/40 bg-sidebar text-sidebar-foreground">
-      {/* Top Section: Newsletter & Dispatches Banner with Elements & Buttons on an Even Line */}
-      <div className="border-b border-sidebar-border/40 py-8 bg-sidebar/60">
-        <div className="container-page flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-          <div className="max-w-xl space-y-1">
-            <span className="eyebrow text-sidebar-primary tracking-wider">
-              Travel Dispatches & Private Offers
+      {/* Top Section: Newsletter & Dispatches Banner */}
+      <div className="border-b border-sidebar-border/50 py-10 lg:py-11 bg-white/[0.02]">
+        <div className="container-page grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,540px)] items-center gap-7 lg:gap-12">
+          <div className="space-y-2 max-w-xl">
+            <span className="eyebrow text-sidebar-primary tracking-[0.18em] block">
+              Travel Dispatches &amp; Private Offers
             </span>
-            <h3 className="font-display text-xl text-sidebar-foreground font-semibold">
+            <h3 className="font-display text-2xl sm:text-[1.75rem] leading-tight text-sidebar-foreground font-semibold">
               Join the Atlas Explorer Circle
             </h3>
-            <p className="text-xs text-sidebar-foreground/75 leading-relaxed">
-              Curated small group expeditions, field notes from licensed guides, and priority access to newly released departure dates.
+            <p className="text-sm text-sidebar-foreground/75 leading-relaxed">
+              Curated small-group expeditions, field notes from licensed local guides, and priority access to newly released departure dates.
             </p>
           </div>
 
-          <div className="w-full lg:max-w-md">
+          <div className="w-full min-w-0">
             <NewsletterSignup variant="footer" hideHeader={true} />
           </div>
         </div>
@@ -345,18 +345,22 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           {/* Column 1: Brand Identity, Contact & Social */}
           <div className="space-y-5 sm:col-span-2 lg:col-span-1">
             <div className="space-y-3.5">
-              <button
-                type="button"
-                onClick={() => onNavigate('/')}
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
                 className="cursor-pointer text-left inline-flex items-center transition-opacity duration-150 hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-primary rounded-sm"
                 aria-label="Atlas Global Tours Home"
               >
                 <img
                   src="/atlas-logo.png"
                   alt="Atlas Global Tours"
-                  className="h-7 w-auto brightness-0 invert"
+                  className="h-8 w-auto brightness-0 invert"
                 />
-              </button>
+              </a>
 
               <p className="text-[0.8125rem] text-sidebar-foreground/70 leading-relaxed max-w-sm">
                 Direct boutique tour operator running small-group multi-day expeditions and day journeys led exclusively by licensed local guides across Europe, Asia, Africa, the Mediterranean, and the Americas.
@@ -586,7 +590,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <button
                   type="button"
                   onClick={() => onNavigate('/atlas-cares')}
-                  className="inline-flex items-center text-left text-emerald-300 font-medium hover:text-emerald-200 hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-emerald-200"
+                  className="inline-flex items-center text-left text-sky-300 font-medium hover:text-sky-200 hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sky-200"
                 >
                   Atlas Cares Initiative
                 </button>

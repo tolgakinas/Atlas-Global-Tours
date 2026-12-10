@@ -211,41 +211,33 @@ export const StickyInquiryBar: React.FC<StickyInquiryBarProps> = ({ onSuccess })
   return (
     <div
       ref={barRef}
-      className={`sticky top-[72px] z-40 w-full transition-all duration-300 pointer-events-auto ${
-        isScrolled ? 'opacity-95' : 'opacity-100'
+      className={`hidden md:block sticky top-[72px] z-40 w-full transition-all duration-200 pointer-events-auto ${
+        isScrolled ? 'opacity-98' : 'opacity-100'
       }`}
     >
-      {/* Minimized Pill Bar */}
+      {/* Minimized Strip */}
       {isMinimized ? (
-        <div
-          className={`border-b backdrop-blur-md transition-all duration-300 py-1.5 px-4 ${
-            isScrolled
-              ? 'bg-background/60 hover:bg-background/85 border-border/30 shadow-none'
-              : 'bg-background/75 hover:bg-background/90 border-border/40 shadow-2xs'
-          }`}
-        >
+        <div className="border-b border-border bg-paper/95 backdrop-blur-md transition-colors py-1.5">
           <div className="container-page flex items-center justify-between text-xs">
             <button
               type="button"
               onClick={handleMinimizeToggle}
-              className="inline-flex items-center gap-2 font-medium text-foreground/80 hover:text-primary transition-colors cursor-pointer group"
+              className="inline-flex items-center gap-2 font-medium text-foreground hover:text-primary transition-colors cursor-pointer group"
             >
-              <div className="flex size-5 items-center justify-center rounded-full bg-primary/10 text-primary group-hover:scale-105 transition-transform">
-                <Compass className="size-3" />
-              </div>
-              <span className="font-semibold text-foreground">General Expedition Inquiry:</span>
-              <span className="hidden sm:inline text-muted-foreground truncate max-w-xs md:max-w-md">
-                {destination} · {dates} · {pax}
+              <Compass className="size-3.5 text-primary shrink-0" />
+              <span className="font-semibold text-ink">Custom Journey Desk</span>
+              <span className="text-muted-foreground truncate max-w-xs md:max-w-md">
+                {destination.split('(')[0].trim()} · {dates.split('(')[0].trim()} · {pax.split('(')[0].trim()}
               </span>
-              <span className="text-[0.7rem] text-primary underline underline-offset-2 ml-1">
-                Expand Bar
+              <span className="text-[0.72rem] text-primary font-semibold underline underline-offset-2 ml-1">
+                Expand
               </span>
             </button>
 
             <button
               type="button"
               onClick={handleMinimizeToggle}
-              className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[0.7rem] font-semibold text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[0.72rem] font-semibold text-muted-foreground hover:text-ink hover:bg-muted transition-colors cursor-pointer"
               title="Expand inquiry bar"
             >
               <span>Show</span>
@@ -255,14 +247,8 @@ export const StickyInquiryBar: React.FC<StickyInquiryBarProps> = ({ onSuccess })
         </div>
       ) : (
         /* Full Expanded Sticky Bar */
-        <div
-          className={`border-b backdrop-blur-md transition-all duration-300 ${
-            isScrolled
-              ? 'bg-background/65 hover:bg-background/85 border-border/40 shadow-none'
-              : 'bg-background/75 hover:bg-background/90 border-border/50 shadow-2xs'
-          }`}
-        >
-          <div className="container-page py-1.5 sm:py-2">
+        <div className="border-b border-border bg-paper/95 backdrop-blur-md transition-colors">
+          <div className="container-page py-2">
             {isSuccess ? (
               /* Success State Banner */
               <div className="flex items-center justify-between gap-3 py-1 text-xs">

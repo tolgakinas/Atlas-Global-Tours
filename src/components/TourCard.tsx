@@ -1,5 +1,5 @@
 import React from 'react';
-import { Clock, Users, Gauge, ArrowRight, MapPin, Star, SlidersHorizontal, Check } from 'lucide-react';
+import { ArrowRight, Star, SlidersHorizontal, Check } from 'lucide-react';
 import { Tour } from '../data/toursData';
 import { useCurrency } from '../context/CurrencyContext';
 import { useReviews } from '../context/ReviewsContext';
@@ -21,21 +21,25 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onSelect }) => {
   const ratingStats = getTourRatingStats(tour.slug, tour.title);
   const priceRange = getTourPriceRange(tour);
 
-  const durationLabel = tour.tour_type === 'day'
-    ? (tour.duration_hours ? `${tour.duration_hours}H` : 'Half / full day')
-    : `${tour.days}D / ${tour.nights}N`;
+  const durationLabel =
+    tour.tour_type === 'day'
+      ? tour.duration_hours
+        ? `${tour.duration_hours} Hours`
+        : 'Day Tour'
+      : `${tour.days} Days`;
 
-  const paceLabel = tour.tour_type === 'day'
-    ? 'Half / full day'
-    : `${tour.nights} night${tour.nights > 1 ? 's' : ''}`;
+  const locationLabel =
+    tour.countries && tour.countries.length > 0
+      ? tour.countries.join(' · ')
+      : tour.place || tour.region || tour.continent || 'Guided Journey';
 
   return (
-    <div
+    <article
       onClick={() => onSelect(tour.slug)}
-      className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card ring-1 ring-transparent transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:ring-primary/20 cursor-pointer"
+      className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg cursor-pointer"
     >
-      {/* Tour Image */}
-      <div className="relative aspect-4/3 w-full shrink-0 overflow-hidden bg-muted">
+      {/* Crisp 4:3 Photography with Minimal Clean Overlay */}
+      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-muted">
         <img
           src={tour.hero_image || getTourFallbackImage(tour)}
           alt={tour.title}
@@ -48,33 +52,29 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onSelect }) => {
               target.src = fallback;
             }
           }}
-          className="absolute inset-0 size-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+          className="absolute inset-0 size-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
         />
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink/75 to-transparent pointer-events-none" />
+        <div
+          className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0B2545]/70 to-transparent pointer-events-none"
+          aria-hidden="true"
+        />
 
-        {/* Badge / Category */}
-        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5 z-10">
-          <span className="rounded-full border border-primary/30 bg-background/95 backdrop-blur-sm px-2.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider text-primary shadow-sm">
-            {tour.tour_type === 'day' ? 'Day Tour' : `${tour.days} Days`}
-          </span>
-          {tour.countries && tour.countries[0] && (
-            <span className="rounded-full border border-border bg-ink/75 backdrop-blur-sm px-2 py-0.5 text-[0.65rem] font-semibold text-sand shadow-sm">
-              {tour.countries.join(' · ')}
-            </span>
-          )}
-        </div>
+        {/* Single Clean Duration / Style Tag (Top Left) */}
+        <span className="absolute left-3 top-3 z-10 rounded-md bg-ink/88 backdrop-blur-xs px-2.5 py-1 text-[0.68rem] font-bold uppercase tracking-wider text-white">
+          {durationLabel}
+        </span>
 
-        {/* Compare Button */}
+        {/* Functional Compare Toggle (Top Right) */}
         <button
           type="button"
           onClick={(e) => {
             e.stopPropagation();
             toggleTourComparison(tour.slug);
           }}
-          className={`absolute right-3 top-3 z-10 flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.65rem] font-semibold backdrop-blur-md shadow-xs transition-all cursor-pointer ${
+          className={`absolute right-3 top-3 z-10 inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[0.68rem] font-semibold backdrop-blur-sm transition-colors cursor-pointer ${
             isCompared
-              ? 'border border-primary bg-primary text-primary-foreground shadow-sm scale-102'
-              : 'border border-border/80 bg-background/85 text-foreground/80 hover:bg-background hover:text-primary hover:border-primary/40'
+              ? 'bg-primary text-primary-foreground'
+              : 'bg-white/90 text-ink hover:bg-white hover:text-primary'
           }`}
           title={isCompared ? 'Remove from comparison' : 'Add to side-by-side comparison'}
         >
@@ -92,131 +92,81 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onSelect }) => {
         </button>
       </div>
 
-      {/* Tour Content */}
+      {/* Card Body */}
       <div className="flex flex-1 flex-col p-5">
-        {/* Place / Destination & Rating */}
-        <div className="flex items-center justify-between gap-2 text-xs mb-1.5">
-          {(tour.place || tour.region) ? (
-            <div className="flex items-center gap-1.5 text-primary font-medium min-w-0">
-              <MapPin className="size-3.5 shrink-0" />
-              <span className="truncate">{tour.place || tour.region}</span>
-            </div>
-          ) : (
-            <div />
-          )}
+        {/* Clean Unboxed Kicker: Destination + Verified Rating */}
+        <div className="flex items-center justify-between gap-2 text-xs">
+          <span className="font-bold uppercase tracking-wider text-primary text-[0.7rem] truncate">
+            {locationLabel}
+          </span>
 
-          <div className="flex items-center gap-1 shrink-0 font-bold text-foreground">
-            <Star className="size-3 fill-amber-400 text-amber-400" />
-            <span className="text-xs">{ratingStats.averageRating.toFixed(1)}</span>
-            <span className="text-[0.65rem] text-muted-foreground font-normal">
+          <div className="inline-flex items-center gap-1 shrink-0 font-semibold text-ink tabular-nums">
+            <Star className="size-3.5 fill-sand text-sand" />
+            <span>{ratingStats.averageRating.toFixed(1)}</span>
+            <span className="text-[0.7rem] text-muted-foreground font-normal">
               ({ratingStats.totalReviews})
             </span>
           </div>
         </div>
 
-        <h3 className="font-display text-lg font-bold leading-snug text-foreground transition-colors group-hover:text-primary line-clamp-2">
+        {/* Title */}
+        <h3 className="mt-2 font-display text-lg font-bold leading-snug text-ink transition-colors group-hover:text-primary line-clamp-2">
           {tour.title}
         </h3>
 
+        {/* Summary */}
         {tour.summary && (
-          <p className="mt-2 text-xs text-muted-foreground line-clamp-2 leading-relaxed">
+          <p className="mt-2 text-[0.8125rem] text-muted-foreground line-clamp-2 leading-relaxed">
             {tour.summary}
           </p>
         )}
 
-        {/* 4-Stat Grid */}
-        <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
-          <div className="flex items-center gap-2 rounded-md border border-border/80 bg-background/60 px-2.5 py-2">
-            <Clock className="size-4 shrink-0 text-primary" />
-            <div className="min-w-0">
-              <span className="block text-[0.6rem] uppercase tracking-widest text-muted-foreground">
-                Duration
-              </span>
-              <span className="block truncate text-xs font-semibold text-foreground">
-                {durationLabel}
-              </span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 rounded-md border border-border/80 bg-background/60 px-2.5 py-2">
-            <Users className="size-4 shrink-0 text-primary" />
-            <div className="min-w-0">
-              <span className="block text-[0.6rem] uppercase tracking-widest text-muted-foreground">
-                Group
-              </span>
-              <span className="block truncate text-xs font-semibold text-foreground">
-                Max {tour.max_pax || 12} pax
-              </span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 rounded-md border border-border/80 bg-background/60 px-2.5 py-2">
-            <Gauge className="size-4 shrink-0 text-primary" />
-            <div className="min-w-0">
-              <span className="block text-[0.6rem] uppercase tracking-widest text-muted-foreground">
-                Difficulty
-              </span>
-              <span className="block truncate text-xs font-semibold capitalize text-foreground">
-                {tour.difficulty || 'Moderate'}
-              </span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 rounded-md border border-border/80 bg-background/60 px-2.5 py-2">
-            <Clock className="size-4 shrink-0 text-primary" />
-            <div className="min-w-0">
-              <span className="block text-[0.6rem] uppercase tracking-widest text-muted-foreground">
-                Pace
-              </span>
-              <span className="block truncate text-xs font-semibold text-foreground">
-                {paceLabel}
-              </span>
-            </div>
-          </div>
+        {/* Clean Unboxed Key Facts Strip (Zero Nested Boxes / Zero Pill Spam) */}
+        <div className="mt-4 pt-3 border-t border-border/70 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-muted-foreground tabular-nums">
+          <span className="font-semibold text-ink">
+            Max {tour.max_pax || 10} guests
+          </span>
+          <span aria-hidden="true" className="text-border">·</span>
+          <span className="capitalize">{tour.difficulty || 'Moderate'} pace</span>
+          {tour.themes && tour.themes.length > 0 && (
+            <>
+              <span aria-hidden="true" className="text-border">·</span>
+              <span className="truncate">{tour.themes.slice(0, 2).join(', ')}</span>
+            </>
+          )}
         </div>
 
-        {/* Theme Pills */}
-        {tour.themes && tour.themes.length > 0 && (
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {tour.themes.slice(0, 3).map((theme) => (
-              <span
-                key={theme}
-                className="rounded-full border border-success-border bg-success-soft px-2 py-0.5 text-[0.65rem] font-medium text-success"
-              >
-                {theme}
-              </span>
-            ))}
-          </div>
-        )}
-
-        {/* Bottom Pricing & CTA */}
-        <div className="mt-auto flex items-end justify-between border-t border-border pt-4">
+        {/* Bottom Pricing & View Itinerary Action */}
+        <div className="mt-auto pt-4 flex items-end justify-between gap-3 border-t border-border">
           <div>
-            <span className="block text-[0.6rem] uppercase tracking-widest text-muted-foreground">
-              {tour.tour_type === 'day' ? 'Adult Fare from' : 'Starting from'}
+            <span className="block text-[0.68rem] font-medium text-muted-foreground">
+              {tour.tour_type === 'day' ? 'Adult fare from' : 'Land only from'}
             </span>
-            <span className="font-display text-lg font-bold text-primary">
-              {formatPrice(priceRange.minPriceCents, tour.currency)}
-              <span className="ml-1 text-xs font-normal text-muted-foreground">
-                {tour.tour_type === 'day' ? '/ adult' : 'per person'}
+            <div className="flex items-baseline gap-1 mt-0.5">
+              <span className="font-display text-xl font-bold text-ink tabular-nums">
+                {formatPrice(priceRange.minPriceCents, tour.currency)}
               </span>
-            </span>
+              <span className="text-xs text-muted-foreground">
+                {tour.tour_type === 'day' ? '/ adult' : '/ person'}
+              </span>
+            </div>
             {priceRange.hasSeasonalVariation ? (
-              <span className="block text-[0.62rem] font-medium text-amber-700 dark:text-amber-400">
-                Seasonal rates · up to {formatPrice(priceRange.maxPriceCents, tour.currency)}
+              <span className="block text-[0.68rem] font-medium text-muted-foreground tabular-nums">
+                Seasonal up to {formatPrice(priceRange.maxPriceCents, tour.currency)}
               </span>
             ) : tour.tour_type === 'day' ? (
-              <span className="block text-[0.62rem] font-medium text-emerald-600 dark:text-emerald-400">
-                Group discount up to 12
+              <span className="block text-[0.68rem] font-semibold text-success">
+                Group savings available
               </span>
             ) : null}
           </div>
 
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary transition-all group-hover:bg-primary group-hover:text-primary-foreground">
-            View <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+          <span className="inline-flex items-center gap-1.5 rounded-lg bg-secondary px-3.5 py-2 text-xs font-bold text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground whitespace-nowrap shrink-0">
+            <span>View Tour</span>
+            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
           </span>
         </div>
       </div>
-    </div>
+    </article>
   );
 };

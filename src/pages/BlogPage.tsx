@@ -131,58 +131,62 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onSelectPost }) => {
   const hasMore = visibleCount < gridSource.length;
 
   return (
-    <div className="min-h-screen py-12 lg:py-16">
-      <div className="container-page">
-        {/* Header */}
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="eyebrow text-primary">Travel Journal</p>
-            <h1 className="mt-2 text-4xl font-display font-bold sm:text-5xl text-foreground">
-              Notes from the road & global dispatches
-            </h1>
-            <p className="mt-3 text-muted-foreground text-sm sm:text-base leading-relaxed">
-              Route ideas, seasonal timing, visas, local gastronomy, and practical travel guides curated by our field specialists worldwide.
-            </p>
-          </div>
+    <div className="min-h-screen bg-background">
+      {/* Collette-Style Architectural Navy Page Banner */}
+      <section className="bg-ink text-white border-b border-white/10">
+        <div className="container-page py-12 lg:py-16">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <p className="eyebrow text-sand">Travel Journal</p>
+              <h1 className="mt-2.5 text-4xl font-display font-bold sm:text-5xl text-white leading-tight">
+                Notes from the road &amp; global dispatches
+              </h1>
+              <p className="mt-3 text-white/80 text-sm sm:text-base leading-relaxed">
+                Route ideas, seasonal timing, visas, local gastronomy, and practical travel guides curated by our field specialists worldwide.
+              </p>
+            </div>
 
-          {/* Live Search + Admin New Article */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
-            {isAdmin && (
-              <button
-                type="button"
-                onClick={() => setEditorState({ open: true, mode: 'create', postIdOrSlug: null })}
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-primary px-4 py-2.5 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer shadow-xs whitespace-nowrap shrink-0"
-              >
-                <Plus className="size-3.5" />
-                <span>Write Article</span>
-              </button>
-            )}
-            <div className="relative w-full lg:w-80">
-              <Search className="size-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={`Search ${posts.length} articles...`}
-                aria-label="Search journal articles"
-                className="w-full rounded-lg border border-input bg-card pl-10 pr-9 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
-              />
-              {searchQuery && (
+            {/* Live Search + Admin New Article */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
+              {isAdmin && (
                 <button
                   type="button"
-                  onClick={() => setSearchQuery('')}
-                  aria-label="Clear search"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground cursor-pointer"
+                  onClick={() => setEditorState({ open: true, mode: 'create', postIdOrSlug: null })}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-cta px-4 py-2.5 text-xs font-bold text-cta-foreground hover:bg-cta/90 transition-colors cursor-pointer shadow-xs whitespace-nowrap shrink-0"
                 >
-                  <X className="size-3.5" />
+                  <Plus className="size-3.5" />
+                  <span>Write Article</span>
                 </button>
               )}
+              <div className="relative w-full lg:w-80">
+                <Search className="size-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={`Search ${posts.length} articles...`}
+                  aria-label="Search journal articles"
+                  className="w-full rounded-lg border border-white/20 bg-white pl-10 pr-9 py-2.5 text-sm text-ink placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-sand"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Clear search"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-ink cursor-pointer"
+                  >
+                    <X className="size-3.5" />
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         </div>
+      </section>
 
+      <div className="container-page py-8 lg:py-12">
         {/* Topic Filters */}
-        <div className="mt-8 flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {topTags.map((tag) => {
             const count = tag === 'all' ? posts.length : tagCounts[tag];
             return (

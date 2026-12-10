@@ -457,33 +457,33 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
               {tour.title}
             </h1>
 
-            {/* Rating & Review Jump Link & Actions */}
-            <div className="mt-3 flex flex-wrap items-center gap-3">
+            {/* Rating, Recommendation & Route Map Row */}
+            <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs">
               <button
                 type="button"
                 onClick={() => {
                   const el = document.getElementById('reviews-section');
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="group inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold text-foreground hover:border-primary/40 hover:bg-primary/5 transition-colors cursor-pointer shadow-2xs"
+                className="group inline-flex items-center gap-1.5 font-semibold text-ink hover:text-primary transition-colors cursor-pointer"
               >
                 <StarRating rating={ratingStats.averageRating} size="xs" />
-                <span className="font-bold text-foreground group-hover:text-primary">
+                <span className="font-bold tabular-nums">
                   {ratingStats.averageRating.toFixed(1)}
                 </span>
-                <span className="text-muted-foreground text-[0.7rem]">
+                <span className="text-muted-foreground font-normal tabular-nums underline decoration-dotted">
                   ({ratingStats.totalReviews} {ratingStats.totalReviews === 1 ? 'review' : 'reviews'})
                 </span>
               </button>
 
-              <span className="text-xs text-muted-foreground hidden sm:inline">·</span>
+              <span className="text-border hidden sm:inline" aria-hidden="true">·</span>
 
-              <span className="inline-flex items-center gap-1 text-xs font-medium text-success">
+              <span className="inline-flex items-center gap-1 font-medium text-success">
                 <Check className="size-3.5" />
-                <span>{ratingStats.percentRecommended}% of travelers recommend</span>
+                <span className="tabular-nums">{ratingStats.percentRecommended}% recommend</span>
               </span>
 
-              <span className="text-xs text-muted-foreground hidden sm:inline">·</span>
+              <span className="text-border hidden sm:inline" aria-hidden="true">·</span>
 
               <button
                 type="button"
@@ -491,21 +491,10 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                   const el = document.getElementById('tour-route-map');
                   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }}
-                className="inline-flex items-center gap-1.5 rounded-full border border-primary bg-primary/10 px-3 py-1 text-xs font-bold text-primary hover:bg-primary hover:text-primary-foreground transition-all cursor-pointer shadow-2xs group"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-primary/30 bg-secondary px-3 py-1 text-xs font-bold text-primary hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer"
               >
-                <Compass className="size-3.5 group-hover:rotate-45 transition-transform" />
+                <Compass className="size-3.5" />
                 <span>View Route Map</span>
-                <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setShareModalOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold text-foreground hover:border-primary/50 hover:bg-primary/5 hover:text-primary transition-all cursor-pointer shadow-2xs group"
-                title="Share journey & preview social cards"
-              >
-                <Share2 className="size-3 text-primary group-hover:rotate-12 transition-transform" />
-                <span>Share Tour</span>
               </button>
             </div>
 
@@ -897,8 +886,9 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                     <span className="text-xs font-normal text-muted-foreground ml-1">/ person</span>
                   </div>
                 </div>
-                <span className="rounded-full bg-success-soft text-success text-[0.65rem] font-bold px-2.5 py-1 uppercase tracking-wider border border-success-border">
-                  Instant Confirmation
+                <span className="text-xs font-semibold text-success inline-flex items-center gap-1">
+                  <Check className="size-3.5" />
+                  <span>Instant Confirmation</span>
                 </span>
               </div>
 
@@ -1226,14 +1216,14 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                         activePaymentBreakdown.installmentTerms
                       );
                     }}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-primary py-3 text-sm font-bold text-primary-foreground shadow hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-cta py-3.5 text-sm font-bold text-cta-foreground shadow-sm hover:bg-cta/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
                   >
                     <span>
                       {isSelectedDatePast
                         ? 'Past Date Unavailable'
                         : availableSeats <= 0
                         ? 'Departure Sold Out'
-                        : 'Book this tour'}
+                        : 'Book This Tour'}
                     </span>
                     {availableSeats > 0 && !isSelectedDatePast && <ArrowRight className="size-4" />}
                   </button>

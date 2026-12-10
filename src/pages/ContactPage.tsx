@@ -157,18 +157,23 @@ export const ContactPage: React.FC = () => {
   ];
 
   return (
-    <div className="py-12 sm:py-16 lg:py-20">
-      <div className="container-page space-y-12">
-        {/* Page Header */}
-        <header className="max-w-3xl space-y-3">
-          <p className="eyebrow text-primary">Get in touch</p>
-          <h1 className="text-3xl font-display font-bold sm:text-4xl lg:text-5xl text-foreground text-balance leading-tight">
-            Tell us where you're thinking of going.
-          </h1>
-          <p className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-2xl">
-            Whether it's a set departure, a private group, or a route you've been sketching for years, we'll come back with honest advice — not a sales pitch.
-          </p>
-        </header>
+    <div className="min-h-screen bg-background">
+      {/* Collette-Style Architectural Navy Page Banner */}
+      <section className="bg-ink text-white border-b border-white/10">
+        <div className="container-page py-12 lg:py-16">
+          <header className="max-w-3xl space-y-3">
+            <p className="eyebrow text-sand">Get in Touch</p>
+            <h1 className="text-3xl font-display font-bold sm:text-4xl lg:text-5xl text-white leading-tight">
+              Tell us where you're thinking of going.
+            </h1>
+            <p className="text-white/80 text-sm sm:text-base leading-relaxed max-w-2xl">
+              Whether it's a set departure, a private group, or a route you've been sketching for years, our specialists will respond personally with honest guidance.
+            </p>
+          </header>
+        </div>
+      </section>
+
+      <div className="container-page py-12 sm:py-14 space-y-12">
 
         {/* Primary Balanced 2-Column Split: Inquiry Form & Direct Contact */}
         <section className="grid gap-8 lg:grid-cols-[1fr_400px] lg:items-stretch">

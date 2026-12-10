@@ -1,9 +1,23 @@
 import React, { useState, useMemo } from 'react';
-import { ArrowRight, ShieldCheck, MapPin, Users, HeartHandshake, Compass, Globe, Sparkles, Mail } from 'lucide-react';
+import {
+  ArrowRight,
+  Search,
+  MapPin,
+  Users,
+  Compass,
+  ShieldCheck,
+  HeartHandshake,
+  ChevronDown,
+  Star,
+} from 'lucide-react';
 import { HeroVideo } from '../components/HeroVideo';
 import { TourCard } from '../components/TourCard';
 import { NewsletterModal } from '../components/NewsletterModal';
-import { DestinationRegion, DESTINATION_COUNTRIES, DestinationCountry, tourMatchesCountry } from '../data/toursData';
+import {
+  DESTINATION_COUNTRIES,
+  DestinationCountry,
+  tourMatchesCountry,
+} from '../data/toursData';
 import { useTours } from '../context/ToursContext';
 
 interface HomePageProps {
@@ -17,37 +31,92 @@ interface HomePageProps {
 export const HomePage: React.FC<HomePageProps> = ({
   onNavigate,
   onSelectTour,
-  onSelectRegion,
   onSelectContinent,
   onSelectCountry,
 }) => {
-  const { tours, destinationRegions, siteContent } = useTours();
+  const { tours, siteContent, setSearchQuery, setSelectedActivityFilter } = useTours();
   const [selectedContinent, setSelectedContinent] = useState<string>('All');
   const [isNewsletterModalOpen, setIsNewsletterModalOpen] = useState<boolean | undefined>(undefined);
 
-  const multiDayTours = tours.filter((t) => t.tour_type === 'multi_day' && t.is_published);
-  const dayTours = tours.filter((t) => t.tour_type === 'day' && t.is_published);
+  // Hero "Find Your Tour" search controls
+  const [heroQuery, setHeroQuery] = useState('');
+  const [heroRegion, setHeroRegion] = useState('All');
+  const [heroStyle, setHeroStyle] = useState<'multi_day' | 'day'>('multi_day');
 
-  const valueProps = [
+  const multiDayTours = useMemo(
+    () => tours.filter((t) => t.tour_type === 'multi_day' && t.is_published),
+    [tours]
+  );
+  const dayTours = useMemo(
+    () => tours.filter((t) => t.tour_type === 'day' && t.is_published),
+    [tours]
+  );
+
+  const trustPillars = [
     {
-      title: 'Small groups',
-      description: 'Never more than 10 travellers on a departure.',
+      title: 'Small Groups, Max 10',
+      description: 'Intimate departures guaranteed to run from just 2 travelers.',
       icon: Users,
     },
     {
-      title: 'Local guides',
-      description: 'Licensed local guides who live where they lead.',
+      title: 'Licensed Local Guides',
+      description: 'Every itinerary is led by resident historians and cultural specialists.',
       icon: Compass,
     },
     {
-      title: 'Fair pace',
-      description: 'Time for long lunches, tea stops and detours.',
+      title: 'Thoughtful Pacing',
+      description: 'Longer stays, boutique hotels, home-hosted meals, and unhurried days.',
       icon: HeartHandshake,
     },
     {
-      title: 'Direct operator',
-      description: 'We run the trips ourselves — no middlemen.',
+      title: 'Direct Tour Operator',
+      description: 'Operated directly by our own regional teams with zero middlemen.',
       icon: ShieldCheck,
+    },
+  ];
+
+  const travelStyles = [
+    {
+      title: 'Small Group Explorations',
+      kicker: 'Max 10 Travelers',
+      description:
+        'Culturally rich multi-day routes across Europe, Asia, and Africa with immersive local dining and boutique lodging.',
+      image: '/countries/turkiye-europe.jpg',
+      cta: 'Explore Multi-Day',
+      onClick: () => {
+        setSelectedActivityFilter('All');
+        onNavigate('/tours');
+      },
+    },
+    {
+      title: 'Cultural & Heritage Classics',
+      kicker: 'UNESCO & Archaeology',
+      description:
+        'Ancient empires, living traditions, and architectural wonders decoded by licensed local historians.',
+      image: '/countries/egypt.jpg',
+      cta: 'Browse Cultural Routes',
+      onClick: () => {
+        setSelectedActivityFilter('Cultural');
+        onNavigate('/tours');
+      },
+    },
+    {
+      title: 'Guided Day Excursions',
+      kicker: '2 to 6 Hours',
+      description:
+        'Zero-shopping city walks, skip-the-line palace visits, culinary tastings, and shore excursions.',
+      image: '/countries/jordan.jpg',
+      cta: 'View Day Tours',
+      onClick: () => onNavigate('/day-tours'),
+    },
+    {
+      title: 'Private & Custom Journeys',
+      kicker: 'Tailored to Your Dates',
+      description:
+        'Design a private route for your family, friends, or travel club with dedicated guides and handpicked stays.',
+      image: '/countries/turkiye-europe.jpg',
+      cta: 'Plan a Custom Trip',
+      onClick: () => onNavigate('/contact'),
     },
   ];
 
@@ -58,6 +127,20 @@ export const HomePage: React.FC<HomePageProps> = ({
     return DESTINATION_COUNTRIES.filter((c) => c.continent === selectedContinent);
   }, [selectedContinent]);
 
+  const handleHeroSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSearchQuery(heroQuery.trim());
+    if (heroStyle === 'day') {
+      onNavigate('/day-tours');
+      return;
+    }
+    if (heroRegion !== 'All' && onSelectContinent) {
+      onSelectContinent(heroRegion);
+    } else {
+      onNavigate('/tours');
+    }
+  };
+
   const handleCountryClick = (country: DestinationCountry) => {
     if (onSelectCountry) {
       onSelectCountry(country.name, country.continent);
@@ -66,10 +149,6 @@ export const HomePage: React.FC<HomePageProps> = ({
     } else {
       onNavigate('/tours');
     }
-  };
-
-  const handleContinentClick = (cont: string) => {
-    setSelectedContinent(cont);
   };
 
   const handleViewAllContinentTrips = (cont: string) => {
@@ -87,281 +166,411 @@ export const HomePage: React.FC<HomePageProps> = ({
   };
 
   return (
-    <div className="flex flex-col min-h-screen">
-      {/* Hero Section - Full Width Stretched Video Across All Devices */}
-      <section className="relative w-full min-h-[75vh] sm:min-h-[82vh] lg:min-h-[90vh] overflow-hidden bg-ink flex items-end">
+    <div className="flex flex-col min-h-screen bg-background">
+      {/* 1. Immersive Collette-Style Guided Travel Hero + Integrated Search Module */}
+      <section className="relative w-full min-h-[78vh] lg:min-h-[84vh] overflow-hidden bg-ink flex items-end">
         <HeroVideo />
-        <div className="absolute inset-0 z-[1] bg-gradient-to-t from-ink via-ink/40 to-transparent" aria-hidden="true" />
-        
-        <div className="container-page relative z-10 flex min-h-[75vh] flex-col justify-end pb-16 pt-32">
-          <p className="eyebrow text-sand">{siteContent.heroTagline}</p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-display font-bold text-background sm:text-5xl md:text-6xl leading-[1.15]">
-            {siteContent.heroHeadline}
-          </h1>
-          <p className="mt-4 max-w-2xl text-background/85 text-base sm:text-lg leading-relaxed">
-            {siteContent.heroSubtitle}
-          </p>
+        <div
+          className="absolute inset-0 z-[1] bg-gradient-to-t from-[#0B2545]/95 via-[#0B2545]/55 to-[#0B2545]/25"
+          aria-hidden="true"
+        />
 
-          <div className="mt-8 flex flex-wrap gap-3.5">
-            <button
-              onClick={() => onNavigate('/tours')}
-              className="inline-flex items-center justify-center rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-lg hover:bg-primary/90 transition-colors cursor-pointer"
-            >
-              Explore multi-day journeys ({multiDayTours.length})
-            </button>
-            <button
-              onClick={() => onNavigate('/day-tours')}
-              className="inline-flex items-center justify-center rounded-md bg-card/90 backdrop-blur-sm px-6 py-3 text-sm font-semibold text-foreground shadow-md hover:bg-card transition-colors cursor-pointer"
-            >
-              Day tours ({dayTours.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => setIsNewsletterModalOpen(true)}
-              className="inline-flex items-center justify-center gap-1.5 rounded-md bg-sand/20 backdrop-blur-sm px-5 py-3 text-sm font-semibold text-sand hover:bg-sand/30 transition-colors cursor-pointer border border-sand/30"
-            >
-              <Sparkles className="size-4" />
-              <span>Get $150 Welcome Voucher</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* 4 Value Propositions Bar */}
-      <section className="border-b border-border bg-paper">
-        <div className="container-page grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
-          {valueProps.map(({ title, description, icon: Icon }) => (
-            <div key={title} className="flex flex-col">
-              <div className="flex items-center gap-2 mb-1.5 text-primary">
-                <Icon className="size-4 shrink-0" />
-                <h2 className="font-display text-lg font-bold">{title}</h2>
-              </div>
-              <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Destinations & Places by Continent (Categorized According to Countries) */}
-      <section className="container-page py-16 lg:py-20 border-b border-border">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div>
-            <p className="eyebrow text-primary">Destinations & Places by Continent</p>
-            <h2 className="text-3xl sm:text-4xl font-display font-bold mt-1 text-foreground">
-              Explore places categorized by countries
-            </h2>
-            <p className="mt-2 text-sm text-muted-foreground max-w-xl">
-              Curated small group journeys structured regarding continents — Europe, Asia, and Africa — and categorized by country. Multi-country and cross-border expeditions are featured under every country visited.
+        <div className="container-page relative z-10 flex w-full flex-col justify-end pb-14 pt-28 lg:pb-18">
+          <div className="max-w-3xl">
+            <p className="eyebrow text-sand">{siteContent.heroTagline}</p>
+            <h1 className="mt-3 font-display font-bold text-white text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.08] tracking-tight">
+              {siteContent.heroHeadline}
+            </h1>
+            <p className="mt-4 max-w-2xl text-white/88 text-base sm:text-lg leading-relaxed">
+              {siteContent.heroSubtitle}
             </p>
           </div>
 
-          {/* Continent Filter Tabs */}
-          <div className="flex flex-wrap items-center gap-2 self-start md:self-auto bg-card border border-border p-1.5 rounded-xl shadow-xs">
-            {continents.map((cont) => {
-              const countryCount = cont === 'All'
-                ? DESTINATION_COUNTRIES.length
-                : DESTINATION_COUNTRIES.filter((c) => c.continent === cont).length;
+          {/* Signature Collette "Find Your Tour" Search Bar */}
+          <form
+            onSubmit={handleHeroSearchSubmit}
+            className="mt-8 w-full max-w-4xl rounded-xl bg-white p-2.5 sm:p-3 shadow-2xl border border-white/20"
+            aria-label="Find your guided tour"
+          >
+            <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr_auto] gap-2.5 items-stretch">
+              {/* Destination / Keyword */}
+              <div className="relative flex items-center rounded-lg border border-border bg-paper/60 px-3.5 h-12 focus-within:border-primary focus-within:bg-white focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+                <Search className="size-4 text-primary shrink-0 mr-2.5" />
+                <div className="min-w-0 flex-1">
+                  <label
+                    htmlFor="hero-destination-search"
+                    className="block text-[0.65rem] font-bold uppercase tracking-wider text-muted-foreground leading-none mb-0.5"
+                  >
+                    Where to?
+                  </label>
+                  <input
+                    id="hero-destination-search"
+                    type="text"
+                    value={heroQuery}
+                    onChange={(e) => setHeroQuery(e.target.value)}
+                    placeholder="Country, city, or theme..."
+                    className="w-full bg-transparent text-sm font-semibold text-ink placeholder:text-muted-foreground/75 focus:outline-none truncate"
+                  />
+                </div>
+              </div>
+
+              {/* Region Selector */}
+              <div className="relative flex items-center rounded-lg border border-border bg-paper/60 px-3.5 h-12 focus-within:border-primary focus-within:bg-white focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+                <MapPin className="size-4 text-primary shrink-0 mr-2.5" />
+                <div className="min-w-0 flex-1">
+                  <label
+                    htmlFor="hero-region-select"
+                    className="block text-[0.65rem] font-bold uppercase tracking-wider text-muted-foreground leading-none mb-0.5"
+                  >
+                    Region
+                  </label>
+                  <select
+                    id="hero-region-select"
+                    value={heroRegion}
+                    onChange={(e) => setHeroRegion(e.target.value)}
+                    className="w-full appearance-none bg-transparent text-sm font-semibold text-ink focus:outline-none pr-5 cursor-pointer truncate"
+                  >
+                    <option value="All">All Regions</option>
+                    <option value="Europe">Europe</option>
+                    <option value="Asia">Asia</option>
+                    <option value="Africa">Africa</option>
+                  </select>
+                </div>
+                <ChevronDown className="size-4 text-muted-foreground pointer-events-none absolute right-3" />
+              </div>
+
+              {/* Travel Style Selector */}
+              <div className="relative flex items-center rounded-lg border border-border bg-paper/60 px-3.5 h-12 focus-within:border-primary focus-within:bg-white focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+                <Compass className="size-4 text-primary shrink-0 mr-2.5" />
+                <div className="min-w-0 flex-1">
+                  <label
+                    htmlFor="hero-style-select"
+                    className="block text-[0.65rem] font-bold uppercase tracking-wider text-muted-foreground leading-none mb-0.5"
+                  >
+                    Tour Type
+                  </label>
+                  <select
+                    id="hero-style-select"
+                    value={heroStyle}
+                    onChange={(e) => setHeroStyle(e.target.value as 'multi_day' | 'day')}
+                    className="w-full appearance-none bg-transparent text-sm font-semibold text-ink focus:outline-none pr-5 cursor-pointer truncate"
+                  >
+                    <option value="multi_day">Multi-Day Tours ({multiDayTours.length})</option>
+                    <option value="day">Day Excursions ({dayTours.length})</option>
+                  </select>
+                </div>
+                <ChevronDown className="size-4 text-muted-foreground pointer-events-none absolute right-3" />
+              </div>
+
+              {/* Primary CTA Button (Collette Coral-Crimson) */}
+              <button
+                type="submit"
+                className="h-12 px-6 rounded-lg bg-cta hover:bg-cta/90 text-cta-foreground font-bold text-sm tracking-wide transition-colors cursor-pointer whitespace-nowrap inline-flex items-center justify-center gap-2 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2"
+              >
+                <span>Find Your Tour</span>
+                <ArrowRight className="size-4" />
+              </button>
+            </div>
+          </form>
+
+          {/* Quiet Direct Navigation Links & Verified Review Proof */}
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-white/85">
+            <span className="inline-flex items-center gap-1.5 text-white font-semibold tabular-nums">
+              <Star className="size-3.5 fill-sand text-sand" />
+              <span>4.9 / 5 Verified Traveler Rating</span>
+            </span>
+            <span aria-hidden="true" className="text-white/35">·</span>
+            <button
+              type="button"
+              onClick={() => onNavigate('/tours')}
+              className="hover:text-sand underline underline-offset-4 transition-colors cursor-pointer"
+            >
+              All Multi-Day Tours ({multiDayTours.length})
+            </button>
+            <span aria-hidden="true" className="text-white/35">·</span>
+            <button
+              type="button"
+              onClick={() => onNavigate('/day-tours')}
+              className="hover:text-sand underline underline-offset-4 transition-colors cursor-pointer"
+            >
+              Day Tours ({dayTours.length})
+            </button>
+            <span aria-hidden="true" className="text-white/35">·</span>
+            <button
+              type="button"
+              onClick={() => setIsNewsletterModalOpen(true)}
+              className="text-sand hover:text-white underline underline-offset-4 font-semibold transition-colors cursor-pointer"
+            >
+              Claim $150 Welcome Credit
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Collette Heritage & Trust Strip */}
+      <section className="border-b border-border bg-paper">
+        <div className="container-page py-10 lg:py-12">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-border">
+            {trustPillars.map(({ title, description, icon: Icon }) => (
+              <div key={title} className="lg:px-7 first:lg:pl-0 last:lg:pr-0">
+                <div className="flex items-center gap-2.5 text-primary mb-2">
+                  <Icon className="size-5 shrink-0" />
+                  <h2 className="font-display text-lg font-bold text-ink">{title}</h2>
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Ways to Travel (Collette Discovery Pathways) */}
+      <section className="bg-background py-16 lg:py-20 border-b border-border">
+        <div className="container-page">
+          <div className="max-w-2xl">
+            <p className="eyebrow text-primary">Ways to Travel</p>
+            <h2 className="mt-2 text-3xl sm:text-4xl font-display font-bold text-ink">
+              Guided travel shaped around how you explore
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed">
+              From 10-traveler cross-border expeditions to private historian-led walking tours, every itinerary is crafted directly by our regional operations teams.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {travelStyles.map((style) => (
+              <button
+                key={style.title}
+                type="button"
+                onClick={style.onClick}
+                className="group flex flex-col text-left overflow-hidden rounded-xl border border-border bg-card transition-all duration-200 hover:-translate-y-1 hover:shadow-lg hover:border-primary/40 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
+                  <img
+                    src={style.image}
+                    alt={style.title}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B2545]/60 via-transparent to-transparent" />
+                </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <span className="text-[0.7rem] font-bold uppercase tracking-wider text-primary">
+                    {style.kicker}
+                  </span>
+                  <h3 className="mt-1.5 font-display text-lg font-bold text-ink group-hover:text-primary transition-colors">
+                    {style.title}
+                  </h3>
+                  <p className="mt-2 text-xs sm:text-[0.84rem] text-muted-foreground leading-relaxed flex-1">
+                    {style.description}
+                  </p>
+                  <span className="mt-4 pt-3 border-t border-border/80 inline-flex items-center gap-1.5 text-xs font-bold text-primary">
+                    <span>{style.cta}</span>
+                    <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Explore by Destination (Continents & Countries) */}
+      <section className="bg-paper py-16 lg:py-20 border-b border-border">
+        <div className="container-page">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <p className="eyebrow text-primary">Global Destinations</p>
+              <h2 className="mt-2 text-3xl sm:text-4xl font-display font-bold text-ink">
+                Where in the world will you go next?
+              </h2>
+              <p className="mt-2.5 text-sm sm:text-base text-muted-foreground leading-relaxed">
+                Browse small-group journeys by continent and country. Multi-country routes appear under every destination they visit.
+              </p>
+            </div>
+
+            {/* Clean Interactive Segmented Continent Tabs */}
+            <div
+              className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-white border border-border p-1 self-start md:self-auto"
+              role="tablist"
+              aria-label="Filter destinations by continent"
+            >
+              {continents.map((cont) => {
+                const countryCount =
+                  cont === 'All'
+                    ? DESTINATION_COUNTRIES.length
+                    : DESTINATION_COUNTRIES.filter((c) => c.continent === cont).length;
+                const isActive = selectedContinent === cont;
+                return (
+                  <button
+                    key={cont}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setSelectedContinent(cont)}
+                    className={`rounded-md px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                      isActive
+                        ? 'bg-primary text-primary-foreground shadow-xs'
+                        : 'text-muted-foreground hover:text-ink hover:bg-paper'
+                    }`}
+                  >
+                    {cont === 'All' ? 'All Regions' : cont}{' '}
+                    <span className="opacity-75 tabular-nums">({countryCount})</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {filteredCountries.map((country) => {
+              const matchingTours = tours.filter((t) =>
+                tourMatchesCountry(t, country.name, country.continent)
+              );
+              const count = matchingTours.length;
+              const fallback = fallbackImages[country.continent] || fallbackImages.Europe;
 
               return (
                 <button
-                  key={cont}
-                  onClick={() => handleContinentClick(cont)}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold cursor-pointer transition-all ${
-                    selectedContinent === cont
-                      ? 'bg-primary text-primary-foreground shadow-sm'
-                      : 'text-muted-foreground hover:text-foreground hover:bg-muted'
-                  }`}
+                  key={country.id}
+                  type="button"
+                  onClick={() => handleCountryClick(country)}
+                  className="group relative flex flex-col justify-end text-left overflow-hidden rounded-xl border border-border bg-ink p-5 h-76 cursor-pointer transition-all duration-200 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
-                  <Globe className="size-3.5" />
-                  <span>{cont === 'All' ? 'All Continents' : cont}</span>
-                  <span className={`text-[0.65rem] px-1.5 py-0.2 rounded-full ${
-                    selectedContinent === cont
-                      ? 'bg-primary-foreground/20 text-primary-foreground'
-                      : 'bg-muted text-muted-foreground'
-                  }`}>
-                    {countryCount} countries
-                  </span>
+                  <img
+                    src={country.heroImage}
+                    alt={country.name}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      if (target.src !== fallback) {
+                        target.src = fallback;
+                      }
+                    }}
+                    className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B2545]/95 via-[#0B2545]/45 to-[#0B2545]/10" />
+
+                  <div className="relative z-10 text-white">
+                    <div className="flex items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-wider text-sand">
+                      <span>{country.continent}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="tabular-nums">
+                        {count} {count === 1 ? 'Tour' : 'Tours'}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-1 font-display text-2xl font-bold leading-tight text-white group-hover:text-sand transition-colors">
+                      {country.name}
+                    </h3>
+
+                    <p className="mt-1 text-xs text-white/80 line-clamp-1">
+                      {country.places.slice(0, 3).join(' · ')}
+                    </p>
+
+                    <div className="mt-3 pt-2.5 border-t border-white/20 flex items-center justify-between text-xs font-semibold text-white/90">
+                      <span className="truncate pr-2">{country.subtitle}</span>
+                      <ArrowRight className="size-3.5 shrink-0 text-sand transition-transform group-hover:translate-x-1" />
+                    </div>
+                  </div>
                 </button>
               );
             })}
           </div>
-        </div>
 
-        {/* Countries Grid (Multi-country tours are featured under each regarding country) */}
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {filteredCountries.map((country) => {
-            // Find all tours visiting this country (single and multi-country)
-            const matchingTours = tours.filter((t) => tourMatchesCountry(t, country.name, country.continent));
-            const count = matchingTours.length;
-            const multiCountryTours = matchingTours.filter((t) => (t.countries || []).length > 1);
-            const fallback = fallbackImages[country.continent] || fallbackImages.Europe;
-
-            return (
-              <div
-                key={country.id}
-                onClick={() => handleCountryClick(country)}
-                className="group relative flex flex-col justify-end overflow-hidden rounded-2xl border border-border bg-card p-5 h-80 cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-xl"
+          {selectedContinent !== 'All' && (
+            <div className="mt-8 text-center">
+              <button
+                type="button"
+                onClick={() => handleViewAllContinentTrips(selectedContinent)}
+                className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer"
               >
-                {/* Background Image with Error Fallback */}
-                <img
-                  src={country.heroImage}
-                  alt={country.name}
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
-                  onError={(e) => {
-                    const target = e.currentTarget;
-                    if (target.src !== fallback) {
-                      target.src = fallback;
-                    }
-                  }}
-                  className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/65 to-ink/20" />
-
-                {/* Badges: Continent at Top Left & Multi-Country indicator at Top Right */}
-                <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10 pointer-events-none">
-                  <span className="rounded-full border border-sand/30 bg-ink/80 backdrop-blur-xs px-2.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider text-sand shadow-xs">
-                    {country.continent}
-                  </span>
-                  {multiCountryTours.length > 0 && (
-                    <span className="rounded-full border border-primary/40 bg-primary/90 text-primary-foreground backdrop-blur-xs px-2 py-0.5 text-[0.62rem] font-bold shadow-xs flex items-center gap-1">
-                      <Sparkles className="size-3" />
-                      Multi-Country Route
-                    </span>
-                  )}
-                </div>
-
-                {/* Country Details & Places */}
-                <div className="relative z-10 text-background">
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="text-2xl leading-none">{country.flag}</span>
-                    <h3 className="font-display text-2xl font-bold leading-tight group-hover:text-sand transition-colors">
-                      {country.name}
-                    </h3>
-                  </div>
-
-                  <span className="text-[0.68rem] font-medium text-sand/90 line-clamp-1 block mb-2">
-                    {country.subtitle}
-                  </span>
-
-                  {/* Highlighted Places Tags */}
-                  <div className="flex flex-wrap gap-1 mb-3">
-                    {country.places.slice(0, 3).map((place) => (
-                      <span
-                        key={place}
-                        className="rounded-md bg-background/15 backdrop-blur-xs px-1.5 py-0.5 text-[0.62rem] text-background/90"
-                      >
-                        {place}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Multi-country callout if present */}
-                  {multiCountryTours.length > 0 && (
-                    <p className="text-[0.62rem] text-sand/80 mb-2 italic line-clamp-1">
-                      Includes {multiCountryTours.length} cross-border expedition{multiCountryTours.length > 1 ? 's' : ''}
-                    </p>
-                  )}
-
-                  {/* Bottom Stats & Navigation */}
-                  <div className="flex items-center justify-between pt-2.5 border-t border-background/20 text-xs font-semibold text-sand">
-                    <span>
-                      {count} {count === 1 ? 'journey' : 'journeys'}
-                    </span>
-                    <span className="inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform text-[0.7rem] uppercase tracking-wider text-sand font-bold">
-                      View journeys <ArrowRight className="size-3" />
-                    </span>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+                <span>Browse all {selectedContinent} journeys</span>
+                <ArrowRight className="size-3.5" />
+              </button>
+            </div>
+          )}
         </div>
+      </section>
 
-        {/* View All Trips by Selected Continent Action */}
-        {selectedContinent !== 'All' && (
-          <div className="mt-8 text-center">
+      {/* 5. Featured Small-Group Multi-Day Journeys */}
+      <section className="bg-background py-16 lg:py-20 border-b border-border">
+        <div className="container-page">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <p className="eyebrow text-primary">Signature Multi-Day Tours</p>
+              <h2 className="mt-2 text-3xl sm:text-4xl font-display font-bold text-ink">
+                Small-group journeys travelers love
+              </h2>
+              <p className="mt-2.5 text-sm sm:text-base text-muted-foreground leading-relaxed">
+                Slow-paced itineraries designed around UNESCO landmarks, home-hosted dining, scenic routes, and handpicked boutique hotels.
+              </p>
+            </div>
             <button
-              onClick={() => handleViewAllContinentTrips(selectedContinent)}
-              className="inline-flex items-center gap-2 rounded-lg border border-primary/30 bg-primary/10 px-5 py-2.5 text-xs font-semibold text-primary hover:bg-primary hover:text-primary-foreground transition-all cursor-pointer"
+              type="button"
+              onClick={() => onNavigate('/tours')}
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:text-primary/80 transition-colors self-start md:self-auto cursor-pointer whitespace-nowrap"
             >
-              Browse all {selectedContinent} itineraries
-              <ArrowRight className="size-3.5" />
+              <span>View all journeys ({multiDayTours.length})</span>
+              <ArrowRight className="size-4" />
             </button>
           </div>
-        )}
-      </section>
 
-      {/* Featured Multi-day Journeys */}
-      <section className="container-page py-16 lg:py-20 border-b border-border">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <p className="eyebrow text-primary">Signature routes</p>
-            <h2 className="text-3xl sm:text-4xl font-display font-bold mt-1 text-foreground">
-              Small group multi-day journeys
-            </h2>
-            <p className="mt-2 text-sm text-muted-foreground max-w-xl">
-              Slow-travel itineraries designed around UNESCO landmarks, local home dining, scenic railways, and boutique stays.
-            </p>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {multiDayTours.slice(0, 6).map((tour) => (
+              <TourCard
+                key={tour.id}
+                tour={tour}
+                onSelect={() => onSelectTour(tour.slug)}
+              />
+            ))}
           </div>
-          <button
-            onClick={() => onNavigate('/tours')}
-            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary hover:underline self-start md:self-auto cursor-pointer"
-          >
-            <span>View all journeys ({multiDayTours.length})</span>
-            <ArrowRight className="size-4" />
-          </button>
-        </div>
-
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {multiDayTours.slice(0, 6).map((tour) => (
-            <TourCard
-              key={tour.id}
-              tour={tour}
-              onSelect={() => onSelectTour(tour.slug)}
-            />
-          ))}
         </div>
       </section>
 
-      {/* Day Tours Section */}
-      <section className="container-page py-16 lg:py-20 border-b border-border">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <p className="eyebrow text-primary">Day itineraries</p>
-            <h2 className="text-3xl sm:text-4xl font-display font-bold mt-1 text-foreground">
-              Istanbul & regional day tours
-            </h2>
-            <p className="mt-2 text-sm text-muted-foreground max-w-xl">
-              Single-day deep dives led by licensed guides — secret rooftop panoramas, culinary tasting walks, and private Bosphorus yacht charters.
-            </p>
+      {/* 6. Guided Day Tours & Excursions */}
+      <section className="bg-paper py-16 lg:py-20 border-b border-border">
+        <div className="container-page">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <p className="eyebrow text-primary">Guided Day Excursions</p>
+              <h2 className="mt-2 text-3xl sm:text-4xl font-display font-bold text-ink">
+                Istanbul, Ephesus & regional day tours
+              </h2>
+              <p className="mt-2.5 text-sm sm:text-base text-muted-foreground leading-relaxed">
+                Single-day deep dives led by licensed resident historians — skip-the-line landmarks, culinary walks, and private shore excursions.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('/day-tours')}
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:text-primary/80 transition-colors self-start md:self-auto cursor-pointer whitespace-nowrap"
+            >
+              <span>View all day tours ({dayTours.length})</span>
+              <ArrowRight className="size-4" />
+            </button>
           </div>
-          <button
-            onClick={() => onNavigate('/day-tours')}
-            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary hover:underline self-start md:self-auto cursor-pointer"
-          >
-            <span>View all day tours ({dayTours.length})</span>
-            <ArrowRight className="size-4" />
-          </button>
-        </div>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {dayTours.slice(0, 4).map((tour) => (
-            <TourCard
-              key={tour.id}
-              tour={tour}
-              onSelect={() => onSelectTour(tour.slug)}
-            />
-          ))}
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {dayTours.slice(0, 4).map((tour) => (
+              <TourCard
+                key={tour.id}
+                tour={tour}
+                onSelect={() => onSelectTour(tour.slug)}
+              />
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* About & Ethos Section */}
-      <section className="bg-paper py-20 border-b border-border">
-        <div className="container-page grid gap-12 lg:grid-cols-2 lg:items-center">
-          <div>
-            <p className="eyebrow text-primary">The Atlas way</p>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-display font-bold text-foreground leading-tight">
+      {/* 7. Editorial Story Split ("Step Inside the Story") */}
+      <section className="bg-background py-16 lg:py-24">
+        <div className="container-page grid gap-12 lg:grid-cols-2 lg:items-stretch">
+          <div className="flex flex-col justify-center">
+            <p className="eyebrow text-primary">The Atlas Difference</p>
+            <h2 className="mt-2 text-3xl sm:text-4xl font-display font-bold text-ink leading-tight">
               {siteContent.brandEthosTitle}
             </h2>
             <p className="mt-4 text-muted-foreground leading-relaxed text-sm sm:text-base">
@@ -371,107 +580,109 @@ export const HomePage: React.FC<HomePageProps> = ({
               {siteContent.brandEthosText2}
             </p>
 
-            <div className="mt-8 grid grid-cols-2 gap-4 border-t border-border pt-6">
+            <div className="mt-8 grid grid-cols-3 gap-6 border-t border-border pt-6">
               <div>
-                <span className="font-display text-2xl font-bold text-primary">
-                  2 – 10
+                <span className="font-display text-2xl sm:text-3xl font-bold text-primary tabular-nums">
+                  2–10
                 </span>
-                <p className="text-xs text-muted-foreground mt-0.5">Small group size (Guaranteed from 2)</p>
+                <p className="text-xs text-muted-foreground mt-1">
+                  Travelers per group
+                </p>
               </div>
               <div>
-                <span className="font-display text-2xl font-bold text-primary">
+                <span className="font-display text-2xl sm:text-3xl font-bold text-primary tabular-nums">
                   100%
                 </span>
-                <p className="text-xs text-muted-foreground mt-0.5">Licensed local guides</p>
+                <p className="text-xs text-muted-foreground mt-1">
+                  Licensed local guides
+                </p>
+              </div>
+              <div>
+                <span className="font-display text-2xl sm:text-3xl font-bold text-primary tabular-nums">
+                  4.9/5
+                </span>
+                <p className="text-xs text-muted-foreground mt-1">
+                  Verified guest score
+                </p>
               </div>
             </div>
 
-            <div className="mt-8">
+            <div className="mt-8 flex flex-wrap gap-3">
               <button
+                type="button"
                 onClick={() => onNavigate('/about')}
-                className="inline-flex items-center gap-2 rounded-md bg-foreground px-5 py-2.5 text-xs font-semibold text-background hover:bg-foreground/90 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-lg bg-ink px-6 py-3 text-xs font-bold text-white hover:bg-primary transition-colors cursor-pointer"
               >
-                Learn our story & meet our guides
+                <span>Our Story & Licensed Guides</span>
                 <ArrowRight className="size-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('/blog')}
+                className="inline-flex items-center gap-2 rounded-lg border border-border bg-white px-5 py-3 text-xs font-bold text-ink hover:bg-paper transition-colors cursor-pointer"
+              >
+                <span>Read Field Journal</span>
               </button>
             </div>
           </div>
 
-          <div className="relative overflow-hidden rounded-2xl border border-border shadow-xl">
+          <div className="relative overflow-hidden rounded-2xl border border-border min-h-[360px] lg:h-full">
             <img
-              src="https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1200&q=80"
-              alt="Local guide in Istanbul with travellers"
-              className="h-96 w-full object-cover sm:h-[450px]"
+              src="/countries/turkiye-europe.jpg"
+              alt="Guided small group journey in Türkiye"
+              referrerPolicy="no-referrer"
+              className="size-full object-cover"
             />
-            <div className="absolute bottom-4 left-4 right-4 rounded-xl bg-ink/85 backdrop-blur-md p-4 text-xs text-background border border-background/10">
-              <p className="font-semibold text-sand">Direct Boutique Operator</p>
-              <p className="mt-1 text-background/80">
-                Türkiye Operation Office: {siteContent.officeIstanbul}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0B2545]/85 via-transparent to-transparent" />
+            <div className="absolute bottom-6 left-6 right-6 text-white">
+              <p className="text-xs font-bold uppercase tracking-wider text-sand">
+                Direct Boutique Operator
+              </p>
+              <p className="mt-1 text-sm text-white/90">
+                Türkiye Operations: {siteContent.officeIstanbul}
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Call to Action Banner */}
-      <section className="container-page py-16">
-        <div className="relative overflow-hidden rounded-2xl bg-ink px-6 py-14 text-center sm:px-12 sm:py-18">
+      {/* 8. Collette Maritime Navy Conversion Band */}
+      <section className="container-page pb-16 lg:pb-20">
+        <div className="relative overflow-hidden rounded-2xl bg-ink px-6 py-14 text-center sm:px-12 lg:py-16">
           <div className="relative z-10 max-w-2xl mx-auto">
-            <p className="eyebrow text-sand">Custom & set departures</p>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-display font-bold text-background">
-              Ready to sketch your route?
+            <p className="eyebrow text-sand">Guaranteed Departures & Custom Routes</p>
+            <h2 className="mt-2.5 text-3xl sm:text-4xl font-display font-bold text-white">
+              Ready to plan your next guided journey?
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-background/80 leading-relaxed">
-              Whether you want to join a guaranteed set departure with a like-minded small group or request a bespoke route across Europe, Asia, Africa, the Mediterranean, or the Americas, our operations team is here to help.
+            <p className="mt-3.5 text-sm sm:text-base text-white/82 leading-relaxed">
+              Join a guaranteed small-group departure or ask our travel specialists to craft a bespoke itinerary across Europe, Asia, Africa, and the Mediterranean.
             </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <div className="mt-8 flex flex-wrap justify-center gap-3.5">
               <button
+                type="button"
                 onClick={() => onNavigate('/tours')}
-                className="rounded-md bg-primary px-6 py-3 text-xs font-semibold text-primary-foreground shadow-md hover:bg-primary/90 transition-colors cursor-pointer"
+                className="rounded-lg bg-cta px-6 py-3 text-sm font-bold text-cta-foreground shadow-sm hover:bg-cta/90 transition-colors cursor-pointer"
               >
-                Browse all small group journeys
-              </button>
-              <button
-                onClick={() => onNavigate('/contact')}
-                className="rounded-md bg-background/15 backdrop-blur-sm px-6 py-3 text-xs font-semibold text-background hover:bg-background/25 transition-colors cursor-pointer border border-background/20"
-              >
-                Inquire about custom trip
+                Explore All Guided Tours
               </button>
               <button
                 type="button"
-                onClick={() => setIsNewsletterModalOpen(true)}
-                className="rounded-md bg-sand/20 backdrop-blur-sm px-6 py-3 text-xs font-semibold text-sand hover:bg-sand/30 transition-colors cursor-pointer border border-sand/30 inline-flex items-center gap-1.5"
+                onClick={() => onNavigate('/contact')}
+                className="rounded-lg border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white hover:bg-white/20 transition-colors cursor-pointer"
               >
-                <Sparkles className="size-3.5" />
-                <span>Join Explorer Circle ($150 Off)</span>
+                Speak With a Specialist
               </button>
             </div>
+            <button
+              type="button"
+              onClick={() => setIsNewsletterModalOpen(true)}
+              className="mt-5 text-xs font-semibold text-sand hover:text-white underline underline-offset-4 transition-colors cursor-pointer"
+            >
+              Join the Atlas Explorer Circle for a $150 Welcome Credit
+            </button>
           </div>
         </div>
       </section>
-
-      {/* Floating Travel Inspiration & $150 Voucher Launcher */}
-      <aside
-        aria-label="Newsletter sign-up offer"
-        className="fixed bottom-6 left-5 z-40"
-      >
-        <button
-          type="button"
-          onClick={() => setIsNewsletterModalOpen(true)}
-          className="group inline-flex items-center gap-2 rounded-full border border-border/80 bg-card/95 px-3.5 py-2 text-xs font-semibold text-foreground shadow-md backdrop-blur-md transition-all hover:bg-card hover:border-primary/50 hover:shadow-lg cursor-pointer"
-          title="Subscribe for field dispatches & get $150 welcome credit"
-        >
-          <span className="relative flex size-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
-            <span className="relative inline-flex size-2 rounded-full bg-primary" />
-          </span>
-          <Mail className="size-3.5 text-primary group-hover:rotate-12 transition-transform" />
-          <span className="font-medium hidden sm:inline">Travel Dispatches</span>
-          <span className="rounded-full bg-primary/10 px-1.5 py-0.5 text-[0.65rem] font-bold text-primary">
-            $150 Off
-          </span>
-        </button>
-      </aside>
 
       {/* Interactive Newsletter Modal */}
       <NewsletterModal
