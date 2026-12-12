@@ -37,6 +37,7 @@ import {
 import {
   getRouteMetaForRequest,
   injectRouteMeta,
+  registerAgentRoutes,
   registerSeoFileRoutes,
   registerSeoRedirects,
   type SeoDeps,
@@ -788,6 +789,7 @@ async function startServer() {
   startSeoPostsRefresh();
   registerSeoRedirects(app, seoDeps, { isProd: IS_PROD });
   registerSeoFileRoutes(app, seoDeps);
+  registerAgentRoutes(app, seoDeps);
 
   // Images converted to WebP keep answering at their old URLs: a request for
   // /x.jpg (or .jpeg/.png/.avif) gets x.webp when only that exists. This keeps
@@ -2151,8 +2153,10 @@ async function startServer() {
   } else {
     const distDir = path.resolve(__dirname, 'dist');
     const indexPath = path.join(distDir, 'index.html');
-    // index: false so "/" also goes through the meta-injecting handler below
-    app.use(express.static(distDir, { index: false }));
+    // index: false so "/" also goes through the meta-injecting handler below;
+    // redirect: false so pre-rendered page folders (dist/about/) don't turn
+    // /about into a 301 to /about/.
+    app.use(express.static(distDir, { index: false, redirect: false }));
     let cachedTemplate: string | null = null;
     app.get('*', (req: Request, res: Response) => {
       if (!cachedTemplate) {

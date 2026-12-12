@@ -4,8 +4,9 @@
  * status codes so crawlers and link-preview bots get real titles,
  * descriptions, canonicals and structured data without running JavaScript.
  */
+import express from 'express';
 import type { Express, NextFunction, Request, Response } from 'express';
-import { TOURS_DATA } from '../src/data/toursData.ts';
+import { TOURS_DATA, tourMatchesCountry } from '../src/data/toursData.ts';
 import type { Tour } from '../src/data/toursData.ts';
 import type { JournalPost } from '../src/utils/journalPosts.ts';
 import {
@@ -19,6 +20,15 @@ import {
   type RouteMeta,
 } from '../src/seo/routeMeta.ts';
 import { SITE_NAME, SITE_ORIGIN, TWITTER_HANDLE, absoluteUrl } from '../src/seo/siteConfig.ts';
+import {
+  MCP_PATH,
+  MCP_SERVER_CARD_PATH,
+  buildLlmsTxt,
+  buildMcpServerCard,
+  handleMcpMessage,
+  markdownForPath,
+  type AgentContext,
+} from './agentReady.ts';
 import { LEGACY_PATH_REDIRECTS, LEGACY_POST_SLUGS, LEGACY_PREFIX_REDIRECTS } from './legacyUrls.ts';
 
 export interface SeoDeps {
@@ -121,9 +131,20 @@ export function registerSeoRedirects(app: Express, deps: SeoDeps, opts: { isProd
   });
 }
 
+/**
+ * Content Signals (https://contentsignals.org): search indexing and AI answers
+ * that cite the page are welcome; training models on the content is not.
+ */
+export const CONTENT_SIGNAL = 'search=yes, ai-input=yes, ai-train=no';
+
 export function buildRobotsTxt(): string {
   return [
+    '# Content Signals: https://contentsignals.org',
+    '# search: building a search index and showing links/snippets',
+    '# ai-input: using content as input to AI answers (RAG, grounding)',
+    '# ai-train: training or fine-tuning AI models',
     'User-agent: *',
+    `Content-Signal: ${CONTENT_SIGNAL}`,
     'Allow: /',
     'Disallow: /admin',
     'Disallow: /operations',
@@ -131,6 +152,10 @@ export function buildRobotsTxt(): string {
     'Disallow: /api/',
     '',
     `Sitemap: ${absoluteUrl('/sitemap.xml')}`,
+    '',
+    '# Agent resources',
+    `# llms.txt: ${absoluteUrl('/llms.txt')}`,
+    `# MCP server card: ${absoluteUrl('/.well-known/mcp/server-card.json')}`,
     '',
   ].join('\n');
 }
@@ -141,25 +166,49 @@ function isoDate(value?: string | null): string | null {
   return Number.isNaN(d.getTime()) ? null : d.toISOString().slice(0, 10);
 }
 
+/**
+ * Date the site itself last changed, used as <lastmod> for pages that have no
+ * content date of their own. SITE_LASTMOD (YYYY-MM-DD) is set by the static
+ * build from the last git commit; otherwise today's date is used.
+ */
+function siteLastmod(): string {
+  return isoDate(process.env.SITE_LASTMOD) || new Date().toISOString().slice(0, 10);
+}
+
 export function buildSitemapXml(deps: SeoDeps): string {
   const tours = (deps.getTours?.() ?? TOURS_DATA).filter((t) => t.is_published !== false);
   const posts = deps.getPosts();
-  const entries: Array<{ loc: string; lastmod?: string | null }> = [];
+  const entries: Array<{ loc: string; lastmod: string }> = [];
+  const fallback = siteLastmod();
+  const newest = (values: Array<string | null | undefined>) => {
+    const dates = values.map((v) => isoDate(v)).filter((d): d is string => !!d).sort();
+    return dates.length ? dates[dates.length - 1] : fallback;
+  };
+
+  const tourDate = (t: Tour) => t.updated_at || t.created_at;
+  const postDate = (p: JournalPost) => p.updated_at || p.published_at;
+  const listingDates: Record<string, string> = {
+    '/': newest([fallback, ...tours.map(tourDate), ...posts.map(postDate)]),
+    '/tours': newest(tours.filter((t) => t.tour_type !== 'day').map(tourDate)),
+    '/day-tours': newest(tours.filter((t) => t.tour_type === 'day').map(tourDate)),
+    '/blog': newest(posts.map(postDate)),
+    '/sitemap': newest([fallback, ...tours.map(tourDate), ...posts.map(postDate)]),
+  };
 
   for (const [path, route] of Object.entries(STATIC_ROUTES)) {
-    if (route.sitemap && !route.noindex) entries.push({ loc: absoluteUrl(path) });
+    if (route.sitemap && !route.noindex) {
+      entries.push({ loc: absoluteUrl(path), lastmod: listingDates[path] || fallback });
+    }
   }
   for (const country of destinationCountriesWithTours(tours)) {
-    entries.push({ loc: absoluteUrl(`/destinations/${country.id}`) });
+    const countryTours = tours.filter((t) => tourMatchesCountry(t, country.name, country.continent));
+    entries.push({ loc: absoluteUrl(`/destinations/${country.id}`), lastmod: newest(countryTours.map(tourDate)) });
   }
   for (const tour of tours) {
-    entries.push({ loc: absoluteUrl(`/tours/${tour.slug}`), lastmod: isoDate(tour.updated_at) });
+    entries.push({ loc: absoluteUrl(`/tours/${tour.slug}`), lastmod: newest([tourDate(tour)]) });
   }
   for (const post of posts) {
-    entries.push({
-      loc: absoluteUrl(`/blog/${post.slug}`),
-      lastmod: isoDate(post.updated_at || post.published_at),
-    });
+    entries.push({ loc: absoluteUrl(`/blog/${post.slug}`), lastmod: newest([postDate(post)]) });
   }
 
   const seen = new Set<string>();
@@ -167,7 +216,7 @@ export function buildSitemapXml(deps: SeoDeps): string {
     .filter((e) => (seen.has(e.loc) ? false : (seen.add(e.loc), true)))
     .map(
       (e) =>
-        `  <url>\n    <loc>${escapeHtml(e.loc)}</loc>${e.lastmod ? `\n    <lastmod>${e.lastmod}</lastmod>` : ''}\n  </url>`
+        `  <url>\n    <loc>${escapeHtml(e.loc)}</loc>\n    <lastmod>${e.lastmod}</lastmod>\n  </url>`
     )
     .join('\n');
 
@@ -180,6 +229,89 @@ export function registerSeoFileRoutes(app: Express, deps: SeoDeps) {
   });
   app.get('/sitemap.xml', (_req, res) => {
     res.type('application/xml').set('Cache-Control', 'public, max-age=3600').send(buildSitemapXml(deps));
+  });
+}
+
+function agentContext(deps: SeoDeps): AgentContext {
+  return { tours: deps.getTours?.() ?? TOURS_DATA, posts: deps.getPosts() };
+}
+
+/** True when the client asks for Markdown in preference to (or instead of) HTML. */
+export function prefersMarkdown(accept: string | undefined): boolean {
+  if (!accept) return false;
+  let md = -1;
+  let html = -1;
+  for (const part of accept.toLowerCase().split(',')) {
+    const [type, ...params] = part.trim().split(';');
+    const qParam = params.find((p) => p.trim().startsWith('q='));
+    const q = qParam ? Number(qParam.trim().slice(2)) : 1;
+    const weight = Number.isFinite(q) ? q : 1;
+    if (type === 'text/markdown' || type === 'text/x-markdown') md = Math.max(md, weight);
+    if (type === 'text/html') html = Math.max(html, weight);
+  }
+  return md > 0 && md >= html;
+}
+
+/**
+ * Agent-facing routes: llms.txt, Markdown content negotiation, the MCP
+ * Server Card and the read-only MCP endpoint. The static build writes the
+ * same files into dist/ (scripts/build-agent-files.ts).
+ */
+export function registerAgentRoutes(app: Express, deps: SeoDeps) {
+  app.get('/llms.txt', (_req, res) => {
+    res.type('text/plain; charset=utf-8').set('Cache-Control', 'public, max-age=3600').send(buildLlmsTxt(agentContext(deps)));
+  });
+
+  app.get(MCP_SERVER_CARD_PATH, (_req, res) => {
+    res
+      .type('application/json')
+      .set({ 'Cache-Control': 'public, max-age=3600', 'Access-Control-Allow-Origin': '*' })
+      .send(JSON.stringify(buildMcpServerCard(), null, 2));
+  });
+
+  const mcpCors = (res: Response) =>
+    res.set({
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type, Accept, Mcp-Session-Id, Mcp-Protocol-Version',
+    });
+  app.options(MCP_PATH, (_req, res) => {
+    mcpCors(res).sendStatus(204);
+  });
+  // Stateless server: no server-initiated SSE stream and no sessions to delete.
+  app.get(MCP_PATH, (_req, res) => {
+    mcpCors(res).set('Allow', 'POST, OPTIONS').status(405).json({ error: 'Use POST with a JSON-RPC message.' });
+  });
+  app.delete(MCP_PATH, (_req, res) => {
+    mcpCors(res).set('Allow', 'POST, OPTIONS').sendStatus(405);
+  });
+  app.post(MCP_PATH, express.json({ limit: '64kb' }), (req: Request, res: Response) => {
+    mcpCors(res);
+    const response = handleMcpMessage(req.body, agentContext(deps));
+    if (response === null) {
+      res.sendStatus(202);
+      return;
+    }
+    res.json(response);
+  });
+
+  // Markdown: `Accept: text/markdown` on a page URL, or an explicit index.md URL.
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+    if (isExcludedPath(req.path) || req.path === MCP_PATH) return next();
+
+    const explicit = req.path === '/index.md' || req.path.endsWith('/index.md');
+    if (!explicit && hasFileExtension(req.path)) return next();
+    if (!explicit) res.vary('Accept');
+    if (!explicit && !prefersMarkdown(req.headers.accept)) return next();
+
+    const pagePath = explicit ? req.path.replace(/\/?index\.md$/, '') || '/' : req.path;
+    const markdown = markdownForPath(pagePath, agentContext(deps));
+    if (markdown === null) return next();
+    res
+      .type('text/markdown; charset=utf-8')
+      .set({ 'Cache-Control': 'public, max-age=3600', Link: `<${absoluteUrl(pagePath)}>; rel="canonical"` })
+      .send(markdown);
   });
 }
 
