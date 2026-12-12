@@ -793,6 +793,24 @@ async function startServer() {
   // cutover: they're served from the self-hosted copies in public/images/wp
   // (see scripts/self-host-wp-images.mjs). Missing files get a plain 404, not the app shell.
   const wpUploadsDir = path.resolve(__dirname, IS_PROD ? 'dist' : 'public', 'images', 'wp');
+  // The script stores JPEG/PNG uploads as .webp, so /x.jpg is answered with x.webp when only that exists.
+  app.use('/wp-content/uploads', (req: Request, _res: Response, next: NextFunction) => {
+    const match = req.path.match(/^(.*)\.(jpe?g|png|avif)$/i);
+    if (match) {
+      let original: string;
+      let webp: string;
+      try {
+        original = path.join(wpUploadsDir, decodeURIComponent(req.path));
+        webp = path.join(wpUploadsDir, decodeURIComponent(`${match[1]}.webp`));
+      } catch {
+        return next(); // malformed %-encoding: let static/404 handle it
+      }
+      if (webp.startsWith(wpUploadsDir + path.sep) && !fs.existsSync(original) && fs.existsSync(webp)) {
+        req.url = `${match[1]}.webp`;
+      }
+    }
+    next();
+  });
   app.use('/wp-content/uploads', express.static(wpUploadsDir, { index: false, maxAge: '30d' }));
   app.use('/wp-content/uploads', (_req: Request, res: Response) => {
     res.status(404).type('text/plain').send('Not found');

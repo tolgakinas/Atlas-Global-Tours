@@ -4,23 +4,27 @@
  * https://atlasglobaltours.com/wp-content/uploads/...
  *
  * 1. Scans src/ for those URLs.
- * 2. Copies or downloads each file to public/images/wp/<YYYY>/<MM>/<file>.
+ * 2. Copies or downloads each file and saves it as compressed WebP at
+ *    public/images/wp/<YYYY>/<MM>/<name>.webp (max width 2000px, quality 78;
+ *    --keep-format saves the original bytes instead).
  *    Sources, tried in this order:
  *      --from-dir <path>   a local copy of wp-content/uploads (from a WP backup)
  *      the original URL    (works while the old WordPress host is up)
  *      the Wayback Machine (https://web.archive.org/web/2024id_/<url>)
- * 3. Rewrites each URL in src/ to /images/wp/<YYYY>/<MM>/<file>, but only for
+ * 3. Rewrites each URL in src/ to /images/wp/<YYYY>/<MM>/<name>.webp, but only for
  *    files that now exist locally. URLs it couldn't fetch are left as they are.
  *
  * Usage:
  *   node scripts/self-host-wp-images.mjs [--from-dir ./backup/wp-content/uploads]
  *                                        [--no-network] [--no-archive] [--dry-run]
+ *                                        [--quality 78] [--max-width 2000] [--keep-format]
  *
  * Safe to re-run: files already present are skipped.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC_DIR = path.join(ROOT, 'src');
@@ -37,6 +41,30 @@ const FROM_DIR = fromDirIdx >= 0 ? path.resolve(args[fromDirIdx + 1] ?? '') : nu
 const DRY_RUN = flag('--dry-run');
 const USE_NETWORK = !flag('--no-network');
 const USE_ARCHIVE = USE_NETWORK && !flag('--no-archive');
+const KEEP_FORMAT = flag('--keep-format');
+const numArg = (name, fallback) => {
+  const i = args.indexOf(name);
+  const n = i >= 0 ? Number(args[i + 1]) : NaN;
+  return Number.isFinite(n) && n > 0 ? n : fallback;
+};
+const QUALITY = Math.min(100, numArg('--quality', 78));
+const MAX_WIDTH = numArg('--max-width', 2000);
+// Formats sharp re-encodes to WebP; anything else (svg, gif, video) is stored as-is.
+const CONVERTIBLE = /\.(jpe?g|png|webp|avif)$/i;
+
+/** Where a source file is stored locally (relative to OUT_DIR). */
+function storedRelPath(rel) {
+  return !KEEP_FORMAT && CONVERTIBLE.test(rel) ? rel.replace(CONVERTIBLE, '.webp') : rel;
+}
+
+/** Re-encode to WebP: honour EXIF rotation, cap the width, strip metadata. */
+async function toWebp(buf) {
+  return sharp(buf, { failOn: 'error' })
+    .rotate()
+    .resize({ width: MAX_WIDTH, withoutEnlargement: true })
+    .webp({ quality: QUALITY, effort: 5 })
+    .toBuffer();
+}
 
 function walk(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -120,9 +148,11 @@ async function main() {
   const available = new Set();
   const failed = [];
   const counts = { existing: 0, backup: 0, origin: 0, archive: 0 };
+  let bytesIn = 0;
+  let bytesOut = 0;
 
   await pool([...urls], 6, async ([url, rel]) => {
-    const dest = path.join(OUT_DIR, rel);
+    const dest = path.join(OUT_DIR, storedRelPath(rel));
     if (fs.existsSync(dest)) {
       counts.existing++;
       available.add(url);
@@ -130,10 +160,18 @@ async function main() {
     }
     try {
       const { buf, source } = await obtain(url, rel);
+      let out = buf;
+      if (dest.endsWith('.webp')) {
+        const webp = await toWebp(buf);
+        // An already-small WebP can grow when re-encoded; keep the smaller one.
+        out = rel.toLowerCase().endsWith('.webp') && buf.length <= webp.length ? buf : webp;
+      }
+      bytesIn += buf.length;
+      bytesOut += out.length;
       counts[source]++;
       if (!DRY_RUN) {
         fs.mkdirSync(path.dirname(dest), { recursive: true });
-        fs.writeFileSync(dest, buf);
+        fs.writeFileSync(dest, out);
       }
       available.add(url);
     } catch (err) {
@@ -145,7 +183,7 @@ async function main() {
   for (const file of files) {
     const before = fs.readFileSync(file, 'utf8');
     const after = before.replace(URL_RE, (full) =>
-      available.has(full) ? PUBLIC_PREFIX + urls.get(full).split('/').map(encodeURIComponent).join('/') : full
+      available.has(full) ? PUBLIC_PREFIX + storedRelPath(urls.get(full)).split('/').map(encodeURIComponent).join('/') : full
     );
     if (after !== before) {
       rewritten++;
@@ -157,6 +195,11 @@ async function main() {
     `Local: ${available.size}/${urls.size} (already present ${counts.existing}, backup ${counts.backup}, ` +
       `origin ${counts.origin}, archive ${counts.archive}). Rewrote ${rewritten} file(s)${DRY_RUN ? ' [dry run]' : ''}.`
   );
+  if (bytesIn > 0) {
+    const mb = (n) => (n / 1048576).toFixed(1);
+    const saved = Math.round((1 - bytesOut / bytesIn) * 100);
+    console.log(`New images: ${mb(bytesIn)} MB in, ${mb(bytesOut)} MB stored (${saved}% smaller).`);
+  }
   if (failed.length) {
     const report = path.join(ROOT, 'scripts', 'wp-images-missing.txt');
     if (!DRY_RUN) fs.writeFileSync(report, failed.join('\n') + '\n');
