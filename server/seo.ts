@@ -11,7 +11,6 @@ import type { JournalPost } from '../src/utils/journalPosts.ts';
 import {
   ROUTE_ALIASES,
   STATIC_ROUTES,
-  destinationCountriesWithTours,
   findTourBySlug,
   normalizePath,
   notFoundMeta,
@@ -19,6 +18,13 @@ import {
   type RouteMeta,
 } from '../src/seo/routeMeta.ts';
 import { SITE_NAME, SITE_ORIGIN, TWITTER_HANDLE, absoluteUrl } from '../src/seo/siteConfig.ts';
+import {
+  buildHomeMarkdown,
+  buildLlmsTxt,
+  buildRobotsTxt as buildAgentRobotsTxt,
+  buildSitemapXml as buildAgentSitemapXml,
+  type AgentFileInput,
+} from './agentFiles.ts';
 import { LEGACY_PATH_REDIRECTS, LEGACY_POST_SLUGS, LEGACY_PREFIX_REDIRECTS } from './legacyUrls.ts';
 
 export interface SeoDeps {
@@ -121,65 +127,46 @@ export function registerSeoRedirects(app: Express, deps: SeoDeps, opts: { isProd
   });
 }
 
-export function buildRobotsTxt(): string {
-  return [
-    'User-agent: *',
-    'Allow: /',
-    'Disallow: /admin',
-    'Disallow: /operations',
-    'Disallow: /account',
-    'Disallow: /api/',
-    '',
-    `Sitemap: ${absoluteUrl('/sitemap.xml')}`,
-    '',
-  ].join('\n');
+function agentInput(deps: SeoDeps): AgentFileInput {
+  return { tours: deps.getTours?.() ?? TOURS_DATA, posts: deps.getPosts() };
 }
 
-function isoDate(value?: string | null): string | null {
-  if (!value) return null;
-  const d = new Date(value);
-  return Number.isNaN(d.getTime()) ? null : d.toISOString().slice(0, 10);
+export function buildRobotsTxt(): string {
+  return buildAgentRobotsTxt();
 }
 
 export function buildSitemapXml(deps: SeoDeps): string {
-  const tours = (deps.getTours?.() ?? TOURS_DATA).filter((t) => t.is_published !== false);
-  const posts = deps.getPosts();
-  const entries: Array<{ loc: string; lastmod?: string | null }> = [];
+  return buildAgentSitemapXml(agentInput(deps));
+}
 
-  for (const [path, route] of Object.entries(STATIC_ROUTES)) {
-    if (route.sitemap && !route.noindex) entries.push({ loc: absoluteUrl(path) });
-  }
-  for (const country of destinationCountriesWithTours(tours)) {
-    entries.push({ loc: absoluteUrl(`/destinations/${country.id}`) });
-  }
-  for (const tour of tours) {
-    entries.push({ loc: absoluteUrl(`/tours/${tour.slug}`), lastmod: isoDate(tour.updated_at) });
-  }
-  for (const post of posts) {
-    entries.push({
-      loc: absoluteUrl(`/blog/${post.slug}`),
-      lastmod: isoDate(post.updated_at || post.published_at),
-    });
-  }
-
-  const seen = new Set<string>();
-  const body = entries
-    .filter((e) => (seen.has(e.loc) ? false : (seen.add(e.loc), true)))
-    .map(
-      (e) =>
-        `  <url>\n    <loc>${escapeHtml(e.loc)}</loc>${e.lastmod ? `\n    <lastmod>${e.lastmod}</lastmod>` : ''}\n  </url>`
-    )
-    .join('\n');
-
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+/** True when the client prefers Markdown (e.g. `Accept: text/markdown`). */
+function wantsMarkdown(req: Request): boolean {
+  return /\btext\/markdown\b/i.test(req.get('accept') || '');
 }
 
 export function registerSeoFileRoutes(app: Express, deps: SeoDeps) {
+  const cache = 'public, max-age=3600';
   app.get('/robots.txt', (_req, res) => {
-    res.type('text/plain').set('Cache-Control', 'public, max-age=3600').send(buildRobotsTxt());
+    res.type('text/plain').set('Cache-Control', cache).send(buildRobotsTxt());
   });
   app.get('/sitemap.xml', (_req, res) => {
-    res.type('application/xml').set('Cache-Control', 'public, max-age=3600').send(buildSitemapXml(deps));
+    res.type('application/xml').set('Cache-Control', cache).send(buildSitemapXml(deps));
+  });
+  app.get('/llms.txt', (_req, res) => {
+    res.type('text/plain; charset=utf-8').set('Cache-Control', cache).send(buildLlmsTxt(agentInput(deps)));
+  });
+  const sendHomeMarkdown = (_req: Request, res: Response) => {
+    res
+      .set('Content-Type', 'text/markdown; charset=utf-8')
+      .set('Cache-Control', cache)
+      .set('Vary', 'Accept')
+      .send(buildHomeMarkdown(agentInput(deps)));
+  };
+  app.get('/index.md', sendHomeMarkdown);
+  app.get(['/', '/index.html'], (req: Request, res: Response, next: NextFunction) => {
+    res.vary('Accept');
+    if (wantsMarkdown(req)) sendHomeMarkdown(req, res);
+    else next();
   });
 }
 
