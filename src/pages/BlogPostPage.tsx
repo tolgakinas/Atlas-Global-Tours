@@ -196,12 +196,26 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
             <span>·</span>
             <span className="inline-flex items-center gap-1">
               <Calendar className="size-3.5" />
+              Published{' '}
               {new Date(post.published_at).toLocaleDateString('en-US', {
                 month: 'long',
                 day: 'numeric',
                 year: 'numeric',
               })}
             </span>
+            {post.updated_at && (
+              <>
+                <span>·</span>
+                <span className="font-medium text-foreground/80">
+                  Updated{' '}
+                  {new Date(post.updated_at).toLocaleDateString('en-US', {
+                    month: 'long',
+                    day: 'numeric',
+                    year: 'numeric',
+                  })}
+                </span>
+              </>
+            )}
             <span>·</span>
             <span className="inline-flex items-center gap-1">
               <Clock className="size-3.5" />

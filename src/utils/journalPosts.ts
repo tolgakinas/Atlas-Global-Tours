@@ -26,6 +26,7 @@ export interface JournalPostSummary {
   category?: string;
   status: string;
   published_at: string;
+  updated_at?: string;
   source: JournalPostSource;
   readingTimeMinutes: number;
   authorName?: string;
@@ -268,6 +269,7 @@ export function toJournalSummary(post: JournalPost): JournalPostSummary {
     category: post.category,
     status: post.status,
     published_at: post.published_at,
+    updated_at: post.updated_at,
     source: post.source,
     readingTimeMinutes: post.readingTimeMinutes || estimateReadingTimeMinutes(post.body),
     authorName: post.authorName,

@@ -36,9 +36,10 @@ const LOCAL_FALLBACK_SUMMARIES: JournalPostSummary[] = POSTS_DATA.map((p) => ({
   tags: p.tags,
   status: p.status,
   published_at: p.published_at,
+  updated_at: p.updated_at,
   source: 'local',
   readingTimeMinutes: estimateReadingTimeMinutes(p.body),
-  authorName: 'Atlas Global Tours Editorial',
+  authorName: p.authorName || 'Atlas Global Tours Editorial',
 }));
 
 function formatTagLabel(tag: string): string {
@@ -252,6 +253,19 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onSelectPost }) => {
                     year: 'numeric',
                   })}
                 </span>
+                {featuredPost.updated_at && (
+                  <>
+                    <span>·</span>
+                    <span className="font-medium text-foreground/80">
+                      Updated{' '}
+                      {new Date(featuredPost.updated_at).toLocaleDateString('en-US', {
+                        month: 'short',
+                        day: 'numeric',
+                        year: 'numeric',
+                      })}
+                    </span>
+                  </>
+                )}
                 <span>·</span>
                 <span className="inline-flex items-center gap-1">
                   <Clock className="size-3.5" />
@@ -351,7 +365,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onSelectPost }) => {
                   )}
 
                   <div className="flex flex-1 flex-col p-6">
-                    <div className="flex items-center justify-between gap-2 text-[0.7rem] text-muted-foreground mb-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[0.7rem] text-muted-foreground mb-2">
                       <span className="inline-flex items-center gap-1.5">
                         <Calendar className="size-3" />
                         {new Date(post.published_at).toLocaleDateString('en-US', {
@@ -359,6 +373,16 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onSelectPost }) => {
                           day: 'numeric',
                           year: 'numeric',
                         })}
+                        {post.updated_at && (
+                          <span className="text-foreground/75 font-medium">
+                            · Updated{' '}
+                            {new Date(post.updated_at).toLocaleDateString('en-US', {
+                              month: 'short',
+                              day: 'numeric',
+                              year: 'numeric',
+                            })}
+                          </span>
+                        )}
                       </span>
                       <span className="inline-flex items-center gap-1">
                         <Clock className="size-3" />

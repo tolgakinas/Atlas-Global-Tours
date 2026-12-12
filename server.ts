@@ -630,12 +630,16 @@ async function resolveAuthoritativeOrder(body: Record<string, unknown>): Promise
           tour = applyDepartureOverridesToTour(customTour);
         }
       } else if (tour && matchedOverride?.dataJson && typeof matchedOverride.dataJson === 'object') {
-        const dataOverride = matchedOverride.dataJson as Partial<(typeof TOURS_DATA)[number]>;
-        const baseDeps =
-          Array.isArray(dataOverride.departuresList) && dataOverride.departuresList.length > 0
-            ? dataOverride.departuresList
-            : tour.departuresList;
-        tour = applyDepartureOverridesToTour({ ...tour, ...dataOverride }, baseDeps);
+        const rawOverride = matchedOverride.dataJson as Partial<(typeof TOURS_DATA)[number]>;
+        const isStaleRailOverride =
+          tour.id === 'tour-turkiye-by-rail' && rawOverride?.title === 'Discover Turkiye By Rail';
+        if (!isStaleRailOverride) {
+          const baseDeps =
+            Array.isArray(rawOverride.departuresList) && rawOverride.departuresList.length > 0
+              ? rawOverride.departuresList
+              : tour.departuresList;
+          tour = applyDepartureOverridesToTour({ ...tour, ...rawOverride }, baseDeps);
+        }
       }
 
       if (tour) {
@@ -2210,12 +2214,17 @@ async function startServer() {
   });
 
   if (!IS_PROD) {
-    const { createServer: createViteServer } = await import('vite');
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: 'spa',
+    const viteReady = import('vite').then(({ createServer: createViteServer }) =>
+      createViteServer({
+        server: { middlewareMode: true },
+        appType: 'spa',
+      })
+    );
+    app.use((req, res, next) => {
+      viteReady
+        .then((vite) => vite.middlewares(req, res, next))
+        .catch(next);
     });
-    app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir));
