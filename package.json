@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "images:self-host": "node scripts/self-host-wp-images.mjs"
+    "images:self-host": "node scripts/self-host-wp-images.mjs",
+    "images:compress": "node scripts/compress-public-images.mjs"
   },
   "dependencies": {
     "@firebase/eslint-plugin-security-rules": "^0.0.2",

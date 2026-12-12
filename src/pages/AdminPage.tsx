@@ -1814,7 +1814,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
                       <img
                         src={siteContent.astaLogoUrl || "https://www.astanyc.com/uploads/1/3/1/3/131383421/astalogonew_4.png"}
                         onError={(e) => {
-                          (e.currentTarget as HTMLImageElement).src = '/logos/asta-logo.png';
+                          (e.currentTarget as HTMLImageElement).src = '/logos/asta-logo.webp';
                         }}
                         alt="ASTA Preview"
                         className="max-h-8 max-w-full object-contain"
@@ -1853,7 +1853,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
                       <img
                         src={siteContent.irsLogoUrl || "https://1000logos.net/wp-content/uploads/2022/03/IRS-Logo-1862-500x281.png"}
                         onError={(e) => {
-                          (e.currentTarget as HTMLImageElement).src = '/logos/irs-logo.png';
+                          (e.currentTarget as HTMLImageElement).src = '/logos/irs-logo.webp';
                         }}
                         alt="IRS Preview"
                         className="max-h-8 max-w-full object-contain"
@@ -1943,7 +1943,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
                       <img
                         src="/logos/tourradar-logo.svg"
                         onError={(e) => {
-                          (e.currentTarget as HTMLImageElement).src = '/logos/tourradar-logo.png';
+                          (e.currentTarget as HTMLImageElement).src = '/logos/tourradar-logo.webp';
                         }}
                         alt="TourRadar Preview"
                         className="max-h-6 max-w-full object-contain"
@@ -2020,7 +2020,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
                       <img
                         src="/logos/travelstride-logo.svg"
                         onError={(e) => {
-                          (e.currentTarget as HTMLImageElement).src = '/logos/travelstride-icon.png';
+                          (e.currentTarget as HTMLImageElement).src = '/logos/travelstride-icon.webp';
                         }}
                         alt="Travelstride Preview"
                         className="max-h-6 max-w-full object-contain"
@@ -2058,7 +2058,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
                   <div className="flex items-center gap-3 pt-1">
                     <div className="rounded-md bg-white border border-border p-2 flex items-center justify-center h-10 w-28 shrink-0">
                       <img
-                        src="/logos/viator-logo.png"
+                        src="/logos/viator-logo.webp"
                         alt="Viator Preview"
                         className="max-h-6 max-w-full object-contain"
                       />
@@ -2134,7 +2134,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
                       <img
                         src="/logos/trustpilot-logo.svg"
                         onError={(e) => {
-                          (e.currentTarget as HTMLImageElement).src = '/logos/trustpilot-logo.png';
+                          (e.currentTarget as HTMLImageElement).src = '/logos/trustpilot-logo.webp';
                         }}
                         alt="Trustpilot Preview"
                         className="max-h-5 max-w-full object-contain"
@@ -2172,7 +2172,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
                   <div className="flex items-center gap-3 pt-1">
                     <div className="rounded-md bg-white border border-border p-2 flex items-center justify-center h-10 w-28 shrink-0">
                       <img
-                        src="/logos/bookmundi-logo.png"
+                        src="/logos/bookmundi-logo.webp"
                         alt="Bookmundi Preview"
                         className="max-h-5 max-w-full object-contain"
                       />

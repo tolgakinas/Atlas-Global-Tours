@@ -81,7 +81,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       kicker: 'Max 10 Travelers',
       description:
         'Culturally rich multi-day routes across Europe, Asia, and Africa with immersive local dining and boutique lodging.',
-      image: '/countries/turkiye-europe.jpg',
+      image: '/countries/turkiye-europe.webp',
       cta: 'Explore Multi-Day',
       onClick: () => {
         setSelectedActivityFilter('All');
@@ -93,7 +93,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       kicker: 'UNESCO & Archaeology',
       description:
         'Ancient empires, living traditions, and architectural wonders decoded by licensed local historians.',
-      image: '/countries/egypt.jpg',
+      image: '/countries/egypt.webp',
       cta: 'Browse Cultural Routes',
       onClick: () => {
         setSelectedActivityFilter('Cultural');
@@ -105,7 +105,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       kicker: '2 to 6 Hours',
       description:
         'Zero-shopping city walks, skip-the-line palace visits, culinary tastings, and shore excursions.',
-      image: '/countries/jordan.jpg',
+      image: '/countries/jordan.webp',
       cta: 'View Day Tours',
       onClick: () => onNavigate('/day-tours'),
     },
@@ -114,7 +114,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       kicker: 'Tailored to Your Dates',
       description:
         'Design a private route for your family, friends, or travel club with dedicated guides and handpicked stays.',
-      image: '/countries/turkiye-europe.jpg',
+      image: '/countries/turkiye-europe.webp',
       cta: 'Plan a Custom Trip',
       onClick: () => onNavigate('/contact'),
     },
@@ -160,9 +160,9 @@ export const HomePage: React.FC<HomePageProps> = ({
   };
 
   const fallbackImages: Record<string, string> = {
-    Europe: '/countries/turkiye-europe.jpg',
-    Asia: '/countries/jordan.jpg',
-    Africa: '/countries/egypt.jpg',
+    Europe: '/countries/turkiye-europe.webp',
+    Asia: '/countries/jordan.webp',
+    Africa: '/countries/egypt.webp',
   };
 
   return (
@@ -628,7 +628,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
           <div className="relative overflow-hidden rounded-2xl border border-border min-h-[360px] lg:h-full">
             <img
-              src="/countries/turkiye-europe.jpg"
+              src="/countries/turkiye-europe.webp"
               alt="Guided small group journey in Türkiye"
               referrerPolicy="no-referrer"
               className="size-full object-cover"

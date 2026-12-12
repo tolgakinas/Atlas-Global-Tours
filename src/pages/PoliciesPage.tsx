@@ -1100,7 +1100,7 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({
                   title="ASTA Active Member"
                 >
                   <img
-                    src={siteContent.astaLogoUrl || "/logos/asta-logo.png"}
+                    src={siteContent.astaLogoUrl || "/logos/asta-logo.webp"}
                     alt="ASTA"
                     className="h-6 w-auto object-contain"
                   />
@@ -1110,7 +1110,7 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({
                   title="IRS Compliant Registered US Tour Operator"
                 >
                   <img
-                    src={siteContent.irsLogoUrl || "/logos/irs-logo.png"}
+                    src={siteContent.irsLogoUrl || "/logos/irs-logo.webp"}
                     alt="IRS"
                     className="h-6 w-auto object-contain"
                   />

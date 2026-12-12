@@ -789,29 +789,36 @@ async function startServer() {
   registerSeoRedirects(app, seoDeps, { isProd: IS_PROD });
   registerSeoFileRoutes(app, seoDeps);
 
-  // Old WordPress media URLs (/wp-content/uploads/YYYY/MM/file) keep working after
-  // cutover: they're served from the self-hosted copies in public/images/wp
-  // (see scripts/self-host-wp-images.mjs). Missing files get a plain 404, not the app shell.
-  const wpUploadsDir = path.resolve(__dirname, IS_PROD ? 'dist' : 'public', 'images', 'wp');
-  // The script stores JPEG/PNG uploads as .webp, so /x.jpg is answered with x.webp when only that exists.
-  app.use('/wp-content/uploads', (req: Request, _res: Response, next: NextFunction) => {
+  // Images converted to WebP keep answering at their old URLs: a request for
+  // /x.jpg (or .jpeg/.png/.avif) gets x.webp when only that exists. This keeps
+  // URLs stored in the database, Google Images entries and backlinks working.
+  // See scripts/compress-public-images.mjs and scripts/self-host-wp-images.mjs.
+  const publicRoot = path.resolve(__dirname, IS_PROD ? 'dist' : 'public');
+  const webpFallback = (dir: string) => (req: Request, _res: Response, next: NextFunction) => {
     const match = req.path.match(/^(.*)\.(jpe?g|png|avif)$/i);
-    if (match) {
-      let original: string;
-      let webp: string;
-      try {
-        original = path.join(wpUploadsDir, decodeURIComponent(req.path));
-        webp = path.join(wpUploadsDir, decodeURIComponent(`${match[1]}.webp`));
-      } catch {
-        return next(); // malformed %-encoding: let static/404 handle it
-      }
-      if (webp.startsWith(wpUploadsDir + path.sep) && !fs.existsSync(original) && fs.existsSync(webp)) {
-        req.url = `${match[1]}.webp`;
-      }
+    if (!match) return next();
+    let original: string;
+    let webp: string;
+    try {
+      original = path.join(dir, decodeURIComponent(req.path));
+      webp = path.join(dir, decodeURIComponent(`${match[1]}.webp`));
+    } catch {
+      return next(); // malformed %-encoding: let static/404 handle it
+    }
+    if (webp.startsWith(dir + path.sep) && !fs.existsSync(original) && fs.existsSync(webp)) {
+      req.url = `${match[1]}.webp`;
     }
     next();
-  });
-  app.use('/wp-content/uploads', express.static(wpUploadsDir, { index: false, maxAge: '30d' }));
+  };
+  for (const folder of ['countries', 'logos']) {
+    const dir = path.join(publicRoot, folder);
+    app.use(`/${folder}`, webpFallback(dir), express.static(dir, { index: false, maxAge: '30d' }));
+  }
+
+  // Old WordPress media URLs (/wp-content/uploads/YYYY/MM/file) are served from the
+  // self-hosted copies in public/images/wp. Missing files get a plain 404, not the app shell.
+  const wpUploadsDir = path.join(publicRoot, 'images', 'wp');
+  app.use('/wp-content/uploads', webpFallback(wpUploadsDir), express.static(wpUploadsDir, { index: false, maxAge: '30d' }));
   app.use('/wp-content/uploads', (_req: Request, res: Response) => {
     res.status(404).type('text/plain').send('Not found');
   });

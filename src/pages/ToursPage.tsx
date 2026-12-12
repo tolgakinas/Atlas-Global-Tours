@@ -199,9 +199,9 @@ export const ToursPage: React.FC<ToursPageProps> = ({
   };
 
   const fallbackImages: Record<string, string> = {
-    Europe: '/countries/turkiye-europe.jpg',
-    Asia: '/countries/jordan.jpg',
-    Africa: '/countries/egypt.jpg',
+    Europe: '/countries/turkiye-europe.webp',
+    Asia: '/countries/jordan.webp',
+    Africa: '/countries/egypt.webp',
   };
 
   return (

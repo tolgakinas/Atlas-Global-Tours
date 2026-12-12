@@ -771,7 +771,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <img
                 src="/logos/trustpilot-logo.svg"
                 onError={(e) => {
-                  (e.currentTarget as HTMLImageElement).src = '/logos/trustpilot-logo.png';
+                  (e.currentTarget as HTMLImageElement).src = '/logos/trustpilot-logo.webp';
                 }}
                 alt="Trustpilot"
                 className="h-6 w-auto max-w-[110px] object-contain transition-transform group-hover:scale-105"
@@ -793,7 +793,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               aria-label="Viator"
             >
               <img
-                src="/logos/viator-logo.png"
+                src="/logos/viator-logo.webp"
                 alt="Viator"
                 className="h-5 sm:h-5.5 w-auto max-w-[95px] object-contain transition-transform group-hover:scale-105"
                 loading="lazy"
@@ -816,7 +816,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <img
                 src="/logos/tourradar-logo.svg"
                 onError={(e) => {
-                  (e.currentTarget as HTMLImageElement).src = '/logos/tourradar-logo.png';
+                  (e.currentTarget as HTMLImageElement).src = '/logos/tourradar-logo.webp';
                 }}
                 alt="TourRadar"
                 className="h-5 w-auto max-w-[105px] object-contain transition-transform group-hover:scale-105"
@@ -882,7 +882,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <img
                 src="/logos/travelstride-logo.svg"
                 onError={(e) => {
-                  (e.currentTarget as HTMLImageElement).src = '/logos/travelstride-icon.png';
+                  (e.currentTarget as HTMLImageElement).src = '/logos/travelstride-icon.webp';
                 }}
                 alt="Travelstride"
                 className="h-5 w-auto max-w-[105px] object-contain transition-transform group-hover:scale-105"
@@ -955,7 +955,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               aria-label="Bookmundi"
             >
               <img
-                src="/logos/bookmundi-logo.png"
+                src="/logos/bookmundi-logo.webp"
                 alt="Bookmundi"
                 className="h-4.5 w-auto max-w-[100px] object-contain transition-transform group-hover:scale-105"
                 loading="lazy"
@@ -999,7 +999,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <img
                 src={siteContent.astaLogoUrl || "https://www.astanyc.com/uploads/1/3/1/3/131383421/astalogonew_4.png"}
                 onError={(e) => {
-                  (e.currentTarget as HTMLImageElement).src = '/logos/asta-logo.png';
+                  (e.currentTarget as HTMLImageElement).src = '/logos/asta-logo.webp';
                 }}
                 alt="ASTA Member - American Society of Travel Advisors"
                 className="h-8 sm:h-9 w-auto max-w-[110px] object-contain transition-transform group-hover:scale-105 shrink-0"
@@ -1023,7 +1023,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <img
                 src={siteContent.irsLogoUrl || "https://1000logos.net/wp-content/uploads/2022/03/IRS-Logo-1862-500x281.png"}
                 onError={(e) => {
-                  (e.currentTarget as HTMLImageElement).src = '/logos/irs-logo.png';
+                  (e.currentTarget as HTMLImageElement).src = '/logos/irs-logo.webp';
                 }}
                 alt="IRS Compliant - Internal Revenue Service"
                 className="h-8 sm:h-9 w-auto max-w-[95px] object-contain shrink-0"

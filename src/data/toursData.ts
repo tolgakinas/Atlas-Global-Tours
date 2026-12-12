@@ -23428,7 +23428,7 @@ const RAW_TOURS_DATA: Tour[] = [
     "hero_image": "https://atlasglobaltours.com/wp-content/uploads/2026/07/beautiful-woman-with-vietnam-culture-traditional-d-2026-03-26-11-57-00-utc-scaled.jpg",
     "gallery": [
       "https://atlasglobaltours.com/wp-content/uploads/2026/07/beautiful-woman-with-vietnam-culture-traditional-d-2026-03-26-11-57-00-utc-scaled.jpg",
-      "/countries/vietnam.jpg",
+      "/countries/vietnam.webp",
       "https://atlasglobaltours.com/wp-content/uploads/2026/07/hanoi-pagoda-and-lake-at-night-2026-01-08-01-43-38-utc-scaled.jpg",
       "https://atlasglobaltours.com/wp-content/uploads/2026/07/ha-long-bay-south-china-sea-vietnam-2026-01-05-04-56-16-utc-scaled.jpg",
       "https://atlasglobaltours.com/wp-content/uploads/2026/07/floating-markets-are-a-common-tradition-throughout-2026-03-25-00-57-45-utc-scaled.jpg",
@@ -24929,7 +24929,7 @@ const RAW_TOURS_DATA: Tour[] = [
     "hero_image": "https://atlasglobaltours.com/wp-content/uploads/2026/06/a-beautiful-tanzania-wildlife-picture-of-world-2026-03-19-02-06-52-utc-scaled.jpg",
     "gallery": [
       "https://atlasglobaltours.com/wp-content/uploads/2026/06/a-beautiful-tanzania-wildlife-picture-of-world-2026-03-19-02-06-52-utc-scaled.jpg",
-      "/countries/kenya.jpg",
+      "/countries/kenya.webp",
       "https://atlasglobaltours.com/wp-content/uploads/2026/06/cheetah-sitting-atop-a-fallen-tree-branch-2026-03-19-01-51-51-utc-scaled.jpg",
       "https://atlasglobaltours.com/wp-content/uploads/2026/06/elephant-in-savannah-with-buffalo-herd-and-trees-2026-03-18-06-42-11-utc-scaled.jpeg",
       "https://atlasglobaltours.com/wp-content/uploads/2026/06/elephants-in-park-2026-03-19-10-44-57-utc-scaled.jpg",
@@ -26405,7 +26405,7 @@ const RAW_TOURS_DATA: Tour[] = [
     "hero_image": "https://atlasglobaltours.com/wp-content/uploads/2026/06/elephants-bathing-in-the-river-pinnawala-elephant-2026-03-17-00-02-19-utc-scaled.jpg",
     "gallery": [
       "https://atlasglobaltours.com/wp-content/uploads/2026/06/elephants-bathing-in-the-river-pinnawala-elephant-2026-03-17-00-02-19-utc-scaled.jpg",
-      "/countries/sri-lanka.jpg",
+      "/countries/sri-lanka.webp",
       "https://atlasglobaltours.com/wp-content/uploads/2026/06/siarhei-palishchuk-kSUDzuVslS0-unsplash-scaled.jpg",
       "https://atlasglobaltours.com/wp-content/uploads/2026/06/hendrik-cornelissen-jpTT_SAU034-unsplash-scaled.jpg",
       "https://atlasglobaltours.com/wp-content/uploads/2026/06/fishing-boat-on-the-beach-at-sunset-sri-lanka-2026-03-17-08-40-15-utc-scaled.jpg",
@@ -30859,8 +30859,8 @@ const RAW_TOURS_DATA: Tour[] = [
     "hero_image": "https://atlasglobaltours.com/wp-content/uploads/2022/03/536de799-0f9c-44be-9bd5-48d9514c32a7.webp",
     "gallery": [
       "https://atlasglobaltours.com/wp-content/uploads/2022/03/536de799-0f9c-44be-9bd5-48d9514c32a7.webp",
-      "/countries/romania.jpg",
-      "/countries/hungary.jpg",
+      "/countries/romania.webp",
+      "/countries/hungary.webp",
       "https://atlasglobaltours.com/wp-content/uploads/2025/01/young-adults-having-fun-while-folk-dancing-scaled.jpg",
       "https://atlasglobaltours.com/wp-content/uploads/2025/01/aerial-drone-view-historic-centre-sighisoara-romania-scaled.jpg",
       "https://atlasglobaltours.com/wp-content/uploads/2025/01/aerial-drone-view-council-square-brasov-romania-scaled.jpg",
@@ -35268,13 +35268,13 @@ const RAW_TOURS_DATA: Tour[] = [
     "code": "IBT",
     "summary": "Embark on an unforgettable journey through the heart of the Balkans, where history, culture, and natural beautyintertwine to create a truly remarkable travel experience.",
     "description": "Embark on an unforgettable journey through the heart of the Balkans, where history, culture, and natural beautyintertwine to create a truly remarkable travel experience.\n\nBegin in Budapest, Hungary’s grand capital, where the Danube River elegantly divides Buda and Pest. Admire the stunning Buda Castle, the iconic Parliament Building, and soak in the city’s vibrant atmosphere. Continue south to Pécs, a charming Hungarian gem known for its Roman ruins, Ottoman mosques, and Mediterranean flair.\n\nCross into Serbia and discover Belgrade, an energetic capital where the Kalemegdan Fortress offers sweeping river views and Skadarlija Street captures the city’s bohemian soul. Nature enthusiasts will be captivated by Tara National Park, a pristine landscape of mountains, forests, and wildlife.\n\nIn Sarajevo, experience a unique blend of East and West, exploring the city’s historic bazaar, the poignant Tunnel Museum, and streets steeped in resilience and culture. Travel onward to Mostar, famed for its elegant Stari Most bridge, where cobblestone alleys and riverside cafés create a timeless atmosphere.\n\nContinue your adventure along the Adriatic coast to Split, where Diocletian’s Palace forms the living heart of the city, before reaching Dubrovnik, the “Pearl of the Adriatic.” Stroll its medieval walls, enjoy panoramic sea views, and feel the charm of its UNESCO-listed Old Town.\n\nConclude your journey in Kotor, Montenegro, a peaceful bay town surrounded by dramatic mountains and centuries-old fortifications. With its blend of ancient history, scenic landscapes, and coastal serenity, Kotor provides the perfect finale to your Balkan adventure.",
-    "hero_image": "/countries/croatia.jpg",
+    "hero_image": "/countries/croatia.webp",
     "gallery": [
-      "/countries/croatia.jpg",
-      "/countries/bosnia.jpg",
-      "/countries/montenegro.jpg",
-      "/countries/serbia.jpg",
-      "/countries/hungary.jpg",
+      "/countries/croatia.webp",
+      "/countries/bosnia.webp",
+      "/countries/montenegro.webp",
+      "/countries/serbia.webp",
+      "/countries/hungary.webp",
       "https://atlasglobaltours.com/wp-content/uploads/2025/02/Dubrovnik_Croatia5.jpg",
       "https://atlasglobaltours.com/wp-content/uploads/2025/02/Dubrovnik_Croatia6.jpg",
       "https://atlasglobaltours.com/wp-content/uploads/2025/02/Dubrovnik_Croatia8.jpg",
@@ -36745,9 +36745,9 @@ const RAW_TOURS_DATA: Tour[] = [
     "hero_image": "https://atlasglobaltours.com/wp-content/uploads/2022/03/85939147-b912-4ee3-a608-e2835d4b8df0.webp",
     "gallery": [
       "https://atlasglobaltours.com/wp-content/uploads/2022/03/85939147-b912-4ee3-a608-e2835d4b8df0.webp",
-      "/countries/georgia.jpg",
-      "/countries/armenia.jpg",
-      "/countries/azerbaijan.jpg",
+      "/countries/georgia.webp",
+      "/countries/armenia.webp",
+      "/countries/azerbaijan.webp",
       "https://atlasglobaltours.com/wp-content/uploads/2025/01/pexels-niksenges-3559972-2-scaled.jpg",
       "https://atlasglobaltours.com/wp-content/uploads/2025/01/pexels-tomas-malik-793526-2990848-2-scaled.jpg",
       "https://atlasglobaltours.com/wp-content/uploads/2025/01/pexels-orlovamaria-4916521-2-scaled.jpg",
@@ -39680,10 +39680,10 @@ const RAW_TOURS_DATA: Tour[] = [
     "code": "IOE",
     "summary": "These two nations offer a journey where ultra-modern cities coexist with timeless traditions, inviting travelers to uncover the rich stories of the past while embracing the excitement of the present.",
     "description": "These two nations offer a journey where ultra-modern cities coexist with timeless traditions, inviting travelers to uncover the rich stories of the past while embracing the excitement of the present.\n\nBegin in the bustling ports of Muscat and Muttrah, where Oman's vibrant heritage comes alive. Explore magnificent Islamic forts, ancient mud-brick homes, and aromatic souqs filled with spices, textiles, and local crafts. Embark on thrilling adventures in the Wahiba Sands, meet the Bedouins, and soak in the breathtaking landscapes of Jebel Shams and Wadi Bani Awf. Conclude your journey back in the charming seaside capital, where the blend of tradition and modernity leaves a lasting impression.",
-    "hero_image": "/countries/oman.jpg",
+    "hero_image": "/countries/oman.webp",
     "gallery": [
-      "/countries/oman.jpg",
-      "/countries/uae.jpg",
+      "/countries/oman.webp",
+      "/countries/uae.webp",
       "https://atlasglobaltours.com/wp-content/uploads/2025/01/pexels-mohamed-hamdi-510308652-20117731-scaled.jpg",
       "https://atlasglobaltours.com/wp-content/uploads/2025/01/pexels-cleireny-19840387-scaled.jpg",
       "https://atlasglobaltours.com/wp-content/uploads/2025/01/pexels-theoriginalpem-691552-scaled.jpg",
@@ -41377,7 +41377,7 @@ export const DESTINATION_REGIONS: DestinationRegion[] = [
     continent: "Europe",
     subtitle: "Byzantine & Ottoman Crossroads",
     description: "The imperial capital where East meets West — historic Sultanahmet, secret rooftop passages, Bosphorus ferries, Galata, and the Princes Islands.",
-    heroImage: "/countries/turkiye-europe.jpg",
+    heroImage: "/countries/turkiye-europe.webp",
     places: ["Sultanahmet & Old City", "Topkapı Palace", "Galata, Fener & Balat", "Taksim & Pera", "Princes Islands"]
   },
   {
@@ -41395,7 +41395,7 @@ export const DESTINATION_REGIONS: DestinationRegion[] = [
     continent: "Europe",
     subtitle: "Medieval Castles, Fjord-Like Bays & Forest Ranges",
     description: "From Danube riverfronts in Budapest through Sarajevo and the Bay of Kotor, to Transylvania fortified Saxon churches and the Carpathian range.",
-    heroImage: "/countries/montenegro.jpg",
+    heroImage: "/countries/montenegro.webp",
     places: ["Budapest & Danube", "Sarajevo & Mostar", "Bay of Kotor Montenegro", "Transylvania Bran Castle", "Maramureș"]
   },
 
@@ -41405,7 +41405,7 @@ export const DESTINATION_REGIONS: DestinationRegion[] = [
     continent: "Europe",
     subtitle: "Land of Fairy Chimneys & Underground Cities",
     description: "Surreal volcanic valleys, troglodyte rock-carved churches, subterranean labyrinth settlements, and dawn balloon flights over Göreme.",
-    heroImage: "/countries/turkiye-asia.jpg",
+    heroImage: "/countries/turkiye-asia.webp",
     places: ["Göreme & Rose Valley", "Pigeon Valley", "Uçhisar", "Derinkuyu Underground City", "Hattusa Hittite Capital"]
   },
   {
@@ -41423,7 +41423,7 @@ export const DESTINATION_REGIONS: DestinationRegion[] = [
     continent: "Europe",
     subtitle: "Epic Cross-Country Journeys",
     description: "Travel Türkiye the poetic way — onboard historic railways across Anatolian plateaus, or embark on seamless multi-region grand expeditions.",
-    heroImage: "/countries/turkiye-asia.jpg",
+    heroImage: "/countries/turkiye-asia.webp",
     places: ["Eastern Express Route", "Ankara to Kars", "Western & Eastern Combined Circuit", "All-Türkiye Expedition"]
   },
 
@@ -41434,7 +41434,7 @@ export const DESTINATION_REGIONS: DestinationRegion[] = [
     continent: "Asia",
     subtitle: "Cradle of Wine & Mountain Strongholds",
     description: "Old Tbilisi balconies, 8,000 years of Georgian winemaking in Kakheti, Armenia cliff-hanging monasteries beneath Mount Ararat, and Baku.",
-    heroImage: "/countries/georgia.jpg",
+    heroImage: "/countries/georgia.webp",
     places: ["Tbilisi & Kazbegi", "Khor Virap Armenia", "Baku Old City", "Caucasus Mountain Passes"]
   },
   {
@@ -41443,7 +41443,7 @@ export const DESTINATION_REGIONS: DestinationRegion[] = [
     continent: "Asia",
     subtitle: "Rose-Red Canyons, Bedouin Glamping & Desert Forts",
     description: "The ancient rock-hewn treasury of Petra, lunar red sands of Wadi Rum, dramatic fjords of Musandam in Oman, and traditional spice souqs.",
-    heroImage: "/countries/jordan.jpg",
+    heroImage: "/countries/jordan.webp",
     places: ["Jordan (Petra & Wadi Rum)", "Dead Sea", "Oman (Muscat & Nizwa)", "Wahiba Sands Desert", "Dubai Heritage"]
   },
   {
@@ -41452,7 +41452,7 @@ export const DESTINATION_REGIONS: DestinationRegion[] = [
     continent: "Asia",
     subtitle: "Emerald Waters, Ancient Citadels & Spice Hills",
     description: "Limestone karsts of Halong Bay and Hoi An lantern streets in Vietnam; Sigiriya Lion Rock and wild elephant sanctuaries in Sri Lanka.",
-    heroImage: "/countries/vietnam.jpg",
+    heroImage: "/countries/vietnam.webp",
     places: ["Halong Bay & Hanoi", "Ancient Hoi An", "Sigiriya Rock Fortress", "Kandy & Tea Hills", "Yala National Park"]
   },
 
@@ -41463,7 +41463,7 @@ export const DESTINATION_REGIONS: DestinationRegion[] = [
     continent: "Africa",
     subtitle: "Pyramids, Sahara Dunes & Imperial Medinas",
     description: "Giza Pyramids and private Dahabiya Nile river sailing in Egypt; labyrinth souqs and Erg Chebbi dunes in Morocco; Carthage and troglodyte ksars in Tunisia.",
-    heroImage: "/countries/egypt.jpg",
+    heroImage: "/countries/egypt.webp",
     places: ["Egypt (Giza Pyramids & Nile)", "Morocco (Marrakech & Sahara)", "Tunisia (Carthage & El Jem)", "Abu Simbel"]
   },
   {
@@ -41472,7 +41472,7 @@ export const DESTINATION_REGIONS: DestinationRegion[] = [
     continent: "Africa",
     subtitle: "The Great Migration & Savanna Wildlife",
     description: "Unfiltered wilderness in Masai Mara and Lake Nakuru — witness the Great Migration, tracking the Big Five with expert Maasai naturalists.",
-    heroImage: "/countries/kenya.jpg",
+    heroImage: "/countries/kenya.webp",
     places: ["Masai Mara National Reserve", "Lake Nakuru", "Great Rift Valley", "Nairobi Heritage"]
   }
 ];
@@ -41497,7 +41497,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     flag: "🇹🇷",
     subtitle: "Istanbul Crossroads, Cappadocia & Turquoise Coast",
     description: "Imperial Sultanahmet, dawn hot air balloons over Cappadocia's fairy chimneys, ancient Ephesus, crystal-clear Lycian coves, and 12,000-year-old Göbeklitepe.",
-    heroImage: "/countries/turkiye-europe.jpg",
+    heroImage: "/countries/turkiye-europe.webp",
     places: ["Istanbul & Bosphorus", "Cappadocia & Göreme", "Ephesus & Pamukkale", "Kaş & Lycian Way", "Göbeklitepe & Mount Nemrut"]
   },
   {
@@ -41507,7 +41507,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     flag: "🇭🇺",
     subtitle: "Danube Pearl & Central European Splendor",
     description: "The grand Danube riverfront in Budapest, Gothic Parliament, historic thermal baths, and royal castle vistas.",
-    heroImage: "/countries/hungary.jpg",
+    heroImage: "/countries/hungary.webp",
     places: ["Budapest Danube Riverfront", "Buda Castle District", "Fisherman's Bastion"]
   },
   {
@@ -41517,7 +41517,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     flag: "🇷🇴",
     subtitle: "Transylvanian Castles & Carpathian Vistas",
     description: "Legendary Bran Castle, Saxon fortified churches, medieval Brașov, and wild Carpathian mountain routes.",
-    heroImage: "/countries/romania.jpg",
+    heroImage: "/countries/romania.webp",
     places: ["Transylvania Bran Castle", "Brașov Citadel", "Carpathian Ranges", "Sighișoara"]
   },
   {
@@ -41527,7 +41527,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     flag: "🇧🇦",
     subtitle: "Ottoman Bridges & Emerald Neretva Valley",
     description: "Historic Mostar Old Bridge, cobblestone Baščaršija in Sarajevo, and lush Balkan gorge landscapes.",
-    heroImage: "/countries/bosnia.jpg",
+    heroImage: "/countries/bosnia.webp",
     places: ["Mostar Old Bridge", "Sarajevo Old Town", "Neretva River Canyon"]
   },
   {
@@ -41537,7 +41537,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     flag: "🇲🇪",
     subtitle: "Fjord of Kotor & Dinaric Alps",
     description: "Sublime fjord-like Bay of Kotor, Venetian coastal citadels, and dramatic mountain peaks meeting the Adriatic.",
-    heroImage: "/countries/montenegro.jpg",
+    heroImage: "/countries/montenegro.webp",
     places: ["Bay of Kotor", "Perast Islets", "Kotor Old Town Fortress"]
   },
   {
@@ -41547,7 +41547,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     flag: "🇭🇷",
     subtitle: "Dalmatian Coast & Adriatic Heritage",
     description: "The fortified marble walls of Dubrovnik, pristine Adriatic archipelagos, and ancient Roman palace cities.",
-    heroImage: "/countries/croatia.jpg",
+    heroImage: "/countries/croatia.webp",
     places: ["Dubrovnik Old City Walls", "Dalmatian Coastline", "Pelješac Peninsula"]
   },
   {
@@ -41557,7 +41557,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     flag: "🇷🇸",
     subtitle: "Belgrade Fortress & Danube Confluence",
     description: "Where the Sava meets the Danube — historic Kalemegdan fortress, lively Bohemian quarters, and riverside culture.",
-    heroImage: "/countries/serbia.jpg",
+    heroImage: "/countries/serbia.webp",
     places: ["Belgrade Kalemegdan", "Skadarlija Quarter", "Danube Riverbanks"]
   },
 
@@ -41569,7 +41569,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     flag: "🇯🇴",
     subtitle: "Rose-Red Petra & Mars-Like Wadi Rum",
     description: "Walk the Siq to the Treasury in ancient Nabataean Petra, sleep under desert stars in Wadi Rum, and float in the Dead Sea.",
-    heroImage: "/countries/jordan.jpg",
+    heroImage: "/countries/jordan.webp",
     places: ["Petra Rock Treasury", "Wadi Rum Red Dunes", "Dead Sea Floating", "Amman Citadel", "Jerash Ruins"]
   },
   {
@@ -41579,7 +41579,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     flag: "🇬🇪",
     subtitle: "High Caucasus Peaks & 8,000-Year Wine Cradles",
     description: "Gergeti Trinity Church beneath Mount Kazbek, ancient amphora wine cellars of Kakheti, and Tbilisi's carved balconies.",
-    heroImage: "/countries/georgia.jpg",
+    heroImage: "/countries/georgia.webp",
     places: ["Tbilisi Old Town", "Kazbegi Mount Gergeti", "Kakheti Wine Valley", "Gudauri Pass"]
   },
   {
@@ -41589,7 +41589,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     flag: "🇦🇲",
     subtitle: "Monasteries in the Shadow of Mount Ararat",
     description: "Cliffside Khor Virap monastery, pagan temple of Garni, azure Lake Sevan, and millennia of UNESCO sacred architecture.",
-    heroImage: "/countries/armenia.jpg",
+    heroImage: "/countries/armenia.webp",
     places: ["Khor Virap Monastery", "Yerevan Cascade", "Lake Sevan", "Garni Temple & Geghard"]
   },
   {
@@ -41599,7 +41599,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     flag: "🇦🇿",
     subtitle: "Land of Fire, Silk Road & Caspian Winds",
     description: "Walled medieval fortress of Icherisheher in Baku, ancient Gobustan petroglyphs, bubbling mud volcanoes, and Sheki palaces.",
-    heroImage: "/countries/azerbaijan.jpg",
+    heroImage: "/countries/azerbaijan.webp",
     places: ["Baku Icherisheher", "Gobustan Rock Art", "Sheki Silk Road Palace", "Ateshgah Fire Temple"]
   },
   {
@@ -41609,7 +41609,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     flag: "🇴🇲",
     subtitle: "Frankincense Canyons, Oases & Wahiba Dunes",
     description: "Grand Sultan Qaboos Mosque, swimming through emerald pools of Wadi Shab, historic Nizwa fort, and Bedouin desert camps.",
-    heroImage: "/countries/oman.jpg",
+    heroImage: "/countries/oman.webp",
     places: ["Muscat Grand Mosque", "Wadi Shab Canyon Pools", "Wahiba Sands Desert", "Nizwa Fort Souq"]
   },
   {
@@ -41619,7 +41619,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     flag: "🇦🇪",
     subtitle: "Futuristic Skylines & Arabian Heritage",
     description: "The gleaming white marble domes of Sheikh Zayed Grand Mosque, historic Al Fahidi creekside, and golden dunes.",
-    heroImage: "/countries/uae.jpg",
+    heroImage: "/countries/uae.webp",
     places: ["Abu Dhabi Sheikh Zayed Mosque", "Dubai Old Creek & Souqs", "Liwa Desert Oasis"]
   },
   {
@@ -41629,7 +41629,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     flag: "🇻🇳",
     subtitle: "Halong Bay Limestone Karsts & Hoi An Lanterns",
     description: "Sail emerald waters among towering karst islands in Halong Bay, explore Hanoi's French-colonial quarters, and stroll lantern-lit Hoi An.",
-    heroImage: "/countries/vietnam.jpg",
+    heroImage: "/countries/vietnam.webp",
     places: ["Halong Bay Overnight Junk", "Hanoi Old Quarter", "Hoi An Ancient Town", "Mekong Delta"]
   },
   {
@@ -41639,7 +41639,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     flag: "🇱🇰",
     subtitle: "Lion Rock Citadel, Tea Hills & Leopard Safaris",
     description: "Climb the ancient fifth-century palace fortress of Sigiriya, ride the scenic mountain tea train, and track leopards in Yala.",
-    heroImage: "/countries/sri-lanka.jpg",
+    heroImage: "/countries/sri-lanka.webp",
     places: ["Sigiriya Rock Fortress", "Kandy Temple of Tooth", "Ella Scenic Tea Train", "Yala Wildlife Safari"]
   },
 
@@ -41651,7 +41651,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     flag: "🇪🇬",
     subtitle: "Pyramids of Giza & Private Dahabiya Nile Cruise",
     description: "The Great Pyramids and Sphinx, royal tombs in the Valley of the Kings, serene Nile sailing on a traditional Dahabiya, and colossal Abu Simbel.",
-    heroImage: "/countries/egypt.jpg",
+    heroImage: "/countries/egypt.webp",
     places: ["Giza Pyramids & Sphinx", "Valley of the Kings Luxor", "Nile Dahabiya Sailing", "Abu Simbel Sun Temples", "Aswan Philae"]
   },
   {
@@ -41661,7 +41661,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     flag: "🇲🇦",
     subtitle: "Imperial Medinas, Atlas Passes & Sahara Erg Chebbi",
     description: "Spice-scented alleys of Marrakech and Fez, mudbrick kasbahs of Ouarzazate, and camel treks across shifting Sahara dunes.",
-    heroImage: "/countries/morocco.jpg",
+    heroImage: "/countries/morocco.webp",
     places: ["Marrakech Jemaa el-Fnaa", "Fez Ancient Medina", "Aït Benhaddou Kasbah", "Merzouga Sahara Dunes"]
   },
   {
@@ -41671,7 +41671,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     flag: "🇹🇳",
     subtitle: "Carthage Antiquities & Blue-and-White Sidi Bou Said",
     description: "Legendary Roman Carthage, seaside cobblestones of Sidi Bou Said, magnificent Roman amphitheater of El Jem, and desert ksars.",
-    heroImage: "/countries/tunisia.jpg",
+    heroImage: "/countries/tunisia.webp",
     places: ["Carthage Archaeological Site", "Sidi Bou Said Cliffs", "El Jem Roman Amphitheater", "Kairouan Medina"]
   },
   {
@@ -41681,7 +41681,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     flag: "🇰🇪",
     subtitle: "Maasai Mara Big Five & Great Rift Valley",
     description: "Witness the legendary Great Migration across the endless plains of the Maasai Mara, guided by native naturalist trackers.",
-    heroImage: "/countries/kenya.jpg",
+    heroImage: "/countries/kenya.webp",
     places: ["Masai Mara National Reserve", "Lake Nakuru Rhino Sanctuary", "Great Rift Valley Scarp", "Amboseli Kilimanjaro Views"]
   }
 ];
