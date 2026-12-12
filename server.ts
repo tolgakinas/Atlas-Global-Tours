@@ -5,11 +5,18 @@ import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 import Stripe from 'stripe';
-import { TOURS_DATA } from './src/data/toursData.ts';
+import {
+  TOURS_DATA,
+  filterUpcomingDepartures,
+  isPastDepartureDate,
+} from './src/data/toursData.ts';
 import { calculateDayTourPricing } from './src/utils/dayTourPricing.ts';
 import {
   calculatePaymentPlan,
   clampInstallmentTerms,
+  evaluateBookingCutoff,
+  resolveDayTourDepartureTime,
+  resolveTourTimezoneOffsetMinutes,
   type AppliedPromoInput,
   type InstallmentItem,
   type PaymentPlanType,
@@ -22,7 +29,11 @@ import {
   type PromoScope,
   type PublicPromoSummary,
 } from './src/utils/promoCodes.ts';
-import { getPublishedJournalPostsForSeo, registerJournalAndSoroRoutes } from './server/journalStore.ts';
+import {
+  getPublishedJournalPostsForSeo,
+  registerJournalAndSoroRoutes,
+  startSeoPostsRefresh,
+} from './server/journalStore.ts';
 import {
   getRouteMetaForRequest,
   injectRouteMeta,
@@ -30,21 +41,40 @@ import {
   registerSeoRedirects,
   type SeoDeps,
 } from './server/seo.ts';
+import { registerDatabaseRoutes } from './server/databaseRoutes.ts';
+import { tryAuthenticateFirebaseRequest, type AuthRequest } from './src/middleware/auth.ts';
+import { isSqlConfigured } from './src/db/index.ts';
+import {
+  deletePromoCodeDb,
+  getAppSettingDb,
+  incrementPromoRedemptionDb,
+  listDeparturesDb,
+  listPromoCodesDb,
+  listTourOverridesDb,
+  saveAppSettingDb,
+  upsertPromoCodeDb,
+} from './src/db/repository.ts';
+import { applyDepartureOverridesToTour } from './src/utils/departurePricing.ts';
+import {
+  buildAdminEmailContent,
+  buildInquiryEmailContent,
+  buildNewsletterAdminAlertEmail,
+  buildNewsletterWelcomeEmail,
+  buildTravelerConfirmationEmail,
+  escapeHtml,
+  getEmailConfig,
+  getResendDiagnostics,
+  sendResendEmail,
+  type BookingNotificationPayload,
+} from './server/emailService.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
-const LEGACY_INFO_EMAIL = 'info@atlasglobaltours.com';
-const rawAdminEmail = (process.env.ADMIN_BOOKING_EMAIL || '').trim();
-const ADMIN_BOOKING_EMAIL =
-  !rawAdminEmail || rawAdminEmail.toLowerCase() === LEGACY_INFO_EMAIL
-    ? 'bookings@atlasglobaltours.com'
-    : rawAdminEmail;
-const DEFAULT_EMAIL_FROM = 'Atlas Global Tours <bookings@atlasglobaltours.com>';
 
-// Simple in-memory rate limiter for booking notifications (15 requests per 15 minutes per IP)
+// Simple in-memory rate limiter for booking & inquiry email notifications (15 requests per 15 minutes per IP)
 const RATE_WINDOW_MS = 15 * 60 * 1000;
 const RATE_MAX_REQUESTS = 15;
 const rateBuckets = new Map<string, { count: number; resetAt: number }>();
@@ -58,15 +88,6 @@ function isRateLimited(ip: string): boolean {
   }
   entry.count += 1;
   return entry.count > RATE_MAX_REQUESTS;
-}
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
 }
 
 function cleanSingleLine(value: unknown, maxLen = 200): string {
@@ -135,13 +156,26 @@ const countedPromoRedemptions = new Set<string>();
 const DATA_DIR = path.resolve(__dirname, '.data');
 const PROMO_CODES_FILE = path.join(DATA_DIR, 'promo-codes.json');
 const ADMIN_AUTH_FILE = path.join(DATA_DIR, 'admin-auth.json');
+const OPS_AUTH_FILE = path.join(DATA_DIR, 'ops-auth.json');
 
 const SESSION_SIGNING_SECRET =
   (process.env.ADMIN_SESSION_SECRET || '').trim() || crypto.randomBytes(32).toString('hex');
-const ADMIN_TOKEN_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
+const ADMIN_TOKEN_TTL_MS = 8 * 60 * 60 * 1000; // 8 hours
+const ADMIN_AUTH_SETTING_KEY = 'admin_passcode_auth';
+const OPS_AUTH_SETTING_KEY = 'ops_passcode_auth';
 
-// Rate limiter for admin login & promo validation (20 requests / 15 min per IP)
-const AUTH_RATE_MAX = 20;
+// Server-side revocation registry for signed-out / locked Cockpit tokens (jti -> exp)
+const revokedAdminTokens = new Map<string, number>();
+
+function pruneRevokedTokens(): void {
+  const now = Date.now();
+  for (const [jti, exp] of revokedAdminTokens.entries()) {
+    if (exp <= now) revokedAdminTokens.delete(jti);
+  }
+}
+
+// Rate limiter for admin/ops login & claim attempts (10 requests / 15 min per IP)
+const AUTH_RATE_MAX = 10;
 const authRateBuckets = new Map<string, { count: number; resetAt: number }>();
 
 function isAuthRateLimited(ip: string): boolean {
@@ -167,10 +201,13 @@ interface StoredAdminAuth {
   claimedAt: string;
 }
 
-function readClaimedAdminAuth(): StoredAdminAuth | null {
+let cachedClaimedAdminAuth: StoredAdminAuth | null = null;
+let cachedClaimedOpsAuth: StoredAdminAuth | null = null;
+
+function readStoredAuthLocal(filePath: string): StoredAdminAuth | null {
   try {
-    if (!fs.existsSync(ADMIN_AUTH_FILE)) return null;
-    const raw = JSON.parse(fs.readFileSync(ADMIN_AUTH_FILE, 'utf-8')) as Partial<StoredAdminAuth>;
+    if (!fs.existsSync(filePath)) return null;
+    const raw = JSON.parse(fs.readFileSync(filePath, 'utf-8')) as Partial<StoredAdminAuth>;
     if (typeof raw.saltHex === 'string' && typeof raw.hashHex === 'string') {
       return {
         saltHex: raw.saltHex,
@@ -184,8 +221,57 @@ function readClaimedAdminAuth(): StoredAdminAuth | null {
   return null;
 }
 
-function saveClaimedAdminAuth(passcode: string): StoredAdminAuth {
-  ensureDataDir();
+async function readClaimedAdminAuth(): Promise<StoredAdminAuth | null> {
+  if (cachedClaimedAdminAuth) return cachedClaimedAdminAuth;
+  const local = readStoredAuthLocal(ADMIN_AUTH_FILE);
+  if (local) {
+    cachedClaimedAdminAuth = local;
+    return local;
+  }
+  if (isSqlConfigured()) {
+    try {
+      const fromDb = await getAppSettingDb<Partial<StoredAdminAuth>>(ADMIN_AUTH_SETTING_KEY);
+      if (fromDb && typeof fromDb.saltHex === 'string' && typeof fromDb.hashHex === 'string') {
+        cachedClaimedAdminAuth = {
+          saltHex: fromDb.saltHex,
+          hashHex: fromDb.hashHex,
+          claimedAt: typeof fromDb.claimedAt === 'string' ? fromDb.claimedAt : new Date().toISOString(),
+        };
+        return cachedClaimedAdminAuth;
+      }
+    } catch {
+      // fall through
+    }
+  }
+  return null;
+}
+
+async function readClaimedOpsAuth(): Promise<StoredAdminAuth | null> {
+  if (cachedClaimedOpsAuth) return cachedClaimedOpsAuth;
+  const local = readStoredAuthLocal(OPS_AUTH_FILE);
+  if (local) {
+    cachedClaimedOpsAuth = local;
+    return local;
+  }
+  if (isSqlConfigured()) {
+    try {
+      const fromDb = await getAppSettingDb<Partial<StoredAdminAuth>>(OPS_AUTH_SETTING_KEY);
+      if (fromDb && typeof fromDb.saltHex === 'string' && typeof fromDb.hashHex === 'string') {
+        cachedClaimedOpsAuth = {
+          saltHex: fromDb.saltHex,
+          hashHex: fromDb.hashHex,
+          claimedAt: typeof fromDb.claimedAt === 'string' ? fromDb.claimedAt : new Date().toISOString(),
+        };
+        return cachedClaimedOpsAuth;
+      }
+    } catch {
+      // fall through
+    }
+  }
+  return null;
+}
+
+async function saveClaimedAdminAuth(passcode: string): Promise<StoredAdminAuth> {
   const saltHex = crypto.randomBytes(16).toString('hex');
   const hashHex = crypto.scryptSync(passcode, saltHex, 64).toString('hex');
   const record: StoredAdminAuth = {
@@ -193,7 +279,37 @@ function saveClaimedAdminAuth(passcode: string): StoredAdminAuth {
     hashHex,
     claimedAt: new Date().toISOString(),
   };
-  fs.writeFileSync(ADMIN_AUTH_FILE, JSON.stringify(record, null, 2), { mode: 0o600 });
+  cachedClaimedAdminAuth = record;
+  try {
+    ensureDataDir();
+    fs.writeFileSync(ADMIN_AUTH_FILE, JSON.stringify(record, null, 2), { mode: 0o600 });
+  } catch {
+    // ignore local FS write failure if container FS is ephemeral
+  }
+  if (isSqlConfigured()) {
+    await saveAppSettingDb(ADMIN_AUTH_SETTING_KEY, record as unknown as Record<string, unknown>);
+  }
+  return record;
+}
+
+async function saveClaimedOpsAuth(passcode: string): Promise<StoredAdminAuth> {
+  const saltHex = crypto.randomBytes(16).toString('hex');
+  const hashHex = crypto.scryptSync(passcode, saltHex, 64).toString('hex');
+  const record: StoredAdminAuth = {
+    saltHex,
+    hashHex,
+    claimedAt: new Date().toISOString(),
+  };
+  cachedClaimedOpsAuth = record;
+  try {
+    ensureDataDir();
+    fs.writeFileSync(OPS_AUTH_FILE, JSON.stringify(record, null, 2), { mode: 0o600 });
+  } catch {
+    // ignore local FS write failure if container FS is ephemeral
+  }
+  if (isSqlConfigured()) {
+    await saveAppSettingDb(OPS_AUTH_SETTING_KEY, record as unknown as Record<string, unknown>);
+  }
   return record;
 }
 
@@ -203,12 +319,12 @@ function timingSafeCompareStrings(a: string, b: string): boolean {
   return crypto.timingSafeEqual(hashA, hashB);
 }
 
-function verifyAdminPasscode(candidate: string): boolean {
+async function verifyAdminPasscode(candidate: string): Promise<boolean> {
   const envPasscode = (process.env.ADMIN_PASSCODE || '').trim();
   if (envPasscode) {
     return timingSafeCompareStrings(candidate, envPasscode);
   }
-  const claimed = readClaimedAdminAuth();
+  const claimed = await readClaimedAdminAuth();
   if (!claimed) return false;
   const derived = crypto.scryptSync(candidate, claimed.saltHex, 64);
   const stored = Buffer.from(claimed.hashHex, 'hex');
@@ -216,21 +332,41 @@ function verifyAdminPasscode(candidate: string): boolean {
   return crypto.timingSafeEqual(derived, stored);
 }
 
-function signAdminToken(): { token: string; expiresAt: number } {
+async function verifyOpsPasscode(candidate: string): Promise<boolean> {
+  const envPasscode = (process.env.OPS_PASSCODE || '').trim();
+  if (envPasscode) {
+    return timingSafeCompareStrings(candidate, envPasscode);
+  }
+  const claimed = await readClaimedOpsAuth();
+  if (!claimed) return false;
+  const derived = crypto.scryptSync(candidate, claimed.saltHex, 64);
+  const stored = Buffer.from(claimed.hashHex, 'hex');
+  if (derived.length !== stored.length) return false;
+  return crypto.timingSafeEqual(derived, stored);
+}
+
+function signStaffToken(role: 'admin' | 'operations'): { token: string; expiresAt: number } {
   const expiresAt = Date.now() + ADMIN_TOKEN_TTL_MS;
-  const payload = Buffer.from(JSON.stringify({ role: 'admin', exp: expiresAt })).toString('base64url');
+  const jti = crypto.randomBytes(12).toString('hex');
+  const payload = Buffer.from(JSON.stringify({ role, exp: expiresAt, jti })).toString('base64url');
   const sig = crypto.createHmac('sha256', SESSION_SIGNING_SECRET).update(payload).digest('base64url');
   return { token: `${payload}.${sig}`, expiresAt };
 }
 
-function verifyAdminBearerToken(req: Request): boolean {
+function signAdminToken(): { token: string; expiresAt: number } {
+  return signStaffToken('admin');
+}
+
+function parseStaffBearerToken(
+  req: Request
+): { role: 'admin' | 'operations'; exp: number; jti?: string } | null {
   const authHeader = req.headers.authorization;
   if (typeof authHeader !== 'string' || !authHeader.startsWith('Bearer ')) {
-    return false;
+    return null;
   }
   const token = authHeader.slice(7).trim();
   const dotIdx = token.indexOf('.');
-  if (dotIdx <= 0) return false;
+  if (dotIdx <= 0) return null;
   const payload = token.slice(0, dotIdx);
   const sig = token.slice(dotIdx + 1);
   const expectedSig = crypto
@@ -241,26 +377,64 @@ function verifyAdminBearerToken(req: Request): boolean {
   const sigBuf = Buffer.from(sig);
   const expectedBuf = Buffer.from(expectedSig);
   if (sigBuf.length !== expectedBuf.length || !crypto.timingSafeEqual(sigBuf, expectedBuf)) {
-    return false;
+    return null;
   }
 
   try {
     const parsed = JSON.parse(Buffer.from(payload, 'base64url').toString('utf-8')) as {
       role?: string;
       exp?: number;
+      jti?: string;
     };
-    return parsed.role === 'admin' && typeof parsed.exp === 'number' && parsed.exp > Date.now();
+    if (
+      (parsed.role !== 'admin' && parsed.role !== 'operations') ||
+      typeof parsed.exp !== 'number' ||
+      parsed.exp <= Date.now()
+    ) {
+      return null;
+    }
+    if (parsed.jti && revokedAdminTokens.has(parsed.jti)) {
+      return null;
+    }
+    return { role: parsed.role, exp: parsed.exp, jti: parsed.jti };
   } catch {
-    return false;
+    return null;
   }
 }
 
-function requireAdminAuth(req: Request, res: Response, next: NextFunction): void {
-  if (!verifyAdminBearerToken(req)) {
-    res.status(401).json({ ok: false, error: 'Admin authorization required.' });
+function parseAdminBearerToken(req: Request): { role: 'admin'; exp: number; jti?: string } | null {
+  const parsed = parseStaffBearerToken(req);
+  if (!parsed || parsed.role !== 'admin') return null;
+  return { role: 'admin', exp: parsed.exp, jti: parsed.jti };
+}
+
+function verifyAdminBearerToken(req: Request): boolean {
+  return Boolean(parseAdminBearerToken(req));
+}
+
+function verifyStaffBearerToken(req: Request): boolean {
+  return Boolean(parseStaffBearerToken(req));
+}
+
+// Strict Master Admin middleware: Operations accounts & Ops tokens are blocked from /api/admin/*
+async function requireAdminAuth(req: Request, res: Response, next: NextFunction): Promise<void> {
+  if (verifyAdminBearerToken(req)) {
+    next();
     return;
   }
-  next();
+  const dbUser = await tryAuthenticateFirebaseRequest(req as AuthRequest);
+  if (dbUser && dbUser.role === 'admin') {
+    next();
+    return;
+  }
+  if (dbUser && dbUser.role === 'operations') {
+    res.status(403).json({
+      ok: false,
+      error: 'Restricted: Operations accounts cannot access Master Admin settings.',
+    });
+    return;
+  }
+  res.status(401).json({ ok: false, error: 'Master Admin authorization required.' });
 }
 
 const DEFAULT_PROMO_CODES: PromoCode[] = [
@@ -316,6 +490,11 @@ function loadPromoCodes(): PromoCode[] {
 function savePromoCodes(list: PromoCode[]): void {
   ensureDataDir();
   fs.writeFileSync(PROMO_CODES_FILE, JSON.stringify(list, null, 2), 'utf-8');
+  if (isSqlConfigured()) {
+    void Promise.all(list.map((p) => upsertPromoCodeDb(p))).catch((err) => {
+      console.warn('[DB] Promo sync skipped:', err instanceof Error ? err.message : 'Unknown error');
+    });
+  }
 }
 
 function toPublicPromoSummary(promo: PromoCode): PublicPromoSummary {
@@ -391,6 +570,9 @@ function incrementPromoUsageOnce(paymentIntentId: string, rawCode?: string): voi
     };
     savePromoCodes(allPromos);
   }
+  if (isSqlConfigured()) {
+    void incrementPromoRedemptionDb(code).catch(() => {});
+  }
 }
 
 interface ResolvedAuthoritativeOrder {
@@ -402,9 +584,10 @@ interface ResolvedAuthoritativeOrder {
   resolvedDepartureDate: string;
 }
 
-function resolveAuthoritativeOrder(body: Record<string, unknown>):
+async function resolveAuthoritativeOrder(body: Record<string, unknown>): Promise<
   | { ok: true; order: ResolvedAuthoritativeOrder }
-  | { ok: false; status: number; error: string } {
+  | { ok: false; status: number; error: string }
+> {
   const tourId = cleanSingleLine(body.tourId, 80);
   const tourSlug = cleanSingleLine(body.tourSlug, 160);
   const departureId = cleanSingleLine(body.departureId, 80);
@@ -416,19 +599,136 @@ function resolveAuthoritativeOrder(body: Record<string, unknown>):
     return { ok: false, status: 400, error: 'Invalid guest count.' };
   }
 
-  const tour = TOURS_DATA.find(
+  let baseTour = TOURS_DATA.find(
     (t) => (tourId && t.id === tourId) || (tourSlug && t.slug === tourSlug)
   );
+
+  // Hydrate with live Cloud SQL tour overrides (per-departure seasonal prices, custom tours, etc.)
+  let tour = baseTour;
+  let opsDeparturesForTour: Array<{
+    id: string;
+    tourId: string;
+    startDate: string;
+    endDate: string;
+    capacity: number;
+    bookedSeats: number;
+    priceCents: number;
+    depositCents: number;
+    status: string;
+  }> = [];
+
+  if (isSqlConfigured()) {
+    try {
+      const [overrides, dbDeps] = await Promise.all([
+        listTourOverridesDb(),
+        listDeparturesDb(),
+      ]);
+
+      const matchedOverride = overrides.find((ov) => {
+        if (ov.deleted) return false;
+        if (tourId && ov.tourId === tourId) return true;
+        const d = ov.dataJson as Partial<(typeof TOURS_DATA)[number]> | null;
+        if (tourSlug && d && d.slug === tourSlug) return true;
+        return false;
+      });
+
+      if (!tour && matchedOverride?.dataJson && typeof matchedOverride.dataJson === 'object') {
+        const customTour = matchedOverride.dataJson as (typeof TOURS_DATA)[number];
+        if (customTour.id && customTour.title) {
+          tour = applyDepartureOverridesToTour(customTour);
+        }
+      } else if (tour && matchedOverride?.dataJson && typeof matchedOverride.dataJson === 'object') {
+        const rawOverride = matchedOverride.dataJson as Partial<(typeof TOURS_DATA)[number]>;
+        const isStaleRailOverride =
+          tour.id === 'tour-turkiye-by-rail' && rawOverride?.title === 'Discover Turkiye By Rail';
+        if (!isStaleRailOverride) {
+          const baseDeps =
+            Array.isArray(rawOverride.departuresList) && rawOverride.departuresList.length > 0
+              ? rawOverride.departuresList
+              : tour.departuresList;
+          tour = applyDepartureOverridesToTour({ ...tour, ...rawOverride }, baseDeps);
+        }
+      }
+
+      if (tour) {
+        opsDeparturesForTour = dbDeps.filter((d) => d.tourId === tour!.id);
+      }
+    } catch (err) {
+      console.warn('[Pricing] Could not load DB tour/departure overrides, falling back to base data:', err instanceof Error ? err.message : err);
+    }
+  }
+
   if (!tour) {
     return { ok: false, status: 404, error: 'Selected tour could not be found.' };
   }
 
-  const matchedDeparture = tour.departuresList?.find(
+  // Merge any Operations Panel departure rows for this tour
+  if (opsDeparturesForTour.length > 0) {
+    const byId = new Map((tour.departuresList || []).map((d) => [d.id, d]));
+    opsDeparturesForTour.forEach((od) => {
+      const existing =
+        byId.get(od.id) ||
+        Array.from(byId.values()).find((d) => d.start_date === od.startDate);
+      const priceCents =
+        typeof od.priceCents === 'number' && od.priceCents > 0
+          ? od.priceCents
+          : existing?.price_cents || tour!.price_cents;
+      const mergedId = existing?.id || od.id;
+      byId.set(mergedId, {
+        id: mergedId,
+        tour_id: tour!.id,
+        start_date: od.startDate,
+        end_date: od.endDate || existing?.end_date || od.startDate,
+        price_cents: priceCents,
+        deposit_cents:
+          typeof od.depositCents === 'number' && od.depositCents > 0
+            ? od.depositCents
+            : Math.round(priceCents * 0.1),
+        capacity: od.capacity || existing?.capacity || tour!.max_pax || 12,
+        seats_booked:
+          typeof od.bookedSeats === 'number'
+            ? od.bookedSeats
+            : existing?.seats_booked || 0,
+        status: od.status || existing?.status || 'guaranteed',
+        season_label: existing?.season_label,
+      });
+    });
+    tour = {
+      ...tour,
+      departuresList: Array.from(byId.values()).sort((a, b) =>
+        a.start_date.localeCompare(b.start_date)
+      ),
+    };
+  }
+
+  if (departureDateInput && isPastDepartureDate(departureDateInput)) {
+    return {
+      ok: false,
+      status: 400,
+      error: 'Cannot book a past departure date. Please select an upcoming departure date.',
+    };
+  }
+
+  const anyMatchedDeparture = tour.departuresList?.find(
     (d) =>
       (departureId && d.id === departureId) ||
       (departureDateInput && d.start_date === departureDateInput)
   );
-  const departure = matchedDeparture || tour.departuresList?.[0];
+  if (anyMatchedDeparture && isPastDepartureDate(anyMatchedDeparture.start_date)) {
+    return {
+      ok: false,
+      status: 400,
+      error: 'Cannot book a past departure date. Please select an upcoming departure date.',
+    };
+  }
+
+  const upcomingDepartures = filterUpcomingDepartures(tour.departuresList);
+  const matchedDeparture = upcomingDepartures.find(
+    (d) =>
+      (departureId && d.id === departureId) ||
+      (departureDateInput && d.start_date === departureDateInput)
+  );
+  const departure = matchedDeparture || upcomingDepartures[0];
 
   const isDayTour = tour.tour_type === 'day' || tour.days === 1;
   const isMultiDay = !isDayTour;
@@ -458,6 +758,14 @@ function resolveAuthoritativeOrder(body: Record<string, unknown>):
     departure?.start_date ||
     'Flexible';
 
+  if (resolvedDepartureDate !== 'Flexible' && isPastDepartureDate(resolvedDepartureDate)) {
+    return {
+      ok: false,
+      status: 400,
+      error: 'Cannot book a past departure date. Please select an upcoming departure date.',
+    };
+  }
+
   return {
     ok: true,
     order: {
@@ -471,151 +779,13 @@ function resolveAuthoritativeOrder(body: Record<string, unknown>):
   };
 }
 
-interface BookingNotificationPayload {
-  reference: string;
-  tourCode?: string;
-  tourTitle: string;
-  tourSlug: string;
-  departureDate: string;
-  guests: number;
-  remainingSeats?: number;
-  capacity?: number;
-  totalPriceFormatted: string;
-  depositFormatted?: string;
-  amountPaidFormatted?: string;
-  remainingBalanceFormatted?: string;
-  discountFormatted?: string;
-  promoCode?: string;
-  promoDiscountFormatted?: string;
-  paymentPlanLabel?: string;
-  stripePaymentIntentId?: string;
-  installmentSummary?: string;
-  currency: string;
-  leadName: string;
-  leadEmail: string;
-  leadPhone: string;
-  leadNationality?: string;
-  paymentMethod?: string;
-  roomSummary?: string;
-  specialRequests?: string;
-  isAdvisorBooking?: boolean;
-  advisorName?: string;
-  agencyName?: string;
-  commissionRatePercent?: number;
-}
-
-function buildAdminEmailContent(data: BookingNotificationPayload): { subject: string; html: string; text: string } {
-  const bookingTypeLabel = data.isAdvisorBooking ? 'B2B Advisor Booking' : 'Direct Traveler Booking';
-  const codeTag = data.tourCode ? `${data.tourCode} · ` : '';
-  const subject = `[New Booking ${data.reference}] ${codeTag}${data.tourTitle} (${data.guests} pax · ${data.departureDate})`;
-
-  const availabilityLine =
-    typeof data.remainingSeats === 'number' && typeof data.capacity === 'number'
-      ? `${data.remainingSeats} of ${data.capacity} seats remaining`
-      : typeof data.remainingSeats === 'number'
-      ? `${data.remainingSeats} seats remaining`
-      : 'Updated in system';
-
-  const rows: Array<[string, string]> = [
-    ['Booking / Voucher Ref', data.reference],
-    ...(data.tourCode ? [['Tour Code', data.tourCode] as [string, string]] : []),
-    ['Channel', bookingTypeLabel],
-    ['Tour', data.tourTitle],
-    ['Departure Date', data.departureDate],
-    ['Passengers', `${data.guests} ${data.guests === 1 ? 'guest' : 'guests'}`],
-    ['Updated Availability', availabilityLine],
-    ['Total Tour Fare', data.totalPriceFormatted],
-    ...(data.paymentPlanLabel ? [['Payment Plan', data.paymentPlanLabel] as [string, string]] : []),
-    ...(data.promoCode && data.promoDiscountFormatted
-      ? [[`Promo Code (${data.promoCode})`, data.promoDiscountFormatted] as [string, string]]
-      : []),
-    ...(data.discountFormatted ? [['Full-Pay Discount (5%)', data.discountFormatted] as [string, string]] : []),
-    ...(data.amountPaidFormatted
-      ? [['Paid Today', data.amountPaidFormatted] as [string, string]]
-      : data.depositFormatted
-      ? [['Deposit (10%)', data.depositFormatted] as [string, string]]
-      : []),
-    ...(data.remainingBalanceFormatted
-      ? [['Remaining Balance', data.remainingBalanceFormatted] as [string, string]]
-      : []),
-    ['Payment Method', data.paymentMethod || 'Stripe'],
-    ...(data.stripePaymentIntentId
-      ? [['Stripe Payment Ref', data.stripePaymentIntentId] as [string, string]]
-      : []),
-    ...(data.installmentSummary
-      ? [['Installment Schedule & Links', data.installmentSummary] as [string, string]]
-      : []),
-    ...(data.roomSummary ? [['Rooming / Lodging', data.roomSummary] as [string, string]] : []),
-    ['Lead Traveler', data.leadName],
-    ['Traveler Email', data.leadEmail],
-    ['Traveler Phone', data.leadPhone || 'Not provided'],
-    ...(data.leadNationality ? [['Nationality', data.leadNationality] as [string, string]] : []),
-    ...(data.isAdvisorBooking && data.advisorName
-      ? [
-          ['Travel Advisor', `${data.advisorName}${data.agencyName ? ` (${data.agencyName})` : ''}`] as [string, string],
-          ...(typeof data.commissionRatePercent === 'number'
-            ? [['Advisor Commission', `${data.commissionRatePercent}%`] as [string, string]]
-            : []),
-        ]
-      : []),
-    ...(data.specialRequests ? [['Special Requests / Notes', data.specialRequests] as [string, string]] : []),
-  ];
-
-  const htmlRows = rows
-    .map(
-      ([label, val]) => `
-        <tr>
-          <td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;font-size:13px;font-weight:600;color:#4b5563;width:36%;vertical-align:top;">
-            ${escapeHtml(label)}
-          </td>
-          <td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;font-size:13px;color:#111827;white-space:pre-line;">
-            ${escapeHtml(val)}
-          </td>
-        </tr>`
-    )
-    .join('');
-
-  const html = `
-    <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:640px;margin:0 auto;background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;">
-      <div style="background:#1e6b52;padding:24px 28px;color:#ffffff;">
-        <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;opacity:0.85;font-weight:600;">
-          Atlas Global Tours · Operations Alert
-        </div>
-        <h1 style="margin:6px 0 0;font-size:22px;line-height:1.3;">
-          New Booking Confirmed — ${escapeHtml(data.reference)}
-        </h1>
-      </div>
-      <div style="padding:24px 28px;">
-        <p style="margin:0 0 16px;font-size:14px;color:#374151;line-height:1.5;">
-          A new reservation has been completed on Atlas Global Tours and departure availability has been automatically reduced by <strong>${data.guests}</strong> ${data.guests === 1 ? 'seat' : 'seats'}.
-        </p>
-        <table style="width:100%;border-collapse:collapse;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;">
-          <tbody>
-            ${htmlRows}
-          </tbody>
-        </table>
-        <p style="margin:18px 0 0;font-size:12px;color:#6b7280;">
-          Reply directly to this email to contact the lead traveler (${escapeHtml(data.leadEmail)}).
-        </p>
-      </div>
-    </div>
-  `;
-
-  const text = [
-    `NEW BOOKING CONFIRMED — ${data.reference}`,
-    '========================================',
-    ...rows.map(([label, val]) => `${label}: ${val}`),
-  ].join('\n');
-
-  return { subject, html, text };
-}
-
 async function startServer() {
   const app = express();
   app.set('trust proxy', 1);
 
   // SEO: canonical-host + legacy WordPress 301s run before everything else
   const seoDeps: SeoDeps = { getPosts: getPublishedJournalPostsForSeo };
+  startSeoPostsRefresh();
   registerSeoRedirects(app, seoDeps, { isProd: IS_PROD });
   registerSeoFileRoutes(app, seoDeps);
 
@@ -673,12 +843,14 @@ async function startServer() {
     res.status(200).json({ received: true });
   });
 
-  // Soro article publish endpoints allow up to 1MB rich HTML payloads; all other JSON routes stay capped at 64kb
+  // Soro article publish endpoints allow up to 1MB rich HTML payloads; media uploads allow up to 4MB; all other JSON routes stay capped at 64kb
   app.use(
     ['/wp-json/soro/v1/publish', '/api/soro/v1/publish'],
     express.json({ limit: '1mb' }),
     express.urlencoded({ extended: false, limit: '1mb' })
   );
+
+  app.use('/api/media', express.json({ limit: '4mb' }));
 
   app.use(express.json({ limit: '64kb' }));
 
@@ -704,9 +876,9 @@ async function startServer() {
   // ============================================================================
   // Admin Auth & Promo Code Management Endpoints
   // ============================================================================
-  app.get('/api/admin/auth/status', (req: Request, res: Response) => {
+  app.get('/api/admin/auth/status', async (req: Request, res: Response) => {
     const configuredViaEnv = Boolean((process.env.ADMIN_PASSCODE || '').trim());
-    const claimed = Boolean(readClaimedAdminAuth());
+    const claimed = Boolean(await readClaimedAdminAuth());
     res.status(200).json({
       ok: true,
       configuredViaEnv,
@@ -716,30 +888,92 @@ async function startServer() {
     });
   });
 
-  app.post('/api/admin/auth/claim', (req: Request, res: Response) => {
+  app.get('/api/admin/auth/session', async (req: Request, res: Response) => {
+    const passcodePayload = parseAdminBearerToken(req);
+    if (passcodePayload) {
+      res.status(200).json({
+        ok: true,
+        authorized: true,
+        method: 'passcode',
+        role: 'admin',
+        email: null,
+        displayName: 'Master Administrator',
+        expiresAt: passcodePayload.exp,
+      });
+      return;
+    }
+
+    const opsPayload = parseStaffBearerToken(req);
+    if (opsPayload && opsPayload.role === 'operations') {
+      res.status(403).json({
+        ok: false,
+        authorized: false,
+        role: 'operations',
+        error: 'Operations Department sessions cannot enter Master Cockpit. Sign in at /operations or use Master Admin credentials.',
+      });
+      return;
+    }
+
+    const dbUser = await tryAuthenticateFirebaseRequest(req as AuthRequest);
+    if (dbUser && dbUser.role === 'admin') {
+      res.status(200).json({
+        ok: true,
+        authorized: true,
+        method: 'google',
+        role: 'admin',
+        uid: dbUser.uid,
+        email: dbUser.email,
+        displayName: dbUser.displayName || dbUser.email,
+        expiresAt: null,
+      });
+      return;
+    }
+
+    if (dbUser) {
+      res.status(403).json({
+        ok: false,
+        authorized: false,
+        role: dbUser.role,
+        email: dbUser.email,
+        error:
+          dbUser.role === 'operations'
+            ? 'Operations accounts are restricted to the Operations Desk (/operations) and cannot open the Master Cockpit.'
+            : 'This Google account does not have Master Cockpit administrator privileges.',
+      });
+      return;
+    }
+
+    res.status(401).json({
+      ok: false,
+      authorized: false,
+      error: 'Administrator authentication required.',
+    });
+  });
+
+  app.post('/api/admin/auth/claim', async (req: Request, res: Response) => {
     const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
     if (isAuthRateLimited(clientIp)) {
       res.status(429).json({ ok: false, error: 'Too many attempts. Please wait a few minutes.' });
       return;
     }
 
-    if ((process.env.ADMIN_PASSCODE || '').trim() || readClaimedAdminAuth()) {
+    if ((process.env.ADMIN_PASSCODE || '').trim() || (await readClaimedAdminAuth())) {
       res.status(409).json({ ok: false, error: 'Admin passcode is already configured. Please sign in.' });
       return;
     }
 
     const passcode = typeof req.body?.passcode === 'string' ? req.body.passcode.trim() : '';
-    if (passcode.length < 6 || passcode.length > 128) {
-      res.status(400).json({ ok: false, error: 'Passcode must be between 6 and 128 characters.' });
+    if (passcode.length < 8 || passcode.length > 128) {
+      res.status(400).json({ ok: false, error: 'Passcode must be between 8 and 128 characters.' });
       return;
     }
 
-    saveClaimedAdminAuth(passcode);
+    await saveClaimedAdminAuth(passcode);
     const { token, expiresAt } = signAdminToken();
     res.status(201).json({ ok: true, token, expiresAt });
   });
 
-  app.post('/api/admin/auth/login', (req: Request, res: Response) => {
+  app.post('/api/admin/auth/login', async (req: Request, res: Response) => {
     const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
     if (isAuthRateLimited(clientIp)) {
       res.status(429).json({ ok: false, error: 'Too many login attempts. Please try again later.' });
@@ -747,8 +981,8 @@ async function startServer() {
     }
 
     const passcode = typeof req.body?.passcode === 'string' ? req.body.passcode.trim() : '';
-    if (!passcode || !verifyAdminPasscode(passcode)) {
-      res.status(401).json({ ok: false, error: 'Incorrect admin passcode.' });
+    if (!passcode || !(await verifyAdminPasscode(passcode))) {
+      res.status(401).json({ ok: false, error: 'Incorrect administrator passcode.' });
       return;
     }
 
@@ -756,8 +990,148 @@ async function startServer() {
     res.status(200).json({ ok: true, token, expiresAt });
   });
 
+  app.post('/api/admin/auth/logout', (req: Request, res: Response) => {
+    pruneRevokedTokens();
+    const parsed = parseStaffBearerToken(req);
+    if (parsed?.jti) {
+      revokedAdminTokens.set(parsed.jti, parsed.exp);
+    }
+    res.status(200).json({ ok: true });
+  });
+
+  // ============================================================================
+  // Operations Department Auth Endpoints (Role-Scoped & Restricted)
+  // ============================================================================
+  app.get('/api/ops/auth/status', async (req: Request, res: Response) => {
+    const configuredViaEnv = Boolean((process.env.OPS_PASSCODE || '').trim());
+    const claimed = Boolean(await readClaimedOpsAuth());
+    res.status(200).json({
+      ok: true,
+      configuredViaEnv,
+      claimed,
+      needsFirstRunSetup: !configuredViaEnv && !claimed,
+      authenticated: verifyStaffBearerToken(req),
+    });
+  });
+
+  app.get('/api/ops/auth/session', async (req: Request, res: Response) => {
+    const staffToken = parseStaffBearerToken(req);
+    if (staffToken) {
+      const isAdmin = staffToken.role === 'admin';
+      res.status(200).json({
+        ok: true,
+        authorized: true,
+        method: 'passcode',
+        role: staffToken.role,
+        uid: null,
+        email: null,
+        displayName: isAdmin ? 'Master Administrator' : 'Operations Desk Officer',
+        expiresAt: staffToken.exp,
+        permissions: {
+          canDeleteDepartures: isAdmin,
+          canDeleteInquiries: isAdmin,
+          canModifyPayments: isAdmin,
+          canDispatchFinance: isAdmin,
+          canCancelPaidBookings: isAdmin,
+          canAccessMasterAdmin: isAdmin,
+        },
+      });
+      return;
+    }
+
+    const dbUser = await tryAuthenticateFirebaseRequest(req as AuthRequest);
+    if (dbUser && (dbUser.role === 'operations' || dbUser.role === 'admin')) {
+      const isAdmin = dbUser.role === 'admin';
+      res.status(200).json({
+        ok: true,
+        authorized: true,
+        method: 'google',
+        role: dbUser.role,
+        uid: dbUser.uid,
+        email: dbUser.email,
+        displayName: dbUser.displayName || dbUser.email,
+        expiresAt: null,
+        permissions: {
+          canDeleteDepartures: isAdmin,
+          canDeleteInquiries: isAdmin,
+          canModifyPayments: isAdmin,
+          canDispatchFinance: isAdmin,
+          canCancelPaidBookings: isAdmin,
+          canAccessMasterAdmin: isAdmin,
+        },
+      });
+      return;
+    }
+
+    if (dbUser) {
+      res.status(403).json({
+        ok: false,
+        authorized: false,
+        role: dbUser.role,
+        email: dbUser.email,
+        error: 'This Google account does not have Operations Department access.',
+      });
+      return;
+    }
+
+    res.status(401).json({
+      ok: false,
+      authorized: false,
+      error: 'Operations Department sign-in required.',
+    });
+  });
+
+  app.post('/api/ops/auth/claim', async (req: Request, res: Response) => {
+    const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+    if (isAuthRateLimited(clientIp)) {
+      res.status(429).json({ ok: false, error: 'Too many attempts. Please wait a few minutes.' });
+      return;
+    }
+
+    if ((process.env.OPS_PASSCODE || '').trim() || (await readClaimedOpsAuth())) {
+      res.status(409).json({ ok: false, error: 'Operations passcode is already configured. Please sign in.' });
+      return;
+    }
+
+    const passcode = typeof req.body?.passcode === 'string' ? req.body.passcode.trim() : '';
+    if (passcode.length < 8 || passcode.length > 128) {
+      res.status(400).json({ ok: false, error: 'Passcode must be between 8 and 128 characters.' });
+      return;
+    }
+
+    await saveClaimedOpsAuth(passcode);
+    const { token, expiresAt } = signStaffToken('operations');
+    res.status(201).json({ ok: true, token, expiresAt, role: 'operations' });
+  });
+
+  app.post('/api/ops/auth/login', async (req: Request, res: Response) => {
+    const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+    if (isAuthRateLimited(clientIp)) {
+      res.status(429).json({ ok: false, error: 'Too many login attempts. Please try again later.' });
+      return;
+    }
+
+    const passcode = typeof req.body?.passcode === 'string' ? req.body.passcode.trim() : '';
+    if (!passcode || !(await verifyOpsPasscode(passcode))) {
+      res.status(401).json({ ok: false, error: 'Incorrect Operations Department passcode.' });
+      return;
+    }
+
+    const { token, expiresAt } = signStaffToken('operations');
+    res.status(200).json({ ok: true, token, expiresAt, role: 'operations' });
+  });
+
+  app.post('/api/ops/auth/logout', (req: Request, res: Response) => {
+    pruneRevokedTokens();
+    const parsed = parseStaffBearerToken(req);
+    if (parsed?.jti) {
+      revokedAdminTokens.set(parsed.jti, parsed.exp);
+    }
+    res.status(200).json({ ok: true });
+  });
+
   // Public rate-limited promo code validation for booking checkout
-  app.post('/api/promo-codes/validate', (req: Request, res: Response) => {
+  app.post('/api/promo-codes/validate', async (req: Request, res: Response) => {
     const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
     if (isAuthRateLimited(clientIp)) {
       res.status(429).json({ ok: false, valid: false, error: 'Too many promo attempts. Please try again shortly.' });
@@ -765,7 +1139,7 @@ async function startServer() {
     }
 
     const body = (req.body ?? {}) as Record<string, unknown>;
-    const resolved = resolveAuthoritativeOrder(body);
+    const resolved = await resolveAuthoritativeOrder(body);
     if (!resolved.ok) {
       res.status(resolved.status).json({ ok: false, valid: false, error: resolved.error });
       return;
@@ -813,7 +1187,22 @@ async function startServer() {
   });
 
   // Protected Admin Promo Code CRUD
-  app.get('/api/admin/promo-codes', requireAdminAuth, (_req: Request, res: Response) => {
+  app.get('/api/admin/promo-codes', requireAdminAuth, async (_req: Request, res: Response) => {
+    if (isSqlConfigured()) {
+      try {
+        const dbPromos = await listPromoCodesDb();
+        if (dbPromos.length > 0) {
+          res.status(200).json({ ok: true, promoCodes: dbPromos });
+          return;
+        }
+        const seeded = loadPromoCodes();
+        await Promise.all(seeded.map((p) => upsertPromoCodeDb(p)));
+        res.status(200).json({ ok: true, promoCodes: seeded });
+        return;
+      } catch (err) {
+        console.warn('[DB] Falling back to local promo codes:', err instanceof Error ? err.message : 'Unknown');
+      }
+    }
     const promoCodes = loadPromoCodes();
     res.status(200).json({ ok: true, promoCodes });
   });
@@ -957,7 +1346,7 @@ async function startServer() {
     res.status(200).json({ ok: true, promoCode: updated, promoCodes: allPromos });
   });
 
-  app.delete('/api/admin/promo-codes/:id', requireAdminAuth, (req: Request, res: Response) => {
+  app.delete('/api/admin/promo-codes/:id', requireAdminAuth, async (req: Request, res: Response) => {
     const id = cleanSingleLine(req.params.id, 60);
     const allPromos = loadPromoCodes();
     const next = allPromos.filter((p) => p.id !== id);
@@ -966,6 +1355,9 @@ async function startServer() {
       return;
     }
     savePromoCodes(next);
+    if (isSqlConfigured()) {
+      await deletePromoCodeDb(id).catch(() => {});
+    }
     res.status(200).json({ ok: true, promoCodes: next });
   });
 
@@ -1002,13 +1394,34 @@ async function startServer() {
       return;
     }
 
-    const resolved = resolveAuthoritativeOrder(body);
+    const resolved = await resolveAuthoritativeOrder(body);
     if (!resolved.ok) {
       res.status(resolved.status).json({ ok: false, error: resolved.error });
       return;
     }
 
     const { tour, isDayTour, isMultiDay, grossTotalCents, stripeCurrency, resolvedDepartureDate } = resolved.order;
+
+    // Enforce instant booking cutoff on server (48h before departure date & time for Day Tours, 7 days for Multi-Day Tours)
+    const matchedDepForCutoff = tour.departuresList?.find(
+      (d) => d.start_date === resolvedDepartureDate
+    );
+    const bookingCutoff = evaluateBookingCutoff(resolvedDepartureDate, new Date(), {
+      isDayTour,
+      departureTime: isDayTour
+        ? resolveDayTourDepartureTime(tour, matchedDepForCutoff)
+        : null,
+      timezoneOffsetMinutes: resolveTourTimezoneOffsetMinutes(tour),
+    });
+    if (!bookingCutoff.instantBookingAllowed) {
+      res.status(400).json({
+        ok: false,
+        inquiryOnly: bookingCutoff.inquiryOnly,
+        cutoffDate: bookingCutoff.cutoffDate,
+        error: bookingCutoff.reason,
+      });
+      return;
+    }
 
     let appliedPromo: AppliedPromoInput | null = null;
     if (rawPromoCode) {
@@ -1408,6 +1821,8 @@ async function startServer() {
       paymentMethod: cleanSingleLine(body.paymentMethod, 60) || undefined,
       roomSummary: cleanSingleLine(body.roomSummary, 240) || undefined,
       specialRequests: cleanMultiLine(body.specialRequests, 1200) || undefined,
+      travellerManifestSummary: cleanMultiLine(body.travellerManifestSummary, 4000) || undefined,
+      flightSummary: cleanMultiLine(body.flightSummary, 800) || undefined,
       isAdvisorBooking: Boolean(body.isAdvisorBooking),
       advisorName: cleanSingleLine(body.advisorName, 120) || undefined,
       agencyName: cleanSingleLine(body.agencyName, 140) || undefined,
@@ -1416,107 +1831,249 @@ async function startServer() {
         : undefined,
     };
 
-    const resendApiKey = (process.env.RESEND_API_KEY || '').trim();
-    const rawEmailFrom = (process.env.EMAIL_FROM || '').trim();
-    const emailFrom =
-      !rawEmailFrom || rawEmailFrom.toLowerCase() === LEGACY_INFO_EMAIL
-        ? DEFAULT_EMAIL_FROM
-        : rawEmailFrom;
-    const { subject, html, text } = buildAdminEmailContent(payload);
-
-    if (!resendApiKey) {
+    const config = getEmailConfig();
+    if (!config.configured) {
       console.info(
-        `[Booking Notify] RESEND_API_KEY not configured; queued notification for ${reference} -> ${ADMIN_BOOKING_EMAIL}`
+        `[Booking Notify] RESEND_API_KEY not configured; queued notification for ${reference} -> ${config.adminRecipient}`
       );
       res.status(200).json({
         ok: true,
         delivered: false,
+        travelerDelivered: false,
         configured: false,
-        recipient: ADMIN_BOOKING_EMAIL,
+        recipient: config.adminRecipient,
+        hint: 'Add RESEND_API_KEY in Settings -> Secrets to enable transactional emails.',
       });
       return;
     }
 
-    try {
-      const sendViaResend = async (fromAddress: string) => {
-        return fetch('https://api.resend.com/emails', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${resendApiKey}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            from: fromAddress,
-            to: [ADMIN_BOOKING_EMAIL],
-            reply_to: payload.leadEmail,
-            subject,
-            html,
-            text,
-          }),
-        });
-      };
+    const adminEmail = buildAdminEmailContent(payload);
+    const travelerEmail = buildTravelerConfirmationEmail(payload, getSafeAppBaseUrl(req));
 
-      let usedFrom = emailFrom;
-      let resendRes = await sendViaResend(usedFrom);
-      let primaryError: string | undefined;
+    const [adminDelivery, travelerDelivery] = await Promise.all([
+      sendResendEmail({
+        to: config.adminRecipient,
+        replyTo: payload.leadEmail,
+        subject: adminEmail.subject,
+        html: adminEmail.html,
+        text: adminEmail.text,
+      }),
+      sendResendEmail({
+        to: payload.leadEmail,
+        replyTo: config.adminRecipient,
+        subject: travelerEmail.subject,
+        html: travelerEmail.html,
+        text: travelerEmail.text,
+      }),
+    ]);
 
-      // If custom domain isn't verified yet in Resend, capture primary error and retry once with onboarding@resend.dev
-      if (!resendRes.ok && (resendRes.status === 403 || resendRes.status === 422) && !usedFrom.includes('onboarding@resend.dev')) {
-        try {
-          const firstJson = (await resendRes.json()) as { message?: string };
-          primaryError = typeof firstJson.message === 'string' ? firstJson.message.trim().slice(0, 240) : undefined;
-        } catch {
-          primaryError = `HTTP ${resendRes.status}`;
-        }
-        console.warn(`[Booking Notify] Primary sender (${usedFrom}) rejected (${resendRes.status}): ${primaryError}. Retrying with onboarding@resend.dev...`);
-        usedFrom = 'Atlas Global Tours <onboarding@resend.dev>';
-        resendRes = await sendViaResend(usedFrom);
-      }
-
-      if (!resendRes.ok) {
-        let providerMessage = 'Email provider rejected the notification request.';
-        try {
-          const errJson = (await resendRes.json()) as { message?: string };
-          if (typeof errJson.message === 'string' && errJson.message.trim()) {
-            providerMessage = errJson.message.trim().slice(0, 240);
-          }
-        } catch {
-          // keep generic message
-        }
-        console.error(`[Booking Notify] Resend rejected email (${resendRes.status}): ${providerMessage}`);
-        res.status(502).json({
-          ok: false,
-          delivered: false,
-          configured: true,
-          recipient: ADMIN_BOOKING_EMAIL,
-          primaryFrom: emailFrom,
-          primaryError: primaryError || providerMessage,
-          providerStatus: resendRes.status,
-          error: providerMessage,
-        });
-        return;
-      }
-
-      const data = (await resendRes.json()) as { id?: string };
-      res.status(200).json({
-        ok: true,
-        delivered: true,
-        configured: true,
-        recipient: ADMIN_BOOKING_EMAIL,
-        from: usedFrom,
-        messageId: data.id || null,
-      });
-    } catch (err) {
-      console.error('[Booking Notify] Failed to reach Resend API:', err instanceof Error ? err.message : 'Unknown error');
-      res.status(502).json({
-        ok: false,
-        delivered: false,
-        configured: true,
-        error: 'Unable to reach email service.',
-      });
-    }
+    const anyDelivered = adminDelivery.delivered || travelerDelivery.delivered;
+    res.status(anyDelivered ? 200 : 502).json({
+      ok: anyDelivered,
+      delivered: adminDelivery.delivered,
+      travelerDelivered: travelerDelivery.delivered,
+      configured: true,
+      recipient: config.adminRecipient,
+      from: adminDelivery.from,
+      messageId: adminDelivery.messageId,
+      travelerMessageId: travelerDelivery.messageId,
+      primaryFrom: adminDelivery.primaryFrom,
+      primaryError: adminDelivery.primaryError,
+      providerStatus: adminDelivery.providerStatus,
+      error: adminDelivery.error || travelerDelivery.error,
+      hint: adminDelivery.hint || travelerDelivery.hint,
+      adminDelivery,
+      travelerDelivery,
+    });
   });
 
+  // Public inquiry / contact / guide-message notification endpoint (strictly emails server-configured admin inbox)
+  app.post('/api/inquiries/notify', async (req: Request, res: Response) => {
+    const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+    if (isRateLimited(clientIp)) {
+      res.status(429).json({ ok: false, error: 'Too many inquiry requests. Please try again shortly.' });
+      return;
+    }
+
+    const body = req.body ?? {};
+    const source = cleanSingleLine(body.source, 80) || 'Website Inquiry';
+    const name = cleanSingleLine(body.name, 120);
+    const email = cleanSingleLine(body.email, 254);
+    const phone = cleanSingleLine(body.phone, 60) || undefined;
+    const destination = cleanSingleLine(body.destination, 160) || undefined;
+    const travelDate = cleanSingleLine(body.travelDate, 80) || undefined;
+    const guests = cleanSingleLine(body.guests, 40) || undefined;
+    const bookingReference = cleanSingleLine(body.bookingReference, 60) || undefined;
+    const message = cleanMultiLine(body.message, 2500);
+
+    if (!name || !isValidEmail(email) || !message) {
+      res.status(400).json({ ok: false, error: 'Name, valid email address, and message are required.' });
+      return;
+    }
+
+    const config = getEmailConfig();
+    if (!config.configured) {
+      console.info(`[Inquiry Notify] RESEND_API_KEY not configured; inquiry from ${email} saved locally only.`);
+      res.status(200).json({
+        ok: true,
+        delivered: false,
+        configured: false,
+        recipient: config.adminRecipient,
+      });
+      return;
+    }
+
+    const content = buildInquiryEmailContent({
+      source,
+      name,
+      email,
+      phone,
+      destination,
+      travelDate,
+      guests,
+      bookingReference,
+      message,
+    });
+
+    const result = await sendResendEmail({
+      to: config.adminRecipient,
+      replyTo: email,
+      subject: content.subject,
+      html: content.html,
+      text: content.text,
+    });
+
+    res.status(result.delivered ? 200 : 502).json(result);
+  });
+
+  // Public newsletter signup endpoint (sends welcome voucher + admin alert via Resend)
+  app.post('/api/newsletter/subscribe', async (req: Request, res: Response) => {
+    const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+    if (isRateLimited(clientIp)) {
+      res.status(429).json({ ok: false, error: 'Too many subscription requests. Please try again shortly.' });
+      return;
+    }
+
+    const email = cleanSingleLine(req.body?.email, 254).toLowerCase();
+    const topic = cleanSingleLine(req.body?.topic, 40) || 'all';
+    const source = cleanSingleLine(req.body?.source, 80) || 'website';
+    const voucherCode = 'ATLAS150';
+
+    if (!isValidEmail(email)) {
+      res.status(400).json({ ok: false, error: 'Please enter a valid email address.' });
+      return;
+    }
+
+    const config = getEmailConfig();
+    if (!config.configured) {
+      res.status(200).json({
+        ok: true,
+        configured: false,
+        subscriberDelivered: false,
+        adminDelivered: false,
+        voucherCode,
+      });
+      return;
+    }
+
+    const welcomeContent = buildNewsletterWelcomeEmail({
+      email,
+      topic,
+      voucherCode,
+      siteUrl: getSafeAppBaseUrl(req),
+    });
+    const adminContent = buildNewsletterAdminAlertEmail({
+      email,
+      topic,
+      source,
+      voucherCode,
+    });
+
+    const [subscriberResult, adminResult] = await Promise.all([
+      sendResendEmail({
+        to: email,
+        replyTo: config.adminRecipient,
+        subject: welcomeContent.subject,
+        html: welcomeContent.html,
+        text: welcomeContent.text,
+      }),
+      sendResendEmail({
+        to: config.adminRecipient,
+        replyTo: email,
+        subject: adminContent.subject,
+        html: adminContent.html,
+        text: adminContent.text,
+      }),
+    ]);
+
+    res.status(200).json({
+      ok: true,
+      configured: true,
+      voucherCode,
+      subscriberDelivered: subscriberResult.delivered,
+      adminDelivered: adminResult.delivered,
+      from: subscriberResult.from,
+      messageId: subscriberResult.messageId,
+      adminMessageId: adminResult.messageId,
+      error: subscriberResult.error || adminResult.error,
+      hint: subscriberResult.hint || adminResult.hint,
+    });
+  });
+
+  // Protected Admin Resend Diagnostics & Live Test Email Endpoints
+  app.get('/api/admin/email/status', requireAdminAuth, async (_req: Request, res: Response) => {
+    const diagnostics = await getResendDiagnostics();
+    res.status(200).json({ ok: true, ...diagnostics });
+  });
+
+  app.post('/api/admin/email/test', requireAdminAuth, async (req: Request, res: Response) => {
+    const config = getEmailConfig();
+    const rawRecipient = cleanSingleLine(req.body?.recipient, 254);
+    const targetRecipient = rawRecipient || config.adminRecipient;
+
+    if (!isValidEmail(targetRecipient)) {
+      res.status(400).json({ ok: false, delivered: false, error: 'Please enter a valid recipient email address.' });
+      return;
+    }
+
+    const timestamp = new Date().toISOString();
+    const html = `
+      <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:560px;margin:0 auto;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;">
+        <div style="background:#1e6b52;padding:20px 24px;color:#ffffff;">
+          <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;opacity:0.85;font-weight:600;">
+            Atlas Global Tours · Email Delivery Test
+          </div>
+          <h1 style="margin:6px 0 0;font-size:20px;">Resend Test Email Delivered</h1>
+        </div>
+        <div style="padding:20px 24px;font-size:14px;color:#374151;line-height:1.6;">
+          <p style="margin:0 0 12px;">Your Resend transactional email integration is working.</p>
+          <p style="margin:0;font-size:12px;color:#6b7280;">
+            Recipient: ${escapeHtml(targetRecipient)}<br/>
+            Configured Sender: ${escapeHtml(config.emailFrom)}<br/>
+            Sent At (UTC): ${escapeHtml(timestamp)}
+          </p>
+        </div>
+      </div>
+    `;
+
+    const text = [
+      'ATLAS GLOBAL TOURS — RESEND TEST EMAIL',
+      `Recipient: ${targetRecipient}`,
+      `Configured Sender: ${config.emailFrom}`,
+      `Sent At (UTC): ${timestamp}`,
+    ].join('\n');
+
+    const result = await sendResendEmail({
+      to: targetRecipient,
+      subject: '[Atlas Global Tours] Resend Transactional Email Test',
+      html,
+      text,
+    });
+
+    res.status(result.delivered ? 200 : 502).json(result);
+  });
+
+  registerDatabaseRoutes(app, verifyAdminBearerToken, verifyStaffBearerToken);
   registerJournalAndSoroRoutes(app, requireAdminAuth, getSafeAppBaseUrl);
 
   // Every non-API, non-file GET renders the SPA shell with route-specific
@@ -1535,13 +2092,19 @@ async function startServer() {
   };
 
   if (!IS_PROD) {
-    const { createServer: createViteServer } = await import('vite');
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: 'custom',
+    // Vite starts in the background so the server can listen immediately.
+    // robots.txt and sitemap.xml are served by registerSeoFileRoutes (server/seo.ts).
+    const viteReady = import('vite').then(({ createServer: createViteServer }) =>
+      createViteServer({
+        server: { middlewareMode: true },
+        appType: 'custom',
+      })
+    );
+    app.use((req, res, next) => {
+      viteReady.then((vite) => vite.middlewares(req, res, next)).catch(next);
     });
-    app.use(vite.middlewares);
     app.get('*', async (req: Request, res: Response, next: NextFunction) => {
+      const vite = await viteReady;
       try {
         const raw = fs.readFileSync(path.resolve(__dirname, 'index.html'), 'utf8');
         const template = await vite.transformIndexHtml(req.originalUrl, raw);

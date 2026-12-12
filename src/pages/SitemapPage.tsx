@@ -22,12 +22,27 @@ import {
 } from 'lucide-react';
 import { useTours } from '../context/ToursContext';
 import { POSTS_DATA } from '../data/postsData';
+import { estimateReadingTimeMinutes, type JournalPostSummary } from '../utils/journalPosts';
 
 interface SitemapPageProps {
   onNavigate: (path: string) => void;
   onSelectTour?: (slug: string) => void;
   onSelectPost?: (slug: string) => void;
 }
+
+const LOCAL_POST_SUMMARIES: JournalPostSummary[] = POSTS_DATA.map((p) => ({
+  id: p.id,
+  slug: p.slug,
+  title: p.title,
+  excerpt: p.excerpt,
+  cover_image: p.cover_image,
+  tags: p.tags,
+  status: p.status,
+  published_at: p.published_at,
+  source: 'local',
+  readingTimeMinutes: estimateReadingTimeMinutes(p.body),
+  authorName: 'Atlas Global Tours Editorial',
+}));
 
 export const SitemapPage: React.FC<SitemapPageProps> = ({
   onNavigate,
@@ -37,6 +52,26 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
   const { tours } = useTours();
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<string>('all');
+  const [journalPosts, setJournalPosts] = useState<JournalPostSummary[]>(LOCAL_POST_SUMMARIES);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch('/api/journal/posts');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!cancelled && Array.isArray(data.posts) && data.posts.length > 0) {
+          setJournalPosts(data.posts as JournalPostSummary[]);
+        }
+      } catch {
+        // Keep local fallback
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -237,14 +272,14 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
   }, [dayTours, query]);
 
   const filteredPosts = useMemo(() => {
-    if (!query) return POSTS_DATA;
-    return POSTS_DATA.filter(
+    if (!query) return journalPosts;
+    return journalPosts.filter(
       (p) =>
         p.title.toLowerCase().includes(query) ||
         p.excerpt?.toLowerCase().includes(query) ||
         p.tags?.some((t) => t.toLowerCase().includes(query))
     );
-  }, [query]);
+  }, [journalPosts, query]);
 
   const totalEntries =
     filteredCore.length +
@@ -293,12 +328,12 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
               <span>•</span>
               <span className="flex items-center gap-1.5 font-medium text-neutral-700">
                 <BookOpen className="size-4 text-primary" />
-                {POSTS_DATA.length} Field Articles
+                {journalPosts.length} Field Articles
               </span>
               <span>•</span>
               <span className="flex items-center gap-1.5 font-medium text-neutral-700">
                 <Leaf className="size-4 text-emerald-600" />
-                6 Ethics & Care Charters
+                {policyPages.length} Ethics & Care Charters
               </span>
               <span>•</span>
               <a
@@ -339,11 +374,12 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
             {/* Category Quick Filter Pills */}
             <div className="flex flex-wrap items-center gap-1.5">
               {[
-                { id: 'all', label: 'All Sections' },
+                { id: 'all', label: `All (${totalEntries})` },
+                { id: 'core', label: `Pages (${filteredCore.length})` },
                 { id: 'multiday', label: `Multi-Day (${filteredMultiDay.length})` },
                 { id: 'day', label: `Day Tours (${filteredDayTours.length})` },
-                { id: 'ethics', label: 'Ethics & Legal' },
-                { id: 'blog', label: 'Journal' },
+                { id: 'ethics', label: `Ethics & Legal (${filteredPolicies.length})` },
+                { id: 'blog', label: `Journal (${filteredPosts.length})` },
               ].map((cat) => (
                 <button
                   key={cat.id}

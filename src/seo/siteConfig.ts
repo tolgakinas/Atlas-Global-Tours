@@ -16,8 +16,25 @@ export const SITE_NAME = 'Atlas Global Tours';
 export const TWITTER_HANDLE = '@atlasglobaltours';
 export const DEFAULT_OG_IMAGE =
   'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1200&q=80';
-export const CONTACT_PHONE = '+90 532 123 4567';
-export const CONTACT_EMAIL = 'info@atlasglobaltours.com';
+export const CONTACT_PHONE = '+1-505-581-6707';
+export const CONTACT_EMAIL = 'bookings@atlasglobaltours.com';
+export const POSTAL_ADDRESS = {
+  streetAddress: '1209 Mountain Road Pl NE Ste N',
+  addressLocality: 'Albuquerque',
+  addressRegion: 'NM',
+  postalCode: '87110',
+  addressCountry: 'US',
+};
+export const SOCIAL_PROFILES = [
+  'https://facebook.com/atlasglobaltours',
+  'https://instagram.com/atlasglobaltours',
+  'https://www.tiktok.com/@atlasglobaltours',
+  'https://www.linkedin.com/company/atlasglobaltours',
+  'https://www.pinterest.com/atlasglobaltours',
+  'https://x.com/atlasglobaltours',
+  'https://youtube.com/@atlasglobaltours',
+  'https://www.trustpilot.com/review/atlasglobaltours.com',
+];
 
 export function absoluteUrl(pathOrUrl: string): string {
   if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;

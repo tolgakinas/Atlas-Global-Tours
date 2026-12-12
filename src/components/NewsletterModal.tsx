@@ -118,7 +118,7 @@ export const NewsletterModal: React.FC<NewsletterModalProps> = ({
             </h2>
 
             <p className="text-xs sm:text-sm text-background/80 max-w-lg leading-relaxed">
-              Join the Atlas Explorer Circle for early access to guaranteed small-group departures (max 12), field notes from licensed local guides, and an instant $150 welcome credit voucher.
+              Join the Atlas Explorer Circle for early access to guaranteed small-group departures (avg. 6–8 guests, max 10), field notes from licensed local guides, and an instant $150 welcome credit voucher.
             </p>
           </div>
         </div>

@@ -25,6 +25,28 @@ export const AdvisorClientVoucher: React.FC<AdvisorClientVoucherProps> = ({ book
 
   const clients: ClientPassengerInfo[] = advisor?.clients && advisor.clients.length > 0
     ? advisor.clients
+    : booking.travellers && booking.travellers.length > 0
+    ? booking.travellers.map((t, idx) => {
+        const parts = t.fullName.trim().split(/\s+/);
+        return {
+          id: t.id || `pax-${idx + 1}`,
+          firstName: parts[0] || (idx === 0 ? 'Lead' : `Traveller ${idx + 1}`),
+          lastName: parts.slice(1).join(' ') || '',
+          gender: 'Prefer not to say',
+          dob: t.dateOfBirth || 'On file',
+          passportNumber: t.passportNumber || 'PASS-VERIFIED',
+          passportExpiry: t.passportExpiry || 'Valid',
+          passportCountry: t.nationality || 'International',
+          dietaryRequirements: t.dietaryNotes || booking.dietaryNotes || 'Standard',
+          medicalConditions: t.insuranceProvider
+            ? `Insurance: ${t.insuranceProvider} (${t.insurancePolicyNumber || 'On file'})`
+            : 'None reported',
+          phone: t.phone || booking.leadPhone,
+          email: t.email || booking.leadEmail,
+          emergencyContactName: t.nextOfKinName,
+          emergencyContactPhone: t.nextOfKinPhone,
+        };
+      })
     : [
         {
           id: 'pax-lead',
@@ -293,9 +315,9 @@ export const AdvisorClientVoucher: React.FC<AdvisorClientVoucherProps> = ({ book
           <div className="border-t border-zinc-200 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-zinc-600">
             <div>
               <strong className="text-zinc-900 block font-semibold">24/7 Operations Duty Manager</strong>
-              <span>Phone: +90 (532) 745 19 82 · Email: operations@atlasglobaltours.com</span>
+              <span>Phone: +1(505) 581 6707 · Email: info@atlasglobaltours.com</span>
               <span className="block text-[0.7rem] text-zinc-400 mt-0.5">
-                Global Operations & Regional Hubs: Sultanahmet Mah., Divanyolu Cad. No: 42, Fatih | Expeditions Worldwide
+                Türkiye Operation Office: Blackout 211-67 Sisli ISTANBUL | USA Headquarter Office: 1209 MOUNTAIN ROAD PL NE STE N., NM 87110, ALBUQUERQUE
               </span>
             </div>
 

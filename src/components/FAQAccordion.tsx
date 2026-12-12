@@ -225,7 +225,7 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
                 Have a specific question not covered here?
               </h4>
               <p className="text-[0.72rem] text-muted-foreground mt-0.5">
-                Our local Istanbul operations team and Seattle advisors are happy to customize dates or assist.
+                Our Türkiye and USA operations teams are happy to customize dates or assist.
               </p>
             </div>
           </div>
@@ -241,7 +241,7 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
               </button>
             )}
             <a
-              href="mailto:contact@atlasglobaltours.com"
+              href="mailto:info@atlasglobaltours.com"
               className="rounded-lg border border-input bg-background px-3 py-2 text-xs font-semibold text-foreground hover:bg-muted transition-colors cursor-pointer inline-flex items-center gap-1.5"
             >
               <Mail className="size-3.5 text-muted-foreground" />

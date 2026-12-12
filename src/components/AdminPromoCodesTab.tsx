@@ -25,6 +25,8 @@ import {
   type PromoScope,
 } from '../utils/promoCodes';
 
+import { getActiveBearerToken } from '../utils/adminSession';
+
 interface AdminPromoCodesTabProps {
   onBanner: (message: string) => void;
 }
@@ -69,23 +71,29 @@ export const AdminPromoCodesTab: React.FC<AdminPromoCodesTabProps> = ({ onBanner
   const [formSubmitting, setFormSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
 
-  // Check admin passcode setup state on mount
+  // Inherit active Master Cockpit session token automatically, or check passcode setup status
   useEffect(() => {
     let active = true;
     const checkStatus = async () => {
       try {
-        const res = await fetch('/api/admin/auth/status');
-        const data = await res.json().catch(() => ({}));
+        const [activeToken, statusRes] = await Promise.all([
+          getActiveBearerToken(),
+          fetch('/api/admin/auth/status'),
+        ]);
+        const data = await statusRes.json().catch(() => ({}));
         if (!active) return;
         setNeedsFirstRunSetup(Boolean(data.needsFirstRunSetup));
         setConfiguredViaEnv(Boolean(data.configuredViaEnv));
+        if (activeToken) {
+          setAdminToken(activeToken);
+        }
       } catch {
         if (active) setAuthError('Unable to reach admin authentication endpoint.');
       } finally {
         if (active) setAuthLoading(false);
       }
     };
-    checkStatus();
+    void checkStatus();
     return () => {
       active = false;
     };

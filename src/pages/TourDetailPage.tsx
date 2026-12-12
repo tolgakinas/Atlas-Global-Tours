@@ -18,9 +18,18 @@ import {
   HelpCircle,
   ArrowRight,
   Compass,
-  SlidersHorizontal
+  SlidersHorizontal,
+  Sparkles,
+  CalendarClock,
+  MessageSquare,
 } from 'lucide-react';
-import { Tour, TOURS_DATA, RoomingSelection } from '../data/toursData';
+import {
+  Tour,
+  TOURS_DATA,
+  RoomingSelection,
+  filterUpcomingDepartures,
+  isPastDepartureDate,
+} from '../data/toursData';
 import { useTours } from '../context/ToursContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { useReviews } from '../context/ReviewsContext';
@@ -36,14 +45,34 @@ import { TourRouteMap } from '../components/TourRouteMap';
 import { DayTourCalendarPicker } from '../components/DayTourCalendarPicker';
 import { DayTourPricingSelector } from '../components/DayTourPricingSelector';
 import { calculateDayTourPricing } from '../utils/dayTourPricing';
+import { useTourFaqSchema } from '../utils/tourSeo';
 import { ShareTourModal } from '../components/ShareTourModal';
 import { getTourFallbackImage } from '../utils/tourImageFallback';
+import {
+  calculatePaymentPlan,
+  evaluateBookingCutoff,
+  evaluateInstallmentEligibility,
+  formatCutoffDeadline,
+  formatExactCurrency,
+  formatShortUtcDate,
+  resolveDayTourDepartureTime,
+  resolveTourTimezoneOffsetMinutes,
+  type InstallmentTerms,
+  type PaymentPlanType,
+} from '../utils/paymentPlans';
 
 interface TourDetailPageProps {
   slug: string;
   onNavigate: (path: string) => void;
   onSelectTour: (slug: string) => void;
-  onBookTour: (slug: string, departureId?: string, guests?: number, roomSelections?: RoomingSelection[]) => void;
+  onBookTour: (
+    slug: string,
+    departureId?: string,
+    guests?: number,
+    roomSelections?: RoomingSelection[],
+    paymentPlan?: PaymentPlanType,
+    installmentTerms?: InstallmentTerms
+  ) => void;
 }
 
 export const TourDetailPage: React.FC<TourDetailPageProps> = ({
@@ -64,6 +93,8 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
     { travelerIndex: 0, roomType: 'double' },
     { travelerIndex: 1, roomType: 'double' },
   ]);
+  const [paymentPlan, setPaymentPlan] = useState<PaymentPlanType>('deposit_installments');
+  const [installmentTerms, setInstallmentTerms] = useState<InstallmentTerms>(2);
 
   const { tours, siteContent } = useTours();
   const { getTourRatingStats } = useReviews();
@@ -77,21 +108,49 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
     return getTourRatingStats(tour.slug, tour.title);
   }, [getTourRatingStats, tour.slug, tour.title]);
 
-
-  // Set default selected departure
+  // Only expose upcoming departure dates (today or later)
   const availableDepartures = useMemo(() => {
-    return tour.departuresList || [];
-  }, [tour]);
+    return filterUpcomingDepartures(tour.departuresList);
+  }, [tour.departuresList]);
+
+  const tourIsDay = tour.tour_type === 'day' || tour.days === 1;
+  const tourTzOffsetMinutes = useMemo(() => resolveTourTimezoneOffsetMinutes(tour), [tour]);
 
   const selectedDeparture = useMemo(() => {
     if (selectedDepartureId) {
       return availableDepartures.find((d) => d.id === selectedDepartureId) || availableDepartures[0];
     }
+    const firstInstantBookable = availableDepartures.find((d) => {
+      if (d.status === 'sold_out' || d.capacity - d.seats_booked <= 0) return false;
+      const cutoff = evaluateBookingCutoff(d.start_date, new Date(), {
+        isDayTour: tourIsDay,
+        departureTime: resolveDayTourDepartureTime(tour, d),
+        timezoneOffsetMinutes: tourTzOffsetMinutes,
+      });
+      return cutoff.instantBookingAllowed;
+    });
+    if (firstInstantBookable) return firstInstantBookable;
     return (
       availableDepartures.find((d) => d.status !== 'sold_out' && d.capacity - d.seats_booked > 0) ||
       availableDepartures[0]
     );
-  }, [availableDepartures, selectedDepartureId]);
+  }, [availableDepartures, selectedDepartureId, tour, tourIsDay, tourTzOffsetMinutes]);
+
+  const selectedDepartureTime = useMemo(
+    () => (tourIsDay ? resolveDayTourDepartureTime(tour, selectedDeparture) : null),
+    [tourIsDay, tour, selectedDeparture]
+  );
+
+  const isSelectedDatePast = Boolean(
+    selectedDeparture &&
+      (isPastDepartureDate(selectedDeparture.start_date) ||
+        (tourIsDay &&
+          evaluateBookingCutoff(selectedDeparture.start_date, new Date(), {
+            isDayTour: true,
+            departureTime: selectedDepartureTime,
+            timezoneOffsetMinutes: tourTzOffsetMinutes,
+          }).isPast))
+  );
 
   const availableSeats = useMemo(() => {
     if (!selectedDeparture) return tour.max_pax || 12;
@@ -182,6 +241,79 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
     ? dayTourPricing.totalPriceCents
     : basePricePerPersonCents * passengers + totalSupplementCents;
 
+  const isMultiDay = !isDayTour;
+  const selectedDepartureDate = selectedDeparture?.start_date;
+
+  const bookingCutoff = useMemo(
+    () =>
+      evaluateBookingCutoff(selectedDepartureDate, new Date(), {
+        isDayTour,
+        departureTime: selectedDepartureTime,
+        timezoneOffsetMinutes: tourTzOffsetMinutes,
+      }),
+    [selectedDepartureDate, isDayTour, selectedDepartureTime, tourTzOffsetMinutes]
+  );
+
+  const installmentEligibility = useMemo(
+    () =>
+      evaluateInstallmentEligibility(selectedDepartureDate, new Date(), {
+        isDayTour,
+      }),
+    [selectedDepartureDate, isDayTour]
+  );
+
+  useEffect(() => {
+    if (!installmentEligibility.eligible) {
+      if (paymentPlan !== 'full_pay') setPaymentPlan('full_pay');
+      return;
+    }
+    if (
+      installmentEligibility.maxAllowedTerms > 0 &&
+      installmentTerms > installmentEligibility.maxAllowedTerms
+    ) {
+      setInstallmentTerms(installmentEligibility.maxAllowedTerms as InstallmentTerms);
+    }
+  }, [installmentEligibility.eligible, installmentEligibility.maxAllowedTerms, paymentPlan, installmentTerms]);
+
+  const activePaymentBreakdown = useMemo(
+    () =>
+      calculatePaymentPlan({
+        grossTotalCents: totalPriceCents,
+        currency: tour.currency,
+        isMultiDay,
+        paymentPlan,
+        installmentTerms,
+        departureDate: selectedDepartureDate,
+      }),
+    [totalPriceCents, tour.currency, isMultiDay, paymentPlan, installmentTerms, selectedDepartureDate]
+  );
+
+  const depositPreview = useMemo(
+    () =>
+      calculatePaymentPlan({
+        grossTotalCents: totalPriceCents,
+        currency: tour.currency,
+        isMultiDay,
+        paymentPlan: 'deposit_installments',
+        installmentTerms,
+        departureDate: selectedDepartureDate,
+      }),
+    [totalPriceCents, tour.currency, isMultiDay, installmentTerms, selectedDepartureDate]
+  );
+
+  const fullPayPreview = useMemo(
+    () =>
+      calculatePaymentPlan({
+        grossTotalCents: totalPriceCents,
+        currency: tour.currency,
+        isMultiDay,
+        paymentPlan: 'full_pay',
+        installmentTerms: 1,
+        departureDate: selectedDepartureDate,
+      }),
+    [totalPriceCents, tour.currency, isMultiDay, selectedDepartureDate]
+  );
+
   const faqItems: FAQItem[] = useMemo(() => {
     const mealParts: string[] = [];
     if (tour.meals_breakfasts) mealParts.push(`${tour.meals_breakfasts} Breakfasts`);
@@ -210,7 +342,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
       {
         question: 'What is the maximum group size and what can I expect from the travel pace?',
         category: 'Itinerary & Pace',
-        answer: `All our departures are strictly small groups capped at a maximum of ${tour.max_pax || 12} travelers (averaging 8 to 10 guests). This intimate footprint allows us to access boutique hotels, charming family-run eateries, and narrow historic neighborhoods that coach buses cannot reach. The pace is designed to balance guided cultural highlights with leisurely free time.`
+        answer: `All our departures are strictly small groups capped at a maximum of ${Math.min(tour.max_pax || 10, 10)} guests (averaging 6 to 8 guests). This intimate footprint allows us to access boutique hotels, charming family-run eateries, and narrow historic neighborhoods that coach buses cannot reach. The pace is designed to balance guided cultural highlights with leisurely free time.`
       },
       {
         question: 'Are departure dates guaranteed to operate, and what is your cancellation policy?',
@@ -244,6 +376,18 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
       }
     ];
   }, [tour, singleSupplementPercent, supplementPerPersonCents, formatPrice]);
+
+  const schemaFaqItems = useMemo(
+    () =>
+      faqItems
+        .filter((item): item is FAQItem & { answer: string } => typeof item.answer === 'string')
+        .map((item) => ({ question: item.question, answer: item.answer })),
+    [faqItems]
+  );
+
+  // FAQPage structured data for this tour's FAQ section. Title, canonical,
+  // TouristTrip and breadcrumbs come from the shared route meta (src/seo).
+  useTourFaqSchema(schemaFaqItems);
 
   return (
     <div className="min-h-screen pb-20">
@@ -314,33 +458,33 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
               {tour.title}
             </h1>
 
-            {/* Rating & Review Jump Link & Actions */}
-            <div className="mt-3 flex flex-wrap items-center gap-3">
+            {/* Rating, Recommendation & Route Map Row */}
+            <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs">
               <button
                 type="button"
                 onClick={() => {
                   const el = document.getElementById('reviews-section');
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="group inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold text-foreground hover:border-primary/40 hover:bg-primary/5 transition-colors cursor-pointer shadow-2xs"
+                className="group inline-flex items-center gap-1.5 font-semibold text-ink hover:text-primary transition-colors cursor-pointer"
               >
                 <StarRating rating={ratingStats.averageRating} size="xs" />
-                <span className="font-bold text-foreground group-hover:text-primary">
+                <span className="font-bold tabular-nums">
                   {ratingStats.averageRating.toFixed(1)}
                 </span>
-                <span className="text-muted-foreground text-[0.7rem]">
+                <span className="text-muted-foreground font-normal tabular-nums underline decoration-dotted">
                   ({ratingStats.totalReviews} {ratingStats.totalReviews === 1 ? 'review' : 'reviews'})
                 </span>
               </button>
 
-              <span className="text-xs text-muted-foreground hidden sm:inline">·</span>
+              <span className="text-border hidden sm:inline" aria-hidden="true">·</span>
 
-              <span className="inline-flex items-center gap-1 text-xs font-medium text-success">
+              <span className="inline-flex items-center gap-1 font-medium text-success">
                 <Check className="size-3.5" />
-                <span>{ratingStats.percentRecommended}% of travelers recommend</span>
+                <span className="tabular-nums">{ratingStats.percentRecommended}% recommend</span>
               </span>
 
-              <span className="text-xs text-muted-foreground hidden sm:inline">·</span>
+              <span className="text-border hidden sm:inline" aria-hidden="true">·</span>
 
               <button
                 type="button"
@@ -348,21 +492,10 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                   const el = document.getElementById('tour-route-map');
                   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }}
-                className="inline-flex items-center gap-1.5 rounded-full border border-primary bg-primary/10 px-3 py-1 text-xs font-bold text-primary hover:bg-primary hover:text-primary-foreground transition-all cursor-pointer shadow-2xs group"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-primary/30 bg-secondary px-3 py-1 text-xs font-bold text-primary hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer"
               >
-                <Compass className="size-3.5 group-hover:rotate-45 transition-transform" />
+                <Compass className="size-3.5" />
                 <span>View Route Map</span>
-                <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setShareModalOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold text-foreground hover:border-primary/50 hover:bg-primary/5 hover:text-primary transition-all cursor-pointer shadow-2xs group"
-                title="Share journey & preview social cards"
-              >
-                <Share2 className="size-3 text-primary group-hover:rotate-12 transition-transform" />
-                <span>Share Tour</span>
               </button>
             </div>
 
@@ -740,8 +873,8 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
         </div>
 
         {/* Right Column: Floating Booking & Departure Selector Card */}
-        <div className="lg:sticky lg:top-24 h-fit">
-          <div className="rounded-xl border border-border bg-card p-6 shadow-xl space-y-6">
+        <div className="lg:sticky lg:top-24 h-fit min-w-0">
+          <div className="rounded-xl border border-border bg-card p-6 shadow-xl space-y-6 min-w-0">
             <div>
               <span className="eyebrow text-primary">
                 {tour.departure_days ? `Guaranteed · ${tour.departure_days}` : 'Guaranteed Departures'}
@@ -754,8 +887,9 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                     <span className="text-xs font-normal text-muted-foreground ml-1">/ person</span>
                   </div>
                 </div>
-                <span className="rounded-full bg-success-soft text-success text-[0.65rem] font-bold px-2.5 py-1 uppercase tracking-wider border border-success-border">
-                  Instant Confirmation
+                <span className="text-xs font-semibold text-success inline-flex items-center gap-1">
+                  <Check className="size-3.5" />
+                  <span>Instant Confirmation</span>
                 </span>
               </div>
 
@@ -791,6 +925,9 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                 onSelectDeparture={(depId) => setSelectedDepartureId(depId)}
                 currency={tour.currency}
                 label="Choose Tour Date"
+                departureTime={selectedDepartureTime || undefined}
+                timezoneOffsetMinutes={tourTzOffsetMinutes}
+                compact
               />
             ) : (
               <DepartureDropdown
@@ -864,6 +1001,110 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
               </>
             )}
 
+            {/* Payment Plan & Installments Selector (only for instant-bookable departures > 7 days out) */}
+            {bookingCutoff.instantBookingAllowed && availableSeats > 0 && (
+              <div className="border-t border-border pt-4 space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                    <CalendarClock className="size-3.5 text-primary" />
+                    <span>Payment Option</span>
+                  </label>
+                  {bookingCutoff.cutoffDate && (
+                    <span className="text-[0.65rem] text-muted-foreground">
+                      {isDayTour ? '48h Cutoff' : 'Cutoff'}: {formatCutoffDeadline(bookingCutoff)}
+                    </span>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    disabled={!installmentEligibility.eligible}
+                    onClick={() => installmentEligibility.eligible && setPaymentPlan('deposit_installments')}
+                    className={`rounded-lg border p-2.5 text-left transition-all cursor-pointer ${
+                      activePaymentBreakdown.paymentPlan === 'deposit_installments'
+                        ? 'border-primary bg-primary/5 ring-1 ring-primary'
+                        : 'border-border bg-background hover:bg-muted/40'
+                    }`}
+                  >
+                    <span className="block text-xs font-bold text-foreground">10% + Installments</span>
+                    <span className="block text-[0.68rem] text-muted-foreground mt-0.5">
+                      {formatExactCurrency(depositPreview.chargeNowCents, tour.currency)} today
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setPaymentPlan('full_pay')}
+                    className={`rounded-lg border p-2.5 text-left transition-all cursor-pointer ${
+                      activePaymentBreakdown.paymentPlan === 'full_pay'
+                        ? 'border-primary bg-primary/5 ring-1 ring-primary'
+                        : 'border-border bg-background hover:bg-muted/40'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-xs font-bold text-foreground">Pay in Full</span>
+                      {isMultiDay && fullPayPreview.fullPayDiscountPercent > 0 && (
+                        <span className="inline-flex items-center gap-0.5 text-[0.58rem] font-bold uppercase text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 px-1.5 py-0.5 rounded">
+                          <Sparkles className="size-2.5" /> -5%
+                        </span>
+                      )}
+                    </div>
+                    <span className="block text-[0.68rem] text-muted-foreground mt-0.5">
+                      {formatExactCurrency(fullPayPreview.netTotalCents, tour.currency)}
+                    </span>
+                  </button>
+                </div>
+
+                {activePaymentBreakdown.paymentPlan === 'deposit_installments' && installmentEligibility.eligible && (
+                  <div className="rounded-lg border border-border/80 bg-paper/50 p-2.5 space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[0.68rem] font-semibold text-foreground">
+                        Split remaining 90%:
+                      </span>
+                      <div className="flex items-center gap-1">
+                        {([1, 2, 3, 4] as InstallmentTerms[]).map((termCount) => {
+                          const allowed = termCount <= installmentEligibility.maxAllowedTerms;
+                          return (
+                            <button
+                              key={termCount}
+                              type="button"
+                              disabled={!allowed}
+                              onClick={() => allowed && setInstallmentTerms(termCount)}
+                              className={`px-2 py-0.5 rounded text-[0.68rem] font-bold border transition-colors ${
+                                !allowed
+                                  ? 'bg-muted/50 text-muted-foreground/40 border-border/50 cursor-not-allowed line-through'
+                                  : activePaymentBreakdown.installmentTerms === termCount
+                                  ? 'bg-primary text-primary-foreground border-primary cursor-pointer'
+                                  : 'bg-background text-foreground border-border hover:bg-muted cursor-pointer'
+                              }`}
+                            >
+                              {termCount}x
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                    <div className="space-y-1">
+                      {depositPreview.installmentSchedule.map((inst) => (
+                        <div key={inst.installmentNumber} className="flex items-center justify-between text-[0.68rem] text-muted-foreground">
+                          <span>
+                            #{inst.installmentNumber}/{inst.totalInstallments} · Due {formatShortUtcDate(inst.dueDate)}
+                          </span>
+                          <span className="font-mono font-semibold text-foreground">
+                            {formatExactCurrency(inst.amountCents, inst.currency)}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="text-[0.64rem] text-muted-foreground">
+                      Final installment due 7 days before departure (cutoff date).
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
+
             {/* Total Summary */}
             <div className="border-t border-border pt-4">
               {isDayTour ? (
@@ -872,8 +1113,10 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                     <span>
                       {passengers} {passengers === 1 ? 'Adult' : 'Adults'} @ {formatPrice(dayTourPricing.pricePerPersonCents, tour.currency)}
                     </span>
-                    <span>
-                      {dayTourPricing.isGroupDiscountApplied
+                    <span className={selectedDeparture?.season_label ? 'font-semibold text-indigo-700 dark:text-indigo-300' : ''}>
+                      {selectedDeparture?.season_label
+                        ? selectedDeparture.season_label
+                        : dayTourPricing.isGroupDiscountApplied
                         ? `${dayTourPricing.discountPercent}% Group Rate`
                         : 'Adult Base Fare'}
                     </span>
@@ -887,7 +1130,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                   <div className="mt-2 flex items-baseline justify-between border-t border-border/50 pt-2">
                     <span className="text-sm font-semibold text-foreground">Estimated Total</span>
                     <span className="font-display text-2xl font-bold text-primary">
-                      {formatPrice(dayTourPricing.totalPriceCents, tour.currency)}
+                      {formatPrice(activePaymentBreakdown.netTotalCents, tour.currency)}
                     </span>
                   </div>
                 </>
@@ -895,7 +1138,9 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                 <>
                   <div className="flex items-center justify-between text-xs text-muted-foreground">
                     <span>{passengers} x {formatPrice(basePricePerPersonCents, tour.currency)}</span>
-                    <span>Base Tour</span>
+                    <span className={selectedDeparture?.season_label ? 'font-semibold text-indigo-700 dark:text-indigo-300' : ''}>
+                      {selectedDeparture?.season_label || 'Departure Rate'}
+                    </span>
                   </div>
                   {totalSupplementCents > 0 && (
                     <div className="flex items-center justify-between text-xs text-amber-700 dark:text-amber-400 mt-1 font-medium">
@@ -903,57 +1148,115 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                       <span>+{formatPrice(totalSupplementCents, tour.currency)}</span>
                     </div>
                   )}
+                  {bookingCutoff.instantBookingAllowed && activePaymentBreakdown.fullPayDiscountCents > 0 && (
+                    <div className="flex items-center justify-between text-xs text-emerald-600 dark:text-emerald-400 mt-1 font-medium">
+                      <span>Pay-in-Full Discount (5%)</span>
+                      <span>-{formatPrice(activePaymentBreakdown.fullPayDiscountCents, tour.currency)}</span>
+                    </div>
+                  )}
                   <div className="mt-2 flex items-baseline justify-between border-t border-border/50 pt-2">
                     <span className="text-sm font-semibold text-foreground">Estimated Total</span>
                     <span className="font-display text-2xl font-bold text-primary">
-                      {formatPrice(totalPriceCents, tour.currency)}
+                      {formatPrice(activePaymentBreakdown.netTotalCents, tour.currency)}
                     </span>
                   </div>
                 </>
               )}
+
+              {bookingCutoff.instantBookingAllowed && availableSeats > 0 && (
+                <div className="mt-2 flex items-center justify-between rounded-md bg-primary/5 px-2.5 py-1.5 text-xs">
+                  <span className="font-medium text-foreground">
+                    {activePaymentBreakdown.paymentPlan === 'full_pay' ? 'Due Today (Full Pay):' : 'Due Today (10% Deposit):'}
+                  </span>
+                  <span className="font-mono font-bold text-primary">
+                    {formatExactCurrency(activePaymentBreakdown.chargeNowCents, tour.currency)}
+                  </span>
+                </div>
+              )}
             </div>
+
+            {/* Booking Cutoff Notice (48h for Day Tours, 7 days for Multi-Day Tours -> Inquiry Only) */}
+            {bookingCutoff.inquiryOnly && (
+              <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-900 dark:text-amber-200 space-y-1">
+                <div className="flex items-center gap-1.5 font-bold">
+                  <Clock className="size-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+                  <span>Within {bookingCutoff.cutoffLabel} · Inquiry Only</span>
+                </div>
+                <p className="text-[0.72rem] leading-relaxed text-amber-900/90 dark:text-amber-200/90">
+                  Instant online booking closes {bookingCutoff.cutoffWindowText}
+                  {bookingCutoff.cutoffDate ? ` (${formatCutoffDeadline(bookingCutoff)})` : ''}.
+                  Please send an inquiry so our operations desk can confirm last-minute availability.
+                </p>
+              </div>
+            )}
 
             {/* Booking & Inquiry Buttons */}
             <div className="space-y-2.5">
-              <button
-                type="button"
-                disabled={availableSeats <= 0}
-                onClick={() =>
-                  onBookTour(
-                    tour.slug,
-                    selectedDeparture?.id,
-                    Math.min(passengers, availableSeats),
-                    isDayTour ? [] : roomSelections.slice(0, Math.min(passengers, availableSeats))
-                  )
-                }
-                className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-primary py-3 text-sm font-bold text-primary-foreground shadow hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
-              >
-                <span>{availableSeats <= 0 ? 'Departure Sold Out' : 'Book this tour'}</span>
-                {availableSeats > 0 && <ArrowRight className="size-4" />}
-              </button>
+              {bookingCutoff.inquiryOnly ? (
+                <button
+                  type="button"
+                  onClick={() => setInquiryOpen(true)}
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-amber-600 py-3 text-sm font-bold text-white shadow hover:bg-amber-700 transition-colors cursor-pointer"
+                >
+                  <MessageSquare className="size-4" />
+                  <span>Contact Us to Inquire</span>
+                </button>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    disabled={availableSeats <= 0 || isSelectedDatePast}
+                    onClick={() => {
+                      if (isSelectedDatePast || !bookingCutoff.instantBookingAllowed) return;
+                      onBookTour(
+                        tour.slug,
+                        selectedDeparture?.id,
+                        Math.min(passengers, availableSeats),
+                        isDayTour ? [] : roomSelections.slice(0, Math.min(passengers, availableSeats)),
+                        activePaymentBreakdown.paymentPlan,
+                        activePaymentBreakdown.installmentTerms
+                      );
+                    }}
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-cta py-3.5 text-sm font-bold text-cta-foreground shadow-sm hover:bg-cta/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                  >
+                    <span>
+                      {isSelectedDatePast
+                        ? 'Past Date Unavailable'
+                        : availableSeats <= 0
+                        ? 'Departure Sold Out'
+                        : 'Book This Tour'}
+                    </span>
+                    {availableSeats > 0 && !isSelectedDatePast && <ArrowRight className="size-4" />}
+                  </button>
 
-              <button
-                type="button"
-                onClick={() => setInquiryOpen(true)}
-                className="w-full rounded-md border border-input bg-background py-2.5 text-xs font-semibold text-foreground hover:bg-muted transition-colors cursor-pointer"
-              >
-                Inquire or request custom dates
-              </button>
+                  <button
+                    type="button"
+                    onClick={() => setInquiryOpen(true)}
+                    className="w-full rounded-md border border-input bg-background py-2.5 text-xs font-semibold text-foreground hover:bg-muted transition-colors cursor-pointer"
+                  >
+                    Inquire or request custom dates
+                  </button>
+                </>
+              )}
             </div>
 
             {/* Highlights guarantee */}
             <div className="border-t border-border pt-4 space-y-2 text-[0.7rem] text-muted-foreground">
               <div className="flex items-center gap-2">
                 <Check className="size-3.5 text-success shrink-0" />
-                <span>Small group guarantee (max 12 guests)</span>
+                <span>Small group guarantee (avg. 6–8 guests, max 10 guests)</span>
               </div>
               <div className="flex items-center gap-2">
                 <Check className="size-3.5 text-success shrink-0" />
-                <span>100% licensed local Turkish guide</span>
+                <span>100% licensed local guide</span>
               </div>
               <div className="flex items-center gap-2">
                 <Check className="size-3.5 text-success shrink-0" />
-                <span>Free cancellation up to 30 days before departure</span>
+                <span>
+                  {isDayTour
+                    ? 'Instant booking open until 48 hours before departure'
+                    : 'Instant booking open until 7 days before departure'}
+                </span>
               </div>
             </div>
           </div>
@@ -1028,6 +1331,10 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
         tour={tour}
         isOpen={inquiryOpen}
         onClose={() => setInquiryOpen(false)}
+        initialTravelDate={selectedDeparture?.start_date}
+        initialGuests={passengers}
+        cutoffNotice={bookingCutoff.inquiryOnly ? bookingCutoff.reason : undefined}
+        cutoffLabel={bookingCutoff.cutoffLabel}
       />
 
       {/* Social Card & Share Modal */}

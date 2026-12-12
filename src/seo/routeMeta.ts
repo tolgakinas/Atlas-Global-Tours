@@ -10,7 +10,9 @@ import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
   DEFAULT_OG_IMAGE,
+  POSTAL_ADDRESS,
   SITE_NAME,
+  SOCIAL_PROFILES,
   SITE_ORIGIN,
   absoluteUrl,
 } from './siteConfig.ts';
@@ -39,86 +41,86 @@ interface StaticRoute {
 /** Canonical static routes. Keys have no trailing slash. */
 export const STATIC_ROUTES: Record<string, StaticRoute> = {
   '/': {
-    title: 'Atlas Global Tours | Small Group Tours with Local Guides',
+    title: "Atlas Global Tours | Authentic Small Group Journeys Worldwide",
     description:
-      'Small group multi-day tours and day tours across Türkiye, the Balkans, the Middle East, North Africa and Asia — led by licensed local guides, max 12–16 travelers.',
+      "Small group multi-day expeditions and day tours worldwide across Europe, Asia, Africa, the Mediterranean, and the Americas — run exclusively by licensed local guides.",
     sitemap: true,
   },
   '/tours': {
-    title: 'Small Group Tours by Country | Atlas Global Tours',
+    title: "Multi-Day Small Group Expeditions | Atlas Global Tours",
     description:
-      'Browse small group multi-day tours in Türkiye, Egypt, Jordan, Morocco, the Balkans, the Caucasus and more. Guaranteed departures, licensed local guides.',
+      "Explore small-group multi-day journeys across Europe, Asia, Africa, and the Middle East led exclusively by licensed local guides.",
     sitemap: true,
   },
   '/day-tours': {
-    title: 'Istanbul & Cairo Day Tours with Local Guides | Atlas Global Tours',
+    title: "Day Tours & Guided Excursions | Atlas Global Tours",
     description:
-      'Guided small group day tours in Istanbul, Cairo and Ephesus — Hagia Sophia, Topkapı Palace, the Grand Bazaar and more, with instant online booking.',
+      "Small-group day tours and cultural walking excursions led by licensed local historians with skip-the-line access.",
     sitemap: true,
   },
   '/blog': {
-    title: 'Travel Journal: Guides, Itineraries & Tips | Atlas Global Tours',
+    title: "Travel Journal & Field Notes | Atlas Global Tours",
     description:
-      'Destination guides, sample itineraries, etiquette tips and small group travel advice from the Atlas Global Tours team and local guides.',
+      "Seasonal guides, hiking notes, culinary stories, and expedition dispatches from Atlas Global Tours field leaders.",
     sitemap: true,
   },
   '/about': {
-    title: 'About Us: Licensed Local Guides | Atlas Global Tours',
+    title: "About Our Mission & Licensed Local Guides | Atlas Global Tours",
     description:
-      'Meet Atlas Global Tours — a small group tour operator built around licensed local guides, boutique stays and responsible, culturally immersive travel.',
+      "Founded in 2012, Atlas Global Tours operates small-group journeys of up to 10 guests with 100% licensed local guides.",
     sitemap: true,
   },
   '/contact': {
-    title: 'Contact Us | Atlas Global Tours',
+    title: "Contact & Custom Trip Inquiry | Atlas Global Tours",
     description:
-      'Questions about a tour, a private departure or a group booking? Contact the Atlas Global Tours team by email, phone or WhatsApp.',
+      "Speak directly with our expedition specialists by email, phone, or WhatsApp for tailored itineraries and group departures.",
     sitemap: true,
   },
   '/advisor': {
-    title: 'Travel Advisor & Agent Partner Program | Atlas Global Tours',
+    title: "Travel Advisor & Agent Portal | Atlas Global Tours",
     description:
-      'Earn commission booking small group tours for your clients. Atlas Global Tours partners with travel advisors and agencies worldwide.',
+      "Partner with Atlas Global Tours: dedicated travel advisor portal with competitive commissions and direct support.",
     sitemap: true,
   },
   '/terms': {
-    title: 'Booking Terms & Conditions | Atlas Global Tours',
-    description: 'Booking terms, payment schedule, cancellation and refund policy for Atlas Global Tours small group tours.',
+    title: "Booking Terms & Conditions | Atlas Global Tours",
+    description: "Review deposit schedules, installment terms, cancellation windows, and traveler responsibilities.",
     sitemap: true,
   },
   '/privacy': {
-    title: 'Privacy Policy | Atlas Global Tours',
-    description: 'How Atlas Global Tours (AGT Group LLC) collects, uses, stores and protects your personal information.',
+    title: "Privacy & Cookie Policy | Atlas Global Tours",
+    description: "How Atlas Global Tours safeguards traveler personal data, encrypted bookings, and privacy rights.",
     sitemap: true,
   },
   '/modern-slavery-act': {
-    title: 'Modern Slavery Statement | Atlas Global Tours',
-    description: 'Atlas Global Tours’ statement on preventing modern slavery and human trafficking in our supply chain.',
+    title: "Modern Slavery & Human Trafficking Statement | Atlas Global Tours",
+    description: "Transparency statement on ethical labor standards and human rights across our global supply chain.",
     sitemap: true,
   },
   '/sustainable-tourism': {
-    title: 'Sustainable Tourism Policy | Atlas Global Tours',
-    description: 'How Atlas Global Tours reduces the environmental impact of its small group tours and supports local communities.',
+    title: "Sustainable Tourism Policy | Atlas Global Tours",
+    description: "Our commitment to low-impact small-group travel, heritage preservation, and local community partnerships.",
     sitemap: true,
   },
   '/responsible-travel': {
-    title: 'Responsible & Fair Travel | Atlas Global Tours',
-    description: 'Our responsible travel, fair travel and traveler safety commitments — fair wages for guides, small groups and local partners.',
+    title: "Responsible Travel Charter | Atlas Global Tours",
+    description: "Fair wages for licensed local guides, micro-economy support, and ethical wildlife and cultural practices.",
     sitemap: true,
   },
   '/atlas-cares': {
-    title: 'Atlas Cares: Community Giving | Atlas Global Tours',
-    description: 'Atlas Cares — the community projects and causes supported by every Atlas Global Tours departure.',
+    title: "Atlas Cares Community Initiative | Atlas Global Tours",
+    description: "Direct community giveback supporting local education, artisans, and regional conservation initiatives.",
     sitemap: true,
   },
   '/sitemap': {
-    title: 'Site Directory | Atlas Global Tours',
-    description: 'Every tour, destination and travel guide on Atlas Global Tours in one place.',
+    title: "HTML Sitemap & Directory | Atlas Global Tours",
+    description: "Complete directory of small-group tours, field journal dispatches, sustainability charters, and booking portals at Atlas Global Tours.",
     sitemap: true,
   },
   // Utility pages: reachable but kept out of the index.
   '/login': { title: 'Traveler Login | Atlas Global Tours', description: 'Sign in to manage your Atlas Global Tours booking.', noindex: true },
   '/account': { title: 'My Account | Atlas Global Tours', description: 'Your Atlas Global Tours bookings.', noindex: true },
-  '/compare': { title: 'Compare Tours | Atlas Global Tours', description: 'Compare Atlas Global Tours itineraries side by side.', noindex: true },
+  '/compare': { title: 'Compare Small Group Tours Side by Side | Atlas Global Tours', description: 'Compare itineraries, group sizes, departure dates, inclusions, and seasonal pricing side by side.', noindex: true },
   '/operations': { title: 'Operations | Atlas Global Tours', description: 'Operations dashboard.', noindex: true },
   '/admin': { title: 'Admin | Atlas Global Tours', description: 'Admin dashboard.', noindex: true },
 };
@@ -208,6 +210,8 @@ function organizationSchema(): object {
     image: DEFAULT_OG_IMAGE,
     telephone: CONTACT_PHONE,
     email: CONTACT_EMAIL,
+    address: { '@type': 'PostalAddress', ...POSTAL_ADDRESS },
+    sameAs: SOCIAL_PROFILES,
   };
 }
 

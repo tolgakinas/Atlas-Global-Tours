@@ -21,6 +21,7 @@ import { ToursPage } from './pages/ToursPage';
 import { DayToursPage } from './pages/DayToursPage';
 import { TourDetailPage } from './pages/TourDetailPage';
 import { BookTourPage } from './pages/BookTourPage';
+import type { InstallmentTerms, PaymentPlanType } from './utils/paymentPlans';
 import { BlogPage } from './pages/BlogPage';
 import { BlogPostPage } from './pages/BlogPostPage';
 import { AboutPage } from './pages/AboutPage';
@@ -82,6 +83,23 @@ const AppLayout: React.FC<{
   }, [currentPath, tours]);
 
   const isBookingFlow = currentPath.includes('/book');
+  const isCockpitRoute =
+    currentPath === '/admin' ||
+    currentPath === '/admin/' ||
+    currentPath === '/admin/login' ||
+    currentPath === '/admin/login/' ||
+    currentPath === '/operations' ||
+    currentPath === '/operations/' ||
+    currentPath === '/operations/login' ||
+    currentPath === '/operations/login/';
+
+  if (isCockpitRoute) {
+    return (
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-foreground">
+        {renderCurrentPage()}
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -114,6 +132,8 @@ export default function App() {
     departureId?: string;
     guests?: number;
     roomSelections?: RoomingSelection[];
+    paymentPlan?: PaymentPlanType;
+    installmentTerms?: InstallmentTerms;
   }>({});
 
   const [selectedContinent, setSelectedContinent] = useState<string>('All');
@@ -153,8 +173,8 @@ export default function App() {
     if (path !== currentPath) {
       window.history.pushState({}, '', path);
       setCurrentPath(path);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSelectTour = (slug: string) => {
@@ -165,9 +185,11 @@ export default function App() {
     slug: string,
     departureId?: string,
     guests?: number,
-    roomSelections?: RoomingSelection[]
+    roomSelections?: RoomingSelection[],
+    paymentPlan?: PaymentPlanType,
+    installmentTerms?: InstallmentTerms
   ) => {
-    setBookingParams({ departureId, guests, roomSelections });
+    setBookingParams({ departureId, guests, roomSelections, paymentPlan, installmentTerms });
     navigate(`/tours/${slug}/book`);
   };
 
@@ -189,6 +211,8 @@ export default function App() {
           initialDepartureId={bookingParams.departureId}
           initialGuests={bookingParams.guests}
           initialRoomSelections={bookingParams.roomSelections}
+          initialPaymentPlan={bookingParams.paymentPlan}
+          initialInstallmentTerms={bookingParams.installmentTerms}
           onNavigate={navigate}
           onSelectTour={handleSelectTour}
         />
@@ -274,9 +298,13 @@ export default function App() {
         return <AccountPage onNavigate={navigate} onSelectTour={handleSelectTour} />;
       case '/operations':
       case '/operations/':
+      case '/operations/login':
+      case '/operations/login/':
         return <OperationsPage onNavigate={navigate} onSelectTour={handleSelectTour} />;
       case '/admin':
       case '/admin/':
+      case '/admin/login':
+      case '/admin/login/':
         return <AdminPage onSelectTour={handleSelectTour} onNavigate={navigate} />;
       case '/advisor':
       case '/advisor/':

@@ -43,10 +43,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
   }, []);
 
   const navLinks = [
-    { label: 'Multi-day tours', path: '/tours' },
-    { label: 'Day tours', path: '/day-tours' },
+    { label: 'Multi-day Tours', path: '/tours' },
+    { label: 'Day Tours', path: '/day-tours' },
     { label: 'Journal', path: '/blog' },
-    { label: 'About', path: '/about' },
+    { label: 'About Us', path: '/about' },
     { label: 'Contact', path: '/contact' },
   ];
 
@@ -60,25 +60,28 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
   const currencyList: Currency[] = ['USD', 'EUR', 'AUD', 'NZD', 'CAD', 'GBP'];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur-md">
-      <div className="container-page flex h-18 items-center justify-between gap-4 sm:gap-6 py-3">
-        {/* Brand Logo */}
-        <button
-          onClick={() => handleLinkClick('/')}
-          className="flex items-center gap-2.5 text-left cursor-pointer focus:outline-none"
+    <header className="sticky top-0 z-50 border-b border-border bg-white/96 backdrop-blur-md">
+      <div className="container-page flex h-18 items-center justify-between gap-6 lg:gap-8">
+        {/* Zone 1: Brand Wordmark */}
+        <a
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            handleLinkClick('/');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          className="inline-flex items-center shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm transition-opacity hover:opacity-90"
+          aria-label="Atlas Global Tours Home"
         >
           <img
             src="/atlas-logo.png"
             alt="Atlas Global Tours"
-            className="h-8 w-auto object-contain"
+            className="h-[37px] w-auto object-contain"
           />
-          <span className="hidden text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-muted-foreground sm:block">
-            Global Tours
-          </span>
-        </button>
+        </a>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-6 xl:gap-7 lg:flex">
+        {/* Zone 2: Clean Single-Line Navigation Links */}
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-7" aria-label="Main navigation">
           {navLinks.map((link) => {
             const isActive =
               currentPath === link.path ||
@@ -86,87 +89,86 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
             return (
               <button
                 key={link.path}
+                type="button"
                 onClick={() => handleLinkClick(link.path)}
-                className={`text-sm font-medium transition-colors cursor-pointer ${
+                className={`relative py-2 text-sm font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-primary ${
                   isActive
-                    ? 'text-primary font-semibold border-b-2 border-primary pb-0.5'
-                    : 'text-foreground/80 hover:text-primary'
+                    ? 'text-primary'
+                    : 'text-foreground/85 hover:text-primary'
                 }`}
               >
                 {link.label}
+                {isActive && (
+                  <span
+                    className="absolute inset-x-0 -bottom-[1.15rem] h-[2.5px] bg-primary rounded-full"
+                    aria-hidden="true"
+                  />
+                )}
               </button>
             );
           })}
         </nav>
 
-        {/* Search Bar Component (Filters by name, destination, activity type) */}
-        <HeaderSearchBar onNavigate={handleLinkClick} />
+        {/* Zone 3: Search, Currency & Primary Traveler Action */}
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <HeaderSearchBar onNavigate={handleLinkClick} />
 
-        {/* Right Actions: Minimal Currency & Traveler Account */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          {/* Quick Tour Comparison Button */}
+          {/* Quick Tour Comparison Trigger (only when user has selected tours) */}
           {comparedSlugs.length > 0 && (
             <button
+              type="button"
               onClick={openComparisonModal}
-              className="relative inline-flex items-center gap-1.5 h-8 px-2.5 rounded-full border border-primary/30 bg-primary/10 hover:bg-primary/20 text-primary transition-all text-xs font-semibold cursor-pointer shadow-2xs"
+              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-primary/25 bg-secondary text-secondary-foreground hover:bg-primary/15 transition-colors text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0"
               title={`Compare ${comparedSlugs.length} selected tour${comparedSlugs.length !== 1 ? 's' : ''}`}
             >
               <SlidersHorizontal className="size-3.5" />
-              <span className="hidden sm:inline">Compare</span>
-              <span className="flex size-4 items-center justify-center rounded-full bg-primary text-primary-foreground text-[0.62rem] font-bold">
-                {comparedSlugs.length}
-              </span>
+              <span className="hidden xl:inline">Compare</span>
+              <span className="tabular-nums font-bold">({comparedSlugs.length})</span>
             </button>
           )}
 
-          {/* Minimalist Currency Switcher */}
+          {/* Clean Currency Switcher */}
           <div className="relative" ref={currencyRef}>
             <button
+              type="button"
               onClick={() => setCurrencyDropdownOpen(!currencyDropdownOpen)}
-              className="inline-flex items-center gap-1.5 h-8 px-2 sm:px-2.5 rounded-full border border-border/70 hover:border-border bg-background/50 hover:bg-muted/60 transition-all text-xs font-medium text-foreground/85 hover:text-foreground cursor-pointer shadow-2xs focus:outline-none"
-              title={`Active Currency: ${currency} (${CURRENCIES[currency].symbol})${userIp ? ` · Auto-detected from IP: ${userIp} (${detectedCountry || ''})` : ''}`}
+              className="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-lg border border-border bg-white hover:bg-paper transition-colors text-xs font-semibold text-foreground cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              title={`Active Currency: ${currency} (${CURRENCIES[currency].symbol})`}
               aria-label="Toggle currency selector"
               aria-expanded={currencyDropdownOpen}
             >
               <span className="text-xs leading-none select-none">{CURRENCIES[currency].flag}</span>
-              <span className="font-semibold text-xs tracking-tight">{currency}</span>
-              <span className="hidden sm:inline text-[0.6875rem] text-muted-foreground/80 font-mono">
-                {CURRENCIES[currency].symbol}
-              </span>
+              <span className="tracking-tight">{currency}</span>
               <ChevronDown
-                className={`size-3 text-muted-foreground/70 transition-transform duration-200 ${
+                className={`size-3.5 text-muted-foreground transition-transform duration-150 ${
                   currencyDropdownOpen ? 'rotate-180 text-foreground' : ''
                 }`}
               />
             </button>
 
             {currencyDropdownOpen && (
-              <div className="absolute right-0 mt-2 w-64 rounded-2xl border border-border/80 bg-background/95 backdrop-blur-xl p-2 shadow-2xl z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-                <div className="px-2.5 py-1.5 border-b border-border/60 mb-1">
+              <div className="absolute right-0 mt-2 w-64 rounded-xl border border-border bg-white p-2 shadow-xl z-50">
+                <div className="px-2.5 py-2 border-b border-border mb-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-[0.6875rem] font-bold text-foreground uppercase tracking-wider">
-                      Currency
+                    <span className="text-[0.7rem] font-bold text-ink uppercase tracking-wider">
+                      Display Currency
                     </span>
                     <a
                       href="https://www.oanda.com/currency-converter/en/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[0.625rem] font-medium text-primary hover:underline"
+                      className="text-[0.68rem] font-semibold text-primary hover:underline"
                     >
                       OANDA FX
                     </a>
                   </div>
 
-                  {/* IP Location Status */}
-                  <div className="flex items-center justify-between gap-1.5 mt-1 text-[0.6875rem] text-muted-foreground">
-                    <span className="flex items-center gap-1.5 truncate">
-                      <span className="size-1.5 rounded-full bg-emerald-500 shrink-0"></span>
-                      <span className="truncate">
-                        {userIp ? `IP ${userIp}` : 'IP Detected'}{detectedCountry ? ` · ${detectedCountry}` : ''}
-                      </span>
+                  <div className="flex items-center justify-between gap-1.5 mt-1 text-[0.68rem] text-muted-foreground">
+                    <span className="truncate">
+                      {detectedCountry ? `Detected: ${detectedCountry}` : userIp ? `IP ${userIp}` : 'Auto-detected'}
                     </span>
                     {isAutoDetected ? (
-                      <span className="text-[0.6rem] bg-emerald-500/10 text-emerald-600 px-1.5 py-0.2 rounded font-semibold shrink-0">
+                      <span className="text-[0.65rem] font-semibold text-primary shrink-0">
                         Auto
                       </span>
                     ) : (
@@ -176,10 +178,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                           e.stopPropagation();
                           resetToIpCurrency();
                         }}
-                        className="text-[0.625rem] text-primary hover:underline font-medium cursor-pointer shrink-0"
-                        title="Reset to currency auto-detected from your IP"
+                        className="text-[0.65rem] text-primary hover:underline font-semibold cursor-pointer shrink-0"
                       >
-                        Reset to IP
+                        Reset
                       </button>
                     )}
                   </div>
@@ -192,14 +193,15 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                     return (
                       <button
                         key={c}
+                        type="button"
                         onClick={() => {
                           setCurrency(c);
                           setCurrencyDropdownOpen(false);
                         }}
-                        className={`w-full text-left px-2.5 py-1.5 text-xs rounded-xl font-medium cursor-pointer transition-all flex items-center justify-between ${
+                        className={`w-full text-left px-2.5 py-2 text-xs rounded-lg font-medium cursor-pointer transition-colors flex items-center justify-between ${
                           isSelected
-                            ? 'bg-primary text-primary-foreground font-bold shadow-xs'
-                            : 'text-foreground/90 hover:bg-muted/70 hover:text-foreground'
+                            ? 'bg-primary text-primary-foreground font-semibold'
+                            : 'text-foreground hover:bg-paper'
                         }`}
                       >
                         <div className="flex items-center gap-2">
@@ -210,7 +212,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                           </span>
                         </div>
                         <div className="flex items-center gap-1.5">
-                          <span className={`text-[0.6875rem] ${isSelected ? 'text-primary-foreground/90' : 'text-muted-foreground'}`}>
+                          <span className={`text-[0.7rem] ${isSelected ? 'text-primary-foreground/90' : 'text-muted-foreground'}`}>
                             {info.name}
                           </span>
                           {isSelected && <Check className="size-3.5 shrink-0" />}
@@ -219,48 +221,45 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                     );
                   })}
                 </div>
-
-                <div className="mt-2 pt-2 border-t border-border/60 px-2 py-0.5 text-[0.625rem] text-muted-foreground flex items-center justify-between">
-                  <span>Converted via OANDA live rates</span>
-                  <span className="font-mono text-[0.65rem] font-semibold">{currency}</span>
-                </div>
               </div>
             )}
           </div>
 
-          {/* Traveler Portal / Account Button / Dropdown */}
+          {/* Primary Action: Traveler Portal / My Bookings */}
           {user ? (
             <div className="relative" ref={userRef}>
               <button
+                type="button"
                 onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary bg-primary/10 hover:bg-primary/15 rounded-md px-2.5 py-1.5 transition-colors cursor-pointer border border-primary/20"
+                className="inline-flex items-center gap-1.5 h-9 text-xs font-semibold text-primary-foreground bg-primary hover:bg-primary/90 rounded-lg px-3.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
-                <User className="size-3.5" />
+                <User className="size-3.5 shrink-0" />
                 <span className="truncate max-w-[90px] sm:max-w-[120px]">{user.name}</span>
-                <ChevronDown className="size-3" />
+                <ChevronDown className="size-3.5 shrink-0" />
               </button>
 
               {userDropdownOpen && (
-                <div className="absolute right-0 mt-2 w-52 rounded-xl border border-border bg-card p-1.5 shadow-xl z-50 animate-in fade-in slide-in-from-top-2">
-                  <div className="px-3 py-2 text-[0.7rem] text-muted-foreground border-b border-border">
-                    Traveler Account <br />
-                    <span className="font-semibold text-foreground truncate block">{user.email}</span>
+                <div className="absolute right-0 mt-2 w-56 rounded-xl border border-border bg-white p-1.5 shadow-xl z-50">
+                  <div className="px-3 py-2 text-[0.72rem] text-muted-foreground border-b border-border">
+                    Traveler Account
+                    <span className="font-semibold text-foreground truncate block mt-0.5">
+                      {user.email}
+                    </span>
                   </div>
                   <button
+                    type="button"
                     onClick={() => handleLinkClick('/account')}
-                    className="w-full text-left px-3 py-2 text-xs rounded-md font-semibold text-foreground hover:bg-muted cursor-pointer transition-colors flex items-center justify-between"
+                    className="w-full text-left px-3 py-2 text-xs rounded-lg font-semibold text-foreground hover:bg-paper cursor-pointer transition-colors flex items-center justify-between mt-1"
                   >
                     <span>My Bookings & Vouchers</span>
-                    <span className="text-[0.65rem] bg-primary/10 text-primary px-1.5 py-0.2 rounded font-mono">
-                      Portal
-                    </span>
                   </button>
                   <button
+                    type="button"
                     onClick={() => {
                       setUserDropdownOpen(false);
                       logout();
                     }}
-                    className="w-full text-left px-3 py-2 text-xs rounded-md font-medium text-destructive hover:bg-destructive/10 cursor-pointer transition-colors border-t border-border mt-1 flex items-center gap-1.5"
+                    className="w-full text-left px-3 py-2 text-xs rounded-lg font-medium text-destructive hover:bg-destructive/10 cursor-pointer transition-colors border-t border-border mt-1 flex items-center gap-1.5"
                   >
                     <LogOut className="size-3.5" />
                     <span>Sign out</span>
@@ -270,10 +269,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
             </div>
           ) : (
             <button
+              type="button"
               onClick={() => handleLinkClick('/login')}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground/90 hover:text-foreground border border-border/80 hover:bg-muted/80 rounded-md px-2.5 py-1.5 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-9 text-xs font-semibold text-primary-foreground bg-primary hover:bg-primary/90 rounded-lg px-3.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1"
             >
-              <User className="size-3.5 text-primary" />
+              <User className="size-3.5 shrink-0" />
               <span>My Bookings</span>
             </button>
           )}
@@ -283,42 +283,47 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle menu"
-            className="inline-flex size-8 sm:size-9 items-center justify-center rounded-md border border-border lg:hidden text-foreground hover:bg-muted cursor-pointer ml-1"
+            className="inline-flex size-10 items-center justify-center rounded-lg border border-border lg:hidden text-foreground hover:bg-paper cursor-pointer"
           >
             {mobileMenuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer Navigation (Only public & traveler links; operation and admin toggles only on footer) */}
+      {/* Mobile Drawer Navigation */}
       {mobileMenuOpen && (
-        <div className="border-t border-border bg-background lg:hidden animate-in fade-in slide-in-from-top-2 duration-200">
-          <nav className="container-page flex flex-col py-3">
-            {navLinks.map((link) => (
-              <button
-                key={link.path}
-                onClick={() => handleLinkClick(link.path)}
-                className={`border-b border-border/60 py-3 text-left text-sm font-medium cursor-pointer ${
-                  currentPath === link.path ? 'text-primary font-bold' : 'text-foreground/80'
-                }`}
-              >
-                {link.label}
-              </button>
-            ))}
+        <div className="border-t border-border bg-white lg:hidden shadow-lg">
+          <nav className="container-page flex flex-col py-4">
+            {navLinks.map((link) => {
+              const isActive =
+                currentPath === link.path ||
+                (link.path !== '/' && currentPath.startsWith(link.path));
+              return (
+                <button
+                  key={link.path}
+                  type="button"
+                  onClick={() => handleLinkClick(link.path)}
+                  className={`border-b border-border/70 py-3.5 text-left text-sm font-semibold cursor-pointer ${
+                    isActive ? 'text-primary' : 'text-foreground'
+                  }`}
+                >
+                  {link.label}
+                </button>
+              );
+            })}
 
-            <div className="pt-3 space-y-2">
+            <div className="pt-4 space-y-2">
               {user ? (
                 <>
                   <button
+                    type="button"
                     onClick={() => handleLinkClick('/account')}
-                    className="w-full text-left py-2.5 px-3 rounded-lg text-sm font-semibold text-primary bg-primary/10 cursor-pointer flex items-center justify-between"
+                    className="w-full text-left py-2.5 px-3.5 rounded-lg text-sm font-semibold text-primary-foreground bg-primary cursor-pointer"
                   >
-                    <span>My Bookings & Travel Vouchers</span>
-                    <span className="text-xs bg-primary/20 px-2 py-0.5 rounded font-mono">
-                      Portal
-                    </span>
+                    My Bookings & Travel Vouchers
                   </button>
                   <button
+                    type="button"
                     onClick={() => {
                       logout();
                       setMobileMenuOpen(false);
@@ -331,24 +336,24 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                 </>
               ) : (
                 <button
+                  type="button"
                   onClick={() => handleLinkClick('/login')}
-                  className="w-full text-left py-2.5 px-3 rounded-lg text-sm font-semibold text-foreground bg-muted hover:bg-muted/80 cursor-pointer flex items-center gap-2"
+                  className="w-full text-left py-2.5 px-3.5 rounded-lg text-sm font-semibold text-primary-foreground bg-primary cursor-pointer flex items-center gap-2"
                 >
-                  <User className="size-4 text-primary" />
+                  <User className="size-4" />
                   <span>Traveler Login & Booking Lookup</span>
                 </button>
               )}
             </div>
 
             {/* Mobile Currency Switcher */}
-            <div className="pt-3 pb-2 border-t border-border/60 mt-3 space-y-1.5">
+            <div className="pt-4 pb-2 border-t border-border mt-4 space-y-2">
               <div className="flex items-center justify-between text-xs text-muted-foreground">
-                <span className="font-semibold uppercase tracking-wider text-[0.6875rem]">
+                <span className="font-semibold uppercase tracking-wider text-[0.7rem]">
                   Currency
                 </span>
-                <span className="flex items-center gap-1 text-[0.65rem] text-emerald-600 font-medium">
-                  <span className="size-1.5 rounded-full bg-emerald-500"></span>
-                  {userIp ? `IP ${userIp} · ` : ''}{detectedCountry ? `${detectedCountry}` : 'Auto'}
+                <span className="text-[0.68rem] font-medium">
+                  {detectedCountry ? detectedCountry : 'Auto'}
                 </span>
               </div>
               <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
@@ -359,13 +364,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                     <button
                       key={c}
                       type="button"
-                      onClick={() => {
-                        setCurrency(c);
-                      }}
-                      className={`py-1.5 px-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1 transition-all cursor-pointer ${
+                      onClick={() => setCurrency(c)}
+                      className={`py-2 px-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1 transition-colors cursor-pointer ${
                         isSelected
-                          ? 'bg-primary text-primary-foreground shadow-xs'
-                          : 'bg-muted/60 hover:bg-muted text-foreground/85 border border-border/60'
+                          ? 'bg-primary text-primary-foreground'
+                          : 'bg-paper text-foreground border border-border'
                       }`}
                     >
                       <span className="text-xs">{info.flag}</span>
@@ -376,8 +379,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
               </div>
             </div>
 
-            {/* Quick Impact & Care navigation */}
-            <div className="pt-3 border-t border-border/60 mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+            {/* Quick Impact Links */}
+            <div className="pt-3 border-t border-border mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
               <button
                 type="button"
                 onClick={() => handleLinkClick('/sustainable-tourism')}
@@ -385,7 +388,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
               >
                 Sustainable Tourism
               </button>
-              <span>•</span>
+              <span aria-hidden="true">·</span>
               <button
                 type="button"
                 onClick={() => handleLinkClick('/responsible-travel')}
@@ -393,11 +396,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
               >
                 Responsible Travel
               </button>
-              <span>•</span>
+              <span aria-hidden="true">·</span>
               <button
                 type="button"
                 onClick={() => handleLinkClick('/atlas-cares')}
-                className="text-primary font-medium hover:underline cursor-pointer"
+                className="text-primary font-semibold hover:underline cursor-pointer"
               >
                 Atlas Cares
               </button>

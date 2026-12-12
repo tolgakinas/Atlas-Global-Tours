@@ -128,10 +128,10 @@ export const HeaderSearchBar: React.FC<HeaderSearchBarProps> = ({ onNavigate, cl
       {/* Desktop Search Bar */}
       <div className="hidden md:flex items-center">
         <div
-          className={`group flex items-center gap-2 rounded-full border bg-card/90 px-3 py-1.5 transition-all duration-200 ${
+          className={`group flex items-center gap-2 rounded-lg border h-9 px-3 transition-all duration-150 ${
             isOpen
-              ? 'border-primary/60 ring-2 ring-primary/20 shadow-md bg-card w-56 lg:w-72 xl:w-80'
-              : 'border-border/80 hover:border-border hover:bg-card w-40 lg:w-56 xl:w-64'
+              ? 'border-primary ring-2 ring-primary/20 shadow-sm bg-white w-56 lg:w-68 xl:w-76'
+              : 'border-border bg-paper/75 hover:border-primary/40 hover:bg-white w-40 lg:w-52 xl:w-60'
           }`}
         >
           <Search className="size-3.5 shrink-0 text-muted-foreground group-focus-within:text-primary transition-colors" />
@@ -289,7 +289,7 @@ export const HeaderSearchBar: React.FC<HeaderSearchBarProps> = ({ onNavigate, cl
                       </div>
                       <div className="text-right shrink-0">
                         <span className="text-xs font-bold text-foreground block">
-                          {formatPrice(tour.price_cents)}
+                          {formatPrice(tour.price_cents, tour.currency)}
                         </span>
                       </div>
                     </div>
@@ -450,7 +450,7 @@ export const HeaderSearchBar: React.FC<HeaderSearchBarProps> = ({ onNavigate, cl
 
                       <div className="text-right shrink-0">
                         <span className="text-xs font-bold text-foreground block">
-                          {formatPrice(tour.price_cents)}
+                          {formatPrice(tour.price_cents, tour.currency)}
                         </span>
                         <span className="text-[0.62rem] text-muted-foreground">per person</span>
                       </div>
