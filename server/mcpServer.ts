@@ -35,11 +35,12 @@ const INSTRUCTIONS =
   `${SITE_SUMMARY} Use search_tours to find tours by keyword, country, type, length or budget, ` +
   'get_tour for the full itinerary, inclusions and upcoming departures of one tour, list_destinations ' +
   'for the countries covered, and get_company_info for booking contacts. All data is read-only; ' +
-  'bookings are made on the tour page URL each result includes. Prices are per person and come from the ' +
-  'published catalogue; the tour page confirms the final price and availability at checkout.';
+  'bookings are made on the tour page URL each result includes. Prices are per person; prices, departures ' +
+  'and seats reflect the live catalogue (refreshed every minute) and are confirmed at checkout.';
 
 export interface McpDeps {
-  getTours?: () => Tour[];
+  /** The live catalogue (database overrides applied). Defaults to TOURS_DATA. */
+  getTours?: () => Tour[] | Promise<Tour[]>;
 }
 
 // ---------------------------------------------------------------------------
@@ -304,7 +305,7 @@ function negotiateVersion(requested: unknown): string {
 }
 
 /** Handles one message. Returns null for notifications and responses (no reply). */
-function handleMessage(msg: JsonRpcMessage, getTours: () => Tour[]): object | null {
+async function handleMessage(msg: JsonRpcMessage, getTours: () => Promise<Tour[]>): Promise<object | null> {
   if (!msg || typeof msg !== 'object' || msg.jsonrpc !== '2.0') {
     return rpcError(null, -32600, 'Invalid Request: expected a JSON-RPC 2.0 message.');
   }
@@ -343,7 +344,7 @@ function handleMessage(msg: JsonRpcMessage, getTours: () => Tour[]): object | nu
       if (!tool) return rpcError(id, -32602, `Unknown tool: ${String(params.name)}`);
       const args = (params.arguments && typeof params.arguments === 'object' ? params.arguments : {}) as ToolArgs;
       try {
-        const tours = getTours().filter((t) => t.is_published !== false);
+        const tours = (await getTours()).filter((t) => t.is_published !== false);
         const data = tool.run(args, tours) as Record<string, unknown>;
         return rpcResult(id, {
           content: [{ type: 'text', text: JSON.stringify(data, null, 2) }],
@@ -403,7 +404,7 @@ function rateLimited(ip: string): boolean {
 }
 
 export function registerMcpRoutes(app: Express, deps: McpDeps = {}) {
-  const getTours = () => deps.getTours?.() ?? TOURS_DATA;
+  const getTours = async () => (await deps.getTours?.()) ?? TOURS_DATA;
   const cors = (res: Response) =>
     res
       .set('Access-Control-Allow-Origin', '*')
@@ -435,7 +436,7 @@ export function registerMcpRoutes(app: Express, deps: McpDeps = {}) {
       next();
     });
 
-  app.post(MCP_PATH, jsonBody, (req: Request, res: Response) => {
+  app.post(MCP_PATH, jsonBody, async (req: Request, res: Response) => {
     cors(res).set('Cache-Control', 'no-store');
 
     const ip = req.ip || req.socket.remoteAddress || 'unknown';
@@ -456,7 +457,9 @@ export function registerMcpRoutes(app: Express, deps: McpDeps = {}) {
       return;
     }
     const messages = (Array.isArray(body) ? body : [body]).slice(0, 20) as JsonRpcMessage[];
-    const replies = messages.map((m) => handleMessage(m, getTours)).filter((r): r is object => r !== null);
+    const replies = (await Promise.all(messages.map((m) => handleMessage(m, getTours)))).filter(
+      (r): r is object => r !== null
+    );
 
     if (replies.length === 0) {
       res.status(202).end(); // only notifications/responses were sent

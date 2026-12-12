@@ -42,6 +42,7 @@ import {
   type SeoDeps,
 } from './server/seo.ts';
 import { registerMcpRoutes } from './server/mcpServer.ts';
+import { getLiveTours } from './server/liveTours.ts';
 import { registerDatabaseRoutes } from './server/databaseRoutes.ts';
 import { tryAuthenticateFirebaseRequest, type AuthRequest } from './src/middleware/auth.ts';
 import { isSqlConfigured } from './src/db/index.ts';
@@ -790,7 +791,7 @@ async function startServer() {
   registerSeoRedirects(app, seoDeps, { isProd: IS_PROD });
   registerSeoFileRoutes(app, seoDeps);
   // Public read-only MCP endpoint for AI agents (POST /mcp + server card).
-  registerMcpRoutes(app);
+  registerMcpRoutes(app, { getTours: getLiveTours });
 
   // Images converted to WebP keep answering at their old URLs: a request for
   // /x.jpg (or .jpeg/.png/.avif) gets x.webp when only that exists. This keeps
