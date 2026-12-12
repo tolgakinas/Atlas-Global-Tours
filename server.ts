@@ -41,6 +41,7 @@ import {
   registerSeoRedirects,
   type SeoDeps,
 } from './server/seo.ts';
+import { buildPageDoc, injectBodyFallback } from './server/agentReady.ts';
 import { registerDatabaseRoutes } from './server/databaseRoutes.ts';
 import { tryAuthenticateFirebaseRequest, type AuthRequest } from './src/middleware/auth.ts';
 import { isSqlConfigured } from './src/db/index.ts';
@@ -2118,11 +2119,14 @@ async function startServer() {
       return;
     }
     const meta = getRouteMetaForRequest(req.path, seoDeps);
+    let html = injectRouteMeta(template, meta);
+    const doc = meta.status === 200 && !meta.noindex ? buildPageDoc(req.path, seoDeps) : null;
+    if (doc) html = injectBodyFallback(html, doc);
     res
       .status(meta.status)
       .set('Content-Type', 'text/html; charset=utf-8')
       .set('Cache-Control', 'no-cache')
-      .send(injectRouteMeta(template, meta));
+      .send(html);
   };
 
   if (!IS_PROD) {
@@ -2150,7 +2154,10 @@ async function startServer() {
     });
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    const indexPath = path.join(distDir, 'index.html');
+    // scripts/build-static-seo.ts rewrites dist/index.html as the prerendered
+    // homepage; app-shell.html is the neutral template for every route.
+    const shellPath = path.join(distDir, 'app-shell.html');
+    const indexPath = fs.existsSync(shellPath) ? shellPath : path.join(distDir, 'index.html');
     // index: false so "/" also goes through the meta-injecting handler below
     app.use(express.static(distDir, { index: false }));
     let cachedTemplate: string | null = null;

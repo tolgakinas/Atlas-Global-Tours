@@ -11,7 +11,6 @@ import type { JournalPost } from '../src/utils/journalPosts.ts';
 import {
   ROUTE_ALIASES,
   STATIC_ROUTES,
-  destinationCountriesWithTours,
   findTourBySlug,
   normalizePath,
   notFoundMeta,
@@ -20,6 +19,7 @@ import {
 } from '../src/seo/routeMeta.ts';
 import { SITE_NAME, SITE_ORIGIN, TWITTER_HANDLE, absoluteUrl } from '../src/seo/siteConfig.ts';
 import { LEGACY_PATH_REDIRECTS, LEGACY_POST_SLUGS, LEGACY_PREFIX_REDIRECTS } from './legacyUrls.ts';
+import { CONTENT_SIGNAL, buildLlmsTxt, buildPageDoc, lastmodFor, listPublicPaths } from './agentReady.ts';
 
 export interface SeoDeps {
   getPosts: () => JournalPost[];
@@ -123,7 +123,10 @@ export function registerSeoRedirects(app: Express, deps: SeoDeps, opts: { isProd
 
 export function buildRobotsTxt(): string {
   return [
+    '# Content Signals (https://contentsignals.org): search indexing and live AI',
+    '# answers may use this content; AI model training may not.',
     'User-agent: *',
+    `Content-Signal: ${CONTENT_SIGNAL}`,
     'Allow: /',
     'Disallow: /admin',
     'Disallow: /operations',
@@ -132,46 +135,47 @@ export function buildRobotsTxt(): string {
     '',
     `Sitemap: ${absoluteUrl('/sitemap.xml')}`,
     '',
+    `# Site summary for AI agents: ${absoluteUrl('/llms.txt')}`,
+    '',
   ].join('\n');
 }
 
-function isoDate(value?: string | null): string | null {
-  if (!value) return null;
-  const d = new Date(value);
-  return Number.isNaN(d.getTime()) ? null : d.toISOString().slice(0, 10);
-}
-
+/** Every indexable URL with a <lastmod> date (see lastmodFor in agentReady.ts). */
 export function buildSitemapXml(deps: SeoDeps): string {
-  const tours = (deps.getTours?.() ?? TOURS_DATA).filter((t) => t.is_published !== false);
-  const posts = deps.getPosts();
-  const entries: Array<{ loc: string; lastmod?: string | null }> = [];
-
-  for (const [path, route] of Object.entries(STATIC_ROUTES)) {
-    if (route.sitemap && !route.noindex) entries.push({ loc: absoluteUrl(path) });
-  }
-  for (const country of destinationCountriesWithTours(tours)) {
-    entries.push({ loc: absoluteUrl(`/destinations/${country.id}`) });
-  }
-  for (const tour of tours) {
-    entries.push({ loc: absoluteUrl(`/tours/${tour.slug}`), lastmod: isoDate(tour.updated_at) });
-  }
-  for (const post of posts) {
-    entries.push({
-      loc: absoluteUrl(`/blog/${post.slug}`),
-      lastmod: isoDate(post.updated_at || post.published_at),
-    });
-  }
-
-  const seen = new Set<string>();
-  const body = entries
-    .filter((e) => (seen.has(e.loc) ? false : (seen.add(e.loc), true)))
+  const body = listPublicPaths(deps)
     .map(
-      (e) =>
-        `  <url>\n    <loc>${escapeHtml(e.loc)}</loc>${e.lastmod ? `\n    <lastmod>${e.lastmod}</lastmod>` : ''}\n  </url>`
+      (path) =>
+        `  <url>\n    <loc>${escapeHtml(absoluteUrl(path))}</loc>\n    <lastmod>${lastmodFor(path, deps)}</lastmod>\n  </url>`
     )
     .join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+}
+
+/** True when the client prefers Markdown over HTML (e.g. `Accept: text/markdown`). */
+export function wantsMarkdown(accept: string | undefined): boolean {
+  if (!accept) return false;
+  const quality = (type: string) => {
+    for (const part of accept.toLowerCase().split(',')) {
+      const [mime, ...params] = part.trim().split(';');
+      if (mime.trim() !== type) continue;
+      const q = params.map((p) => p.trim()).find((p) => p.startsWith('q='));
+      return q ? Number(q.slice(2)) || 0 : 1;
+    }
+    return -1;
+  };
+  const md = quality('text/markdown');
+  return md > 0 && md >= quality('text/html');
+}
+
+function sendMarkdown(res: Response, markdown: string, canonicalPath: string) {
+  res
+    .type('text/markdown; charset=utf-8')
+    .set('Vary', 'Accept')
+    .set('Cache-Control', 'public, max-age=300')
+    .set('X-Robots-Tag', 'noindex')
+    .set('Link', `<${absoluteUrl(canonicalPath)}>; rel="canonical"`)
+    .send(markdown);
 }
 
 export function registerSeoFileRoutes(app: Express, deps: SeoDeps) {
@@ -180,6 +184,30 @@ export function registerSeoFileRoutes(app: Express, deps: SeoDeps) {
   });
   app.get('/sitemap.xml', (_req, res) => {
     res.type('application/xml').set('Cache-Control', 'public, max-age=3600').send(buildSitemapXml(deps));
+  });
+  app.get('/llms.txt', (_req, res) => {
+    res.type('text/plain; charset=utf-8').set('Cache-Control', 'public, max-age=3600').send(buildLlmsTxt(deps));
+  });
+
+  // Markdown for agents: `/<path>.md` (homepage: `/index.md`), or any page
+  // requested with `Accept: text/markdown`.
+  app.get(/\.md$/, (req, res, next) => {
+    const pagePath = req.path === '/index.md' ? '/' : req.path.slice(0, -3);
+    const doc = buildPageDoc(pagePath, deps);
+    if (!doc) return next();
+    sendMarkdown(res, doc.markdown, doc.path);
+  });
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    if ((req.method !== 'GET' && req.method !== 'HEAD') || isExcludedPath(req.path) || hasFileExtension(req.path)) {
+      return next();
+    }
+    if (!wantsMarkdown(req.headers.accept)) {
+      res.vary('Accept');
+      return next();
+    }
+    const doc = buildPageDoc(req.path, deps);
+    if (!doc) return next();
+    sendMarkdown(res, doc.markdown, doc.path);
   });
 }
 
@@ -201,6 +229,8 @@ function stripDefaultHeadTags(html: string): string {
     .replace(/<meta\s+property="og:[^"]*"[^>]*>\s*/gi, '')
     .replace(/<meta\s+name="twitter:[^"]*"[^>]*>\s*/gi, '')
     .replace(/<link\s+rel="canonical"[^>]*>\s*/gi, '')
+    .replace(/<script\s+id="atlas-base-schema-jsonld"[\s\S]*?<\/script>\s*/gi, '')
+    .replace(/<script\s+type="application\/ld\+json"\s+data-seo-jsonld>[\s\S]*?<\/script>\s*/gi, '')
     .replace(/<!--\s*(OpenGraph Social Cards|Twitter \/ X Social Cards)\s*-->\s*/gi, '');
 }
 

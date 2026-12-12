@@ -206,11 +206,28 @@ function organizationSchema(): object {
     name: SITE_NAME,
     legalName: 'AGT Group LLC',
     url: `${SITE_ORIGIN}/`,
-    logo: absoluteUrl('/atlas-logo.png'),
+    logo: { '@type': 'ImageObject', url: absoluteUrl('/atlas-logo.png') },
     image: DEFAULT_OG_IMAGE,
+    description:
+      'Direct boutique tour operator running small group multi-day expeditions and day journeys led exclusively by licensed local guides across Europe, Asia, Africa, the Mediterranean, and the Americas.',
+    foundingDate: '2012',
     telephone: CONTACT_PHONE,
     email: CONTACT_EMAIL,
     address: { '@type': 'PostalAddress', ...POSTAL_ADDRESS },
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        telephone: CONTACT_PHONE,
+        email: CONTACT_EMAIL,
+        contactType: 'reservations',
+        availableLanguage: ['English'],
+      },
+    ],
+    memberOf: {
+      '@type': 'Organization',
+      name: 'American Society of Travel Advisors (ASTA)',
+      url: 'https://www.asta.org',
+    },
     sameAs: SOCIAL_PROFILES,
   };
 }
@@ -222,7 +239,37 @@ function websiteSchema(): object {
     '@id': `${SITE_ORIGIN}/#website`,
     name: SITE_NAME,
     url: `${SITE_ORIGIN}/`,
+    inLanguage: 'en',
     publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: { '@type': 'EntryPoint', urlTemplate: `${SITE_ORIGIN}/tours?q={search_term_string}` },
+      'query-input': 'required name=search_term_string',
+    },
+  };
+}
+
+/** Featured tours on the homepage as an ItemList of TouristTrip summaries. */
+function homeToursSchema(tours: Tour[]): object {
+  const published = tours.filter((t) => t.is_published !== false);
+  const featured = published.filter((t) => t.is_featured);
+  const list = (featured.length >= 4 ? featured : published).slice(0, 12);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': `${SITE_ORIGIN}/#featured-tours`,
+    name: 'Featured small group tours',
+    itemListElement: list.map((t, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'TouristTrip',
+        name: t.title,
+        url: absoluteUrl(`/tours/${t.slug}`),
+        description: tourDescription(t),
+        provider: { '@id': `${SITE_ORIGIN}/#organization` },
+      },
+    })),
   };
 }
 
@@ -464,6 +511,6 @@ export function resolveRouteMeta(pathname: string, ctx: ResolveContext): RouteMe
     imageAlt: SITE_NAME,
     ogType: 'website',
     noindex: !!route.noindex,
-    jsonLd: path === '/' ? [organizationSchema(), websiteSchema()] : [],
+    jsonLd: path === '/' ? [organizationSchema(), websiteSchema(), homeToursSchema(ctx.tours)] : [],
   };
 }
