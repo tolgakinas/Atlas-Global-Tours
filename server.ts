@@ -789,6 +789,15 @@ async function startServer() {
   registerSeoRedirects(app, seoDeps, { isProd: IS_PROD });
   registerSeoFileRoutes(app, seoDeps);
 
+  // Old WordPress media URLs (/wp-content/uploads/YYYY/MM/file) keep working after
+  // cutover: they're served from the self-hosted copies in public/images/wp
+  // (see scripts/self-host-wp-images.mjs). Missing files get a plain 404, not the app shell.
+  const wpUploadsDir = path.resolve(__dirname, IS_PROD ? 'dist' : 'public', 'images', 'wp');
+  app.use('/wp-content/uploads', express.static(wpUploadsDir, { index: false, maxAge: '30d' }));
+  app.use('/wp-content/uploads', (_req: Request, res: Response) => {
+    res.status(404).type('text/plain').send('Not found');
+  });
+
   // Stripe Webhook MUST receive raw request body before express.json() parses it
   app.post('/api/stripe/webhook', express.raw({ type: 'application/json', limit: '256kb' }), (req: Request, res: Response) => {
     const stripe = getStripeClient();
