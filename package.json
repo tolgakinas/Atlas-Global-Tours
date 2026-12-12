@@ -11,7 +11,8 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "images:self-host": "node scripts/self-host-wp-images.mjs",
-    "images:compress": "node scripts/compress-public-images.mjs"
+    "images:compress": "node scripts/compress-public-images.mjs",
+    "test:mcp": "tsx scripts/test-mcp.ts"
   },
   "dependencies": {
     "@firebase/eslint-plugin-security-rules": "^0.0.2",
@@ -40,6 +41,7 @@
     "vite": "^8.3.7"
   },
   "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@types/express": "^4.17.21",
     "@types/leaflet": "^1.9.22",
     "@types/node": "^22.14.0",

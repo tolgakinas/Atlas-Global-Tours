@@ -432,6 +432,8 @@ export function buildLlmsTxt(deps: AgentDeps): string {
     '',
     `Every page below is also available as Markdown: request it with \`Accept: text/markdown\` or add \`.md\` to the path (the homepage is ${absoluteUrl('/index.md')}). Bookings are made online on each tour page or by email at ${CONTACT_EMAIL}.`,
     '',
+    `Agents can search tours and check departure availability with our MCP server (Streamable HTTP, no sign-in) at ${absoluteUrl('/mcp')}; server card: ${absoluteUrl('/.well-known/mcp/server-card.json')}.`,
+    '',
     '## Main pages',
     '',
     link('Home', '/', STATIC_ROUTES['/'].description),

@@ -29,6 +29,15 @@ import {
   type SeoDeps,
 } from '../server/seo.ts';
 import { buildLlmsTxt, buildPageDoc, injectBodyFallback, listPublicPaths } from '../server/agentReady.ts';
+import {
+  MCP_INSTRUCTIONS,
+  MCP_PROTOCOL_VERSIONS,
+  MCP_SERVER_INFO,
+  MCP_TOOLS,
+  buildCatalog,
+  buildServerCard,
+} from '../server/mcp.ts';
+import { CONTACT_EMAIL } from '../src/seo/siteConfig.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -96,7 +105,21 @@ write('sitemap.xml', buildSitemapXml(deps));
 write('llms.txt', buildLlmsTxt(deps));
 write('.htaccess', buildHtaccess());
 
-console.log(`static SEO: ${pages} pages (HTML + Markdown), robots.txt, sitemap.xml, llms.txt, .htaccess`);
+// MCP server for static hosting: mcp.php (copied from public/) reads these.
+write('.well-known/mcp/server-card.json', `${JSON.stringify(buildServerCard(), null, 2)}\n`);
+write(
+  'mcp-data/server.json',
+  JSON.stringify({
+    serverInfo: { ...MCP_SERVER_INFO, websiteUrl: `${SITE_ORIGIN}/` },
+    protocolVersions: MCP_PROTOCOL_VERSIONS,
+    instructions: MCP_INSTRUCTIONS,
+    contactEmail: CONTACT_EMAIL,
+    tools: MCP_TOOLS,
+  })
+);
+write('mcp-data/catalog.json', JSON.stringify(buildCatalog(TOURS_DATA)));
+
+console.log(`static SEO: ${pages} pages (HTML + Markdown), robots.txt, sitemap.xml, llms.txt, .htaccess, MCP server data`);
 
 // ---------------------------------------------------------------------------
 
@@ -133,6 +156,10 @@ function buildHtaccess(): string {
     '  <FilesMatch "\\.md$">',
     '    Header set X-Robots-Tag "noindex"',
     '  </FilesMatch>',
+    '  <FilesMatch "^server-card\\.json$">',
+    '    Header set Access-Control-Allow-Origin "*"',
+    '    Header set Cache-Control "public, max-age=3600"',
+    '  </FilesMatch>',
     '  <FilesMatch "^app-shell\\.html$">',
     '    Header set X-Robots-Tag "noindex"',
     '  </FilesMatch>',
@@ -144,6 +171,10 @@ function buildHtaccess(): string {
     '# rewrite (e.g. /sitemap → sitemap.html) serve the file as is.',
     'RewriteCond %{ENV:REDIRECT_STATUS} 200',
     'RewriteRule ^ - [L]',
+    '',
+    '# MCP server (mcp.php); its data files are not served directly',
+    'RewriteRule ^mcp/?$ /mcp.php [L]',
+    'RewriteRule ^mcp-data/ - [F,L]',
     '',
     '# Canonical host',
     `RewriteCond %{HTTP_HOST} ^www\\.${rx(host)}$ [NC]`,
