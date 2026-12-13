@@ -17,7 +17,16 @@ import {
   resolveRouteMeta,
   type RouteMeta,
 } from '../src/seo/routeMeta.ts';
-import { SITE_NAME, SITE_ORIGIN, TWITTER_HANDLE, absoluteUrl } from '../src/seo/siteConfig.ts';
+import {
+  SHARE_IMAGE_ALT,
+  SHARE_IMAGE_HEIGHT,
+  SHARE_IMAGE_PATH,
+  SHARE_IMAGE_WIDTH,
+  SITE_NAME,
+  SITE_ORIGIN,
+  TWITTER_HANDLE,
+  absoluteUrl,
+} from '../src/seo/siteConfig.ts';
 import {
   HOME_LINK_HEADER,
   buildHomeMarkdown,
@@ -219,6 +228,7 @@ function stripDefaultHeadTags(html: string): string {
 
 export function renderHeadTags(meta: RouteMeta): string {
   const e = escapeHtml;
+  const shareImage = absoluteUrl(SHARE_IMAGE_PATH);
   const tags = [
     `<title>${e(meta.title)}</title>`,
     `<meta name="description" content="${e(meta.description)}" />`,
@@ -230,14 +240,17 @@ export function renderHeadTags(meta: RouteMeta): string {
     `<meta property="og:title" content="${e(meta.title)}" />`,
     `<meta property="og:description" content="${e(meta.description)}" />`,
     meta.canonical ? `<meta property="og:url" content="${e(meta.canonical)}" />` : '',
-    `<meta property="og:image" content="${e(meta.image)}" />`,
-    `<meta property="og:image:alt" content="${e(meta.imageAlt)}" />`,
+    `<meta property="og:image" content="${e(shareImage)}" />`,
+    '<meta property="og:image:type" content="image/png" />',
+    `<meta property="og:image:width" content="${SHARE_IMAGE_WIDTH}" />`,
+    `<meta property="og:image:height" content="${SHARE_IMAGE_HEIGHT}" />`,
+    `<meta property="og:image:alt" content="${e(SHARE_IMAGE_ALT)}" />`,
     '<meta name="twitter:card" content="summary_large_image" />',
     `<meta name="twitter:site" content="${e(TWITTER_HANDLE)}" />`,
     `<meta name="twitter:title" content="${e(meta.title)}" />`,
     `<meta name="twitter:description" content="${e(meta.description)}" />`,
-    `<meta name="twitter:image" content="${e(meta.image)}" />`,
-    `<meta name="twitter:image:alt" content="${e(meta.imageAlt)}" />`,
+    `<meta name="twitter:image" content="${e(shareImage)}" />`,
+    `<meta name="twitter:image:alt" content="${e(SHARE_IMAGE_ALT)}" />`,
     ...meta.jsonLd.map((s) => `<script type="application/ld+json" data-seo-jsonld>${safeJsonForScript(s)}</script>`),
   ];
   return tags.filter(Boolean).map((t) => `    ${t}`).join('\n');

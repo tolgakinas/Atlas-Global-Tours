@@ -16,6 +16,15 @@ export const SITE_NAME = 'Atlas Global Tours';
 export const TWITTER_HANDLE = '@atlasglobaltours';
 export const DEFAULT_OG_IMAGE =
   'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1200&q=80';
+/**
+ * Link-preview image for every page (og:image / twitter:image): the Atlas logo
+ * on a white 1200x630 card, so shared links show the brand rather than a photo.
+ * Page photos still go into each page's structured data.
+ */
+export const SHARE_IMAGE_PATH = '/og-image.png';
+export const SHARE_IMAGE_WIDTH = 1200;
+export const SHARE_IMAGE_HEIGHT = 630;
+export const SHARE_IMAGE_ALT = 'Atlas Global Tours logo';
 export const CONTACT_PHONE = '+1-505-581-6707';
 export const CONTACT_EMAIL = 'bookings@atlasglobaltours.com';
 export const POSTAL_ADDRESS = {
