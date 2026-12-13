@@ -17,6 +17,7 @@ import {
   type JournalPost,
 } from '../src/utils/journalPosts.ts';
 import { isSqlConfigured } from '../src/db/index.ts';
+import { getBundledArticles } from './journalBundle.ts';
 import {
   deleteAppSettingDb,
   deleteJournalPostDb,
@@ -151,7 +152,65 @@ function writeJournalStore(store: JournalStoreData): void {
   }
 }
 
-async function ensureCuratedEditorialPosts(store: JournalStoreData): Promise<JournalStoreData> {
+/**
+ * Seed or refresh the articles bundled in content/journal (see server/journalBundle.ts).
+ * Each article version is applied once (tracked in seededCuratedIds as
+ * "bundle:<slug>:<version>"), so editing a file republishes it on the next boot,
+ * while later Soro pushes or Admin edits are not reverted on every restart.
+ * A post with the same slug is replaced (keeping its id, date and cover image)
+ * unless it was edited in the Admin.
+ */
+async function applyBundledArticles(store: JournalStoreData): Promise<JournalStoreData> {
+  const bundled = getBundledArticles();
+  if (bundled.length === 0) return store;
+
+  const seeded = new Set<string>(store.seededCuratedIds || []);
+  const bySlug = new Map(store.posts.map((p) => [p.slug.toLowerCase(), p]));
+  const changedPosts: JournalPost[] = [];
+  let changed = false;
+  const nowIso = new Date().toISOString();
+
+  for (const { post, version } of bundled) {
+    const key = `bundle:${post.slug}:${version}`;
+    if (seeded.has(key)) continue;
+    seeded.add(key);
+    changed = true;
+    const existing = bySlug.get(post.slug.toLowerCase());
+    if (existing?.adminEdited) continue;
+    const next: JournalPost = existing
+      ? {
+          ...post,
+          id: existing.id,
+          published_at: existing.published_at || post.published_at,
+          created_at: existing.created_at || post.created_at,
+          updated_at: nowIso,
+          cover_image: existing.cover_image ?? null,
+        }
+      : post;
+    bySlug.set(post.slug.toLowerCase(), next);
+    changedPosts.push(next);
+  }
+
+  if (!changed) return store;
+  const updated: JournalStoreData = {
+    lastSyncedAt: store.lastSyncedAt,
+    seededCuratedIds: Array.from(seeded),
+    posts: Array.from(bySlug.values()),
+  };
+  writeJournalStore(updated);
+  if (isSqlConfigured()) {
+    for (const post of changedPosts) {
+      await upsertJournalPostDb(post).catch(() => {});
+    }
+  }
+  if (changedPosts.length > 0) {
+    console.log(`[Journal] Published ${changedPosts.length} bundled article(s) from content/journal.`);
+  }
+  return readJournalStore();
+}
+
+async function ensureCuratedEditorialPosts(input: JournalStoreData): Promise<JournalStoreData> {
+  const store = await applyBundledArticles(input);
   const curatedPosts = POSTS_DATA.filter((p) => p.curatedSeed === true);
   if (curatedPosts.length === 0) return store;
 
@@ -447,7 +506,8 @@ async function getPopulatedJournalStore(): Promise<JournalStoreData> {
       '[Journal] Initial WordPress sync failed, falling back to local posts:',
       err instanceof Error ? err.message : 'Unknown error'
     );
-    return { lastSyncedAt: null, posts: localFallbackPosts() };
+    // Still publish the curated and bundled articles (content/journal) on a fresh install.
+    return ensureCuratedEditorialPosts({ lastSyncedAt: null, posts: [], seededCuratedIds: [] });
   }
 }
 
