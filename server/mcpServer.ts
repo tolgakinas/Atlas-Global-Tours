@@ -373,11 +373,14 @@ export function buildMcpServerCard() {
     $schema: 'https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json',
     version: '1.0',
     protocolVersion: SUPPORTED_PROTOCOL_VERSIONS[0],
+    name: SERVER_NAME,
+    title: SITE_NAME,
     serverInfo: { name: SERVER_NAME, title: SITE_NAME, version: SERVER_VERSION },
     description: 'Read-only access to the Atlas Global Tours catalogue: search tours, itineraries, departures and booking contacts.',
     iconUrl: absoluteUrl('/atlas-logo.png'),
     documentationUrl: absoluteUrl('/llms.txt'),
     transport: { type: 'streamable-http', endpoint: absoluteUrl(MCP_PATH) },
+    remotes: [{ type: 'streamable-http', url: absoluteUrl(MCP_PATH) }],
     capabilities: { tools: { listChanged: false } },
     authentication: { required: false, schemes: [] },
     instructions: INSTRUCTIONS,
@@ -467,4 +470,63 @@ export function registerMcpRoutes(app: Express, deps: McpDeps = {}) {
     }
     res.status(200).json(Array.isArray(body) ? replies : replies[0]);
   });
+}
+
+// ---------------------------------------------------------------------------
+// Static deployment bundle
+// ---------------------------------------------------------------------------
+
+/**
+ * Everything the PHP endpoint of the static deployment (public/mcp.php) needs
+ * to answer the same JSON-RPC methods as registerMcpRoutes, precomputed from
+ * the build-time catalogue. Departures stay raw so "upcoming" is decided at
+ * request time; search filters are applied in PHP over the `search` fields.
+ */
+export function buildStaticMcpBundle(allTours: Tour[] = TOURS_DATA) {
+  const tours = allTours.filter((t) => t.is_published !== false);
+  const run = (name: string) => TOOLS_BY_NAME.get(name)!.run({}, tours);
+  return {
+    generatedAt: new Date().toISOString(),
+    protocolVersions: SUPPORTED_PROTOCOL_VERSIONS,
+    serverInfo: { name: SERVER_NAME, title: SITE_NAME, version: SERVER_VERSION, websiteUrl: absoluteUrl('/') },
+    instructions: INSTRUCTIONS.replace(' (refreshed every minute)', ''),
+    tools: TOOLS.map(({ name, title, description, inputSchema }) => ({
+      name,
+      title,
+      description,
+      inputSchema,
+      annotations: { title, ...READ_ONLY },
+    })),
+    tours: tours.map((t) => {
+      const { upcoming_departures: _drop, ...detail } = tourDetail(t);
+      return {
+        search: {
+          slug: t.slug.toLowerCase(),
+          is_day: t.tour_type === 'day',
+          days: t.days,
+          price: t.price_cents ? t.price_cents / 100 : null,
+          countries: (t.countries || []).map((c) => c.toLowerCase().trim()),
+          haystack: [t.title, t.summary, t.place, t.region, ...(t.themes || []), ...(t.countries || [])]
+            .join(' ')
+            .toLowerCase(),
+        },
+        summary: tourSummary(t),
+        detail,
+        departures: (t.departuresList || [])
+          .filter((d) => d.start_date)
+          .map((d) => ({
+            start_date: d.start_date,
+            end_date: d.end_date || null,
+            price: money(d.price_cents || t.price_cents, t.currency),
+            status: d.status || 'available',
+            capacity: d.capacity ?? null,
+            seats_booked: d.seats_booked || 0,
+          })),
+      };
+    }),
+    results: {
+      list_destinations: run('list_destinations'),
+      get_company_info: run('get_company_info'),
+    },
+  };
 }

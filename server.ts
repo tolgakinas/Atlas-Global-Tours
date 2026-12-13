@@ -2155,6 +2155,10 @@ async function startServer() {
   } else {
     const distDir = path.resolve(__dirname, 'dist');
     const indexPath = path.join(distDir, 'index.html');
+    // Files only the static (PHP/Apache) deployment uses; /mcp is served above.
+    app.get(['/mcp.php', '/mcp-data.json', '/404.html'], (_req: Request, res: Response) => {
+      res.status(404).type('text/plain').send('Not found');
+    });
     // index: false so "/" also goes through the meta-injecting handler below
     app.use(express.static(distDir, { index: false }));
     let cachedTemplate: string | null = null;

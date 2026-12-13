@@ -19,6 +19,7 @@ import {
 } from '../src/seo/routeMeta.ts';
 import { SITE_NAME, SITE_ORIGIN, TWITTER_HANDLE, absoluteUrl } from '../src/seo/siteConfig.ts';
 import {
+  HOME_LINK_HEADER,
   buildHomeMarkdown,
   buildLlmsTxt,
   buildRobotsTxt as buildAgentRobotsTxt,
@@ -160,11 +161,13 @@ export function registerSeoFileRoutes(app: Express, deps: SeoDeps) {
       .set('Content-Type', 'text/markdown; charset=utf-8')
       .set('Cache-Control', cache)
       .set('Vary', 'Accept')
+      .set('Link', HOME_LINK_HEADER)
       .send(buildHomeMarkdown(agentInput(deps)));
   };
   app.get('/index.md', sendHomeMarkdown);
   app.get(['/', '/index.html'], (req: Request, res: Response, next: NextFunction) => {
     res.vary('Accept');
+    res.set('Link', HOME_LINK_HEADER);
     if (wantsMarkdown(req)) sendHomeMarkdown(req, res);
     else next();
   });
@@ -217,8 +220,18 @@ export function renderHeadTags(meta: RouteMeta): string {
   return tags.filter(Boolean).map((t) => `    ${t}`).join('\n');
 }
 
+/** True when the route's own JSON-LD already describes the organization. */
+function describesOrganization(meta: RouteMeta): boolean {
+  return meta.jsonLd.some((node) => (node as { '@id'?: string })['@id'] === `${SITE_ORIGIN}/#organization`);
+}
+
 export function injectRouteMeta(templateHtml: string, meta: RouteMeta): string {
-  const html = stripDefaultHeadTags(templateHtml);
+  let html = stripDefaultHeadTags(templateHtml);
+  // The template's fallback Organization/WebSite graph would duplicate the
+  // route's own nodes (homepage), so drop it there.
+  if (describesOrganization(meta)) {
+    html = html.replace(/<script\s+id="atlas-base-schema-jsonld"[^>]*>[\s\S]*?<\/script>\s*/i, '');
+  }
   const tags = `\n${renderHeadTags(meta)}\n`;
   const viewport = html.match(/<meta\s+name="viewport"[^>]*>/i);
   if (viewport && viewport.index !== undefined) {

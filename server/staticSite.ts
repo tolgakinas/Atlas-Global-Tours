@@ -1,0 +1,258 @@
+/**
+ * Build-time rendering for the static Hostinger deployment (no Express).
+ *
+ * - One HTML file per known route (/tours → tours.html, /tours/x → tours/x.html,
+ *   / → index.html), each with that route's <head> tags and JSON-LD, plus a
+ *   plain-HTML version of the page inside #root (heading, summary, links) for
+ *   crawlers and agents that do not run JavaScript. React's createRoot replaces
+ *   it on load, so visitors see the app as before.
+ * - 404.html for everything else; .htaccess serves it with a real 404 status.
+ * - Apache/LiteSpeed 301 rules mirroring resolveRedirect() in server/seo.ts.
+ *
+ * Used only by vite.config.ts. The Express server renders the same meta on
+ * request (server/seo.ts), so both deployments answer alike.
+ */
+import type { Tour } from '../src/data/toursData.ts';
+import { tourMatchesCountry } from '../src/data/toursData.ts';
+import type { Post } from '../src/data/postsData.ts';
+import {
+  ROUTE_ALIASES,
+  STATIC_ROUTES,
+  destinationCountriesWithTours,
+  notFoundMeta,
+  resolveRouteMeta,
+  type RouteMeta,
+} from '../src/seo/routeMeta.ts';
+import { CONTACT_EMAIL, CONTACT_PHONE, POSTAL_ADDRESS, SITE_NAME } from '../src/seo/siteConfig.ts';
+import { injectRouteMeta } from './seo.ts';
+import { LEGACY_PATH_REDIRECTS, LEGACY_POST_SLUGS, LEGACY_PREFIX_REDIRECTS } from './legacyUrls.ts';
+
+export interface StaticSiteInput {
+  tours: Tour[];
+  posts: Post[];
+}
+
+/** Matches the homepage hero <h1> (heroHeadline in src/context/ToursContext.tsx). */
+const HOME_HEADING = 'Small group immersive tours run by locals.';
+
+const MAIN_NAV: Array<[string, string]> = [
+  ['/tours', 'Multi-day tours'],
+  ['/day-tours', 'Day tours'],
+  ['/blog', 'Journal'],
+  ['/about', 'About us'],
+  ['/contact', 'Contact'],
+];
+
+const LEGAL_NAV: Array<[string, string]> = [
+  ['/about', 'About us'],
+  ['/contact', 'Contact'],
+  ['/terms', 'Terms & Conditions'],
+  ['/privacy', 'Privacy Policy'],
+  ['/modern-slavery-act', 'Modern Slavery Act'],
+  ['/sustainable-tourism', 'Sustainable Tourism'],
+  ['/responsible-travel', 'Responsible Travel'],
+  ['/sitemap', 'Sitemap'],
+];
+
+function esc(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function plain(raw: string | undefined | null, max = 300): string {
+  let text = (raw || '')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&[a-z0-9#]+;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (text.length > max) text = `${text.slice(0, max - 1).replace(/\s+\S*$/, '')}…`;
+  return text;
+}
+
+function published(input: StaticSiteInput): Tour[] {
+  return input.tours.filter((t) => t.is_published !== false);
+}
+
+function tourFacts(tour: Tour): string {
+  const facts: string[] = [];
+  if (tour.tour_type === 'day') {
+    if (tour.duration_hours) facts.push(`${tour.duration_hours} hours`);
+  } else if (tour.days) {
+    facts.push(`${tour.days} days`);
+  }
+  if (tour.countries?.length) facts.push(tour.countries.join(', '));
+  if (tour.price_cents) {
+    const amount = Math.round(tour.price_cents / 100).toLocaleString('en-US');
+    const currency = (tour.currency || 'USD').toUpperCase();
+    facts.push(currency === 'USD' ? `from $${amount}` : `from ${amount} ${currency}`);
+  }
+  return facts.join(' · ');
+}
+
+function tourList(tours: Tour[]): string {
+  if (!tours.length) return '';
+  const items = tours
+    .map((t) => {
+      const facts = tourFacts(t);
+      return `<li><a href="/tours/${esc(t.slug)}">${esc(t.title)}</a>${facts ? ` — ${esc(facts)}` : ''}</li>`;
+    })
+    .join('');
+  return `<ul>${items}</ul>`;
+}
+
+function navList(links: Array<[string, string]>, label: string): string {
+  const items = links.map(([href, text]) => `<a href="${href}">${esc(text)}</a>`).join(' · ');
+  return `<nav aria-label="${esc(label)}">${items}</nav>`;
+}
+
+// ---------------------------------------------------------------------------
+// Routes
+// ---------------------------------------------------------------------------
+
+/** Every path that renders a real page (status 200), canonical spelling. */
+export function staticRoutePaths(input: StaticSiteInput): string[] {
+  const tours = published(input);
+  return [
+    ...Object.keys(STATIC_ROUTES),
+    ...tours.flatMap((t) => [`/tours/${t.slug}`, `/tours/${t.slug}/book`]),
+    ...input.posts.map((p) => `/blog/${p.slug}`),
+    ...destinationCountriesWithTours(tours).map((c) => `/destinations/${c.id}`),
+  ];
+}
+
+/** Where a route's HTML is written inside dist/. */
+export function routeFileName(path: string): string {
+  return path === '/' ? 'index.html' : `${path.slice(1)}.html`;
+}
+
+/** Heading + body of the no-JavaScript version of a route. */
+function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { heading: string; content: string } {
+  const tours = published(input);
+  const segments = path.split('/').filter(Boolean);
+  const titleHeading = meta.title.replace(/\s*\|\s*Atlas Global Tours$/, '');
+  const intro = `<p>${esc(meta.description)}</p>`;
+
+  if (path === '/') {
+    return {
+      heading: HOME_HEADING,
+      content:
+        intro +
+        `<h2>Multi-day small group tours</h2>${tourList(tours.filter((t) => t.tour_type !== 'day'))}` +
+        `<h2>Day tours</h2>${tourList(tours.filter((t) => t.tour_type === 'day'))}`,
+    };
+  }
+  if (path === '/tours') return { heading: titleHeading, content: intro + tourList(tours.filter((t) => t.tour_type !== 'day')) };
+  if (path === '/day-tours') return { heading: titleHeading, content: intro + tourList(tours.filter((t) => t.tour_type === 'day')) };
+  if (path === '/blog') {
+    const items = input.posts.map((p) => `<li><a href="/blog/${esc(p.slug)}">${esc(p.title)}</a></li>`).join('');
+    return { heading: titleHeading, content: intro + (items ? `<ul>${items}</ul>` : '') };
+  }
+  if (segments[0] === 'tours' && segments[1]) {
+    const tour = tours.find((t) => t.slug === segments[1]);
+    if (tour) {
+      const facts = tourFacts(tour);
+      const book = segments[2] === 'book';
+      return {
+        heading: book ? `Book ${tour.title}` : tour.title,
+        content:
+          (facts ? `<p>${esc(facts)}</p>` : '') +
+          `<p>${esc(plain(tour.summary || tour.description, 600))}</p>` +
+          (book
+            ? `<p><a href="/tours/${esc(tour.slug)}">Tour details and itinerary</a></p>`
+            : `<p><a href="/tours/${esc(tour.slug)}/book">Check dates and book</a></p>`),
+      };
+    }
+  }
+  if (segments[0] === 'blog' && segments[1]) {
+    const post = input.posts.find((p) => p.slug === segments[1]);
+    if (post) return { heading: post.title, content: `<p>${esc(plain(post.metaDescription || post.excerpt, 600))}</p>` };
+  }
+  if (segments[0] === 'destinations' && segments[1]) {
+    const country = destinationCountriesWithTours(tours).find((c) => c.id === segments[1]);
+    if (country) {
+      const matching = tours.filter((t) => tourMatchesCountry(t, country.name, country.continent));
+      return { heading: titleHeading, content: intro + tourList(matching) };
+    }
+  }
+  return { heading: titleHeading, content: intro };
+}
+
+function shellBody(heading: string, content: string): string {
+  const address = `${POSTAL_ADDRESS.streetAddress}, ${POSTAL_ADDRESS.addressLocality}, ${POSTAL_ADDRESS.addressRegion} ${POSTAL_ADDRESS.postalCode}, USA`;
+  return (
+    '<div data-prerendered style="max-width:72rem;margin:0 auto;padding:1.5rem 1rem;font-family:system-ui,sans-serif;line-height:1.6">' +
+    `<header><a href="/"><strong>${esc(SITE_NAME)}</strong></a> ${navList(MAIN_NAV, 'Main')}</header>` +
+    `<main><h1>${esc(heading)}</h1>${content}</main>` +
+    `<footer>${navList(LEGAL_NAV, 'Company and legal')}` +
+    `<p>AGT Group LLC · ${esc(address)} · <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> · <a href="tel:${CONTACT_PHONE.replace(/[^+\d]/g, '')}">${CONTACT_PHONE}</a></p>` +
+    '</footer></div>'
+  );
+}
+
+function withBody(html: string, body: string): string {
+  return html.replace(/<div id="root"><\/div>/, `<div id="root">${body}</div>`);
+}
+
+/** HTML for one route, or the 404 page when `path` is null. */
+export function renderStaticPage(template: string, path: string | null, input: StaticSiteInput): string {
+  if (path === null) {
+    const meta = notFoundMeta();
+    const body = shellBody(
+      'Page not found',
+      '<p>Sorry, this page could not be found. Browse our <a href="/tours">small group tours</a> and <a href="/day-tours">day tours</a> instead.</p>'
+    );
+    return withBody(injectRouteMeta(template, meta), body);
+  }
+  const meta = resolveRouteMeta(path, { tours: input.tours, posts: input.posts }) ?? notFoundMeta();
+  const { heading, content } = routeBody(path, meta, input);
+  return withBody(injectRouteMeta(template, meta), shellBody(heading, content));
+}
+
+// ---------------------------------------------------------------------------
+// Redirects (.htaccess)
+// ---------------------------------------------------------------------------
+
+function regexEscape(path: string): string {
+  return path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * mod_rewrite rules equivalent to resolveRedirect() for the static host.
+ * Paths are matched case-insensitively, with or without a trailing slash.
+ */
+export function buildRedirectRules(input: StaticSiteInput): string {
+  const tours = published(input);
+  const exact = new Map<string, string>();
+  for (const [from, to] of Object.entries(ROUTE_ALIASES)) exact.set(from, to);
+  for (const [from, to] of Object.entries(LEGACY_PATH_REDIRECTS)) if (!exact.has(from)) exact.set(from, to);
+
+  const postSlugs = new Set(input.posts.map((p) => p.slug.toLowerCase()));
+  for (const slug of LEGACY_POST_SLUGS) {
+    const from = `/${slug}`;
+    if (STATIC_ROUTES[from] || exact.has(from)) continue;
+    // Only send visitors to an article this deployment can show.
+    exact.set(from, postSlugs.has(slug) ? `/blog/${slug}` : '/blog');
+  }
+  for (const slug of postSlugs) {
+    const from = `/${slug}`;
+    if (!STATIC_ROUTES[from] && !exact.has(from)) exact.set(from, `/blog/${slug}`);
+  }
+
+  const lines: string[] = [];
+  for (const [from, to] of exact) {
+    lines.push(`RewriteRule ^${regexEscape(from.slice(1))}/?$ ${to} [NC,R=301,L]`);
+  }
+  for (const t of tours) {
+    lines.push(`RewriteRule ^trip/${regexEscape(t.slug)}/?$ /tours/${t.slug} [NC,R=301,L]`);
+  }
+  lines.push('RewriteRule ^trip/[^/]+/?$ /tours [NC,R=301,L]');
+  for (const [prefix, to] of LEGACY_PREFIX_REDIRECTS) {
+    lines.push(`RewriteRule ^${regexEscape(prefix.slice(1))} ${to} [NC,R=301,L]`);
+  }
+  return lines.map((l) => `  ${l}`).join('\n');
+}

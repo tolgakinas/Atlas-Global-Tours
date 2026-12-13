@@ -506,58 +506,58 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </div>
             <ul className="space-y-2.5 text-[0.84rem] text-sidebar-foreground/80">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/tours')}
+                <a
+                  href="/tours"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/tours'); }}
                   className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
                 >
                   Multi-Day Expeditions
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/day-tours')}
+                <a
+                  href="/day-tours"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/day-tours'); }}
                   className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
                 >
                   Day Tours & Excursions
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/compare')}
+                <a
+                  href="/compare"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/compare'); }}
                   className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
                 >
                   Compare Journeys
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/blog')}
+                <a
+                  href="/blog"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/blog'); }}
                   className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
                 >
                   Journal & Field Guides
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/about')}
+                <a
+                  href="/about"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/about'); }}
                   className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
                 >
                   About Our Mission
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/contact')}
+                <a
+                  href="/contact"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/contact'); }}
                   className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
                 >
                   Custom Trip Inquiry
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -569,49 +569,49 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </div>
             <ul className="space-y-2.5 text-[0.84rem] text-sidebar-foreground/80">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/sustainable-tourism')}
+                <a
+                  href="/sustainable-tourism"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/sustainable-tourism'); }}
                   className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
                 >
                   Sustainable Tourism
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/responsible-travel')}
+                <a
+                  href="/responsible-travel"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/responsible-travel'); }}
                   className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
                 >
                   Responsible Travel
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/atlas-cares')}
+                <a
+                  href="/atlas-cares"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/atlas-cares'); }}
                   className="inline-flex items-center text-left text-sky-300 font-medium hover:text-sky-200 hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sky-200"
                 >
                   Atlas Cares Initiative
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/modern-slavery-act')}
+                <a
+                  href="/modern-slavery-act"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/modern-slavery-act'); }}
                   className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
                 >
                   Modern Slavery Act
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/about')}
+                <a
+                  href="/about"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/about'); }}
                   className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
                 >
                   Safety & Standards
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -623,58 +623,58 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </div>
             <ul className="space-y-2.5 text-[0.84rem] text-sidebar-foreground/80">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/login')}
+                <a
+                  href="/login"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/login'); }}
                   className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
                 >
                   Traveler Portal Login
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/account')}
+                <a
+                  href="/account"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/account'); }}
                   className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
                 >
                   My Bookings & Vouchers
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/advisor')}
+                <a
+                  href="/advisor"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/advisor'); }}
                   className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary whitespace-nowrap"
                 >
                   Advisor Portal (20% Comm)
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/terms')}
+                <a
+                  href="/terms"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/terms'); }}
                   className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
                 >
                   Terms & Conditions
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/privacy')}
+                <a
+                  href="/privacy"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/privacy'); }}
                   className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
                 >
                   Privacy Policy
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/sitemap')}
+                <a
+                  href="/sitemap"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/sitemap'); }}
                   className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
                 >
                   Sitemap & Directory
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -692,47 +692,47 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
               {/* Operations and Admin buttons side-by-side */}
               <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/operations')}
+                <a
+                  href="/operations"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/operations'); }}
                   className="group h-9 rounded-lg border border-white/12 bg-white/[0.05] hover:bg-sidebar-primary hover:border-sidebar-primary hover:text-sidebar-primary-foreground px-2.5 text-xs font-semibold text-sidebar-foreground transition-all duration-150 cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-primary"
                   title="Operations & Departures Dashboard"
                 >
                   <Compass className="size-3.5 text-sidebar-primary group-hover:text-sidebar-primary-foreground transition-colors shrink-0" />
                   <span>Ops</span>
-                </button>
+                </a>
 
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/admin')}
+                <a
+                  href="/admin"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/admin'); }}
                   className="group h-9 rounded-lg border border-white/12 bg-white/[0.05] hover:bg-sidebar-primary hover:border-sidebar-primary hover:text-sidebar-primary-foreground px-2.5 text-xs font-semibold text-sidebar-foreground transition-all duration-150 cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-primary"
                   title="Website Admin Content Management System"
                 >
                   <Shield className="size-3.5 text-sidebar-primary group-hover:text-sidebar-primary-foreground transition-colors shrink-0" />
                   <span>Admin</span>
-                </button>
+                </a>
               </div>
 
               <ul className="space-y-2 pt-2.5 border-t border-white/[0.08] text-[0.8125rem] text-sidebar-foreground/75">
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('/operations')}
+                  <a
+                    href="/operations"
+                    onClick={(e) => { e.preventDefault(); onNavigate('/operations'); }}
                     className="group w-full flex items-center justify-between hover:text-sidebar-primary transition-colors duration-150 cursor-pointer text-left"
                   >
                     <span>Guide Network Roster</span>
                     <ArrowUpRight className="size-3.5 opacity-45 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-150 shrink-0" />
-                  </button>
+                  </a>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('/contact')}
+                  <a
+                    href="/contact"
+                    onClick={(e) => { e.preventDefault(); onNavigate('/contact'); }}
                     className="group w-full flex items-center justify-between hover:text-sidebar-primary transition-colors duration-150 cursor-pointer text-left"
                   >
                     <span>Direct Support Desk</span>
                     <ArrowUpRight className="size-3.5 opacity-45 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-150 shrink-0" />
-                  </button>
+                  </a>
                 </li>
               </ul>
             </div>
@@ -1162,61 +1162,61 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
       <div className="border-t border-sidebar-border/40 py-3.5 bg-sidebar/80">
         <div className="container-page flex flex-wrap items-center justify-between gap-y-2 gap-x-4 text-xs text-sidebar-foreground/70">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <button
-              type="button"
-              onClick={() => onNavigate('/terms')}
+            <a
+              href="/terms"
+              onClick={(e) => { e.preventDefault(); onNavigate('/terms'); }}
               className="hover:text-sidebar-primary transition-colors cursor-pointer text-left"
             >
               Terms & Conditions
-            </button>
+            </a>
             <span className="text-sidebar-foreground/30">•</span>
-            <button
-              type="button"
-              onClick={() => onNavigate('/privacy')}
+            <a
+              href="/privacy"
+              onClick={(e) => { e.preventDefault(); onNavigate('/privacy'); }}
               className="hover:text-sidebar-primary transition-colors cursor-pointer text-left"
             >
               Privacy Policy
-            </button>
+            </a>
             <span className="text-sidebar-foreground/30">•</span>
-            <button
-              type="button"
-              onClick={() => onNavigate('/modern-slavery-act')}
+            <a
+              href="/modern-slavery-act"
+              onClick={(e) => { e.preventDefault(); onNavigate('/modern-slavery-act'); }}
               className="hover:text-sidebar-primary transition-colors cursor-pointer text-left"
             >
               Modern Slavery Act
-            </button>
+            </a>
             <span className="text-sidebar-foreground/30">•</span>
-            <button
-              type="button"
-              onClick={() => onNavigate('/sustainable-tourism')}
+            <a
+              href="/sustainable-tourism"
+              onClick={(e) => { e.preventDefault(); onNavigate('/sustainable-tourism'); }}
               className="hover:text-sidebar-primary transition-colors cursor-pointer text-left"
             >
               Sustainable Tourism
-            </button>
+            </a>
             <span className="text-sidebar-foreground/30">•</span>
-            <button
-              type="button"
-              onClick={() => onNavigate('/responsible-travel')}
+            <a
+              href="/responsible-travel"
+              onClick={(e) => { e.preventDefault(); onNavigate('/responsible-travel'); }}
               className="hover:text-sidebar-primary transition-colors cursor-pointer text-left"
             >
               Responsible Travel
-            </button>
+            </a>
             <span className="text-sidebar-foreground/30">•</span>
-            <button
-              type="button"
-              onClick={() => onNavigate('/atlas-cares')}
+            <a
+              href="/atlas-cares"
+              onClick={(e) => { e.preventDefault(); onNavigate('/atlas-cares'); }}
               className="text-sidebar-primary hover:underline font-medium transition-colors cursor-pointer text-left"
             >
               Atlas Cares
-            </button>
+            </a>
             <span className="text-sidebar-foreground/30">•</span>
-            <button
-              type="button"
-              onClick={() => onNavigate('/sitemap')}
+            <a
+              href="/sitemap"
+              onClick={(e) => { e.preventDefault(); onNavigate('/sitemap'); }}
               className="hover:text-sidebar-primary transition-colors cursor-pointer text-left"
             >
               Sitemap
-            </button>
+            </a>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-[0.6875rem] text-sidebar-foreground/50">

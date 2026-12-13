@@ -12,6 +12,8 @@ import {
   buildRobotsTxt,
   buildSitemapXml,
 } from './server/agentFiles.ts';
+import {buildMcpServerCard, buildStaticMcpBundle} from './server/mcpServer.ts';
+import {buildRedirectRules, renderStaticPage, routeFileName, staticRoutePaths} from './server/staticSite.ts';
 
 /**
  * The live site is a static deployment of dist/ (no Express), so the files the
@@ -26,20 +28,31 @@ function agentFilesPlugin(): Plugin {
       outDir = path.resolve(config.root, config.build.outDir);
     },
     closeBundle() {
-      const input = {
-        tours: TOURS_DATA,
-        posts: POSTS_DATA.filter((p) => p.status === 'published' || p.status === 'publish'),
+      const posts = POSTS_DATA.filter((p) => p.status === 'published' || p.status === 'publish');
+      const input = {tours: TOURS_DATA, posts};
+      const write = (name: string, content: string) => {
+        const file = path.join(outDir, name);
+        fs.mkdirSync(path.dirname(file), {recursive: true});
+        fs.writeFileSync(file, content, 'utf8');
       };
-      const files: Record<string, string> = {
-        'robots.txt': buildRobotsTxt(),
-        'sitemap.xml': buildSitemapXml(input),
-        'llms.txt': buildLlmsTxt(input),
-        'index.md': buildHomeMarkdown(input),
-        '.htaccess': buildHtaccess(),
-      };
-      for (const [name, content] of Object.entries(files)) {
-        fs.writeFileSync(path.join(outDir, name), content, 'utf8');
+
+      // Prerendered routes (with their own <head> and a no-JS body) and the 404 page.
+      const template = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
+      for (const route of staticRoutePaths(input)) {
+        write(routeFileName(route), renderStaticPage(template, route, input));
       }
+      write('404.html', renderStaticPage(template, null, input));
+
+      write('robots.txt', buildRobotsTxt());
+      write('sitemap.xml', buildSitemapXml(input));
+      write('llms.txt', buildLlmsTxt(input));
+      write('index.md', buildHomeMarkdown(input));
+      write('.htaccess', buildHtaccess(buildRedirectRules(input)));
+
+      // MCP: server card (SEP-1649) + the PHP endpoint and the catalogue it serves.
+      write('.well-known/mcp/server-card.json', `${JSON.stringify(buildMcpServerCard(), null, 2)}\n`);
+      write('mcp-data.json', JSON.stringify(buildStaticMcpBundle(TOURS_DATA)));
+      fs.copyFileSync(path.resolve(__dirname, 'server/static/mcp.php'), path.join(outDir, 'mcp.php'));
     },
   };
 }
