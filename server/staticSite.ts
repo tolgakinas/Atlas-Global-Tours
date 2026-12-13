@@ -15,6 +15,7 @@
 import type { Tour } from '../src/data/toursData.ts';
 import { tourMatchesCountry } from '../src/data/toursData.ts';
 import type { Post } from '../src/data/postsData.ts';
+import { sanitizeJournalHtml } from '../src/utils/journalPosts.ts';
 import {
   HOME_FAQS,
   ROUTE_ALIASES,
@@ -132,6 +133,47 @@ export function routeFileName(path: string): string {
 }
 
 /** Heading + body of the no-JavaScript version of a route. */
+function newestFirst(posts: Post[]): Post[] {
+  return [...posts].sort((a, b) => (b.published_at || '').localeCompare(a.published_at || ''));
+}
+
+function displayDate(iso: string | undefined): string {
+  if (!iso || Number.isNaN(Date.parse(iso))) return '';
+  return new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+}
+
+/**
+ * The full article for crawlers and agents that do not run JavaScript: dates,
+ * summary, cover and body. HTML bodies go through sanitizeJournalHtml; plain-text
+ * bodies are escaped paragraph by paragraph.
+ */
+function articleBody(post: Post): string {
+  const published = displayDate(post.published_at);
+  const updated = displayDate(post.updated_at);
+  const dates = published
+    ? `<p><time datetime="${esc(post.published_at)}">Published ${esc(published)}</time>` +
+      (updated && updated !== published
+        ? ` · <time datetime="${esc(post.updated_at || '')}">Updated ${esc(updated)}</time>`
+        : '') +
+      '</p>'
+    : '';
+  const summary = `<p><strong>${esc(plain(post.metaDescription || post.excerpt, 600))}</strong></p>`;
+  const cover = post.cover_image
+    ? `<p><img src="${esc(post.cover_image)}" alt="${esc(post.title)}" width="1600" height="900" style="max-width:100%;height:auto"></p>`
+    : '';
+  const body = (post.body || '').trim();
+  const isHtml = post.contentFormat === 'html' || /^<(p|h[1-6]|ul|ol|div|figure|blockquote)\b/i.test(body);
+  const bodyHtml = isHtml
+    ? sanitizeJournalHtml(body)
+    : body
+        .split(/\n{2,}/)
+        .map((para) => para.trim())
+        .filter(Boolean)
+        .map((para) => `<p>${esc(para)}</p>`)
+        .join('');
+  return dates + summary + cover + bodyHtml + '<p><a href="/blog">More from the Travel Journal</a></p>';
+}
+
 function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { heading: string; content: string } {
   const tours = published(input);
   const segments = path.split('/').filter(Boolean);
@@ -174,7 +216,7 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
   if (path === '/tours') return { heading: titleHeading, content: intro + tourList(tours.filter((t) => t.tour_type !== 'day')) };
   if (path === '/day-tours') return { heading: titleHeading, content: intro + tourList(tours.filter((t) => t.tour_type === 'day')) };
   if (path === '/blog') {
-    const items = input.posts.map((p) => `<li><a href="/blog/${esc(p.slug)}">${esc(p.title)}</a></li>`).join('');
+    const items = newestFirst(input.posts).map((p) => `<li><a href="/blog/${esc(p.slug)}">${esc(p.title)}</a></li>`).join('');
     return { heading: titleHeading, content: intro + (items ? `<ul>${items}</ul>` : '') };
   }
   if (segments[0] === 'tours' && segments[1]) {
@@ -195,7 +237,7 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
   }
   if (segments[0] === 'blog' && segments[1]) {
     const post = input.posts.find((p) => p.slug === segments[1]);
-    if (post) return { heading: post.title, content: `<p>${esc(plain(post.metaDescription || post.excerpt, 600))}</p>` };
+    if (post) return { heading: post.title, content: articleBody(post) };
   }
   if (segments[0] === 'destinations' && segments[1]) {
     const country = destinationCountriesWithTours(tours).find((c) => c.id === segments[1]);

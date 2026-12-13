@@ -171,7 +171,7 @@ async function applyBundledArticles(store: JournalStoreData): Promise<JournalSto
   let changed = false;
   const nowIso = new Date().toISOString();
 
-  for (const { post, version } of bundled) {
+  for (const { post, version, hasExplicitDates } of bundled) {
     const key = `bundle:${post.slug}:${version}`;
     if (seeded.has(key)) continue;
     seeded.add(key);
@@ -182,9 +182,10 @@ async function applyBundledArticles(store: JournalStoreData): Promise<JournalSto
       ? {
           ...post,
           id: existing.id,
-          published_at: existing.published_at || post.published_at,
-          created_at: existing.created_at || post.created_at,
-          updated_at: nowIso,
+          // Dates set in content/journal-dates.json are authoritative.
+          published_at: hasExplicitDates ? post.published_at : existing.published_at || post.published_at,
+          created_at: hasExplicitDates ? post.created_at : existing.created_at || post.created_at,
+          updated_at: hasExplicitDates ? post.updated_at : nowIso,
           cover_image: post.cover_image ?? existing.cover_image ?? null,
         }
       : post;

@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { POSTS_DATA } from '../data/postsData';
+import { fetchJournalPosts } from '../utils/journalData';
 import {
   estimateReadingTimeMinutes,
   type JournalPostSummary,
@@ -68,12 +69,14 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onSelectPost }) => {
 
   const loadJournalPosts = useCallback(async () => {
     try {
-      const res = await fetch('/api/journal/posts');
-      const data = await res.json();
-      if (res.ok && Array.isArray(data.posts) && data.posts.length > 0) {
-        setPosts(data.posts as JournalPostSummary[]);
+      const data = await fetchJournalPosts<{
+        posts?: JournalPostSummary[];
+        tagCounts?: Record<string, number>;
+      }>();
+      if (data && Array.isArray(data.posts) && data.posts.length > 0) {
+        setPosts(data.posts);
         if (data.tagCounts && typeof data.tagCounts === 'object') {
-          setTagCounts(data.tagCounts as Record<string, number>);
+          setTagCounts(data.tagCounts);
         }
       }
     } catch {

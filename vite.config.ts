@@ -15,6 +15,7 @@ import {
 import {buildMcpServerCard, buildStaticMcpBundle} from './server/mcpServer.ts';
 import {buildRedirectRules, renderStaticPage, routeFileName, staticRoutePaths} from './server/staticSite.ts';
 import {getBundledArticles} from './server/journalBundle.ts';
+import {toJournalSummary, type JournalPost} from './src/utils/journalPosts.ts';
 
 /**
  * The live site is a static deployment of dist/ (no Express), so the files the
@@ -52,6 +53,34 @@ function agentFilesPlugin(): Plugin {
         write(routeFileName(route), renderStaticPage(template, route, input));
       }
       write('404.html', renderStaticPage(template, null, input));
+
+      // Journal data for the client (src/utils/journalData.ts): the same JSON the
+      // Express /api/journal routes return, since the static host has no API.
+      const journal = (posts as JournalPost[])
+        .slice()
+        .sort((a, b) => (b.published_at || '').localeCompare(a.published_at || ''));
+      const tagCounts: Record<string, number> = {};
+      for (const p of journal) for (const t of p.tags || []) tagCounts[t] = (tagCounts[t] || 0) + 1;
+      write(
+        'journal-data/posts.json',
+        JSON.stringify({
+          ok: true,
+          total: journal.length,
+          totalPublished: journal.length,
+          lastSyncedAt: null,
+          tagCounts,
+          posts: journal.map(toJournalSummary),
+        })
+      );
+      for (const post of journal) {
+        const related = journal
+          .filter((p) => p.slug !== post.slug)
+          .map((p) => ({p, overlap: (p.tags || []).filter((t) => (post.tags || []).includes(t)).length}))
+          .sort((a, b) => b.overlap - a.overlap)
+          .slice(0, 3)
+          .map(({p}) => toJournalSummary(p));
+        write(`journal-data/posts/${post.slug}.json`, JSON.stringify({ok: true, post, related}));
+      }
 
       write('robots.txt', buildRobotsTxt());
       write('sitemap.xml', buildSitemapXml(input));
