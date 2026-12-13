@@ -87,10 +87,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
               currentPath === link.path ||
               (link.path !== '/' && currentPath.startsWith(link.path));
             return (
-              <button
+              <a
                 key={link.path}
-                type="button"
-                onClick={() => handleLinkClick(link.path)}
+                href={link.path}
+                onClick={(e) => { e.preventDefault(); handleLinkClick(link.path); }}
                 className={`relative py-2 text-sm font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-primary ${
                   isActive
                     ? 'text-primary'
@@ -104,7 +104,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                     aria-hidden="true"
                   />
                 )}
-              </button>
+              </a>
             );
           })}
         </nav>
@@ -299,16 +299,16 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                 currentPath === link.path ||
                 (link.path !== '/' && currentPath.startsWith(link.path));
               return (
-                <button
+                <a
                   key={link.path}
-                  type="button"
-                  onClick={() => handleLinkClick(link.path)}
+                  href={link.path}
+                  onClick={(e) => { e.preventDefault(); handleLinkClick(link.path); }}
                   className={`border-b border-border/70 py-3.5 text-left text-sm font-semibold cursor-pointer ${
                     isActive ? 'text-primary' : 'text-foreground'
                   }`}
                 >
                   {link.label}
-                </button>
+                </a>
               );
             })}
 
