@@ -162,6 +162,7 @@ function optNumber(args: ToolArgs, key: string): number | undefined {
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 
+// The in-browser WebMCP copy of these tools lives in public/webmcp.js: keep names, descriptions and schemas in step.
 const TOOLS: ToolDef[] = [
   {
     name: 'search_tours',

@@ -1,0 +1,135 @@
+/*
+ * WebMCP: exposes the site's read-only tools to in-browser AI agents through
+ * navigator.modelContext. Each tool runs through the site's MCP endpoint
+ * (/mcp, JSON-RPC tools/call), so results match the remote MCP server.
+ * Keep names, descriptions and schemas in step with server/mcpServer.ts.
+ */
+(function () {
+  'use strict';
+
+  var MCP_ENDPOINT = '/mcp';
+  var READ_ONLY = { readOnlyHint: true };
+
+  var TOOLS = [
+    {
+      name: 'search_tours',
+      description:
+        'Search published Atlas Global Tours small-group tours. All filters are optional and combine with AND. ' +
+        'Returns summaries with the tour page URL; call get_tour for the itinerary and departure dates.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          query: { type: 'string', description: 'Keywords matched against title, summary, places and themes, e.g. "Cappadocia hiking".' },
+          country: { type: 'string', description: 'Country name, e.g. "Türkiye", "Egypt", "Vietnam".' },
+          tour_type: { type: 'string', enum: ['multi_day', 'day_tour'], description: 'Multi-day journey or single-day tour.' },
+          max_days: { type: 'number', description: 'Longest acceptable length in days (multi-day tours).' },
+          max_price: { type: 'number', description: 'Highest acceptable starting price per person, in the tour currency.' },
+          limit: { type: 'number', description: 'Maximum results (1–50, default 20).' }
+        },
+        additionalProperties: false
+      }
+    },
+    {
+      name: 'get_tour',
+      description:
+        'Full details of one tour by slug (from search_tours or a tour URL): description, day-by-day itinerary, ' +
+        'inclusions, exclusions, group size, deposit and upcoming departure dates with seats left.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          slug: { type: 'string', description: 'Tour slug, e.g. "cappadocia-hiking-adventure", or the full tour URL.' }
+        },
+        required: ['slug'],
+        additionalProperties: false
+      }
+    },
+    {
+      name: 'list_destinations',
+      description: 'Countries Atlas Global Tours operates in, with the number of tours and the destination page URL.',
+      inputSchema: { type: 'object', properties: {}, additionalProperties: false }
+    },
+    {
+      name: 'get_company_info',
+      description: 'Who Atlas Global Tours is and how to book or ask questions: email, phone, address, key pages.',
+      inputSchema: { type: 'object', properties: {}, additionalProperties: false }
+    }
+  ];
+
+  var rpcId = 0;
+
+  function callTool(name, args) {
+    return fetch(MCP_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        id: ++rpcId,
+        method: 'tools/call',
+        params: { name: name, arguments: args || {} }
+      })
+    })
+      .then(function (res) {
+        return res.json();
+      })
+      .then(function (msg) {
+        if (msg && msg.error) {
+          return { content: [{ type: 'text', text: 'Error: ' + msg.error.message }], isError: true };
+        }
+        return msg.result;
+      })
+      .catch(function (err) {
+        return {
+          content: [{ type: 'text', text: 'Error: could not reach ' + MCP_ENDPOINT + ' (' + (err && err.message) + ')' }],
+          isError: true
+        };
+      });
+  }
+
+  function toWebMcpTool(def) {
+    return {
+      name: def.name,
+      description: def.description,
+      inputSchema: def.inputSchema,
+      annotations: READ_ONLY,
+      execute: function (args) {
+        return callTool(def.name, args);
+      }
+    };
+  }
+
+  function register() {
+    var mc = typeof navigator !== 'undefined' && navigator.modelContext;
+    if (!mc) return false;
+    var tools = TOOLS.map(toWebMcpTool);
+    try {
+      if (typeof mc.registerTool === 'function') {
+        tools.forEach(function (tool) {
+          try {
+            mc.registerTool(tool);
+          } catch (e) {
+            /* already registered (e.g. script loaded twice) */
+          }
+        });
+        return true;
+      }
+      if (typeof mc.provideContext === 'function') {
+        mc.provideContext({ tools: tools });
+        return true;
+      }
+    } catch (e) {
+      /* never let agent wiring break the page */
+    }
+    return false;
+  }
+
+  if (!register()) {
+    // Some agents/extensions inject navigator.modelContext after the script runs.
+    var tries = 0;
+    var timer = setInterval(function () {
+      if (register() || ++tries >= 20) clearInterval(timer);
+    }, 250);
+    window.addEventListener('load', function () {
+      register();
+    });
+  }
+})();
