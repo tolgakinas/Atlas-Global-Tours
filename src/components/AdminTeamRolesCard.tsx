@@ -15,12 +15,30 @@ import {
   Users,
   XCircle,
 } from 'lucide-react';
-import { apiFetchJson } from '../utils/apiClient';
+import { listAccounts, reviewAccount, setAccountRole, type AccountRecord } from '../services/accounts';
 import {
   type AccountApprovalStatus,
   type RegistrationProfileData,
   type UserRole,
 } from '../context/AuthContext';
+
+function toTeamUser(account: AccountRecord, index: number): TeamUserItem {
+  return {
+    id: index + 1,
+    uid: account.uid,
+    email: account.email,
+    displayName: account.displayName,
+    phone: account.phone,
+    country: account.country,
+    role: account.role,
+    requestedRole: account.requestedRole,
+    approvalStatus: account.approvalStatus,
+    registrationProfile: account.registrationProfile as RegistrationProfileData | null,
+    rejectionReason: account.rejectionReason,
+    reviewedAt: account.reviewedAt,
+    createdAt: account.createdAt,
+  };
+}
 
 interface TeamUserItem {
   id: number;
@@ -137,16 +155,10 @@ export const AdminTeamRolesCard: React.FC<AdminTeamRolesCardProps> = ({
     setLoading(true);
     setError(null);
     try {
-      const res = await apiFetchJson<{ ok?: boolean; users?: TeamUserItem[]; error?: string }>(
-        '/api/db/users'
-      );
-      if (res.ok && Array.isArray(res.data.users)) {
-        setUsers(res.data.users);
-      } else {
-        setError(res.data?.error || 'Could not load team accounts.');
-      }
+      const accounts = await listAccounts();
+      setUsers(accounts.map(toTeamUser));
     } catch {
-      setError('Unable to reach account directory.');
+      setError('Could not load team accounts. Only Master Admins can view the directory.');
     } finally {
       setLoading(false);
     }
@@ -160,21 +172,11 @@ export const AdminTeamRolesCard: React.FC<AdminTeamRolesCardProps> = ({
     setUpdatingUid(targetUid);
     setError(null);
     try {
-      const res = await apiFetchJson<{ ok?: boolean; user?: TeamUserItem; error?: string }>(
-        `/api/db/users/${encodeURIComponent(targetUid)}/role`,
-        {
-          method: 'PATCH',
-          body: { role: nextRole },
-        }
-      );
-      if (!res.ok || !res.data.ok || !res.data.user) {
-        setError(res.data?.error || 'Unable to update role.');
-        return;
-      }
+      const updated = await setAccountRole(targetUid, nextRole);
       setUsers((prev) =>
-        prev.map((u) => (u.uid === targetUid ? { ...u, ...res.data.user } : u))
+        prev.map((u) => (u.uid === targetUid ? { ...u, ...toTeamUser(updated, u.id - 1) } : u))
       );
-      onBanner(`Updated ${res.data.user.email} role to ${ROLE_LABELS[nextRole]}`);
+      onBanner(`Updated ${updated.email} role to ${ROLE_LABELS[nextRole]}`);
     } catch {
       setError('Unable to update user role.');
     } finally {
@@ -191,22 +193,10 @@ export const AdminTeamRolesCard: React.FC<AdminTeamRolesCardProps> = ({
     setUpdatingUid(target.uid);
     setError(null);
     try {
-      const res = await apiFetchJson<{ ok?: boolean; user?: TeamUserItem; error?: string }>(
-        `/api/db/users/${encodeURIComponent(target.uid)}/approval`,
-        {
-          method: 'PATCH',
-          body: {
-            approvalStatus,
-            role: assignedRole,
-            rejectionReason: rejectionReason?.trim() || undefined,
-          },
-        }
+      const updatedUser = toTeamUser(
+        await reviewAccount(target.uid, approvalStatus, assignedRole, rejectionReason),
+        target.id - 1
       );
-      if (!res.ok || !res.data.ok || !res.data.user) {
-        setError(res.data?.error || 'Unable to update account approval status.');
-        return;
-      }
-      const updatedUser = res.data.user;
       setUsers((prev) => prev.map((u) => (u.uid === target.uid ? { ...u, ...updatedUser } : u)));
       setRejectingUid(null);
       setRejectionReasonDraft('');
@@ -221,7 +211,7 @@ export const AdminTeamRolesCard: React.FC<AdminTeamRolesCardProps> = ({
         onBanner(`Moved ${updatedUser.email} back to pending review`);
       }
     } catch {
-      setError('Unable to reach server to update approval status.');
+      setError('Unable to update approval status. Only Master Admins can review accounts.');
     } finally {
       setUpdatingUid(null);
     }
