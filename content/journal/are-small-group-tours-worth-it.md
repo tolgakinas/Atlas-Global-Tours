@@ -8,7 +8,7 @@ That said, they are not automatically the best choice for everyone. The value of
 
 ## When are small group tours worth it?
 
-Small group tours are worth it when the destination is rich in history, layered in logistics, or more rewarding with local context. Places like Egypt, Morocco, Japan, Jordan, India, or [the Balkans](/tours/immersive-balkans) can absolutely be explored independently, but they often become far more accessible with thoughtful planning and expert guidance. A well-designed small group trip removes the friction without flattening the destination.
+Small group tours are worth it when the destination is rich in history, layered in logistics, or more rewarding with local context. Places like [Egypt](/destinations/egypt), Morocco, Japan, Jordan, India, or [the Balkans](/tours/immersive-balkans) can absolutely be explored independently, but they often become far more accessible with thoughtful planning and expert guidance. A well-designed small group trip removes the friction without flattening the destination.
 
 That matters more than many travelers expect. Booking hotels and transportation is one thing. Understanding how to move efficiently between regions, when to visit major sites, how to avoid dead time, where local etiquette matters, and which experiences are truly worth your time is another. A strong small group itinerary does that work in advance.
 
@@ -34,7 +34,7 @@ You are less likely to feel rushed for the sake of headcount. There is usually m
 
 Many travelers do not want to backpack through uncertainty, but they also do not want every minute dictated. This is where small group travel often earns its keep. The major details are handled, yet there is still room to wander a market, enjoy a free evening, or explore a neighborhood at your own pace.
 
-That balance is especially appealing for couples and solo travelers who want reassurance without feeling boxed in. You get a clear plan, local support, and shared experiences, while still having enough breathing room for personal discovery.
+That balance is especially appealing for couples and [solo travelers](/blog/best-tours-for-solo-travelers) who want reassurance without feeling boxed in. You get a clear plan, local support, and shared experiences, while still having enough breathing room for personal discovery.
 
 ## Are small group tours worth it for solo travelers?
 
@@ -79,3 +79,10 @@ If your ideal trip means full control at the lowest possible price, a small grou
 The best small group tours do not insulate you from a destination. They help you engage with it more thoughtfully. They remove the parts of travel that drain your energy and preserve the parts that stay with you - the conversations, the atmosphere, the stories, the moments that feel personal rather than staged.
 
 And that is usually the clearest test. If a travel style helps you be more present, more informed, and more at ease while you explore, it is not just worth it. It is often the reason the trip becomes unforgettable.
+
+## Keep planning
+
+- [Are Single Supplements Required on Small-Group Tours?](/blog/are-single-supplements-required)
+- [Why Balkans Small Group Journeys Feel Different](/blog/balkans-small-group-journeys)
+- [Balkans Tour Review: Is Small-Group Travel Worth It?](/blog/balkans-tour-review-small-group-travel)
+- Browse all [small-group tours](/tours) with licensed local guides

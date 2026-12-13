@@ -38,7 +38,7 @@ It is easy to reduce Japanese culture to a few labels such as politeness or effi
 
 Harmony, often described through the concept of wa, places value on consideration for the group and avoiding unnecessary disruption. This may appear in quiet train cars, orderly queues, careful packaging, or the indirect way disagreement is sometimes expressed. It does not mean every interaction is formal. Japan can be warm, humorous, informal, and wonderfully playful. It does mean that reading the setting matters.
 
-Omotenashi is another useful term, often translated as wholehearted hospitality. In practice, it may be the server who anticipates a need without fanfare, the [ryokan](/blog/japan-ryokan-etiquette-guide) host who explains a meal course by course, or the shopkeeper who carefully wraps a small purchase. The point is not extravagant service. It is respect expressed through preparation and care.
+Omotenashi is another useful term, often translated as wholehearted hospitality. In practice, it may be the server who anticipates a need without fanfare, the ryokan host who explains a meal course by course, or the shopkeeper who carefully wraps a small purchase. The point is not extravagant service. It is respect expressed through preparation and care.
 
 Seasonality also shapes Japanese life. Cherry blossoms are only the most familiar example. Plum blossoms, summer festivals, autumn maple leaves, and winter hot springs each have their own rhythms. Menus, sweets, flower arrangements, and even textile patterns may change with the season. Travelers who slow down enough to notice these details often find the strongest sense of place.
 
@@ -48,7 +48,7 @@ Japanese cuisine is far broader than sushi, and [regional food](/blog/authentic-
 
 A meal may reveal historical trade routes, local agriculture, religious practices, or the ingenuity of communities working with limited seasonal resources. Ramen alone changes dramatically from one region to another, with differences in broth, noodles, toppings, and local identity.
 
-For travelers, the best approach is curiosity with flexibility. Try a set meal at a small restaurant, sample a regional sweet, and ask a [local guide](/blog/how-to-travel-with-local-guides-well) what people in the area genuinely eat. Dietary needs can be accommodated more successfully with advance planning, especially for vegetarian, vegan, gluten-free, or allergy-sensitive travelers. Dashi, a foundational stock often made with fish, appears in many dishes that may otherwise look plant-based.
+For travelers, the best approach is curiosity with flexibility. Try a set meal at a small restaurant, sample a regional sweet, and ask a [local guide](/blog/how-to-travel-with-local-guides-well) what people in the area genuinely eat. [Dietary needs](/blog/can-dietary-needs-be-accommodated) can be accommodated more successfully with advance planning, especially for vegetarian, vegan, gluten-free, or allergy-sensitive travelers. Dashi, a foundational stock often made with fish, appears in many dishes that may otherwise look plant-based.
 
 ## Everyday Etiquette That Makes Travel Easier
 
@@ -65,3 +65,10 @@ Tokyo, Kyoto, and Osaka deserve their place on a first journey, but Japan’s ch
 The right itinerary depends on your interests and travel style. First-time visitors may prefer a balanced route that combines Tokyo’s energy, Kyoto’s historic depth, and a smaller city or countryside stay. Repeat travelers might spend more time in Kyushu, Hokkaido, Shikoku, or the Setouchi islands. There is no prize for seeing the most places. A journey with enough breathing room for a market visit, a neighborhood walk, or a conversation over tea will often stay with you longer.
 
 For travelers who want that balance of cultural depth and dependable planning, Atlas Global Tours designs small-group experiences around local guidance, meaningful pacing, and the confidence that key details are thoughtfully handled. Come prepared to observe, ask respectful questions, and leave room for the unscripted moments - they are often where Japan becomes most memorable.
+
+## Keep planning
+
+- [Heritage Travel: See History Through Local Eyes](/blog/heritage-travel-local-culture)
+- [Small Group Guided Tours Japan Travelers Want](/blog/small-group-guided-tours-japan)
+- [12 Best Destinations for Cultural Travelers](/blog/best-destinations-for-cultural-travelers)
+- Browse all [small-group tours](/tours) with licensed local guides

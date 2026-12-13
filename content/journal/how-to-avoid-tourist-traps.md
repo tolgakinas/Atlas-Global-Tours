@@ -4,7 +4,7 @@
 
 A restaurant host waves you toward a menu covered in photos. A driver insists the museum is closed but knows a better shop. A “local” performance starts with cultural pride and ends with a hard sell. These moments can leave travelers wondering how to avoid tourist traps without avoiding the very places that made them want to travel in the first place.
 
-The answer is not to skip every famous landmark or distrust every busy street. The Pyramids of Giza, Petra, the medinas of [Morocco](/destinations/morocco), and Tokyo’s historic neighborhoods are popular because they are extraordinary. Thoughtful travel means learning to recognize when an experience is designed for connection and when it is designed primarily to extract money, time, or attention from visitors.
+The answer is not to skip every famous landmark or distrust every busy street. The Pyramids of Giza, [Petra](/tours/immersive-jordan), the medinas of Morocco, and Tokyo’s historic neighborhoods are popular because they are extraordinary. Thoughtful travel means learning to recognize when an experience is designed for connection and when it is designed primarily to extract money, time, or attention from visitors.
 
 ## What Makes a Tourist Trap?
 
@@ -18,7 +18,7 @@ The best protection begins before your suitcase is packed. A little destination 
 
 Start by identifying the experiences that truly matter to you. Perhaps you want to stand before ancient temples, learn regional cooking techniques, visit artisan workshops, or understand a country’s complicated history from someone who lives there. When you have clear priorities, you are less likely to be pulled into every attraction advertised outside your hotel.
 
-Read recent traveler feedback with discernment. Look past star ratings and notice patterns in detailed reviews. Repeated mentions of surprise fees, rushed visits, shopping pressure, poor animal welfare, or guides who steer guests to specific stores are useful warning signs. Reviews can also reveal the opposite: small museums, [neighborhood restaurants](/blog/authentic-food-tours-abroad), local markets, and guides that travelers remember for the right reasons.
+Read recent traveler feedback with discernment. Look past star ratings and notice patterns in detailed [reviews](/blog/how-to-read-tour-reviews). Repeated mentions of surprise fees, rushed visits, shopping pressure, poor animal welfare, or guides who steer guests to specific stores are useful warning signs. Reviews can also reveal the opposite: small museums, [neighborhood restaurants](/blog/authentic-food-tours-abroad), local markets, and guides that travelers remember for the right reasons.
 
 It also helps to learn a few baseline costs before arrival. Know the typical price of a taxi from the airport, a cup of coffee, a simple meal, and admission to major sites. You do not need to negotiate every purchase or chase the lowest possible price. You simply want enough context to recognize an offer that is wildly out of line.
 
@@ -42,7 +42,7 @@ Be cautious of anyone who claims an attraction is closed, sold out, dangerous, o
 
 Food and shopping are among the most enjoyable ways to connect with a culture, but they are also areas where travelers can feel pressured. Trust your senses and use a few practical checks.
 
-For restaurants, walk one or two blocks beyond the most concentrated tourist zone when time and location allow. Look for menus with clear prices, a setting that feels comfortable, and a pace that does not rush you inside. A busy dining room can be a positive signal, but it is not a guarantee. Ask your hotel host or [local guide](/blog/how-local-guides-add-value) where they would take a friend visiting from out of town, then choose based on your interests and [dietary needs](/blog/can-dietary-needs-be-accommodated).
+For restaurants, walk one or two blocks beyond the most concentrated tourist zone when time and location allow. Look for menus with clear prices, a setting that feels comfortable, and a pace that does not rush you inside. A busy dining room can be a positive signal, but it is not a guarantee. Ask your hotel host or local guide where they would take a friend visiting from out of town, then choose based on your interests and [dietary needs](/blog/can-dietary-needs-be-accommodated).
 
 When shopping, remember that a demonstration is not an obligation. You may admire a carpet weaving tradition, watch pottery being made, or sample spices without purchasing anything. If you do want to buy, ask about materials, origin, care, shipping, and final price before agreeing. High-quality handmade work deserves fair compensation, but honest sellers do not need to rely on guilt or urgency.
 
@@ -58,7 +58,7 @@ Respond with respect and clarity. A smile, a brief thank-you, and a direct refus
 
 ## Choose Guides Who Add Cultural Context
 
-A skilled local guide is one of the most reliable ways to travel beyond the obvious. The right guide does more than lead a route. They explain customs that are easy to misread, introduce the human stories behind landmarks, recommend businesses with integrity, and adjust the day when crowds or weather change the plan.
+A skilled [local guide](/blog/how-local-guides-add-value) is one of the most reliable ways to travel beyond the obvious. The right guide does more than lead a route. They explain customs that are easy to misread, introduce the human stories behind landmarks, recommend businesses with integrity, and adjust the day when crowds or weather change the plan.
 
 Ask how guides are selected and whether the itinerary includes forced shopping stops. Look for clear information about group size, transportation, accommodations, inclusions, and available support. [Small groups](/blog/benefits-of-small-group-travel) are especially valuable in destinations where access and conversation matter. They can move with greater flexibility, dine in smaller establishments, and make room for questions that would be impossible on a large coach tour.
 
@@ -69,3 +69,7 @@ This does not mean every independent traveler needs a fully guided trip. If you 
 The most memorable travel experiences are rarely the ones with the loudest signs outside. They may be a quiet conversation over tea, a neighborhood bakery recommended by a local, a small gallery, or the moment a guide helps you see a familiar monument through a new historical lens.
 
 Travel thoughtfully, stay open, and give yourself permission to step away from anything that feels rushed or inauthentic. With the right preparation and trusted local insight, you can experience the landmarks you have dreamed about while making space for the cultural connections that stay with you long after you return home.
+
+## Keep planning
+
+- Browse all [small-group tours](/tours) with licensed local guides

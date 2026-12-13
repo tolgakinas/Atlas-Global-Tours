@@ -10,7 +10,7 @@ For culturally curious travelers, Tunisia offers one of the Mediterranean’s ri
 
 Roman North Africa was not a remote edge of the empire. It was a prosperous, agriculturally powerful region whose cities supplied Rome with grain and olive oil. Local communities adopted, adapted, and shaped Roman urban life, creating a distinct blend of imperial planning, North African traditions, and later Christian heritage.
 
-That context is visible on the ground. At Tunisia’s archaeological parks, you may walk through bath complexes, marketplaces, villas, temples, theaters, churches, and tombs in the same afternoon. The monuments are compelling on their own, but an experienced local guide helps reveal what is easy to miss: the water systems beneath a bathhouse, the social hierarchy embedded in a house plan, or the political message carved into a triumphal arch.
+That context is visible on the ground. At Tunisia’s archaeological parks, you may walk through bath complexes, marketplaces, villas, temples, theaters, churches, and tombs in the same afternoon. The monuments are compelling on their own, but an experienced [local guide](/blog/how-local-guides-add-value) helps reveal what is easy to miss: the water systems beneath a bathhouse, the social hierarchy embedded in a house plan, or the political message carved into a triumphal arch.
 
 ## The Top Tunisia Roman Archaeology Sites
 
@@ -71,3 +71,10 @@ Season matters. Spring and fall offer comfortable temperatures for long walks am
 ## Come for the Monuments, Stay for the Perspective
 
 Tunisia’s Roman ruins are not a substitute for Rome. They tell a different and more revealing story: an empire shaped far beyond its capital, in cities where North African prosperity, local ingenuity, and Mediterranean exchange met. Give these sites the time they deserve, and the most lasting memory may be not one famous monument, but the moment you realize how much of ancient history was happening well beyond Italy’s shores.
+
+## Keep planning
+
+- [How to Visit UNESCO Sites With More Meaning](/blog/how-to-visit-unesco-sites)
+- [10 Top Historical Sites in Jordan Worth the Journey](/blog/top-historical-sites-in-jordan)
+- [10 Best Cultural Trips in Asia for Meaningful Travel](/blog/best-cultural-trips-in-asia)
+- Browse our [small-group tours in Oman](/destinations/oman)

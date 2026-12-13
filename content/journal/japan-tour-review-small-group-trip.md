@@ -20,7 +20,7 @@ A group of 30 moves through Japan differently than a group of 10. Larger tours m
 
 A [smaller group](/blog/benefits-of-small-group-travel) creates more breathing room. It is easier to enter intimate restaurants, linger over a conversation with a local host, and adjust plans when weather or a seasonal event presents an unexpected opportunity. You are not simply following a flag through the busiest sights. You have a better chance to notice the details between them.
 
-For [solo travelers](/blog/can-solo-travelers-join-tours), a small group can also strike a comfortable balance. There is companionship at dinner and support during transit, without the feeling of being absorbed into an anonymous crowd. Couples and friends often appreciate that same balance: shared experiences with the freedom to enjoy a quiet walk, shop for ceramics, or pause for coffee on their own.
+For [solo travelers](/blog/can-solo-travelers-join-tours), a small group can also strike a comfortable balance. There is companionship at dinner and support during transit, without the feeling of being absorbed into an anonymous crowd. [Couples](/blog/guided-cultural-tours-for-couples) and friends often appreciate that same balance: shared experiences with the freedom to enjoy a quiet walk, shop for ceramics, or pause for coffee on their own.
 
 At Atlas Global Tours, groups are capped at 10 travelers for this reason. The intention is not exclusivity for its own sake. It is to preserve access, flexibility, and the personal attention that helps a complex destination feel welcoming.
 
@@ -57,3 +57,10 @@ Finally, consider your own travel style. If you enjoy independent planning and h
 The most persuasive feedback from Japan travelers often centers on moments that were never fully captured in a brochure: a guide translating a conversation with a shop owner, the shared laughter of a small group over an unfamiliar dish, or the quiet confidence of navigating a new city with knowledgeable support nearby.
 
 That is the standard worth seeking. Choose a trip that gives you the iconic places you came to see, then leaves room for the encounters you could not have planned. Japan has a way of rewarding attentiveness, and the right travel experience gives you time to pay attention.
+
+## Keep planning
+
+- [Balkans Tour Review: Is Small-Group Travel Worth It?](/blog/balkans-tour-review-small-group-travel)
+- [Egypt Tour Review for Small-Group Travelers](/blog/egypt-tour-review-small-group-travelers)
+- [Small Group Guided Tours Japan Travelers Want](/blog/small-group-guided-tours-japan)
+- Browse all [small-group tours](/tours) with licensed local guides

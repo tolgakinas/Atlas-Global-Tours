@@ -13,6 +13,7 @@ import {
   Tag,
 } from 'lucide-react';
 import { POSTS_DATA } from '../data/postsData';
+import { fetchJournalPost } from '../utils/journalData';
 import { SafeArticleContent } from '../components/SafeArticleContent';
 import { BlogPostEditorModal } from '../components/BlogPostEditorModal';
 import { useAuth } from '../context/AuthContext';
@@ -70,12 +71,11 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
 
     (async () => {
       try {
-        const res = await fetch(`/api/journal/posts/${encodeURIComponent(slug)}`);
-        if (res.ok) {
-          const data = await res.json();
-          if (!cancelled && data.post) {
-            setPost(data.post as JournalPost);
-            setRelated(Array.isArray(data.related) ? (data.related as JournalPostSummary[]) : []);
+        const data = await fetchJournalPost<{ post?: JournalPost; related?: JournalPostSummary[] }>(slug);
+        if (data?.post) {
+          if (!cancelled) {
+            setPost(data.post);
+            setRelated(Array.isArray(data.related) ? data.related : []);
             setNotFound(false);
           }
         } else if (!cancelled && !localMatch) {

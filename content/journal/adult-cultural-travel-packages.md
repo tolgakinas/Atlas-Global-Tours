@@ -40,7 +40,7 @@ A guide should be more than someone who keeps the group on schedule. The right [
 
 ### A pace that leaves room to absorb the destination
 
-A long list of included sites may look impressive, but it can lead to travel fatigue. A better itinerary balances major highlights with slower moments: an afternoon in a historic town, time for a café stop, a scenic drive with meaningful commentary, or a free evening to revisit a favorite neighborhood.
+A long list of included sites may look impressive, but it can lead to [travel fatigue](/blog/prevent-travel-fatigue). A better itinerary balances major highlights with slower moments: an afternoon in a historic town, time for a café stop, a scenic drive with meaningful commentary, or a free evening to revisit a favorite neighborhood.
 
 This does not mean every day needs to be light. Some destinations reward an early start or a full day of exploration. The key is intentional pacing. After a day at the Valley of the Kings or walking the winding streets of [Fez](/tours/immersive-morocco), travelers need time to process what they have experienced.
 
@@ -71,3 +71,10 @@ The most rewarding travelers arrive with openness and a little preparation. Read
 Once there, resist the urge to evaluate every moment against home. Some meals may be later, streets noisier, service styles different, and schedules more fluid than expected. That is not a failure of the trip. It is part of encountering another way of life. Good planning provides comfort and security; a curious mindset makes the experience transformative.
 
 Choose a journey that gives you confidence in the details, then leave room for the moments that cannot be scheduled: an unexpected conversation, the call to prayer drifting through an evening street, a guide’s personal memory, or a meal you will still be talking about years later.
+
+## Keep planning
+
+- [Authentic Cultural Itineraries That Feel Personal](/blog/authentic-cultural-itineraries)
+- [8 Top UNESCO Tours for Adults Worth Taking](/blog/top-unesco-tours-for-adults)
+- [Top Cultural Journeys for Solo Adults Worth Taking](/blog/top-cultural-journeys-for-solo-adults)
+- Browse our [small-group tours in Egypt](/destinations/egypt)

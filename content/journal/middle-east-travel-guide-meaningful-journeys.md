@@ -2,13 +2,13 @@
 
 > Our Middle East travel guide helps you plan a culturally rich journey with local insight, thoughtful logistics, and real confidence from start to finish.
 
-A sunrise over Petra, the call to prayer moving across an old city, cardamom coffee shared in a family-run café - a Middle East travel guide should prepare you for more than famous sights. This is a region where ancient history is part of daily life, hospitality is often deeply personal, and a well-planned itinerary makes the difference between simply seeing a place and genuinely connecting with it.
+A sunrise over [Petra](/tours/immersive-jordan), the call to prayer moving across an old city, cardamom coffee shared in a family-run café - a Middle East travel guide should prepare you for more than famous sights. This is a region where ancient history is part of daily life, hospitality is often deeply personal, and a well-planned itinerary makes the difference between simply seeing a place and genuinely connecting with it.
 
 The Middle East rewards curiosity, but it also asks travelers to arrive thoughtfully. Countries, customs, climates, entry rules, and travel rhythms vary widely. Planning with care allows you to enjoy the warmth, beauty, and extraordinary cultural depth of the region with greater ease and confidence.
 
 ## A Middle East Travel Guide Starts With the Right Destination
 
-The phrase “Middle East” covers many distinct travel experiences. Jordan may appeal to travelers drawn to archaeological wonders, desert landscapes, and approachable cultural immersion. Egypt offers a powerful encounter with [ancient civilizations](/tours/immersive-egypt), from the pyramids of Giza to the temples along the Nile. Oman is ideal for those who want [dramatic mountains](/destinations/oman), wadis, coastlines, and a quieter pace, while [Türkiye](/destinations/turkiye) brings together Ottoman heritage, Byzantine landmarks, vibrant food culture, and landscapes that shift dramatically from one region to the next.
+The phrase “Middle East” covers many distinct travel experiences. Jordan may appeal to travelers drawn to archaeological wonders, desert landscapes, and approachable cultural immersion. Egypt offers a powerful encounter with [ancient civilizations](/tours/immersive-egypt), from the pyramids of Giza to the temples along the Nile. Oman is ideal for those who want [dramatic mountains](/destinations/oman), wadis, coastlines, and a quieter pace, while Türkiye brings together Ottoman heritage, Byzantine landmarks, vibrant food culture, and landscapes that shift dramatically from one region to the next.
 
 Rather than trying to see several countries in one short trip, choose a destination that matches your travel style. A first journey to the region is often more rewarding when it focuses on one country or a carefully paired route, such as Egypt and Jordan. You will have time to absorb the history, enjoy unhurried meals, and allow for the small encounters that tend to become the strongest memories.
 
@@ -38,7 +38,7 @@ Connectivity is usually straightforward in major destinations. An eSIM or local 
 
 ## Cultural Awareness Makes Every Encounter Better
 
-There is no single rulebook for the entire region, but modest, context-aware clothing is a good starting point. In religious sites and conservative neighborhoods, covering shoulders and knees is generally appropriate, and women may be asked to cover their hair at certain mosques. Carrying a lightweight scarf is useful for everyone - it can provide sun protection, warmth, or respectful coverage when needed.
+There is no single rulebook for the entire region, but modest, context-aware clothing is a good starting point. In religious sites and conservative neighborhoods, covering shoulders and knees is generally appropriate, and women may be asked to cover their hair at certain [mosques](/blog/how-to-respect-mosque-etiquette). Carrying a lightweight scarf is useful for everyone - it can provide sun protection, warmth, or respectful coverage when needed.
 
 Hospitality is central to many cultures across the Middle East. Accepting tea or coffee, learning a few greetings, and showing patience during conversation are small gestures that can lead to warmer exchanges. Ask before photographing people, especially in markets, villages, or places of worship. At major sites, photography rules may differ by room or monument, so follow local guidance.
 
@@ -73,3 +73,10 @@ Travel conditions vary by country and can change. Before committing to a trip, r
 Once on the ground, ordinary habits go a long way: keep valuables secure, use official transportation arrangements, stay hydrated, and remain aware of your surroundings in crowded areas. Most importantly, resist treating the region as a collection of headlines. The Middle East is made up of communities with their own histories, humor, traditions, and hopes. Traveling with respect allows those human realities to come forward.
 
 A well-chosen journey here can stay with you long after you return home. Make space for the landmark that takes your breath away, but also for the quiet moment afterward: a shared meal, a local story, or a cup of tea offered with genuine welcome.
+
+## Keep planning
+
+- [How to Choose a Middle East Guided Tour Guide](/blog/middle-east-guided-tour-guide)
+- [Adult Cultural Travel Packages Worth Taking](/blog/adult-cultural-travel-packages)
+- [Authentic Cultural Itineraries That Feel Personal](/blog/authentic-cultural-itineraries)
+- Browse our [small-group tours in Egypt](/destinations/egypt)

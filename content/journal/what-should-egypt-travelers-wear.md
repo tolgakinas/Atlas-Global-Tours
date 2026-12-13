@@ -10,9 +10,9 @@ Egypt does not require visitors to dress identically to locals, and travelers wi
 
 For most sightseeing days, lightweight, loose-fitting clothing is the best choice. Natural fabrics such as cotton and linen are popular, though moisture-wicking travel fabrics can be especially useful during warmer months. Choose pieces that cover your shoulders and reach at least to the knee. Loose pants, midi or maxi skirts, breathable dresses, and relaxed long-sleeve shirts offer welcome sun protection without feeling overly formal.
 
-For women, a scarf or lightweight wrap is one of the most useful items to pack. It can cover shoulders, provide extra sun protection, add warmth in air-conditioned spaces, or be used when entering a mosque. You do not need to cover your hair in most places as a visitor, but some mosques may ask women to cover their hair before entering. A longer tunic over pants is an easy, comfortable option for busy touring days.
+For women, a scarf or lightweight wrap is one of the most useful items to pack. It can cover shoulders, provide extra sun protection, add warmth in air-conditioned spaces, or be used when entering a [mosque](/blog/how-to-respect-mosque-etiquette). You do not need to cover your hair in most places as a visitor, but some mosques may ask women to cover their hair before entering. A longer tunic over pants is an easy, comfortable option for busy touring days.
 
-For men, short-sleeve shirts, polos, and lightweight button-downs pair well with chinos, travel pants, or tailored shorts in casual resort settings. In Cairo, Luxor, and Aswan, long pants are the more versatile choice for cultural sites, evening meals, and mosque visits. Very short shorts, sleeveless tank tops, and clothing with provocative slogans can draw unwanted attention and may feel out of place beyond the pool or beach.
+For men, short-sleeve shirts, polos, and lightweight button-downs pair well with chinos, travel pants, or tailored shorts in casual resort settings. In Cairo, [Luxor](/tours/immersive-egypt), and Aswan, long pants are the more versatile choice for cultural sites, evening meals, and mosque visits. Very short shorts, sleeveless tank tops, and clothing with provocative slogans can draw unwanted attention and may feel out of place beyond the pool or beach.
 
 At major archaeological sites, there is no strict dress code, but the sun and terrain deserve serious consideration. A breathable shirt with sleeves, light pants or longer shorts, a wide-brimmed hat, and sunglasses can make a substantial difference by midday. Ancient stone reflects heat, and there is often limited shade while exploring sites such as the Pyramids of Giza, the Valley of the Kings, or Abu Simbel.
 
@@ -26,7 +26,7 @@ Outside religious spaces, Egypt’s cities are diverse, modern, and accustomed t
 
 ## Dress for Egypt’s Seasons, Not Just Its Reputation for Heat
 
-Egypt is famous for sunshine, but packing only summer clothes can leave you chilly after sunset, on an early [Nile](/tours/immersive-egypt) cruise morning, or in a heavily air-conditioned museum. Conditions vary by season and region.
+Egypt is famous for sunshine, but packing only summer clothes can leave you chilly after sunset, on an early [Nile cruise](/blog/nile-cruise-tour-review) morning, or in a heavily air-conditioned museum. Conditions vary by season and region.
 
 From roughly May through September, daytime temperatures can be intense, especially in Upper Egypt around Luxor and Aswan. Prioritize light colors, airy fabrics, sun coverage, and a refillable water bottle. A thin overshirt or linen layer is often more useful than another T-shirt because it protects your arms while remaining breathable.
 
@@ -36,7 +36,7 @@ March, April, October, and early November can be especially pleasant for touring
 
 ### Nile Cruises and Red Sea Stays
 
-A [Nile cruise](/blog/nile-cruise-tour-review) offers a more relaxed setting, but it is still wise to bring resort wear that feels refined rather than overly revealing. Sundresses, casual trousers, breathable shirts, and comfortable sandals work well on deck and for relaxed dinners. Pack a light layer for evening breezes along the river.
+A Nile cruise offers a more relaxed setting, but it is still wise to bring resort wear that feels refined rather than overly revealing. Sundresses, casual trousers, breathable shirts, and comfortable sandals work well on deck and for relaxed dinners. Pack a light layer for evening breezes along the river.
 
 At Red Sea resorts in destinations such as Hurghada or Sharm El Sheikh, swimwear is normal at the beach and pool. When leaving the resort or walking through public areas, put on a cover-up, shirt, or dress. This simple shift respects the setting while keeping your day uncomplicated.
 
@@ -70,3 +70,10 @@ You do not need to buy a new wardrobe or wear traditional Egyptian dress unless 
 It also helps to remember that comfort is personal. Some travelers prefer loose linen pants; others feel best in lightweight hiking trousers. Some women favor long dresses, while others choose tunics and sneakers. The right choice is the one that lets you focus on the call to prayer drifting over Cairo, the quiet of a tomb corridor, or a conversation over mint tea instead of worrying about your outfit.
 
 Pack with respect, leave room for flexibility, and let Egypt itself be the most memorable part of what you carry home.
+
+## Keep planning
+
+- [Egypt Tour Review for Small-Group Travelers](/blog/egypt-tour-review-small-group-travelers)
+- [Egypt Tours for Travelers Who Want More Than Photos](/blog/egypt-tours-for-meaningful-travel)
+- [Why Small Group Egypt Tours Work Better](/blog/why-small-group-egypt-tours-work-better)
+- Browse all [small-group tours](/tours) with licensed local guides

@@ -2,7 +2,7 @@
 
 > Learn how to choose UNESCO tour itineraries that balance iconic heritage sites, local connection, unhurried pacing, and reliable small-group care abroad.
 
-A UNESCO label can point you toward some of the world’s most extraordinary places: the rock-cut city of Petra, the medinas of Morocco, [Egypt](/destinations/egypt)’s ancient monuments, or Japan’s sacred temples. But knowing how to choose UNESCO tour itineraries is about more than counting World Heritage Sites. The right journey gives each place enough time, context, and care to feel meaningful rather than rushed.
+A UNESCO label can point you toward some of the world’s most extraordinary places: the rock-cut city of [Petra](/tours/immersive-jordan), the medinas of Morocco, Egypt’s ancient monuments, or Japan’s sacred temples. But knowing how to choose UNESCO tour itineraries is about more than counting World Heritage Sites. The right journey gives each place enough time, context, and care to feel meaningful rather than rushed.
 
 For culturally curious travelers, a strong itinerary balances the landmark you have dreamed of seeing with the human stories around it. It should make room for a local meal, a conversation with a guide who knows the region deeply, and the practical details that let you be present instead of managing logistics.
 
@@ -26,7 +26,7 @@ A map can make destinations appear close together when the reality involves moun
 
 A well-paced itinerary often includes at least two nights in key destinations. This gives you a fuller visit to an important UNESCO site and leaves room for a slower morning, a local market, or an optional experience that matches your interests. It also provides breathing room if weather, crowds, or travel conditions shift.
 
-There is a trade-off. A slower itinerary may cover fewer regions, while a faster one can offer a broad introduction to a country. For a first visit, choose based on your energy and priorities. If standing inside a centuries-old temple or wandering a medina at an unhurried pace matters more than saying you crossed the entire country, depth is likely the better choice.
+There is a trade-off. A slower itinerary may cover fewer regions, while a faster one can offer a broad introduction to a country. For a first visit, choose based on your energy and priorities. If standing inside a centuries-old temple or wandering a [medina](/blog/morocco-medina-guide-confident-travelers) at an unhurried pace matters more than saying you crossed the entire country, depth is likely the better choice.
 
 ### Look for interpretation, not only admission tickets
 
@@ -54,9 +54,9 @@ Small groups are not automatically better for every traveler. They can [cost mor
 
 ## Review What Is Included and What Requires Planning
 
-A polished itinerary should make its inclusions clear. International [airfare](/blog/do-tours-include-airfare) may or may not be part of a tour, but accommodations, in-country transportation, site admissions, guided visits, selected meals, and [airport transfers](/blog/do-tours-provide-airport-transfers) should be easy to understand before you reserve.
+A polished itinerary should make its inclusions clear. International airfare may or may not be part of a tour, but accommodations, in-country transportation, site admissions, guided visits, selected meals, and [airport transfers](/blog/do-tours-provide-airport-transfers) should be easy to understand before you reserve.
 
-Pay special attention to practical expenses at UNESCO sites. Are entrance fees included? Is there a separate camera fee? Are tips expected for drivers or local guides? Does the tour account for visas, internal flights, or timed-entry requirements? Clear answers protect your budget and avoid awkward surprises during the trip.
+Pay special attention to practical expenses at UNESCO sites. Are entrance fees included? Is there a separate camera fee? Are tips expected for drivers or local guides? Does the tour account for [visas](/blog/what-documents-are-needed-international-travel), internal flights, or timed-entry requirements? Clear answers protect your budget and avoid awkward surprises during the trip.
 
 Accommodation location matters, too. Staying near a historic center can offer precious evening time after day visitors leave. In other destinations, a quieter hotel outside the center may provide more comfort and easier vehicle access. Neither choice is universally right, but the tour company should explain the reasoning and make the logistics feel considered.
 
@@ -75,3 +75,10 @@ Cultural depth only feels liberating when the trip is well organized. Before boo
 Read reviews with a specific eye. Do past travelers mention guides by name, thoughtful pacing, responsive assistance, and meaningful local encounters? Those details often reveal more than broad praise. At Atlas Global Tours, the aim is not simply to bring travelers to landmark sites, but to create the conditions for them to experience each destination with curiosity, comfort, and respect.
 
 The itinerary you choose should leave space for the moment that will stay with you: the quiet after a crowd passes through an ancient courtyard, a guide’s story that changes how you see a monument, or a shared meal that makes a faraway place feel personal. Choose the journey that makes room for those moments.
+
+## Keep planning
+
+- [UNESCO Heritage Itineraries That Go Deeper](/blog/unesco-heritage-itineraries)
+- [How to Choose a Middle East Guided Tour Guide](/blog/middle-east-guided-tour-guide)
+- [8 Best Jordan Archaeological Experiences](/blog/best-jordan-archaeological-experiences)
+- Browse all [small-group tours](/tours) with licensed local guides

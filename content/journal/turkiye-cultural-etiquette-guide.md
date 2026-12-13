@@ -38,9 +38,9 @@ Turkish coffee deserves a small note. It is served unfiltered, so do not stir on
 
 Turkiye welcomes visitors with many different personal styles. In Istanbul, Ankara, and beach destinations, you will see everything from contemporary fashion to conservative dress. Still, modest, polished clothing is the most versatile choice for travelers, especially when moving between cities, villages, historic sites, and religious spaces.
 
-For everyday sightseeing, lightweight pants, longer skirts or dresses, comfortable walking shoes, and tops that cover the shoulders will serve you well. In summer, breathable fabrics are useful, but very revealing beachwear belongs at the beach or pool rather than in town. Packing one light scarf is practical for women visiting mosques and useful against sun, breeze, or air-conditioned interiors.
+For everyday sightseeing, lightweight pants, longer skirts or dresses, comfortable walking shoes, and tops that cover the shoulders will serve you well. In summer, breathable fabrics are useful, but very revealing beachwear belongs at the beach or pool rather than in town. Packing one light scarf is practical for women visiting [mosques](/blog/how-to-respect-mosque-etiquette) and useful against sun, breeze, or air-conditioned interiors.
 
-At a mosque, both women and men should wear clothing that covers shoulders and knees. Women are generally asked to cover their hair, and scarves are sometimes available at the entrance. Shoes must be removed before entering carpeted prayer areas. Visit outside prayer times when possible, speak quietly, and avoid walking directly in front of someone who is praying. Some areas may be reserved for worshippers, so follow posted signs and your local guide's direction.
+At a mosque, both women and men should wear clothing that covers shoulders and knees. Women are generally asked to cover their hair, and scarves are sometimes available at the entrance. Shoes must be removed before entering carpeted prayer areas. Visit outside prayer times when possible, speak quietly, and avoid walking directly in front of someone who is praying. Some areas may be reserved for worshippers, so follow posted signs and your [local guide](/blog/how-local-guides-add-value)'s direction.
 
 ## Shopping, Bargaining, and Taking Photos
 
@@ -63,3 +63,10 @@ Likewise, avoid treating Turkiye as a bridge between stereotypes of “East” a
 Cultural confidence does not come from getting every gesture exactly right. It comes from noticing the room, responding with warmth, and accepting guidance when it is offered. On an immersive small-group trip, [local guides](/blog/do-local-guides-speak-english) provide more than historical facts: they help you understand when to remove your shoes, how to read a market interaction, and where a simple greeting can become a real conversation.
 
 Bring your patience to the tea table, your appetite to the shared meal, and your questions to the people who call Turkiye home. Those small acts of respect can turn a beautifully planned itinerary into a journey that feels genuinely connected.
+
+## Keep planning
+
+- [Five Unforgettable Turkiye Cultural Experiences](/blog/five-unforgettable-turkiye-cultural-experiences)
+- [Turkey Cultural Tours for Adults That Go Deeper](/blog/turkey-cultural-tours-for-adults)
+- [12 Best Destinations for Cultural Travelers](/blog/best-destinations-for-cultural-travelers)
+- Browse all [small-group tours](/tours) with licensed local guides

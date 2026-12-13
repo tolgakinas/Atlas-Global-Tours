@@ -4,7 +4,7 @@
 
 [Oman](/destinations/oman) rewards travelers who pay attention. One moment you are standing in a frankincense-scented souq, the next you are watching the light shift across desert dunes, and by evening you are eating by the sea with mountains rising behind the coast. That is exactly why small group Oman tours tend to feel so different from large, fast-moving itineraries. This is a country best experienced with time, context, and room for real connection.
 
-For many American travelers, Oman is appealing for the same reason it can feel hard to plan independently. The landscapes are varied, the culture is deeply rooted, and the best experiences are often spread across cities, wadis, desert camps, mountain villages, and coastal stretches. You can absolutely piece it together on your own, but a thoughtfully designed [small-group journey](/tours/immersive-oman-emirates) removes the friction while keeping the experience personal.
+For many American travelers, Oman is appealing for the same reason it can feel hard to plan independently. The landscapes are varied, the culture is deeply rooted, and the best experiences are often spread across cities, wadis, [desert camps](/blog/jordan-desert-camps-wadi-rum-stay), mountain villages, and coastal stretches. You can absolutely piece it together on your own, but a thoughtfully designed [small-group journey](/tours/immersive-oman-emirates) removes the friction while keeping the experience personal.
 
 ## What makes small group Oman tours different
 
@@ -12,7 +12,7 @@ The biggest difference is not only the group size. It is the way the trip feels 
 
 That matters in Oman because the country is not built for rushed tourism. The appeal is often subtle at first. Muscat is elegant rather than flashy. Nizwa reveals itself through its fort, market traditions, and sense of continuity. The Wahiba Sands are impressive on their own, but what stays with many travelers is the atmosphere at sunset, the stillness, and the conversation that follows dinner at camp. A smaller group gives those moments space.
 
-It also changes the quality of guiding. Good local guides do much more than identify landmarks. They explain customs, help travelers read social cues, and add the kind of historical and cultural framing that turns a visit into understanding. In a small group, those exchanges are easier. You can ask more questions, hear the answers, and actually engage instead of trailing behind a flag.
+It also changes the quality of guiding. Good [local guides](/blog/how-local-guides-add-value) do much more than identify landmarks. They explain customs, help travelers read social cues, and add the kind of historical and cultural framing that turns a visit into understanding. In a small group, those exchanges are easier. You can ask more questions, hear the answers, and actually engage instead of trailing behind a flag.
 
 ## Why Oman especially suits the small-group format
 
@@ -73,3 +73,10 @@ Those are not accidental memories. They come from a style of travel that leaves 
 If Oman is on your list, it is worth choosing a trip format that matches the destination. Smaller groups tend to create better access, more meaningful exchanges, and a steadier, more comfortable pace. And in a country defined by nuance, hospitality, and dramatic shifts in landscape, that makes all the difference.
 
 The best Oman journeys do not rush you past the country’s character. They give you enough structure to feel confident, and enough space to actually feel where you are.
+
+## Keep planning
+
+- [Why Small Group Armenia Tours Work Better](/blog/why-small-group-armenia-tours-work-better)
+- [Why Small Group Egypt Tours Work Better](/blog/why-small-group-egypt-tours-work-better)
+- [Why Small Group India Tours Work Better](/blog/why-small-group-india-tours-work-better)
+- Browse all [small-group tours](/tours) with licensed local guides

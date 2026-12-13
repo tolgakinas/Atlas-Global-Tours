@@ -2,7 +2,7 @@
 
 > Wondering what documents are needed for international travel? Use this practical checklist for passports, visas, entry forms, and peace of mind abroad too.
 
-A missed visa requirement can turn an eagerly anticipated journey into a stressful airport conversation. Before you picture sunset over the Nile, a market morning in [Marrakech](/tours/immersive-morocco), or tea shared with a local family in Nepal, ask the practical question: **what documents are needed** for your specific international trip? The answer depends on your citizenship, destination, flight route, and the dates you travel.
+A missed visa requirement can turn an eagerly anticipated journey into a stressful airport conversation. Before you picture sunset over the [Nile](/tours/immersive-egypt), a market morning in Marrakech, or tea shared with a local family in Nepal, ask the practical question: **what documents are needed** for your specific international trip? The answer depends on your citizenship, destination, flight route, and the dates you travel.
 
 For U.S. travelers joining a thoughtfully planned small-group journey, document preparation is one of the simplest ways to protect your peace of mind. Your tour may be carefully organized, but airlines and border authorities make the final call on entry. Start early, check requirements again close to departure, and keep the essentials easy to reach.
 
@@ -18,7 +18,7 @@ Your passport should be valid for the full trip, but many countries ask for more
 
 Check the expiration date well before booking nonrefundable flights. Passport renewals can take time, and expedited processing may still leave little margin before departure. If your passport is damaged, water-stained, torn, or missing pages, replace it before traveling. Border officials and airlines may reject a passport that is technically unexpired but clearly damaged.
 
-A U.S. passport card is not a substitute for a passport book on international flights. It can be useful for certain land and sea crossings involving Canada, Mexico, Bermuda, and Caribbean countries, but a passport book is the reliable choice for overseas guided tours.
+A U.S. passport card is not a substitute for a passport book on [international flights](/blog/do-tours-include-airfare). It can be useful for certain land and sea crossings involving Canada, Mexico, Bermuda, and Caribbean countries, but a passport book is the reliable choice for overseas guided tours.
 
 ### A visa, e-visa, or electronic travel authorization
 
@@ -41,8 +41,8 @@ A passport and visa get the most attention, but immigration officers may ask for
 - Your round-trip or onward flight itinerary
 - Your first-night hotel details and a general [tour itinerary](/blog/cultural-tour-planning-guide)
 - Proof that you can support yourself during the visit, if required
-- [Travel insurance](/blog/how-to-choose-travel-insurance) details, especially where coverage is mandatory or strongly advised
-- Printed or digital visa approvals, arrival-form confirmations, and [vaccination](/blog/travel-vaccine-requirements-international-trips) records when applicable
+- Travel insurance details, especially where coverage is mandatory or strongly advised
+- Printed or digital visa approvals, arrival-form confirmations, and vaccination records when applicable
 
 You may never be asked to show these documents. Having them organized is still worthwhile. It communicates that your trip is legitimate and well planned, and it prevents a weak phone signal from becoming an unnecessary complication at the border.
 
@@ -50,9 +50,9 @@ For travelers with a tour operator, your confirmation materials can be especiall
 
 ### Health and vaccination documentation
 
-Most leisure travelers will not need to present routine vaccination records at the border. However, some countries require proof of yellow fever vaccination when arriving from, or sometimes transiting for an extended period through, a country with a risk of yellow fever transmission. Requirements can be based on your routing, not simply your final destination.
+Most leisure travelers will not need to present routine [vaccination](/blog/travel-vaccine-requirements-international-trips) records at the border. However, some countries require proof of yellow fever vaccination when arriving from, or sometimes transiting for an extended period through, a country with a risk of yellow fever transmission. Requirements can be based on your routing, not simply your final destination.
 
-Health policies can change quickly. If a destination requires a certificate, carry the original when required and keep a secure digital backup. Speak with a qualified travel health professional well before departure, particularly if you have medical needs or are visiting remote areas. Travel insurance documentation is also wise to carry, even where it is not mandatory.
+Health policies can change quickly. If a destination requires a certificate, carry the original when required and keep a secure digital backup. Speak with a qualified travel health professional well before departure, particularly if you have medical needs or are visiting remote areas. [Travel insurance](/blog/how-to-choose-travel-insurance) documentation is also wise to carry, even where it is not mandatory.
 
 ### Documents for children and travelers with special circumstances
 
@@ -77,3 +77,8 @@ Document rules are not a one-time task. Check them when you first consider a tri
 Pay close attention to your first international flight. Airlines check documents before boarding because they can be fined for carrying passengers who are not eligible to enter. If your documents are incomplete, the issue may arise at your home airport, not at your destination.
 
 A well-prepared document folder is not the glamorous part of travel, but it creates room for everything that is: lingering at an ancient temple, trying a dish you have never tasted, and listening as a local guide brings a place to life. Handle the paperwork early, then travel with the confidence to be fully present when the journey begins.
+
+## Keep planning
+
+- [When to Book International Guided Tours for the Best Trip](/blog/when-to-book-international-guided-tours)
+- Browse all [small-group tours](/tours) with licensed local guides

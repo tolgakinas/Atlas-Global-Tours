@@ -2,9 +2,9 @@
 
 > Learn how to prepare for Morocco with practical advice on entry rules, money, packing, customs, food, and traveling confidently with local insight today.
 
-[Morocco](/destinations/morocco) rewards travelers who arrive ready to participate, not simply observe. A morning may begin with fresh orange juice in a [Marrakech](/tours/immersive-morocco) riad, continue through a maze of artisan workshops, and end over a long, generous dinner with new friends. Knowing how to prepare for Morocco means making room for those moments while handling the practical details that create real peace of mind.
+Morocco rewards travelers who arrive ready to participate, not simply observe. A morning may begin with fresh orange juice in a [Marrakech](/tours/immersive-morocco) riad, continue through a maze of artisan workshops, and end over a long, generous dinner with new friends. Knowing how to prepare for Morocco means making room for those moments while handling the practical details that create real peace of mind.
 
-For many American travelers, Morocco feels wonderfully different without being difficult. Its cities are energetic, its landscapes change quickly from coast to mountains to desert, and its hospitality is deeply felt. A little advance planning helps you move through that richness with confidence, curiosity, and respect.
+For many American travelers, [Morocco](/destinations/morocco) feels wonderfully different without being difficult. Its cities are energetic, its landscapes change quickly from coast to mountains to desert, and its hospitality is deeply felt. A little advance planning helps you move through that richness with confidence, curiosity, and respect.
 
 ## Start Your Morocco Travel Preparation Early
 
@@ -59,7 +59,7 @@ Alcohol is available in some hotels, restaurants, and licensed venues, but Moroc
 
 Food is one of Morocco's great invitations. Tagines, couscous, grilled meats, fresh salads, preserved lemons, dates, mint tea, and regional breads are part of daily life, not a performance for visitors. Say yes to a cooking demonstration, a market visit, or a [meal in a family-run setting](/blog/authentic-food-tours-abroad) when possible. These experiences reveal the care behind flavors that can seem simple at first bite.
 
-Use the same judgment you would anywhere abroad. Choose busy food stalls with visible turnover, wash or sanitize hands before eating, and drink bottled or reliably filtered water. If you have allergies or dietary restrictions, communicate them clearly before you travel and again at meals. Vegetarian options are often available, but they may be prepared with meat broth, so specific questions are useful.
+Use the same judgment you would anywhere abroad. Choose busy food stalls with visible turnover, wash or sanitize hands before eating, and drink bottled or reliably filtered water. If you have allergies or [dietary restrictions](/blog/can-dietary-needs-be-accommodated), communicate them clearly before you travel and again at meals. Vegetarian options are often available, but they may be prepared with meat broth, so specific questions are useful.
 
 Mint tea is a sign of welcome. If it is offered, accepting a small glass can be a lovely gesture when appropriate. It is also usually quite sweet, so travelers managing sugar intake may want to ask for less sugar when possible.
 
@@ -74,3 +74,10 @@ If you are prone to motion sickness, bring the medication that works for you. St
 ## Give Yourself Permission to Slow Down
 
 The most memorable moments in Morocco are not always the famous ones. They may be a conversation with a local guide, a quiet cup of tea after a busy market, or the unexpected generosity of someone helping you find your way. Prepare carefully, then leave room for Morocco to surprise you.
+
+## Keep planning
+
+- [Morocco Medina Guide for Confident Travelers](/blog/morocco-medina-guide-confident-travelers)
+- [Morocco Riad Review: Is a Medina Stay Right?](/blog/morocco-riad-review)
+- [What Morocco Tour Reviews Should Tell You](/blog/morocco-tour-reviews)
+- Browse all [small-group tours](/tours) with licensed local guides

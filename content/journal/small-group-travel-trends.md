@@ -4,7 +4,7 @@
 
 Big coach tour used to signal convenience. Now, for many American travelers, it signals compromise. The strongest small group travel trends reflect a clear shift away from crowded, one size fits all itineraries and toward experiences that feel more personal, more culturally grounded, and far better paced.
 
-That shift is not just about group size. It is about what smaller groups make possible: meaningful conversations with local guides, time in neighborhoods beyond the standard photo stops, easier logistics, and more room for individual interests. For travelers who want structure without feeling processed, that difference matters.
+That shift is not just about group size. It is about what smaller groups make possible: meaningful conversations with [local guides](/blog/how-local-guides-add-value), time in neighborhoods beyond the standard photo stops, easier logistics, and more room for individual interests. For travelers who want structure without feeling processed, that difference matters.
 
 ## Why small group travel trends are Rising
 
@@ -54,13 +54,13 @@ Another notable shift is that travelers are redefining what comfort means. It is
 
 In small-group travel, comfort and authenticity no longer sit on opposite sides of the table. Many travelers want a boutique riad in Morocco, a heritage stay in India, or a character-filled property in the [Balkans](/tours/immersive-balkans) - provided it is clean, thoughtfully chosen, and operationally reliable. They are willing to skip sterile sameness if the trade-off is stronger sense of place.
 
-That said, expectations should match the destination. Comfort can look different [in Oman](/blog/why-small-group-oman-tours-work-better) than it does in Japan, and different again in [Nepal](/blog/why-small-group-nepal-tours-work-so-well) or rural Armenia. Good tour design sets those expectations clearly and builds reassurance through preparation, not overselling.
+That said, expectations should match the destination. Comfort can look different [in Oman](/blog/why-small-group-oman-tours-work-better) than it does in Japan, and different again in Nepal or rural Armenia. Good tour design sets those expectations clearly and builds reassurance through preparation, not overselling.
 
 ### Solo travelers are driving demand
 
 A growing share of small-group travelers are booking alone. Some are experienced travelers who simply prefer company on the road. Others want to visit destinations that feel more manageable with expert support. In both cases, small-group touring offers a strong solution.
 
-For solo travelers, the appeal is clear: built in community, professional structure, and fewer of the frictions that can come with planning everything independently. A well-matched group can make meals, transfers, and shared experiences feel easier and more enjoyable without creating the social fatigue that larger tours sometimes bring.
+For [solo travelers](/blog/best-tours-for-solo-travelers), the appeal is clear: built in community, professional structure, and fewer of the frictions that can come with planning everything independently. A well-matched group can make meals, transfers, and shared experiences feel easier and more enjoyable without creating the social fatigue that larger tours sometimes bring.
 
 This does not mean every solo traveler wants constant togetherness. Many value privacy and downtime just as much as connection. The best small group experiences make room for both.
 
@@ -81,3 +81,10 @@ That makes the details more important than the label. Group size cap, guide qual
 For a company like Atlas Global Tours, this is exactly where small-group travel earns its value in the ability to combine high touch planning, meaningful local access, and the comfort of knowing the major details are handled well. Smaller group meand more comfort. World travel style goes that way. 
 
 The broader trend is not complicated. People still want to see extraordinary places. They just want to experience them in a way that feels more personal, more informed, and more worth the journey. If you are choosing your next trip, that is a useful standard to keep.
+
+## Keep planning
+
+- [Are Single Supplements Required on Small-Group Tours?](/blog/are-single-supplements-required)
+- [Are Small Group Tours Worth It?](/blog/are-small-group-tours-worth-it)
+- [Why Balkans Small Group Journeys Feel Different](/blog/balkans-small-group-journeys)
+- Browse our [small-group tours in Oman](/destinations/oman)

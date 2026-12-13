@@ -2,7 +2,7 @@
 
 > Sustainable tourism makes travel more meaningful: support local communities, respect culture, and choose small-group journeys with care on every trip.
 
-A journey can leave behind more than photographs. It can sustain a family-run riad in Morocco, help preserve traditional crafts in [India](/blog/why-small-group-india-tours-work-better), create dependable work for local guides in Jordan, or place added strain on a fragile historic neighborhood. Sustainable tourism is about recognizing that every choice has an effect, then traveling in a way that makes the effect more positive.
+A journey can leave behind more than photographs. It can sustain a family-run [riad](/blog/guide-to-moroccan-riads) in Morocco, help preserve traditional crafts in India, create dependable work for local guides in Jordan, or place added strain on a fragile historic neighborhood. Sustainable tourism is about recognizing that every choice has an effect, then traveling in a way that makes the effect more positive.
 
 For culturally curious travelers, this is not a call to sacrifice comfort or skip the places you have dreamed of seeing. It is an invitation to travel with greater intention. The best journeys still include extraordinary monuments, memorable meals, thoughtful accommodations, and the reassurance of a well-organized itinerary. They simply make room for the people, places, and traditions that give a destination its character.
 
@@ -48,7 +48,7 @@ Wildlife encounters require extra care. Never feed animals for a photograph, tou
 
 A traveler’s attitude has as much impact as any reusable bottle. Curiosity is welcome; entitlement is not. The most respectful visitors arrive ready to learn rather than expecting every destination to operate exactly like home.
 
-Before departure, read about local customs, major religious practices, and appropriate clothing. Learn a few greetings in the local language. Ask before photographing people, especially children, worshippers, market vendors, or artisans at work. If a guide asks the group not to take photos in a mosque, temple, home, or museum gallery, honor that request without debate.
+Before departure, read about local customs, major religious practices, and appropriate clothing. Learn a few greetings in the local language. Ask before photographing people, especially children, worshippers, market vendors, or artisans at work. If a guide asks the group not to take photos in a [mosque](/blog/how-to-respect-mosque-etiquette), temple, home, or museum gallery, honor that request without debate.
 
 It also helps to leave space for moments that are not designed around the visitor. Listen to a guide describe a family tradition. Notice how daily life unfolds in a neighborhood. Sit over tea rather than rushing toward the next attraction. These are often the moments travelers remember long after the grand landmarks.
 
@@ -65,3 +65,10 @@ At Atlas Global Tours, intimate group sizes and knowledgeable local guides are c
 ## Make Your Next Journey Matter
 
 Sustainable travel does not require a flawless itinerary or a dramatic change in how you explore. Start by choosing experiences with care, respecting the people who call a destination home, and allowing enough time to connect rather than simply pass through. When travelers bring curiosity, humility, and consideration, they help keep the world’s most remarkable places welcoming for those who live there and those who hope to visit next.
+
+## Keep planning
+
+- [How Local Guides Add Value to Every Journey](/blog/how-local-guides-add-value)
+- [Responsible Travel Choices That Deepen Every Journey](/blog/responsible-travel-choices)
+- [Sustainable Tourism Future Trends to Watch](/blog/sustainable-tourism-future-trends)
+- Browse all [small-group tours](/tours) with licensed local guides

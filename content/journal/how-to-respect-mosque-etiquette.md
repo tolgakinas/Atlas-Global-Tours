@@ -4,7 +4,7 @@
 
 A mosque is not simply a landmark to admire between stops. It is an active place of worship, community, learning, and quiet reflection. Knowing **how to respect mosque etiquette** helps you enter with genuine curiosity while honoring the people who pray there. It also turns a visit into something more meaningful than a photo opportunity: a chance to understand the living traditions that shape daily life across much of the world.
 
-For travelers visiting destinations such as Morocco, Egypt, Jordan, Oman, Turkiye, Tunisia, [India](/blog/why-small-group-india-tours-work-better), or the Balkans, mosques may be among the most memorable places on an itinerary. Their architecture can be extraordinary, but the most respectful approach begins before you step through the door.
+For travelers visiting destinations such as Morocco, Egypt, Jordan, Oman, Turkiye, Tunisia, India, or the [Balkans](/tours/immersive-balkans), mosques may be among the most memorable places on an itinerary. Their architecture can be extraordinary, but the most respectful approach begins before you step through the door.
 
 ## How to Respect Mosque Etiquette Before You Enter
 
@@ -48,7 +48,7 @@ A warm greeting can go a long way. In many Muslim-majority destinations, you may
 
 Be mindful of personal space and physical contact. In some communities, men and women who do not know each other may not shake hands. Let the other person initiate. If they do not offer a hand, a smile, nod, or hand over your heart is a courteous alternative.
 
-Questions about Islam, prayer, or local customs can lead to meaningful conversations when asked with humility. Phrase questions openly rather than assuming one person speaks for all Muslims. Practices differ across countries, communities, generations, and individual families. What you experience in a historic mosque in [Istanbul](/tours/istanbul-short-break-tour) may not mirror a neighborhood mosque in [Muscat](/tours/immersive-oman-emirates), Cairo, or Sarajevo.
+Questions about Islam, prayer, or local customs can lead to meaningful conversations when asked with humility. Phrase questions openly rather than assuming one person speaks for all Muslims. Practices differ across countries, communities, generations, and individual families. What you experience in a historic mosque in [Istanbul](/tours/istanbul-short-break-tour) may not mirror a neighborhood mosque in Muscat, Cairo, or Sarajevo.
 
 ## What to Do If You Make a Mistake
 
@@ -65,3 +65,10 @@ If you are visiting during Ramadan, be sensitive to those fasting. In some place
 For travelers who prefer cultural depth with clear guidance, a [thoughtfully planned small-group experience](/blog/are-small-group-tours-worth-it) can remove uncertainty without removing discovery. The right [local guide](/blog/cultural-immersion-travel-experiences-that-matter) does more than point out architectural details. They help you understand when to enter, where to stand, when to be quiet, and why those choices matter.
 
 A mosque visit is an opportunity to slow down and be present. Arrive with modesty, follow the lead of the community, and let reverence shape your experience. You may leave with beautiful photographs, but the more lasting souvenir is the understanding that sacred places ask us to travel with care.
+
+## Keep planning
+
+- [How to Plan Japan Rail Travel with Confidence](/blog/how-to-plan-japan-rail-travel)
+- [How to Prepare for Guided Travel With Confidence](/blog/how-to-prepare-for-guided-travel)
+- [How to Prepare for Morocco With Confidence](/blog/how-to-prepare-for-morocco)
+- Browse all [small-group tours](/tours) with licensed local guides

@@ -2,7 +2,7 @@
 
 > Learn how to handle jet lag with practical sleep, light, hydration, and meal-timing strategies for a more energized first day abroad, wherever you travel.
 
-A sunrise over the temples of Luxor, a first bowl of ramen in Tokyo, or a quiet walk through a [Marrakech](/tours/immersive-morocco) medina can be unforgettable. But when your body still thinks it is 3 a.m., even the most anticipated arrival can feel blurred. Knowing **how to handle jet lag** helps you meet your destination with more energy, curiosity, and patience - especially when your journey is designed around meaningful experiences from the start.
+A sunrise over the temples of [Luxor](/tours/immersive-egypt), a first bowl of ramen in Tokyo, or a quiet walk through a Marrakech medina can be unforgettable. But when your body still thinks it is 3 a.m., even the most anticipated arrival can feel blurred. Knowing **how to handle jet lag** helps you meet your destination with more energy, curiosity, and patience - especially when your journey is designed around meaningful experiences from the start.
 
 Jet lag is more than ordinary [travel fatigue](/blog/prevent-travel-fatigue). It happens when rapid travel across time zones disrupts your circadian rhythm, the internal clock that guides sleep, alertness, appetite, digestion, and mood. You cannot eliminate that adjustment entirely, but thoughtful choices before, during, and after your flight can make the transition far easier.
 
@@ -63,3 +63,10 @@ The same caution applies to prescription sleep medications and over-the-counter 
 A thoughtfully paced itinerary is not wasted time. It is part of traveling well. [Small-group journeys](/blog/benefits-of-small-group-travel) can be especially comforting here: there is room for personal attention, a clearer plan on the ground, and the reassurance that you do not have to solve every detail while your body is still catching up.
 
 Give yourself permission to arrive gradually. Drink water, step into the daylight, follow the local clock, and leave room to notice where you are. By the time your internal rhythm catches up, you will not simply have recovered from the flight - you will already be present for the moments that make travel matter.
+
+## Keep planning
+
+- [A 10-Day Japan Cultural Itinerary Example](/blog/japan-cultural-itinerary-example)
+- [A 10-Day Tunisia Itinerary Example for Curious Travelers](/blog/tunisia-itinerary-example-10-days)
+- [What Do Tour Guides Handle on a Trip?](/blog/what-do-tour-guides-handle)
+- Browse all [small-group tours](/tours) with licensed local guides

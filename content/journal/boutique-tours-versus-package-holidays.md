@@ -16,7 +16,7 @@ Small groups also give tour leaders greater room to respond to real travel condi
 
 ## What a Traditional Package Holiday Usually Offers
 
-Package holidays typically bundle key components such as accommodations, transportation, sightseeing, and sometimes meals into one price. They can be an appealing choice for travelers who value simplicity, predictable costs, and a straightforward way to visit several major attractions.
+[Package holidays](/blog/custom-travel-versus-packaged-tours) typically bundle key components such as accommodations, transportation, sightseeing, and sometimes meals into one price. They can be an appealing choice for travelers who value simplicity, predictable costs, and a straightforward way to visit several major attractions.
 
 The term covers a wide range of products. Some package holidays are carefully run and culturally rewarding. Others are built for scale, with larger coaches, fixed schedules, standardized hotels, and itineraries designed to move many guests efficiently from one highlight to the next.
 
@@ -28,7 +28,7 @@ The clearest distinction is not whether a trip is guided. Both can include knowl
 
 ### Group size changes the experience
 
-On a large coach tour, timing is governed by the needs of dozens of people. Every restroom break, hotel check-in, restaurant seating, and site entry takes longer. You may spend meaningful portions of the day waiting for the group to gather.
+On a [large coach tour](/blog/boutique-tours-versus-coach-tours), timing is governed by the needs of dozens of people. Every restroom break, hotel check-in, restaurant seating, and site entry takes longer. You may spend meaningful portions of the day waiting for the group to gather.
 
 With a small group, logistics tend to feel lighter. It is easier to enter locally owned restaurants, travel in smaller vehicles, ask questions as they arise, and form a genuine rapport with fellow travelers. [Solo travelers](/blog/can-solo-travelers-join-tours) often find this especially valuable: there is built-in companionship without the anonymity of a crowd.
 
@@ -54,7 +54,7 @@ The better question is what the price actually includes and what kind of vacatio
 
 A package holiday can work well for travelers focused on seeing many headline attractions at a lower cost, especially when a destination feels unfamiliar and they want a simple, structured overview. It can also be a sensible choice for multigenerational groups whose members prefer a fixed schedule and familiar hotel brands.
 
-Boutique tours are often a better fit for culturally curious travelers who want more than a checklist. Couples, friends, [solo travelers](/blog/best-tours-for-solo-travelers), and experienced vacationers may appreciate being part of a small, congenial group while still having knowledgeable support close at hand. This style is particularly rewarding in destinations where history, food, faith, craft, and daily life are inseparable from the places on an itinerary - from the medinas of [Morocco](/destinations/morocco) and temples of Japan to the ancient landscapes of [Jordan](/destinations/jordan) and Egypt.
+Boutique tours are often a better fit for culturally curious travelers who want more than a checklist. Couples, friends, solo travelers, and experienced vacationers may appreciate being part of a small, congenial group while still having knowledgeable support close at hand. This style is particularly rewarding in destinations where history, food, faith, craft, and daily life are inseparable from the places on an itinerary - from the medinas of Morocco and temples of Japan to the ancient landscapes of Jordan and [Egypt](/destinations/egypt).
 
 Atlas Global Tours designs journeys for travelers who want that balance. Groups are capped at 10, with carefully chosen [local guides](/blog/are-cultural-tours-worth-it) and itineraries that pair defining landmarks with the human stories around them. The goal is not to make every moment busy. It is to make the moments matter.
 
@@ -69,3 +69,10 @@ Read the daily schedule with an honest eye. Does it allow time to absorb a place
 ## Choose the Kind of Travel You Want to Feel
 
 The right trip is not always the one with the most inclusions or the lowest price. It is the one that matches your pace, curiosity, and comfort level. If you want trusted planning while still having space for local flavor, conversation, and discovery, choose a journey designed for connection - then give yourself permission to experience the destination at more than postcard distance.
+
+## Keep planning
+
+- [Japan Tours Versus Independent Travel Compared](/blog/japan-tours-versus-independent-travel)
+- [Cultural Tours vs Resort Vacations Compared](/blog/cultural-tours-vs-resort-vacations)
+- [Guided Travel Versus Independent Planning](/blog/guided-travel-versus-independent-planning)
+- Browse all [small-group tours](/tours) with licensed local guides

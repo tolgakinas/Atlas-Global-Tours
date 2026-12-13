@@ -22,7 +22,7 @@ Group size changes the entire feel of a journey. In a group of 40 or 50, the day
 
 Flexibility is valuable, but it should be understood realistically. No thoughtful operator can promise to eliminate every stair in a centuries-old city or change a major itinerary at a moment’s notice. What a smaller group can offer is attentiveness: a guide who notices when the group needs a pause, a team that communicates clearly, and an itinerary built with reasonable transitions instead of unnecessary rushing.
 
-For many travelers, the social side matters as much as the practical side. A small group can be particularly appealing to solo travelers, couples, and friends who want companionship without sacrificing independence. Shared meals, a guide’s stories, and the excitement of arriving somewhere unfamiliar often create connections that outlast the trip itself.
+For many travelers, the social side matters as much as the practical side. A small group can be particularly appealing to [solo travelers](/blog/best-tours-for-solo-travelers), couples, and friends who want companionship without sacrificing independence. Shared meals, a guide’s stories, and the excitement of arriving somewhere unfamiliar often create connections that outlast the trip itself.
 
 ## Pace Matters More Than a Number on a Calendar
 
@@ -59,3 +59,10 @@ Finally, allow a little margin around the trip. Arriving a day early can reduce 
 Atlas Global Tours designs small-group journeys for travelers who want more than a photo stop: meaningful encounters, knowledgeable local guidance, and the reassurance of careful coordination. The goal is not to rush through a destination. It is to experience it with curiosity, comfort, and enough time to let it stay with you.
 
 The right trip should leave you with stories worth retelling, not a need to recover from the schedule. Choose an itinerary that respects your pace, ask candid questions, and leave room for the unexpected local moment that becomes the one you remember most.
+
+## Keep planning
+
+- [Why Nepal Guided Tours for Solo Travelers Work](/blog/nepal-guided-tours-solo-travelers)
+- [Small Group Guided Tours Japan Travelers Want](/blog/small-group-guided-tours-japan)
+- [Are Guided Tours Safe Abroad? What to Know](/blog/are-guided-tours-safe-abroad)
+- Browse all [small-group tours](/tours) with licensed local guides

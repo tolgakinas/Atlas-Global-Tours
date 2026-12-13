@@ -24,7 +24,7 @@ A group capped at 10 travelers creates a noticeably different dynamic. Boarding 
 
 Small groups also leave room for the unexpected. Perhaps the group lingers over a sunset on the Nile, takes a little longer at a site that has captured everyone’s interest, or receives a recommendation for a dish at dinner that would never appear on a standard tourist menu. Flexibility still has practical limits in a destination with timed visits and complex logistics, but a smaller group makes thoughtful adjustments more realistic.
 
-For solo travelers, this format can be especially reassuring. You have companions for shared experiences and meals, without feeling absorbed into a crowd. Couples and friends often appreciate the same balance: a social atmosphere when they want it, with enough personal space to make the journey their own.
+For [solo travelers](/blog/best-tours-for-solo-travelers), this format can be especially reassuring. You have companions for shared experiences and meals, without feeling absorbed into a crowd. Couples and friends often appreciate the same balance: a social atmosphere when they want it, with enough personal space to make the journey their own.
 
 ## Local Guides Bring Ancient Egypt Into Focus
 
@@ -61,3 +61,10 @@ A guided small-group tour is a strong fit if you want cultural depth without car
 Atlas Global Tours builds its [Egypt journeys](/tours/immersive-egypt) around that balance: landmark experiences, local insight, intimate groups, and carefully managed details. The goal is not to race through Egypt with a camera in hand. It is to come home with a stronger sense of the country’s history, hospitality, and living culture.
 
 Before choosing any Egypt journey, read the itinerary slowly. Notice the group cap, the pace between cities, the quality of local guiding, and whether there is space for the moments you cannot schedule. Egypt will give you more than enough to see. The right tour gives you the time and support to feel it.
+
+## Keep planning
+
+- [Why Small Group Egypt Tours Work Better](/blog/why-small-group-egypt-tours-work-better)
+- [Egypt Tours for Travelers Who Want More Than Photos](/blog/egypt-tours-for-meaningful-travel)
+- [What Should Egypt Travelers Wear? Smart Packing](/blog/what-should-egypt-travelers-wear)
+- Browse all [small-group tours](/tours) with licensed local guides

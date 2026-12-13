@@ -58,10 +58,17 @@ The key is comparison. Before deciding one tour is more expensive, check what th
 
 ## When a Small Tour Is Worth the Added Cost
 
-A small-group tour tends to be worth more when your travel goals center on connection rather than simply seeing as much as possible. It is a strong fit for couples who want a shared experience without feeling anonymous, solo travelers who want community and support, and friends who want the ease of a planned trip without being swept along with a crowd.
+A small-group tour tends to be worth more when your travel goals center on connection rather than simply seeing as much as possible. It is a strong fit for [couples](/blog/guided-cultural-tours-for-couples) who want a shared experience without feeling anonymous, solo travelers who want community and support, and friends who want the ease of a planned trip without being swept along with a crowd.
 
 It can also be especially valuable in destinations where independent logistics require more effort. Navigating multiple cities, cultural norms, language differences, transportation systems, and historic sites is rewarding, but it can consume a great deal of vacation time. A carefully arranged small tour lets you focus on learning, tasting, listening, and noticing.
 
 If your top priority is the lowest possible daily rate, a larger group tour may make more sense. If your priority is a journey that feels considered from arrival to farewell, the small-group premium is often an investment in the quality of every day.
 
 The best travel memories rarely come from moving through a destination as efficiently as possible. They come from having enough space to ask one more question, share one more local meal, and let a remarkable place stay with you a little longer.
+
+## Keep planning
+
+- [Are Single Supplements Required on Small-Group Tours?](/blog/are-single-supplements-required)
+- [Are Small Group Tours Worth It?](/blog/are-small-group-tours-worth-it)
+- [Why Balkans Small Group Journeys Feel Different](/blog/balkans-small-group-journeys)
+- Browse all [small-group tours](/tours) with licensed local guides

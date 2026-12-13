@@ -56,10 +56,17 @@ Compliments are appreciated, particularly when they are specific. Tell your host
 
 ## What Changes From Place to Place
 
-The most confident travelers make room for variation. In Morocco, a communal tagine and mint tea may shape the meal. In [Jordan](/destinations/jordan), mansaf may be eaten with the right hand in a celebratory setting. In [Egypt](/destinations/egypt), you may encounter bustling family-style spreads and generous offers of tea. In Oman and other Gulf destinations, dates and coffee can be an important expression of welcome.
+The most confident travelers make room for variation. In Morocco, a communal tagine and mint tea may shape the meal. In Jordan, mansaf may be eaten with the right hand in a celebratory setting. In [Egypt](/destinations/egypt), you may encounter bustling family-style spreads and generous offers of tea. In Oman and other Gulf destinations, dates and coffee can be an important expression of welcome.
 
 These examples are invitations to learn, not fixed scripts. Urban restaurants may feel cosmopolitan and familiar, while rural homes or traditional gatherings may follow more formal customs. Gender, age, the occasion, and the household’s own preferences can also affect seating and service. Your local hosts are the best authority in the room.
 
 That is one advantage of traveling in a [well-planned small group](/blog/are-small-group-tours-worth-it). With the [right local guide](/blog/authentic-food-tours-abroad), you can step into a traditional meal with context - knowing when to remove your shoes, how a dish is shared, and what a gesture means - while still being free to enjoy the occasion.
 
 A memorable meal is not earned by flawless manners. It begins with gratitude, curiosity, and the willingness to follow the welcome you have been given. Come hungry, keep an open mind, and let the table become one more place where a destination feels personal.
+
+## Keep planning
+
+- [7 Best UNESCO Sites in Jordan Worth Your Time](/blog/best-unesco-sites-in-jordan)
+- [Custom Travel Versus Packaged Tours: Which Fits?](/blog/custom-travel-versus-packaged-tours)
+- [How to Pack for Jordan: A Smart Travel List](/blog/how-to-pack-for-jordan)
+- Browse our [small-group tours in Jordan](/destinations/jordan)

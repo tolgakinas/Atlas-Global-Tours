@@ -12,7 +12,7 @@ There is no universal rule. Some tour companies sell airfare-inclusive packages,
 
 Airfare-inclusive packages can be appealing when simplicity is the top priority. You make one payment, receive a single set of travel documents, and may have support if an airline schedule changes. This structure can work especially well for travelers departing from major gateway cities on a fixed schedule.
 
-Land-only tours offer a different kind of convenience: control. Travelers can depart from their preferred airport, use airline miles, choose premium economy or business class, add a stopover, or arrive early to settle in before the tour. For a small-group journey across places such as Morocco, Japan, Egypt, or [Jordan](/destinations/jordan), that freedom is often valuable. Flight availability, prices, and routing can vary dramatically depending on where you live in the United States.
+Land-only tours offer a different kind of convenience: control. Travelers can depart from their preferred airport, use airline miles, choose premium economy or business class, add a stopover, or arrive early to settle in before the tour. For a small-group journey across places such as Morocco, Japan, [Egypt](/destinations/egypt), or Jordan, that freedom is often valuable. Flight availability, prices, and routing can vary dramatically depending on where you live in the United States.
 
 ## Why International Flights Are Often Separate
 
@@ -40,7 +40,7 @@ It is often wise to arrive at least one day early for a long-haul international 
 
 On the return side, check when the itinerary ends and how long it takes to reach the airport. A tour that concludes after breakfast may allow for a same-day departure, but a late-night or early-morning flight can make the final day unnecessarily tiring. Some travelers prefer an extra post-tour night, especially after an immersive itinerary that has covered several cities or regions.
 
-Before purchasing tickets, confirm four practical details with the tour operator: the required arrival date, the recommended arrival time, the departure airport and timing, and whether airport transfers are included or available. Keep these details with your flight confirmation rather than relying on memory.
+Before purchasing tickets, confirm four practical details with the tour operator: the required arrival date, the recommended arrival time, the departure airport and timing, and whether [airport transfers](/blog/do-tours-provide-airport-transfers) are included or available. Keep these details with your flight confirmation rather than relying on memory.
 
 ## Should You Book Your Own Airfare or Choose a Package?
 
@@ -59,3 +59,10 @@ Consider travel insurance that fits both your tour investment and your flight ar
 Finally, share your flight details when requested. Your tour team may use them to coordinate eligible arrival transfers, advise you if an itinerary change affects your plans, or simply know when to expect you. Clear communication before departure helps create a calmer first day on the ground.
 
 The right tour does more than reserve rooms and schedule landmarks. It gives you the confidence to be present when you are [sharing a meal](/blog/culinary-tourism-that-brings-a-destination-closer) with a local family, walking through an ancient quarter, or watching a new landscape unfold outside the window. Whether your airfare is included or booked separately, choose the arrangement that leaves room for that experience.
+
+## Keep planning
+
+- [Can Solo Travelers Join Tours? What to Know](/blog/can-solo-travelers-join-tours)
+- [What Should Egypt Travelers Wear? Smart Packing](/blog/what-should-egypt-travelers-wear)
+- [Are Guided Tours Safe Abroad? What to Know](/blog/are-guided-tours-safe-abroad)
+- Browse all [small-group tours](/tours) with licensed local guides

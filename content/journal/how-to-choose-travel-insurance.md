@@ -4,13 +4,13 @@
 
 A delayed connection can become far more than an inconvenience when it means missing your group’s first evening in Cairo, a desert camp transfer in [Morocco](/destinations/morocco), or a carefully timed arrival in Japan. The right policy helps protect the investment you have made in a meaningful journey. When you **choose travel insurance**, focus less on the lowest price and more on whether the policy supports the way you will actually travel.
 
-For a [small-group international tour](/blog/are-small-group-tours-worth-it), insurance is not a substitute for thoughtful planning or responsible travel habits. It is a financial safety net for the unexpected: a medical emergency, a covered cancellation, a major delay, lost baggage, or an evacuation from a remote area. The details matter, especially on itineraries that may include multiple countries, internal flights, long road transfers, and places where your U.S. health plan offers little or no protection.
+For a [small-group international tour](/blog/are-small-group-tours-worth-it), insurance is not a substitute for thoughtful planning or [responsible travel](/blog/responsible-travel-choices) habits. It is a financial safety net for the unexpected: a medical emergency, a covered cancellation, a major delay, lost baggage, or an evacuation from a remote area. The details matter, especially on itineraries that may include multiple countries, internal flights, long road transfers, and places where your U.S. health plan offers little or no protection.
 
 ## Choose Travel Insurance Around Your Actual Trip
 
-Start with the trip itself. [Review every nonrefundable expense](/blog/cultural-tour-planning-guide) you would lose if you had to cancel: the tour deposit and final payment, international flights, pre- or post-tour hotel stays, separate domestic connections, and any independently booked extensions. Your trip cost is the foundation for cancellation and interruption coverage.
+Start with the trip itself. [Review every nonrefundable expense](/blog/cultural-tour-planning-guide) you would lose if you had to cancel: the tour deposit and final payment, [international flights](/blog/do-tours-include-airfare), pre- or post-tour hotel stays, separate domestic connections, and any independently booked extensions. Your trip cost is the foundation for cancellation and interruption coverage.
 
-Then consider the destinations and pace. A city-focused European itinerary may call for different priorities than a journey through Egypt, [Jordan](/destinations/jordan), Nepal, Oman, or rural India. If your route includes remote landscapes, higher elevations, cruises, [overnight trains](/blog/guide-to-overnight-train-travel), or several internal flights, medical evacuation, transportation assistance, and delay coverage deserve close attention.
+Then consider the destinations and pace. A city-focused European itinerary may call for different priorities than a journey through [Egypt](/destinations/egypt), Jordan, Nepal, Oman, or rural India. If your route includes remote landscapes, higher elevations, cruises, overnight trains, or several internal flights, medical evacuation, transportation assistance, and delay coverage deserve close attention.
 
 A good policy should also match your traveler profile. Families may place more value on cancellation flexibility. Travelers with a chronic condition need to examine pre-existing condition rules carefully. A photographer carrying specialized equipment may need higher baggage limits or separate coverage. There is no single best policy for every traveler, and choosing a plan solely because it is inexpensive can leave costly gaps.
 
@@ -71,3 +71,10 @@ Once you purchase, save the policy certificate, emergency assistance number, cla
 Your tour operator can provide itinerary details and documentation for eligible claims, but it cannot interpret an insurer’s policy or guarantee an outcome. At Atlas Global Tours, careful planning and small-group support are designed to make international travel feel well organized from the start. Insurance adds another layer of confidence when circumstances beyond anyone’s control interrupt the experience.
 
 The best policy is one you understand before you need it. Choose coverage with the same care you bring to choosing a destination: thoughtfully, realistically, and with enough room to enjoy the remarkable moments ahead.
+
+## Keep planning
+
+- [How to Choose Cultural Tours That Fit You](/blog/how-to-choose-cultural-tours)
+- [How to Choose Small Group Tour Companies](/blog/how-to-choose-small-group-tour-companies)
+- [How to Choose the Best Small Group Guided Tours](/blog/how-to-choose-the-best-small-group-guided-tours)
+- Browse all [small-group tours](/tours) with licensed local guides

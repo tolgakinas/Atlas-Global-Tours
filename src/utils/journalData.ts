@@ -1,0 +1,37 @@
+/**
+ * Journal data for the client.
+ *
+ * The Express server answers /api/journal/*. The live site is a static
+ * deployment with no API, so the build also writes the same responses to
+ * /journal-data/ (see vite.config.ts). Each call tries the API first and falls
+ * back to the static file, so the Journal works on both.
+ */
+
+const STATIC_BASE = '/journal-data';
+
+async function fetchJson<T>(url: string): Promise<T | null> {
+  try {
+    const res = await fetch(url, { headers: { Accept: 'application/json' } });
+    if (!res.ok) return null;
+    // A static host answers unknown paths with the HTML 404 page.
+    if (!(res.headers.get('content-type') || '').includes('json')) return null;
+    return (await res.json()) as T;
+  } catch {
+    return null;
+  }
+}
+
+async function fetchJournal<T>(apiPath: string, staticPath: string): Promise<T | null> {
+  return (await fetchJson<T>(apiPath)) ?? (await fetchJson<T>(staticPath));
+}
+
+/** The published post list: `{ posts, tagCounts, ... }`. */
+export function fetchJournalPosts<T>(): Promise<T | null> {
+  return fetchJournal<T>('/api/journal/posts', `${STATIC_BASE}/posts.json`);
+}
+
+/** One article and its related posts: `{ post, related }`. */
+export function fetchJournalPost<T>(slug: string): Promise<T | null> {
+  const safe = encodeURIComponent(slug);
+  return fetchJournal<T>(`/api/journal/posts/${safe}`, `${STATIC_BASE}/posts/${safe}.json`);
+}

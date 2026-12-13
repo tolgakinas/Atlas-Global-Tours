@@ -20,7 +20,7 @@ Within **two months of travel**, availability becomes far less predictable. A la
 
 A guided tour is not just a collection of reservations. It is a carefully coordinated journey involving local guides, transportation, accommodations, entrance arrangements, and the rhythm of each day. On a well-designed itinerary, those details create room for the moments travelers remember: sharing a meal with local flavor, hearing the story behind a neighborhood shrine, or lingering at a historic site after larger crowds have moved on.
 
-[Small groups offer a more personal experience](/blog/small-group-tours-vs-large-tours), but they also have limited capacity. An operator with 40-seat coaches can absorb more late bookings. A departure with a maximum of 10 travelers cannot. If you are a couple hoping to travel together, a solo traveler who prefers a private room, or friends with fixed vacation dates, early booking gives you the greatest control.
+[Small groups offer a more personal experience](/blog/small-group-tours-vs-large-tours), but they also have limited capacity. An operator with 40-seat coaches can absorb more late bookings. A departure with a maximum of 10 travelers cannot. If you are a couple hoping to travel together, a [solo traveler](/blog/best-tours-for-solo-travelers) who prefers a private room, or friends with fixed vacation dates, early booking gives you the greatest control.
 
 It can also make the pre-trip process more comfortable. Passport renewals, visa requirements, [travel insurance](/blog/how-to-choose-travel-insurance) decisions, and international flight planning are easier to handle when the departure is confirmed well in advance. That extra runway can turn preparation from a stressful checklist into part of the anticipation.
 
@@ -73,3 +73,10 @@ It is also wise to consider travel insurance soon after placing your deposit, pa
 Finally, give yourself permission to choose the departure that feels right, not merely the one that looks cheapest. A well-timed guided tour can mean arriving in a destination during its most welcoming season, traveling with a group that feels comfortably intimate, and having the time to prepare for a journey with confidence.
 
 The best time to book is usually when your dates, destination, and sense of readiness come together - ideally before limited small-group space turns a hoped-for journey into a plan for next year.
+
+## Keep planning
+
+- [Authentic Food Tours Abroad That Feel Local](/blog/authentic-food-tours-abroad)
+- [7 Best UNESCO Sites in Jordan Worth Your Time](/blog/best-unesco-sites-in-jordan)
+- [Cultural Immersion Travel Experiences That Matter](/blog/cultural-immersion-travel-experiences-that-matter)
+- Browse our [small-group tours in Jordan](/destinations/jordan)

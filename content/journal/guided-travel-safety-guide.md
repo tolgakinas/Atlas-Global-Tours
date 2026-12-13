@@ -10,7 +10,7 @@ Travel always involves variables: weather shifts, busy airports, unfamiliar cust
 
 A well-run guided tour adds structure where independent travel can demand constant decision-making. Your accommodations, key transportation, daily route, and major experiences are arranged in advance. That means less time comparing transit options in an unfamiliar neighborhood and more time understanding the story behind a temple, market, fortress, or traditional meal.
 
-Group size matters. Large coach tours can feel anonymous, while independent travel can leave you handling every logistical detail alone. In a group of [no more than 10 travelers](/blog/are-small-group-tours-worth-it), there is greater personal awareness. A guide can more easily notice if someone is delayed, needs a quieter pace, or has a question about local norms. Fellow travelers also become a practical point of connection, particularly for solo travelers.
+Group size matters. Large coach tours can feel anonymous, while independent travel can leave you handling every logistical detail alone. In a group of [no more than 10 travelers](/blog/are-small-group-tours-worth-it), there is greater personal awareness. A guide can more easily notice if someone is delayed, needs a quieter pace, or has a question about local norms. Fellow travelers also become a practical point of connection, particularly for [solo travelers](/blog/best-tours-for-solo-travelers).
 
 Local guides bring an additional layer of reassurance. They understand which routes make sense at different times of day, how to navigate crowded places respectfully, and when a plan should be adjusted due to local conditions. Their value is not simply knowing historical dates. It is knowing the rhythm of a destination.
 
@@ -72,3 +72,10 @@ For genuine emergencies, follow local emergency procedures and notify your guide
 The purpose of a guided journey is not to insulate you from the world. It is to help you meet it with greater confidence. With smart preparation, a capable local guide, and a small group that looks out for one another, you can [step beyond the obvious sights](/blog/what-is-immersive-travel) and be present for the moments that make a destination stay with you: a conversation over coffee, a quiet mountain road, a home-cooked recipe, or a story that changes how you see a place.
 
 Travel thoughtfully, stay curious, and let good planning give you the freedom to be fully there.
+
+## Keep planning
+
+- [Guided Travel Packing Tips for Cultural Journeys](/blog/guided-travel-packing-tips)
+- [Are Guided Tours Safe Abroad? What to Know](/blog/are-guided-tours-safe-abroad)
+- [Why Balkans Small Group Journeys Feel Different](/blog/balkans-small-group-journeys)
+- Browse all [small-group tours](/tours) with licensed local guides

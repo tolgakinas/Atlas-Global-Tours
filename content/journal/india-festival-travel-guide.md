@@ -66,10 +66,17 @@ Festival packing should be practical, modest, and adaptable. Lightweight clothin
 
 For Holi, pack an inexpensive white or light-colored outfit if you want the full visual effect, plus clothing reserved for afterward. For temple visits and more conservative settings, carry a scarf or shawl that can cover shoulders when needed. Hand sanitizer, tissues, sunscreen, a refillable water bottle, and any personal medications are sensible additions.
 
-Do not bring your most delicate camera gear into powder, water, or tightly packed crowds. A simple protective pouch can make a real difference. Your local guide can often advise when it is worth carrying equipment and when the better choice is to experience the moment without it.
+Do not bring your most delicate camera gear into powder, water, or tightly packed crowds. A simple protective pouch can make a real difference. Your [local guide](/blog/how-local-guides-add-value) can often advise when it is worth carrying equipment and when the better choice is to experience the moment without it.
 
 ## Let the Festival Be More Than a Date on the Calendar
 
 A well-planned festival journey gives you access, but it should never manufacture intimacy. The goal is not to claim you have “done” Holi or Diwali after one evening. It is to leave with a clearer sense of how faith, season, family, food, and community shape everyday life across India.
 
 Choose a celebration that genuinely interests you, arrive with patience, and travel with people who understand both the cultural setting and the practical realities on the ground. When the lamps come on, the drums begin, or a market fills with color, you will have the confidence to step closer - and the space to appreciate why the moment matters.
+
+## Keep planning
+
+- [India Festival Guide for Meaningful Travel](/blog/india-festival-guide-meaningful-travel)
+- [A Guide to Moroccan Riads for Thoughtful Travelers](/blog/guide-to-moroccan-riads)
+- [Guided Travel Packing Tips for Cultural Journeys](/blog/guided-travel-packing-tips)
+- See the itinerary: [Immersive Morocco](/tours/immersive-morocco)

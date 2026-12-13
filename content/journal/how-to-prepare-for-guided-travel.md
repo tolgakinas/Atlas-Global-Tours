@@ -10,7 +10,7 @@ For a [small-group trip](/blog/best-small-group-tour-benefits), preparation is n
 
 Start by reading the itinerary as a story, not just a list of landmarks. Consider the pace of the journey: How many hotel changes are included? Are there early starts, long driving days, uneven historic sites, or walks at elevation? A meaningful itinerary may include a sunrise visit to an ancient temple, a lively market, or a winding medina where vehicles cannot go. Those experiences are often memorable precisely because they are not always effortless.
 
-Be honest about your comfort level and mobility needs. Most travelers do not need to be athletes for guided travel, but a reasonable ability to walk, manage stairs, and stay active through full days will make the experience more enjoyable. If you have dietary requirements, medical considerations, or need extra support, share them before booking whenever possible. A [thoughtful tour operator](/blog/how-to-choose-small-group-tour-companies) can offer clear guidance, but it needs accurate information to plan well.
+Be honest about your comfort level and mobility needs. Most travelers do not need to be athletes for guided travel, but a reasonable ability to walk, manage stairs, and stay active through full days will make the experience more enjoyable. If you have [dietary requirements](/blog/can-dietary-needs-be-accommodated), medical considerations, or need extra support, share them before booking whenever possible. A [thoughtful tour operator](/blog/how-to-choose-small-group-tour-companies) can offer clear guidance, but it needs accurate information to plan well.
 
 It also helps to understand what is included and what remains personal. Review the hotel standard, included meals, internal transportation, optional activities, visa expectations, and tipping guidance. This is not about searching for fine print. It is about setting expectations that allow you to relax once the trip begins.
 
@@ -44,7 +44,7 @@ Avoid bringing a full pharmacy unless your doctor recommends it. Bring personal 
 
 [Jet lag](/blog/how-to-handle-jet-lag) is easier to manage when you plan for it rather than fight it. In the days before departure, prioritize sleep, hydration, and regular meals. On the flight, drink water, limit alcohol, and move around periodically. Once you arrive, spend time outdoors in daylight and try to follow the local schedule, even if your first evening feels early.
 
-If your itinerary includes high altitude, heat, or demanding walking, build up your daily activity before departure. A few weeks of regular walks can make a noticeable difference. There is no need to train intensely, but arriving with a little more stamina means you can focus on the carved details of Petra or the quiet rituals of a Kyoto temple instead of watching the clock.
+If your itinerary includes high altitude, heat, or demanding walking, build up your daily activity before departure. A few weeks of regular walks can make a noticeable difference. There is no need to train intensely, but arriving with a little more stamina means you can focus on the carved details of [Petra](/tours/immersive-jordan) or the quiet rituals of a Kyoto temple instead of watching the clock.
 
 Speak with a medical professional about recommended vaccinations, destination-specific health considerations, and medications. This is especially relevant for travelers with ongoing conditions. Good preparation provides reassurance without allowing health concerns to become the center of the trip.
 
@@ -73,3 +73,10 @@ Approach cultural differences with observation before judgment. Meal times may b
 The goal is not to perform expertise. It is to be a considerate guest. Ask thoughtful questions, support local businesses when appropriate, and resist the urge to photograph every moment before experiencing it.
 
 Pack with care, confirm the practical details, and then let the journey have some room to surprise you. The most rewarding guided travel does not ask you to manage every detail. It asks you to arrive curious enough to notice what no checklist could have promised.
+
+## Keep planning
+
+- [How to Prepare for Morocco With Confidence](/blog/how-to-prepare-for-morocco)
+- [Are Guided Tours Safe Abroad? What to Know](/blog/are-guided-tours-safe-abroad)
+- [Best Countries for Guided Food Tours in 2026](/blog/best-countries-for-guided-food-tours)
+- Browse all [small-group tours](/tours) with licensed local guides

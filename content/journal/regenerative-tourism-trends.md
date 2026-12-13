@@ -4,11 +4,11 @@
 
 A meal in a family-run home, a walk through a historic neighborhood with someone who lives there, and a locally owned lodge can leave far more behind than a vacation photo. That is the promise behind regenerative tourism trends: travel designed not simply to reduce harm, but to create genuine value for the places and people who welcome visitors.
 
-For culturally curious travelers, this is not a call to give up comfort or skip remarkable landmarks. It is a more thoughtful way to experience them. The best journeys still include the Pyramids of Giza, [Petra](/blog/best-jordan-archaeological-experiences), Marrakech’s medina, or Kyoto’s temples. They also make room for local knowledge, fairer economic participation, and a pace that respects the destination rather than treating it as a checklist.
+For culturally curious travelers, this is not a call to give up comfort or skip remarkable landmarks. It is a more thoughtful way to experience them. The best journeys still include the Pyramids of Giza, [Petra](/blog/best-jordan-archaeological-experiences), [Marrakech](/tours/immersive-morocco)’s medina, or Kyoto’s temples. They also make room for local knowledge, fairer economic participation, and a pace that respects the destination rather than treating it as a checklist.
 
 ## What Regenerative Tourism Means in Practice
 
-Sustainable tourism generally asks a useful question: how can travel do less damage? Regenerative travel asks a more ambitious one: how can travel help a destination remain culturally, environmentally, and economically healthy?
+[Sustainable tourism](/blog/sustainable-tourism) generally asks a useful question: how can travel do less damage? Regenerative travel asks a more ambitious one: how can travel help a destination remain culturally, environmentally, and economically healthy?
 
 The distinction matters. Reusing towels at a hotel may reduce resource use, but it does not necessarily strengthen the community around it. A regenerative approach looks at the full visitor experience: who benefits from spending, whose stories are being told, whether local traditions are respected, and whether tourism supports the long-term care of landscapes and heritage.
 
@@ -26,7 +26,7 @@ The benefits are personal as well as local. Travelers have more room to ask ques
 
 The most memorable guide is not simply someone who knows dates and directions. They are a cultural ambassador who can explain why a custom matters, what is changing in a neighborhood, and how visitors can participate respectfully.
 
-This is especially valuable in destinations with deep religious, political, or historical complexity. In [Jordan](/destinations/jordan), an experienced local guide can add context to Petra beyond its breathtaking facades. In [India](/blog/why-small-group-india-tours-work-better), a guide can help travelers understand regional food traditions and etiquette without turning culture into spectacle. In [Morocco](/destinations/morocco), they can distinguish a genuine craft tradition from a quick shopping stop designed only for tourists.
+This is especially valuable in destinations with deep religious, political, or historical complexity. In Jordan, an experienced local guide can add context to [Petra](/tours/immersive-jordan) beyond its breathtaking facades. In India, a guide can help travelers understand regional food traditions and etiquette without turning culture into spectacle. In Morocco, they can distinguish a genuine craft tradition from a quick shopping stop designed only for tourists.
 
 When local expertise is valued and fairly compensated, travelers receive a richer experience while destinations retain greater ownership of their own stories.
 
@@ -48,7 +48,7 @@ There is a trade-off. Travelers with limited vacation time may still want to see
 
 ### Nature experiences are becoming more accountable
 
-From desert landscapes in Oman to mountain communities in [Nepal](/blog/why-small-group-nepal-tours-work-so-well), nature is often a major reason people travel. Yet fragile environments can be damaged by poorly managed visitation, off-road driving, litter, water strain, and wildlife encounters that prioritize a photo over animal welfare.
+From desert landscapes in Oman to mountain communities in Nepal, nature is often a major reason people travel. Yet fragile environments can be damaged by poorly managed visitation, off-road driving, litter, water strain, and wildlife encounters that prioritize a photo over animal welfare.
 
 A responsible nature experience should have clear boundaries. It respects trail rules, uses operators familiar with local conditions, avoids disturbing wildlife, and recognizes that access may need to be limited at certain times. Travelers can contribute by carrying refillable water bottles where practical, following local guidance, and resisting the urge to step beyond marked areas for a better image.
 
@@ -56,7 +56,7 @@ The strongest experiences also connect landscapes to the people who care for the
 
 ## How to Choose a More Regenerative Tour
 
-Travelers do not need a degree in sustainability to ask smart questions before booking. Look for clear information about group size, local guides, pacing, and the kinds of businesses included in the itinerary. Vague promises are less useful than specific details about how a tour operates on the ground.
+Travelers do not need a degree in sustainability to ask smart questions before booking. Look for clear information about group size, [local guides](/blog/how-local-guides-add-value), pacing, and the kinds of businesses included in the itinerary. Vague promises are less useful than specific details about how a tour operates on the ground.
 
 It also helps to consider what you want from the trip. If your priority is [cultural connection](/blog/cultural-immersion-travel-experiences-that-matter), choose an itinerary that includes time in neighborhoods, markets, local kitchens, and smaller communities alongside headline sites. If nature is central, ask how the operator approaches wildlife, waste, transportation, and sensitive areas. If you want to support artisans, seek experiences that explain the craft and allow purchases to be made directly and respectfully.
 
@@ -69,3 +69,10 @@ Even the best itinerary depends on how travelers show up. Learn a few local gree
 Leave room for curiosity rather than comparison. A destination does not need to resemble home to be comfortable, valuable, or well organized. Sometimes the most rewarding moments arrive when plans pause: sharing tea with a host, watching a street come alive at dusk, or hearing a personal story that changes how you see a familiar headline.
 
 Regenerative tourism is ultimately less about claiming a perfect kind of travel and more about making better choices, with humility. Choose journeys that make space for local voices, linger long enough to listen, and let the places you visit shape you as much as you hope to experience them.
+
+## Keep planning
+
+- [Immersive Travel Trends Worth Following Now](/blog/immersive-travel-trends)
+- [Responsible Tourism Trends Worth Watching](/blog/responsible-tourism-trends)
+- [Sustainable Tourism Future Trends to Watch](/blog/sustainable-tourism-future-trends)
+- Browse all [small-group tours](/tours) with licensed local guides

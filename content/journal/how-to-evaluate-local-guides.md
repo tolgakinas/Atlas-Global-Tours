@@ -4,7 +4,7 @@
 
 A [local guide](/blog/how-local-guides-add-value) can turn a beautiful landmark into a meaningful human story - or leave you feeling like you were hurried through a list of photo stops. Knowing **how to evaluate local guides** before you travel helps protect both your time and the quality of your experience. The right person offers more than directions and dates. They create context, anticipate practical needs, and introduce a destination with respect.
 
-For travelers who want cultural depth without giving up comfort and organization, this decision deserves more attention than a quick scan of a star rating. A guide may shape your understanding of a temple in Japan, a medina in [Morocco](/destinations/morocco), a desert community in Jordan, or a historic neighborhood in the [Balkans](/tours/immersive-balkans). Here is what to look for before you commit.
+For travelers who want cultural depth without giving up comfort and organization, this decision deserves more attention than a quick scan of a star rating. A guide may shape your understanding of a temple in Japan, a medina in Morocco, a desert community in Jordan, or a historic neighborhood in the [Balkans](/tours/immersive-balkans). Here is what to look for before you commit.
 
 ## Start With Knowledge That Goes Beyond Facts
 
@@ -28,7 +28,7 @@ Clear communication creates peace of mind long before the first day of touring. 
 
 Consider what communication looks like at several points in the journey. Before the trip, are questions answered accurately and in a timely manner? At the airport or hotel, will travelers know where to meet and what to expect? During the day, can the guide explain timing, dress expectations, weather changes, and cultural norms without making anyone feel uninformed?
 
-Reviews can be particularly useful here. Look beyond broad praise like “wonderful guide.” The most helpful comments mention specifics: the guide adjusted plans during rain, explained local customs thoughtfully, helped a traveler navigate a dietary need, or made a complicated transfer feel easy. Repeated comments about clarity, patience, warmth, and responsiveness are meaningful signals.
+[Reviews](/blog/how-to-read-tour-reviews) can be particularly useful here. Look beyond broad praise like “wonderful guide.” The most helpful comments mention specifics: the guide adjusted plans during rain, explained local customs thoughtfully, helped a traveler navigate a dietary need, or made a complicated transfer feel easy. Repeated comments about clarity, patience, warmth, and responsiveness are meaningful signals.
 
 ## Evaluate Safety Awareness and Professional Judgment
 
@@ -63,3 +63,10 @@ It is also reasonable to ask whether the same guide stays with the group through
 Finally, ask how the company supports guides and guests behind the scenes. Excellent local expertise is most effective when paired with thoughtful planning, reliable transportation, clear accommodations, and responsive coordination.
 
 A great local guide will help you see more than the destination's highlights. They will help you notice its rhythms, understand its stories, and feel welcome within its everyday life. Choose with care, and the person leading the way may become one of the most memorable parts of the journey.
+
+## Keep planning
+
+- [What Do Tour Guides Handle on a Trip?](/blog/what-do-tour-guides-handle)
+- [How to Travel With Local Guides Well](/blog/how-to-travel-with-local-guides-well)
+- [A Guide to Moroccan Riads for Thoughtful Travelers](/blog/guide-to-moroccan-riads)
+- See the itinerary: [Immersive Morocco](/tours/immersive-morocco)

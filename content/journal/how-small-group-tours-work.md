@@ -2,7 +2,7 @@
 
 > Learn how small group tours work, from group size and local guides to included details, flexible pacing, and expert planning with care.
 
-A well-planned journey can take you from the rose-red city of Petra to a family-run kitchen in rural Morocco without making you spend the trip deciphering train schedules, negotiating every transfer, or wondering what comes next. That is the appeal of understanding **how small group tours work**: the essential logistics are handled for you, while the experience still feels personal, culturally connected, and open to discovery.
+A well-planned journey can take you from the rose-red city of [Petra](/tours/immersive-jordan) to a family-run kitchen in rural Morocco without making you spend the trip deciphering train schedules, negotiating every transfer, or wondering what comes next. That is the appeal of understanding **how small group tours work**: the essential logistics are handled for you, while the experience still feels personal, culturally connected, and open to discovery.
 
 Small group travel sits comfortably between independent travel and conventional large coach tours. You travel with a limited number of fellow guests, follow a thoughtfully organized itinerary, and benefit from local knowledge at every stop. The result is more time spent engaging with a destination and less time managing the mechanics of getting around it.
 
@@ -12,7 +12,7 @@ There is no universal industry definition, so the number matters. Some companies
 
 At Atlas Global Tours, groups are capped at 10 travelers. That size allows guides to learn names, answer individual questions, and adjust the day when conditions call for it. It also makes a practical difference: a group of 10 can enter a small restaurant, move through a historic neighborhood, or gather around a local artisan far more naturally than a full coachload.
 
-You may travel as a couple, with a friend, or on your own. Solo travelers are part of the group from the first welcome dinner onward, while couples still have space for shared moments. The group itself often becomes part of the experience - a collection of curious people exchanging impressions over tea, at a market stall, or on the ride back from an extraordinary day.
+You may travel as a couple, with a friend, or on your own. [Solo travelers](/blog/best-tours-for-solo-travelers) are part of the group from the first welcome dinner onward, while couples still have space for shared moments. The group itself often becomes part of the experience - a collection of curious people exchanging impressions over tea, at a market stall, or on the ride back from an extraordinary day.
 
 ## How Small Group Tours Work From Booking to Departure
 
@@ -30,7 +30,7 @@ Most days have a clear rhythm. After breakfast, the group may visit a major land
 
 Afternoons may include a second visit, a hands-on activity, or time at the hotel before dinner. Not every hour needs to be programmed. Thoughtful itineraries balance iconic sights with room to breathe, because a meaningful trip is not a race through a checklist.
 
-The pace depends on the destination. Exploring the medinas of Tunisia or Morocco may involve uneven streets and longer walks. A journey through Japan may include efficient train travel and full days in major cities. In Oman or [Jordan](/destinations/jordan), distances between landscapes can be part of the adventure. Before booking, review the itinerary carefully and ask about walking demands, drive times, and free time if those details affect your comfort.
+The pace depends on the destination. Exploring the medinas of Tunisia or Morocco may involve uneven streets and longer walks. A journey through Japan may include efficient train travel and full days in major cities. In Oman or Jordan, distances between landscapes can be part of the adventure. Before booking, review the itinerary carefully and ask about walking demands, drive times, and free time if those details affect your comfort.
 
 ## What Is Usually Included - and What Is Not
 
@@ -65,3 +65,10 @@ The trade-off is that you share part of the experience with others and follow a 
 Before you reserve a place, look beyond the headline price. Ask about the group cap, hotel standards, physical activity, included meals, free time, guide expertise, payment policies, and support before and during travel. These details reveal whether a tour is built for genuine care or simply for moving people efficiently from one attraction to the next.
 
 A small group tour should leave you with more than photographs of famous places. It should give you stories you could not have planned alone: a conversation with a local host, a quiet view after the crowds have gone, a meal that changes how you understand a culture. Choose a journey designed with those moments in mind, and let the planning create room for what travel is really for: connection.
+
+## Keep planning
+
+- [Why Balkan Small Group Tours Work So Well](/blog/why-balkan-small-group-tours-work-so-well)
+- [Why Small Group Armenia Tours Work Better](/blog/why-small-group-armenia-tours-work-better)
+- [Why Small Group Egypt Tours Work Better](/blog/why-small-group-egypt-tours-work-better)
+- Browse all [small-group tours](/tours) with licensed local guides

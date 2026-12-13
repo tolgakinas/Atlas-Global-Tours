@@ -4,7 +4,7 @@
 
 A final-day envelope can feel like a small detail until you are standing in a hotel lobby, grateful for an exceptional guide and unsure what is customary. Good **tour tipping etiquette** is not about turning a meaningful travel experience into a transaction. It is a practical way to recognize the people whose knowledge, care, and behind-the-scenes effort shaped your journey.
 
-On a thoughtfully planned [small-group tour](/blog/are-small-group-tours-worth-it), local guides and drivers often do far more than point out landmarks. They help a historic site make sense, smooth out changing logistics, recommend a family-run café, and create the confidence to engage more deeply with a destination. Knowing how and when to tip lets you show appreciation without awkwardness.
+On a thoughtfully planned [small-group tour](/blog/are-small-group-tours-worth-it), [local guides](/blog/how-local-guides-add-value) and drivers often do far more than point out landmarks. They help a historic site make sense, smooth out changing logistics, recommend a family-run café, and create the confidence to engage more deeply with a destination. Knowing how and when to tip lets you show appreciation without awkwardness.
 
 ## Why Tipping on Tours Feels So Different
 
@@ -32,7 +32,7 @@ There is no universal number, but many guided tours provide suggested daily rang
 
 For a local specialist guide or activity host, the equivalent of $2 to $10 per traveler can be appropriate when tipping is customary. Hotel porters may receive a small local-currency tip per bag, while restaurant service depends on whether a service charge has already been added to the bill.
 
-These are planning ranges, not obligations. A private driver-guide on a highly personalized itinerary may warrant more than a driver who supports a large coach group. Likewise, a guide who went well beyond expectations, handled a medical issue calmly, or made special care feel effortless may deserve a more generous thank-you.
+These are planning ranges, not obligations. A private driver-guide on a highly personalized itinerary may warrant more than a driver who supports a [large coach group](/blog/boutique-tours-versus-coach-tours). Likewise, a guide who went well beyond expectations, handled a medical issue calmly, or made special care feel effortless may deserve a more generous thank-you.
 
 If service fell short, it is reasonable to tip toward the lower end of a suggested range. Still, separate a disappointing hotel, bad weather, or a delayed flight from the effort of the individual caring for your group. A good guide cannot control every variable, but they can make the difficult moments easier to navigate.
 
@@ -67,3 +67,10 @@ There are also times when a tip is declined due to workplace policy. Respect tha
 Tipping should never overshadow the connection you came to experience. Be discreet, follow local guidance, and offer what feels fair within your budget. A kind word and a genuine acknowledgment of someone’s expertise often matter alongside the cash itself.
 
 At Atlas Global Tours, small groups create the space to know the people guiding your journey, not just follow a flag through a crowded site. When you tip with cultural awareness and gratitude, you help honor the local professionals who turn a well-planned itinerary into a lasting memory.
+
+## Keep planning
+
+- [A Guide to Moroccan Riads for Thoughtful Travelers](/blog/guide-to-moroccan-riads)
+- [Guided Travel Packing Tips for Cultural Journeys](/blog/guided-travel-packing-tips)
+- [How to Choose the Best Small Group Guided Tours](/blog/how-to-choose-the-best-small-group-guided-tours)
+- See the itinerary: [Immersive Morocco](/tours/immersive-morocco)

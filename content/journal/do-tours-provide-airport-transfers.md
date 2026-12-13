@@ -59,3 +59,7 @@ Before booking, review the tour's inclusions, exclusions, and arrival informatio
 It also helps to keep your transfer instructions accessible offline. Save the local contact number, hotel address, driver instructions, and tour emergency details on your phone and in a printed copy. International data service can be inconsistent, and having the essentials at hand is a simple way to travel with greater calm.
 
 A transfer may seem like a small line item in a larger itinerary, but it shapes your first impression of a place. When your arrival is thoughtfully arranged, you can step outside the airport ready to notice the new sounds, scents, and rhythms around you - and let the journey begin with curiosity rather than logistics.
+
+## Keep planning
+
+- Browse all [small-group tours](/tours) with licensed local guides

@@ -6,7 +6,7 @@ A medina announces itself by sensation before you fully understand its layout: t
 
 ## What a Medina Is - and Why It Rewards Patience
 
-A medina is the old, traditionally walled heart of a Moroccan city. Its streets were shaped for walking, shade, neighborhood life, and trade, not modern traffic. That is why they can feel wonderfully alive and occasionally disorienting. A lane that seems to lead nowhere may open onto a fountain, a small mosque, a family bakery, or a busy market square.
+A medina is the old, traditionally walled heart of a Moroccan city. Its streets were shaped for walking, shade, neighborhood life, and trade, not modern traffic. That is why they can feel wonderfully alive and occasionally disorienting. A lane that seems to lead nowhere may open onto a fountain, a small [mosque](/blog/how-to-respect-mosque-etiquette), a family bakery, or a busy market square.
 
 The goal is not to see every lane. It is to understand the rhythm of the place. Major routes connect gates, souks, religious landmarks, and public squares, while quieter side streets lead to homes, hammams, workshops, and [riads](/blog/guide-to-moroccan-riads). Let yourself wander, but keep a clear reference point in mind, such as your riad, a major gate, or a well-known square.
 
@@ -65,3 +65,10 @@ Independent travelers can enjoy Morocco’s medinas deeply, but local expertise 
 That is especially valuable in Fes, where the labyrinthine streets hold centuries of intellectual, spiritual, and commercial history. It also matters in Marrakech, where a guide can steer an experience beyond the most crowded corridors toward gardens, food traditions, and quieter artisan quarters. Atlas Global Tours designs small-group Morocco journeys around that balance: room for personal discovery, supported by local knowledge and reliable planning.
 
 Bring curiosity, comfortable shoes, and enough flexibility to follow an interesting turn. The best medina memories rarely come from getting everything exactly right. They come from being present enough to recognize a place that is still making, selling, cooking, praying, and welcoming - one narrow lane at a time.
+
+## Keep planning
+
+- [Morocco Riad Review: Is a Medina Stay Right?](/blog/morocco-riad-review)
+- [Visa Requirements Morocco for U.S. Travelers](/blog/visa-requirements-morocco-us-travelers)
+- [12 Best Tours for Solo Travelers](/blog/best-tours-for-solo-travelers)
+- Browse all [small-group tours](/tours) with licensed local guides

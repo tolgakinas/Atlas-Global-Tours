@@ -23,6 +23,7 @@ import {
 import { useTours } from '../context/ToursContext';
 import { POSTS_DATA } from '../data/postsData';
 import { estimateReadingTimeMinutes, type JournalPostSummary } from '../utils/journalPosts';
+import { fetchJournalPosts } from '../utils/journalData';
 
 interface SitemapPageProps {
   onNavigate: (path: string) => void;
@@ -58,11 +59,9 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
     let cancelled = false;
     (async () => {
       try {
-        const res = await fetch('/api/journal/posts');
-        if (!res.ok) return;
-        const data = await res.json();
-        if (!cancelled && Array.isArray(data.posts) && data.posts.length > 0) {
-          setJournalPosts(data.posts as JournalPostSummary[]);
+        const data = await fetchJournalPosts<{ posts?: JournalPostSummary[] }>();
+        if (!cancelled && data && Array.isArray(data.posts) && data.posts.length > 0) {
+          setJournalPosts(data.posts);
         }
       } catch {
         // Keep local fallback

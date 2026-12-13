@@ -20,7 +20,7 @@ There is no single deadline that applies to every destination. The right timing 
 
 For popular destinations during their most desirable travel months, six to twelve months ahead is often the most comfortable planning window. Consider Japan during cherry blossom season, Morocco in spring or fall, Egypt during its cooler months, or European journeys over summer. These periods attract travelers from around the world, and well-located hotels and limited-capacity tours can fill early.
 
-This is also the right window for travelers who want a particular departure date, prefer to add international flights early, or need time to coordinate vacation days with a partner, family member, or employer. If you are celebrating a milestone, traveling with friends, or extending your trip independently, early planning provides valuable breathing room.
+This is also the right window for travelers who want a particular departure date, prefer to add [international flights](/blog/do-tours-include-airfare) early, or need time to coordinate vacation days with a partner, family member, or employer. If you are celebrating a milestone, traveling with friends, or extending your trip independently, early planning provides valuable breathing room.
 
 ### Three to Six Months Ahead for Many Departures
 
@@ -69,3 +69,10 @@ Early booking should not feel like rushing into a decision. A well-planned cultu
 Once you have found that fit, reserving early is an investment in ease. It gives you more choices, more time to prepare, and more confidence that the details behind your journey are being handled with care. At Atlas Global Tours, that preparation supports the experiences that matter most: conversations with local hosts, unhurried moments at remarkable places, and the freedom to travel deeply without carrying every logistical burden yourself.
 
 The best booking deadline is the one that leaves you enough time to anticipate the journey, not scramble toward it. When the departure date arrives, you should be ready to look up, take it in, and let the destination meet you fully.
+
+## Keep planning
+
+- [12 Best Tours for Solo Travelers](/blog/best-tours-for-solo-travelers)
+- [Culinary Tourism That Brings a Destination Closer](/blog/culinary-tourism-that-brings-a-destination-closer)
+- [How to Prepare for Morocco With Confidence](/blog/how-to-prepare-for-morocco)
+- Browse our [small-group tours in Morocco](/destinations/morocco)

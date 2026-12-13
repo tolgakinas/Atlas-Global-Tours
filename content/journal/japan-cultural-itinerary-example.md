@@ -2,7 +2,7 @@
 
 > Use this Japan cultural itinerary example to plan 10 thoughtful days of temples, food, craft, and local encounters, with room to travel well, with confidence.
 
-[Japan](/blog/japan-history-and-culture-guide) can reward a carefully planned trip in ways that a packed sightseeing schedule cannot. This Japan cultural itinerary example is designed for travelers who want more than photos at famous landmarks: time to understand ritual and craft, taste regional food, meet local specialists, and move through the country at a comfortable, well-supported pace.
+Japan can reward a carefully planned trip in ways that a packed sightseeing schedule cannot. This Japan cultural itinerary example is designed for travelers who want more than photos at famous landmarks: time to understand ritual and craft, taste regional food, meet local specialists, and move through the country at a comfortable, well-supported pace.
 
 The route balances Japan’s major cultural centers with experiences that reveal daily life behind the headlines. It begins in Tokyo, where centuries-old customs sit beside contemporary energy, then follows the rail line west through Kanazawa and Kyoto. Each stop has a purpose, and each includes enough breathing room to let the destination register.
 
@@ -16,7 +16,7 @@ This itinerary uses efficient rail travel rather than private road transfers bet
 
 ### Day 1: Arrive and settle into Tokyo
 
-Arrive in Tokyo and keep the first evening simple. A comfortable hotel in a well-connected neighborhood gives travelers a calm base after a long international flight. Depending on arrival time, enjoy a welcome dinner featuring seasonal Japanese dishes and a conversation about local dining etiquette, from shared plates to the respectful use of chopsticks.
+Arrive in Tokyo and keep the first evening simple. A comfortable hotel in a well-connected neighborhood gives travelers a calm base after a long [international flight](/blog/do-tours-include-airfare). Depending on arrival time, enjoy a welcome dinner featuring seasonal Japanese dishes and a conversation about local dining etiquette, from shared plates to the respectful use of chopsticks.
 
 The goal is not to rush into sightseeing. Japan is a destination where small details matter, and an unhurried first night makes the days ahead more enjoyable.
 
@@ -24,7 +24,7 @@ The goal is not to rush into sightseeing. Japan is a destination where small det
 
 Begin in Asakusa, one of Tokyo’s most atmospheric historic districts. At Senso-ji, the city’s oldest Buddhist temple, visitors can observe how worshippers purify their hands, offer incense, and approach the main hall. These are living practices, not museum displays, so a knowledgeable [local guide](/blog/how-local-guides-add-value) adds essential context about what visitors are seeing and how to participate respectfully.
 
-From there, wander the surrounding streets for traditional snacks and small shops before visiting a food-focused market or neighborhood shopping street. Tokyo’s culinary culture is not limited to high-end sushi counters. A bowl of soba, crisp tempura, grilled fish, or a simple wagashi sweet can tell a story about seasonality, regional ingredients, and meticulous preparation.
+From there, wander the surrounding streets for traditional snacks and small shops before visiting a food-focused market or neighborhood shopping street. Tokyo’s [culinary](/blog/authentic-food-tours-abroad) culture is not limited to high-end sushi counters. A bowl of soba, crisp tempura, grilled fish, or a simple wagashi sweet can tell a story about seasonality, regional ingredients, and meticulous preparation.
 
 Spend the evening in a different Tokyo district, perhaps the lantern-lit lanes of a traditional dining area or the striking streetscape around Shibuya. The contrast is part of the lesson: Tokyo does not replace its past with its present. It layers them.
 
@@ -77,3 +77,10 @@ Depart from Kyoto or return to Tokyo depending on flight plans. A well-designed 
 For travelers who prefer cultural depth without the uncertainty of managing every reservation and transition alone, a [small group](/blog/how-to-choose-the-best-small-group-guided-tours) can make a real difference. Atlas Global Tours approaches journeys like this with intimate group sizes, experienced local guidance, and room for the unexpected moments that often become the stories travelers remember.
 
 Japan asks visitors to pay attention: to the way a meal is presented, the silence within a temple hall, the precision of a craftsperson’s work, and the courtesy built into everyday exchanges. Give those moments enough time, and your itinerary becomes more than a route between landmarks.
+
+## Keep planning
+
+- [A Japan Guided Itinerary Example for 10 Days](/blog/japan-guided-itinerary-example)
+- [A 10-Day Tunisia Itinerary Example for Curious Travelers](/blog/tunisia-itinerary-example-10-days)
+- [Cultural Itinerary Examples for Meaningful Trips](/blog/cultural-itinerary-examples)
+- Browse all [small-group tours](/tours) with licensed local guides
