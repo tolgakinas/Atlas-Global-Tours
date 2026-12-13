@@ -126,17 +126,14 @@ function tourSeoPlugin(): Plugin {
         } else if (!desc) {
           desc = `Small group boutique journey "${tour.title}" worldwide with licensed local guides.`;
         }
-        const image = tour.hero_image || 'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1200&q=80';
 
         let res = html;
         res = res.replace(/<title>.*?<\/title>/, `<title>${title}</title>`);
         res = res.replace(/<meta name="description" content=".*?" \/>/, `<meta name="description" content="${desc}" />`);
         res = res.replace(/<meta property="og:title" content=".*?" \/>/, `<meta property="og:title" content="${title}" />`);
         res = res.replace(/<meta property="og:description" content=".*?" \/>/, `<meta property="og:description" content="${desc}" />`);
-        res = res.replace(/<meta property="og:image" content=".*?" \/>/, `<meta property="og:image" content="${image}" />`);
         res = res.replace(/<meta name="twitter:title" content=".*?" \/>/, `<meta name="twitter:title" content="${title}" />`);
         res = res.replace(/<meta name="twitter:description" content=".*?" \/>/, `<meta name="twitter:description" content="${desc}" />`);
-        res = res.replace(/<meta name="twitter:image" content=".*?" \/>/, `<meta name="twitter:image" content="${image}" />`);
         return res;
       } catch {
         return html;

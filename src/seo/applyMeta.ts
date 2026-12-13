@@ -1,5 +1,13 @@
 import type { RouteMeta } from './routeMeta.ts';
-import { SITE_NAME, TWITTER_HANDLE } from './siteConfig.ts';
+import {
+  SHARE_IMAGE_ALT,
+  SHARE_IMAGE_HEIGHT,
+  SHARE_IMAGE_PATH,
+  SHARE_IMAGE_WIDTH,
+  SITE_NAME,
+  TWITTER_HANDLE,
+  absoluteUrl,
+} from './siteConfig.ts';
 
 function setMeta(attr: 'name' | 'property', key: string, content: string | null) {
   let el = document.head.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
@@ -47,15 +55,18 @@ export function applyRouteMeta(meta: RouteMeta) {
   setMeta('property', 'og:title', meta.title);
   setMeta('property', 'og:description', meta.description);
   setMeta('property', 'og:url', meta.canonical ?? null);
-  setMeta('property', 'og:image', meta.image);
-  setMeta('property', 'og:image:alt', meta.imageAlt);
+  setMeta('property', 'og:image', absoluteUrl(SHARE_IMAGE_PATH));
+  setMeta('property', 'og:image:type', 'image/png');
+  setMeta('property', 'og:image:width', String(SHARE_IMAGE_WIDTH));
+  setMeta('property', 'og:image:height', String(SHARE_IMAGE_HEIGHT));
+  setMeta('property', 'og:image:alt', SHARE_IMAGE_ALT);
 
   setMeta('name', 'twitter:card', 'summary_large_image');
   setMeta('name', 'twitter:site', TWITTER_HANDLE);
   setMeta('name', 'twitter:title', meta.title);
   setMeta('name', 'twitter:description', meta.description);
-  setMeta('name', 'twitter:image', meta.image);
-  setMeta('name', 'twitter:image:alt', meta.imageAlt);
+  setMeta('name', 'twitter:image', absoluteUrl(SHARE_IMAGE_PATH));
+  setMeta('name', 'twitter:image:alt', SHARE_IMAGE_ALT);
 
   document.head.querySelectorAll('script[data-seo-jsonld]').forEach((el) => el.remove());
   for (const schema of meta.jsonLd) {
