@@ -35,8 +35,8 @@ const JOURNAL_STORE_FILE = path.join(DATA_DIR, 'journal-posts.json');
 const INDEXNOW_STORE_FILE = path.join(DATA_DIR, 'soro-indexnow.json');
 const SORO_CONFIG_FILE = path.join(DATA_DIR, 'soro-config.json');
 
-// Strictly allowlisted WordPress origin for importing already-published Soro posts
-const WORDPRESS_POSTS_ENDPOINT = 'https://atlasglobaltours.com/wp-json/wp/v2/posts';
+// Strictly allowlisted legacy WordPress origin for importing already-published Soro posts
+const WORDPRESS_POSTS_ENDPOINT = 'https://oldsite.atlasglobaltours.com/wp-json/wp/v2/posts';
 const SORO_CONNECTOR_VERSION = '1.5.0';
 const JOURNAL_AUTO_SYNC_INTERVAL_MS = 24 * 60 * 60 * 1000; // 24 hours
 const INITIAL_BOOT_SYNC_DELAY_MS = 8_000;
@@ -391,6 +391,11 @@ export async function syncWordPressJournalPosts(): Promise<{
       }
       if (!res.ok) {
         throw new Error(`WordPress feed responded with HTTP ${res.status}`);
+      }
+
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.toLowerCase().includes('application/json')) {
+        throw new Error(`WordPress feed returned unexpected content-type: ${contentType || 'unknown'}`);
       }
 
       const batch = (await res.json()) as WpRawPost[];

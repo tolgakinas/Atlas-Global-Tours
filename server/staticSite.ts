@@ -152,10 +152,19 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
       `<h2>Frequently Asked Questions</h2><dl>` +
       HOME_FAQS.map((f) => `<dt><strong>${esc(f.question)}</strong></dt><dd>${esc(f.answer)}</dd>`).join('') +
       `</dl>`;
+    const searchFormHtml =
+      '<form action="/tours" method="get" toolname="find_tour" tooldescription="Search Atlas Global Tours small-group multi-day journeys and guided day excursions by destination keyword, region, and tour type.">' +
+      '<label for="static-tour-search">Search tours</label> ' +
+      '<input id="static-tour-search" name="q" type="search" placeholder="Country, city, or theme..." toolparamdescription="Destination, country, city, or travel theme keyword." /> ' +
+      '<select name="region" aria-label="Region" toolparamdescription="Continent to filter by: All, Europe, Asia, or Africa.">' +
+      '<option value="All">All Regions</option><option value="Europe">Europe</option><option value="Asia">Asia</option><option value="Africa">Africa</option>' +
+      '</select> ' +
+      '<button type="submit">Find Your Tour</button></form>';
     return {
       heading: HOME_HEADING,
       content:
         intro +
+        searchFormHtml +
         `<h2>Multi-day small group tours</h2>${tourList(tours.filter((t) => t.tour_type !== 'day'))}` +
         `<h2>Day tours</h2>${tourList(tours.filter((t) => t.tour_type === 'day'))}` +
         journalHtml +

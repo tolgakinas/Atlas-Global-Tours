@@ -186,8 +186,12 @@ export const HomePage: React.FC<HomePageProps> = ({
             </p>
           </div>
 
-          {/* Signature Collette "Find Your Tour" Search Bar */}
+          {/* Signature Collette "Find Your Tour" Search Bar (Declarative WebMCP enabled) */}
           <form
+            action="/tours"
+            method="get"
+            toolname="find_tour"
+            tooldescription="Search Atlas Global Tours small-group multi-day journeys and guided day excursions by destination keyword, region (Europe, Asia, Africa), and tour type."
             onSubmit={handleHeroSearchSubmit}
             className="mt-8 w-full max-w-4xl rounded-xl bg-white p-2.5 sm:p-3 shadow-2xl border border-white/20"
             aria-label="Find your guided tour"
@@ -205,10 +209,12 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </label>
                   <input
                     id="hero-destination-search"
+                    name="q"
                     type="text"
                     value={heroQuery}
                     onChange={(e) => setHeroQuery(e.target.value)}
                     placeholder="Country, city, or theme..."
+                    toolparamdescription="Destination, country, city, or travel theme keyword (for example Cappadocia, rail, Egypt, or hiking)."
                     className="w-full bg-transparent text-sm font-semibold text-ink placeholder:text-muted-foreground/75 focus:outline-none truncate"
                   />
                 </div>
@@ -226,8 +232,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </label>
                   <select
                     id="hero-region-select"
+                    name="region"
                     value={heroRegion}
                     onChange={(e) => setHeroRegion(e.target.value)}
+                    toolparamdescription="Continent or region to filter by: All, Europe, Asia, or Africa."
                     className="w-full appearance-none bg-transparent text-sm font-semibold text-ink focus:outline-none pr-5 cursor-pointer truncate"
                   >
                     <option value="All">All Regions</option>
@@ -251,8 +259,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </label>
                   <select
                     id="hero-style-select"
+                    name="tour_type"
                     value={heroStyle}
                     onChange={(e) => setHeroStyle(e.target.value as 'multi_day' | 'day')}
+                    toolparamdescription="Type of tour: multi_day for multi-day small-group expeditions or day for guided day excursions."
                     className="w-full appearance-none bg-transparent text-sm font-semibold text-ink focus:outline-none pr-5 cursor-pointer truncate"
                   >
                     <option value="multi_day">Multi-Day Tours ({multiDayTours.length})</option>

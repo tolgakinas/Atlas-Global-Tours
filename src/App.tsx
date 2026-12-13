@@ -39,6 +39,7 @@ import { POSTS_DATA } from './data/postsData';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { applyRouteMeta } from './seo/applyMeta';
 import { findDestinationCountry, findTourBySlug, resolveRouteMeta } from './seo/routeMeta';
+import { updateWebMcpBridge } from './utils/webMcp';
 
 // Route guards: render a real 404 instead of silently falling back to
 // another tour or the homepage (prevents duplicate-content soft 404s).
@@ -69,9 +70,30 @@ const AppLayout: React.FC<{
   renderCurrentPage: () => React.ReactNode;
   handleSelectTour: (slug: string) => void;
   handleBookTour: (slug: string) => void;
-}> = ({ currentPath, navigate, renderCurrentPage, handleSelectTour, handleBookTour }) => {
+  handleSelectContinent: (continent: string) => void;
+  handleSelectCountry: (country: string, continent?: string) => void;
+}> = ({
+  currentPath,
+  navigate,
+  renderCurrentPage,
+  handleSelectTour,
+  handleBookTour,
+  handleSelectContinent,
+  handleSelectCountry,
+}) => {
   const { isComparisonModalOpen, closeComparisonModal } = useComparison();
-  const { tours } = useTours();
+  const { tours, setSearchQuery } = useTours();
+
+  // Keep WebMCP browser tools synced with the live catalogue and SPA router
+  useEffect(() => {
+    updateWebMcpBridge({
+      getTours: () => tours,
+      navigate,
+      setSearchQuery,
+      selectContinent: handleSelectContinent,
+      selectCountry: handleSelectCountry,
+    });
+  }, [tours, navigate, setSearchQuery, handleSelectContinent, handleSelectCountry]);
 
   // Keep <head> (title, description, canonical, OG, JSON-LD) in sync during
   // in-app navigation. The server injects the same tags into the initial HTML.
@@ -392,6 +414,8 @@ export default function App() {
                   renderCurrentPage={renderCurrentPage}
                   handleSelectTour={handleSelectTour}
                   handleBookTour={handleBookTour}
+                  handleSelectContinent={handleSelectContinent}
+                  handleSelectCountry={handleSelectCountry}
                 />
               </ComparisonProvider>
             </CurrencyProvider>

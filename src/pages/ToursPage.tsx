@@ -45,6 +45,21 @@ export const ToursPage: React.FC<ToursPageProps> = ({
     setSearch(searchQuery);
   }, [searchQuery]);
 
+  // Apply URL query parameters (?q=...&region=...) from SearchAction or declarative WebMCP form submits
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const q = (params.get('q') || params.get('query') || '').trim();
+    const region = (params.get('region') || '').trim();
+    if (q) {
+      setSearch(q);
+      setSearchQuery(q);
+    }
+    if (region && ['Europe', 'Asia', 'Africa'].includes(region)) {
+      setSelectedContinent(region);
+    }
+  }, [setSearchQuery]);
+
   useEffect(() => {
     if (selectedActivityFilter && selectedActivityFilter !== 'All') {
       setSelectedTheme(selectedActivityFilter);
