@@ -26,6 +26,7 @@ export const TravelerLoginPage: React.FC<TravelerLoginPageProps> = ({ onNavigate
     authLoading,
     signInWithGoogle,
     signInWithEmailPassword,
+    sendPasswordReset,
     logout,
     lookupBookingRemote,
   } = useAuth();
@@ -71,6 +72,22 @@ export const TravelerLoginPage: React.FC<TravelerLoginPageProps> = ({ onNavigate
     }
   };
 
+  const handleForgotPassword = async () => {
+    setAuthError('');
+    setPendingNotice('');
+    const email = loginEmail.trim();
+    if (!email) {
+      setAuthError('Enter your email address above, then choose "Forgot password?" again.');
+      return;
+    }
+    const result = await sendPasswordReset(email);
+    if (result.ok) {
+      setPendingNotice(`If an account exists for ${email}, we've emailed a link to reset your password.`);
+    } else {
+      setAuthError(result.error);
+    }
+  };
+
   const handleGoogleSignIn = async () => {
     setAuthError('');
     setPendingNotice('');
@@ -81,12 +98,7 @@ export const TravelerLoginPage: React.FC<TravelerLoginPageProps> = ({ onNavigate
         onNavigate('/account');
       }
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Unable to complete Google sign-in.';
-      if (msg.includes('popup-closed-by-user')) {
-        setAuthError('Sign-in popup was closed before finishing. Please try again.');
-      } else {
-        setAuthError('Google sign-in could not be completed. Please allow popups and try again.');
-      }
+      setAuthError(err instanceof Error ? err.message : 'Unable to complete Google sign-in.');
     } finally {
       setGoogleLoading(false);
     }
@@ -311,6 +323,15 @@ export const TravelerLoginPage: React.FC<TravelerLoginPageProps> = ({ onNavigate
                     className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground cursor-pointer"
                   >
                     {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                  </button>
+                </div>
+                <div className="mt-1.5 text-right">
+                  <button
+                    type="button"
+                    onClick={() => void handleForgotPassword()}
+                    className="text-xs font-semibold text-primary hover:underline cursor-pointer"
+                  >
+                    Forgot password?
                   </button>
                 </div>
               </div>

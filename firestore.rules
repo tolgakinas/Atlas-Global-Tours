@@ -1,5 +1,36 @@
 rules_version = '2';
 
+// ===============================================================
+// Assumed Data Model: users (Firebase Auth accounts)
+// ===============================================================
+//
+// Collection: users
+// Document ID: the Firebase Auth uid
+// Fields:
+//   - uid: string (required, immutable, == document id)
+//   - email: string (required, immutable, 3-254, lower-cased auth email)
+//   - displayName: string (required, 1-120)
+//   - role: string (required) 'traveller' | 'advisor' | 'operations' | 'admin'
+//                  only admins change it; users may only create 'traveller'
+//                  (the bootstrap admin may create 'admin')
+//   - requestedRole: null | 'traveller' | 'advisor' | 'operations' (required)
+//   - approvalStatus: string (required) 'pending' | 'approved' | 'rejected';
+//                  only admins change it; users create 'pending', or
+//                  'approved' when signing up with Google
+//   - phone: string (optional, <= 40)
+//   - country: string (optional, <= 80)
+//   - photoURL: string (optional, <= 500, http(s) URL)
+//   - registrationProfile: map (optional, <= 20 keys) portal registration answers
+//   - rejectionReason: string (optional, <= 500, admin-written)
+//   - reviewedByUid: string (optional, admin uid, admin-written)
+//   - reviewedAt: timestamp (optional, admin-written)
+//   - createdAt: timestamp (required, immutable, == request.time on create)
+//   - updatedAt: timestamp (required, == request.time on every write)
+//
+// Written by the browser (src/services/accounts.ts). The admin directory
+// lists the collection ordered by createdAt (admins only).
+// ===============================================================
+
 service cloud.firestore {
   match /databases/{database}/documents {
     // =========================================================================
@@ -40,15 +71,30 @@ service cloud.firestore {
       return isVerifiedUser() && request.auth.token.email == 'tolgakinas@gmail.com';
     }
 
+    // Role granted on the caller's own users/{uid} profile by an admin
+    // (approved accounts only). Missing profile => no role.
+    function hasApprovedProfileRole(roleName) {
+      let path = /databases/$(database)/documents/users/$(request.auth.uid);
+      return exists(path)
+        && get(path).data.role == roleName
+        && get(path).data.approvalStatus == 'approved';
+    }
+
     function isAdmin() {
       return isBootstrappedAdmin() || (
-        isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        isVerifiedUser() && (
+          exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+          || hasApprovedProfileRole('admin')
+        )
       );
     }
 
     function isOpsOrAdmin() {
       return isAdmin() || (
-        isVerifiedUser() && exists(/databases/$(database)/documents/operations_staff/$(request.auth.uid))
+        isVerifiedUser() && (
+          exists(/databases/$(database)/documents/operations_staff/$(request.auth.uid))
+          || hasApprovedProfileRole('operations')
+        )
       );
     }
 
@@ -67,17 +113,81 @@ service cloud.firestore {
     // =========================================================================
     // VALIDATION BLUEPRINTS (Verbatim synced with firebase-blueprint.json)
     // =========================================================================
+    function isValidEmail(email) {
+      return email is string
+        && email.size() >= 3 && email.size() <= 254
+        && email.matches('^[a-z0-9._%+\\-]+@[a-z0-9.\\-]+\\.[a-z]{2,}$');
+    }
+
+    // Portal registration answers (src/context/AuthContext.tsx RegistrationProfileData).
+    function isValidRegistrationProfile(p) {
+      return p is map
+        && p.keys().hasOnly([
+          'emergencyContactName', 'emergencyContactPhone', 'passportCountry', 'travelInterests', 'dietaryNotes',
+          'department', 'jobTitle', 'baseCity', 'employeeCode', 'experienceNotes',
+          'agencyName', 'iataClia', 'website', 'yearsExperience', 'specialization'
+        ])
+        && isOptionalString(p, 'emergencyContactName', 120)
+        && isOptionalString(p, 'emergencyContactPhone', 40)
+        && isOptionalString(p, 'passportCountry', 80)
+        && isOptionalString(p, 'travelInterests', 1000)
+        && isOptionalString(p, 'dietaryNotes', 1000)
+        && isOptionalString(p, 'department', 120)
+        && isOptionalString(p, 'jobTitle', 120)
+        && isOptionalString(p, 'baseCity', 120)
+        && isOptionalString(p, 'employeeCode', 60)
+        && isOptionalString(p, 'experienceNotes', 1000)
+        && isOptionalString(p, 'agencyName', 160)
+        && isOptionalString(p, 'iataClia', 60)
+        && isOptionalString(p, 'website', 300)
+        && isOptionalString(p, 'yearsExperience', 40)
+        && isOptionalString(p, 'specialization', 300);
+    }
+
+    // Full schema of a users/{uid} profile, checked on every create AND update.
     function isValidUserProfile(data, userId) {
-      return data.keys().hasAll(['uid', 'displayName', 'email', 'createdAt', 'updatedAt'])
-        && data.keys().hasOnly(['uid', 'displayName', 'email', 'phone', 'photoURL', 'createdAt', 'updatedAt'])
+      return data.keys().hasAll([
+          'uid', 'email', 'displayName', 'role', 'requestedRole', 'approvalStatus', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'email', 'displayName', 'role', 'requestedRole', 'approvalStatus',
+          'phone', 'country', 'photoURL', 'registrationProfile',
+          'rejectionReason', 'reviewedByUid', 'reviewedAt', 'createdAt', 'updatedAt'
+        ])
         && isValidId(data.uid)
         && data.uid == userId
+        && isValidEmail(data.email)
         && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
-        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && data.role in ['traveller', 'advisor', 'operations', 'admin']
+        && (data.requestedRole == null || data.requestedRole in ['traveller', 'advisor', 'operations'])
+        && data.approvalStatus in ['pending', 'approved', 'rejected']
         && isOptionalString(data, 'phone', 40)
-        && isOptionalString(data, 'photoURL', 500)
+        && isOptionalString(data, 'country', 80)
+        && (!('photoURL' in data) || (
+          data.photoURL is string && data.photoURL.size() <= 500 && data.photoURL.matches('^https?://.*')
+        ))
+        && (!('registrationProfile' in data) || isValidRegistrationProfile(data.registrationProfile))
+        && isOptionalString(data, 'rejectionReason', 500)
+        && (!('reviewedByUid' in data) || (
+          data.reviewedByUid is string && data.reviewedByUid.size() <= 128
+        ))
+        && (!('reviewedAt' in data) || data.reviewedAt is timestamp)
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
+    }
+
+    // The only profiles a user may create for themselves (no self-escalation).
+    function isAllowedSelfCreatedProfile(data) {
+      return !data.keys().hasAny(['rejectionReason', 'reviewedByUid', 'reviewedAt'])
+        && (
+          // Email/password registration: least-privilege traveller awaiting approval.
+          (data.role == 'traveller' && data.approvalStatus == 'pending')
+          // Google sign-up: approved traveller, nothing requested.
+          || (data.role == 'traveller' && data.approvalStatus == 'approved' && data.requestedRole == null
+              && request.auth.token.firebase.sign_in_provider == 'google.com')
+          // The bootstrap admin's own profile.
+          || (data.role == 'admin' && data.approvalStatus == 'approved' && isBootstrappedAdmin())
+        );
     }
 
     function isValidRoleGrant(data, targetUid) {
@@ -302,27 +412,50 @@ service cloud.firestore {
 
     // 1. Private User Profiles (PII Isolated)
     match /users/{userId} {
+      // Profiles hold PII: readable only by their owner and admins.
       allow get: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isAdmin());
-      allow list: if isBootstrappedAdmin();
-      allow create: if isVerifiedUser()
+      // Admin team directory (orderBy createdAt).
+      allow list: if isAdmin();
+
+      // Owner creates their own least-privilege profile. Email verification is
+      // not required here: registration writes the profile before the user
+      // has clicked the verification link.
+      allow create: if isSignedIn()
         && isValidId(userId)
-        && isValidUserProfile(incoming(), userId)
         && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && request.auth.token.email is string
+        && incoming().email == request.auth.token.email.lower()
         && incoming().createdAt == request.time
-        && incoming().updatedAt == request.time;
-      allow update: if isVerifiedUser()
+        && incoming().updatedAt == request.time
+        && isAllowedSelfCreatedProfile(incoming());
+
+      allow update: if isSignedIn()
         && isValidId(userId)
         && isValidUserProfile(incoming(), userId)
         && incoming().uid == existing().uid
+        && incoming().email == existing().email
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
         && (
-          isAdmin()
+          // Admins review accounts and assign roles.
+          (
+            isAdmin()
+            && (!('reviewedByUid' in incoming())
+                || incoming().reviewedByUid == existing().get('reviewedByUid', null)
+                || incoming().reviewedByUid == request.auth.uid)
+            && (!('reviewedAt' in incoming())
+                || incoming().reviewedAt == existing().get('reviewedAt', null)
+                || incoming().reviewedAt == request.time)
+          )
+          // Owners may edit contact details only - never role or approval.
           || (
             isOwner(userId)
-            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'phone', 'photoURL', 'updatedAt'])
+            && incoming().diff(existing()).affectedKeys()
+                 .hasOnly(['displayName', 'phone', 'country', 'photoURL', 'updatedAt'])
           )
         );
+
       allow delete: if isAdmin() && isValidId(userId);
     }
 

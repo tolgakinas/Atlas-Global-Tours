@@ -1,6 +1,14 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { onAuthStateChanged, signInWithPopup, signOut } from 'firebase/auth';
-import { auth, googleProvider } from '../firebase';
+import { onAuthStateChanged, signOut } from 'firebase/auth';
+import { auth } from '../firebase';
+import {
+  ensureAccount,
+  registerWithEmail,
+  sendPasswordReset,
+  signInWithEmail,
+  signInWithGoogleAccount,
+  type AccountRecord,
+} from '../services/accounts';
 import { apiFetchJson } from '../utils/apiClient';
 import {
   clearUserSessionToken,
@@ -58,6 +66,21 @@ export interface User {
   photoUrl?: string | null;
   role: UserRole;
   approvalStatus?: AccountApprovalStatus;
+}
+
+/** App user from a Firebase account profile (users/{uid} in Firestore). */
+function userFromAccount(account: AccountRecord): User {
+  return {
+    id: account.uid,
+    uid: account.uid,
+    email: account.email,
+    name: account.displayName || account.email.split('@')[0] || 'Traveler',
+    phone: account.phone || undefined,
+    country: account.country || undefined,
+    photoUrl: account.photoUrl,
+    role: account.role,
+    approvalStatus: account.approvalStatus,
+  };
 }
 
 export interface ClientPassengerInfo {
@@ -210,6 +233,7 @@ interface AuthContextType {
   registerAccount: (
     payload: RegisterAccountPayload
   ) => Promise<{ ok: true; pendingApproval: boolean; message: string } | { ok: false; error: string }>;
+  sendPasswordReset: (email: string) => Promise<{ ok: true } | { ok: false; error: string }>;
   login: (email: string, name?: string, role?: UserRole) => void;
   logout: () => void;
   lookupBooking: (reference: string, email: string) => Booking | null;
@@ -763,15 +787,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   // Listen to Firebase Auth state changes (never stores auth tokens in localStorage)
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
-      if (fbUser) {
-        setUser({
-          id: fbUser.uid,
-          uid: fbUser.uid,
-          email: fbUser.email || '',
-          name: fbUser.displayName || fbUser.email?.split('@')[0] || 'Traveler',
-          photoUrl: fbUser.photoURL,
-          role: 'traveller',
-        });
+      // Email accounts count as signed in only once their address is verified
+      // (registration signs them out again right after sending the link).
+      const isPasswordUser = fbUser?.providerData.every((p) => p.providerId === 'password');
+      if (fbUser && !(isPasswordUser && !fbUser.emailVerified)) {
+        try {
+          const account = await ensureAccount(fbUser);
+          setUser(account.approvalStatus === 'approved' ? userFromAccount(account) : null);
+        } catch {
+          setUser({
+            id: fbUser.uid,
+            uid: fbUser.uid,
+            email: fbUser.email || '',
+            name: fbUser.displayName || fbUser.email?.split('@')[0] || 'Traveler',
+            photoUrl: fbUser.photoURL,
+            role: 'traveller',
+          });
+        }
         await refreshFromDatabase();
       } else if (!getUserSessionToken()) {
         setUser(null);
@@ -810,79 +842,35 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     localStorage.setItem('agt_guides_v2', JSON.stringify(guides));
   }, [guides]);
 
-  // Real Firebase Google Sign-In
+  // Firebase Google Sign-In; profile and role come from Firestore users/{uid}.
   const signInWithGoogle = async (): Promise<User | null> => {
-    const credential = await signInWithPopup(auth, googleProvider);
-    const fbUser = credential.user;
-    const res = await apiFetchJson<{
-      ok?: boolean;
-      user?: {
-        uid: string;
-        email: string;
-        displayName?: string | null;
-        phone?: string | null;
-        photoUrl?: string | null;
-        role: UserRole;
-      };
-    }>('/api/auth/me');
-
-    const syncedUser: User = res.ok && res.data.user
-      ? {
-          id: res.data.user.uid,
-          uid: res.data.user.uid,
-          email: res.data.user.email,
-          name: res.data.user.displayName || fbUser.displayName || res.data.user.email.split('@')[0],
-          phone: res.data.user.phone || undefined,
-          photoUrl: res.data.user.photoUrl || fbUser.photoURL,
-          role: res.data.user.role,
-        }
-      : {
-          id: fbUser.uid,
-          uid: fbUser.uid,
-          email: fbUser.email || '',
-          name: fbUser.displayName || fbUser.email?.split('@')[0] || 'Traveler',
-          photoUrl: fbUser.photoURL,
-          role: 'traveller',
-        };
-
+    const result = await signInWithGoogleAccount();
+    if (!result.ok) {
+      if (result.error === 'Sign-in was cancelled.') return null;
+      throw new Error(result.error);
+    }
+    void clearUserSessionToken();
+    const syncedUser = userFromAccount(result.account);
     setUser(syncedUser);
     await refreshFromDatabase();
     return syncedUser;
   };
 
-  // Server-verified Email + Password Registration (Pending Master Admin Approval)
+  // Firebase Email + Password registration (verification email, pending Master Admin approval)
   const registerAccount = async (
     payload: RegisterAccountPayload
-  ): Promise<{ ok: true; pendingApproval: boolean; message: string } | { ok: false; error: string }> => {
-    try {
-      const res = await fetch('/api/auth/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) {
-        return {
-          ok: false,
-          error: data.error || 'Could not submit registration. Please verify your details.',
-        };
-      }
-      return {
-        ok: true,
-        pendingApproval: Boolean(data.pendingApproval),
-        message:
-          data.message ||
-          'Registration submitted. Your account will be activated once approved by an administrator.',
-      };
-    } catch {
-      return {
-        ok: false,
-        error: 'Network error while submitting registration. Please try again.',
-      };
-    }
-  };
+  ): Promise<{ ok: true; pendingApproval: boolean; message: string } | { ok: false; error: string }> =>
+    registerWithEmail({
+      email: payload.email,
+      password: payload.password,
+      fullName: payload.fullName,
+      phone: payload.phone,
+      country: payload.country,
+      requestedRole: payload.requestedRole,
+      registrationProfile: payload.registrationProfile as Record<string, string | undefined> | undefined,
+    });
 
-  // Server-verified Email + Password Sign-In (Enforces Admin Approval)
+  // Firebase Email + Password sign-in (verified email, approved account, portal role)
   const signInWithEmailPassword = async (
     email: string,
     password: string,
@@ -891,57 +879,39 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     | { ok: true; user: User; advisor: RegisteredAdvisor | null }
     | { ok: false; error: string; approvalStatus?: AccountApprovalStatus }
   > => {
-    try {
-      const res = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password, portal }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok || typeof data.token !== 'string' || !data.user) {
-        return {
-          ok: false,
-          error: data.error || 'Sign-in failed.',
-          approvalStatus: data.approvalStatus,
-        };
-      }
-
-      const expiresAt = Number(data.expiresAt) || Date.now() + 12 * 60 * 60 * 1000;
-      setUserSessionToken(data.token, expiresAt);
-
-      const syncedUser: User = {
-        id: data.user.uid,
-        uid: data.user.uid,
-        email: data.user.email,
-        name: data.user.displayName || data.user.email.split('@')[0],
-        phone: data.user.phone || undefined,
-        country: data.user.country || undefined,
-        photoUrl: data.user.photoUrl || null,
-        role: data.user.role,
-        approvalStatus: data.user.approvalStatus,
-      };
-      setUser(syncedUser);
-
-      let syncedAdvisor: RegisteredAdvisor | null = null;
-      if (data.advisor) {
-        syncedAdvisor = data.advisor as RegisteredAdvisor;
-        setCurrentAdvisor(syncedAdvisor);
-        setRegisteredAdvisors((prev) => {
-          const exists = prev.some(
-            (a) => a.email.toLowerCase() === syncedAdvisor!.email.toLowerCase()
-          );
-          return exists ? prev : [syncedAdvisor!, ...prev];
-        });
-      }
-
-      await refreshFromDatabase();
-      return { ok: true, user: syncedUser, advisor: syncedAdvisor };
-    } catch {
-      return {
-        ok: false,
-        error: 'Network error while contacting authentication server.',
-      };
+    const result = await signInWithEmail(email, password, portal);
+    if (!result.ok) {
+      return { ok: false, error: result.error, approvalStatus: result.approvalStatus };
     }
+    void clearUserSessionToken();
+    const { account } = result;
+    const syncedUser = userFromAccount(account);
+    setUser(syncedUser);
+
+    let syncedAdvisor: RegisteredAdvisor | null = null;
+    if (account.role === 'advisor' || account.role === 'admin') {
+      syncedAdvisor =
+        registeredAdvisors.find((a) => a.email.toLowerCase() === account.email.toLowerCase()) || null;
+      if (!syncedAdvisor && account.role === 'advisor') {
+        syncedAdvisor = {
+          id: `adv-${account.uid.slice(0, 12)}`,
+          name: syncedUser.name,
+          email: account.email,
+          agencyName: account.registrationProfile?.agencyName || 'Approved Travel Partner',
+          iataClia: account.registrationProfile?.iataClia || undefined,
+          phone: account.phone || undefined,
+          country: account.country || 'International',
+          defaultCommissionRate: 20,
+          joinedDate: new Date().toISOString().slice(0, 10),
+        };
+        const created = syncedAdvisor;
+        setRegisteredAdvisors((prev) => [created, ...prev]);
+      }
+      if (syncedAdvisor) setCurrentAdvisor(syncedAdvisor);
+    }
+
+    await refreshFromDatabase();
+    return { ok: true, user: syncedUser, advisor: syncedAdvisor };
   };
 
   // Fallback session setter (used after verified booking reference lookup)
@@ -1349,6 +1319,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         authLoading,
         signInWithGoogle,
         signInWithEmailPassword,
+        sendPasswordReset,
         registerAccount,
         login,
         logout,

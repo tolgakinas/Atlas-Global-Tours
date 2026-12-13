@@ -1,0 +1,247 @@
+/**
+ * Markdown versions of the public pages, for agents that send
+ * `Accept: text/markdown` or fetch `<page>.md` directly.
+ *
+ * The homepage keeps buildHomeMarkdown() from ./agentFiles.ts (index.md);
+ * this module covers every other indexable page: tour and day-tour lists, each
+ * tour (key facts, itinerary, inclusions), each journal article in full, each
+ * destination and the static company pages.
+ *
+ * Used by vite.config.ts (static Hostinger build writes one .md per page) and by
+ * server/seo.ts (Express answers the same requests on the fly).
+ */
+import TurndownService from 'turndown';
+import type { Tour } from '../src/data/toursData.ts';
+import { tourMatchesCountry } from '../src/data/toursData.ts';
+import {
+  ROUTE_ALIASES,
+  STATIC_ROUTES,
+  findDestinationCountry,
+  findTourBySlug,
+  normalizePath,
+  tourDescription,
+  truncateDescription,
+} from '../src/seo/routeMeta.ts';
+import { CONTACT_EMAIL, CONTACT_PHONE, POSTAL_ADDRESS, SITE_NAME, absoluteUrl } from '../src/seo/siteConfig.ts';
+import { SITE_SUMMARY } from './agentFiles.ts';
+
+/** The journal-post fields used here (bundled Post and stored JournalPost both fit). */
+export interface MarkdownPost {
+  slug: string;
+  title: string;
+  excerpt?: string;
+  body?: string;
+  published_at?: string | null;
+  created_at?: string | null;
+  updated_at?: string | null;
+  metaDescription?: string;
+  authorName?: string;
+}
+
+export interface PageMarkdownInput {
+  tours: Tour[];
+  /** Published journal posts. */
+  posts: MarkdownPost[];
+}
+
+/** Path of a page's Markdown file inside dist/ (/tours/x → tours/x.md). */
+export function markdownFileName(path: string): string {
+  return path === '/' ? 'index.md' : `${path.slice(1)}.md`;
+}
+
+function publishedTours(input: PageMarkdownInput): Tour[] {
+  return input.tours.filter((t) => t.is_published !== false);
+}
+
+function postDate(p: MarkdownPost): string {
+  return p.published_at || p.created_at || '';
+}
+
+function sortedPosts(input: PageMarkdownInput): MarkdownPost[] {
+  return [...input.posts].sort((a, b) => postDate(b).localeCompare(postDate(a)));
+}
+
+function isDayTour(tour: Tour): boolean {
+  return tour.tour_type === 'day' || tour.days <= 1;
+}
+
+function formatPrice(cents: number, currency = 'USD'): string {
+  try {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumFractionDigits: 0 }).format(cents / 100);
+  } catch {
+    return `${currency} ${Math.round(cents / 100)}`;
+  }
+}
+
+function tourDuration(tour: Tour): string {
+  if (!isDayTour(tour)) return `${tour.days} days`;
+  return tour.duration_hours ? `${tour.duration_hours} hours` : 'Day tour';
+}
+
+function tourFacts(tour: Tour): string {
+  const parts = [tourDuration(tour)];
+  if (tour.price_cents > 0) parts.push(`from ${formatPrice(tour.price_cents, tour.currency)}`);
+  if (tour.countries?.length) parts.push(tour.countries.join(', '));
+  return parts.join(' · ');
+}
+
+function isoDate(value?: string | null): string | null {
+  if (!value) return null;
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? null : d.toISOString().slice(0, 10);
+}
+
+// ---------------------------------------------------------------------------
+// Markdown
+// ---------------------------------------------------------------------------
+
+const turndown = new TurndownService({ headingStyle: 'atx', bulletListMarker: '-', codeBlockStyle: 'fenced' });
+turndown.remove(['script', 'style', 'iframe', 'noscript']);
+
+/** HTML → Markdown with headings demoted by `shift` levels and relative links made absolute. */
+export function htmlToMarkdown(html: string, shift = 1): string {
+  if (!html) return '';
+  const looksLikeHtml = /<[a-z][\s\S]*>/i.test(html);
+  let md = looksLikeHtml ? turndown.turndown(html) : html.trim();
+  md = md.replace(/^(#{1,6}) /gm, (_m, hashes: string) => `${'#'.repeat(Math.min(6, hashes.length + shift))} `);
+  md = md.replace(/\]\((\/[^)\s]*)\)/g, (_m, p: string) => `](${absoluteUrl(p)})`);
+  return md.replace(/\n{3,}/g, '\n\n').trim();
+}
+
+function mdLink(label: string, path: string): string {
+  return `[${label.replace(/[[\]]/g, '')}](${absoluteUrl(path)})`;
+}
+
+function mdEscape(text: string): string {
+  return (text || '').replace(/\s+/g, ' ').trim();
+}
+
+function tourListItem(tour: Tour): string {
+  return `- ${mdLink(tour.title, `/tours/${tour.slug}`)}: ${tourFacts(tour)}. ${mdEscape(tourDescription(tour))}`;
+}
+
+const MAIN_NAV = ['/tours', '/day-tours', '/blog', '/about', '/contact'];
+
+function contactMarkdown(): string {
+  const a = POSTAL_ADDRESS;
+  return [
+    '## Contact',
+    '',
+    `- Email: ${CONTACT_EMAIL}`,
+    `- Phone: ${CONTACT_PHONE}`,
+    `- Address: ${a.streetAddress}, ${a.addressLocality}, ${a.addressRegion} ${a.postalCode}, ${a.addressCountry}`,
+    `- Enquiries and custom trips: ${absoluteUrl('/contact')}`,
+  ].join('\n');
+}
+
+function finish(path: string, h1: string, summary: string, body: string[]): string {
+  return [`# ${h1}`, '', `> ${mdEscape(summary)}`, '', ...body, '', '---', '', `Canonical page: ${absoluteUrl(path)}`, ''].join('\n');
+}
+
+function tourListDoc(path: '/tours' | '/day-tours', input: PageMarkdownInput): string {
+  const day = path === '/day-tours';
+  const tours = publishedTours(input).filter((t) => (day ? isDayTour(t) : !isDayTour(t)));
+  const route = STATIC_ROUTES[path];
+  const title = day ? 'Day tours & shore excursions' : 'Guided multi-day tours worldwide';
+  return finish(path, title, route.description, [`${tours.length} tours.`, '', ...tours.map(tourListItem)]);
+}
+
+function blogListDoc(input: PageMarkdownInput): string {
+  const route = STATIC_ROUTES['/blog'];
+  return finish(
+    '/blog',
+    'Notes from the road & global dispatches',
+    route.description,
+    sortedPosts(input).map(
+      (p) => `- ${mdLink(p.title, `/blog/${p.slug}`)} (${isoDate(postDate(p)) ?? 'undated'}): ${mdEscape(p.excerpt || '')}`
+    )
+  );
+}
+
+function tourDoc(tour: Tour): string {
+  const path = `/tours/${tour.slug}`;
+  const facts: string[] = [`- Duration: ${tourDuration(tour)}`];
+  if (tour.price_cents > 0) facts.push(`- Price: from ${formatPrice(tour.price_cents, tour.currency)} per person`);
+  if (tour.max_pax) facts.push(`- Group size: ${tour.min_pax ? `${tour.min_pax}–` : 'up to '}${tour.max_pax} guests`);
+  if (tour.countries?.length) facts.push(`- Countries: ${tour.countries.join(', ')}`);
+  if (tour.difficulty) facts.push(`- Difficulty: ${tour.difficulty}`);
+  if (tour.meeting_point) facts.push(`- Meeting point: ${mdEscape(tour.meeting_point)}`);
+  if (tour.best_time) facts.push(`- Best time to go: ${mdEscape(tour.best_time)}`);
+  if (tour.themes?.length) facts.push(`- Themes: ${tour.themes.join(', ')}`);
+
+  const body: string[] = ['## Key facts', '', ...facts];
+  const description = htmlToMarkdown(tour.description || tour.summary || '', 2);
+  if (description) body.push('', '## Overview', '', description);
+  if (tour.daysList?.length) {
+    body.push('', '## Itinerary', '');
+    for (const d of [...tour.daysList].sort((a, b) => a.day_number - b.day_number)) {
+      const label = isDayTour(tour) ? mdEscape(d.title) : `Day ${d.day_number}: ${mdEscape(d.title)}`;
+      body.push(`### ${label}`, '', htmlToMarkdown(d.body || '', 3), '');
+    }
+  }
+  if (tour.includes?.length) body.push('## Included', '', ...tour.includes.map((i) => `- ${mdEscape(i)}`), '');
+  if (tour.excludes?.length) body.push('## Not included', '', ...tour.excludes.map((i) => `- ${mdEscape(i)}`), '');
+  body.push('## Book', '', `Check dates and book online: ${absoluteUrl(`${path}/book`)}`);
+  return finish(path, tour.title, tourDescription(tour), body);
+}
+
+function postDoc(post: MarkdownPost): string {
+  const path = `/blog/${post.slug}`;
+  const summary = truncateDescription(post.metaDescription || post.excerpt || post.title, 300);
+  const meta = [
+    `Published: ${isoDate(postDate(post)) ?? 'unknown'}`,
+    post.updated_at ? `Updated: ${isoDate(post.updated_at)}` : '',
+    `Author: ${post.authorName || `${SITE_NAME} Editorial`}`,
+  ].filter(Boolean);
+  return finish(path, post.title, summary, [meta.join(' · '), '', htmlToMarkdown(post.body || '', 0)]);
+}
+
+function destinationDoc(id: string, input: PageMarkdownInput): string | null {
+  const tours = publishedTours(input);
+  const country = findDestinationCountry(tours, id);
+  if (!country) return null;
+  const matching = tours.filter((t) => tourMatchesCountry(t, country.name, country.continent));
+  return finish(`/destinations/${country.id}`, `${country.name} small group tours`, `${country.subtitle}. ${country.description}`, [
+    '## Highlights',
+    '',
+    ...country.places.map((p) => `- ${mdEscape(p)}`),
+    '',
+    `## Tours (${matching.length})`,
+    '',
+    ...matching.map(tourListItem),
+  ]);
+}
+
+function staticDoc(path: string): string | null {
+  const route = STATIC_ROUTES[path];
+  if (!route || route.noindex) return null;
+  const title = route.title.replace(/\s*\|\s*Atlas Global Tours$/, '');
+  const links = MAIN_NAV.filter((p) => p !== path).map((p) => `- ${mdLink(STATIC_ROUTES[p]?.title.replace(/\s*\|.*$/, '') || p, p)}`);
+  const body = [SITE_SUMMARY, ''];
+  if (path === '/contact' || path === '/about') body.push(contactMarkdown(), '');
+  body.push('## More pages', '', ...links);
+  return finish(path, title, route.description, body);
+}
+
+/**
+ * Markdown for one indexable page, or null when the path is not one (the
+ * homepage included: it is served from buildHomeMarkdown()).
+ */
+export function buildPageMarkdown(rawPath: string, input: PageMarkdownInput): string | null {
+  const normalized = normalizePath(rawPath);
+  const path = ROUTE_ALIASES[normalized] || normalized;
+  const seg = path.split('/').filter(Boolean);
+  if (path === '/') return null;
+  if (path === '/tours' || path === '/day-tours') return tourListDoc(path, input);
+  if (path === '/blog') return blogListDoc(input);
+  if (seg[0] === 'tours' && seg.length === 2) {
+    const tour = findTourBySlug(publishedTours(input), seg[1]);
+    return tour ? tourDoc(tour) : null;
+  }
+  if (seg[0] === 'blog' && seg.length === 2) {
+    const post = input.posts.find((p) => p.slug.toLowerCase() === seg[1].toLowerCase());
+    return post ? postDoc(post) : null;
+  }
+  if (seg[0] === 'destinations' && seg.length === 2) return destinationDoc(seg[1], input);
+  return staticDoc(path);
+}

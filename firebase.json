@@ -1,0 +1,8 @@
+{
+  "firestore": [
+    {
+      "database": "ai-studio-atlasglobaltours-8fb73849-aaae-435c-8d9e-5b77678ff8e6",
+      "rules": "firestore.rules"
+    }
+  ]
+}

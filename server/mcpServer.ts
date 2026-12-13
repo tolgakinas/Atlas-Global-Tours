@@ -33,7 +33,8 @@ const SUPPORTED_PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26'];
 
 const INSTRUCTIONS =
   `${SITE_SUMMARY} Use search_tours to find tours by keyword, country, type, length or budget, ` +
-  'get_tour for the full itinerary, inclusions and upcoming departures of one tour, list_destinations ' +
+  'get_tour for the full itinerary, inclusions and upcoming departures of one tour, check_availability ' +
+  'for bookable departures in a date range (one tour, one country or all), list_destinations ' +
   'for the countries covered, and get_company_info for booking contacts. All data is read-only; ' +
   'bookings are made on the tour page URL each result includes. Prices are per person; prices, departures ' +
   'and seats reflect the live catalogue (refreshed every minute) and are confirmed at checkout.';
@@ -160,6 +161,50 @@ function optNumber(args: ToolArgs, key: string): number | undefined {
   return n;
 }
 
+function optDate(args: ToolArgs, key: string): string | undefined {
+  const v = optString(args, key, 10);
+  if (v === undefined) return undefined;
+  const ms = Date.parse(`${v}T00:00:00Z`);
+  // Round-trip so impossible dates such as 2027-02-30 are refused, not rolled over.
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || Number.isNaN(ms) || new Date(ms).toISOString().slice(0, 10) !== v) {
+    throw new ToolInputError(`"${key}" must be a date in YYYY-MM-DD format.`);
+  }
+  return v;
+}
+
+function addDaysIso(iso: string, days: number): string {
+  return new Date(Date.parse(`${iso}T00:00:00Z`) + days * 86400000).toISOString().slice(0, 10);
+}
+
+const AVAILABILITY_DEFAULT_WINDOW_DAYS = 90;
+const AVAILABILITY_MAX_WINDOW_DAYS = 366;
+
+/** One departure in the shape both this server and server/static/mcp.php read. */
+export interface AvailabilityDeparture {
+  start_date: string;
+  end_date: string | null;
+  price: { amount: number; currency: string } | null;
+  status: string;
+  capacity: number | null;
+  seats_booked: number;
+}
+
+function departureRecords(tour: Tour): AvailabilityDeparture[] {
+  return (tour.departuresList || [])
+    .filter((d) => d.start_date)
+    .map((d) => ({
+      start_date: d.start_date,
+      end_date: d.end_date || null,
+      price: money(d.price_cents || tour.price_cents, tour.currency),
+      status: d.status || 'available',
+      capacity: d.capacity ?? null,
+      seats_booked: d.seats_booked || 0,
+    }));
+}
+
+/** Statuses that never take bookings, whatever the seat count says. */
+const CLOSED_STATUSES = new Set(['sold_out', 'cancelled', 'canceled', 'closed', 'full']);
+
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 
 // The in-browser WebMCP copy of these tools lives in public/webmcp.js: keep names, descriptions and schemas in step.
@@ -235,6 +280,54 @@ const TOOLS: ToolDef[] = [
     },
   },
   {
+    name: 'check_availability',
+    title: 'Check departure availability',
+    description:
+      'Bookable departures between two dates, optionally for one tour (slug) or one country, with seats left. ' +
+      'Only departures with room for the whole party are returned. The window defaults to the next 90 days ' +
+      '(at most 366). Seats and prices are confirmed at checkout on the booking URL.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        slug: { type: 'string', description: 'Tour slug or tour URL. Omit to search every tour.' },
+        country: { type: 'string', description: 'Only tours in this country, e.g. "Jordan".' },
+        from: { type: 'string', description: 'Earliest start date, YYYY-MM-DD (default today; past dates become today).' },
+        to: { type: 'string', description: 'Latest start date, YYYY-MM-DD (default 90 days after "from").' },
+        travelers: { type: 'number', description: 'Party size; departures with fewer seats left are skipped (default 1).' },
+        limit: { type: 'number', description: 'Maximum departures returned (1–100, default 30).' },
+      },
+      additionalProperties: false,
+    },
+    run(args, tours) {
+      const rawSlug = optString(args, 'slug', 300);
+      const country = optString(args, 'country', 80);
+      const today = todayIso();
+      let from = optDate(args, 'from') ?? today;
+      if (from < today) from = today;
+      const to = optDate(args, 'to') ?? addDaysIso(from, AVAILABILITY_DEFAULT_WINDOW_DAYS);
+      if (to < from) throw new ToolInputError('"to" must be on or after "from".');
+      if (to > addDaysIso(from, AVAILABILITY_MAX_WINDOW_DAYS)) {
+        throw new ToolInputError(`The date window can be at most ${AVAILABILITY_MAX_WINDOW_DAYS} days.`);
+      }
+      const travelers = Math.floor(optNumber(args, 'travelers') ?? 1);
+      if (travelers < 1 || travelers > 50) throw new ToolInputError('"travelers" must be between 1 and 50.');
+      const limit = Math.min(100, Math.max(1, Math.floor(optNumber(args, 'limit') ?? 30)));
+
+      let candidates = tours;
+      if (rawSlug) {
+        const slug = rawSlug.replace(/[?#].*$/, '').replace(/\/+$/, '').split('/').pop()!.toLowerCase();
+        candidates = tours.filter((t) => t.slug.toLowerCase() === slug);
+        if (!candidates.length) throw new ToolInputError(`No published tour with slug "${slug}". Use search_tours to find one.`);
+      }
+      if (country) candidates = candidates.filter((t) => tourMatchesCountry(t, country));
+
+      return availabilityResult(
+        candidates.map((t) => ({ summary: tourSummary(t), maxPax: t.max_pax || null, departures: departureRecords(t) })),
+        { from, to, travelers, limit }
+      );
+    },
+  },
+  {
     name: 'list_destinations',
     title: 'List destinations',
     description: 'Countries Atlas Global Tours operates in, with the number of tours and the destination page URL.',
@@ -281,6 +374,46 @@ const TOOLS: ToolDef[] = [
     },
   },
 ];
+
+/**
+ * Shared by the Express tool and mirrored line for line in server/static/mcp.php
+ * (check_availability), so both deployments return the same answer.
+ */
+export function availabilityResult(
+  tours: Array<{ summary: ReturnType<typeof tourSummary>; maxPax: number | null; departures: AvailabilityDeparture[] }>,
+  opts: { from: string; to: string; travelers: number; limit: number }
+) {
+  const rows: Array<Record<string, unknown>> = [];
+  for (const t of tours) {
+    if (t.maxPax && opts.travelers > t.maxPax) continue;
+    for (const d of t.departures) {
+      if (d.start_date < opts.from || d.start_date > opts.to) continue;
+      if (CLOSED_STATUSES.has(d.status)) continue;
+      const seatsLeft = d.capacity == null ? null : Math.max(0, d.capacity - d.seats_booked);
+      if (seatsLeft !== null && seatsLeft < opts.travelers) continue;
+      rows.push({
+        tour_slug: t.summary.slug,
+        tour_title: t.summary.title,
+        tour_url: t.summary.url,
+        booking_url: `${t.summary.url}/book`,
+        start_date: d.start_date,
+        end_date: d.end_date,
+        price: d.price,
+        status: d.status,
+        seats_left: seatsLeft,
+      });
+    }
+  }
+  rows.sort((a, b) =>
+    String(a.start_date).localeCompare(String(b.start_date)) || String(a.tour_slug).localeCompare(String(b.tour_slug))
+  );
+  return {
+    window: { from: opts.from, to: opts.to },
+    travelers: opts.travelers,
+    total: rows.length,
+    departures: rows.slice(0, opts.limit),
+  };
+}
 
 const TOOLS_BY_NAME = new Map(TOOLS.map((t) => [t.name, t]));
 
@@ -519,16 +652,8 @@ export function buildStaticMcpBundle(allTours: Tour[] = TOURS_DATA) {
         },
         summary: tourSummary(t),
         detail,
-        departures: (t.departuresList || [])
-          .filter((d) => d.start_date)
-          .map((d) => ({
-            start_date: d.start_date,
-            end_date: d.end_date || null,
-            price: money(d.price_cents || t.price_cents, t.currency),
-            status: d.status || 'available',
-            capacity: d.capacity ?? null,
-            seats_booked: d.seats_booked || 0,
-          })),
+        max_pax: t.max_pax || null,
+        departures: departureRecords(t),
       };
     }),
     results: {

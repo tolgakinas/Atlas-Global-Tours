@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { getCurrentAccount, isApiResponse } from '../services/accounts';
 import {
   AlertCircle,
   ArrowLeft,
@@ -82,7 +83,28 @@ export const AdminCockpitGate: React.FC<AdminCockpitGateProps> = ({
 
       const sessionRes = await fetch('/api/admin/auth/session', {
         headers: { Authorization: `Bearer ${token}` },
-      });
+      }).catch(() => null);
+
+      // Static hosting has no API: decide from the Firebase account in Firestore.
+      if (!isApiResponse(sessionRes)) {
+        const account = await getCurrentAccount();
+        if (account && account.role === 'admin' && account.approvalStatus === 'approved') {
+          onAuthorized({
+            authorized: true,
+            method: 'google',
+            role: 'admin',
+            uid: account.uid,
+            email: account.email,
+            displayName: account.displayName || account.email || 'Master Administrator',
+            expiresAt: null,
+          });
+        } else if (account) {
+          setDeniedEmail(account.email);
+          setDeniedRole(account.role);
+          setError('This account does not have Master Cockpit administrator privileges.');
+        }
+        return;
+      }
       const sessionData = await sessionRes.json().catch(() => ({}));
 
       if (sessionRes.ok && sessionData.authorized) {

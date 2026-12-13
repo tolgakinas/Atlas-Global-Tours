@@ -219,8 +219,9 @@ export function buildLlmsTxt({ tours, posts }: AgentFileInput): string {
     `Bookings: ${CONTACT_EMAIL} · ${CONTACT_PHONE} · ${POSTAL_ADDRESS.streetAddress}, ` +
       `${POSTAL_ADDRESS.addressLocality}, ${POSTAL_ADDRESS.addressRegion} ${POSTAL_ADDRESS.postalCode}, USA. ` +
       'Prices are per person in each tour\'s listed currency; the tour pages list departures, inclusions and day-by-day itineraries. ' +
-      `A Markdown version of the homepage is served at ${absoluteUrl('/index.md')} ` +
-      '(or request the homepage with `Accept: text/markdown`).',
+      `Every page has a Markdown version: request it with \`Accept: text/markdown\`, or add \`.md\` to the path ` +
+      `(${absoluteUrl('/index.md')} for the homepage, ${absoluteUrl('/tours.md')}, ${absoluteUrl('/tours/<slug>.md')}, ` +
+      `${absoluteUrl('/blog/<slug>.md')}). Tour search and live availability are also available over MCP at ${absoluteUrl('/mcp')}.`,
     '',
     '## Key pages',
     '',
@@ -363,9 +364,11 @@ AddCharset utf-8 .md .txt .xml .json .html
     Header set Access-Control-Allow-Origin "*"
     Header set Cache-Control "public, max-age=3600"
   </Files>
-  # Prerendered pages change with every deploy.
-  <FilesMatch "\\.html$">
+  # Prerendered pages change with every deploy, and each one also has a
+  # Markdown representation chosen by the Accept header.
+  <FilesMatch "\\.(html|md)$">
     Header set Cache-Control "no-cache"
+    Header merge Vary Accept
   </FilesMatch>
 </IfModule>
 
@@ -383,6 +386,12 @@ AddCharset utf-8 .md .txt .xml .json .html
   # Markdown for agents: "Accept: text/markdown" on the homepage gets /index.md.
   RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
   RewriteRule ^(index\\.html)?$ /index.md [L]
+
+  # Every other page: "Accept: text/markdown" gets <page>.md when the build wrote one
+  # (/tours → tours.md, /tours/<slug> → tours/<slug>.md).
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteCond %{DOCUMENT_ROOT}/$1.md -f
+  RewriteRule ^(.+?)/?$ /$1.md [L]
 
   # Clean URLs only: /tours.html → /tours, /index.html → /.
   RewriteCond %{THE_REQUEST} \\s/+index\\.html[\\s?]

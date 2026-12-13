@@ -13,6 +13,7 @@ import {
   buildSitemapXml,
 } from './server/agentFiles.ts';
 import {buildMcpServerCard, buildStaticMcpBundle} from './server/mcpServer.ts';
+import {buildPageMarkdown, markdownFileName} from './server/pageMarkdown.ts';
 import {buildRedirectRules, renderStaticPage, routeFileName, staticRoutePaths} from './server/staticSite.ts';
 import {getBundledArticles} from './server/journalBundle.ts';
 import {toJournalSummary, type JournalPost} from './src/utils/journalPosts.ts';
@@ -80,6 +81,12 @@ function agentFilesPlugin(): Plugin {
           .slice(0, 3)
           .map(({p}) => toJournalSummary(p));
         write(`journal-data/posts/${post.slug}.json`, JSON.stringify({ok: true, post, related}));
+      }
+
+      // Markdown version of every page (the homepage's is index.md, below).
+      for (const route of staticRoutePaths(input)) {
+        const markdown = buildPageMarkdown(route, input);
+        if (markdown !== null) write(markdownFileName(route), markdown);
       }
 
       write('robots.txt', buildRobotsTxt());
