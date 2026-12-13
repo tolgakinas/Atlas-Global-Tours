@@ -2,9 +2,9 @@
 
 > Our Morocco riad review explains what to expect from courtyard stays, from location and service to room comfort, meals, and medina logistics for curious travelers.
 
-A [Morocco](/destinations/morocco) riad review should tell you more than whether the tiles were beautiful. Nearly every well-photographed [riad](/blog/guide-to-moroccan-riads) has a carved doorway, a fountain, and a rooftop view. What determines whether you will love the experience is quieter: how easily you can find it after dark, whether your room gets morning light or street noise, and whether the team makes a historic medina feel welcoming rather than overwhelming.
+A [Morocco](/destinations/morocco) riad review should tell you more than whether the tiles were beautiful. Nearly every well-photographed riad has a carved doorway, a fountain, and a rooftop view. What determines whether you will love the experience is quieter: how easily you can find it after dark, whether your room gets morning light or street noise, and whether the team makes a historic medina feel welcoming rather than overwhelming.
 
-For travelers who want Morocco to feel personal, a good riad can be one of the most memorable parts of the journey. It replaces the anonymous rhythm of a large hotel with the sound of tea being poured in the courtyard, the scent of orange blossom, and conversations with hosts who know the neighborhood. But a riad is not automatically the right choice for every night, every traveler, or every city. Here is how to judge the experience with clear expectations.
+For travelers who want Morocco to feel personal, a good [riad](/blog/guide-to-moroccan-riads) can be one of the most memorable parts of the journey. It replaces the anonymous rhythm of a large hotel with the sound of tea being poured in the courtyard, the scent of orange blossom, and conversations with hosts who know the neighborhood. But a riad is not automatically the right choice for every night, every traveler, or every city. Here is how to judge the experience with clear expectations.
 
 ## What a Morocco Riad Review Should Look For
 
@@ -62,8 +62,15 @@ For guests traveling with [Atlas Global Tours](/about), accommodation choices ar
 
 ## Who Will Love a Morocco Riad?
 
-Riads tend to appeal most to culturally curious travelers, couples seeking a sense of place, solo travelers who appreciate personal hospitality, and small groups who prefer character over standardization. They are ideal for people who can enjoy a little unpredictability when it comes with a richer setting: the turn down a lantern-lit lane, the quiet of a tiled courtyard, the first view across a city of rooftops.
+Riads tend to appeal most to culturally curious travelers, couples seeking a sense of place, [solo travelers](/blog/best-tours-for-solo-travelers) who appreciate personal hospitality, and small groups who prefer character over standardization. They are ideal for people who can enjoy a little unpredictability when it comes with a richer setting: the turn down a lantern-lit lane, the quiet of a tiled courtyard, the first view across a city of rooftops.
 
 They may be less suitable for travelers who need fully step-free access, demand identical room layouts, or want a large property with every amenity on site. Being honest about those preferences does not make a trip less adventurous. It helps you choose accommodations that let you be present for what matters.
 
 On your first evening in a Moroccan riad, take a few minutes before dinner to sit in the courtyard or on the roof. Listen past the bustle of the medina. That small pause often turns a beautiful place to sleep into the moment when Morocco begins to feel close.
+
+## Keep planning
+
+- [Morocco Medina Guide for Confident Travelers](/blog/morocco-medina-guide-confident-travelers)
+- [How to Prepare for Morocco With Confidence](/blog/how-to-prepare-for-morocco)
+- [What Morocco Tour Reviews Should Tell You](/blog/morocco-tour-reviews)
+- Browse all [small-group tours](/tours) with licensed local guides

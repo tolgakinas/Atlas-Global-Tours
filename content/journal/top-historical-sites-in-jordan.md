@@ -4,11 +4,11 @@
 
 Jordan’s history is not confined to museum cases. It rises from rose-red cliffs, appears in remarkably intact Roman streets, and survives in desert frescoes painted more than a millennium ago. For travelers seeking the top historical sites in Jordan, the reward is more than a collection of famous landmarks. It is a journey through Nabataean, Roman, Byzantine, Islamic, and Crusader worlds, often within a single well-planned itinerary.
 
-The country is compact enough to connect major sites comfortably, yet each stop deserves time and context. A knowledgeable local guide can turn a carved façade or weathered stone into a vivid story of trade routes, faith, empire, and everyday life.
+The country is compact enough to connect major sites comfortably, yet each stop deserves time and context. A knowledgeable [local guide](/blog/how-local-guides-add-value) can turn a carved façade or weathered stone into a vivid story of trade routes, faith, empire, and everyday life.
 
 ## Petra: Jordan’s Essential Ancient City
 
-Petra is the site that brings many travelers to Jordan, and it earns its reputation. From the moment you enter the narrow Siq gorge, the approach creates anticipation before the Treasury appears through the stone walls. That famous façade is only the beginning of a vast Nabataean city carved into sandstone and built around ingenious water management.
+[Petra](/tours/immersive-jordan) is the site that brings many travelers to Jordan, and it earns its reputation. From the moment you enter the narrow Siq gorge, the approach creates anticipation before the Treasury appears through the stone walls. That famous façade is only the beginning of a vast Nabataean city carved into sandstone and built around ingenious water management.
 
 Give Petra more than a quick visit if your schedule allows. Beyond the Treasury, the Street of Facades, Royal Tombs, Great Temple, and Colonnaded Street reveal the scale of a city that once prospered through caravan trade between Arabia, [Egypt](/destinations/egypt), and the Mediterranean. The climb to the Monastery is demanding, but the expansive views and quieter atmosphere make it especially rewarding.
 
@@ -75,3 +75,10 @@ Jordan’s leading sites are best experienced as connected chapters rather than 
 A [small-group journey](/blog/benefits-of-small-group-travel) can make that connection easier to feel. With fewer travelers, there is more room for questions, [flexible pacing](/blog/are-small-group-tours-worth-it), and the conversations with local guides that give each place its human dimension. Atlas Global Tours designs Jordan experiences around those moments, pairing essential landmarks with the cultural context that makes them endure.
 
 Leave space in your plans for an unhurried coffee after Jerash, a sunset view from Amman, or a quiet stretch of Petra beyond the main trail. Jordan’s greatest historical sites are unforgettable, but the moments between them often become the memories that stay with you longest.
+
+## Keep planning
+
+- [7 Best UNESCO Sites in Jordan Worth Your Time](/blog/best-unesco-sites-in-jordan)
+- [How to Pack for Jordan: A Smart Travel List](/blog/how-to-pack-for-jordan)
+- [Is Jordan Safe for Couples? A Thoughtful Look](/blog/is-jordan-safe-for-couples)
+- Browse our [small-group tours in Jordan](/destinations/jordan)

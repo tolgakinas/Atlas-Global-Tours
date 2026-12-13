@@ -2,7 +2,7 @@
 
 > Our Japan ryokan etiquette guide helps first-time guests enjoy slippers, shared baths, kaiseki dinners, and quiet traditions with relaxed confidence.
 
-A ryokan stay is one of [Japan](/blog/japan-history-and-culture-guide)’s most memorable travel experiences: tatami floors beneath your feet, a carefully prepared seasonal dinner, and the calm ritual of a hot bath at day’s end. This Japan ryokan etiquette guide will help you arrive prepared, so you can focus less on second-guessing the customs and more on enjoying the extraordinary care behind them.
+A ryokan stay is one of Japan’s most memorable travel experiences: tatami floors beneath your feet, a carefully prepared seasonal dinner, and the calm ritual of a hot bath at day’s end. This Japan ryokan etiquette guide will help you arrive prepared, so you can focus less on second-guessing the customs and more on enjoying the extraordinary care behind them.
 
 A ryokan is not simply a hotel with Japanese décor. It is a traditional inn built around hospitality, quiet consideration, and a rhythm that may feel more structured than an American hotel stay. The expectations are generally gentle rather than intimidating. A respectful attitude, a willingness to follow the house rules, and attention to a few practical details go a long way.
 
@@ -63,3 +63,10 @@ Ryokan stays reward a slower, more attentive style of travel. Keep voices low in
 For travelers joining a thoughtfully planned [small-group journey](/blog/benefits-of-small-group-travel), a ryokan night is especially rewarding because the practical details are easier to navigate with trusted local guidance. Atlas Global Tours values these moments not as a performance of “traditional Japan,” but as a genuine chance to participate in its living customs with care.
 
 When you leave, take a final moment to notice what made the stay feel different: the quiet hallway, the seasonal dish you had never tasted, the warm mineral water, the precision in a folded futon. Ryokan etiquette is ultimately less about getting every rule perfect and more about meeting that care with care of your own.
+
+## Keep planning
+
+- [7 Best Desert Camps in Oman for Meaningful Stays](/blog/best-desert-camps-in-oman)
+- [First Time Egypt Travel Guide for Confident Trips](/blog/first-time-egypt-travel-guide)
+- [How to Plan Japan Rail Travel with Confidence](/blog/how-to-plan-japan-rail-travel)
+- Browse all [small-group tours](/tours) with licensed local guides

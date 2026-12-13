@@ -8,9 +8,9 @@ For culturally curious travelers, food adds a human dimension to an itinerary. I
 
 ## What Culinary Tourism Really Means
 
-Culinary tourism is travel shaped in part by food and drink experiences. That can include a [street-food walk](/blog/authentic-food-tours-abroad) with a local guide, a home-cooked lunch, a visit to a spice market, a vineyard tasting, a cooking class, or a meal that reflects a region’s distinct history. The strongest experiences connect flavor to context.
+Culinary tourism is travel shaped in part by food and drink experiences. That can include a [street-food walk](/blog/authentic-food-tours-abroad) with a [local guide](/blog/how-local-guides-add-value), a home-cooked lunch, a visit to a spice market, a vineyard tasting, a cooking class, or a meal that reflects a region’s distinct history. The strongest experiences connect flavor to context.
 
-Consider the difference between ordering a dish and learning why it is served. In [Turkiye](/destinations/turkiye), a breakfast spread can introduce regional cheeses, preserves, breads, and the unhurried social rhythm of morning. In [Japan](/blog/japan-history-and-culture-guide), a carefully prepared seasonal meal reflects a deep attention to ingredient quality, presentation, and the time of year. In Morocco, a tagine is not just a recognizable dish - it is a window into shared meals, local produce, and centuries of culinary exchange.
+Consider the difference between ordering a dish and learning why it is served. In [Turkiye](/destinations/turkiye), a breakfast spread can introduce regional cheeses, preserves, breads, and the unhurried social rhythm of morning. In Japan, a carefully prepared seasonal meal reflects a deep attention to ingredient quality, presentation, and the time of year. In Morocco, a tagine is not just a recognizable dish - it is a window into shared meals, local produce, and centuries of culinary exchange.
 
 That context matters because food is never separate from place. Climate determines what grows. Faith and tradition influence what is prepared. Trade brings new spices and techniques. Families preserve recipes while adapting them to modern life. A meaningful meal helps travelers see these connections without turning local culture into a performance.
 
@@ -22,7 +22,7 @@ Food naturally lowers the distance between visitor and resident. You may not sha
 
 They also add welcome texture to days of sightseeing. After walking through ancient temples, royal cities, or archaeological sites, a thoughtfully chosen meal offers time to absorb what you have seen. Rather than racing from one photo stop to the next, travelers can settle into a destination’s pace.
 
-For [solo travelers and couples](/blog/guided-cultural-tours-for-couples), culinary experiences can be especially rewarding within a small group. A shared table makes conversation easy, while knowledgeable local guidance removes the uncertainty of choosing where to go or how to order. The result is independence in spirit, with practical support close at hand.
+For [solo travelers and couples](/blog/guided-cultural-tours-for-couples), culinary experiences can be especially rewarding within a [small group](/blog/benefits-of-small-group-travel). A shared table makes conversation easy, while knowledgeable local guidance removes the uncertainty of choosing where to go or how to order. The result is independence in spirit, with practical support close at hand.
 
 ## The Difference Between Eating Well and Traveling Well
 
@@ -61,3 +61,10 @@ Group size matters as well. Smaller groups can more easily sit at family-run res
 The most reassuring tours pair that intimacy with strong planning. Clear inclusions, reliable transportation, knowledgeable local guides, and responsive support allow travelers to enjoy a new dish or unfamiliar dining custom without worrying about the logistics behind it. That balance is especially valuable in destinations where menus, schedules, or dining practices may differ from what you know at home.
 
 The meal you remember most may not be the most elaborate one. It may be warm flatbread passed around a table, a cup of tea offered after a long day, or a regional dish whose story stays with you long after the last bite. Leave space for those moments. They are often where a destination begins to feel less like a place you visited and more like a place you understood.
+
+## Keep planning
+
+- [12 Best Tours for Solo Travelers](/blog/best-tours-for-solo-travelers)
+- [How to Prepare for Morocco With Confidence](/blog/how-to-prepare-for-morocco)
+- [Morocco Medina Guide for Confident Travelers](/blog/morocco-medina-guide-confident-travelers)
+- Browse our [small-group tours in Morocco](/destinations/morocco)

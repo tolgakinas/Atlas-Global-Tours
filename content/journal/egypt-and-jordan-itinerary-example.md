@@ -2,7 +2,7 @@
 
 > Use this Egypt and Jordan itinerary example for 12 memorable days in Cairo, Luxor, Petra, Wadi Rum, and the Dead Sea, paced for real connection and ease.
 
-The pyramids are extraordinary, but the moment many travelers remember most may be quieter: sharing tea with a local host, watching the [Nile](/tours/immersive-egypt) turn gold at sunset, or standing beneath the vast red cliffs of [Wadi Rum](/tours/immersive-jordan) after the day’s visitors have gone. This Egypt and Jordan itinerary example is designed around those moments, pairing essential landmarks with enough breathing room to absorb the places between them.
+The pyramids are extraordinary, but the moment many travelers remember most may be quieter: sharing tea with a local host, watching the Nile turn gold at sunset, or standing beneath the vast red cliffs of [Wadi Rum](/tours/immersive-jordan) after the day’s visitors have gone. This Egypt and Jordan itinerary example is designed around those moments, pairing essential landmarks with enough breathing room to absorb the places between them.
 
 For travelers who want cultural depth without managing every flight, transfer, entrance ticket, and border detail alone, 12 days creates a rewarding balance. You will see the ancient capitals and legendary monuments that brought you here, while still having time for local food, conversation, reflection, and the changing landscapes that make these neighboring countries feel so distinct.
 
@@ -10,7 +10,7 @@ For travelers who want cultural depth without managing every flight, transfer, e
 
 Egypt and Jordan look close together on a map, but they should not be rushed into a one-week sprint. Cairo alone deserves more than a quick overnight stop, and Petra is far more meaningful when you can explore beyond the first view of the Treasury. Add flights, hotel check-ins, road travel, and the practical realities of crossing from one country to another, and a 12-day journey begins to feel sensible rather than indulgent.
 
-This route starts in Cairo, continues to Luxor, then flies onward to Jordan for Amman, Petra, Wadi Rum, and the Dead Sea. It avoids overly long drives in Egypt and leaves the most scenic road travel for Jordan, where distances are manageable and the journey itself becomes part of the experience.
+This route starts in Cairo, continues to [Luxor](/tours/immersive-egypt), then flies onward to Jordan for Amman, Petra, Wadi Rum, and the Dead Sea. It avoids overly long drives in Egypt and leaves the most scenic road travel for Jordan, where distances are manageable and the journey itself becomes part of the experience.
 
 A shorter itinerary can work if you focus only on Cairo, Luxor, Petra, and Wadi Rum. However, it will involve fuller days and fewer unplanned discoveries. If you have 14 or 15 days, consider adding Aswan and Abu Simbel in Egypt, or an extra day in Petra for a longer hike. The best choice depends on your energy, interests, and how much you value a slower pace.
 
@@ -18,7 +18,7 @@ A shorter itinerary can work if you focus only on Cairo, Luxor, Petra, and Wadi 
 
 ### Day 1: Arrive in Cairo
 
-Arrive in Cairo and settle into your hotel before the adventure begins. After a long international flight, resist the urge to pack in major sightseeing. A relaxed welcome dinner is a better introduction to Egypt, offering time to meet fellow travelers, review the journey ahead, and begin adjusting to the rhythm of the city.
+Arrive in Cairo and settle into your hotel before the adventure begins. After a long [international flight](/blog/do-tours-include-airfare), resist the urge to pack in major sightseeing. A relaxed welcome dinner is a better introduction to Egypt, offering time to meet fellow travelers, review the journey ahead, and begin adjusting to the rhythm of the city.
 
 Cairo is energetic, layered, and sometimes overwhelming on first impression. Starting with a well-organized arrival and an experienced local team gives you the confidence to enjoy its intensity rather than be distracted by logistics.
 
@@ -74,7 +74,7 @@ Travelers with strong mobility and an appetite for a climb may choose to hike to
 
 Leave Petra for Wadi Rum, a protected desert landscape of sandstone mountains, open valleys, and shifting color. Explore by 4x4 with local Bedouin guides, whose knowledge of the terrain and traditions gives the desert a personal dimension.
 
-An overnight desert camp is not about giving up comfort. A well-chosen camp offers a warm welcome, a satisfying dinner, and the rare pleasure of a night sky with little urban light. The silence of Wadi Rum is one of the journey’s strongest contrasts to Cairo and Amman.
+An overnight [desert camp](/blog/jordan-desert-camps-wadi-rum-stay) is not about giving up comfort. A well-chosen camp offers a warm welcome, a satisfying dinner, and the rare pleasure of a night sky with little urban light. The silence of Wadi Rum is one of the journey’s strongest contrasts to Cairo and Amman.
 
 ### Day 11: Wadi Rum to the Dead Sea
 
@@ -93,3 +93,10 @@ The strongest Egypt and Jordan itinerary example is not one that squeezes in eve
 A [guided small-group journey](/blog/guided-tours-vs-independent-travel) is particularly valuable across this route because it balances independence with care. With no more than 10 travelers, there is greater room for questions, [flexible pacing](/blog/small-group-travel-guide), and the kind of local encounters that can disappear on a large bus itinerary. Atlas Global Tours pairs that intimate approach with carefully coordinated transportation, knowledgeable [local guides](/blog/how-local-guides-add-value), and clear support throughout the journey.
 
 [Before booking](/blog/how-to-choose-the-best-small-group-guided-tours), consider your walking comfort, interest in tombs and museums, and tolerance for early starts. Egypt and Jordan reward curiosity, but they are active destinations. Pack comfortable shoes, modest layers for religious and historic sites, sun protection, and an open mind. The best days here are rarely the ones that unfold exactly as expected - they are the ones where a guide points out a small detail, a local story changes your perspective, and a place you knew from history suddenly feels wonderfully present.
+
+## Keep planning
+
+- [A Jordan Archaeology Tour Example for 7 Days](/blog/jordan-archaeology-tour-example)
+- [A Japan Guided Itinerary Example for 10 Days](/blog/japan-guided-itinerary-example)
+- [A Small Group Egypt Tour Example: 10 Days](/blog/small-group-egypt-tour-example)
+- Browse all [small-group tours](/tours) with licensed local guides

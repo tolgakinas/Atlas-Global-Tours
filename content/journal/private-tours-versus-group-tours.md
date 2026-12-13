@@ -2,7 +2,7 @@
 
 > Compare private tours versus group tours to find the right balance of flexibility, local connection, value, and peace of mind for your next journey abroad.
 
-A sunrise visit to Petra, a cooking lesson in [Marrakech](/tours/immersive-morocco), a quiet conversation with a local guide in rural Japan - these moments can shape an entire journey. When comparing **private tours versus group tours**, the real question is not simply how you will get from place to place. It is how you want to experience a destination, who you want to share it with, and how much planning you want to carry yourself.
+A sunrise visit to [Petra](/tours/immersive-jordan), a cooking lesson in Marrakech, a quiet conversation with a local guide in rural Japan - these moments can shape an entire journey. When comparing **private tours versus group tours**, the real question is not simply how you will get from place to place. It is how you want to experience a destination, who you want to share it with, and how much planning you want to carry yourself.
 
 Both formats can deliver a rewarding, well-organized trip. The better choice depends on your travel style, your budget, your priorities, and the destination itself. For travelers seeking cultural depth without the uncertainty of arranging every detail alone, the distinction is worth understanding before you book.
 
@@ -12,7 +12,7 @@ A private tour is designed exclusively for you and the people you choose to trav
 
 A group tour brings together travelers who book the same curated itinerary. The group shares transportation, guides, included experiences, and much of the daily schedule. Group size matters greatly: a tour with 35 travelers operates very differently from one capped at 10.
 
-Neither option is automatically more authentic, comfortable, or memorable. A poorly planned private tour can feel rushed and transactional, while a carefully designed small-group journey can create remarkably personal access to local life. Look beyond the label and consider the quality of the itinerary, the expertise of the local guides, and the number of people traveling together.
+Neither option is automatically more authentic, comfortable, or memorable. A poorly planned private tour can feel rushed and transactional, while a carefully designed small-group journey can create remarkably personal access to local life. Look beyond the label and consider the quality of the itinerary, the expertise of the [local guides](/blog/how-local-guides-add-value), and the number of people traveling together.
 
 ## When a Private Tour Makes Sense
 
@@ -66,6 +66,13 @@ Peace of mind is equally important, especially when traveling far from home. Cle
 
 Choose a private tour if personalization is your highest priority, you are traveling with your own party, or your schedule and interests call for a custom approach. It is a strong fit for special occasions, multigenerational travel, and travelers who want full control over each day.
 
-Choose a small-group tour if you value expert planning, a more approachable price point, and the pleasure of sharing meaningful experiences with a limited number of like-minded travelers. It is especially well suited to solo travelers, couples, and friends who want cultural immersion with reassuring structure.
+Choose a small-group tour if you value expert planning, a more approachable price point, and the pleasure of sharing meaningful experiences with a limited number of like-minded travelers. It is especially well suited to solo travelers, [couples](/blog/guided-cultural-tours-for-couples), and friends who want cultural immersion with reassuring structure.
 
 The most rewarding trip is rarely the one with the most stops or the most freedom on paper. It is the one that gives you time to be present: listening to a guide’s story, tasting something unfamiliar, watching daily life unfold, and returning home with memories that feel personal.
+
+## Keep planning
+
+- [Are Single Supplements Required on Small-Group Tours?](/blog/are-single-supplements-required)
+- [Are Small Group Tours Worth It?](/blog/are-small-group-tours-worth-it)
+- [Why Balkans Small Group Journeys Feel Different](/blog/balkans-small-group-journeys)
+- Browse all [small-group tours](/tours) with licensed local guides

@@ -8,7 +8,7 @@ For travelers who want more than a fast-moving checklist, the right guided journ
 
 ## Why the Balkans Reward a Smaller Group
 
-The Balkans are often spoken of as one region, but no two countries feel quite alike. [Croatia](/destinations/croatia)’s Adriatic coast has a different rhythm from inland Bosnia and Herzegovina. Montenegro’s dramatic Bay of Kotor contrasts with the lively capital streets of Serbia or the Ottoman-influenced old towns found farther south. The pleasure is in noticing those changes, not simply collecting country stamps.
+The Balkans are often spoken of as one region, but no two countries feel quite alike. Croatia’s Adriatic coast has a different rhythm from inland Bosnia and Herzegovina. Montenegro’s dramatic Bay of Kotor contrasts with the lively capital streets of Serbia or the Ottoman-influenced old towns found farther south. The pleasure is in noticing those changes, not simply collecting country stamps.
 
 A smaller group makes that easier. Instead of waiting for a [large coach](/blog/small-group-tours-vs-large-tours) to load and unload at every stop, travelers can move with greater ease through historic centers, family-run restaurants, markets, and narrow cobblestone lanes. There is more room to ask questions, adjust the pace when a place deserves extra time, and have real conversations with a [local guide](/blog/how-local-guides-add-value).
 
@@ -16,7 +16,7 @@ That intimacy matters especially in a region with a complex recent past. A knowl
 
 ## What Makes Balkans Small Group Journeys Meaningful
 
-A well-designed itinerary should pair celebrated landmarks with the experiences that make a destination feel lived-in. In Dubrovnik, that may mean understanding the city beyond its famous walls. In Sarajevo, it may mean seeing how mosques, churches, and synagogues exist within a compact historic center, then sitting down for a traditional meal that reflects the city’s crossroads identity.
+A well-designed itinerary should pair celebrated landmarks with the experiences that make a destination feel lived-in. In Dubrovnik, that may mean understanding the city beyond its famous walls. In Sarajevo, it may mean seeing how [mosques](/blog/how-to-respect-mosque-etiquette), churches, and synagogues exist within a compact historic center, then sitting down for a traditional meal that reflects the city’s crossroads identity.
 
 The most memorable moments are often unplanned in feeling, even when they are carefully arranged. A local host explains the proper way to enjoy rakija. A guide points out the family recipes behind a regional dish. A scenic drive becomes more than a transfer because someone can explain the villages, valleys, and cultural shifts along the route.
 
@@ -57,3 +57,10 @@ The Balkans are ideal for travelers who enjoy contrast. One day may bring Veneti
 Come prepared for variety. Menus, customs, road conditions, and rhythms can change quickly from one border to the next. That is part of the appeal, but it also calls for flexibility. A [small-group setting](/blog/benefits-of-small-group-travel) offers the support to embrace those changes without feeling overwhelmed.
 
 The best Balkan journeys leave room for the moments no itinerary can fully promise: an evening light falling across a stone square, a table that lingers long after dessert, or a local story that changes the way you see a place. Choose a trip with enough care behind it to make room for those moments. They are often the ones that stay with you longest.
+
+## Keep planning
+
+- [Balkans Tour Review: Is Small-Group Travel Worth It?](/blog/balkans-tour-review-small-group-travel)
+- [Why Balkan Small Group Tours Work So Well](/blog/why-balkan-small-group-tours-work-so-well)
+- [Why Small-Group Guided Vacations Feel Different](/blog/why-small-group-guided-vacations-feel-different)
+- Browse all [small-group tours](/tours) with licensed local guides

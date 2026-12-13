@@ -4,7 +4,7 @@
 
 A beautiful itinerary can be carefully planned, your [passport](/blog/what-documents-are-needed-international-travel) can be ready, and your bags can be packed - but a last-minute vaccine question can still disrupt an international journey. Travel vaccine requirements are not one universal checklist. They can depend on your destination, transit countries, season, planned activities, health history, and sometimes the country you visited immediately before your trip.
 
-For travelers joining a culturally rich small-group journey, the goal is not to over-medicalize travel. It is to prepare thoughtfully, protect your health, and arrive ready to focus on the souks of [Morocco](/destinations/morocco), the temples of Japan, the desert landscapes of Jordan, or the lively streets of India. A little advance planning provides real peace of mind.
+For travelers joining a culturally rich small-group journey, the goal is not to over-medicalize travel. It is to prepare thoughtfully, protect your health, and arrive ready to focus on the souks of Morocco, the temples of Japan, the desert landscapes of [Jordan](/destinations/jordan), or the lively streets of India. A little advance planning provides real peace of mind.
 
 ## Start With the Difference Between Required and Recommended Vaccines
 
@@ -28,9 +28,9 @@ Bring your immunization records if you have them. If you do not, a provider can 
 
 A travel health appointment works best when you come prepared with the details. Share your planned departure date, every country you will visit, and all layovers. Mention whether you expect to spend time in villages, on hiking trails, near animals, or in areas with limited medical facilities.
 
-Also be candid about how you like to travel. Travelers who prefer hotel-based cultural touring in cities may have different recommendations than those planning a long trek, an extended rural stay, or independent travel before or after a guided tour. Neither approach is better, but the risks and precautions can differ.
+Also be candid about how you like to travel. Travelers who prefer hotel-based cultural touring in cities may have different recommendations than those planning a long trek, an extended rural stay, or [independent travel](/blog/guided-tours-vs-independent-travel) before or after a guided tour. Neither approach is better, but the risks and precautions can differ.
 
-For many well-designed [guided journeys](/blog/are-guided-tours-safe-abroad), local expertise reduces avoidable uncertainty. Carefully selected accommodations, organized transportation, sensible pacing, and knowledgeable local guides can help travelers experience a destination with greater confidence. They do not replace personal medical advice, but they are meaningful parts of traveling well.
+For many well-designed [guided journeys](/blog/are-guided-tours-safe-abroad), local expertise reduces avoidable uncertainty. Carefully selected accommodations, organized transportation, sensible pacing, and knowledgeable [local guides](/blog/how-local-guides-add-value) can help travelers experience a destination with greater confidence. They do not replace personal medical advice, but they are meaningful parts of traveling well.
 
 ## Keep Documentation Accessible, Not Buried
 
@@ -50,7 +50,7 @@ A few practical habits can make a meaningful difference:
 - Drink safe water and be mindful with ice, raw foods, and street food when your clinician advises extra caution.
 - Carry oral rehydration supplies and a small personal health kit suited to your needs.
 - Pace yourself in heat, high altitude, or tightly scheduled travel days.
-- Know how to reach your [travel insurance](/blog/how-to-choose-travel-insurance) assistance provider if you need medical support abroad.
+- Know how to reach your travel insurance assistance provider if you need medical support abroad.
 
 These steps are not about avoiding local cuisine or keeping a destination at arm’s length. They are about enjoying a shared meal, a mountain viewpoint, or a late-afternoon market with fewer preventable interruptions.
 
@@ -67,3 +67,9 @@ If you have a history of severe allergies or prior vaccine reactions, raise that
 The most rewarding international trips leave room for surprise: an unexpected conversation with a local artisan, a family recipe shared over dinner, a quiet moment at an ancient site before the crowds arrive. Health preparation helps protect that space.
 
 Atlas Global Tours believes cultural immersion feels even richer when the major details have been considered with care. Confirm your travel vaccine requirements early, keep your documents organized, and seek personalized medical guidance well before departure. Then you can step into the journey with confidence, curiosity, and more attention for the places and people you came to experience.
+
+## Keep planning
+
+- [Visa Requirements Morocco for U.S. Travelers](/blog/visa-requirements-morocco-us-travelers)
+- [When to Book International Guided Tours for the Best Trip](/blog/when-to-book-international-guided-tours)
+- Browse all [small-group tours](/tours) with licensed local guides

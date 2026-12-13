@@ -10,7 +10,7 @@ Egypt can feel wonderfully intense - ancient temples, busy city streets, the cal
 
 Egypt is a destination of contrasts. Cairo is large, lively, and often traffic-heavy. Luxor and Aswan move at a different rhythm, shaped by the Nile and the extraordinary concentration of ancient sites nearby. You may spend a morning inside a pharaoh's tomb and an evening sharing a meal in a neighborhood restaurant where families gather late into the night.
 
-For a first visit, trying to cover every corner of the country can dilute the experience. Most travelers should focus on Cairo and Giza, Luxor, Aswan, and a [Nile cruise](/blog/nile-cruise-tour-review) or Nile-based journey between the two. This route offers Egypt's most significant archaeological highlights while giving you a clearer sense of the country's geography and daily life.
+For a first visit, trying to cover every corner of the country can dilute the experience. Most travelers should focus on Cairo and Giza, Luxor, Aswan, and a Nile cruise or Nile-based journey between the two. This route offers Egypt's most significant archaeological highlights while giving you a clearer sense of the country's geography and daily life.
 
 Allow at least eight to ten days if possible. A shorter trip can work, but Egypt's distances, flight schedules, and full days of sightseeing make breathing room valuable. An extra night in Cairo or Aswan can protect the trip from a delayed flight and give you time to absorb what you have seen.
 
@@ -26,7 +26,7 @@ Ramadan can be a memorable time to visit, with special evening energy and genero
 
 U.S. travelers should review current passport, visa, and entry requirements before booking and again shortly before departure, as regulations can change. Your passport should have sufficient validity beyond your travel dates. Keep digital and printed copies of your passport, [travel insurance](/blog/how-to-choose-travel-insurance) details, flight information, and hotel contacts in separate places.
 
-The Egyptian pound is the local currency. Cards are accepted at many hotels, larger restaurants, and upscale shops, but cash remains useful for small purchases, tips, and local markets. Carry small bills when possible. Tipping, often called baksheesh, is part of everyday service culture, from restroom attendants to luggage help. It should feel like a courteous acknowledgment, not a stressful calculation. A knowledgeable local guide can make customary amounts clear.
+The Egyptian pound is the local currency. Cards are accepted at many hotels, larger restaurants, and upscale shops, but cash remains useful for small purchases, tips, and local markets. Carry small bills when possible. [Tipping](/blog/tour-tipping-etiquette), often called baksheesh, is part of everyday service culture, from restroom attendants to luggage help. It should feel like a courteous acknowledgment, not a stressful calculation. A knowledgeable local guide can make customary amounts clear.
 
 Comprehensive travel insurance is a wise choice for Egypt, particularly for medical care, trip interruption, and baggage delays. The best travel planning combines excitement with practical safeguards, so you can stay present when the journey begins.
 
@@ -34,7 +34,7 @@ Comprehensive travel insurance is a wise choice for Egypt, particularly for medi
 
 Egypt is welcoming to international visitors, and major tourism areas are accustomed to a wide range of clothing. Still, modest, breathable attire is the most comfortable and culturally considerate choice. Loose linen or cotton, lightweight long pants or skirts, and tops that cover shoulders work well in cities and at religious sites.
 
-Women may want a light scarf for mosque visits or extra sun protection. Men should avoid relying on shorts for every day, especially when visiting more traditional neighborhoods or religious spaces. Comfortable walking shoes are essential. Temple floors are uneven, tombs can have narrow passages, and a day at Giza involves much more walking than many travelers anticipate.
+Women may want a light scarf for [mosque](/blog/how-to-respect-mosque-etiquette) visits or extra sun protection. Men should avoid relying on shorts for every day, especially when visiting more traditional neighborhoods or religious spaces. Comfortable walking shoes are essential. Temple floors are uneven, tombs can have narrow passages, and a day at Giza involves much more walking than many travelers anticipate.
 
 Pack a refillable water bottle, sunscreen, sunglasses, a hat, a light layer for cool mornings or air-conditioned interiors, and modest clothing for sacred places. Bring any prescription medications in their original containers, along with a small supply of basic remedies for stomach upset. There is no prize for packing heavy - laundry is often available, and a lighter bag makes domestic flights and hotel changes easier.
 
@@ -73,3 +73,10 @@ Food is another meaningful route into the country. Try koshari, ful medames, taa
 ## Make room for the unexpected
 
 The best Egypt trip is not the one with the longest checklist. It is the one that leaves space for a sunset felucca ride in Aswan, a conversation with a guide that reframes a monument, or a quiet moment watching the Nile pass from a hotel terrace. Arrive prepared, travel respectfully, and let the country reveal itself at a human pace.
+
+## Keep planning
+
+- [A Small Group Egypt Tour Example: 10 Days](/blog/small-group-egypt-tour-example)
+- [Cultural Itinerary Examples for Meaningful Trips](/blog/cultural-itinerary-examples)
+- [Nile Cruise Tour Review for Thoughtful Travelers](/blog/nile-cruise-tour-review)
+- Browse all [small-group tours](/tours) with licensed local guides

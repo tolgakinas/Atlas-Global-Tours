@@ -28,7 +28,7 @@ Rooftop terraces matter here. Breakfast above the city, with the Atlas Mountains
 
 Fes has one of the world’s most atmospheric historic quarters, and a riad stay places you in the middle of it. The medina is dense, hilly, and full of surprises: mosaic-covered madrasas, workshops, food stalls, and small passages that seem to turn in every direction.
 
-Because walking distances and elevation can be greater here, location and access deserve extra attention. Some riads require a longer walk from the nearest vehicle drop-off. That may be part of the charm for travelers who enjoy historic neighborhoods, but it is less ideal for anyone with limited mobility or heavy luggage. Staff assistance and a knowledgeable local guide remove much of the friction.
+Because walking distances and elevation can be greater here, location and access deserve extra attention. Some riads require a longer walk from the nearest vehicle drop-off. That may be part of the charm for travelers who enjoy historic neighborhoods, but it is less ideal for anyone with limited mobility or heavy luggage. Staff assistance and a knowledgeable [local guide](/blog/how-local-guides-add-value) remove much of the friction.
 
 ### Essaouira: Coastal Calm and Character
 
@@ -63,3 +63,10 @@ It is also wise to embrace a little imperfection. A centuries-old house may have
 That is particularly valuable on arrival. Instead of searching for an unmarked door after a long flight, you can be welcomed, settled in, and ready to begin. Atlas Global Tours builds this kind of care into its Morocco journeys, pairing intimate group travel with local expertise and accommodations chosen for both atmosphere and reassurance.
 
 The right riad does more than provide a bed between sightseeing days. It gives you a gentler way to enter Morocco: through a courtyard, over a glass of tea, and into the everyday rhythms of a city that reveals itself slowly. Leave room in your schedule to enjoy it.
+
+## Keep planning
+
+- [Morocco Hidden Gems Itinerary for 10 Thoughtful Days](/blog/morocco-hidden-gems-itinerary-10-days)
+- [Nile Cruise Tour Review for Thoughtful Travelers](/blog/nile-cruise-tour-review)
+- [Guided Travel Packing Tips for Cultural Journeys](/blog/guided-travel-packing-tips)
+- Browse all [small-group tours](/tours) with licensed local guides

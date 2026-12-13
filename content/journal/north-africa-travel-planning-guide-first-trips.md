@@ -8,7 +8,7 @@ For many American travelers, the question is not whether North Africa is worth v
 
 ## Choose Your North Africa Experience First
 
-North Africa is not a single travel experience. Morocco may draw you in with imperial cities, mountain villages, Atlantic coastlines, and labyrinthine souks. Egypt offers an extraordinary concentration of ancient sites, from the pyramids of Giza to temples lining the Nile. Tunisia combines Roman ruins, Mediterranean character, Saharan scenery, and a more compact geography that can suit a first regional trip.
+North Africa is not a single travel experience. Morocco may draw you in with imperial cities, mountain villages, Atlantic coastlines, and labyrinthine souks. Egypt offers an extraordinary concentration of ancient sites, from the pyramids of Giza to temples lining the [Nile](/tours/immersive-egypt). Tunisia combines Roman ruins, Mediterranean character, Saharan scenery, and a more compact geography that can suit a first regional trip.
 
 Start with the kind of memories you want to bring home. If you picture artisans at work, fragrant markets, and a night under desert skies, Morocco may be the natural fit. If you have spent years wanting to stand before the Great Pyramids and trace the story of pharaohs along the Nile, Egypt deserves more than a quick add-on. If you value layered history with time for coastal cafés and archaeological sites, Tunisia can be especially rewarding.
 
@@ -26,7 +26,7 @@ Religious holidays and major festivals can add wonderful cultural context, but t
 
 ## Build a Route With Breathing Room
 
-The most memorable itineraries rarely try to see every famous place. They create a clear arc: a few major highlights, varied settings, and time to notice the details. In Morocco, that might mean balancing [Marrakech](/tours/immersive-morocco) with Fez, the Atlas Mountains, and the Sahara. In Egypt, it may mean [Cairo, Luxor, and a Nile cruise](/destinations/egypt) rather than adding every possible city. In Tunisia, it could mean Tunis and [Carthage](/tours/immersive-tunisia), Kairouan, El Jem, and the southern desert landscapes.
+The most memorable itineraries rarely try to see every famous place. They create a clear arc: a few major highlights, varied settings, and time to notice the details. In Morocco, that might mean balancing [Marrakech](/tours/immersive-morocco) with Fez, the Atlas Mountains, and the Sahara. In Egypt, it may mean [Cairo, Luxor, and a Nile cruise](/destinations/egypt) rather than adding every possible city. In Tunisia, it could mean Tunis and Carthage, Kairouan, El Jem, and the southern desert landscapes.
 
 Be realistic about travel days. A map can make distances look manageable, but winding mountain roads, city traffic, airport procedures, and desert drives change the pace. A five-hour transfer can be scenic and worthwhile, yet it still shapes how much energy you have for an afternoon visit.
 
@@ -34,7 +34,7 @@ Aim for no more than one major activity on most travel days, particularly after 
 
 ## Prepare the Practical Details Early
 
-Your passport should generally be valid for at least six months beyond your return date, and you should review current entry rules well before booking flights. Visa requirements can change based on destination, length of stay, and passport type, so verify details through official government sources rather than relying on outdated advice.
+Your [passport](/blog/what-documents-are-needed-international-travel) should generally be valid for at least six months beyond your return date, and you should review current entry rules well before booking flights. Visa requirements can change based on destination, length of stay, and passport type, so verify details through official government sources rather than relying on outdated advice.
 
 [Travel insurance](/blog/how-to-choose-travel-insurance) is equally worth arranging early. Look for coverage that fits your needs for medical care, trip interruption, delays, and lost baggage. If you have health concerns or take prescription medications, bring enough for the full journey in original labeled containers and keep them in your carry-on bag.
 
@@ -73,3 +73,10 @@ North Africa can feel wonderfully welcoming, but smart travel habits still matte
 A thoughtfully organized journey removes much of the friction without removing the sense of discovery. When [airport transfers](/blog/do-tours-provide-airport-transfers), well-located accommodations, local guides, and realistic travel times are handled in advance, you can be fully present for the moments that cannot be scheduled: the first taste of a family recipe, the light on ancient stone, or an unexpected conversation over tea.
 
 Give North Africa the time and attention it asks for. Travel with curiosity, pack patience alongside your essentials, and leave space in every day for the country to surprise you.
+
+## Keep planning
+
+- [A Guide to Moroccan Riads for Thoughtful Travelers](/blog/guide-to-moroccan-riads)
+- [Guided Travel Packing Tips for Cultural Journeys](/blog/guided-travel-packing-tips)
+- [How to Choose the Best Small Group Guided Tours](/blog/how-to-choose-the-best-small-group-guided-tours)
+- Browse all [small-group tours](/tours) with licensed local guides

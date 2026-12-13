@@ -20,23 +20,23 @@ That does not mean small groups are automatically sustainable. Air travel still 
 
 The pace of a trip has a direct effect on its footprint and its quality. Constantly changing hotels, driving long distances each day, and chasing every landmark can create unnecessary emissions and leave little room for meaningful connection. A more considered route often uses longer stays in key destinations and combines major highlights with nearby local experiences.
 
-For example, an [itinerary in Jordan](/blog/egypt-and-jordan-itinerary-example) may include Petra and Wadi Rum, but it can also make room for a meal prepared by local hosts or time with a guide who explains Bedouin customs beyond the familiar photographs. In Japan, a visit to Kyoto’s celebrated temples becomes more rewarding when travelers also understand etiquette in sacred spaces and support small businesses outside the most crowded corridors.
+For example, an [itinerary in Jordan](/blog/egypt-and-jordan-itinerary-example) may include [Petra](/tours/immersive-jordan) and Wadi Rum, but it can also make room for a meal prepared by local hosts or time with a guide who explains Bedouin customs beyond the familiar photographs. In Japan, a visit to Kyoto’s celebrated temples becomes more rewarding when travelers also understand etiquette in sacred spaces and support small businesses outside the most crowded corridors.
 
 Thoughtful pacing also supports traveler well-being. There is a difference between an immersive day and an exhausting one. Time to rest, reflect, and explore independently helps travelers arrive at each encounter with greater curiosity and respect.
 
 ### Ask where your travel spending goes
 
-Tourism can be a powerful source of local income, but only when money reaches local people and businesses. Travelers should look for tours that work with local guides, drivers, hotels, restaurants, craftspeople, and activity providers whenever practical. Local expertise is not an add-on. It is central to a journey that is both culturally rich and responsibly managed.
+Tourism can be a powerful source of local income, but only when money reaches local people and businesses. Travelers should look for tours that work with [local guides](/blog/how-local-guides-add-value), drivers, hotels, restaurants, craftspeople, and activity providers whenever practical. Local expertise is not an add-on. It is central to a journey that is both culturally rich and responsibly managed.
 
 This is especially relevant when shopping. Bargaining may be part of the local culture in some markets, but pushing a skilled artisan or small vendor to an unsustainable price is rarely a meaningful victory. Buy fewer items with more intention. Ask who made them, choose locally produced goods when possible, and recognize the work behind handmade textiles, ceramics, spices, and art.
 
-There are occasions when international hotel brands or larger suppliers are the most practical choice due to location, safety standards, accessibility, or reliable infrastructure. [Responsible travel](/responsible-travel) is not about rejecting every larger business. It is about balancing comfort and operational confidence with opportunities that keep more value within the destination.
+There are occasions when international hotel brands or larger suppliers are the most practical choice due to location, safety standards, accessibility, or reliable infrastructure. [Responsible travel](/blog/responsible-travel-choices) is not about rejecting every larger business. It is about balancing comfort and operational confidence with opportunities that keep more value within the destination.
 
 ## Travel With Cultural Humility
 
 The most respectful travelers arrive ready to learn, not simply to consume experiences. A local guide can offer essential context on dress, photography, greetings, religious customs, and appropriate behavior. Following that guidance is one of the simplest and most powerful ways to travel well.
 
-At a mosque, temple, or monastery, observe the rules around clothing, footwear, and photography. In homes and villages, ask before taking photographs of people, especially children. When visiting sites shaped by colonialism, conflict, or faith, resist the urge to turn every moment into social media content. Some experiences deserve attention without a camera between you and the place.
+At a [mosque](/blog/how-to-respect-mosque-etiquette), temple, or monastery, observe the rules around clothing, footwear, and photography. In homes and villages, ask before taking photographs of people, especially children. When visiting sites shaped by colonialism, conflict, or faith, resist the urge to turn every moment into social media content. Some experiences deserve attention without a camera between you and the place.
 
 Learning a few words in the local language also changes the tone of an interaction. A greeting, a thank-you, or a polite request will not make someone fluent, but it signals respect. So does patience when service, traffic, or daily rhythms differ from what feels familiar at home.
 
@@ -69,3 +69,9 @@ The choices made between planned activities matter as much as the itinerary itse
 Most of all, bring home more than photographs. Share what you learned about the people behind the places you visited. Recommend businesses that treated you well. Let your memories reflect not only what you saw, but how you participated.
 
 The most rewarding journeys ask something small of us: to slow down, pay attention, and leave a place with the same dignity and possibility it offered when we arrived.
+
+## Keep planning
+
+- [Sustainable Tourism That Deepens Every Journey](/blog/sustainable-tourism)
+- [Sustainable Tourism Future Trends to Watch](/blog/sustainable-tourism-future-trends)
+- Browse all [small-group tours](/tours) with licensed local guides

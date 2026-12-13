@@ -2,9 +2,9 @@
 
 > Plan Egypt tours with intimate groups, trusted local guides, and time for temples, Nile life, markets, and meaningful cultural connection at an easy pace.
 
-The difference between seeing [Egypt](/destinations/egypt) and feeling changed by it often comes down to how you move through the country. The best Egypt tours do more than arrange a photo stop at the Pyramids of Giza. They create space to hear a guide explain an ancient inscription, share a meal with local flavor, watch daily life unfold along the [Nile](/tours/immersive-egypt), and absorb the remarkable layers of history without feeling rushed from one monument to the next.
+The difference between seeing Egypt and feeling changed by it often comes down to how you move through the country. The best Egypt tours do more than arrange a photo stop at the Pyramids of Giza. They create space to hear a guide explain an ancient inscription, share a meal with local flavor, watch daily life unfold along the [Nile](/tours/immersive-egypt), and absorb the remarkable layers of history without feeling rushed from one monument to the next.
 
-Egypt is not a destination that rewards a checklist alone. Its famous sites are extraordinary, but the most memorable moments often happen between them: a quiet sunrise over the river, the scent of fresh bread in a Cairo street, or a conversation that adds human context to a temple built thousands of years ago. For travelers who value cultural depth with dependable planning, a thoughtfully designed small-group journey offers a far richer way to experience it.
+[Egypt](/destinations/egypt) is not a destination that rewards a checklist alone. Its famous sites are extraordinary, but the most memorable moments often happen between them: a quiet sunrise over the river, the scent of fresh bread in a Cairo street, or a conversation that adds human context to a temple built thousands of years ago. For travelers who value cultural depth with dependable planning, a thoughtfully designed small-group journey offers a far richer way to experience it.
 
 ## What Makes Egypt Tours Worth Taking
 
@@ -20,7 +20,7 @@ The format matters. Large coach tours may cover a great deal of ground, but they
 
 Cairo is an intense, energetic introduction to Egypt, where ancient history and modern life meet at full volume. The Pyramids of Giza and the Great Sphinx deserve their place at the top of any itinerary. Seeing their scale in person is one of travel's great humbling experiences.
 
-Yet Cairo should not be reduced to a single morning on the Giza Plateau. Time at the Egyptian Museum or the Grand Egyptian Museum, depending on the itinerary and access, helps place the artifacts and royal stories in context. Visits to historic districts, mosques, markets, and local restaurants reveal another side of the city: one shaped by centuries of trade, faith, craftsmanship, and family life.
+Yet Cairo should not be reduced to a single morning on the Giza Plateau. Time at the Egyptian Museum or the Grand Egyptian Museum, depending on the itinerary and access, helps place the artifacts and royal stories in context. Visits to historic districts, [mosques](/blog/how-to-respect-mosque-etiquette), markets, and local restaurants reveal another side of the city: one shaped by centuries of trade, faith, craftsmanship, and family life.
 
 A well-paced itinerary avoids trying to conquer Cairo in a day. The city rewards travelers who allow time to settle in, listen, and look beyond the most familiar images.
 
@@ -73,3 +73,10 @@ Egypt is welcoming, but it is not a destination where travelers should arrive wi
 Expect security procedures at hotels and major attractions, as well as early departures on some touring days. These are normal parts of travel in Egypt and are easier to manage when your itinerary is organized thoughtfully. Bring a sense of flexibility, too. Traffic, weather, and site conditions can shift plans, and a good guide knows how to adapt without diminishing the experience.
 
 The most meaningful Egypt journey is not the one that collects the most photographs. It is the one that gives you time to stand before an ancient temple, understand what you are seeing, and carry that sense of connection home long after the desert dust has left your shoes.
+
+## Keep planning
+
+- [Egypt Tour Review for Small-Group Travelers](/blog/egypt-tour-review-small-group-travelers)
+- [What Should Egypt Travelers Wear? Smart Packing](/blog/what-should-egypt-travelers-wear)
+- [Why Small Group Egypt Tours Work Better](/blog/why-small-group-egypt-tours-work-better)
+- Browse all [small-group tours](/tours) with licensed local guides

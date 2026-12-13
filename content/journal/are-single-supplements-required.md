@@ -2,7 +2,7 @@
 
 > Are single supplements required on guided tours? Learn when they apply, what they cover, and how solo travelers can plan with confidence before booking.
 
-A solo traveler can share dinner with new friends in a riad courtyard, trade stories on a [Nile cruise](/blog/nile-cruise-tour-review), or walk through a historic market with a local guide - then still appreciate closing the door to a private room at night. That is where a common booking question arises: **are single supplements required**? The honest answer is that it depends on the tour, the destination, and the rooming arrangement you choose.
+A solo traveler can share dinner with new friends in a riad courtyard, trade stories on a [Nile](/tours/immersive-egypt) cruise, or walk through a historic market with a local guide - then still appreciate closing the door to a private room at night. That is where a common booking question arises: **are single supplements required**? The honest answer is that it depends on the tour, the destination, and the rooming arrangement you choose.
 
 A single supplement is not a penalty for traveling independently. It is usually a way for a tour company and its hotel partners to cover the cost difference when one person occupies a room designed and priced for two. Knowing how it works helps you compare trips clearly and choose the level of privacy, flexibility, and value that feels right for you.
 
@@ -10,7 +10,7 @@ A single supplement is not a penalty for traveling independently. It is usually 
 
 Hotels commonly quote room rates based on double occupancy. Whether two guests share one room or one guest uses it alone, the hotel still has one room unavailable for sale to anyone else. On a multi-day tour, that room cost is built into the itinerary alongside transportation, guides, included experiences, and other arrangements.
 
-When two travelers book together, they generally share that accommodation cost. When one traveler requests a private room, the tour operator may charge a single supplement to make up for the second occupant's portion. The amount is typically connected to lodging, though exact policies vary. It should not be confused with the overall price of a tour or with a fee for joining as a solo traveler.
+When two travelers book together, they generally share that accommodation cost. When one traveler requests a private room, the tour operator may charge a single supplement to make up for the second occupant's portion. The amount is typically connected to lodging, though exact policies vary. It should not be confused with the overall price of a tour or with a fee for joining as a [solo traveler](/blog/best-tours-for-solo-travelers).
 
 In some destinations, the difference can be modest. In others, particularly where boutique hotels, limited inventory, or high-demand travel periods are involved, it can be significant. A small heritage property in Morocco or a well-located hotel during a major festival may have fewer room options than a large city hotel. That reality can affect both availability and pricing.
 
@@ -22,11 +22,11 @@ The key distinction is between traveling solo and occupying a single room. You c
 
 Roommate matching can be an appealing option for travelers who want to manage costs and are comfortable sharing. Still, it comes with practical considerations. A match may depend on another guest booking the same departure, requesting the same arrangement, and being compatible with the room configuration. If no match is available, the operator's published policy should explain whether a supplement will be charged, whether other options exist, and when that decision is confirmed.
 
-For many travelers, privacy is worth the added cost. After a full day exploring [Petra](/tours/immersive-jordan), navigating Tokyo's lively neighborhoods, or absorbing the layered history of [Istanbul](/tours/istanbul-short-break-tour), a private room can offer a quiet place to recharge. There is no universally better choice - only the arrangement that supports the way you travel.
+For many travelers, privacy is worth the added cost. After a full day exploring Petra, navigating Tokyo's lively neighborhoods, or absorbing the layered history of [Istanbul](/tours/istanbul-short-break-tour), a private room can offer a quiet place to recharge. There is no universally better choice - only the arrangement that supports the way you travel.
 
 ### When a Private Room Is Often the Better Fit
 
-A private room may make particular sense if you are a light sleeper, have a different daily rhythm from most travelers, need extra downtime, or simply prefer personal space. Couples and friends traveling together may also need to understand the room setup before booking, since bed configurations can vary by hotel and destination.
+A private room may make particular sense if you are a light sleeper, have a different daily rhythm from most travelers, need extra downtime, or simply prefer personal space. [Couples](/blog/guided-cultural-tours-for-couples) and friends traveling together may also need to understand the room setup before booking, since bed configurations can vary by hotel and destination.
 
 It is also wise to consider the nature of the itinerary. A fast-paced route with early departures, internal flights, or long overland travel days can make rest especially valuable. On the other hand, a traveler who enjoys the social aspect of sharing accommodations may see a roommate arrangement as another opportunity for connection.
 
@@ -61,3 +61,10 @@ There is also value in choosing a tour built for a [small group](/blog/benefits-
 A single supplement is best viewed as an accommodation choice, not a barrier to meaningful travel. If you value your own space, it can be a worthwhile investment in rest and comfort. If you prefer to keep costs lower and are open to sharing, a roommate option may make an immersive journey more accessible.
 
 Ask for the policy in writing, understand the possible outcomes, and choose the arrangement that lets you feel relaxed before departure. The reward is arriving ready to be present - for the local meals, quiet conversations, unexpected viewpoints, and cultural connections that turn a trip into a lasting memory.
+
+## Keep planning
+
+- [Are Small Group Tours Worth It?](/blog/are-small-group-tours-worth-it)
+- [Why Balkans Small Group Journeys Feel Different](/blog/balkans-small-group-journeys)
+- [Balkans Tour Review: Is Small-Group Travel Worth It?](/blog/balkans-tour-review-small-group-travel)
+- Browse all [small-group tours](/tours) with licensed local guides

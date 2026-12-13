@@ -2,15 +2,15 @@
 
 > Is Jordan safe for couples? Get practical advice on culture, transport, hotels, and guided travel for a confident, meaningful Jordan journey together.
 
-Petra at first light, dinner beneath the stars in Wadi Rum, a slow float in the Dead Sea - [Jordan](/destinations/jordan) is made for shared moments. But is Jordan safe for couples who want the freedom to enjoy those experiences without feeling exposed or uncertain? For most visitors, the answer is yes: with informed planning, cultural awareness, and a well-designed route, Jordan is widely regarded as one of the Middle East’s more welcoming and manageable destinations for couples.
+[Petra](/tours/immersive-jordan) at first light, dinner beneath the stars in Wadi Rum, a slow float in the Dead Sea - Jordan is made for shared moments. But is Jordan safe for couples who want the freedom to enjoy those experiences without feeling exposed or uncertain? For most visitors, the answer is yes: with informed planning, cultural awareness, and a well-designed route, Jordan is widely regarded as one of the Middle East’s more welcoming and manageable destinations for couples.
 
-Jordan offers a rare combination of ancient landscapes, warm hospitality, and a tourism infrastructure that makes travel feel achievable rather than complicated. That does not mean every setting follows the same social expectations as the United States. Couples who travel with respect, choose reliable transportation and accommodations, and stay alert to regional developments can focus on what they came for: meaningful time together in a remarkable country.
+[Jordan](/destinations/jordan) offers a rare combination of ancient landscapes, warm hospitality, and a tourism infrastructure that makes travel feel achievable rather than complicated. That does not mean every setting follows the same social expectations as the United States. Couples who travel with respect, choose reliable transportation and accommodations, and stay alert to regional developments can focus on what they came for: meaningful time together in a remarkable country.
 
 ## Is Jordan Safe for Couples? The Practical Answer
 
 Jordan’s major visitor destinations - including Amman, Petra, Wadi Rum, Aqaba, Madaba, and the Dead Sea - receive international travelers throughout the year. Tourism is an important part of the country’s economy, and visitors are generally met with genuine courtesy. Violent crime against tourists is uncommon, while the more realistic concerns are the ones familiar in many popular destinations: petty theft, overpriced services, traffic, and the occasional overly persistent salesperson.
 
-For couples, safety is less about avoiding Jordan and more about traveling thoughtfully within it. Stay in established hotels or camps with strong guest feedback, keep valuables secure, use arranged transfers or reputable taxis, and avoid isolated areas after dark. In busy markets and crowded sites, carry only what you need and keep phones, wallets, and [passports](/blog/what-documents-are-needed-international-travel) protected.
+For [couples](/blog/guided-cultural-tours-for-couples), safety is less about avoiding Jordan and more about traveling thoughtfully within it. Stay in established hotels or camps with strong guest feedback, keep valuables secure, use arranged transfers or reputable taxis, and avoid isolated areas after dark. In busy markets and crowded sites, carry only what you need and keep phones, wallets, and passports protected.
 
 A calm, confident approach goes a long way. Jordanians are often helpful when visitors need directions or assistance, especially in places accustomed to tourism. At the same time, travelers should use the same good judgment they would in any unfamiliar city: do not accept unofficial rides, do not leave drinks unattended, and do not assume an unfamiliar neighborhood is best explored late at night.
 
@@ -52,10 +52,17 @@ It is also sensible to build flexibility into your expectations. The reward of t
 
 ## Small Habits That Build Confidence
 
-Couples often feel safest when they agree on a few practical routines before the trip. Keep a copy of passports and insurance details separate from the originals, share daily plans with one another, and carry a charged phone and portable battery on long sightseeing days. Download offline maps, but do not depend on them as your only source of local advice.
+Couples often feel safest when they agree on a few practical routines before the trip. Keep a copy of [passports](/blog/what-documents-are-needed-international-travel) and insurance details separate from the originals, share daily plans with one another, and carry a charged phone and portable battery on long sightseeing days. Download offline maps, but do not depend on them as your only source of local advice.
 
 Use hotel safes when available, and avoid displaying expensive jewelry or large amounts of cash. For purchases in markets, negotiate warmly and without pressure. If a conversation or sales pitch becomes uncomfortable, a simple, polite no is enough. There is no need to argue or explain.
 
 Most importantly, let [cultural curiosity](/blog/cultural-immersion-travel-experiences-that-matter) guide the trip. Learn a few Arabic greetings, accept tea when time allows, and ask before photographing people. These small gestures create better interactions than any checklist can provide, and they turn Jordan from a series of famous sights into a place that feels genuinely welcoming.
 
 Jordan rewards couples who arrive prepared but open-minded. Choose a route with dependable support, keep public affection understated, and leave space for the encounters that cannot be scheduled - the desert quiet, the generosity of a shared meal, and the feeling of standing together in a landscape shaped by millennia.
+
+## Keep planning
+
+- [Jordan Heritage Tours for Couples That Feel Personal](/blog/jordan-heritage-tours-for-couples)
+- [7 Best UNESCO Sites in Jordan Worth Your Time](/blog/best-unesco-sites-in-jordan)
+- [How to Pack for Jordan: A Smart Travel List](/blog/how-to-pack-for-jordan)
+- Browse all [small-group tours](/tours) with licensed local guides

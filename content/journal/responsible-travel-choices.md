@@ -2,7 +2,7 @@
 
 > Responsible travel choices help you connect more deeply with places, support local communities, and travel with care and confidence on every trip.
 
-A sunrise visit to Petra, tea in a family-run riad in [Morocco](/destinations/morocco), a shared meal after a long day in rural Japan - these are the moments that stay with travelers. They are also shaped by the choices made before and during a trip. [Responsible travel](/responsible-travel) choices are not about pursuing a flawless, low-impact vacation. They are about traveling with curiosity, respect, and awareness of how your presence affects the people and places welcoming you.
+A sunrise visit to [Petra](/tours/immersive-jordan), tea in a family-run riad in Morocco, a shared meal after a long day in rural Japan - these are the moments that stay with travelers. They are also shaped by the choices made before and during a trip. Responsible travel choices are not about pursuing a flawless, low-impact vacation. They are about traveling with curiosity, respect, and awareness of how your presence affects the people and places welcoming you.
 
 For culturally curious travelers, responsibility can make a journey more meaningful rather than more restrictive. It encourages you to slow down, listen to local voices, spend thoughtfully, and leave room for experiences that do not fit neatly into a checklist. With the right planning, those choices can coexist with comfort, safety, and the confidence of a well-organized itinerary.
 
@@ -36,13 +36,13 @@ Be especially cautious around wildlife encounters and souvenirs made from protec
 
 Many travelers want to photograph beautiful places and memorable encounters. Photos are part of how we preserve a journey, but they should never take priority over dignity. Ask before photographing people, particularly children, worshippers, vendors, or anyone in a private moment. Accept a no with grace.
 
-Respect also shows up in dress, language, and behavior. Learning a few words of greeting and thanks signals goodwill even when conversation requires translation. Dressing appropriately at mosques, temples, churches, and conservative communities shows that you understand these are not simply attractions. Listening to a local guide when they explain etiquette can prevent accidental offense and deepen your appreciation of what you are seeing.
+Respect also shows up in dress, language, and behavior. Learning a few words of greeting and thanks signals goodwill even when conversation requires translation. Dressing appropriately at [mosques](/blog/how-to-respect-mosque-etiquette), temples, churches, and conservative communities shows that you understand these are not simply attractions. Listening to a local guide when they explain etiquette can prevent accidental offense and deepen your appreciation of what you are seeing.
 
 It is equally important to resist the urge to judge every custom by the standards of home. You can remain true to your values while approaching differences with humility. Travel becomes more rewarding when the first question is not, “Why do they do it this way?” but, “What can I learn about this place and its history?”
 
 ## Make Lower-Impact Choices Without Sacrificing Comfort
 
-Long-haul flights are often unavoidable for international travel, and pretending otherwise is not especially helpful. What travelers can control is the shape of the trip around those flights. Consider fewer, longer journeys rather than frequent short breaks that require repeated international flights. When practical, use trains or shared ground transportation between destinations instead of additional domestic flights.
+Long-haul flights are often unavoidable for international travel, and pretending otherwise is not especially helpful. What travelers can control is the shape of the trip around those flights. Consider fewer, longer journeys rather than frequent short breaks that require repeated [international flights](/blog/do-tours-include-airfare). When practical, use trains or shared ground transportation between destinations instead of additional domestic flights.
 
 On the ground, simple habits add up. Refill a water bottle where safe drinking water is available. Carry a reusable bag. Turn off lights and air conditioning when leaving your room. Reuse towels when a daily change is unnecessary. These are modest decisions, but they are particularly valuable in destinations where water, energy, and waste systems face real pressure.
 
@@ -50,7 +50,7 @@ Comfort and responsibility are not opposing ideas. A carefully selected hotel, r
 
 ## Prepare Well, Then Stay Flexible
 
-Responsible travelers do their homework, but they do not treat preparation as a substitute for attention. Before departure, read about local customs, weather conditions, dress expectations, and basic etiquette. Bring clothing that works for both comfort and cultural settings. Pack light enough that you can manage your luggage without strain, while leaving room for a few versatile layers.
+Responsible travelers do their homework, but they do not treat preparation as a substitute for attention. Before departure, read about local customs, weather conditions, dress expectations, and basic etiquette. Bring clothing that works for both comfort and cultural settings. [Pack light](/blog/guided-travel-packing-tips) enough that you can manage your luggage without strain, while leaving room for a few versatile layers.
 
 Once on the road, flexibility becomes part of traveling well. A site may be closed for a religious observance. A community may ask visitors not to enter a certain area. Weather may alter a route. These moments can feel inconvenient, but responding with patience protects both your experience and the people working to host you safely.
 
@@ -61,3 +61,10 @@ Local guides are invaluable here. The best guides do more than point out monumen
 A responsible journey is not measured by how little you consume or how many rules you follow. It is measured by the quality of your engagement. Did you make room to understand a place on its own terms? Did your spending and behavior show regard for the people who shared their home, history, and traditions with you? Did you return with more curiosity than certainty?
 
 At Atlas Global Tours, small-group journeys are designed around that kind of connection: iconic places experienced with context, local guidance, and time for the unexpected moments that make travel personal. The most meaningful souvenir is not an object at all. It is the lasting awareness that every destination is someone else’s everyday life, and it deserves to be met with care.
+
+## Keep planning
+
+- [How Local Guides Add Value to Every Journey](/blog/how-local-guides-add-value)
+- [Sustainable Tourism That Deepens Every Journey](/blog/sustainable-tourism)
+- [Responsible Tourism Trends Worth Watching](/blog/responsible-tourism-trends)
+- Browse all [small-group tours](/tours) with licensed local guides

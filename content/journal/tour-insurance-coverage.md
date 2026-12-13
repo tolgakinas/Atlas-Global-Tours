@@ -2,7 +2,7 @@
 
 > Understand tour insurance coverage, from trip cancellation and medical care to exclusions, so you can travel abroad with greater confidence for your tour.
 
-A delayed flight should not be the event that defines your journey through Jordan, Japan, [Morocco](/destinations/morocco), or any place you have dreamed of experiencing. Thoughtful **tour insurance coverage** can help protect the money and planning behind an international trip when an unexpected illness, injury, disruption, or emergency changes the course of travel.
+A delayed flight should not be the event that defines your journey through [Jordan](/destinations/jordan), Japan, Morocco, or any place you have dreamed of experiencing. Thoughtful **tour insurance coverage** can help protect the money and planning behind an international trip when an unexpected illness, injury, disruption, or emergency changes the course of travel.
 
 For travelers joining a curated small-group tour, insurance is not about expecting the worst. It is about giving yourself practical options if life intervenes between booking and departure, or if you need help far from home. The right policy can make a difficult moment easier to manage. The wrong policy, or a policy purchased without reading the details, can leave costly gaps.
 
@@ -34,7 +34,7 @@ At Atlas Global Tours, carefully planned itineraries, [intimate group sizes](/bl
 
 Start with the trip you are actually taking, not a generic idea of travel insurance. A city-focused European journey, a wildlife extension, and a [high-altitude itinerary](/blog/cultural-tour-planning-guide) in Nepal can carry very different considerations.
 
-First, calculate your prepaid, nonrefundable trip investment. Include tour payments, international flights, accommodations booked independently, internal flights, pre-tour or post-tour stays, and major excursions. Underinsuring the trip cost can reduce a cancellation or interruption payment, while insuring expenses that are fully refundable may not be necessary.
+First, calculate your prepaid, nonrefundable trip investment. Include tour payments, [international flights](/blog/do-tours-include-airfare), accommodations booked independently, internal flights, pre-tour or post-tour stays, and major excursions. Underinsuring the trip cost can reduce a cancellation or interruption payment, while insuring expenses that are fully refundable may not be necessary.
 
 Next, look closely at medical and evacuation limits. Medical care abroad can be costly, and transport from a remote area to an appropriate facility can cost far more than most travelers expect. The appropriate level depends on your health, destination, planned activities, and the coverage available through other sources. If you have a medical condition, review whether the policy addresses pre-existing conditions and what requirements apply for a waiver.
 
@@ -63,3 +63,9 @@ If something happens during your trip, contact the insurer's assistance team as 
 ## A Confident Start to Meaningful Travel
 
 The best travel memories are rarely the ones that follow a perfect script. They are the shared meal after a day in the [medina](/blog/morocco-medina-guide-confident-travelers), the quiet view at sunrise, and the conversation that changes how you see a place. Choose tour insurance coverage with the same care you bring to choosing the journey itself, then set it aside and give your attention to the people, history, and discoveries waiting ahead.
+
+## Keep planning
+
+- [How to Evaluate Local Guides Before You Travel](/blog/how-to-evaluate-local-guides)
+- [How to Read Tour Reviews Before You Book](/blog/how-to-read-tour-reviews)
+- Browse all [small-group tours](/tours) with licensed local guides

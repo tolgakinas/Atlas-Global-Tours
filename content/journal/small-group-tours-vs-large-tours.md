@@ -40,7 +40,7 @@ This matters particularly in destinations where history, language, etiquette, or
 
 The phrase “small group” should not imply roughing it. For many travelers, the appeal is the balance of immersion and reassurance. You can enjoy a meal in a tucked-away neighborhood while knowing that your lodging, transport, and next day’s plans are in capable hands.
 
-With fewer guests, tour leaders and local guides can better recognize individual needs. Perhaps someone has a food restriction, wants help pacing a walk through a historic [medina](/blog/morocco-medina-guide-confident-travelers), or needs clarity about a local custom before entering a sacred space. Personal attention does not mean every moment revolves around one traveler. It means questions are less likely to disappear in a crowd.
+With fewer guests, tour leaders and local guides can better recognize individual needs. Perhaps someone has a food restriction, wants help pacing a walk through a historic medina, or needs clarity about a local custom before entering a sacred space. Personal attention does not mean every moment revolves around one traveler. It means questions are less likely to disappear in a crowd.
 
 Large tours can also offer capable support, especially with experienced operators. However, the guide’s attention is necessarily divided among many more people. Travelers who value clear communication, approachable guidance, and a sense that someone knows who they are often find small groups more comfortable.
 
@@ -50,7 +50,7 @@ A large tour can bring energy. There may be many personalities, frequent convers
 
 The trade-off is that social connections may remain more surface-level. With a large group, people often form smaller clusters, and there may be limited opportunity to speak with everyone. Dining arrangements and coach seating can reinforce those divisions.
 
-A small group usually creates a more familiar atmosphere over a multi-day journey. By the third or fourth day, travelers often know each other’s stories, preferences, and sense of humor. Solo travelers may appreciate that built-in companionship, while couples can enjoy social time without feeling swallowed by a crowd. The goal is not forced closeness. It is a setting where connection can develop naturally.
+A small group usually creates a more familiar atmosphere over a multi-day journey. By the third or fourth day, travelers often know each other’s stories, preferences, and sense of humor. [Solo travelers](/blog/best-tours-for-solo-travelers) may appreciate that built-in companionship, while couples can enjoy social time without feeling swallowed by a crowd. The goal is not forced closeness. It is a setting where connection can develop naturally.
 
 ## Cost Matters, but Value Matters More
 
@@ -68,10 +68,17 @@ Be realistic about your own travel style. If you are content with a brisk pace, 
 
 ## Who Benefits Most From a Small Group Tour?
 
-Small groups are especially well suited to travelers who want to [experience a destination](/blog/what-is-immersive-travel) rather than simply pass through it. They appeal to culturally curious couples, solo travelers, friends, and independent-minded guests who appreciate having the details handled without giving up the feeling of discovery.
+Small groups are especially well suited to travelers who want to [experience a destination](/blog/what-is-immersive-travel) rather than simply pass through it. They appeal to culturally curious [couples](/blog/guided-cultural-tours-for-couples), solo travelers, friends, and independent-minded guests who appreciate having the details handled without giving up the feeling of discovery.
 
 They are also a strong choice for people visiting regions where local insight adds significantly to the journey. In places such as Egypt, Morocco, India, Nepal, Jordan, or the [Balkans](/tours/immersive-balkans), a guide who can connect history, customs, food, and everyday life turns a well-planned itinerary into something far more memorable.
 
 Atlas Global Tours caps groups at 10 travelers because intimacy is not an added feature. It is the foundation for better access, more thoughtful guidance, and the confidence to experience a place with curiosity rather than caution.
 
 When you picture your next journey, think beyond the number of destinations on the itinerary. Consider the kind of moments you hope to bring home: a guide’s story that changes how you see a historic site, a shared meal that stretches into conversation, or the freedom to notice something remarkable before the group has already moved on.
+
+## Keep planning
+
+- [Are Single Supplements Required on Small-Group Tours?](/blog/are-single-supplements-required)
+- [Are Small Group Tours Worth It?](/blog/are-small-group-tours-worth-it)
+- [Why Balkans Small Group Journeys Feel Different](/blog/balkans-small-group-journeys)
+- Browse all [small-group tours](/tours) with licensed local guides

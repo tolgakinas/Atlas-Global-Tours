@@ -2,15 +2,15 @@
 
 > Plan a meaningful journey through the best UNESCO sites in Jordan, from Petra to Wadi Rum, with practical timing and cultural context for travelers today.
 
-[Jordan](/destinations/jordan)’s landscapes hold civilizations in remarkably close reach. A morning can begin among a Roman garrison town, continue through desert painted with prehistoric carvings, and end beneath the rose-colored cliffs of Petra. The best [UNESCO sites](/blog/how-to-visit-unesco-sites) in Jordan are not simply a list of landmarks. Together, they offer a clear, compelling way to understand the country’s layers of faith, trade, hospitality, architecture, and desert life.
+Jordan’s landscapes hold civilizations in remarkably close reach. A morning can begin among a Roman garrison town, continue through desert painted with prehistoric carvings, and end beneath the rose-colored cliffs of [Petra](/tours/immersive-jordan). The best UNESCO sites in Jordan are not simply a list of landmarks. Together, they offer a clear, compelling way to understand the country’s layers of faith, trade, hospitality, architecture, and desert life.
 
-For travelers who want more than a photo stop, each site rewards time, context, and the perspective of a knowledgeable [local guide](/blog/how-local-guides-add-value). Jordan now has seven UNESCO World Heritage Sites, and while Petra and [Wadi Rum](/tours/immersive-jordan) draw the most attention, the smaller places often provide the quieter cultural moments that stay with you longest.
+For travelers who want more than a photo stop, each site rewards time, context, and the perspective of a knowledgeable local guide. Jordan now has seven [UNESCO World Heritage Sites](/blog/how-to-visit-unesco-sites), and while Petra and Wadi Rum draw the most attention, the smaller places often provide the quieter cultural moments that stay with you longest.
 
 ## The Best UNESCO Sites in Jordan for Cultural Travelers
 
 ### Petra: Jordan’s essential archaeological wonder
 
-Petra is the site most travelers picture first, and it earns that distinction. Carved into sandstone cliffs by the Nabataeans more than 2,000 years ago, this former trading capital once connected Arabia, Egypt, and the Mediterranean world. Entering through the narrow Siq and seeing the Treasury emerge between towering rock walls is genuinely memorable, even for well-traveled visitors.
+Petra is the site most travelers picture first, and it earns that distinction. Carved into sandstone cliffs by the Nabataeans more than 2,000 years ago, this former trading capital once connected Arabia, [Egypt](/destinations/egypt), and the Mediterranean world. Entering through the narrow Siq and seeing the Treasury emerge between towering rock walls is genuinely memorable, even for well-traveled visitors.
 
 But Petra deserves more than a quick walk to the Treasury. The site extends far beyond its famous facade, with tombs, temples, a theater, water channels, and long trails leading into the hills. The climb to the Monastery is demanding but manageable for many travelers at a measured pace, and the views explain why it is worth setting aside a full day.
 
@@ -52,7 +52,7 @@ Visits here are particularly satisfying for travelers interested in archaeology,
 
 As-Salt, west of Amman in the Balqa highlands, was recognized by UNESCO as The Place of Tolerance and Urban Hospitality. Its historic center developed during the late Ottoman period, when Muslim and Christian communities lived and worked alongside one another in a thriving regional town.
 
-Unlike Petra, As-Salt is not a site you enter through a gate. Its heritage is found in yellow limestone buildings, hillside streets, markets, mosques, churches, and the social traditions that shaped the town. A walk through As-Salt feels refreshingly lived-in, with a pace that invites conversation and observation.
+Unlike Petra, As-Salt is not a site you enter through a gate. Its heritage is found in yellow limestone buildings, hillside streets, markets, [mosques](/blog/how-to-respect-mosque-etiquette), churches, and the social traditions that shaped the town. A walk through As-Salt feels refreshingly lived-in, with a pace that invites conversation and observation.
 
 For many visitors, this is where Jordan’s famous warmth becomes tangible. Sharing a meal, learning about local customs, or simply walking with a guide who knows the town’s family stories can be as valuable as seeing a formal monument. It is a strong choice for travelers who want their heritage experiences to include present-day community life.
 
@@ -70,6 +70,13 @@ Most first-time travelers will not need to see all seven sites to have a deeply 
 
 The best travel season depends on your priorities. Spring and fall generally offer the most comfortable conditions for walking, though popular locations are busier. Winter brings quieter sites and green landscapes in parts of the country, but cooler weather and shorter daylight hours. Summer can work well with early starts, air-conditioned transport, and a route that respects the desert heat.
 
-The difference between checking off Jordan’s UNESCO sites and truly understanding them often comes down to pace. Leave room for a long lunch, a conversation with a local guide, a sunset in Wadi Rum, or an extra hour on Petra’s trails. With intimate groups and [thoughtful planning](/blog/cultural-tour-planning-guide), Atlas Global Tours creates space for those moments while keeping the logistics clear and dependable.
+The difference between checking off Jordan’s UNESCO sites and truly understanding them often comes down to pace. Leave room for a long lunch, a conversation with a [local guide](/blog/how-local-guides-add-value), a sunset in Wadi Rum, or an extra hour on Petra’s trails. With intimate groups and [thoughtful planning](/blog/cultural-tour-planning-guide), Atlas Global Tours creates space for those moments while keeping the logistics clear and dependable.
 
 Jordan’s World Heritage Sites are strongest when experienced as connected chapters rather than isolated attractions. Give each place the time it asks for, and the country will reveal far more than its most famous view.
+
+## Keep planning
+
+- [10 Top Historical Sites in Jordan Worth the Journey](/blog/top-historical-sites-in-jordan)
+- [How to Pack for Jordan: A Smart Travel List](/blog/how-to-pack-for-jordan)
+- [Is Jordan Safe for Couples? A Thoughtful Look](/blog/is-jordan-safe-for-couples)
+- Browse our [small-group tours in Jordan](/destinations/jordan)

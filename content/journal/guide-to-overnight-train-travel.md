@@ -10,7 +10,7 @@ For travelers who value cultural connection without giving up thoughtful organiz
 
 An overnight train makes particular sense when it connects two destinations that are far enough apart to require a full travel day, yet close enough that flying would feel disproportionate. On some routes, it also saves the cost of a hotel night. More importantly, it gives a long journey a sense of place. Instead of moving between airports that could be anywhere, you watch a country change outside your window.
 
-This is especially compelling in destinations where rail is woven into daily life. A night train through [India](/blog/why-small-group-india-tours-work-better) may bring the calls of chai vendors at dawn. In Egypt, rail can connect the capital and [Upper Nile cities](/blog/best-egypt-nile-experiences) in a way that feels tied to the rhythm of the country. Across parts of Europe, Central Asia, and North Africa, trains can be practical links as well as cultural encounters.
+This is especially compelling in destinations where rail is woven into daily life. A night train through India may bring the calls of chai vendors at dawn. In [Egypt](/destinations/egypt), rail can connect the capital and [Upper Nile cities](/blog/best-egypt-nile-experiences) in a way that feels tied to the rhythm of the country. Across parts of Europe, Central Asia, and North Africa, trains can be practical links as well as cultural encounters.
 
 There are trade-offs. Sleep may be lighter than it would be in a hotel, arrivals can run late, and onboard facilities vary considerably. Choose the experience when the route itself adds value to your itinerary, not simply because an overnight train sounds romantic.
 
@@ -22,11 +22,11 @@ The cabin category you select has the greatest impact on comfort, privacy, and p
 
 Shared accommodations are usually the most affordable option and often offer the most local atmosphere. You may share with two, three, or several other travelers, depending on the train. This can be enjoyable for confident, flexible travelers, but it is less ideal if you are a light sleeper, carrying valuables, or hoping for a quiet night before an early tour.
 
-Where cabins are gender-designated, confirm the arrangement before booking. On many routes, solo travelers can request a women-only or men-only berth, though availability is not guaranteed.
+Where cabins are gender-designated, confirm the arrangement before booking. On many routes, [solo travelers](/blog/best-tours-for-solo-travelers) can request a women-only or men-only berth, though availability is not guaranteed.
 
 ### Private sleepers
 
-A private one- or two-person compartment is often the best balance for couples, friends, and travelers who prioritize rest. You can close the door, organize your belongings, and sleep without worrying about unfamiliar passengers coming and going. A private cabin does not always mean an ensuite bathroom, so check whether toilets and washbasins are shared at the end of the carriage.
+A private one- or two-person compartment is often the best balance for [couples](/blog/guided-cultural-tours-for-couples), friends, and travelers who prioritize rest. You can close the door, organize your belongings, and sleep without worrying about unfamiliar passengers coming and going. A private cabin does not always mean an ensuite bathroom, so check whether toilets and washbasins are shared at the end of the carriage.
 
 If you are traveling alone, a single sleeper can be worth the added cost on a long route. It provides a more predictable experience and makes it easier to arrive ready for the next day’s sightseeing.
 
@@ -81,3 +81,7 @@ For couples and friends, booking together usually offers the greatest ease. Solo
 The best overnight train experiences begin before the lights go out. Bring a local snack onto the platform, notice the families saying goodbye, and look out the window as the city thins into darkness. In the morning, resist the urge to treat arrival as merely the end of a transfer. Step onto the platform slowly, have a coffee or tea, and let yourself notice that you have crossed a meaningful stretch of country while you slept.
 
 A well-chosen night train creates something flights rarely can: a gentle, human transition between places. Plan carefully, travel with awareness, and leave enough room in your schedule to welcome the view when dawn arrives.
+
+## Keep planning
+
+- Browse all [small-group tours](/tours) with licensed local guides

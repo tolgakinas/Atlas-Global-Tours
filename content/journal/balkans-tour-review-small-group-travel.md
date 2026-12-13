@@ -8,7 +8,7 @@ For travelers who want cultural depth without the pressure of planning every bor
 
 ## What a Balkans Tour Should Feel Like
 
-The Balkans are not a single, uniform destination. Each country has its own language, cuisine, historical memory, pace, and character. A meaningful itinerary should respect those differences. It should make space for Sarajevo's layered history, Montenegro's dramatic landscapes, Albania's evolving cultural scene, and the distinct traditions found across Serbia, Bosnia and Herzegovina, North Macedonia, [Croatia](/destinations/croatia), Kosovo, and beyond.
+The Balkans are not a single, uniform destination. Each country has its own language, cuisine, historical memory, pace, and character. A meaningful itinerary should respect those differences. It should make space for Sarajevo's layered history, Montenegro's dramatic landscapes, Albania's evolving cultural scene, and the distinct traditions found across Serbia, Bosnia and Herzegovina, North Macedonia, Croatia, Kosovo, and beyond.
 
 That variety is precisely why guided travel works well here. Independent travel is certainly possible, especially for experienced travelers with plenty of time. Yet a multi-country route asks for more coordination than a typical vacation: changing currencies, road conditions, local customs, border procedures, and the practical reality that the most memorable villages and viewpoints are not always connected by convenient public transportation.
 
@@ -50,10 +50,17 @@ For U.S. travelers, communication and support are equally important. Internation
 
 ## Who Will Enjoy a Guided Balkans Journey Most?
 
-A Balkans tour is especially well suited to travelers who are fascinated by [history, food, architecture](/blog/adult-cultural-travel-packages), and the human stories behind a place. It works well for couples who want to share a complex destination without managing every detail, solo travelers who value companionship and security, and friends who would rather spend their energy experiencing the region than coordinating transportation.
+A Balkans tour is especially well suited to travelers who are fascinated by [history, food, architecture](/blog/adult-cultural-travel-packages), and the human stories behind a place. It works well for [couples](/blog/guided-cultural-tours-for-couples) who want to share a complex destination without managing every detail, solo travelers who value companionship and security, and friends who would rather spend their energy experiencing the region than coordinating transportation.
 
 It may be less suitable for travelers who want to remain in one beach resort, design every day spontaneously, or focus only on nightlife. The appeal lies in movement, contrast, and discovery. You may begin a day in a grand old city square, stop for a regional lunch in the countryside, and end it looking over a mountain-framed bay. That variety is the point.
 
 Atlas Global Tours approaches the region with this balance in mind: intimate groups, knowledgeable local perspective, and itineraries that leave room for both major landmarks and the smaller moments that give a journey its character.
 
 The best Balkans trip does not ask you to rush from one postcard view to the next. It gives you time to hear the stories, taste the differences, and feel at ease in places that may be new to you. Choose a journey designed with that care, and the Balkans will stay with you far beyond the photos.
+
+## Keep planning
+
+- [Why Balkans Small Group Journeys Feel Different](/blog/balkans-small-group-journeys)
+- [Why Balkan Small Group Tours Work So Well](/blog/why-balkan-small-group-tours-work-so-well)
+- [Egypt Tour Review for Small-Group Travelers](/blog/egypt-tour-review-small-group-travelers)
+- Browse all [small-group tours](/tours) with licensed local guides

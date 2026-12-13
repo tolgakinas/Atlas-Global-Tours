@@ -22,7 +22,7 @@ World Heritage sites are often the centerpiece of a journey, but logistics can s
 
 Many of the world’s most visited places now use timed tickets, visitor caps, or restricted routes. This is especially common at fragile archaeological sites, major museums, and historic city centers. Reserve early when your travel dates are firm, particularly for high season, holidays, and popular morning or sunset slots.
 
-Timed entry can also help you avoid the busiest periods. The first hour after opening or the final entry window often feels calmer than midmorning, when day tours and cruise excursions may arrive. Still, it depends on the site. In hot destinations such as Jordan, Morocco, Oman, or southern [India](/blog/why-small-group-india-tours-work-better), an early start may be as much about comfort as crowd management.
+Timed entry can also help you avoid the busiest periods. The first hour after opening or the final entry window often feels calmer than midmorning, when day tours and cruise excursions may arrive. Still, it depends on the site. In hot destinations such as Jordan, Morocco, Oman, or southern India, an early start may be as much about comfort as crowd management.
 
 ### Give yourself more time than a guidebook suggests
 
@@ -38,7 +38,7 @@ You do not need a graduate seminar before your trip. Read a short overview, watc
 
 Local guides are particularly valuable at complex sites because they can turn dates and ruins into a human narrative. They may point out details that are easy to miss, explain customs that guide visitor behavior, and share perspectives that do not appear on a standard signboard. The right guide does more than recite facts. They help you understand the place on its own terms.
 
-This matters at living heritage sites. A sacred temple, mosque, church, monastery, or pilgrimage route asks visitors to be guests, not spectators. Dress requirements, photography restrictions, quiet areas, and ceremony times deserve respect even when they alter your plans.
+This matters at living heritage sites. A sacred temple, [mosque](/blog/how-to-respect-mosque-etiquette), church, monastery, or pilgrimage route asks visitors to be guests, not spectators. Dress requirements, photography restrictions, quiet areas, and ceremony times deserve respect even when they alter your plans.
 
 ## Travel in ways that help protect what you came to see
 
@@ -71,3 +71,10 @@ At Atlas Global Tours, [groups are capped](/blog/are-small-group-tours-worth-it)
 The best way to leave a UNESCO site with something lasting is simple: slow down long enough to notice what makes it irreplaceable. Listen when your guide explains an overlooked detail. Step aside from the busiest viewpoint. Ask a respectful question. Sit with the scale of what people built, protected, and passed forward.
 
 Bring home photographs, certainly. More importantly, bring home a clearer sense of connection - and the care to ensure the next traveler can feel it too.
+
+## Keep planning
+
+- [Top Tunisia Roman Archaeology Sites to See](/blog/top-tunisia-roman-archaeology-sites)
+- [UNESCO Heritage Small Group Tours That Go Deeper](/blog/unesco-heritage-small-group-tours)
+- [7 Best UNESCO Sites in Jordan Worth Your Time](/blog/best-unesco-sites-in-jordan)
+- Browse our [small-group tours in Oman](/destinations/oman)

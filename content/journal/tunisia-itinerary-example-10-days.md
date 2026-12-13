@@ -4,7 +4,7 @@
 
 A well-paced **Tunisia itinerary example** should feel like more than a string of famous stops. This is a country where a morning among Roman columns can lead to an afternoon in a blue-and-white coastal village, followed by a dinner shaped by Andalusian, Ottoman, Amazigh, and Arab traditions. The challenge is not finding places to see. It is giving each region enough time to become meaningful.
 
-For most first-time visitors, 10 days offers a rewarding balance: [Tunisia](/destinations/tunisia)’s historic north, the sacred interior, the edge of the Sahara, and a slower finish by the Mediterranean. This route favors cultural depth and sensible travel days over rushing from hotel to hotel.
+For most first-time visitors, 10 days offers a rewarding balance: Tunisia’s historic north, the sacred interior, the edge of the [Sahara](/tours/immersive-morocco), and a slower finish by the Mediterranean. This route favors cultural depth and sensible travel days over rushing from hotel to hotel.
 
 ## Why This 10-Day Tunisia Itinerary Works
 
@@ -16,13 +16,13 @@ The itinerary moves in a logical loop from Tunis to the south and back toward th
 
 ### Day 1: Arrive in Tunis
 
-Arrive in Tunis and settle in without overplanning the first evening. International flights can arrive at inconvenient hours, and a relaxed welcome dinner is a better introduction than an ambitious sightseeing schedule. Try Tunisian staples such as brik, a delicate pastry often filled with egg and tuna, or a shared selection of salads and grilled meats brightened with harissa.
+Arrive in Tunis and settle in without overplanning the first evening. [International flights](/blog/do-tours-include-airfare) can arrive at inconvenient hours, and a relaxed welcome dinner is a better introduction than an ambitious sightseeing schedule. Try Tunisian staples such as brik, a delicate pastry often filled with egg and tuna, or a shared selection of salads and grilled meats brightened with harissa.
 
 A centrally located hotel makes the following day easier and offers reassuring access to restaurants, services, and the old city.
 
 ### Day 2: Tunis Medina and the Bardo
 
-Begin in the Tunis Medina, a UNESCO-listed maze of souks, carved doorways, historic mosques, and workshops. This is not a place to speed through with a checklist. A guided walk provides context for the medina’s neighborhoods, trade traditions, and architectural details while leaving time to notice daily life unfolding around you.
+Begin in the Tunis [Medina](/blog/morocco-medina-guide-confident-travelers), a UNESCO-listed maze of souks, carved doorways, historic mosques, and workshops. This is not a place to speed through with a checklist. A guided walk provides context for the medina’s neighborhoods, trade traditions, and architectural details while leaving time to notice daily life unfolding around you.
 
 In the afternoon, visit the Bardo National Museum when its collection and opening schedule permit. Its Roman mosaics are among the country’s great artistic treasures, offering a vivid introduction to the scale of ancient Africa. Museum access and hours can shift, so a flexible itinerary is wiser than treating this stop as guaranteed at a fixed time.
 
@@ -42,7 +42,7 @@ This is a longer day, so plan a comfortable overnight stop en route to Kairouan 
 
 ### Day 5: Kairouan’s Sacred Heritage
 
-Kairouan is one of Islam’s historic holy cities and a place where respectful pacing matters. Visit the Great Mosque of Kairouan, known for its imposing courtyard, minaret, and long religious legacy. The city’s medina has a quieter, more traditional character than Tunis, with craftspeople, carpet workshops, and pastry shops known for makroudh, a semolina-and-date sweet.
+Kairouan is one of Islam’s historic holy cities and a place where respectful pacing matters. Visit the Great [Mosque](/blog/how-to-respect-mosque-etiquette) of Kairouan, known for its imposing courtyard, minaret, and long religious legacy. The city’s medina has a quieter, more traditional character than Tunis, with craftspeople, carpet workshops, and pastry shops known for makroudh, a semolina-and-date sweet.
 
 Cultural etiquette is simple but meaningful. Dress modestly at religious sites, ask before photographing people, and allow your guide to explain local customs. These small considerations create more genuine interactions than trying to see every landmark in one afternoon.
 
@@ -85,3 +85,10 @@ The best time for this route is generally spring or fall, when temperatures are 
 For a trip with multiple regions, [small-group travel](/blog/benefits-of-small-group-travel) offers a meaningful advantage. You can share the experience with fellow curious travelers while still moving nimbly through narrow medina streets, family-run restaurants, and less-visited cultural sites. With groups capped at 10, Atlas Global Tours designs Tunisia journeys around that balance of personal attention, local insight, and dependable logistics.
 
 The most memorable Tunisia trips leave space for the unplanned moment: a conversation over tea, the scent of bread from a neighborhood bakery, or the silence that arrives when the desert sun drops below the dunes. Choose an itinerary that protects room for those moments, because they are often what travelers carry home.
+
+## Keep planning
+
+- [Egypt and Jordan Itinerary Example: 12 Days](/blog/egypt-and-jordan-itinerary-example)
+- [A 10-Day Japan Cultural Itinerary Example](/blog/japan-cultural-itinerary-example)
+- [A Japan Guided Itinerary Example for 10 Days](/blog/japan-guided-itinerary-example)
+- Browse our [small-group tours in Tunisia](/destinations/tunisia)

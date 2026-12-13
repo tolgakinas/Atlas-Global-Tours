@@ -2,7 +2,7 @@
 
 > Use this India festival guide to plan a respectful, richly guided journey around Holi, Diwali, and India's most memorable celebrations with confidence.
 
-A festival in [India](/blog/why-small-group-india-tours-work-better) is not a performance staged for visitors. It is a living expression of faith, family, season, food, music, and community - often all at once. This India festival guide is designed for travelers who want to experience that energy with curiosity and respect, while still having the planning, context, and support needed to travel confidently.
+A festival in India is not a performance staged for visitors. It is a living expression of faith, family, season, food, music, and community - often all at once. This India festival guide is designed for travelers who want to experience that energy with curiosity and respect, while still having the planning, context, and support needed to travel confidently.
 
 The reward is extraordinary: a city glowing with oil lamps, a courtyard alive with drumming, a shared sweet offered by a new acquaintance, or a procession that turns an ordinary street into a place of devotion. Festivals can reveal India at its most generous and joyful. They can also bring crowds, traffic restrictions, changed opening hours, and sensory intensity. A thoughtfully designed itinerary makes room for both the magic and the practical realities.
 
@@ -65,3 +65,10 @@ Festival travel rewards preparation. Book well ahead for major celebrations, par
 Bring modest layers, comfortable closed-toe shoes for busy streets, a reusable water bottle where practical, and a small day bag that stays secure in crowds. For Holi, add protective sunglasses and clothing you can leave behind. For Diwali and evening celebrations, a light layer can be useful after sunset in northern India. Most of all, arrive ready to listen. A guide’s advice about where to stand, when to enter, or whether to wait can shape the entire experience.
 
 The most memorable festival moments are often quiet ones: a lamp flickering outside a family home, a priest’s chant carried over water, a vendor explaining a seasonal sweet, or the invitation to share in a local tradition. Leave room for those moments, and India will offer far more than a celebration to watch - it will offer a culture to encounter with care.
+
+## Keep planning
+
+- [India Festival Travel Guide for Meaningful Trips](/blog/india-festival-travel-guide)
+- [A Guide to Moroccan Riads for Thoughtful Travelers](/blog/guide-to-moroccan-riads)
+- [Guided Travel Packing Tips for Cultural Journeys](/blog/guided-travel-packing-tips)
+- See the itinerary: [Immersive Morocco](/tours/immersive-morocco)

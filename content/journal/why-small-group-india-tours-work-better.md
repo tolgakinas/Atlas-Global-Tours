@@ -12,7 +12,7 @@ The biggest difference is not just the number of people. It is what that smaller
 
 That matters in India, where the most memorable moments often happen between the headline attractions. A smaller group can sit down for a proper meal without splitting into separate tables. It can enter a workshop, heritage home, or local market with less disruption. It can ask questions, pause when something deserves more attention, and adapt when energy levels shift.
 
-Large coach tours tend to prioritize volume and efficiency. They can cover a lot, but often at the cost of atmosphere. You may see India, but not always feel connected to it. Smaller tours are better suited to the country’s texture - its layered history, regional variety, and everyday life.
+[Large coach tours](/blog/boutique-tours-versus-coach-tours) tend to prioritize volume and efficiency. They can cover a lot, but often at the cost of atmosphere. You may see India, but not always feel connected to it. Smaller tours are better suited to the country’s texture - its layered history, regional variety, and everyday life.
 
 ## Why India especially suits the small group model
 
@@ -52,7 +52,7 @@ They are a strong fit for travelers who want guidance without feeling boxed in. 
 
 They are also ideal for travelers who care about substance. If your idea of a successful trip includes local cuisine, meaningful historical context, and moments that feel personal rather than staged, a smaller format usually delivers better than a mass-market tour.
 
-That said, it depends on your travel style. If your top priority is covering as much ground as possible at the lowest price point, a larger coach itinerary may suit you. If you prefer fully independent travel and enjoy managing uncertainty on the fly, you may not need a guided format at all. But for many travelers, especially on a first or second visit to India, small group travel hits the sweet spot between freedom and support.
+That said, it depends on your travel style. If your top priority is covering as much ground as possible at the lowest price point, a larger coach itinerary may suit you. If you prefer fully [independent travel](/blog/guided-tours-vs-independent-travel) and enjoy managing uncertainty on the fly, you may not need a guided format at all. But for many travelers, especially on a first or second visit to India, small group travel hits the sweet spot between freedom and support.
 
 ## What to look for when comparing small group India tours
 
@@ -69,3 +69,10 @@ A strong India itinerary should feel intentional, not rigid. You want the confid
 That is where small group travel often proves its value most clearly. It has enough structure to keep the journey smooth and enough flexibility to keep it alive. In a destination as layered and dynamic as India, that balance is not a luxury. It is often the difference between a trip that feels impressive and one that feels personal.
 
 If India is calling, it is worth choosing the kind of travel experience that lets you hear more than the headlines. The right small group journey will not just show you the country. It will give you the space, context, and confidence to experience it with both curiosity and ease.
+
+## Keep planning
+
+- [Why Small Group Armenia Tours Work Better](/blog/why-small-group-armenia-tours-work-better)
+- [Why Small Group Egypt Tours Work Better](/blog/why-small-group-egypt-tours-work-better)
+- [Why Small Group Jordan Tours Work Better](/blog/why-small-group-jordan-tours-work-better)
+- Browse all [small-group tours](/tours) with licensed local guides

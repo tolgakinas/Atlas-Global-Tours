@@ -16,7 +16,7 @@ The itinerary below is a practical example, not a one-size-fits-all rule. Travel
 
 ### Days 1 and 2: Arrive in Cairo and Meet Ancient Egypt Face to Face
 
-Most international flights arrive in Cairo late in the day, so the first evening should be deliberately easy. A pre-arranged airport welcome and transfer can make a major difference after a long flight. Travelers settle into their hotel, receive a clear overview of the days ahead, and rest before the journey begins in earnest.
+Most [international flights](/blog/do-tours-include-airfare) arrive in Cairo late in the day, so the first evening should be deliberately easy. A pre-arranged airport welcome and transfer can make a major difference after a long flight. Travelers settle into their hotel, receive a clear overview of the days ahead, and rest before the journey begins in earnest.
 
 The following morning is for Giza. Standing before the Great Pyramids and the Sphinx is a defining moment, but an expert guide gives the experience context: how the pyramids were built, what remains debated, and why these monuments still command such wonder more than 4,000 years later. A well-paced day may also include time at the Grand Egyptian Museum, depending on current access and scheduling, where Egypt's artistic and archaeological legacy becomes more tangible.
 
@@ -44,7 +44,7 @@ A quieter evening in Luxor is valuable. This is a destination where travelers be
 
 ### Days 6 and 7: Travel the Nile Toward Aswan
 
-A [Nile cruise](/blog/nile-cruise-tour-review) is not required for every Egypt itinerary, but it can be one of the most relaxing ways to connect Luxor and Aswan. The river was ancient Egypt's lifeline, and seeing temple landscapes emerge along its banks offers a perspective that road or air travel cannot match.
+A Nile cruise is not required for every Egypt itinerary, but it can be one of the most relaxing ways to connect Luxor and Aswan. The river was ancient Egypt's lifeline, and seeing temple landscapes emerge along its banks offers a perspective that road or air travel cannot match.
 
 As the boat sails south, stops may include the Temple of Horus at Edfu and the dual temple at Kom Ombo. Edfu is remarkably well preserved and offers a vivid sense of temple ritual and mythology. Kom Ombo, set close to the river, is known for its unusual dedication to two gods and its connections to ancient medicine.
 
@@ -74,7 +74,7 @@ A final [airport transfer](/blog/do-tours-provide-airport-transfers) may seem li
 
 Egypt's major sites are popular for good reason, and no itinerary can make the Pyramids or Valley of the Kings private. Still, group size affects nearly every part of the experience. With 10 travelers or fewer, it is easier to hear your guide, move through hotel check-ins, choose a comfortable restaurant table, and tailor the pace around the group's interests.
 
-Small groups also make local interactions feel more natural. A guide can answer individual questions, explain cultural etiquette before a market visit, and help travelers feel comfortable when trying unfamiliar food or navigating a lively street. For solo travelers, the format offers built-in companionship without requiring them to manage a large, impersonal tour. Couples and friends gain the ease of independent travel with more support behind the scenes.
+Small groups also make local interactions feel more natural. A guide can answer individual questions, explain cultural etiquette before a market visit, and help travelers feel comfortable when trying unfamiliar food or navigating a lively street. For [solo travelers](/blog/best-tours-for-solo-travelers), the format offers built-in companionship without requiring them to manage a large, impersonal tour. Couples and friends gain the ease of independent travel with more support behind the scenes.
 
 Atlas Global Tours designs journeys around this balance: meaningful local access, iconic landmarks, and the reassurance of a carefully managed itinerary. The purpose is not to see less. It is to experience more of what each place means.
 
@@ -85,3 +85,10 @@ Before booking, consider what you want from Egypt beyond the headline sites. If 
 Also consider the season. October through April generally brings milder temperatures and high demand. Summer can be much hotter, particularly in Luxor and Aswan, yet it may suit travelers who prefer fewer visitors and are comfortable with early starts. There is no universally perfect month, only the season that best matches your comfort level and travel style.
 
 Egypt is at its most memorable when the itinerary makes room for wonder without treating travelers like a moving crowd. Choose a journey with enough time to look up, ask another question, linger over the Nile, and let the country become more than a collection of famous names.
+
+## Keep planning
+
+- [Egypt and Jordan Itinerary Example: 12 Days](/blog/egypt-and-jordan-itinerary-example)
+- [Egypt Tour Review for Small-Group Travelers](/blog/egypt-tour-review-small-group-travelers)
+- [Why Small Group Egypt Tours Work Better](/blog/why-small-group-egypt-tours-work-better)
+- Browse all [small-group tours](/tours) with licensed local guides

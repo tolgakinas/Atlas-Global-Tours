@@ -2,7 +2,7 @@
 
 > Jordan desert camps turn a Wadi Rum night into a memorable stay. Learn what to expect, choose wisely, and plan well for comfort and authentic connection.
 
-The silence of Wadi Rum feels different after sunset. As the last light leaves the sandstone cliffs, camp lanterns begin to glow, dinner aromas drift across the sand, and the desert sky takes over. [Jordan](/destinations/jordan) desert camps offer far more than a place to sleep between Petra and Amman. Chosen well, they create one of the most memorable cultural and sensory experiences of a Jordan journey.
+The silence of [Wadi Rum](/tours/immersive-jordan) feels different after sunset. As the last light leaves the sandstone cliffs, camp lanterns begin to glow, dinner aromas drift across the sand, and the desert sky takes over. Jordan desert camps offer far more than a place to sleep between Petra and Amman. Chosen well, they create one of the most memorable cultural and sensory experiences of a Jordan journey.
 
 ## What Makes a Wadi Rum Camp Worth Staying In?
 
@@ -18,7 +18,7 @@ Not every camp delivers the same experience, and labels such as â€œluxury campâ€
 
 ### Consider comfort honestly
 
-A private bathroom is a meaningful upgrade for many travelers, particularly couples, older travelers, or anyone visiting after several active days of touring. It can also make a winter stay much more comfortable. On the other hand, a simple camp may feel more intimate and less resort-like, especially for travelers comfortable with basic facilities.
+A private bathroom is a meaningful upgrade for many travelers, particularly couples, [older travelers](/blog/guided-tours-for-older-travelers), or anyone visiting after several active days of touring. It can also make a winter stay much more comfortable. On the other hand, a simple camp may feel more intimate and less resort-like, especially for travelers comfortable with basic facilities.
 
 Ask what is actually inside the tent rather than relying on photos. Confirm whether bathrooms are private, whether hot water is dependable, what kind of heating or cooling is available, and how far the accommodation sits from the dining tent. Desert evenings can be cold even after a warm day, while summer afternoons can be intensely hot.
 
@@ -36,7 +36,7 @@ It is also worth checking what is included. Jeep excursions, camel rides, meals,
 
 ## One Night or Two? The Better Wadi Rum Pace
 
-One night is enough to experience the essential rhythm of the desert: an afternoon jeep excursion, sunset, dinner, stargazing, and sunrise. It works particularly well within a first Jordan itinerary that also includes Amman, Jerash, the Dead Sea, and Petra.
+One night is enough to experience the essential rhythm of the desert: an afternoon jeep excursion, sunset, dinner, stargazing, and sunrise. It works particularly well within a first [Jordan](/destinations/jordan) itinerary that also includes Amman, Jerash, the Dead Sea, and Petra.
 
 Two nights are better for travelers who do not want Wadi Rum to feel like a scenic stopover. With more time, you can explore different valleys and rock bridges, take a gentle hike, enjoy a longer camel experience, or simply slow down. The second day creates room for the unplanned moments that often become the stories travelers keep - a conversation over tea, a changing line of light on the cliffs, or an unexpectedly quiet morning.
 
@@ -44,7 +44,7 @@ Atlas Global Tours designs [small-group Jordan experiences](/blog/are-small-grou
 
 ## How to Be a Thoughtful Guest in the Desert
 
-Wadi Rum is a protected landscape and a living cultural environment, not a backdrop for unlimited off-road driving or staged photo opportunities. Choose operators who respect designated routes, manage waste carefully, and [present Bedouin culture with care](/blog/authentic-cultural-itineraries). Responsible travel helps protect both the fragile desert environment and the communities that make a stay here possible.
+Wadi Rum is a protected landscape and a living cultural environment, not a backdrop for unlimited off-road driving or staged photo opportunities. Choose operators who respect designated routes, manage waste carefully, and [present Bedouin culture with care](/blog/authentic-cultural-itineraries). [Responsible travel](/blog/responsible-travel-choices) helps protect both the fragile desert environment and the communities that make a stay here possible.
 
 Dress is practical first. Lightweight layers work well during the day, while a warm jacket is essential for many evenings from fall through spring. Closed-toe shoes are useful for walking on uneven ground and climbing in and out of jeeps. A scarf can help with sun, wind, and occasional sand.
 
@@ -61,3 +61,10 @@ Winter brings crisp, clear days and striking nighttime skies, but temperatures c
 Weather is only one planning consideration. Arrival timing matters too. Reaching the visitor center or designated meeting point before late afternoon gives you time to settle in and enjoy sunset without feeling hurried. Your desert transfer should be coordinated in advance, particularly if you are arriving from Petra or departing toward Aqaba.
 
 A good Wadi Rum camp stay leaves you with more than beautiful photos. It gives you a night of stillness in a landscape that has shaped trade routes, stories, and communities for centuries. Choose a camp that respects that setting, leave room in your schedule to experience it fully, and let the desert set the pace for a while.
+
+## Keep planning
+
+- [8 Best Jordan Archaeological Experiences](/blog/best-jordan-archaeological-experiences)
+- [Egypt and Jordan Itinerary Example: 12 Days](/blog/egypt-and-jordan-itinerary-example)
+- [A Jordan Archaeology Tour Example for 7 Days](/blog/jordan-archaeology-tour-example)
+- Browse all [small-group tours](/tours) with licensed local guides

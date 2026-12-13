@@ -12,7 +12,7 @@ Turkiye rewards travelers who slow down. Its celebrated sights are extraordinary
 
 Istanbul is not simply a city with a remarkable past. It is a place where daily life continues amid Roman, Byzantine, Ottoman, and modern Turkish landmarks. Standing inside Hagia Sophia, visitors can see that complexity in a single setting: Christian mosaics, Islamic calligraphy, and an architectural scale that has inspired awe for nearly 1,500 years.
 
-The experience becomes richer when you connect grand sites with the neighborhoods around them. In the historic peninsula, the Blue Mosque, Hippodrome, Basilica Cistern, and Topkapi Palace tell a story of imperial power and spiritual life. Across the water, a ferry ride offers a more local rhythm. Commuters sip tea, seagulls follow the boat, and Europe and Asia appear on opposite shores.
+The experience becomes richer when you connect grand sites with the neighborhoods around them. In the historic peninsula, the Blue [Mosque](/blog/how-to-respect-mosque-etiquette), Hippodrome, Basilica Cistern, and Topkapi Palace tell a story of imperial power and spiritual life. Across the water, a ferry ride offers a more local rhythm. Commuters sip tea, seagulls follow the boat, and Europe and Asia appear on opposite shores.
 
 Make time for the Spice Bazaar or a smaller market district, but approach shopping as conversation rather than a mission. Vendors may offer tea, explain a product’s origin, or engage in friendly bargaining. Buying is never required, and a respectful exchange can be as rewarding as a purchase. A knowledgeable local guide helps distinguish a genuine craft tradition from a tourist-facing display, while also making the etiquette feel easy.
 
@@ -42,7 +42,7 @@ Cappadocia is also a place to seek out home-style cooking when possible. A meal 
 
 ### 5. Experience the Aegean through ancient cities and local life
 
-[Ephesus](/tours/immersive-western-turkiye) is one of the Mediterranean’s great archaeological sites, with marble streets, terraced homes, public baths, and the magnificent Library of Celsus illustrating the sophistication of Roman urban life. It deserves its reputation. But the most resonant visit places the ruins within a broader Aegean story that includes Greek, Roman, Byzantine, Ottoman, and contemporary Turkish communities.
+[Ephesus](/tours/immersive-aegean-turkiye-culinary-cultural-tour) is one of the Mediterranean’s great archaeological sites, with marble streets, terraced homes, public baths, and the magnificent Library of Celsus illustrating the sophistication of Roman urban life. It deserves its reputation. But the most resonant visit places the ruins within a broader Aegean story that includes Greek, Roman, Byzantine, Ottoman, and contemporary Turkish communities.
 
 Nearby towns and villages provide that essential context. In Şirince, stone houses, fruit wines, and small family-run shops create a slower atmosphere after the scale of Ephesus. Along the coast, an afternoon can mean grilled sea bream, Aegean herbs, local olive oil, and a walk through a harbor where fishing boats and pleasure craft share the water.
 
@@ -57,3 +57,10 @@ Respect is equally important. Dress modestly when visiting mosques, remove shoes
 Atlas Global Tours designs Turkiye journeys around these kinds of encounters, pairing essential sites with trusted local guides and experiences that reflect the country’s many distinct regions. With groups capped at 10 travelers, there is room to ask questions, linger over a meal, and travel with the confidence that thoughtful planning is already in place.
 
 Turkiye leaves its strongest impression when you let its people set the pace: accept the tea, listen to the story behind the craft, and leave a little space in each day for an unexpected conversation.
+
+## Keep planning
+
+- [Turkiye Cultural Etiquette Guide for Travelers](/blog/turkiye-cultural-etiquette-guide)
+- [Turkey Cultural Tours for Adults That Go Deeper](/blog/turkey-cultural-tours-for-adults)
+- [Cultural Immersion Travel Experiences That Matter](/blog/cultural-immersion-travel-experiences-that-matter)
+- Browse our [small-group tours in Türkiye](/destinations/turkiye)

@@ -12,7 +12,7 @@ In practical terms, that changes almost everything. Your guide can actually get 
 
 At its best, a small group tour is designed for travelers who want structure without losing a sense of discovery. You do not need to plan every transfer, hotel, or museum ticket yourself, but you also do not want to spend your vacation following a flag through crowds from one photo stop to the next.
 
-That is why this format appeals to so many different travelers. Couples often like the ease and social atmosphere without the impersonality of a big bus tour. Solo travelers appreciate the built-in community and security. Friends and family members enjoy having the major details handled while still having enough breathing room to enjoy the trip in their own way.
+That is why this format appeals to so many different travelers. Couples often like the ease and social atmosphere without the impersonality of a big bus tour. [Solo travelers](/blog/best-tours-for-solo-travelers) appreciate the built-in community and security. Friends and family members enjoy having the major details handled while still having enough breathing room to enjoy the trip in their own way.
 
 It is also a strong fit for destinations where logistics can be complex or where local insight adds real value. In places [layered with history](/blog/unesco-heritage-small-group-tours), strong regional traditions, and fast-changing street-level details, a knowledgeable local guide can do much more than recite facts. They can help you understand the rhythm of a place, explain customs, answer questions, and open doors to experiences that would be difficult to arrange on your own.
 
@@ -69,3 +69,10 @@ Reviews can also be revealing. Travelers often mention the things that matter mo
 Clear communication matters too. A strong operator should tell you [what is included](/terms), what is not, how active the trip is, and what kind of traveler the tour is best for. That kind of transparency is not just good customer service. It is part of building trust before you leave home.
 
 A small group tour is, at heart, a middle path between independent travel and large-scale tourism. It gives you expert planning, local insight, and reassurance, while preserving the intimacy and flexibility that make travel feel memorable in the first place. If you want to see more than the obvious and experience a destination with both confidence and depth, it is a format that earns a closer look.
+
+## Keep planning
+
+- [Are Single Supplements Required on Small-Group Tours?](/blog/are-single-supplements-required)
+- [Are Small Group Tours Worth It?](/blog/are-small-group-tours-worth-it)
+- [Why Balkans Small Group Journeys Feel Different](/blog/balkans-small-group-journeys)
+- Browse all [small-group tours](/tours) with licensed local guides

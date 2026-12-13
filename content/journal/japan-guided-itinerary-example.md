@@ -18,11 +18,11 @@ The exact activities can change with the season. Cherry blossom travel demands a
 
 ### Days 1 and 2: Arrive in Tokyo and Find Your Bearings
 
-Begin in Tokyo with an arrival day designed for recovery, not achievement. After a long international flight, a relaxed hotel check-in, welcome dinner, and brief orientation are often more valuable than trying to fit in a major attraction. It is the right moment to meet fellow travelers, review the days ahead, and settle into the city’s pace.
+Begin in Tokyo with an arrival day designed for recovery, not achievement. After a long [international flight](/blog/do-tours-include-airfare), a relaxed hotel check-in, welcome dinner, and brief orientation are often more valuable than trying to fit in a major attraction. It is the right moment to meet fellow travelers, review the days ahead, and settle into the city’s pace.
 
 The following day can introduce Tokyo through its contrasts. Start at Meiji Shrine, where tall forest paths create a remarkable sense of calm in the heart of the city. Continue to Harajuku or Omotesando for a view of Tokyo’s contemporary style, then move to Shibuya to experience one of its most energetic neighborhoods.
 
-A local guide brings useful perspective here. Tokyo is not simply fast or futuristic. Its neighborhoods have [distinct histories](/blog/japan-history-and-culture-guide), food traditions, and social rhythms. Knowing why a shrine visit follows certain customs, or where office workers actually eat lunch, makes the city feel more approachable.
+A [local guide](/blog/how-local-guides-add-value) brings useful perspective here. Tokyo is not simply fast or futuristic. Its neighborhoods have [distinct histories](/blog/japan-history-and-culture-guide), food traditions, and social rhythms. Knowing why a shrine visit follows certain customs, or where office workers actually eat lunch, makes the city feel more approachable.
 
 ### Day 3: Tokyo Through Food, Craft, and Old Neighborhoods
 
@@ -38,7 +38,7 @@ Leave Tokyo for Hakone, a mountain region known for hot springs, traditional inn
 
 In Hakone, the emphasis shifts from city energy to landscape. Depending on conditions, the afternoon may include a lake cruise, a ropeway ride, a museum visit, or time to appreciate the mountain air. There is no guarantee of a perfect Mount Fuji view, and a responsible itinerary should be candid about that. The region is still worthwhile for its volcanic scenery, art, and restorative atmosphere.
 
-An overnight in a [ryokan](/blog/japan-ryokan-etiquette-guide), or traditional inn, adds a meaningful cultural layer. Travelers can enjoy a seasonal dinner, tatami-style rooms, and an onsen experience with clear guidance on etiquette. For many guests, this quiet evening becomes one of the most memorable parts of the journey.
+An overnight in a ryokan, or traditional inn, adds a meaningful cultural layer. Travelers can enjoy a seasonal dinner, tatami-style rooms, and an onsen experience with clear guidance on etiquette. For many guests, this quiet evening becomes one of the most memorable parts of the journey.
 
 ### Day 5: Bullet Train to Kyoto
 
@@ -79,3 +79,10 @@ Independent travel in Japan is absolutely possible, especially for confident tra
 The quality of the guide matters as much as the destination list. Look for an itinerary that explains who leads the journey, how many guests are included, what meals and experiences are planned, and where there is room for personal exploration. Atlas Global Tours designs small-group journeys around this balance: meaningful local experiences, carefully considered pacing, and the confidence that the important details are organized with care.
 
 Japan is not a place to rush through in search of proof that you were there. Let the itinerary leave space for the steam rising from a bowl of ramen, the sound of temple bells at dusk, and the unexpected kindness of a conversation that needs no perfect translation.
+
+## Keep planning
+
+- [Egypt and Jordan Itinerary Example: 12 Days](/blog/egypt-and-jordan-itinerary-example)
+- [A 10-Day Japan Cultural Itinerary Example](/blog/japan-cultural-itinerary-example)
+- [A 10-Day Tunisia Itinerary Example for Curious Travelers](/blog/tunisia-itinerary-example-10-days)
+- Browse all [small-group tours](/tours) with licensed local guides

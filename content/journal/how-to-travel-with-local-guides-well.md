@@ -46,9 +46,9 @@ Respect matters in practical ways too. Be on time. Follow dress guidance where a
 
 Not every destination requires the same kind of support, and that is where smart trip design matters. In some countries, the value of a local guide comes mostly from cultural depth and historical insight. In others, it also comes from helping you navigate language barriers, transportation systems, regional logistics, or customs that are less intuitive for first-time visitors.
 
-In places with layered ancient history such as Egypt, Jordan, or [Turkiye](/destinations/turkiye), a guide can turn ruins and monuments into stories rather than stone. In medina cities or market cultures such as Morocco or Tunisia, a guide can help you move with more confidence and less friction while also clarifying etiquette and local norms. In destinations known for strong regional identity, such as the [Balkans](/tours/immersive-balkans), India, Japan, or Armenia, local guidance adds meaning to everyday encounters that might otherwise feel inaccessible.
+In places with layered ancient history such as Egypt, Jordan, or Turkiye, a guide can turn ruins and monuments into stories rather than stone. In medina cities or market cultures such as Morocco or Tunisia, a guide can help you move with more confidence and less friction while also clarifying etiquette and local norms. In destinations known for strong regional identity, such as the [Balkans](/tours/immersive-balkans), India, Japan, or Armenia, local guidance adds meaning to everyday encounters that might otherwise feel inaccessible.
 
-This is also why many experienced travelers prefer curated small-group travel over trying to source guides ad hoc in each city. The quality tends to be more consistent, the itinerary can be designed around local strengths, and there is greater peace of mind knowing the experience has been vetted in advance.
+This is also why many experienced travelers prefer curated [small-group travel](/blog/benefits-of-small-group-travel) over trying to source guides ad hoc in each city. The quality tends to be more consistent, the itinerary can be designed around local strengths, and there is greater peace of mind knowing the experience has been vetted in advance.
 
 ## Guided travel works best when the planning is thoughtful
 
@@ -74,4 +74,11 @@ If you are wondering how to travel with local guides in a way that feels both en
 
 And that is usually what travelers remember most long after the flight home not just what they saw, but who helped them truly understand it.
 
-Atlas Global Tours lead by great local guides and Tour Leaders. You can learn lots from them. it might be the life changing experience for many people. 
+Atlas Global Tours lead by great local guides and Tour Leaders. You can learn lots from them. it might be the life changing experience for many people.
+
+## Keep planning
+
+- [Do Local Guides Speak English? What to Expect](/blog/do-local-guides-speak-english)
+- [How to Evaluate Local Guides Before You Travel](/blog/how-to-evaluate-local-guides)
+- [Authentic Food Tours Abroad That Feel Local](/blog/authentic-food-tours-abroad)
+- Browse all [small-group tours](/tours) with licensed local guides

@@ -10,7 +10,7 @@ Both approaches can lead to an exceptional journey. The better choice depends on
 
 Custom travel is designed around an individual traveler, couple, family, or private group. You choose the destinations, travel pace, hotel style, interests, and often the daily schedule. A custom itinerary may include a cooking class in Jaipur, extra nights in [Istanbul](/tours/istanbul-short-break-tour), or a slower route through the villages of the Balkans because those details fit your particular vision.
 
-Packaged tours follow a preplanned itinerary shared by a group. Transportation, accommodations, key experiences, local guides, and many meals or entrance fees are generally arranged in advance. The quality of those arrangements varies widely. A [large coach tour](/blog/boutique-tours-versus-coach-tours) moving quickly between major sights is very different from a carefully curated small-group journey led by local cultural experts.
+Packaged tours follow a preplanned itinerary shared by a group. Transportation, accommodations, key experiences, [local guides](/blog/how-local-guides-add-value), and many meals or entrance fees are generally arranged in advance. The quality of those arrangements varies widely. A [large coach tour](/blog/boutique-tours-versus-coach-tours) moving quickly between major sights is very different from a carefully curated small-group journey led by local cultural experts.
 
 That distinction matters. A packaged tour is not automatically impersonal, just as a custom trip is not automatically more meaningful. What matters is the level of care behind the itinerary, the size of the group, the expertise of the people guiding it, and whether the experience leaves room for genuine connection.
 
@@ -30,7 +30,7 @@ A well-designed packaged tour replaces the burden of logistics with a reliable f
 
 It also allows travelers to focus on the part that cannot be downloaded from a planning spreadsheet: being present. Instead of comparing taxi options outside an airport or wondering whether a remote site is realistically reachable before closing, you can listen to a guide explain the layers of history beneath an ancient city, share a regional meal, or simply take in the view.
 
-The group itself can be part of the reward. [For solo travelers](/blog/best-tours-for-solo-travelers), a small group brings companionship without the pressure of arranging every meal or excursion with strangers. Couples often enjoy having built-in conversation and shared discoveries while still retaining time together. Many travelers return home with friendships formed over long drives, local wine, and the small surprises that make a journey memorable.
+The group itself can be part of the reward. [For solo travelers](/blog/best-tours-for-solo-travelers), a small group brings companionship without the pressure of arranging every meal or excursion with strangers. [Couples](/blog/guided-cultural-tours-for-couples) often enjoy having built-in conversation and shared discoveries while still retaining time together. Many travelers return home with friendships formed over long drives, local wine, and the small surprises that make a journey memorable.
 
 At the same time, not every packaged tour suits travelers seeking cultural depth. Large groups can move slowly, rigid schedules may feel confining, and generic sightseeing can turn remarkable places into checkboxes. Before booking, look beyond the word “tour” and ask how the trip is actually operated.
 
@@ -54,7 +54,7 @@ A carefully curated small-group tour can offer value because transportation, gui
 
 ## The Best Choice May Be a Blend
 
-Many travelers do not need to choose one approach exclusively. You might join a guided small-group tour through [Egypt and Jordan](/blog/egypt-and-jordan-itinerary-example), where local expertise and coordinated transportation add enormous value, then stay a few independent nights in Amman or Cairo. You might take a structured cultural journey through [India](/blog/why-small-group-india-tours-work-better) and add a beach extension afterward.
+Many travelers do not need to choose one approach exclusively. You might join a guided small-group tour through [Egypt and Jordan](/blog/egypt-and-jordan-itinerary-example), where local expertise and coordinated transportation add enormous value, then stay a few independent nights in Amman or Cairo. You might take a structured cultural journey through India and add a beach extension afterward.
 
 This blended approach works well for people who value both freedom and support. The guided portion handles the destinations with more moving parts, while the independent portion creates room for a personal detour, a special celebration, or a slower ending to the trip.
 
@@ -65,3 +65,10 @@ For travelers drawn to cultural immersion but unwilling to sacrifice peace of mi
 Choose custom travel when your itinerary needs to reflect a highly specific wish list, travel pace, or private occasion. Choose a packaged tour when you want experienced planning, local guidance, and the ease of knowing essential details are already in capable hands. Choose a small-group experience when you want the social energy and value of a group without losing intimacy or cultural substance.
 
 The right trip is not the one with the most stops or the fullest calendar. It is the one that leaves enough room to notice where you are, understand what you are seeing, and return home with stories that feel like your own.
+
+## Keep planning
+
+- [Packaged Tours Versus Self Booking or DIY?](/blog/packaged-tours-versus-self-booking)
+- [Authentic Food Tours Abroad That Feel Local](/blog/authentic-food-tours-abroad)
+- [7 Best UNESCO Sites in Jordan Worth Your Time](/blog/best-unesco-sites-in-jordan)
+- Browse our [small-group tours in Jordan](/destinations/jordan)

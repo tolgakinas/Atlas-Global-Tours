@@ -4,7 +4,7 @@
 
 The moment you step from the airport into [Morocco](/destinations/morocco)’s bright, energetic mix of Arabic, Amazigh, French, and coastal Mediterranean influences, the practical details should already be behind you. For most Americans joining a short cultural journey, visa requirements Morocco visitors encounter are refreshingly straightforward. Still, the details matter - especially when your itinerary includes multiple cities, a desert stay, or travel close to the 90-day limit.
 
-For U.S. travelers, Morocco is generally a visa-free destination for tourism stays of up to 90 days. That does not mean arriving without preparation. Your passport, travel dates, and supporting plans should all align before departure so you can begin with confidence rather than questions at the border.
+For U.S. travelers, Morocco is generally a visa-free destination for tourism stays of up to 90 days. That does not mean arriving without preparation. Your [passport](/blog/what-documents-are-needed-international-travel), travel dates, and supporting plans should all align before departure so you can begin with confidence rather than questions at the border.
 
 ## Do U.S. Citizens Need a Visa for Morocco?
 
@@ -61,3 +61,10 @@ A visa exemption handles only one part of the journey. The more meaningful quest
 That is where a small-group experience can make a real difference. With Atlas Global Tours, travelers can focus on the anticipation of Morocco’s tilework, [tea rituals](/blog/authentic-food-tours-abroad), historic kasbahs, and generous hospitality while major itinerary details are carefully organized. Local guides provide context that goes beyond landmarks, helping turn an arrival into a genuine cultural connection.
 
 Before you pack, take ten quiet minutes to confirm your passport validity, length of stay, and onward plans. It is a small investment in peace of mind - and it leaves more room for the moments Morocco does best: a call to prayer drifting over a medina, fresh bread from a neighborhood bakery, and a desert sky that makes every careful preparation feel worthwhile.
+
+## Keep planning
+
+- [Morocco Medina Guide for Confident Travelers](/blog/morocco-medina-guide-confident-travelers)
+- [12 Best Tours for Solo Travelers](/blog/best-tours-for-solo-travelers)
+- [How to Prepare for Morocco With Confidence](/blog/how-to-prepare-for-morocco)
+- Browse all [small-group tours](/tours) with licensed local guides

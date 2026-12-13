@@ -2,9 +2,9 @@
 
 > Learn how to pack for Jordan with thoughtful clothing, desert essentials, and respectful style tips for Petra, Wadi Rum, Amman, and the Dead Sea comfort.
 
-[Jordan](/destinations/jordan) can take you from a cool Amman morning to the rose-red stone paths of Petra, a sun-drenched afternoon at the Dead Sea, and a remarkably chilly night in Wadi Rum - sometimes within the same week. Knowing how to pack for Jordan means preparing for those contrasts while dressing in a way that feels comfortable, respectful, and ready for genuine cultural connection.
+Jordan can take you from a cool Amman morning to the rose-red stone paths of [Petra](/tours/immersive-jordan), a sun-drenched afternoon at the Dead Sea, and a remarkably chilly night in Wadi Rum - sometimes within the same week. Knowing how to pack for Jordan means preparing for those contrasts while dressing in a way that feels comfortable, respectful, and ready for genuine cultural connection.
 
-For most travelers, the best strategy is not to bring more. It is to bring versatile layers, shoes that can handle uneven ground, and a few thoughtful essentials that let you focus on the experience rather than the logistics. Jordan is welcoming, modern in many settings, and [deeply rooted in its traditions](/blog/cultural-immersion-travel-experiences-that-matter). Packing with that context in mind will help you feel at ease from city cafés to remote desert camps.
+For most travelers, the best strategy is not to bring more. It is to bring versatile layers, shoes that can handle uneven ground, and a few thoughtful essentials that let you focus on the experience rather than the logistics. [Jordan](/destinations/jordan) is welcoming, modern in many settings, and [deeply rooted in its traditions](/blog/cultural-immersion-travel-experiences-that-matter). Packing with that context in mind will help you feel at ease from city cafés to remote desert camps.
 
 ## How to Pack for Jordan by Season
 
@@ -38,7 +38,7 @@ A few small items make a noticeable difference across Jordan's archaeological si
 
 Bring sunscreen with high SPF, lip balm with sun protection, and sunglasses with good UV coverage. The dry air, strong light, and time spent outdoors can catch even experienced travelers off guard. A wide-brimmed hat is useful, but a baseball cap or packable sun hat works well if you prefer something less bulky.
 
-For Wadi Rum, add a buff, bandana, or lightweight scarf. It can keep sand and wind off your face during a jeep excursion, and it provides welcome warmth after sunset. A small flashlight or headlamp is also worthwhile for desert camps, where pathways may be dimly lit.
+For Wadi Rum, add a buff, bandana, or lightweight scarf. It can keep sand and wind off your face during a jeep excursion, and it provides welcome warmth after sunset. A small flashlight or headlamp is also worthwhile for [desert camps](/blog/jordan-desert-camps-wadi-rum-stay), where pathways may be dimly lit.
 
 Jordan uses Type C, D, F, G, and J-style electrical outlets, with 230V voltage. A universal adapter is the simplest solution for U.S. travelers. Bring a portable power bank as well. Long days at Petra or a full day between Amman and the desert can drain a phone battery quickly, particularly when you are taking photos and using it for translation or navigation.
 
@@ -62,4 +62,11 @@ Keep medication, a change of clothes, valuable electronics, travel documents, an
 
 Jordan is a destination where the right packing choices create more room for presence. You can stay comfortable during Petra's long walks, settle into a desert sunset without shivering, and step into local spaces with confidence and respect. That preparation supports the kind of travel that goes beyond checking landmarks off a list.
 
-Pack light enough to move easily, dress thoughtfully enough to feel at home in varied settings, and leave a little room in your bag for the objects and memories you may bring back. The best souvenir from Jordan is often not something you planned to carry at all.
+[Pack light](/blog/guided-travel-packing-tips) enough to move easily, dress thoughtfully enough to feel at home in varied settings, and leave a little room in your bag for the objects and memories you may bring back. The best souvenir from Jordan is often not something you planned to carry at all.
+
+## Keep planning
+
+- [7 Best UNESCO Sites in Jordan Worth Your Time](/blog/best-unesco-sites-in-jordan)
+- [Is Jordan Safe for Couples? A Thoughtful Look](/blog/is-jordan-safe-for-couples)
+- [Jordan Heritage Tours for Couples That Feel Personal](/blog/jordan-heritage-tours-for-couples)
+- Browse all [small-group tours](/tours) with licensed local guides
