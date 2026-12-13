@@ -157,7 +157,8 @@ function writeJournalStore(store: JournalStoreData): void {
  * Each article version is applied once (tracked in seededCuratedIds as
  * "bundle:<slug>:<version>"), so editing a file republishes it on the next boot,
  * while later Soro pushes or Admin edits are not reverted on every restart.
- * A post with the same slug is replaced (keeping its id, date and cover image)
+ * A post with the same slug is replaced (keeping its id and date; its old cover
+ * image is kept only when content/journal-covers.json has none for the slug)
  * unless it was edited in the Admin.
  */
 async function applyBundledArticles(store: JournalStoreData): Promise<JournalStoreData> {
@@ -184,7 +185,7 @@ async function applyBundledArticles(store: JournalStoreData): Promise<JournalSto
           published_at: existing.published_at || post.published_at,
           created_at: existing.created_at || post.created_at,
           updated_at: nowIso,
-          cover_image: existing.cover_image ?? null,
+          cover_image: post.cover_image ?? existing.cover_image ?? null,
         }
       : post;
     bySlug.set(post.slug.toLowerCase(), next);
