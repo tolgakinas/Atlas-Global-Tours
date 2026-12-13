@@ -2169,7 +2169,7 @@ async function startServer() {
       res.status(404).type('text/plain').send('Not found');
     });
     // index: false so "/" also goes through the meta-injecting handler below
-    app.use(express.static(distDir, { index: false }));
+    app.use(express.static(distDir, { index: false, redirect: false }));
     let cachedTemplate: string | null = null;
     app.get('*', (req: Request, res: Response) => {
       if (!cachedTemplate) {

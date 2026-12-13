@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { getCurrentAccount, isApiResponse } from '../services/accounts';
 import {
   AlertCircle,
   ArrowLeft,
@@ -108,7 +109,43 @@ export const OperationsCockpitGate: React.FC<OperationsCockpitGateProps> = ({
 
       const sessionRes = await fetch('/api/ops/auth/session', {
         headers: { Authorization: `Bearer ${token}` },
-      });
+      }).catch(() => null);
+
+      // Static hosting has no API: decide from the Firebase account in Firestore.
+      if (!isApiResponse(sessionRes)) {
+        const account = await getCurrentAccount();
+        if (
+          account &&
+          account.approvalStatus === 'approved' &&
+          (account.role === 'operations' || account.role === 'admin')
+        ) {
+          const isAdmin = account.role === 'admin';
+          onAuthorized({
+            authorized: true,
+            method: 'google',
+            role: isAdmin ? 'admin' : 'operations',
+            uid: account.uid,
+            email: account.email,
+            displayName:
+              account.displayName || account.email || (isAdmin ? 'Master Administrator' : 'Operations Desk Officer'),
+            expiresAt: null,
+            permissions: isAdmin
+              ? {
+                  canDeleteDepartures: true,
+                  canDeleteInquiries: true,
+                  canModifyPayments: true,
+                  canDispatchFinance: true,
+                  canCancelPaidBookings: true,
+                  canAccessMasterAdmin: true,
+                }
+              : RESTRICTED_OPS_PERMISSIONS,
+          });
+        } else if (account) {
+          setDeniedEmail(account.email);
+          setError('This account does not have Operations Department privileges.');
+        }
+        return;
+      }
       const sessionData = await sessionRes.json().catch(() => ({}));
 
       if (sessionRes.ok && sessionData.authorized) {

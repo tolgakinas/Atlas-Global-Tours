@@ -26,6 +26,7 @@ import {
   buildSitemapXml as buildAgentSitemapXml,
   type AgentFileInput,
 } from './agentFiles.ts';
+import { buildPageMarkdown } from './pageMarkdown.ts';
 import { LEGACY_PATH_REDIRECTS, LEGACY_POST_SLUGS, LEGACY_PREFIX_REDIRECTS } from './legacyUrls.ts';
 
 export interface SeoDeps {
@@ -170,6 +171,28 @@ export function registerSeoFileRoutes(app: Express, deps: SeoDeps) {
     res.set('Link', HOME_LINK_HEADER);
     if (wantsMarkdown(req)) sendHomeMarkdown(req, res);
     else next();
+  });
+  // Every other page: <page>.md, or the page URL with Accept: text/markdown.
+  const sendPageMarkdown = (path: string, res: Response): boolean => {
+    const markdown = buildPageMarkdown(path, { tours: deps.getTours?.() ?? TOURS_DATA, posts: deps.getPosts() });
+    if (markdown === null) return false;
+    res
+      .set('Content-Type', 'text/markdown; charset=utf-8')
+      .set('Cache-Control', cache)
+      .set('Vary', 'Accept')
+      .set('Link', `<${absoluteUrl(normalizePath(path))}>; rel="canonical"`)
+      .send(markdown);
+    return true;
+  };
+  app.get(/^\/.+\.md$/, (req: Request, res: Response, next: NextFunction) => {
+    if (!sendPageMarkdown(req.path.slice(0, -3), res)) next();
+  });
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+    if (req.path === '/' || /\.[a-z0-9]+$/i.test(req.path) || req.path.startsWith('/api/')) return next();
+    res.vary('Accept');
+    if (wantsMarkdown(req) && sendPageMarkdown(req.path, res)) return;
+    next();
   });
 }
 

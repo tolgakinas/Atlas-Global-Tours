@@ -128,6 +128,56 @@ function upcoming_departures($tour, $limit = 12) {
     return $out;
 }
 
+function opt_date($args, $key) {
+    $v = opt_string($args, $key, 10);
+    if ($v === null) return null;
+    if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $v)) throw new ToolInputError('"' . $key . '" must be a date in YYYY-MM-DD format.');
+    $d = DateTime::createFromFormat('!Y-m-d', $v, new DateTimeZone('UTC'));
+    if (!$d || $d->format('Y-m-d') !== $v) throw new ToolInputError('"' . $key . '" must be a date in YYYY-MM-DD format.');
+    return $v;
+}
+
+function add_days_iso($iso, $days) {
+    return gmdate('Y-m-d', strtotime($iso . 'T00:00:00Z') + $days * 86400);
+}
+
+/** Mirrors availabilityResult() in server/mcpServer.ts. */
+function availability_result($tours, $from, $to, $travelers, $limit) {
+    $closed = array('sold_out', 'cancelled', 'canceled', 'closed', 'full');
+    $rows = array();
+    foreach ($tours as $t) {
+        if (!empty($t['max_pax']) && $travelers > $t['max_pax']) continue;
+        $sum = $t['summary'];
+        foreach ($t['departures'] as $d) {
+            if ($d['start_date'] < $from || $d['start_date'] > $to) continue;
+            if (in_array($d['status'], $closed, true)) continue;
+            $seats = $d['capacity'] === null ? null : max(0, $d['capacity'] - $d['seats_booked']);
+            if ($seats !== null && $seats < $travelers) continue;
+            $rows[] = array(
+                'tour_slug' => $sum['slug'],
+                'tour_title' => $sum['title'],
+                'tour_url' => $sum['url'],
+                'booking_url' => $sum['url'] . '/book',
+                'start_date' => $d['start_date'],
+                'end_date' => $d['end_date'],
+                'price' => $d['price'],
+                'status' => $d['status'],
+                'seats_left' => $seats,
+            );
+        }
+    }
+    usort($rows, function ($a, $b) {
+        $c = strcmp($a['start_date'], $b['start_date']);
+        return $c !== 0 ? $c : strcmp($a['tour_slug'], $b['tour_slug']);
+    });
+    return array(
+        'window' => array('from' => $from, 'to' => $to),
+        'travelers' => $travelers,
+        'total' => count($rows),
+        'departures' => array_slice($rows, 0, $limit),
+    );
+}
+
 function run_tool($name, $args, $data) {
     switch ($name) {
         case 'search_tours':
@@ -172,6 +222,34 @@ function run_tool($name, $args, $data) {
                 }
             }
             throw new ToolInputError('No published tour with slug "' . $slug . '". Use search_tours to find one.');
+
+        case 'check_availability':
+            $raw = opt_string($args, 'slug', 300);
+            $country = opt_string($args, 'country', 80);
+            $today = gmdate('Y-m-d');
+            $from = opt_date($args, 'from');
+            if ($from === null || $from < $today) $from = $today;
+            $to = opt_date($args, 'to');
+            if ($to === null) $to = add_days_iso($from, 90);
+            if ($to < $from) throw new ToolInputError('"to" must be on or after "from".');
+            if ($to > add_days_iso($from, 366)) throw new ToolInputError('The date window can be at most 366 days.');
+            $trav_arg = opt_number($args, 'travelers');
+            $travelers = (int) floor($trav_arg === null ? 1 : $trav_arg);
+            if ($travelers < 1 || $travelers > 50) throw new ToolInputError('"travelers" must be between 1 and 50.');
+            $limit_arg = opt_number($args, 'limit');
+            $limit = (int) min(100, max(1, floor($limit_arg === null ? 30 : $limit_arg)));
+            $candidates = $data['tours'];
+            if ($raw !== null) {
+                $raw = preg_replace('/[?#].*$/', '', $raw);
+                $parts = explode('/', rtrim($raw, '/'));
+                $slug = lower(end($parts));
+                $candidates = array_values(array_filter($candidates, function ($t) use ($slug) { return $t['search']['slug'] === $slug; }));
+                if (!$candidates) throw new ToolInputError('No published tour with slug "' . $slug . '". Use search_tours to find one.');
+            }
+            if ($country !== null) {
+                $candidates = array_values(array_filter($candidates, function ($t) use ($country) { return country_matches($t['search']['countries'], $country); }));
+            }
+            return availability_result($candidates, $from, $to, $travelers, $limit);
 
         default:
             return $data['results'][$name];
