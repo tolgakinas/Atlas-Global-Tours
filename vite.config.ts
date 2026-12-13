@@ -3,6 +3,46 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import fs from 'fs';
 import {defineConfig, Plugin} from 'vite';
+import {TOURS_DATA} from './src/data/toursData.ts';
+import {POSTS_DATA} from './src/data/postsData.ts';
+import {
+  buildHomeMarkdown,
+  buildHtaccess,
+  buildLlmsTxt,
+  buildRobotsTxt,
+  buildSitemapXml,
+} from './server/agentFiles.ts';
+
+/**
+ * The live site is a static deployment of dist/ (no Express), so the files the
+ * server would generate on request are written into dist/ at build time.
+ */
+function agentFilesPlugin(): Plugin {
+  let outDir = 'dist';
+  return {
+    name: 'agent-files',
+    apply: 'build',
+    configResolved(config) {
+      outDir = path.resolve(config.root, config.build.outDir);
+    },
+    closeBundle() {
+      const input = {
+        tours: TOURS_DATA,
+        posts: POSTS_DATA.filter((p) => p.status === 'published' || p.status === 'publish'),
+      };
+      const files: Record<string, string> = {
+        'robots.txt': buildRobotsTxt(),
+        'sitemap.xml': buildSitemapXml(input),
+        'llms.txt': buildLlmsTxt(input),
+        'index.md': buildHomeMarkdown(input),
+        '.htaccess': buildHtaccess(),
+      };
+      for (const [name, content] of Object.entries(files)) {
+        fs.writeFileSync(path.join(outDir, name), content, 'utf8');
+      }
+    },
+  };
+}
 
 function tourSeoPlugin(): Plugin {
   return {
@@ -48,7 +88,7 @@ function tourSeoPlugin(): Plugin {
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss(), tourSeoPlugin()],
+    plugins: [react(), tailwindcss(), tourSeoPlugin(), agentFilesPlugin()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

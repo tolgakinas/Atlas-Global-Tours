@@ -1,0 +1,365 @@
+/**
+ * Machine-readable files for search engines and AI agents: robots.txt (with
+ * Content Signals), sitemap.xml (every URL carries <lastmod>), llms.txt, a
+ * Markdown rendering of the homepage, and the Apache/LiteSpeed .htaccess the
+ * static Hostinger deployment needs (SPA fallback + Markdown negotiation).
+ *
+ * Pure module: no Express, no DOM. Used by the Express server (server/seo.ts)
+ * and by the Vite build (vite.config.ts), which writes the files into dist/
+ * so the static deployment serves the same content.
+ */
+import type { Tour } from '../src/data/toursData.ts';
+import { tourMatchesCountry } from '../src/data/toursData.ts';
+import { STATIC_ROUTES, destinationCountriesWithTours } from '../src/seo/routeMeta.ts';
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  POSTAL_ADDRESS,
+  SITE_NAME,
+  absoluteUrl,
+} from '../src/seo/siteConfig.ts';
+
+/** The fields of a journal post these builders read. */
+export interface AgentPost {
+  slug: string;
+  title: string;
+  excerpt?: string;
+  metaDescription?: string;
+  published_at?: string;
+  updated_at?: string;
+}
+
+export interface AgentFileInput {
+  tours: Tour[];
+  posts: AgentPost[];
+  /** Used as <lastmod> for pages with no dated source (defaults to now). */
+  buildDate?: Date;
+}
+
+/** How content may be used (https://contentsignals.org). */
+export const CONTENT_SIGNAL = 'search=yes, ai-input=yes, ai-train=no';
+
+export const SITE_SUMMARY =
+  'Atlas Global Tours is a US-based boutique tour operator (founded 2012, ASTA member) running small-group ' +
+  'multi-day journeys and day tours of up to 10 guests across Europe, Asia, Africa and the Middle East, ' +
+  'led exclusively by licensed local guides.';
+
+function isoDate(value?: string | null): string | null {
+  if (!value) return null;
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? null : d.toISOString().slice(0, 10);
+}
+
+function latest(dates: Array<string | null | undefined>, fallback: string): string {
+  const valid = dates.map((d) => isoDate(d)).filter((d): d is string => !!d).sort();
+  return valid.length ? valid[valid.length - 1] : fallback;
+}
+
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/** Plain one-line text for Markdown: strips HTML and Markdown-breaking brackets. */
+function plain(raw: string | undefined, max = 220): string {
+  let text = (raw || '')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/[\[\]]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (text.length > max) text = `${text.slice(0, max - 1).replace(/\s+\S*$/, '')}…`;
+  return text;
+}
+
+function formatPrice(tour: Tour): string | null {
+  if (!tour.price_cents) return null;
+  const amount = Math.round(tour.price_cents / 100).toLocaleString('en-US');
+  const currency = (tour.currency || 'USD').toUpperCase();
+  return currency === 'USD' ? `from $${amount}` : `from ${amount} ${currency}`;
+}
+
+function tourFacts(tour: Tour): string {
+  const facts: string[] = [];
+  if (tour.tour_type === 'day') {
+    if (tour.duration_hours) facts.push(`${tour.duration_hours} hours`);
+  } else if (tour.days) {
+    facts.push(`${tour.days} days`);
+  }
+  if (tour.countries?.length) facts.push(tour.countries.join(', '));
+  const price = formatPrice(tour);
+  if (price) facts.push(price);
+  return facts.join(' · ');
+}
+
+function publishedTours(tours: Tour[]): Tour[] {
+  return tours.filter((t) => t.is_published !== false);
+}
+
+function tourLine(tour: Tour): string {
+  const facts = tourFacts(tour);
+  const summary = plain(tour.summary, 180);
+  const detail = [facts, summary].filter(Boolean).join('. ');
+  return `- [${plain(tour.title, 120)}](${absoluteUrl(`/tours/${tour.slug}`)})${detail ? `: ${detail}` : ''}`;
+}
+
+// ---------------------------------------------------------------------------
+// robots.txt
+// ---------------------------------------------------------------------------
+
+export function buildRobotsTxt(): string {
+  return [
+    `# ${SITE_NAME}`,
+    '# Content Signals (https://contentsignals.org): search indexing and AI answers',
+    '# that link back are welcome; use of this content for AI model training is not.',
+    'User-agent: *',
+    `Content-Signal: ${CONTENT_SIGNAL}`,
+    'Allow: /',
+    'Disallow: /admin',
+    'Disallow: /operations',
+    'Disallow: /account',
+    'Disallow: /api/',
+    '',
+    `Sitemap: ${absoluteUrl('/sitemap.xml')}`,
+    '',
+  ].join('\n');
+}
+
+// ---------------------------------------------------------------------------
+// sitemap.xml
+// ---------------------------------------------------------------------------
+
+export function buildSitemapXml({ tours, posts, buildDate = new Date() }: AgentFileInput): string {
+  const today = buildDate.toISOString().slice(0, 10);
+  const live = publishedTours(tours);
+  const tourDate = (t: Tour) => t.updated_at || t.created_at;
+  const allToursDate = latest(live.map(tourDate), today);
+  const dayToursDate = latest(live.filter((t) => t.tour_type === 'day').map(tourDate), today);
+  const multiDayDate = latest(live.filter((t) => t.tour_type !== 'day').map(tourDate), today);
+  const postDate = (p: AgentPost) => p.updated_at || p.published_at;
+  const blogDate = latest(posts.map(postDate), today);
+
+  const staticDate: Record<string, string> = {
+    '/': latest([allToursDate, blogDate], today),
+    '/tours': multiDayDate,
+    '/day-tours': dayToursDate,
+    '/blog': blogDate,
+    '/sitemap': latest([allToursDate, blogDate], today),
+  };
+
+  const entries: Array<{ loc: string; lastmod: string }> = [];
+  for (const [path, route] of Object.entries(STATIC_ROUTES)) {
+    if (route.sitemap && !route.noindex) {
+      entries.push({ loc: absoluteUrl(path), lastmod: staticDate[path] || today });
+    }
+  }
+  for (const country of destinationCountriesWithTours(live)) {
+    const matching = live.filter((t) => tourMatchesCountry(t, country.name, country.continent));
+    entries.push({
+      loc: absoluteUrl(`/destinations/${country.id}`),
+      lastmod: latest(matching.map(tourDate), today),
+    });
+  }
+  for (const tour of live) {
+    entries.push({ loc: absoluteUrl(`/tours/${tour.slug}`), lastmod: latest([tourDate(tour)], today) });
+  }
+  for (const post of posts) {
+    entries.push({ loc: absoluteUrl(`/blog/${post.slug}`), lastmod: latest([postDate(post)], today) });
+  }
+
+  const seen = new Set<string>();
+  const body = entries
+    .filter((e) => (seen.has(e.loc) ? false : (seen.add(e.loc), true)))
+    .map((e) => `  <url>\n    <loc>${escapeXml(e.loc)}</loc>\n    <lastmod>${e.lastmod}</lastmod>\n  </url>`)
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+}
+
+// ---------------------------------------------------------------------------
+// llms.txt (https://llmstxt.org)
+// ---------------------------------------------------------------------------
+
+function pageLink(path: string, label?: string): string {
+  const route = STATIC_ROUTES[path];
+  const name = label || plain(route?.title.split('|')[0], 80) || path;
+  return `- [${name}](${absoluteUrl(path)})${route ? `: ${plain(route.description, 200)}` : ''}`;
+}
+
+export function buildLlmsTxt({ tours, posts }: AgentFileInput): string {
+  const live = publishedTours(tours);
+  const multiDay = live.filter((t) => t.tour_type !== 'day');
+  const dayTours = live.filter((t) => t.tour_type === 'day');
+  const destinations = destinationCountriesWithTours(live);
+  const recentPosts = [...posts]
+    .sort((a, b) => (b.published_at || '').localeCompare(a.published_at || ''))
+    .slice(0, 20);
+
+  const lines: string[] = [
+    `# ${SITE_NAME}`,
+    '',
+    `> ${SITE_SUMMARY}`,
+    '',
+    `Bookings: ${CONTACT_EMAIL} · ${CONTACT_PHONE} · ${POSTAL_ADDRESS.streetAddress}, ` +
+      `${POSTAL_ADDRESS.addressLocality}, ${POSTAL_ADDRESS.addressRegion} ${POSTAL_ADDRESS.postalCode}, USA. ` +
+      'Prices are per person in each tour\'s listed currency; the tour pages list departures, inclusions and day-by-day itineraries. ' +
+      `A Markdown version of the homepage is served at ${absoluteUrl('/index.md')} ` +
+      '(or request the homepage with `Accept: text/markdown`).',
+    '',
+    '## Key pages',
+    '',
+    pageLink('/', 'Homepage'),
+    pageLink('/tours', 'Multi-day small group tours'),
+    pageLink('/day-tours', 'Day tours'),
+    pageLink('/about', 'About Atlas Global Tours'),
+    pageLink('/contact', 'Contact and custom trip inquiry'),
+    pageLink('/advisor', 'Travel advisor portal'),
+    pageLink('/blog', 'Travel journal'),
+    '',
+  ];
+
+  if (destinations.length) {
+    lines.push('## Destinations', '');
+    for (const c of destinations) {
+      lines.push(`- [${plain(c.name, 60)}](${absoluteUrl(`/destinations/${c.id}`)}): ${plain(c.subtitle || c.description, 160)}`);
+    }
+    lines.push('');
+  }
+  if (multiDay.length) {
+    lines.push('## Multi-day tours', '', ...multiDay.map(tourLine), '');
+  }
+  if (dayTours.length) {
+    lines.push('## Day tours', '', ...dayTours.map(tourLine), '');
+  }
+  lines.push(
+    '## Policies',
+    '',
+    pageLink('/terms', 'Booking terms and conditions'),
+    pageLink('/privacy', 'Privacy and cookie policy'),
+    pageLink('/sustainable-tourism', 'Sustainable tourism policy'),
+    pageLink('/responsible-travel', 'Responsible travel charter'),
+    ''
+  );
+  lines.push('## Optional', '');
+  for (const post of recentPosts) {
+    const blurb = plain(post.metaDescription || post.excerpt, 160);
+    lines.push(`- [${plain(post.title, 120)}](${absoluteUrl(`/blog/${post.slug}`)})${blurb ? `: ${blurb}` : ''}`);
+  }
+  lines.push(`- [Full sitemap](${absoluteUrl('/sitemap.xml')}): every indexable URL with its last-modified date`, '');
+
+  return lines.join('\n');
+}
+
+// ---------------------------------------------------------------------------
+// Homepage as Markdown (served for Accept: text/markdown)
+// ---------------------------------------------------------------------------
+
+export function buildHomeMarkdown({ tours }: AgentFileInput): string {
+  const live = publishedTours(tours);
+  const featured = live.filter((t) => t.is_featured);
+  const highlight = (featured.length ? featured : live).filter((t) => t.tour_type !== 'day').slice(0, 12);
+  const dayTours = live.filter((t) => t.tour_type === 'day').slice(0, 12);
+  const destinations = destinationCountriesWithTours(live);
+
+  const lines: string[] = [
+    '---',
+    `title: "${STATIC_ROUTES['/'].title}"`,
+    `description: "${STATIC_ROUTES['/'].description}"`,
+    `url: ${absoluteUrl('/')}`,
+    '---',
+    '',
+    '# Small group immersive tours run by locals',
+    '',
+    SITE_SUMMARY,
+    '',
+    '## Why travel with Atlas Global Tours',
+    '',
+    '- Small groups of up to 10 guests.',
+    '- Every tour is led by a licensed local guide.',
+    '- Direct operator since 2012 and a member of the American Society of Travel Advisors (ASTA).',
+    '- Flexible payment: deposits and installment plans are available at checkout.',
+    '',
+  ];
+  if (highlight.length) {
+    lines.push('## Featured multi-day tours', '', ...highlight.map(tourLine), '');
+    lines.push(`[See all multi-day tours](${absoluteUrl('/tours')})`, '');
+  }
+  if (dayTours.length) {
+    lines.push('## Day tours', '', ...dayTours.map(tourLine), '');
+    lines.push(`[See all day tours](${absoluteUrl('/day-tours')})`, '');
+  }
+  if (destinations.length) {
+    lines.push(
+      '## Destinations',
+      '',
+      destinations.map((c) => `[${plain(c.name, 60)}](${absoluteUrl(`/destinations/${c.id}`)})`).join(' · '),
+      ''
+    );
+  }
+  lines.push(
+    '## Contact',
+    '',
+    `- Email: ${CONTACT_EMAIL}`,
+    `- Phone: ${CONTACT_PHONE}`,
+    `- Address: ${POSTAL_ADDRESS.streetAddress}, ${POSTAL_ADDRESS.addressLocality}, ` +
+      `${POSTAL_ADDRESS.addressRegion} ${POSTAL_ADDRESS.postalCode}, USA`,
+    `- [Contact page](${absoluteUrl('/contact')})`,
+    '',
+    `More for agents: [llms.txt](${absoluteUrl('/llms.txt')}) · [sitemap.xml](${absoluteUrl('/sitemap.xml')})`,
+    ''
+  );
+  return lines.join('\n');
+}
+
+// ---------------------------------------------------------------------------
+// .htaccess for the static Hostinger (LiteSpeed/Apache) deployment
+// ---------------------------------------------------------------------------
+
+export function buildHtaccess(): string {
+  return `# Generated by vite build (server/agentFiles.ts). Do not edit dist/.htaccess by hand.
+Options -Indexes
+DirectoryIndex index.html
+
+AddType text/markdown .md
+AddType text/plain .txt
+AddCharset utf-8 .md .txt .xml .json
+
+<IfModule mod_headers.c>
+  # The homepage has an HTML and a Markdown representation.
+  <FilesMatch "^(index\\.html|index\\.md)$">
+    Header append Vary Accept
+  </FilesMatch>
+  <Files "llms.txt">
+    Header set Cache-Control "public, max-age=3600"
+  </Files>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # One canonical host: www → bare domain (matches SITE_ORIGIN and the canonical tags).
+  RewriteCond %{HTTP_HOST} ^www\\.atlasglobaltours\\.com$ [NC]
+  RewriteRule ^ https://atlasglobaltours.com%{REQUEST_URI} [R=301,L]
+
+  # Markdown for agents: "Accept: text/markdown" on the homepage gets /index.md.
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^(index\\.html)?$ /index.md [L]
+
+  # Real files and folders are served as-is.
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Missing assets stay 404 instead of returning the app shell.
+  RewriteRule ^(assets|api)/ - [R=404,L]
+  RewriteRule \\.[a-zA-Z0-9]{2,5}$ - [R=404,L]
+
+  # Single-page app: client routes (/tours, /tours/<slug>, /blog/<slug>, …) render index.html.
+  RewriteRule ^ /index.html [L]
+</IfModule>
+`;
+}
