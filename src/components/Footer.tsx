@@ -947,7 +947,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
             {/* 9. Bookmundi */}
             <a
-              href={siteContent.bookmundiUrl || "https://bookmundi.com/"}
+              href={siteContent.bookmundiUrl || "https://www.bookmundi.com/o/atlas-global-tours"}
               target="_blank"
               rel="noopener noreferrer"
               className="flex flex-col items-center justify-center p-3 rounded-xl border border-white/20 bg-white shadow-xs transition-all hover:border-[#3da663] hover:shadow-md hover:-translate-y-0.5 cursor-pointer group h-16 w-full text-center"
