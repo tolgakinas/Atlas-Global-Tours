@@ -18,8 +18,16 @@ import {
   type RouteMeta,
 } from '../src/seo/routeMeta.ts';
 import { SITE_NAME, SITE_ORIGIN, TWITTER_HANDLE, absoluteUrl } from '../src/seo/siteConfig.ts';
+import {
+  HOME_LINK_HEADER,
+  buildHomeMarkdown,
+  buildLlmsTxt,
+  buildRobotsTxt as buildAgentRobotsTxt,
+  buildSitemapXml as buildAgentSitemapXml,
+  type AgentFileInput,
+} from './agentFiles.ts';
+import { buildPageMarkdown } from './pageMarkdown.ts';
 import { LEGACY_PATH_REDIRECTS, LEGACY_POST_SLUGS, LEGACY_PREFIX_REDIRECTS } from './legacyUrls.ts';
-import { CONTENT_SIGNAL, buildLlmsTxt, buildPageDoc, lastmodFor, listPublicPaths } from './agentReady.ts';
 
 export interface SeoDeps {
   getPosts: () => JournalPost[];
@@ -121,93 +129,70 @@ export function registerSeoRedirects(app: Express, deps: SeoDeps, opts: { isProd
   });
 }
 
+function agentInput(deps: SeoDeps): AgentFileInput {
+  return { tours: deps.getTours?.() ?? TOURS_DATA, posts: deps.getPosts() };
+}
+
 export function buildRobotsTxt(): string {
-  return [
-    '# Content Signals (https://contentsignals.org): search indexing and live AI',
-    '# answers may use this content; AI model training may not.',
-    'User-agent: *',
-    `Content-Signal: ${CONTENT_SIGNAL}`,
-    'Allow: /',
-    'Disallow: /admin',
-    'Disallow: /operations',
-    'Disallow: /account',
-    'Disallow: /api/',
-    '',
-    `Sitemap: ${absoluteUrl('/sitemap.xml')}`,
-    '',
-    `# Site summary for AI agents: ${absoluteUrl('/llms.txt')}`,
-    '',
-  ].join('\n');
+  return buildAgentRobotsTxt();
 }
 
-/** Every indexable URL with a <lastmod> date (see lastmodFor in agentReady.ts). */
 export function buildSitemapXml(deps: SeoDeps): string {
-  const body = listPublicPaths(deps)
-    .map(
-      (path) =>
-        `  <url>\n    <loc>${escapeHtml(absoluteUrl(path))}</loc>\n    <lastmod>${lastmodFor(path, deps)}</lastmod>\n  </url>`
-    )
-    .join('\n');
-
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+  return buildAgentSitemapXml(agentInput(deps));
 }
 
-/** True when the client prefers Markdown over HTML (e.g. `Accept: text/markdown`). */
-export function wantsMarkdown(accept: string | undefined): boolean {
-  if (!accept) return false;
-  const quality = (type: string) => {
-    for (const part of accept.toLowerCase().split(',')) {
-      const [mime, ...params] = part.trim().split(';');
-      if (mime.trim() !== type) continue;
-      const q = params.map((p) => p.trim()).find((p) => p.startsWith('q='));
-      return q ? Number(q.slice(2)) || 0 : 1;
-    }
-    return -1;
-  };
-  const md = quality('text/markdown');
-  return md > 0 && md >= quality('text/html');
-}
-
-function sendMarkdown(res: Response, markdown: string, canonicalPath: string) {
-  res
-    .type('text/markdown; charset=utf-8')
-    .set('Vary', 'Accept')
-    .set('Cache-Control', 'public, max-age=300')
-    .set('X-Robots-Tag', 'noindex')
-    .set('Link', `<${absoluteUrl(canonicalPath)}>; rel="canonical"`)
-    .send(markdown);
+/** True when the client prefers Markdown (e.g. `Accept: text/markdown`). */
+function wantsMarkdown(req: Request): boolean {
+  return /\btext\/markdown\b/i.test(req.get('accept') || '');
 }
 
 export function registerSeoFileRoutes(app: Express, deps: SeoDeps) {
+  const cache = 'public, max-age=3600';
   app.get('/robots.txt', (_req, res) => {
-    res.type('text/plain').set('Cache-Control', 'public, max-age=3600').send(buildRobotsTxt());
+    res.type('text/plain').set('Cache-Control', cache).send(buildRobotsTxt());
   });
   app.get('/sitemap.xml', (_req, res) => {
-    res.type('application/xml').set('Cache-Control', 'public, max-age=3600').send(buildSitemapXml(deps));
+    res.type('application/xml').set('Cache-Control', cache).send(buildSitemapXml(deps));
   });
   app.get('/llms.txt', (_req, res) => {
-    res.type('text/plain; charset=utf-8').set('Cache-Control', 'public, max-age=3600').send(buildLlmsTxt(deps));
+    res.type('text/plain; charset=utf-8').set('Cache-Control', cache).send(buildLlmsTxt(agentInput(deps)));
   });
-
-  // Markdown for agents: `/<path>.md` (homepage: `/index.md`), or any page
-  // requested with `Accept: text/markdown`.
-  app.get(/\.md$/, (req, res, next) => {
-    const pagePath = req.path === '/index.md' ? '/' : req.path.slice(0, -3);
-    const doc = buildPageDoc(pagePath, deps);
-    if (!doc) return next();
-    sendMarkdown(res, doc.markdown, doc.path);
+  const sendHomeMarkdown = (_req: Request, res: Response) => {
+    res
+      .set('Content-Type', 'text/markdown; charset=utf-8')
+      .set('Cache-Control', cache)
+      .set('Vary', 'Accept')
+      .set('Link', HOME_LINK_HEADER)
+      .send(buildHomeMarkdown(agentInput(deps)));
+  };
+  app.get('/index.md', sendHomeMarkdown);
+  app.get(['/', '/index.html'], (req: Request, res: Response, next: NextFunction) => {
+    res.vary('Accept');
+    res.set('Link', HOME_LINK_HEADER);
+    if (wantsMarkdown(req)) sendHomeMarkdown(req, res);
+    else next();
+  });
+  // Every other page: <page>.md, or the page URL with Accept: text/markdown.
+  const sendPageMarkdown = (path: string, res: Response): boolean => {
+    const markdown = buildPageMarkdown(path, { tours: deps.getTours?.() ?? TOURS_DATA, posts: deps.getPosts() });
+    if (markdown === null) return false;
+    res
+      .set('Content-Type', 'text/markdown; charset=utf-8')
+      .set('Cache-Control', cache)
+      .set('Vary', 'Accept')
+      .set('Link', `<${absoluteUrl(normalizePath(path))}>; rel="canonical"`)
+      .send(markdown);
+    return true;
+  };
+  app.get(/^\/.+\.md$/, (req: Request, res: Response, next: NextFunction) => {
+    if (!sendPageMarkdown(req.path.slice(0, -3), res)) next();
   });
   app.use((req: Request, res: Response, next: NextFunction) => {
-    if ((req.method !== 'GET' && req.method !== 'HEAD') || isExcludedPath(req.path) || hasFileExtension(req.path)) {
-      return next();
-    }
-    if (!wantsMarkdown(req.headers.accept)) {
-      res.vary('Accept');
-      return next();
-    }
-    const doc = buildPageDoc(req.path, deps);
-    if (!doc) return next();
-    sendMarkdown(res, doc.markdown, doc.path);
+    if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+    if (req.path === '/' || /\.[a-z0-9]+$/i.test(req.path) || req.path.startsWith('/api/')) return next();
+    res.vary('Accept');
+    if (wantsMarkdown(req) && sendPageMarkdown(req.path, res)) return;
+    next();
   });
 }
 
@@ -229,8 +214,6 @@ function stripDefaultHeadTags(html: string): string {
     .replace(/<meta\s+property="og:[^"]*"[^>]*>\s*/gi, '')
     .replace(/<meta\s+name="twitter:[^"]*"[^>]*>\s*/gi, '')
     .replace(/<link\s+rel="canonical"[^>]*>\s*/gi, '')
-    .replace(/<script\s+id="atlas-base-schema-jsonld"[\s\S]*?<\/script>\s*/gi, '')
-    .replace(/<script\s+type="application\/ld\+json"\s+data-seo-jsonld>[\s\S]*?<\/script>\s*/gi, '')
     .replace(/<!--\s*(OpenGraph Social Cards|Twitter \/ X Social Cards)\s*-->\s*/gi, '');
 }
 
@@ -260,8 +243,18 @@ export function renderHeadTags(meta: RouteMeta): string {
   return tags.filter(Boolean).map((t) => `    ${t}`).join('\n');
 }
 
+/** True when the route's own JSON-LD already describes the organization. */
+function describesOrganization(meta: RouteMeta): boolean {
+  return meta.jsonLd.some((node) => (node as { '@id'?: string })['@id'] === `${SITE_ORIGIN}/#organization`);
+}
+
 export function injectRouteMeta(templateHtml: string, meta: RouteMeta): string {
-  const html = stripDefaultHeadTags(templateHtml);
+  let html = stripDefaultHeadTags(templateHtml);
+  // The template's fallback Organization/WebSite graph would duplicate the
+  // route's own nodes (homepage), so drop it there.
+  if (describesOrganization(meta)) {
+    html = html.replace(/<script\s+id="atlas-base-schema-jsonld"[^>]*>[\s\S]*?<\/script>\s*/i, '');
+  }
   const tags = `\n${renderHeadTags(meta)}\n`;
   const viewport = html.match(/<meta\s+name="viewport"[^>]*>/i);
   if (viewport && viewport.index !== undefined) {

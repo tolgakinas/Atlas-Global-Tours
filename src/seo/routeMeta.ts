@@ -198,10 +198,14 @@ function breadcrumbs(items: Array<{ name: string; path: string }>): object {
   };
 }
 
+/**
+ * The business itself. Typed as both Organization and TravelAgency (a
+ * LocalBusiness subtype) so parsers that only look for one of them find it.
+ */
 function organizationSchema(): object {
   return {
     '@context': 'https://schema.org',
-    '@type': 'TravelAgency',
+    '@type': ['Organization', 'TravelAgency'],
     '@id': `${SITE_ORIGIN}/#organization`,
     name: SITE_NAME,
     legalName: 'AGT Group LLC',
@@ -209,25 +213,25 @@ function organizationSchema(): object {
     logo: { '@type': 'ImageObject', url: absoluteUrl('/atlas-logo.png') },
     image: DEFAULT_OG_IMAGE,
     description:
-      'Direct boutique tour operator running small group multi-day expeditions and day journeys led exclusively by licensed local guides across Europe, Asia, Africa, the Mediterranean, and the Americas.',
+      'Boutique tour operator running small-group multi-day journeys and day tours of up to 10 guests, led exclusively by licensed local guides across Europe, Asia, Africa and the Middle East.',
     foundingDate: '2012',
+    priceRange: '$$-$$$',
     telephone: CONTACT_PHONE,
     email: CONTACT_EMAIL,
     address: { '@type': 'PostalAddress', ...POSTAL_ADDRESS },
+    areaServed: ['Europe', 'Asia', 'Africa', 'Middle East'],
+    knowsAbout: ['Small group tours', 'Multi-day guided tours', 'Day tours', 'Cultural travel'],
     contactPoint: [
       {
         '@type': 'ContactPoint',
+        contactType: 'reservations',
         telephone: CONTACT_PHONE,
         email: CONTACT_EMAIL,
-        contactType: 'reservations',
+        url: absoluteUrl('/contact'),
         availableLanguage: ['English'],
       },
     ],
-    memberOf: {
-      '@type': 'Organization',
-      name: 'American Society of Travel Advisors (ASTA)',
-      url: 'https://www.asta.org',
-    },
+    memberOf: { '@type': 'Organization', name: 'American Society of Travel Advisors (ASTA)', url: 'https://www.asta.org' },
     sameAs: SOCIAL_PROFILES,
   };
 }
@@ -239,38 +243,78 @@ function websiteSchema(): object {
     '@id': `${SITE_ORIGIN}/#website`,
     name: SITE_NAME,
     url: `${SITE_ORIGIN}/`,
-    inLanguage: 'en',
+    inLanguage: 'en-US',
     publisher: { '@id': `${SITE_ORIGIN}/#organization` },
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: { '@type': 'EntryPoint', urlTemplate: `${SITE_ORIGIN}/tours?q={search_term_string}` },
-      'query-input': 'required name=search_term_string',
-    },
   };
 }
 
-/** Featured tours on the homepage as an ItemList of TouristTrip summaries. */
-function homeToursSchema(tours: Tour[]): object {
+/** Homepage-only nodes: the page itself and the tour catalogue it presents. */
+function homePageSchemas(tours: Tour[]): object[] {
   const published = tours.filter((t) => t.is_published !== false);
-  const featured = published.filter((t) => t.is_featured);
-  const list = (featured.length >= 4 ? featured : published).slice(0, 12);
-  return {
+  const route = STATIC_ROUTES['/'];
+  const catalogue = (list: Tour[], name: string, path: string) => ({
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    '@id': `${SITE_ORIGIN}/#featured-tours`,
-    name: 'Featured small group tours',
-    itemListElement: list.map((t, i) => ({
+    '@id': `${absoluteUrl(path)}#list`,
+    name,
+    url: absoluteUrl(path),
+    numberOfItems: list.length,
+    itemListElement: list.slice(0, 20).map((tour, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      item: {
-        '@type': 'TouristTrip',
-        name: t.title,
-        url: absoluteUrl(`/tours/${t.slug}`),
-        description: tourDescription(t),
-        provider: { '@id': `${SITE_ORIGIN}/#organization` },
-      },
+      item: tourListItem(tour),
     })),
+  });
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${SITE_ORIGIN}/#webpage`,
+      url: `${SITE_ORIGIN}/`,
+      name: route.title,
+      description: route.description,
+      inLanguage: 'en-US',
+      isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+      about: { '@id': `${SITE_ORIGIN}/#organization` },
+      primaryImageOfPage: DEFAULT_OG_IMAGE,
+    },
+    catalogue(published.filter((t) => t.tour_type !== 'day'), 'Multi-day small group tours', '/tours'),
+    catalogue(published.filter((t) => t.tour_type === 'day'), 'Day tours', '/day-tours'),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      '@id': `${SITE_ORIGIN}/#service`,
+      name: 'Small group guided tours',
+      serviceType: 'Guided tour operation',
+      description:
+        'Small-group multi-day journeys and day tours of up to 10 guests, led by licensed local guides, with custom itineraries on request.',
+      provider: { '@id': `${SITE_ORIGIN}/#organization` },
+      areaServed: ['Europe', 'Asia', 'Africa', 'Middle East'],
+      url: absoluteUrl('/tours'),
+    },
+  ];
+}
+
+/** A compact TouristTrip for list contexts (the tour page carries the full one). */
+function tourListItem(tour: Tour): object {
+  const url = absoluteUrl(`/tours/${tour.slug}`);
+  const item: Record<string, unknown> = {
+    '@type': 'TouristTrip',
+    name: tour.title,
+    url,
+    image: tourImage(tour),
+    description: tourDescription(tour),
+    provider: { '@id': `${SITE_ORIGIN}/#organization` },
   };
+  if (tour.price_cents > 0) {
+    item.offers = {
+      '@type': 'Offer',
+      price: (tour.price_cents / 100).toFixed(2),
+      priceCurrency: tour.currency || 'USD',
+      url,
+    };
+  }
+  return item;
 }
 
 export function tourDescription(tour: Tour): string {
@@ -511,6 +555,6 @@ export function resolveRouteMeta(pathname: string, ctx: ResolveContext): RouteMe
     imageAlt: SITE_NAME,
     ogType: 'website',
     noindex: !!route.noindex,
-    jsonLd: path === '/' ? [organizationSchema(), websiteSchema(), homeToursSchema(ctx.tours)] : [],
+    jsonLd: path === '/' ? [organizationSchema(), websiteSchema(), ...homePageSchemas(ctx.tours)] : [],
   };
 }

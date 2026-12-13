@@ -230,16 +230,23 @@ function renderDomNode(
     case 'a': {
       const href = (el.getAttribute('href') || '').trim();
       const internal = resolveInternalPath(href);
-      if (internal && isSafeInternalPath(internal) && onNavigate) {
+      if (internal && isSafeInternalPath(internal)) {
+        // A real <a href> so search engines can follow internal links; plain
+        // clicks are handled in-app, modified clicks (new tab etc.) keep browser behaviour.
         return (
-          <button
+          <a
             key={key}
-            type="button"
-            onClick={() => onNavigate(internal)}
-            className="text-primary font-medium underline underline-offset-2 hover:text-primary/80 cursor-pointer text-left inline"
+            href={internal}
+            onClick={(e) => {
+              if (!onNavigate || e.defaultPrevented || e.button !== 0) return;
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+              e.preventDefault();
+              onNavigate(internal);
+            }}
+            className="text-primary font-medium underline underline-offset-2 hover:text-primary/80 transition-colors"
           >
             {children}
-          </button>
+          </a>
         );
       }
       if (!isSafeHttpUrl(href)) {
