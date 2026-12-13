@@ -102,7 +102,7 @@ const DEFAULT_SITE_CONTENT: SiteContent = {
   trustpilotUrl: 'https://www.trustpilot.com/review/atlasglobaltours.com',
   responsibleTravelUrl: 'https://www.responsibletravel.com/',
   tripadvisorUrl: 'https://www.tripadvisor.com/',
-  bookmundiUrl: 'https://bookmundi.com/',
+  bookmundiUrl: 'https://www.bookmundi.com/o/atlas-global-tours',
   trustedSiteUrl: 'https://www.trustedsite.com/verify?host=atlasglobaltours.com',
   trustedSiteLogoUrl: '/logos/trustedsite-certified-secure.svg',
 };
@@ -353,6 +353,9 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
     if (next.whatsappUrl === 'https://wa.me/905067088939') {
       next.whatsappUrl = DEFAULT_SITE_CONTENT.whatsappUrl;
+    }
+    if (!next.bookmundiUrl || next.bookmundiUrl === 'https://bookmundi.com/') {
+      next.bookmundiUrl = DEFAULT_SITE_CONTENT.bookmundiUrl;
     }
     return { ...DEFAULT_SITE_CONTENT, ...next };
   };

@@ -2154,7 +2154,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
                       Bookmundi Profile URL
                     </label>
                     <a
-                      href={siteContent.bookmundiUrl || "https://bookmundi.com/"}
+                      href={siteContent.bookmundiUrl || "https://www.bookmundi.com/o/atlas-global-tours"}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-[0.68rem] text-primary hover:underline flex items-center gap-1 cursor-pointer"
@@ -2165,7 +2165,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
                   <input
                     type="url"
                     value={siteContent.bookmundiUrl ?? ''}
-                    placeholder="https://bookmundi.com/"
+                    placeholder="https://www.bookmundi.com/o/atlas-global-tours"
                     onChange={(e) => updateSiteContent({ bookmundiUrl: e.target.value })}
                     className="w-full rounded-md border border-input bg-background p-2 text-foreground font-mono text-xs"
                   />
