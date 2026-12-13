@@ -371,11 +371,17 @@ async function handleMessage(msg: JsonRpcMessage, getTours: () => Promise<Tour[]
 export function buildMcpServerCard() {
   return {
     $schema: 'https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json',
-    version: '1.0',
+    version: SERVER_VERSION,
     protocolVersion: SUPPORTED_PROTOCOL_VERSIONS[0],
     name: SERVER_NAME,
     title: SITE_NAME,
-    serverInfo: { name: SERVER_NAME, title: SITE_NAME, version: SERVER_VERSION },
+    endpoint: absoluteUrl(MCP_PATH),
+    serverInfo: {
+      name: SERVER_NAME,
+      title: SITE_NAME,
+      version: SERVER_VERSION,
+      websiteUrl: absoluteUrl('/'),
+    },
     description: 'Read-only access to the Atlas Global Tours catalogue: search tours, itineraries, departures and booking contacts.',
     iconUrl: absoluteUrl('/atlas-logo.png'),
     documentationUrl: absoluteUrl('/llms.txt'),

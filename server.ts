@@ -36,11 +36,11 @@ import {
 } from './server/journalStore.ts';
 import {
   getRouteMetaForRequest,
-  injectRouteMeta,
   registerSeoFileRoutes,
   registerSeoRedirects,
   type SeoDeps,
 } from './server/seo.ts';
+import { renderPageWithMeta } from './server/staticSite.ts';
 import { registerMcpRoutes } from './server/mcpServer.ts';
 import { getLiveTours } from './server/liveTours.ts';
 import { registerDatabaseRoutes } from './server/databaseRoutes.ts';
@@ -2122,11 +2122,20 @@ async function startServer() {
       return;
     }
     const meta = getRouteMetaForRequest(req.path, seoDeps);
+    const html = renderPageWithMeta(
+      template,
+      meta.status === 404 ? null : req.path,
+      meta,
+      {
+        tours: seoDeps.getTours?.() ?? TOURS_DATA,
+        posts: seoDeps.getPosts(),
+      }
+    );
     res
       .status(meta.status)
       .set('Content-Type', 'text/html; charset=utf-8')
       .set('Cache-Control', 'no-cache')
-      .send(injectRouteMeta(template, meta));
+      .send(html);
   };
 
   if (!IS_PROD) {

@@ -16,6 +16,7 @@ import type { Tour } from '../src/data/toursData.ts';
 import { tourMatchesCountry } from '../src/data/toursData.ts';
 import type { Post } from '../src/data/postsData.ts';
 import {
+  HOME_FAQS,
   ROUTE_ALIASES,
   STATIC_ROUTES,
   destinationCountriesWithTours,
@@ -138,12 +139,27 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
   const intro = `<p>${esc(meta.description)}</p>`;
 
   if (path === '/') {
+    const recentPosts = [...input.posts]
+      .filter((p) => p.status === 'published' || p.status === 'publish')
+      .sort((a, b) => (b.published_at || '').localeCompare(a.published_at || ''))
+      .slice(0, 6);
+    const journalHtml = recentPosts.length
+      ? `<h2>Travel Journal</h2><ul>${recentPosts
+          .map((p) => `<li><a href="/blog/${esc(p.slug)}">${esc(p.title)}</a></li>`)
+          .join('')}</ul>`
+      : '';
+    const faqHtml =
+      `<h2>Frequently Asked Questions</h2><dl>` +
+      HOME_FAQS.map((f) => `<dt><strong>${esc(f.question)}</strong></dt><dd>${esc(f.answer)}</dd>`).join('') +
+      `</dl>`;
     return {
       heading: HOME_HEADING,
       content:
         intro +
         `<h2>Multi-day small group tours</h2>${tourList(tours.filter((t) => t.tour_type !== 'day'))}` +
-        `<h2>Day tours</h2>${tourList(tours.filter((t) => t.tour_type === 'day'))}`,
+        `<h2>Day tours</h2>${tourList(tours.filter((t) => t.tour_type === 'day'))}` +
+        journalHtml +
+        faqHtml,
     };
   }
   if (path === '/tours') return { heading: titleHeading, content: intro + tourList(tours.filter((t) => t.tour_type !== 'day')) };
@@ -194,23 +210,41 @@ function shellBody(heading: string, content: string): string {
   );
 }
 
+const ROOT_OPEN = '<div id="root">';
+const PRERENDERED_ROOT_RE = /<div id="root"><div data-prerendered\b[\s\S]*?<\/footer><\/div><\/div>/;
+
 function withBody(html: string, body: string): string {
-  return html.replace(/<div id="root"><\/div>/, `<div id="root">${body}</div>`);
+  if (html.includes(`${ROOT_OPEN}</div>`)) {
+    return html.replace(`${ROOT_OPEN}</div>`, `${ROOT_OPEN}${body}</div>`);
+  }
+  return html.replace(PRERENDERED_ROOT_RE, `${ROOT_OPEN}${body}</div>`);
 }
 
-/** HTML for one route, or the 404 page when `path` is null. */
-export function renderStaticPage(template: string, path: string | null, input: StaticSiteInput): string {
-  if (path === null) {
-    const meta = notFoundMeta();
+/** Render full HTML (route <head> meta + semantic no-JS body) from a pre-resolved RouteMeta. */
+export function renderPageWithMeta(
+  template: string,
+  path: string | null,
+  meta: RouteMeta,
+  input: StaticSiteInput
+): string {
+  if (path === null || meta.status === 404) {
     const body = shellBody(
       'Page not found',
       '<p>Sorry, this page could not be found. Browse our <a href="/tours">small group tours</a> and <a href="/day-tours">day tours</a> instead.</p>'
     );
     return withBody(injectRouteMeta(template, meta), body);
   }
-  const meta = resolveRouteMeta(path, { tours: input.tours, posts: input.posts }) ?? notFoundMeta();
   const { heading, content } = routeBody(path, meta, input);
   return withBody(injectRouteMeta(template, meta), shellBody(heading, content));
+}
+
+/** HTML for one route, or the 404 page when `path` is null. */
+export function renderStaticPage(template: string, path: string | null, input: StaticSiteInput): string {
+  if (path === null) {
+    return renderPageWithMeta(template, null, notFoundMeta(), input);
+  }
+  const meta = resolveRouteMeta(path, { tours: input.tours, posts: input.posts }) ?? notFoundMeta();
+  return renderPageWithMeta(template, path, meta, input);
 }
 
 // ---------------------------------------------------------------------------

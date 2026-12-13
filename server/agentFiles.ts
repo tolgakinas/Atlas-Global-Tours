@@ -44,6 +44,7 @@ export interface AgentFileInput {
 export const HOME_LINK_HEADER = [
   '</llms.txt>; rel="describedby"; type="text/plain"',
   '</index.md>; rel="alternate"; type="text/markdown"',
+  '</.well-known/mcp/server-card.json>; rel="describedby"; type="application/json"',
   '</sitemap.xml>; rel="sitemap"; type="application/xml"',
 ].join(', ');
 

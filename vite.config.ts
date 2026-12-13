@@ -14,6 +14,7 @@ import {
 } from './server/agentFiles.ts';
 import {buildMcpServerCard, buildStaticMcpBundle} from './server/mcpServer.ts';
 import {buildRedirectRules, renderStaticPage, routeFileName, staticRoutePaths} from './server/staticSite.ts';
+import {getBundledArticles} from './server/journalBundle.ts';
 
 /**
  * The live site is a static deployment of dist/ (no Express), so the files the
@@ -28,7 +29,16 @@ function agentFilesPlugin(): Plugin {
       outDir = path.resolve(config.root, config.build.outDir);
     },
     closeBundle() {
-      const posts = POSTS_DATA.filter((p) => p.status === 'published' || p.status === 'publish');
+      const seenSlugs = new Set<string>();
+      const posts = [
+        ...POSTS_DATA.filter((p) => p.status === 'published' || p.status === 'publish'),
+        ...getBundledArticles().map((a) => a.post),
+      ].filter((p) => {
+        const key = p.slug.toLowerCase();
+        if (seenSlugs.has(key)) return false;
+        seenSlugs.add(key);
+        return true;
+      });
       const input = {tours: TOURS_DATA, posts};
       const write = (name: string, content: string) => {
         const file = path.join(outDir, name);

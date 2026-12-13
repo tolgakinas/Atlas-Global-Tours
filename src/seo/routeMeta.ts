@@ -198,14 +198,47 @@ function breadcrumbs(items: Array<{ name: string; path: string }>): object {
   };
 }
 
+export interface HomeFaqItem {
+  question: string;
+  answer: string;
+}
+
+export const HOME_FAQS: HomeFaqItem[] = [
+  {
+    question: 'How large are Atlas Global Tours small groups?',
+    answer:
+      'Our small-group multi-day expeditions and day tours are capped at a maximum of 10 travelers so every guest enjoys personal pacing, intimate boutique stays, and direct access to their guide.',
+  },
+  {
+    question: 'Who leads Atlas Global Tours itineraries?',
+    answer:
+      'Every journey is operated directly and led exclusively by licensed local guides, historians, and regional specialists from the destination.',
+  },
+  {
+    question: 'Can I book with a deposit and pay in installments?',
+    answer:
+      'Yes. Multi-day tours can be reserved online with a 10% deposit and flexible installment plans, or paid in full for an instant 5% multi-day full-payment discount.',
+  },
+  {
+    question: 'Are departures guaranteed and suitable for solo travelers?',
+    answer:
+      'Yes. Departures are guaranteed once confirmed, and solo travelers are welcome with transparent optional single-room upgrades or shared twin-room options.',
+  },
+  {
+    question: 'How far in advance can I book a day tour or multi-day tour?',
+    answer:
+      'Day tours can be booked online up to 48 hours before the scheduled departure time, and multi-day tours up to 7 days prior. Closer dates and custom private itineraries can be arranged via our contact desk.',
+  },
+];
+
 /**
- * The business itself. Typed as both Organization and TravelAgency (a
- * LocalBusiness subtype) so parsers that only look for one of them find it.
+ * Dedicated Organization node (single-string @type so strict JSON-LD parsers
+ * always detect a complete Organization entity).
  */
 function organizationSchema(): object {
   return {
     '@context': 'https://schema.org',
-    '@type': ['Organization', 'TravelAgency'],
+    '@type': 'Organization',
     '@id': `${SITE_ORIGIN}/#organization`,
     name: SITE_NAME,
     legalName: 'AGT Group LLC',
@@ -215,7 +248,6 @@ function organizationSchema(): object {
     description:
       'Boutique tour operator running small-group multi-day journeys and day tours of up to 10 guests, led exclusively by licensed local guides across Europe, Asia, Africa and the Middle East.',
     foundingDate: '2012',
-    priceRange: '$$-$$$',
     telephone: CONTACT_PHONE,
     email: CONTACT_EMAIL,
     address: { '@type': 'PostalAddress', ...POSTAL_ADDRESS },
@@ -236,6 +268,41 @@ function organizationSchema(): object {
   };
 }
 
+/**
+ * Dedicated LocalBusiness node (with TravelAgency additionalType) linked to
+ * the parent Organization.
+ */
+function localBusinessSchema(): object {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    '@id': `${SITE_ORIGIN}/#localbusiness`,
+    additionalType: 'https://schema.org/TravelAgency',
+    name: SITE_NAME,
+    legalName: 'AGT Group LLC',
+    url: `${SITE_ORIGIN}/`,
+    logo: { '@type': 'ImageObject', url: absoluteUrl('/atlas-logo.png') },
+    image: DEFAULT_OG_IMAGE,
+    description:
+      'US-based boutique tour operator (Albuquerque, NM) operating small-group guided expeditions and day tours worldwide with licensed local guides.',
+    telephone: CONTACT_PHONE,
+    email: CONTACT_EMAIL,
+    priceRange: '$$-$$$',
+    address: { '@type': 'PostalAddress', ...POSTAL_ADDRESS },
+    areaServed: ['Europe', 'Asia', 'Africa', 'Middle East'],
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        opens: '09:00',
+        closes: '18:00',
+      },
+    ],
+    parentOrganization: { '@id': `${SITE_ORIGIN}/#organization` },
+    sameAs: SOCIAL_PROFILES,
+  };
+}
+
 function websiteSchema(): object {
   return {
     '@context': 'https://schema.org',
@@ -245,11 +312,22 @@ function websiteSchema(): object {
     url: `${SITE_ORIGIN}/`,
     inLanguage: 'en-US',
     publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: `${SITE_ORIGIN}/tours?q={search_term_string}`,
+      },
+      'query-input': 'required name=search_term_string',
+    },
   };
 }
 
-/** Homepage-only nodes: the page itself and the tour catalogue it presents. */
-function homePageSchemas(tours: Tour[]): object[] {
+/** Homepage-only nodes: WebPage, tour catalogues, Service, Journal Blog/Articles, and FAQPage. */
+function homePageSchemas(
+  tours: Tour[],
+  posts: Array<Post & { metaDescription?: string; authorName?: string }> = []
+): object[] {
   const published = tours.filter((t) => t.is_published !== false);
   const route = STATIC_ROUTES['/'];
   const catalogue = (list: Tour[], name: string, path: string) => ({
@@ -265,7 +343,13 @@ function homePageSchemas(tours: Tour[]): object[] {
       item: tourListItem(tour),
     })),
   });
-  return [
+
+  const recentPosts = [...posts]
+    .filter((p) => p.status === 'published' || p.status === 'publish')
+    .sort((a, b) => (b.published_at || '').localeCompare(a.published_at || ''))
+    .slice(0, 5);
+
+  const nodes: object[] = [
     {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
@@ -292,7 +376,44 @@ function homePageSchemas(tours: Tour[]): object[] {
       areaServed: ['Europe', 'Asia', 'Africa', 'Middle East'],
       url: absoluteUrl('/tours'),
     },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      '@id': `${SITE_ORIGIN}/#faq`,
+      mainEntity: HOME_FAQS.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    },
   ];
+
+  if (recentPosts.length > 0) {
+    nodes.push({
+      '@context': 'https://schema.org',
+      '@type': 'Blog',
+      '@id': `${SITE_ORIGIN}/blog#blog`,
+      name: `${SITE_NAME} Travel Journal`,
+      url: absoluteUrl('/blog'),
+      publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+      blogPost: recentPosts.map((post) => ({
+        '@type': 'Article',
+        headline: cleanText(post.title).slice(0, 110),
+        description: truncateDescription(post.metaDescription || post.excerpt || post.title),
+        url: absoluteUrl(`/blog/${post.slug}`),
+        image: post.cover_image || DEFAULT_OG_IMAGE,
+        datePublished: post.published_at || post.created_at || undefined,
+        dateModified: post.updated_at || post.published_at || undefined,
+        author: { '@type': 'Organization', name: post.authorName || SITE_NAME, url: `${SITE_ORIGIN}/` },
+        publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+      })),
+    });
+  }
+
+  return nodes;
 }
 
 /** A compact TouristTrip for list contexts (the tour page carries the full one). */
@@ -546,6 +667,93 @@ export function resolveRouteMeta(pathname: string, ctx: ResolveContext): RouteMe
   const route = STATIC_ROUTES[path];
   if (!route) return notFoundMeta();
 
+  let staticJsonLd: object[] = [];
+  if (path === '/') {
+    staticJsonLd = [
+      organizationSchema(),
+      localBusinessSchema(),
+      websiteSchema(),
+      ...homePageSchemas(ctx.tours, ctx.posts),
+    ];
+  } else if (path === '/about') {
+    staticJsonLd = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'AboutPage',
+        name: route.title,
+        description: route.description,
+        url: absoluteUrl('/about'),
+        about: { '@id': `${SITE_ORIGIN}/#organization` },
+      },
+      breadcrumbs([
+        { name: 'Home', path: '/' },
+        { name: 'About Us', path: '/about' },
+      ]),
+    ];
+  } else if (path === '/contact') {
+    staticJsonLd = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ContactPage',
+        name: route.title,
+        description: route.description,
+        url: absoluteUrl('/contact'),
+        mainEntity: { '@id': `${SITE_ORIGIN}/#organization` },
+      },
+      breadcrumbs([
+        { name: 'Home', path: '/' },
+        { name: 'Contact', path: '/contact' },
+      ]),
+    ];
+  } else if (path === '/tours' || path === '/day-tours') {
+    const isDay = path === '/day-tours';
+    const matching = ctx.tours.filter(
+      (t) => t.is_published !== false && (isDay ? t.tour_type === 'day' : t.tour_type !== 'day')
+    );
+    staticJsonLd = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: isDay ? 'Day tours' : 'Multi-day small group tours',
+        url: absoluteUrl(path),
+        numberOfItems: matching.length,
+        itemListElement: matching.slice(0, 30).map((tour, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          item: tourListItem(tour),
+        })),
+      },
+      breadcrumbs([
+        { name: 'Home', path: '/' },
+        { name: isDay ? 'Day Tours' : 'Multi-Day Tours', path },
+      ]),
+    ];
+  } else if (path === '/blog') {
+    const publishedPosts = ctx.posts
+      .filter((p) => p.status === 'published' || p.status === 'publish')
+      .slice(0, 20);
+    staticJsonLd = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Blog',
+        name: `${SITE_NAME} Travel Journal`,
+        description: route.description,
+        url: absoluteUrl('/blog'),
+        publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+        blogPost: publishedPosts.map((post) => ({
+          '@type': 'BlogPosting',
+          headline: cleanText(post.title).slice(0, 110),
+          url: absoluteUrl(`/blog/${post.slug}`),
+          datePublished: post.published_at || post.created_at || undefined,
+        })),
+      },
+      breadcrumbs([
+        { name: 'Home', path: '/' },
+        { name: 'Journal', path: '/blog' },
+      ]),
+    ];
+  }
+
   return {
     status: 200,
     title: route.title,
@@ -555,6 +763,6 @@ export function resolveRouteMeta(pathname: string, ctx: ResolveContext): RouteMe
     imageAlt: SITE_NAME,
     ogType: 'website',
     noindex: !!route.noindex,
-    jsonLd: path === '/' ? [organizationSchema(), websiteSchema(), ...homePageSchemas(ctx.tours)] : [],
+    jsonLd: staticJsonLd,
   };
 }
