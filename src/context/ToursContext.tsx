@@ -156,7 +156,7 @@ interface ToursContextType {
 
 const ToursContext = createContext<ToursContextType | undefined>(undefined);
 
-const TOURS_OVERRIDES_KEY = 'agt_tours_overrides_v10';
+const TOURS_OVERRIDES_KEY = 'agt_tours_overrides_v11';
 const POSTS_OVERRIDES_KEY = 'agt_posts_overrides_v3';
 const SEAT_BOOKINGS_KEY = 'agt_seat_bookings_v1';
 const LEGACY_STORAGE_KEYS = [
@@ -169,6 +169,7 @@ const LEGACY_STORAGE_KEYS = [
   'agt_tours_data_v7',
   'agt_tours_data_v8',
   'agt_tours_overrides_v9',
+  'agt_tours_overrides_v10',
   'agt_posts_data_v1',
   'agt_posts_data_v2',
 ];
