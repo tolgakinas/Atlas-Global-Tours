@@ -51,6 +51,7 @@ import {
   WHATSAPP_HREF,
 } from '../src/data/contactContent.ts';
 import { NEWS_ITEMS, NEWS_SOURCES, NEWS_UPDATED_AT, newsDate, newsKeywordCounts, newsSource } from '../src/data/news.ts';
+import { newsLinks } from '../src/data/newsLinks.ts';
 import { injectRouteMeta } from './seo.ts';
 import { LEGACY_PATH_REDIRECTS, LEGACY_POST_SLUGS, LEGACY_PREFIX_REDIRECTS } from './legacyUrls.ts';
 
@@ -66,7 +67,6 @@ const MAIN_NAV: Array<[string, string]> = [
   ['/tours', 'Multi-day tours'],
   ['/day-tours', 'Day tours'],
   ['/blog', 'Journal'],
-  ['/news', 'News'],
   ['/about', 'About us'],
   ['/contact', 'Contact'],
 ];
@@ -555,7 +555,7 @@ function aboutBody(): string {
   return story + pillars + culture + stats + testimonials + responsible + follow;
 }
 
-function newsBody(intro: string): string {
+function newsBody(intro: string, tours: Tour[]): string {
   const sources = NEWS_SOURCES.map((s) => `<a href="${esc(s.homepage)}" rel="noopener">${esc(s.name)}</a>`).join(', ');
   const items = NEWS_ITEMS.map((item) => {
     const source = newsSource(item.sourceId);
@@ -569,6 +569,12 @@ function newsBody(intro: string): string {
       `<p>${esc(source?.name ?? '')}${published} · Loaded <time datetime="${esc(item.loadedAt)}">${esc(newsDate(item.loadedAt))}</time></p>` +
       (item.summary ? `<p>${esc(item.summary)}</p>` : '') +
       (item.keywords.length ? `<p>Keywords: ${item.keywords.map(esc).join(', ')}</p>` : '') +
+      (() => {
+        const links = newsLinks(item, tours);
+        return links.length
+          ? `<p>Travel there with us: ${links.map((l) => `<a href="${esc(l.path)}">${esc(l.label)}</a>`).join(' · ')}</p>`
+          : '';
+      })() +
       '</article></li>'
     );
   }).join('');
@@ -643,7 +649,7 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
   if (path === '/tours') return { heading: titleHeading, content: intro + tourList(tours.filter((t) => t.tour_type !== 'day')) };
   if (path === '/day-tours') return { heading: titleHeading, content: intro + tourList(tours.filter((t) => t.tour_type === 'day')) };
   if (path === '/sitemap') return { heading: titleHeading, content: intro + sitemapBody(input) };
-  if (path === '/news') return { heading: 'The latest reads from the travel world', content: newsBody(intro) };
+  if (path === '/news') return { heading: 'The latest reads from the travel world', content: newsBody(intro, tours) };
   if (path === '/about') return { heading: ABOUT_HERO.heading, content: aboutBody() };
   if (path === '/contact') return { heading: CONTACT_COPY.heading, content: contactBody() };
   if (path === '/blog') {

@@ -315,7 +315,7 @@ export default function App() {
         return <BlogPage onSelectPost={handleSelectPost} onNavigate={navigate} />;
       case '/news':
       case '/news/':
-        return <NewsPage />;
+        return <NewsPage onNavigate={navigate} />;
       case '/about':
       case '/about/':
         return <AboutPage onNavigate={navigate} />;

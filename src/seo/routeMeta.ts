@@ -9,7 +9,7 @@ import { TOUR_SEO_TITLES } from './tourSeoTitles.ts';
 import { findLandingPage, landingTours, type LandingPage } from '../data/landingPages.ts';
 import type { DestinationCountry, Tour } from '../data/toursData.ts';
 import type { Post } from '../data/postsData.ts';
-import { NEWS_ITEMS, NEWS_SOURCES, newsSource } from '../data/news.ts';
+import { NEWS_SOURCES } from '../data/news.ts';
 import { tourGalleryAlt } from '../utils/imageAlt.ts';
 import {
   CONTACT_EMAIL,
@@ -76,10 +76,13 @@ export const STATIC_ROUTES: Record<string, StaticRoute> = {
     sitemap: true,
   },
   '/news': {
-    title: "Travel News: The Latest Reads | Atlas Global Tours",
+    title: "Travel News From Our Destinations | Atlas Global Tours",
     description:
-      "The latest travel stories from BBC Travel, Condé Nast Traveler, AFAR and SUITCASE Magazine, checked daily and tagged by destination and theme, with a link to every original article.",
-    sitemap: true,
+      "The latest stories about Türkiye, the Balkans, the Caucasus, the Middle East, North Africa and our other destinations from BBC Travel, Condé Nast Traveler, AFAR and SUITCASE Magazine, checked daily.",
+    // Other publishers' headlines and summaries: useful to visitors, not ours to rank.
+    // noindex, follow keeps it out of search results and the sitemap; its links still count.
+    noindex: true,
+    sitemap: false,
   },
   '/about': {
     title: "About Us: Small Groups, Local Guides | Atlas Global Tours",
@@ -865,24 +868,9 @@ export function resolveRouteMeta(pathname: string, ctx: ResolveContext): RouteMe
         description: route.description,
         url: absoluteUrl('/news'),
         isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+        // Only the page itself: the reads are other publishers' articles, so they
+        // are not marked up as content of this page.
         citation: NEWS_SOURCES.map((s) => ({ '@type': 'Periodical', name: s.name, url: s.homepage })),
-        mainEntity: {
-          '@type': 'ItemList',
-          numberOfItems: NEWS_ITEMS.length,
-          itemListElement: NEWS_ITEMS.slice(0, 30).map((item, i) => ({
-            '@type': 'ListItem',
-            position: i + 1,
-            item: {
-              '@type': 'NewsArticle',
-              headline: item.title.slice(0, 110),
-              url: item.url,
-              datePublished: item.publishedAt || undefined,
-              image: item.image || undefined,
-              keywords: item.keywords.join(', ') || undefined,
-              publisher: { '@type': 'Organization', name: newsSource(item.sourceId)?.name },
-            },
-          })),
-        },
       },
       breadcrumbs([
         { name: 'Home', path: '/' },

@@ -37,6 +37,10 @@ export interface NewsItem {
   /** When its headline or summary last changed upstream (ISO). */
   updatedAt?: string;
   keywords: string[];
+  /** Ids of the site's destinations the read is about (src/data/newsDestinations.json). */
+  destinations?: string[];
+  /** Cities and sights from those destinations that the read names. */
+  places?: string[];
 }
 
 interface NewsData {

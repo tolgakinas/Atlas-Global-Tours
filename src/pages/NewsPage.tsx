@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowUpRight, Newspaper, RefreshCw, Tag, X } from 'lucide-react';
+import { ArrowUpRight, Compass, MapPin, Newspaper, RefreshCw, Tag, X } from 'lucide-react';
+import { useTours } from '../context/ToursContext';
+import { newsLinks } from '../data/newsLinks';
 import {
   NEWS_ITEMS,
   NEWS_SOURCES,
@@ -49,7 +51,8 @@ const NewsCardImage: React.FC<{ item: NewsItem; sourceName: string; eager: boole
   );
 };
 
-export const NewsPage: React.FC = () => {
+export const NewsPage: React.FC<{ onNavigate: (path: string) => void }> = ({ onNavigate }) => {
+  const { tours } = useTours();
   const [sourceId, setSourceId] = useState<string>('all');
   const [keyword, setKeyword] = useState<string | null>(null);
   const [showAllKeywords, setShowAllKeywords] = useState(false);
@@ -81,8 +84,9 @@ export const NewsPage: React.FC = () => {
               The latest reads from the travel world
             </h1>
             <p className="mt-3 text-white/80 text-sm sm:text-base leading-relaxed">
-              New stories from {NEWS_SOURCES.map((s) => s.name).join(', ').replace(/, ([^,]*)$/, ' and $1')}, checked every 24
-              hours and tagged by destination and theme. Each headline links to the full article on the publisher&apos;s site.
+              Stories about the places we travel, from {NEWS_SOURCES.map((s) => s.name).join(', ').replace(/, ([^,]*)$/, ' and $1')},
+              checked every 24 hours. Each headline links to the full article on the publisher&apos;s site, and each read links to
+              our tours there.
             </p>
             <p className="mt-4 inline-flex items-center gap-2 text-xs text-white/70">
               <RefreshCw className="size-3.5 text-sand" />
@@ -134,11 +138,16 @@ export const NewsPage: React.FC = () => {
 
         {/* Reads */}
         {visible.length === 0 ? (
-          <p className="mt-10 text-sm text-muted-foreground">No reads match this filter yet.</p>
+          <p className="mt-10 text-sm text-muted-foreground">
+            {NEWS_ITEMS.length === 0
+              ? 'No new stories about our destinations yet. We check every 24 hours.'
+              : 'No reads match this filter yet.'}
+          </p>
         ) : (
           <ul className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {visible.map((item, index) => {
               const source = newsSource(item.sourceId);
+              const links = newsLinks(item, tours);
               return (
                 <li key={item.id} className="flex flex-col rounded-xl border border-border bg-card shadow-xs">
                   <NewsCardImage item={item} sourceName={source?.name ?? 'Source'} eager={index < 3} />
@@ -190,6 +199,32 @@ export const NewsPage: React.FC = () => {
                           {k}
                         </button>
                       ))}
+                    </div>
+                  )}
+
+                  {links.length > 0 && (
+                    <div className="mt-4 rounded-lg bg-primary/5 px-3 py-2.5">
+                      <p className="text-[0.65rem] font-semibold uppercase tracking-wide text-muted-foreground">Travel there with us</p>
+                      <ul className="mt-1.5 space-y-1">
+                        {links.map((link) => {
+                          const Icon = link.kind === 'destination' ? MapPin : Compass;
+                          return (
+                            <li key={link.path}>
+                              <a
+                                href={link.path}
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  onNavigate(link.path);
+                                }}
+                                className="inline-flex items-start gap-1.5 text-sm font-semibold text-primary hover:underline underline-offset-2"
+                              >
+                                <Icon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                                <span>{link.label}</span>
+                              </a>
+                            </li>
+                          );
+                        })}
+                      </ul>
                     </div>
                   )}
 
