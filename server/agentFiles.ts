@@ -414,6 +414,10 @@ AddCharset utf-8 .md .txt .xml .json .html
     Header set Access-Control-Allow-Origin "*"
     Header set Cache-Control "public, max-age=3600"
   </Files>
+  <FilesMatch "^(ard|ai-catalog)\\.json$">
+    Header set Access-Control-Allow-Origin "*"
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
   <Files "server-card.json">
     Header set Access-Control-Allow-Origin "*"
     Header set Cache-Control "public, max-age=3600"

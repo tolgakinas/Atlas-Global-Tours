@@ -14,6 +14,7 @@ import {
 } from './server/agentFiles.ts';
 import {buildMcpServerCard, buildStaticMcpBundle} from './server/mcpServer.ts';
 import {AGENT_SKILLS_BASE_PATH, buildAgentSkillsIndex, loadAgentSkills} from './server/agentSkills.ts';
+import {ARD_MANIFEST_PATHS, buildArdManifest} from './server/ardManifest.ts';
 import {buildPageMarkdown, markdownFileName} from './server/pageMarkdown.ts';
 import {buildRedirectRules, renderStaticPage, routeFileName, staticRoutePaths} from './server/staticSite.ts';
 import {staticSiteInput} from './server/siteInput.ts';
@@ -103,6 +104,9 @@ function agentFilesPlugin(): Plugin {
       const skills = loadAgentSkills();
       for (const skill of skills) write(skill.path.slice(1), skill.content.toString('utf8'));
       write(`${AGENT_SKILLS_BASE_PATH.slice(1)}/index.json`, `${JSON.stringify(buildAgentSkillsIndex(skills), null, 2)}\n`);
+      // ARD manifest at the current and the predecessor well-known paths.
+      const ardManifest = `${JSON.stringify(buildArdManifest(skills), null, 2)}\n`;
+      for (const ardPath of ARD_MANIFEST_PATHS) write(ardPath.slice(1), ardManifest);
       // Any agent may fetch these cross-origin.
       write(
         `${AGENT_SKILLS_BASE_PATH.slice(1)}/.htaccess`,
