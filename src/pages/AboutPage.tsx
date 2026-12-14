@@ -146,7 +146,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                   <span>Follow on TikTok</span>
                 </a>
                 <a
-                  href={siteContent.linkedinUrl || 'https://www.linkedin.com/company/atlasglobaltours'}
+                  href={siteContent.linkedinUrl || 'https://www.linkedin.com/company/atlas-global-tours'}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-lg border border-border bg-muted/40 hover:bg-[#0A66C2] hover:border-[#0A66C2] hover:text-white px-3.5 py-2 text-xs font-semibold text-foreground transition-all cursor-pointer shadow-xs"

@@ -441,7 +441,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
                 {/* LinkedIn */}
                 <a
-                  href={siteContent.linkedinUrl || "https://www.linkedin.com/company/atlasglobaltours"}
+                  href={siteContent.linkedinUrl || "https://www.linkedin.com/company/atlas-global-tours"}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Follow Atlas Global Tours on LinkedIn"

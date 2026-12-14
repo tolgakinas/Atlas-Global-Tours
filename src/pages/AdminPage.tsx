@@ -1622,7 +1622,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
                   <input
                     type="url"
                     value={siteContent.linkedinUrl ?? ''}
-                    placeholder="https://www.linkedin.com/company/atlasglobaltours"
+                    placeholder="https://www.linkedin.com/company/atlas-global-tours"
                     onChange={(e) => updateSiteContent({ linkedinUrl: e.target.value })}
                     className="w-full rounded-md border border-input bg-background p-2 text-foreground font-mono text-xs"
                   />
