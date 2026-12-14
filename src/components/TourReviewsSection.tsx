@@ -4,25 +4,23 @@ import {
   ThumbsUp,
   MessageSquare,
   ShieldCheck,
-  Check,
+  CheckCircle2,
   MapPin,
   Calendar,
-  Filter,
   ArrowUpDown,
   Search,
-  Sparkles,
   ChevronDown,
   Building2,
-  Users,
   Compass,
-  HeartHandshake,
   DollarSign,
   BedDouble,
+  PenLine,
+  X,
 } from 'lucide-react';
 import { StarRating } from './StarRating';
 import { WriteReviewModal } from './WriteReviewModal';
 import { useReviews } from '../context/ReviewsContext';
-import { Review, TravelerType } from '../data/reviewsData';
+import { TravelerType } from '../data/reviewsData';
 
 interface TourReviewsSectionProps {
   tourSlug: string;
@@ -52,21 +50,17 @@ export const TourReviewsSection: React.FC<TourReviewsSectionProps> = ({
     return getReviewsForTour(tourSlug, tourTitle);
   }, [getReviewsForTour, tourSlug, tourTitle]);
 
-  // Filter and sort reviews
   const filteredReviews = useMemo(() => {
     let list = [...allReviews];
 
-    // Star filter
     if (starFilter !== 'all') {
       list = list.filter((r) => Math.round(r.rating) === starFilter);
     }
 
-    // Traveler type filter
     if (typeFilter !== 'all') {
       list = list.filter((r) => r.travelerType === typeFilter);
     }
 
-    // Search query
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase().trim();
       list = list.filter(
@@ -78,7 +72,6 @@ export const TourReviewsSection: React.FC<TourReviewsSectionProps> = ({
       );
     }
 
-    // Sort
     list.sort((a, b) => {
       if (sortBy === 'recent') {
         return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
@@ -99,20 +92,53 @@ export const TourReviewsSection: React.FC<TourReviewsSectionProps> = ({
   }, [allReviews, starFilter, typeFilter, searchQuery, sortBy]);
 
   const displayedReviews = filteredReviews.slice(0, visibleCount);
+  const hasActiveFilters = starFilter !== 'all' || typeFilter !== 'all' || searchQuery.trim().length > 0;
+
+  const categoryItems = [
+    {
+      key: 'guide',
+      label: 'Licensed Guide & Knowledge',
+      score: stats.categoryAverages.guide,
+      Icon: Compass,
+    },
+    {
+      key: 'itinerary',
+      label: 'Itinerary & Pacing',
+      score: stats.categoryAverages.itinerary,
+      Icon: Calendar,
+    },
+    {
+      key: 'value',
+      label: 'Value for Money',
+      score: stats.categoryAverages.value,
+      Icon: DollarSign,
+    },
+    {
+      key: 'accommodation',
+      label: 'Accommodation & Comfort',
+      score: stats.categoryAverages.accommodation,
+      Icon: BedDouble,
+    },
+  ];
+
+  const resetAllFilters = () => {
+    setStarFilter('all');
+    setTypeFilter('all');
+    setSearchQuery('');
+  };
 
   return (
     <section id="reviews-section" className="mt-14 scroll-mt-24">
-      {/* Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+      {/* Editorial Section Header */}
+      <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <div className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-wider mb-1">
-            <Sparkles className="size-3.5" />
-            <span>Community Feedback</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-display font-bold text-foreground">
-            Traveler Reviews & Ratings
+          <p className="text-[0.7rem] font-bold uppercase tracking-[0.16em] text-primary">
+            Guest Feedback
+          </p>
+          <h2 className="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
+            Traveler Reviews &amp; Ratings
           </h2>
-          <p className="mt-1 text-xs sm:text-sm text-muted-foreground">
+          <p className="mt-1.5 text-sm text-muted-foreground">
             Authentic experiences shared by guests who traveled on this journey with Atlas Global Tours.
           </p>
         </div>
@@ -120,144 +146,185 @@ export const TourReviewsSection: React.FC<TourReviewsSectionProps> = ({
         <button
           type="button"
           onClick={() => setWriteModalOpen(true)}
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-sm hover:bg-primary/90 transition-colors cursor-pointer shrink-0"
+          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-xs font-bold tracking-wide text-primary-foreground shadow-xs transition-colors duration-150 hover:bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 cursor-pointer"
         >
-          <Star className="size-4 fill-primary-foreground" />
+          <PenLine className="size-3.5 shrink-0" aria-hidden="true" />
           <span>Write a Review</span>
         </button>
       </div>
 
-      {/* Main Score & Breakdown Banner */}
-      <div className="rounded-2xl border border-border bg-card p-6 shadow-sm mb-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Overall Rating Box */}
-          <div className="lg:col-span-4 flex flex-col items-center justify-center text-center p-6 rounded-xl bg-background/60 border border-border/80">
-            <div className="text-5xl font-display font-bold text-foreground">
-              {stats.averageRating.toFixed(1)}
+      {/* Unified Two-Tier Rating Summary Card (Zero Nested Boxes) */}
+      <div className="mb-8 overflow-hidden rounded-2xl border border-border bg-card shadow-[0_1px_2px_rgba(11,37,69,0.04)]">
+        {/* Top Tier: Overall Score + Interactive Star Breakdown */}
+        <div className="grid grid-cols-1 divide-y divide-border/80 md:grid-cols-12 md:divide-x md:divide-y-0">
+          {/* Overall Score Summary */}
+          <div className="flex flex-col items-center justify-center px-6 py-7 text-center md:col-span-5 md:items-start md:text-left">
+            <div className="flex items-baseline gap-1.5">
+              <span className="font-display text-5xl font-bold leading-none text-ink tabular-nums">
+                {stats.averageRating.toFixed(1)}
+              </span>
+              <span className="text-base font-medium text-muted-foreground tabular-nums">
+                / 5
+              </span>
             </div>
-            <div className="mt-2">
-              <StarRating rating={stats.averageRating} size="lg" />
-            </div>
-            <span className="mt-2 block text-xs font-semibold text-muted-foreground">
-              Based on {stats.totalReviews} verified {stats.totalReviews === 1 ? 'review' : 'reviews'}
-            </span>
 
-            <div className="mt-4 flex items-center gap-1.5 rounded-full bg-success-soft px-3 py-1 text-[0.7rem] font-bold text-success border border-success-border">
-              <Check className="size-3 shrink-0" />
-              <span>{stats.percentRecommended}% of travelers recommend this tour</span>
+            <div className="mt-3">
+              <StarRating rating={stats.averageRating} size="md" />
+            </div>
+
+            <p className="mt-2 text-xs font-medium text-muted-foreground tabular-nums">
+              Based on <span className="font-semibold text-ink">{stats.totalReviews}</span> verified{' '}
+              {stats.totalReviews === 1 ? 'review' : 'reviews'}
+            </p>
+
+            <div className="mt-4 flex items-center gap-2 border-t border-border/70 pt-3.5 text-xs text-muted-foreground">
+              <CheckCircle2 className="size-4 shrink-0 text-success" aria-hidden="true" />
+              <span>
+                <strong className="font-semibold text-ink tabular-nums">
+                  {stats.percentRecommended}%
+                </strong>{' '}
+                of travelers recommend this tour
+              </span>
             </div>
           </div>
 
-          {/* Star Distribution Progress Bars */}
-          <div className="lg:col-span-4 space-y-2 text-xs">
-            <span className="block font-bold text-xs uppercase tracking-wider text-muted-foreground mb-3">
-              Rating Breakdown
-            </span>
-            {[5, 4, 3, 2, 1].map((stars) => {
-              const count = stats.distribution[stars] || 0;
-              const percent = stats.totalReviews > 0 ? (count / stats.totalReviews) * 100 : 0;
-              const isActiveFilter = starFilter === stars;
-
-              return (
+          {/* Interactive Rating Breakdown */}
+          <div className="flex flex-col justify-center px-6 py-6 md:col-span-7">
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <span className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                Rating Breakdown
+              </span>
+              {starFilter !== 'all' ? (
                 <button
-                  key={stars}
                   type="button"
-                  onClick={() => setStarFilter(isActiveFilter ? 'all' : stars)}
-                  className={`w-full flex items-center gap-2.5 py-1 px-1.5 rounded text-left transition-colors cursor-pointer group ${
-                    isActiveFilter ? 'bg-primary/10 font-bold' : 'hover:bg-muted/50'
-                  }`}
+                  onClick={() => setStarFilter('all')}
+                  className="text-[0.7rem] font-semibold text-primary hover:underline cursor-pointer"
                 >
-                  <span className="w-12 shrink-0 font-medium text-foreground flex items-center gap-1">
-                    {stars} <Star className="size-3 fill-amber-400 text-amber-400" />
-                  </span>
-                  <div className="flex-1 h-2 rounded-full bg-muted overflow-hidden">
+                  Showing {starFilter}-star · Clear
+                </button>
+              ) : (
+                <span className="text-[0.7rem] text-muted-foreground">
+                  Select a row to filter
+                </span>
+              )}
+            </div>
+
+            <div className="space-y-1.5">
+              {[5, 4, 3, 2, 1].map((stars) => {
+                const count = stats.distribution[stars] || 0;
+                const percent = stats.totalReviews > 0 ? Math.round((count / stats.totalReviews) * 100) : 0;
+                const isActiveFilter = starFilter === stars;
+
+                return (
+                  <button
+                    key={stars}
+                    type="button"
+                    aria-pressed={isActiveFilter}
+                    onClick={() => setStarFilter(isActiveFilter ? 'all' : stars)}
+                    className={`group flex w-full items-center gap-3 rounded-lg px-2 py-1.5 text-left text-xs transition-colors cursor-pointer ${
+                      isActiveFilter
+                        ? 'bg-secondary font-semibold text-primary'
+                        : 'hover:bg-paper'
+                    }`}
+                  >
+                    <span className="inline-flex w-9 shrink-0 items-center gap-1 font-semibold text-ink tabular-nums">
+                      <span>{stars}</span>
+                      <Star className="size-3.5 shrink-0 fill-sand text-sand" aria-hidden="true" />
+                    </span>
+
+                    <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
+                      <div
+                        className="h-full rounded-full bg-sand transition-all duration-300"
+                        style={{ width: `${percent}%` }}
+                      />
+                    </div>
+
+                    <span className="w-16 shrink-0 text-right text-xs tabular-nums">
+                      <span className="font-semibold text-ink">{count}</span>
+                      <span className="ml-1 text-[0.6875rem] text-muted-foreground">
+                        ({percent}%)
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Tier: Spacious 2x2 Journey Category Ratings Strip */}
+        <div className="border-t border-border/80 bg-paper/70 px-6 py-5">
+          <p className="mb-4 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+            Journey Category Ratings
+          </p>
+
+          <div className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
+            {categoryItems.map(({ key, label, score, Icon }) => {
+              const fillPercent = Math.min(100, Math.max(0, (score / 5) * 100));
+              return (
+                <div key={key} className="min-w-0">
+                  <div className="flex items-center justify-between gap-3 text-xs">
+                    <span className="inline-flex min-w-0 items-center gap-2 font-medium text-ink">
+                      <Icon className="size-4 shrink-0 text-primary" aria-hidden="true" />
+                      <span className="truncate">{label}</span>
+                    </span>
+                    <span className="shrink-0 whitespace-nowrap font-bold text-ink tabular-nums">
+                      {score.toFixed(1)}
+                      <span className="font-normal text-muted-foreground"> / 5</span>
+                    </span>
+                  </div>
+                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-border/80">
                     <div
-                      className="h-full rounded-full bg-amber-400 transition-all duration-500"
-                      style={{ width: `${percent}%` }}
+                      className="h-full rounded-full bg-primary transition-all duration-300"
+                      style={{ width: `${fillPercent}%` }}
                     />
                   </div>
-                  <span className="w-8 shrink-0 text-right text-muted-foreground group-hover:text-foreground">
-                    {count}
-                  </span>
-                </button>
+                </div>
               );
             })}
-          </div>
-
-          {/* Category Averages */}
-          <div className="lg:col-span-4 rounded-xl border border-border/80 bg-background/50 p-4 space-y-3">
-            <span className="block font-bold text-xs uppercase tracking-wider text-muted-foreground mb-2">
-              Journey Category Ratings
-            </span>
-
-            <div className="space-y-2.5 text-xs">
-              <div className="flex items-center justify-between">
-                <span className="flex items-center gap-1.5 text-foreground/90">
-                  <Compass className="size-3.5 text-primary" />
-                  <span>Licensed Guide & Knowledge</span>
-                </span>
-                <span className="font-bold text-foreground">
-                  {stats.categoryAverages.guide.toFixed(1)} / 5
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between">
-                <span className="flex items-center gap-1.5 text-foreground/90">
-                  <Calendar className="size-3.5 text-primary" />
-                  <span>Itinerary & Pacing</span>
-                </span>
-                <span className="font-bold text-foreground">
-                  {stats.categoryAverages.itinerary.toFixed(1)} / 5
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between">
-                <span className="flex items-center gap-1.5 text-foreground/90">
-                  <DollarSign className="size-3.5 text-primary" />
-                  <span>Value for Money</span>
-                </span>
-                <span className="font-bold text-foreground">
-                  {stats.categoryAverages.value.toFixed(1)} / 5
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between">
-                <span className="flex items-center gap-1.5 text-foreground/90">
-                  <BedDouble className="size-3.5 text-primary" />
-                  <span>Accommodation & Comfort</span>
-                </span>
-                <span className="font-bold text-foreground">
-                  {stats.categoryAverages.accommodation.toFixed(1)} / 5
-                </span>
-              </div>
-            </div>
           </div>
         </div>
       </div>
 
-      {/* Filter & Search Bar */}
-      <div className="rounded-xl border border-border bg-card p-4 mb-6 space-y-3">
-        <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+      {/* Clean Filter & Search Toolbar */}
+      <div className="mb-6 rounded-xl border border-border bg-paper/50 p-4 space-y-3">
+        <div className="flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center">
           {/* Keyword Search */}
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+              aria-hidden="true"
+            />
             <input
               type="text"
-              placeholder="Search reviews by keyword (e.g. guide, breakfast, sunrise)..."
+              placeholder="Search reviews by keyword (e.g. guide, itinerary, hotel)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-lg border border-input bg-background pl-9 pr-3 py-1.5 text-xs text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none"
+              className="w-full rounded-lg border border-input bg-card py-2 pl-9 pr-8 text-xs text-ink placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
             />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear search"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-muted-foreground hover:text-ink cursor-pointer"
+              >
+                <X className="size-3.5" />
+              </button>
+            )}
           </div>
 
           {/* Sort Selector */}
-          <div className="flex items-center gap-2 shrink-0">
-            <ArrowUpDown className="size-3.5 text-muted-foreground" />
-            <span className="text-xs text-muted-foreground whitespace-nowrap">Sort:</span>
+          <div className="flex shrink-0 items-center gap-2">
+            <ArrowUpDown className="size-3.5 text-muted-foreground" aria-hidden="true" />
+            <label htmlFor="reviews-sort-select" className="whitespace-nowrap text-xs text-muted-foreground">
+              Sort by
+            </label>
             <select
+              id="reviews-sort-select"
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as any)}
-              className="rounded-lg border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:border-primary focus:outline-none cursor-pointer"
+              onChange={(e) => setSortBy(e.target.value as 'recent' | 'highest' | 'lowest' | 'helpful')}
+              className="rounded-lg border border-input bg-card px-3 py-2 text-xs font-medium text-ink focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 cursor-pointer"
             >
               <option value="recent">Most Recent</option>
               <option value="highest">Highest Rating</option>
@@ -267,21 +334,21 @@ export const TourReviewsSection: React.FC<TourReviewsSectionProps> = ({
           </div>
         </div>
 
-        {/* Filter Pills */}
-        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-border/60">
-          <span className="text-[0.7rem] uppercase font-bold tracking-wider text-muted-foreground mr-1">
+        {/* Filter Controls */}
+        <div className="flex flex-wrap items-center gap-2 border-t border-border/70 pt-3">
+          <span className="mr-1 text-[0.6875rem] font-bold uppercase tracking-wider text-muted-foreground">
             Filter:
           </span>
 
-          {/* Star Filter Pills */}
-          <div className="flex flex-wrap gap-1">
+          {/* Star Filters */}
+          <div className="flex flex-wrap gap-1.5">
             <button
               type="button"
               onClick={() => setStarFilter('all')}
-              className={`rounded-full px-2.5 py-1 text-[0.7rem] font-semibold transition-colors cursor-pointer ${
+              className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
                 starFilter === 'all'
                   ? 'bg-primary text-primary-foreground'
-                  : 'bg-muted text-muted-foreground hover:bg-muted/80'
+                  : 'border border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-ink'
               }`}
             >
               All Stars
@@ -291,42 +358,49 @@ export const TourReviewsSection: React.FC<TourReviewsSectionProps> = ({
                 key={s}
                 type="button"
                 onClick={() => setStarFilter(s)}
-                className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.7rem] font-semibold transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-semibold tabular-nums transition-colors cursor-pointer ${
                   starFilter === s
                     ? 'bg-primary text-primary-foreground'
-                    : 'bg-muted text-muted-foreground hover:bg-muted/80'
+                    : 'border border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-ink'
                 }`}
               >
                 <span>{s}</span>
-                <Star className={`size-3 ${starFilter === s ? 'fill-primary-foreground text-primary-foreground' : 'fill-amber-400 text-amber-400'}`} />
+                <Star
+                  className={`size-3 ${
+                    starFilter === s
+                      ? 'fill-primary-foreground text-primary-foreground'
+                      : 'fill-sand text-sand'
+                  }`}
+                  aria-hidden="true"
+                />
               </button>
             ))}
           </div>
 
-          <div className="h-4 w-px bg-border mx-1 hidden sm:block" />
+          <div className="mx-1 hidden h-4 w-px bg-border sm:block" aria-hidden="true" />
 
-          {/* Traveler Type Pills */}
-          <div className="flex flex-wrap gap-1">
+          {/* Traveler Type Filters */}
+          <div className="flex flex-wrap gap-1.5">
             <button
               type="button"
               onClick={() => setTypeFilter('all')}
-              className={`rounded-full px-2.5 py-1 text-[0.7rem] font-semibold transition-colors cursor-pointer ${
+              className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
                 typeFilter === 'all'
-                  ? 'bg-secondary text-secondary-foreground font-bold'
-                  : 'bg-muted text-muted-foreground hover:bg-muted/80'
+                  ? 'bg-secondary text-secondary-foreground'
+                  : 'border border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-ink'
               }`}
             >
-              All Types
+              All Travelers
             </button>
             {(['Couple', 'Solo', 'Family', 'Friends'] as TravelerType[]).map((t) => (
               <button
                 key={t}
                 type="button"
                 onClick={() => setTypeFilter(t)}
-                className={`rounded-full px-2.5 py-1 text-[0.7rem] font-semibold transition-colors cursor-pointer ${
+                className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
                   typeFilter === t
-                    ? 'bg-secondary text-secondary-foreground font-bold'
-                    : 'bg-muted text-muted-foreground hover:bg-muted/80'
+                    ? 'bg-secondary text-secondary-foreground'
+                    : 'border border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-ink'
                 }`}
               >
                 {t}
@@ -334,15 +408,11 @@ export const TourReviewsSection: React.FC<TourReviewsSectionProps> = ({
             ))}
           </div>
 
-          {(starFilter !== 'all' || typeFilter !== 'all' || searchQuery.trim()) && (
+          {hasActiveFilters && (
             <button
               type="button"
-              onClick={() => {
-                setStarFilter('all');
-                setTypeFilter('all');
-                setSearchQuery('');
-              }}
-              className="ml-auto text-[0.7rem] font-bold text-primary hover:underline cursor-pointer"
+              onClick={resetAllFilters}
+              className="ml-auto text-xs font-semibold text-primary hover:underline cursor-pointer"
             >
               Reset Filters
             </button>
@@ -363,44 +433,43 @@ export const TourReviewsSection: React.FC<TourReviewsSectionProps> = ({
               .toUpperCase();
 
             return (
-              <div
+              <article
                 key={review.id}
-                className="rounded-xl border border-border bg-card p-5 sm:p-6 shadow-sm transition-all hover:border-border/80"
+                className="rounded-xl border border-border bg-card p-5 sm:p-6 shadow-[0_1px_2px_rgba(11,37,69,0.03)] transition-colors hover:border-primary/30"
               >
                 {/* Review Header */}
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-border/60">
+                <div className="flex flex-col justify-between gap-4 border-b border-border/70 pb-4 sm:flex-row sm:items-start">
                   <div className="flex items-start gap-3">
-                    {/* Avatar */}
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-bold text-xs uppercase">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary font-bold text-xs uppercase text-primary">
                       {authorInitials}
                     </div>
 
                     <div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-bold text-sm text-foreground">
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                        <span className="text-sm font-bold text-ink">
                           {review.authorName}
                         </span>
                         {review.isVerified && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-success-soft px-2 py-0.5 text-[0.65rem] font-bold text-success border border-success-border">
-                            <ShieldCheck className="size-3" />
+                          <span className="inline-flex items-center gap-1 text-[0.7rem] font-semibold text-success">
+                            <ShieldCheck className="size-3.5 shrink-0" aria-hidden="true" />
                             <span>Verified Traveler</span>
                           </span>
                         )}
-                        <span className="rounded-full bg-muted px-2 py-0.5 text-[0.65rem] font-medium text-muted-foreground">
-                          {review.travelerType}
+                        <span className="text-[0.7rem] font-medium text-muted-foreground">
+                          · {review.travelerType}
                         </span>
                       </div>
 
-                      <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+                      <div className="mt-1 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-xs text-muted-foreground">
                         {review.authorLocation && (
                           <span className="inline-flex items-center gap-1">
-                            <MapPin className="size-3" />
+                            <MapPin className="size-3 shrink-0 text-primary/70" aria-hidden="true" />
                             <span>{review.authorLocation}</span>
                           </span>
                         )}
                         {review.travelMonth && (
                           <span className="inline-flex items-center gap-1">
-                            <Calendar className="size-3" />
+                            <Calendar className="size-3 shrink-0 text-primary/70" aria-hidden="true" />
                             <span>Traveled {review.travelMonth}</span>
                           </span>
                         )}
@@ -409,9 +478,9 @@ export const TourReviewsSection: React.FC<TourReviewsSectionProps> = ({
                   </div>
 
                   {/* Rating & Date */}
-                  <div className="flex sm:flex-col sm:items-end justify-between items-center gap-1">
+                  <div className="flex items-center justify-between gap-2 sm:flex-col sm:items-end sm:gap-1">
                     <StarRating rating={review.rating} size="sm" showValue />
-                    <span className="text-[0.7rem] text-muted-foreground">
+                    <span className="text-[0.7rem] text-muted-foreground tabular-nums">
                       {new Date(review.createdAt).toLocaleDateString('en-US', {
                         month: 'short',
                         day: 'numeric',
@@ -423,41 +492,41 @@ export const TourReviewsSection: React.FC<TourReviewsSectionProps> = ({
 
                 {/* Review Content */}
                 <div className="py-4 space-y-2">
-                  <h4 className="font-display font-bold text-base text-foreground leading-snug">
+                  <h4 className="font-display text-base font-bold leading-snug text-ink">
                     {review.title}
                   </h4>
-                  <p className="text-sm text-foreground/85 leading-relaxed whitespace-pre-line">
+                  <p className="text-sm leading-relaxed text-foreground/85 whitespace-pre-line">
                     {review.comment}
                   </p>
                 </div>
 
-                {/* Category Sub-Ratings Pills */}
+                {/* Clean Inline Category Sub-Ratings */}
                 {review.categoryRatings && (
-                  <div className="pt-2 pb-3 flex flex-wrap gap-2 text-[0.7rem]">
-                    <span className="rounded bg-muted/60 px-2 py-1 text-muted-foreground">
-                      Guide: <strong className="text-foreground">{review.categoryRatings.guide}/5</strong>
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-border/50 pt-3 pb-1 text-xs text-muted-foreground tabular-nums">
+                    <span>
+                      Guide <strong className="font-semibold text-ink">{review.categoryRatings.guide}/5</strong>
                     </span>
-                    <span className="rounded bg-muted/60 px-2 py-1 text-muted-foreground">
-                      Itinerary: <strong className="text-foreground">{review.categoryRatings.itinerary}/5</strong>
+                    <span>
+                      Itinerary <strong className="font-semibold text-ink">{review.categoryRatings.itinerary}/5</strong>
                     </span>
-                    <span className="rounded bg-muted/60 px-2 py-1 text-muted-foreground">
-                      Value: <strong className="text-foreground">{review.categoryRatings.value}/5</strong>
+                    <span>
+                      Value <strong className="font-semibold text-ink">{review.categoryRatings.value}/5</strong>
                     </span>
-                    <span className="rounded bg-muted/60 px-2 py-1 text-muted-foreground">
-                      Comfort: <strong className="text-foreground">{review.categoryRatings.accommodation}/5</strong>
+                    <span>
+                      Comfort <strong className="font-semibold text-ink">{review.categoryRatings.accommodation}/5</strong>
                     </span>
                   </div>
                 )}
 
-                {/* Operator Response if present */}
+                {/* Operator Response */}
                 {review.hostReply && (
-                  <div className="mt-3 rounded-lg border border-primary/20 bg-primary/5 p-3.5 space-y-1 text-xs">
-                    <div className="flex items-center justify-between text-primary font-bold">
+                  <div className="mt-3.5 rounded-r-lg border-l-2 border-primary bg-paper/80 px-4 py-3 text-xs space-y-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 font-semibold text-primary">
                       <div className="flex items-center gap-1.5">
-                        <Building2 className="size-3.5" />
+                        <Building2 className="size-3.5 shrink-0" aria-hidden="true" />
                         <span>Response from Atlas Global Tours ({review.hostReply.author})</span>
                       </div>
-                      <span className="text-[0.7rem] text-muted-foreground font-normal">
+                      <span className="text-[0.7rem] font-normal text-muted-foreground tabular-nums">
                         {new Date(review.hostReply.date).toLocaleDateString('en-US', {
                           month: 'short',
                           day: 'numeric',
@@ -465,32 +534,33 @@ export const TourReviewsSection: React.FC<TourReviewsSectionProps> = ({
                         })}
                       </span>
                     </div>
-                    <p className="text-foreground/85 leading-relaxed italic pl-5">
-                      "{review.hostReply.comment}"
+                    <p className="leading-relaxed text-foreground/85 italic">
+                      &ldquo;{review.hostReply.comment}&rdquo;
                     </p>
                   </div>
                 )}
 
                 {/* Review Footer / Helpful Vote */}
-                <div className="mt-3 pt-3 border-t border-border/50 flex items-center justify-between text-xs">
-                  <span className="text-[0.7rem] text-muted-foreground">
-                    Did you find this review helpful?
+                <div className="mt-4 flex items-center justify-between border-t border-border/60 pt-3 text-xs">
+                  <span className="text-[0.72rem] text-muted-foreground">
+                    Was this review helpful?
                   </span>
 
                   <button
                     type="button"
+                    aria-pressed={hasVoted}
                     onClick={() => voteHelpful(review.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold cursor-pointer transition-colors ${
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold tabular-nums transition-colors cursor-pointer ${
                       hasVoted
-                        ? 'bg-primary/15 text-primary border border-primary/30'
-                        : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                        ? 'border border-primary/30 bg-secondary text-primary'
+                        : 'text-muted-foreground hover:bg-paper hover:text-ink'
                     }`}
                   >
-                    <ThumbsUp className={`size-3.5 ${hasVoted ? 'fill-primary' : ''}`} />
+                    <ThumbsUp className={`size-3.5 ${hasVoted ? 'fill-primary' : ''}`} aria-hidden="true" />
                     <span>Helpful ({review.helpfulCount || 0})</span>
                   </button>
                 </div>
-              </div>
+              </article>
             );
           })}
 
@@ -500,39 +570,44 @@ export const TourReviewsSection: React.FC<TourReviewsSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setVisibleCount((prev) => prev + 6)}
-                className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-foreground hover:bg-muted cursor-pointer transition-colors"
+                className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-5 py-2.5 text-xs font-bold text-ink transition-colors hover:border-primary/40 hover:bg-paper cursor-pointer"
               >
                 <span>Load More Reviews ({filteredReviews.length - visibleCount} remaining)</span>
-                <ChevronDown className="size-4" />
+                <ChevronDown className="size-4" aria-hidden="true" />
               </button>
             </div>
           )}
         </div>
       ) : (
-        <div className="rounded-2xl border border-dashed border-border bg-card/50 p-10 text-center space-y-3">
-          <MessageSquare className="mx-auto size-10 text-muted-foreground/50" />
-          <h3 className="text-lg font-display font-bold text-foreground">
+        <div className="space-y-3 rounded-2xl border border-dashed border-border bg-paper/50 p-10 text-center">
+          <MessageSquare className="mx-auto size-9 text-muted-foreground/50" aria-hidden="true" />
+          <h3 className="font-display text-lg font-bold text-ink">
             No matching reviews found
           </h3>
-          <p className="text-xs text-muted-foreground max-w-sm mx-auto">
-            {searchQuery || starFilter !== 'all' || typeFilter !== 'all'
-              ? 'Try relaxing your filter criteria to see all community reviews.'
-              : 'Be the first traveler to share feedback and rating for this tour!'}
+          <p className="mx-auto max-w-sm text-xs text-muted-foreground">
+            {hasActiveFilters
+              ? 'Try clearing your filter criteria to see all traveler reviews.'
+              : 'Be the first traveler to share your experience on this tour.'}
           </p>
           <div className="pt-2">
-            <button
-              type="button"
-              onClick={() => {
-                setStarFilter('all');
-                setTypeFilter('all');
-                setSearchQuery('');
-                setWriteModalOpen(true);
-              }}
-              className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2 text-xs font-bold text-primary-foreground shadow-sm hover:bg-primary/90 cursor-pointer"
-            >
-              <Star className="size-3.5 fill-primary-foreground" />
-              <span>Write the First Review</span>
-            </button>
+            {hasActiveFilters ? (
+              <button
+                type="button"
+                onClick={resetAllFilters}
+                className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-xs font-bold text-ink hover:bg-paper cursor-pointer"
+              >
+                Reset Filters
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setWriteModalOpen(true)}
+                className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-xs font-bold text-primary-foreground shadow-xs hover:bg-ink cursor-pointer"
+              >
+                <PenLine className="size-3.5" aria-hidden="true" />
+                <span>Write the First Review</span>
+              </button>
+            )}
           </div>
         </div>
       )}

@@ -1,5 +1,17 @@
 import React from 'react';
-import { ArrowRight, Star, SlidersHorizontal, Check, RefreshCw } from 'lucide-react';
+import {
+  ArrowRight,
+  Calendar,
+  Check,
+  Clock,
+  Compass,
+  Footprints,
+  MapPin,
+  SlidersHorizontal,
+  Star,
+  Tag,
+  Users,
+} from 'lucide-react';
 import { Tour } from '../data/toursData';
 import { useCurrency } from '../context/CurrencyContext';
 import { useReviews } from '../context/ReviewsContext';
@@ -7,7 +19,6 @@ import { useComparison } from '../context/ComparisonContext';
 import { getTourFallbackImage } from '../utils/tourImageFallback';
 import { getTourPriceRange } from '../utils/departurePricing';
 import { getTourDeal } from '../utils/tourDeals';
-import { formatDay, tourUpdatedDay } from '../seo/pageDates';
 
 interface TourCardProps {
   tour: Tour;
@@ -20,29 +31,62 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onSelect }) => {
   const { isTourInComparison, toggleTourComparison } = useComparison();
 
   const isCompared = isTourInComparison(tour.slug);
-  const updatedDay = tourUpdatedDay(tour);
   const ratingStats = getTourRatingStats(tour.slug, tour.title);
   const priceRange = getTourPriceRange(tour);
   const deal = getTourDeal(tour, priceRange.minPriceCents);
 
-  const durationLabel =
-    tour.tour_type === 'day'
-      ? tour.duration_hours
-        ? `${tour.duration_hours} Hours`
-        : 'Day Tour'
-      : `${tour.days} Days`;
+  const isDayTour = tour.tour_type === 'day';
+
+  const durationBadgeLabel = isDayTour
+    ? tour.duration_hours
+      ? `${tour.duration_hours} Hours`
+      : 'Day Tour'
+    : `${tour.days} Days`;
+
+  const nightsCount =
+    typeof tour.nights === 'number' && tour.nights > 0
+      ? tour.nights
+      : Math.max((tour.days || 1) - 1, 0);
+
+  const durationDetailLabel = isDayTour
+    ? tour.duration_hours
+      ? `${tour.duration_hours} hrs · Guided`
+      : 'Full-day guided'
+    : nightsCount > 0
+      ? `${tour.days} days · ${nightsCount} nights`
+      : `${tour.days} days`;
 
   const locationLabel =
     tour.countries && tour.countries.length > 0
       ? tour.countries.join(' · ')
       : tour.place || tour.region || tour.continent || 'Guided Journey';
 
+  const rawDifficulty = (tour.difficulty || 'Moderate').trim();
+  const paceLabel = /pace$/i.test(rawDifficulty) ? rawDifficulty : `${rawDifficulty} pace`;
+
+  const focusLabel =
+    tour.themes && tour.themes.length > 0
+      ? tour.themes[0]
+      : tour.travel_style || (isDayTour ? 'Local Experience' : 'Cultural Journey');
+
+  const maxGuestsLabel = `Max ${tour.max_pax || 10} guests`;
+
+  const handleCardKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
+    if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      onSelect(tour.slug);
+    }
+  };
+
   return (
     <article
+      role="button"
+      tabIndex={0}
       onClick={() => onSelect(tour.slug)}
-      className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg cursor-pointer"
+      onKeyDown={handleCardKeyDown}
+      className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-[0_1px_2px_rgba(11,37,69,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_12px_28px_-12px_rgba(11,37,69,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 cursor-pointer"
     >
-      {/* Crisp 4:3 Photography with Minimal Clean Overlay */}
+      {/* 16:10 Editorial Photo with Clean Icon Overlays */}
       <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-muted">
         <img
           src={tour.hero_image || getTourFallbackImage(tour)}
@@ -56,110 +100,126 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onSelect }) => {
               target.src = fallback;
             }
           }}
-          className="absolute inset-0 size-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+          className="absolute inset-0 size-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.04]"
         />
         <div
-          className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0B2545]/70 to-transparent pointer-events-none"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0B2545]/65 via-[#0B2545]/20 to-transparent"
           aria-hidden="true"
         />
 
-        {/* Single Clean Duration / Style Tag (Top Left) */}
-        <span className="absolute left-3 top-3 z-10 rounded-md bg-ink/88 backdrop-blur-xs px-2.5 py-1 text-[0.68rem] font-bold uppercase tracking-wider text-white">
-          {durationLabel}
+        {/* Duration Tag (Top Left) */}
+        <span className="absolute left-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-md bg-ink/85 px-2.5 py-1 text-[0.6875rem] font-bold uppercase tracking-wider text-white backdrop-blur-xs shadow-xs">
+          {isDayTour ? (
+            <Clock className="size-3 shrink-0 text-white/90" aria-hidden="true" />
+          ) : (
+            <Calendar className="size-3 shrink-0 text-white/90" aria-hidden="true" />
+          )}
+          <span className="tabular-nums">{durationBadgeLabel}</span>
         </span>
 
+        {/* Deal Discount Badge (Bottom Left, conditional) */}
         {deal && (
-          <span className="absolute left-3 bottom-3 z-10 rounded-md bg-cta px-2.5 py-1 text-[0.72rem] font-bold uppercase tracking-wider text-cta-foreground shadow-sm">
-            {deal.percentOff}% off
+          <span className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-1 rounded-md bg-cta px-2.5 py-1 text-[0.7rem] font-bold uppercase tracking-wider text-cta-foreground shadow-sm">
+            <Tag className="size-3 shrink-0" aria-hidden="true" />
+            <span className="tabular-nums">{deal.percentOff}% off</span>
           </span>
         )}
 
-        {/* Functional Compare Toggle (Top Right) */}
+        {/* Compare Toggle (Top Right) */}
         <button
           type="button"
+          aria-pressed={isCompared}
           onClick={(e) => {
             e.stopPropagation();
             toggleTourComparison(tour.slug);
           }}
-          className={`absolute right-3 top-3 z-10 inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[0.68rem] font-semibold backdrop-blur-sm transition-colors cursor-pointer ${
+          className={`absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[0.6875rem] font-semibold backdrop-blur-sm shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer ${
             isCompared
               ? 'bg-primary text-primary-foreground'
-              : 'bg-white/90 text-ink hover:bg-white hover:text-primary'
+              : 'bg-white/92 text-ink hover:bg-white hover:text-primary'
           }`}
           title={isCompared ? 'Remove from comparison' : 'Add to side-by-side comparison'}
         >
           {isCompared ? (
             <>
-              <Check className="size-3" />
+              <Check className="size-3 shrink-0" aria-hidden="true" />
               <span>Comparing</span>
             </>
           ) : (
             <>
-              <SlidersHorizontal className="size-3" />
+              <SlidersHorizontal className="size-3 shrink-0" aria-hidden="true" />
               <span>Compare</span>
             </>
           )}
         </button>
       </div>
 
-      {/* Card Body */}
+      {/* Card Body with Uniform Editorial Alignment */}
       <div className="flex flex-1 flex-col p-5">
-        {/* Clean Unboxed Kicker: Destination + Verified Rating */}
-        <div className="flex items-center justify-between gap-2 text-xs">
-          <span className="font-bold uppercase tracking-wider text-primary text-[0.7rem] truncate">
-            {locationLabel}
+        {/* Destination Pin & Verified Rating */}
+        <div className="flex items-center justify-between gap-3">
+          <span className="inline-flex min-w-0 items-center gap-1.5 text-[0.7rem] font-bold uppercase tracking-wider text-primary">
+            <MapPin className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
+            <span className="truncate">{locationLabel}</span>
           </span>
 
-          <div className="inline-flex items-center gap-1 shrink-0 font-semibold text-ink tabular-nums">
-            <Star className="size-3.5 fill-sand text-sand" />
+          <div className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-ink tabular-nums">
+            <Star className="size-3.5 shrink-0 fill-sand text-sand" aria-hidden="true" />
             <span>{ratingStats.averageRating.toFixed(1)}</span>
-            <span className="text-[0.7rem] text-muted-foreground font-normal">
+            <span className="text-[0.7rem] font-normal text-muted-foreground">
               ({ratingStats.totalReviews})
             </span>
           </div>
         </div>
 
-        {/* Title */}
-        <h3 className="mt-2 font-display text-lg font-bold leading-snug text-ink transition-colors group-hover:text-primary line-clamp-2">
+        {/* Title (Fixed 2-line slot so adjacent cards align across rows) */}
+        <h3 className="mt-2.5 min-h-[3.125rem] font-display text-[1.125rem] font-bold leading-[1.35] text-ink transition-colors duration-150 group-hover:text-primary line-clamp-2">
           {tour.title}
         </h3>
 
-        {/* Summary */}
-        {tour.summary && (
-          <p className="mt-2 text-[0.8125rem] text-muted-foreground line-clamp-2 leading-relaxed">
-            {tour.summary}
-          </p>
-        )}
+        {/* Summary (Fixed 2-line slot so dividers & spec grids align cleanly) */}
+        <p className="mt-2 min-h-[2.625rem] text-[0.8125rem] leading-[1.6] text-muted-foreground line-clamp-2">
+          {tour.summary || ''}
+        </p>
 
-        {/* Clean Unboxed Key Facts Strip (Zero Nested Boxes / Zero Pill Spam) */}
-        <div className="mt-4 pt-3 border-t border-border/70 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-muted-foreground tabular-nums">
-          <span className="font-semibold text-ink">
-            Max {tour.max_pax || 10} guests
-          </span>
-          <span aria-hidden="true" className="text-border">·</span>
-          <span className="capitalize">{tour.difficulty || 'Moderate'} pace</span>
-          {tour.themes && tour.themes.length > 0 && (
-            <>
-              <span aria-hidden="true" className="text-border">·</span>
-              <span className="truncate">{tour.themes.slice(0, 2).join(', ')}</span>
-            </>
-          )}
-        </div>
+        {/* Structured 2x2 Key-Facts Icon Grid */}
+        <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2.5 border-t border-border/80 pt-3.5 pb-4 text-xs">
+          <div className="flex min-w-0 items-center gap-2">
+            <dt className="sr-only">Group size</dt>
+            <Users className="size-3.5 shrink-0 text-primary/80" aria-hidden="true" />
+            <dd className="truncate font-semibold text-ink tabular-nums">{maxGuestsLabel}</dd>
+          </div>
 
-        {updatedDay && (
-          <p className="mt-2 inline-flex items-center gap-1 text-[0.6875rem] text-muted-foreground">
-            <RefreshCw className="size-3 shrink-0" aria-hidden="true" />
-            <span>
-              Updated <time dateTime={updatedDay}>{formatDay(updatedDay, true)}</time>
-            </span>
-          </p>
-        )}
+          <div className="flex min-w-0 items-center gap-2">
+            <dt className="sr-only">Activity pace</dt>
+            <Footprints className="size-3.5 shrink-0 text-primary/80" aria-hidden="true" />
+            <dd className="truncate capitalize text-ink/85">{paceLabel}</dd>
+          </div>
 
-        {/* Bottom Pricing & View Itinerary Action */}
-        <div className="mt-auto pt-4 flex items-end justify-between gap-3 border-t border-border">
-          <div>
-            <span className="block text-[0.68rem] font-medium text-muted-foreground">
-              {tour.tour_type === 'day' ? 'Adult fare from' : 'Land only from'}
+          <div className="flex min-w-0 items-center gap-2">
+            <dt className="sr-only">Duration</dt>
+            {isDayTour ? (
+              <Clock className="size-3.5 shrink-0 text-primary/80" aria-hidden="true" />
+            ) : (
+              <Calendar className="size-3.5 shrink-0 text-primary/80" aria-hidden="true" />
+            )}
+            <dd className="truncate text-muted-foreground tabular-nums">{durationDetailLabel}</dd>
+          </div>
+
+          <div className="flex min-w-0 items-center gap-2">
+            <dt className="sr-only">Highlight</dt>
+            <Compass className="size-3.5 shrink-0 text-primary/80" aria-hidden="true" />
+            <dd className="truncate text-muted-foreground" title={focusLabel}>
+              {focusLabel}
+            </dd>
+          </div>
+        </dl>
+
+        {/* Bottom Pricing & Always-Visible Solid Brand CTA */}
+        <div className="mt-auto flex items-end justify-between gap-2.5 border-t border-border pt-4">
+          <div className="min-w-0">
+            <span className="block text-[0.6875rem] font-medium text-muted-foreground">
+              {isDayTour ? 'Adult fare from' : 'Land only from'}
             </span>
             {deal && (
               <span className="block text-xs text-muted-foreground tabular-nums">
@@ -167,33 +227,40 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onSelect }) => {
                 <s>{formatPrice(deal.originalCents, tour.currency)}</s>
               </span>
             )}
-            <div className="flex items-baseline gap-1 mt-0.5">
-              <span className={`font-display text-xl font-bold tabular-nums ${deal ? 'text-cta' : 'text-ink'}`}>
+            <div className="mt-0.5 flex flex-wrap items-baseline gap-x-1">
+              <span
+                className={`font-display text-[1.25rem] font-bold leading-tight tabular-nums ${
+                  deal ? 'text-cta' : 'text-ink'
+                }`}
+              >
                 {deal && <span className="sr-only">now </span>}
                 {formatPrice(priceRange.minPriceCents, tour.currency)}
               </span>
-              <span className="text-xs text-muted-foreground">
-                {tour.tour_type === 'day' ? '/ adult' : '/ person'}
+              <span className="text-[0.72rem] text-muted-foreground whitespace-nowrap">
+                {isDayTour ? '/ adult' : '/ person'}
               </span>
             </div>
             {deal ? (
-              <span className="block text-[0.68rem] font-semibold text-cta tabular-nums">
+              <span className="mt-0.5 block text-[0.6875rem] font-semibold text-cta tabular-nums">
                 You save {formatPrice(deal.savingsCents, tour.currency)}
               </span>
             ) : priceRange.hasSeasonalVariation ? (
-              <span className="block text-[0.68rem] font-medium text-muted-foreground tabular-nums">
+              <span className="mt-0.5 block text-[0.6875rem] font-medium text-muted-foreground tabular-nums">
                 Seasonal up to {formatPrice(priceRange.maxPriceCents, tour.currency)}
               </span>
-            ) : tour.tour_type === 'day' ? (
-              <span className="block text-[0.68rem] font-semibold text-success">
+            ) : isDayTour ? (
+              <span className="mt-0.5 block text-[0.6875rem] font-semibold text-success">
                 Group savings available
               </span>
             ) : null}
           </div>
 
-          <span className="inline-flex items-center gap-1.5 rounded-lg bg-secondary px-3.5 py-2 text-xs font-bold text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground whitespace-nowrap shrink-0">
+          <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-primary px-3.5 py-2 text-xs font-bold tracking-wide text-primary-foreground shadow-xs transition-colors duration-150 group-hover:bg-ink">
             <span>View Tour</span>
-            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+            <ArrowRight
+              className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
           </span>
         </div>
       </div>

@@ -609,23 +609,40 @@ export const ToursPage: React.FC<ToursPageProps> = ({
 
                         {/* Tour Cards Grid (Featuring both single-country and multi-country tours visiting this country) */}
                         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                          {countryTours.map((tour) => {
-                            const isMultiCountry = (tour.countries || []).length > 1;
-
-                            return (
-                              <div key={`${countryDef.id}-${tour.id}`} className="relative flex flex-col">
-                                {isMultiCountry && (
-                                  <div className="mb-1 flex items-center gap-1 text-[0.65rem] font-semibold text-primary">
-                                    <Sparkles className="size-3 shrink-0" />
-                                    <span>
-                                      Cross-Border Itinerary: {tour.countries.join(' · ')}
-                                    </span>
-                                  </div>
-                                )}
-                                <TourCard tour={tour} onSelect={onSelectTour} />
-                              </div>
+                          {(() => {
+                            const hasAnyMultiCountry = countryTours.some(
+                              (t) => (t.countries || []).length > 1
                             );
-                          })}
+                            return countryTours.map((tour) => {
+                              const isMultiCountry = (tour.countries || []).length > 1;
+
+                              return (
+                                <div
+                                  key={`${countryDef.id}-${tour.id}`}
+                                  className="relative flex h-full flex-col"
+                                >
+                                  {hasAnyMultiCountry && (
+                                    <div
+                                      className={`mb-1.5 flex min-h-4 items-center gap-1 text-[0.68rem] font-semibold text-primary ${
+                                        isMultiCountry ? '' : 'invisible select-none'
+                                      }`}
+                                      aria-hidden={!isMultiCountry}
+                                    >
+                                      <Sparkles className="size-3 shrink-0" aria-hidden="true" />
+                                      <span className="truncate">
+                                        {isMultiCountry
+                                          ? `Cross-Border Itinerary: ${tour.countries.join(' · ')}`
+                                          : 'Single-country'}
+                                      </span>
+                                    </div>
+                                  )}
+                                  <div className="flex-1">
+                                    <TourCard tour={tour} onSelect={onSelectTour} />
+                                  </div>
+                                </div>
+                              );
+                            });
+                          })()}
                         </div>
                       </div>
                     );
