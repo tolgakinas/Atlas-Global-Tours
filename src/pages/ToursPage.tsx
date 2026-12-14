@@ -4,6 +4,7 @@ import { DESTINATION_COUNTRIES, DestinationCountry, tourMatchesCountry, Tour } f
 import { useTours } from '../context/ToursContext';
 import { useComparison } from '../context/ComparisonContext';
 import { TourCard } from '../components/TourCard';
+import { DestinationGuide } from '../components/DestinationGuide';
 
 interface ToursPageProps {
   onSelectTour: (slug: string) => void;
@@ -612,6 +613,8 @@ export const ToursPage: React.FC<ToursPageProps> = ({
             ))}
           </div>
         )}
+
+        {destination && <DestinationGuide destination={destination} />}
       </div>
     </div>
   );

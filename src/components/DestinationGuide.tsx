@@ -1,0 +1,102 @@
+import React from 'react';
+import { Lightbulb, MapPin, UtensilsCrossed } from 'lucide-react';
+import type { DestinationCountry } from '../data/toursData';
+import { destinationFaqs, destinationGuide } from '../data/destinationGuides';
+import { FAQAccordion } from './FAQAccordion';
+
+/** Travel guide for a destination page: overview, key facts, places, food, tips and FAQ. */
+export const DestinationGuide: React.FC<{ destination: DestinationCountry }> = ({ destination }) => {
+  const guide = destinationGuide(destination.id);
+  if (!guide) return null;
+  const name = destination.name;
+
+  const facts: Array<[string, string]> = [
+    ['Capital', guide.capital],
+    ['Currency', guide.currency],
+    ['Languages', guide.languages],
+    ['Time zone', guide.timeZone],
+    ['Best time to visit', guide.bestTime],
+  ];
+
+  return (
+    <section aria-labelledby="destination-guide-heading" className="mt-20 border-t border-border pt-14">
+      <p className="eyebrow text-primary">Travel guide</p>
+      <h2 id="destination-guide-heading" className="mt-1 text-3xl font-display font-bold text-foreground">
+        Visiting {name}
+      </h2>
+
+      <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="space-y-4 text-sm sm:text-base leading-relaxed text-foreground/85">
+          {guide.overview.map((para) => (
+            <p key={para.slice(0, 40)}>{para}</p>
+          ))}
+          <p>
+            <strong className="text-foreground">When to go:</strong> {guide.bestTimeDetail}
+          </p>
+        </div>
+
+        <aside className="rounded-xl border border-border bg-card p-6 shadow-sm self-start">
+          <h3 className="font-display text-lg font-bold text-foreground">{name} at a glance</h3>
+          <dl className="mt-4 space-y-3 text-sm">
+            {facts.map(([label, value]) => (
+              <div key={label}>
+                <dt className="text-[0.7rem] font-bold uppercase tracking-wider text-muted-foreground">{label}</dt>
+                <dd className="text-foreground">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
+      </div>
+
+      <div className="mt-12">
+        <h3 className="flex items-center gap-2 font-display text-2xl font-bold text-foreground">
+          <MapPin className="size-5 text-primary" aria-hidden="true" />
+          Top places to visit in {name}
+        </h3>
+        <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {guide.highlights.map((h) => (
+            <li key={h.name} className="rounded-xl border border-border bg-card p-5">
+              <p className="font-semibold text-foreground">{h.name}</p>
+              <p className="mt-1 text-sm text-muted-foreground leading-relaxed">{h.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mt-12 grid gap-10 md:grid-cols-2">
+        <div>
+          <h3 className="flex items-center gap-2 font-display text-2xl font-bold text-foreground">
+            <UtensilsCrossed className="size-5 text-primary" aria-hidden="true" />
+            Food to try
+          </h3>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {guide.food.map((dish) => (
+              <li key={dish} className="rounded-full border border-border bg-card px-3 py-1 text-sm text-foreground/85">
+                {dish}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 className="flex items-center gap-2 font-display text-2xl font-bold text-foreground">
+            <Lightbulb className="size-5 text-primary" aria-hidden="true" />
+            Good to know
+          </h3>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-foreground/85">
+            {guide.tips.map((tip) => (
+              <li key={tip}>{tip}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <FAQAccordion
+        items={destinationFaqs(name, guide).map((f) => ({ ...f, category: 'General' as const }))}
+        title={`${name} travel FAQ`}
+        subtitle={`Common questions about planning a trip to ${name}.`}
+        badge="Plan your trip"
+        showContactCTA={false}
+      />
+    </section>
+  );
+};

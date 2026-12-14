@@ -1,0 +1,504 @@
+/**
+ * Travel guide content for the destination pages (/destinations/:id).
+ *
+ * Shown on the page (src/components/DestinationGuide.tsx), in the no-JS HTML
+ * (server/staticSite.ts) and as FAQPage data (src/seo/routeMeta.ts).
+ *
+ * Keep to facts that rarely change. Do not state visa rules, prices or
+ * exchange rates here: they change and differ by nationality.
+ */
+
+export interface DestinationHighlight {
+  name: string;
+  text: string;
+}
+
+export interface DestinationGuide {
+  /** 2 to 3 short paragraphs. */
+  overview: string[];
+  capital: string;
+  currency: string;
+  languages: string;
+  timeZone: string;
+  bestTime: string;
+  /** Why the best time is best, one or two sentences. */
+  bestTimeDetail: string;
+  highlights: DestinationHighlight[];
+  food: string[];
+  tips: string[];
+}
+
+export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
+  turkiye: {
+    overview: [
+      'Türkiye sits where Europe meets Asia, and almost every great civilization of the ancient world left something behind here: Neolithic temples at Göbekli Tepe, Hittite capitals, Greek and Roman cities like Ephesus, Byzantine churches and Ottoman mosques and palaces.',
+      'It is also a country of big landscapes. You can watch hot air balloons rise over the rock valleys of Cappadocia, walk the Lycian Way above the Mediterranean, soak in the white travertine terraces of Pamukkale and cruise the Bosphorus in Istanbul, all in one trip.',
+      'Turkish food is one of the great cuisines of the world, and it changes from region to region: meze and fish on the Aegean, kebabs and pistachio sweets in the southeast, and long breakfasts everywhere.',
+    ],
+    capital: 'Ankara (Istanbul is the largest city)',
+    currency: 'Turkish lira (TRY)',
+    languages: 'Turkish; English is common in tourist areas',
+    timeZone: 'UTC+3 all year',
+    bestTime: 'April to June and September to October',
+    bestTimeDetail:
+      'Spring and autumn are warm without the summer heat, which suits sightseeing and hiking. July and August are best for the coast; winter is quieter and good for Istanbul and Cappadocia.',
+    highlights: [
+      { name: 'Istanbul', text: 'Hagia Sophia, the Blue Mosque, Topkapı Palace, the Grand Bazaar and a cruise on the Bosphorus.' },
+      { name: 'Cappadocia', text: 'Fairy chimneys, cave churches, underground cities and sunrise balloon flights.' },
+      { name: 'Ephesus and Pamukkale', text: 'One of the best-preserved Roman cities, and the travertine terraces and ruins of Hierapolis.' },
+      { name: 'Kaş and the Lycian Way', text: 'A long-distance coastal trail, sea kayaking over the sunken city at Kekova, and quiet coves.' },
+      { name: 'Göbekli Tepe and Mount Nemrut', text: 'The world’s oldest known temple and the giant stone heads on a mountain summit.' },
+    ],
+    food: ['Meze and rakı', 'Turkish breakfast (kahvaltı)', 'Kebabs and lahmacun', 'Baklava and künefe', 'Turkish coffee and tea'],
+    tips: [
+      'Cover shoulders and knees in mosques; women also cover their hair. Scarves are usually available at the entrance.',
+      'Tea is offered as a sign of hospitality, including in shops. It is fine to accept without buying.',
+      'Bargaining is normal in bazaars but not in shops with fixed prices or in restaurants.',
+      'Rounding up or leaving about 10% in restaurants is customary.',
+    ],
+  },
+
+  hungary: {
+    overview: [
+      'Hungary is best known for Budapest, a grand city split by the Danube into hilly Buda and flat Pest. Its riverfront, with the Parliament and Buda Castle, is a UNESCO World Heritage Site.',
+      'Budapest is also a spa city: it sits on more than a hundred thermal springs, and bathing in historic baths like Széchenyi or Gellért is part of daily life.',
+    ],
+    capital: 'Budapest',
+    currency: 'Hungarian forint (HUF)',
+    languages: 'Hungarian; English is common in Budapest',
+    timeZone: 'UTC+1 (UTC+2 in summer)',
+    bestTime: 'April to June and September to October',
+    bestTimeDetail: 'Mild weather and fewer crowds than midsummer. December brings Christmas markets.',
+    highlights: [
+      { name: 'Hungarian Parliament', text: 'The Gothic Revival landmark on the Danube.' },
+      { name: 'Buda Castle and Fisherman’s Bastion', text: 'Royal palace, Matthias Church and the best views over Pest.' },
+      { name: 'Thermal baths', text: 'Széchenyi and Gellért are the most famous of the city’s historic baths.' },
+      { name: 'Danube at night', text: 'The bridges and riverfront lit up after dark.' },
+    ],
+    food: ['Goulash (gulyás)', 'Chicken paprikash', 'Lángos', 'Chimney cake (kürtőskalács)', 'Tokaji wine'],
+    tips: [
+      'Bring a swimsuit and flip-flops for the baths.',
+      'Many restaurants add a service charge to the bill; check before tipping.',
+    ],
+  },
+
+  romania: {
+    overview: [
+      'Romania’s heartland is Transylvania, a region of medieval Saxon towns, fortified churches and castles ringed by the Carpathian Mountains.',
+      'Beyond the Dracula legend around Bran Castle, it offers some of Europe’s best-preserved rural life, painted monasteries in Bucovina and wild mountain scenery.',
+    ],
+    capital: 'Bucharest',
+    currency: 'Romanian leu (RON)',
+    languages: 'Romanian; English is widely spoken by younger people',
+    timeZone: 'UTC+2 (UTC+3 in summer)',
+    bestTime: 'May to October',
+    bestTimeDetail: 'Warm days for walking old towns and the mountains; September and October add autumn colors in the Carpathians.',
+    highlights: [
+      { name: 'Bran Castle', text: 'The hilltop castle linked to the Dracula legend.' },
+      { name: 'Brașov', text: 'Council Square, the Black Church and views from Mount Tâmpa.' },
+      { name: 'Sighișoara', text: 'A lived-in medieval citadel and UNESCO site.' },
+      { name: 'Painted monasteries of Bucovina', text: 'Churches covered inside and out in medieval frescoes.' },
+      { name: 'Saxon fortified churches', text: 'Villages built around fortified churches, such as Biertan.' },
+    ],
+    food: ['Sarmale (stuffed cabbage rolls)', 'Mămăligă (polenta)', 'Ciorbă (sour soup)', 'Papanași (doughnuts with cream and jam)'],
+    tips: [
+      'Cards are widely accepted, but carry some cash for villages and markets.',
+      'Dress modestly in Orthodox churches and monasteries.',
+    ],
+  },
+
+  bosnia: {
+    overview: [
+      'Bosnia and Herzegovina is where Ottoman and Austro-Hungarian Europe meet. Sarajevo’s old bazaar, Baščaršija, sits a few streets from Viennese-style avenues.',
+      'In Herzegovina, the rebuilt Old Bridge of Mostar arches over the emerald Neretva River, and divers still leap from it in summer.',
+    ],
+    capital: 'Sarajevo',
+    currency: 'Convertible mark (BAM)',
+    languages: 'Bosnian, Croatian and Serbian',
+    timeZone: 'UTC+1 (UTC+2 in summer)',
+    bestTime: 'May to June and September to October',
+    bestTimeDetail: 'Pleasant temperatures; Mostar can be very hot in July and August.',
+    highlights: [
+      { name: 'Mostar Old Bridge (Stari Most)', text: 'The 16th-century Ottoman bridge, rebuilt after the war and listed by UNESCO.' },
+      { name: 'Sarajevo Baščaršija', text: 'The old bazaar with coppersmiths, mosques and coffee houses.' },
+      { name: 'Neretva valley', text: 'Green gorges and riverside villages between Sarajevo and Mostar.' },
+    ],
+    food: ['Ćevapi', 'Burek', 'Bosnian coffee', 'Baklava and tufahija'],
+    tips: [
+      'Bosnian coffee is served with ceremony; take your time over it.',
+      'Museums in Sarajevo and Mostar tell the story of the 1990s war, and local guides often share their own experiences.',
+    ],
+  },
+
+  montenegro: {
+    overview: [
+      'Montenegro packs mountains, fjord-like bays and Venetian towns into a small country on the Adriatic.',
+      'The Bay of Kotor, with its walled old town and the island churches off Perast, is one of the most striking coastlines in Europe.',
+    ],
+    capital: 'Podgorica',
+    currency: 'Euro (EUR)',
+    languages: 'Montenegrin; Serbian is also widely spoken',
+    timeZone: 'UTC+1 (UTC+2 in summer)',
+    bestTime: 'May to June and September to October',
+    bestTimeDetail: 'Warm sea and fewer cruise crowds than in midsummer.',
+    highlights: [
+      { name: 'Kotor Old Town', text: 'Venetian walls climbing the mountain behind a UNESCO-listed old town.' },
+      { name: 'Perast and Our Lady of the Rocks', text: 'A baroque village and an island church in the bay.' },
+      { name: 'Bay of Kotor', text: 'Steep mountains dropping straight into the sea.' },
+    ],
+    food: ['Fresh Adriatic seafood', 'Njeguši ham and cheese', 'Black risotto'],
+    tips: ['The climb to Kotor’s fortress is steep; go early in the morning with water.'],
+  },
+
+  croatia: {
+    overview: [
+      'Croatia’s Dalmatian coast is a string of stone towns, islands and clear Adriatic water.',
+      'Dubrovnik, enclosed by its medieval walls, is the jewel of the south coast, and Roman Split grew up inside the palace of Emperor Diocletian.',
+    ],
+    capital: 'Zagreb',
+    currency: 'Euro (EUR)',
+    languages: 'Croatian; English is widely spoken',
+    timeZone: 'UTC+1 (UTC+2 in summer)',
+    bestTime: 'May to June and September to October',
+    bestTimeDetail: 'Swimming weather with fewer crowds than July and August.',
+    highlights: [
+      { name: 'Dubrovnik city walls', text: 'A walk around the walls of the old town above the sea.' },
+      { name: 'Dalmatian coast', text: 'Islands, beaches and stone fishing villages.' },
+      { name: 'Pelješac peninsula', text: 'Vineyards, oysters at Ston and the long Ston walls.' },
+    ],
+    food: ['Black risotto', 'Ston oysters', 'Peka (meat or octopus slow-cooked under a bell)', 'Dalmatian wines'],
+    tips: ['Walk Dubrovnik’s walls early or late in the day to avoid heat and crowds.'],
+  },
+
+  serbia: {
+    overview: [
+      'Serbia’s capital, Belgrade, sits where the Sava flows into the Danube, watched over by the Kalemegdan fortress.',
+      'It is a lively, informal city known for its cafés, bohemian Skadarlija quarter and riverside nightlife.',
+    ],
+    capital: 'Belgrade',
+    currency: 'Serbian dinar (RSD)',
+    languages: 'Serbian (Cyrillic and Latin scripts)',
+    timeZone: 'UTC+1 (UTC+2 in summer)',
+    bestTime: 'April to June and September to October',
+    bestTimeDetail: 'Warm, pleasant weather for walking the fortress and riverbanks.',
+    highlights: [
+      { name: 'Kalemegdan fortress', text: 'Parkland and walls above the meeting of the Sava and Danube.' },
+      { name: 'Skadarlija', text: 'A cobbled street of traditional restaurants and live music.' },
+      { name: 'Danube riverbanks', text: 'Promenades and floating river bars and restaurants.' },
+    ],
+    food: ['Ćevapi and pljeskavica', 'Ajvar (pepper relish)', 'Kajmak', 'Rakija'],
+    tips: ['Signs use both Cyrillic and Latin letters.'],
+  },
+
+  jordan: {
+    overview: [
+      'Jordan is small but holds some of the Middle East’s greatest sights. The Nabataean city of Petra, carved into rose-red cliffs, is reached on foot through a narrow gorge called the Siq.',
+      'In the south, the desert valley of Wadi Rum has red dunes and sandstone mountains, and you can sleep in a Bedouin camp. The Dead Sea, the lowest point on land, lets you float without effort.',
+      'In the north, Jerash is one of the best-preserved Roman provincial cities anywhere, and Amman mixes a Roman theater with a modern café scene.',
+    ],
+    capital: 'Amman',
+    currency: 'Jordanian dinar (JOD)',
+    languages: 'Arabic; English is widely spoken',
+    timeZone: 'UTC+3 all year',
+    bestTime: 'March to May and September to November',
+    bestTimeDetail: 'Comfortable temperatures for walking Petra and the desert. Summers are very hot; winter nights in Wadi Rum and Petra are cold.',
+    highlights: [
+      { name: 'Petra', text: 'The Treasury, the Monastery and royal tombs carved into the cliffs.' },
+      { name: 'Wadi Rum', text: 'Jeep tours, rock arches and starry nights at a desert camp.' },
+      { name: 'Dead Sea', text: 'Floating in the salt water and mud on the shore.' },
+      { name: 'Jerash', text: 'Colonnaded streets, temples and theaters of a Roman city.' },
+      { name: 'Amman Citadel', text: 'Roman, Byzantine and Umayyad ruins on the city’s highest hill.' },
+    ],
+    food: ['Mansaf (lamb with yogurt sauce and rice)', 'Falafel and hummus', 'Maqluba', 'Knafeh', 'Sweet mint tea and cardamom coffee'],
+    tips: [
+      'Wear good shoes for Petra: a full day there can mean 15 km or more of walking.',
+      'Dress modestly outside resorts, covering shoulders and knees.',
+      'Many visitors buy the Jordan Pass, which covers entry to Petra and other sites; check its current terms before you travel.',
+    ],
+  },
+
+  georgia: {
+    overview: [
+      'Georgia, between the Black Sea and the Caucasus Mountains, has one of the oldest wine traditions in the world, with wine still fermented in clay qvevri buried in the ground.',
+      'Tbilisi’s old town of carved wooden balconies and sulfur baths leads to mountain roads, where Gergeti Trinity Church stands beneath Mount Kazbek.',
+    ],
+    capital: 'Tbilisi',
+    currency: 'Georgian lari (GEL)',
+    languages: 'Georgian; Russian and English are also spoken',
+    timeZone: 'UTC+4 all year',
+    bestTime: 'May to October',
+    bestTimeDetail: 'Mountain roads are open and the wine harvest (rtveli) falls in September and October.',
+    highlights: [
+      { name: 'Tbilisi Old Town', text: 'Balconied houses, sulfur baths and Narikala fortress.' },
+      { name: 'Kazbegi and Gergeti Trinity Church', text: 'A hilltop church below the glaciers of Mount Kazbek.' },
+      { name: 'Kakheti', text: 'The main wine region, with family cellars and monasteries.' },
+      { name: 'Georgian Military Road', text: 'A scenic mountain road through the Gudauri pass.' },
+    ],
+    food: ['Khachapuri (cheese bread)', 'Khinkali (dumplings)', 'Qvevri wine', 'Churchkhela (walnut sweets)'],
+    tips: [
+      'A Georgian feast (supra) is led by a toastmaster, the tamada; toasts are part of the meal.',
+      'Women cover their hair in many churches; scarves are usually provided.',
+    ],
+  },
+
+  armenia: {
+    overview: [
+      'Armenia was the first country to adopt Christianity as its state religion, in the early 4th century, and its landscape is dotted with ancient stone monasteries.',
+      'Khor Virap monastery faces Mount Ararat across the border, and Yerevan, the capital, is a city of pink tufa stone, cafés and museums.',
+    ],
+    capital: 'Yerevan',
+    currency: 'Armenian dram (AMD)',
+    languages: 'Armenian; Russian is widely spoken',
+    timeZone: 'UTC+4 all year',
+    bestTime: 'May to October',
+    bestTimeDetail: 'Warm, dry weather; summer can be hot in Yerevan.',
+    highlights: [
+      { name: 'Khor Virap', text: 'A monastery with the classic view of Mount Ararat.' },
+      { name: 'Geghard and Garni', text: 'A monastery carved into rock and a Greco-Roman temple.' },
+      { name: 'Haghpat and Sanahin', text: 'Medieval monasteries in the north, listed by UNESCO.' },
+      { name: 'Lake Sevan', text: 'A high mountain lake with a peninsula monastery.' },
+    ],
+    food: ['Lavash flatbread', 'Khorovats (barbecue)', 'Dolma', 'Armenian brandy'],
+    tips: ['Dress modestly in churches and monasteries.'],
+  },
+
+  azerbaijan: {
+    overview: [
+      'Azerbaijan, on the Caspian Sea, pairs Baku’s walled old city with modern landmarks such as the Flame Towers.',
+      'Outside the capital you find mud volcanoes, rock art at Gobustan and the silk-route town of Sheki in the Caucasus foothills.',
+    ],
+    capital: 'Baku',
+    currency: 'Azerbaijani manat (AZN)',
+    languages: 'Azerbaijani; Russian is widely spoken',
+    timeZone: 'UTC+4 all year',
+    bestTime: 'April to June and September to October',
+    bestTimeDetail: 'Mild temperatures; Baku is known for strong winds year-round.',
+    highlights: [
+      { name: 'Baku Old City', text: 'The Maiden Tower and the Palace of the Shirvanshahs.' },
+      { name: 'Gobustan', text: 'Thousands of ancient rock carvings and nearby mud volcanoes.' },
+      { name: 'Sheki', text: 'The Khan’s Palace and an old caravanserai.' },
+    ],
+    food: ['Plov', 'Dolma', 'Qutab (stuffed flatbreads)', 'Black tea with jam'],
+    tips: ['Tea is served with jam or sweets; accepting is polite.'],
+  },
+
+  oman: {
+    overview: [
+      'Oman offers Arabia at a gentler pace: mud-brick forts, mountain villages, wadis with turquoise pools and the dunes of the Wahiba Sands.',
+      'Muscat, the capital, is low-rise and set between mountains and the sea, with the Sultan Qaboos Grand Mosque and Mutrah souq.',
+    ],
+    capital: 'Muscat',
+    currency: 'Omani rial (OMR)',
+    languages: 'Arabic; English is widely spoken',
+    timeZone: 'UTC+4 all year',
+    bestTime: 'October to April',
+    bestTimeDetail: 'Warm, dry days. Summer is extremely hot.',
+    highlights: [
+      { name: 'Sultan Qaboos Grand Mosque', text: 'Muscat’s great mosque, open to visitors in the morning.' },
+      { name: 'Nizwa', text: 'A historic fort and a traditional souq.' },
+      { name: 'Wadi Shab', text: 'Hiking and swimming through a canyon of pools.' },
+      { name: 'Wahiba Sands', text: 'Desert dunes and Bedouin camps.' },
+    ],
+    food: ['Shuwa (slow-cooked lamb)', 'Omani halwa', 'Dates and kahwa (cardamom coffee)'],
+    tips: ['Cover arms and legs in public; women cover their hair in mosques.'],
+  },
+
+  uae: {
+    overview: [
+      'The United Arab Emirates combines desert and coast with some of the world’s most ambitious modern architecture.',
+      'Dubai has the Burj Khalifa and its old creek-side souqs; Abu Dhabi has the Sheikh Zayed Grand Mosque and the Louvre Abu Dhabi.',
+    ],
+    capital: 'Abu Dhabi (Dubai is the largest city)',
+    currency: 'UAE dirham (AED)',
+    languages: 'Arabic; English is used everywhere',
+    timeZone: 'UTC+4 all year',
+    bestTime: 'November to March',
+    bestTimeDetail: 'Pleasant winter weather. Summers are extremely hot and humid.',
+    highlights: [
+      { name: 'Burj Khalifa', text: 'The world’s tallest building, with viewing decks.' },
+      { name: 'Old Dubai', text: 'Abra boat rides across the creek and the gold and spice souqs.' },
+      { name: 'Sheikh Zayed Grand Mosque', text: 'Abu Dhabi’s white marble mosque.' },
+      { name: 'Desert', text: 'Dune drives and evening camps outside the cities.' },
+    ],
+    food: ['Shawarma', 'Luqaimat (sweet dumplings)', 'Arabic coffee and dates'],
+    tips: ['Dress modestly in malls and old districts, and fully cover up for mosque visits.'],
+  },
+
+  vietnam: {
+    overview: [
+      'Vietnam stretches more than 1,600 km from the mountains of the north to the Mekong Delta in the south, with very different landscapes and food along the way.',
+      'Highlights include Ha Long Bay’s limestone islands, the lantern-lit old town of Hoi An, the imperial city of Hue and the energy of Hanoi and Ho Chi Minh City.',
+    ],
+    capital: 'Hanoi',
+    currency: 'Vietnamese đồng (VND)',
+    languages: 'Vietnamese; English is common in tourist areas',
+    timeZone: 'UTC+7 all year',
+    bestTime: 'February to April and August to October',
+    bestTimeDetail: 'The weather differs a lot by region. Spring is good across the country; the central coast gets heavy rain from about October to December.',
+    highlights: [
+      { name: 'Ha Long Bay', text: 'An overnight cruise among thousands of limestone islands.' },
+      { name: 'Hanoi', text: 'The Old Quarter, Hoan Kiem Lake and street food.' },
+      { name: 'Hoi An', text: 'A UNESCO-listed trading port with lanterns and tailors.' },
+      { name: 'Mekong Delta', text: 'Floating markets and life on the river.' },
+    ],
+    food: ['Phở', 'Bánh mì', 'Bún chả', 'Fresh spring rolls', 'Vietnamese coffee'],
+    tips: [
+      'Cross busy streets slowly and steadily; traffic flows around you.',
+      'Cover shoulders and knees in temples and pagodas.',
+    ],
+  },
+
+  'sri-lanka': {
+    overview: [
+      'Sri Lanka is a compact island with eight UNESCO World Heritage Sites, from the rock fortress of Sigiriya to the colonial fort town of Galle.',
+      'In a short trip you can see ancient Buddhist cities, ride a train through the tea hills and watch elephants and leopards on safari.',
+    ],
+    capital: 'Sri Jayawardenepura Kotte (Colombo is the commercial capital)',
+    currency: 'Sri Lankan rupee (LKR)',
+    languages: 'Sinhala and Tamil; English is widely spoken',
+    timeZone: 'UTC+5:30 all year',
+    bestTime: 'December to April for the west and south; May to September for the east',
+    bestTimeDetail: 'Two monsoons hit different coasts at different times, so somewhere is usually dry.',
+    highlights: [
+      { name: 'Sigiriya', text: 'A 5th-century palace on top of a giant rock.' },
+      { name: 'Kandy', text: 'The Temple of the Tooth Relic and the hill country.' },
+      { name: 'Tea country', text: 'The scenic train ride through Nuwara Eliya and Ella.' },
+      { name: 'Yala and other national parks', text: 'Elephants, leopards and birdlife.' },
+      { name: 'Galle Fort', text: 'A walled colonial town on the south coast.' },
+    ],
+    food: ['Rice and curry', 'Hoppers (appam)', 'Kottu roti', 'Ceylon tea'],
+    tips: [
+      'Remove shoes and hats in temples and cover shoulders and knees.',
+      'Never pose with your back to a Buddha statue for photos.',
+    ],
+  },
+
+  egypt: {
+    overview: [
+      'Egypt’s history runs for more than 5,000 years along the Nile. The Pyramids of Giza and the Sphinx stand at the edge of Cairo, and the Grand Egyptian Museum holds the treasures of Tutankhamun.',
+      'Upriver, Luxor has the temples of Karnak and the Valley of the Kings, and a Nile cruise links them to the temples of Edfu, Kom Ombo and Aswan. Abu Simbel sits far to the south near the border with Sudan.',
+    ],
+    capital: 'Cairo',
+    currency: 'Egyptian pound (EGP)',
+    languages: 'Arabic; English is common in tourist areas',
+    timeZone: 'UTC+2 (UTC+3 in summer)',
+    bestTime: 'October to April',
+    bestTimeDetail: 'Warm days and cool nights. Summer is extremely hot, especially in Luxor and Aswan.',
+    highlights: [
+      { name: 'Pyramids of Giza', text: 'The Great Pyramid, the Sphinx and the Giza plateau.' },
+      { name: 'Grand Egyptian Museum', text: 'The new museum near the pyramids, home to Tutankhamun’s treasures.' },
+      { name: 'Luxor', text: 'Karnak, Luxor Temple and the tombs of the Valley of the Kings.' },
+      { name: 'Nile cruise', text: 'Temples at Edfu and Kom Ombo between Luxor and Aswan.' },
+      { name: 'Abu Simbel', text: 'Ramses II’s colossal rock temples.' },
+    ],
+    food: ['Koshari', 'Ful medames', 'Ta’ameya (Egyptian falafel)', 'Molokhia'],
+    tips: [
+      'Tipping (baksheesh) is expected for many small services; carry small notes.',
+      'Dress modestly, especially outside resorts and when visiting mosques.',
+    ],
+  },
+
+  morocco: {
+    overview: [
+      'Morocco brings together the Atlas Mountains, the Sahara and centuries-old medinas full of craftsmen, spice stalls and riads.',
+      'Marrakech, Fes and Chefchaouen each have a distinct character, and a night in a Saharan camp is a highlight of many trips.',
+    ],
+    capital: 'Rabat',
+    currency: 'Moroccan dirham (MAD)',
+    languages: 'Arabic and Tamazight (Berber); French is widely spoken',
+    timeZone: 'UTC+1 (UTC+0 during Ramadan)',
+    bestTime: 'March to May and September to November',
+    bestTimeDetail: 'Comfortable temperatures in the cities and desert. Summer is very hot inland; winter nights in the desert and mountains are cold.',
+    highlights: [
+      { name: 'Marrakech', text: 'Jemaa el-Fnaa square, the souqs and palace gardens.' },
+      { name: 'Fes', text: 'One of the largest car-free medinas in the world, with its tanneries.' },
+      { name: 'Sahara at Merzouga', text: 'Camel rides and a night under the stars in the dunes.' },
+      { name: 'Chefchaouen', text: 'The blue-washed town in the Rif Mountains.' },
+    ],
+    food: ['Tagine', 'Couscous', 'Pastilla', 'Mint tea'],
+    tips: [
+      'Bargaining is expected in the souqs.',
+      'Ask before photographing people.',
+    ],
+  },
+
+  tunisia: {
+    overview: [
+      'Tunisia is a small country with a lot of history: the ruins of Carthage, the great Roman amphitheater of El Jem and the holy city of Kairouan.',
+      'It also has white-and-blue Sidi Bou Said, Mediterranean beaches and the edge of the Sahara.',
+    ],
+    capital: 'Tunis',
+    currency: 'Tunisian dinar (TND)',
+    languages: 'Arabic; French is widely spoken',
+    timeZone: 'UTC+1 all year',
+    bestTime: 'March to May and September to November',
+    bestTimeDetail: 'Warm and comfortable for touring ruins and the desert.',
+    highlights: [
+      { name: 'Carthage', text: 'The remains of Hannibal’s city and Roman Carthage.' },
+      { name: 'El Jem', text: 'One of the largest Roman amphitheaters ever built.' },
+      { name: 'Sidi Bou Said', text: 'A clifftop village of blue doors above the sea.' },
+      { name: 'Medina of Tunis', text: 'Souqs and mosques in a UNESCO-listed old city.' },
+    ],
+    food: ['Couscous', 'Brik (crisp filled pastry)', 'Harissa', 'Mint tea with pine nuts'],
+    tips: ['Dress modestly away from beach resorts.'],
+  },
+
+  kenya: {
+    overview: [
+      'Kenya is one of Africa’s classic safari countries. The Masai Mara is famous for big cats and, from about July to October, the Great Migration of wildebeest and zebra.',
+      'Other parks such as Lake Nakuru and Amboseli add rhinos, flamingos and herds of elephants beneath Kilimanjaro.',
+    ],
+    capital: 'Nairobi',
+    currency: 'Kenyan shilling (KES)',
+    languages: 'Swahili and English',
+    timeZone: 'UTC+3 all year',
+    bestTime: 'July to October and January to March',
+    bestTimeDetail: 'The dry seasons are best for game viewing; the Great Migration is usually in the Masai Mara from July to October.',
+    highlights: [
+      { name: 'Masai Mara', text: 'Lions, cheetahs, leopards and the Great Migration.' },
+      { name: 'Lake Nakuru', text: 'Rhinos, flamingos and Rothschild’s giraffes.' },
+      { name: 'Great Rift Valley', text: 'Escarpment views and lakes.' },
+      { name: 'Nairobi', text: 'The elephant orphanage and the Giraffe Centre.' },
+    ],
+    food: ['Nyama choma (grilled meat)', 'Ugali', 'Sukuma wiki (greens)', 'Kenyan tea and coffee'],
+    tips: [
+      'Pack neutral-colored clothing for game drives and a warm layer for early mornings.',
+      'Check vaccination and malaria advice with a travel clinic before you go.',
+    ],
+  },
+};
+
+export function destinationGuide(id: string): DestinationGuide | undefined {
+  return DESTINATION_GUIDES[id];
+}
+
+export interface DestinationFaq {
+  question: string;
+  answer: string;
+}
+
+/** Short FAQ built from the guide; the same text is on the page and in FAQPage schema. */
+export function destinationFaqs(name: string, guide: DestinationGuide): DestinationFaq[] {
+  return [
+    {
+      question: `When is the best time to visit ${name}?`,
+      answer: `${guide.bestTime}. ${guide.bestTimeDetail}`,
+    },
+    {
+      question: `What currency is used in ${name}?`,
+      answer: `The currency is the ${guide.currency.replace(/^(?:the )?/i, '')}. Cards are accepted in cities and hotels; carry some cash for markets, small shops and tips.`,
+    },
+    {
+      question: `What language is spoken in ${name}?`,
+      answer: `${guide.languages}.`,
+    },
+    {
+      question: `What are the top places to visit in ${name}?`,
+      answer: `${guide.highlights.map((h) => h.name).join(', ')}.`,
+    },
+    {
+      question: `Do I need a visa to visit ${name}?`,
+      answer: `It depends on your nationality, and the rules change. Check the official government or embassy website for ${name} before you book flights. Your passport should be valid for at least six months beyond your travel dates.`,
+    },
+  ];
+}
