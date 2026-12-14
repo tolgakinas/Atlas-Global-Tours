@@ -373,6 +373,36 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
     ],
   },
 
+  japan: {
+    overview: [
+      'Japan packs an extraordinary amount into a small set of islands: neon-lit Tokyo, the temples and gardens of Kyoto, the deer park and giant Buddha of Nara, and Mount Fuji rising above lakes and tea fields.',
+      'Old and new sit side by side. You can sleep in a ryokan with tatami floors and hot spring baths, ride the shinkansen bullet train between cities, and walk through the torii gates of a Shinto shrine a few minutes from a skyscraper district.',
+      'Japanese food is famous well beyond sushi and ramen. Each region has its own specialties, from Osaka street food to Kyoto’s kaiseki dinners, and the trains, streets and convenience stores make it one of the easiest countries in Asia to travel in.',
+    ],
+    capital: 'Tokyo',
+    currency: 'Japanese yen (JPY)',
+    languages: 'Japanese; English signs are common on trains and in big cities',
+    timeZone: 'UTC+9 all year (no daylight saving)',
+    bestTime: 'March to May and October to November',
+    bestTimeDetail: 'Spring brings cherry blossoms and autumn brings red maple leaves, with mild weather in both. Summer is hot and humid, and June is the rainy season in most of the country.',
+    highlights: [
+      { name: 'Tokyo', text: 'Shrines, markets, gardens and modern districts like Shibuya and Shinjuku.' },
+      { name: 'Kyoto', text: 'Over a thousand temples and shrines, including Fushimi Inari and Kinkaku-ji.' },
+      { name: 'Nara', text: 'Tōdai-ji’s giant bronze Buddha and the deer of Nara Park.' },
+      { name: 'Mount Fuji and Hakone', text: 'Lake views of Fuji, hot spring towns and mountain railways.' },
+      { name: 'Hiroshima and Miyajima', text: 'The Peace Memorial and the floating torii gate of Itsukushima Shrine.' },
+      { name: 'Osaka', text: 'Osaka Castle and the street food of Dōtonbori.' },
+    ],
+    food: ['Sushi and sashimi', 'Ramen', 'Tempura', 'Okonomiyaki and takoyaki', 'Kaiseki dinner', 'Matcha and wagashi sweets'],
+    tips: [
+      'Tipping is not customary and can cause confusion; good service is included.',
+      'Take your shoes off where you see a step up or slippers at the entrance: homes, ryokan, some temples and restaurants.',
+      'Wash and rinse before getting into a shared onsen bath; some baths do not allow visible tattoos.',
+      'Carry some cash: many small shops, temples and rural restaurants do not take cards.',
+      'Keep your voice down and avoid phone calls on trains.',
+    ],
+  },
+
   egypt: {
     overview: [
       'Egypt’s history runs for more than 5,000 years along the Nile. The Pyramids of Giza and the Sphinx stand at the edge of Cairo, and the Grand Egyptian Museum holds the treasures of Tutankhamun.',
@@ -501,4 +531,46 @@ export function destinationFaqs(name: string, guide: DestinationGuide): Destinat
       answer: `It depends on your nationality, and the rules change. Check the official government or embassy website for ${name} before you book flights. Your passport should be valid for at least six months beyond your travel dates.`,
     },
   ];
+}
+
+/** Journal tags that mean a country, besides its id and lowercase name. */
+const COUNTRY_TAG_ALIASES: Record<string, string[]> = {
+  turkiye: ['turkey', 'türkiye'],
+  uae: ['united arab emirates', 'emirates', 'dubai'],
+  bosnia: ['bosnia and herzegovina'],
+};
+
+/** Lowercase journal tags that point a post at this destination. */
+export function destinationTags(id: string, name: string): string[] {
+  return [id, name.toLowerCase(), ...(COUNTRY_TAG_ALIASES[id] || [])];
+}
+
+interface TaggedPost {
+  title: string;
+  tags?: string[] | null;
+  status?: string | null;
+  published_at?: string | null;
+}
+
+/**
+ * Published journal articles tagged with a destination: articles that name
+ * the country in their title first, then the rest, newest first in each.
+ */
+export function destinationArticles<T extends TaggedPost>(id: string, name: string, posts: T[]): T[] {
+  const tags = new Set(destinationTags(id, name));
+  const nameLower = name.toLowerCase();
+  const published = (p: T) => !p.status || p.status === 'published' || p.status === 'publish';
+  return posts
+    .filter((p) => published(p) && (p.tags || []).some((t) => tags.has(t.toLowerCase().trim())))
+    .sort((a, b) => {
+      const aNamed = a.title.toLowerCase().includes(nameLower) ? 0 : 1;
+      const bNamed = b.title.toLowerCase().includes(nameLower) ? 0 : 1;
+      return aNamed - bNamed || (b.published_at || '').localeCompare(a.published_at || '');
+    });
+}
+
+/** Destination ids an article is tagged with, for the link back from the article. */
+export function articleDestinationIds(tags: string[] | null | undefined, countries: Array<{ id: string; name: string }>): string[] {
+  const lower = new Set((tags || []).map((t) => t.toLowerCase().trim()));
+  return countries.filter((c) => destinationTags(c.id, c.name).some((t) => lower.has(t))).map((c) => c.id);
 }

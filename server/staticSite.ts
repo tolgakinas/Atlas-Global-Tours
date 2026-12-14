@@ -16,7 +16,7 @@
 import type { Tour } from '../src/data/toursData.ts';
 import { filterUpcomingDepartures, tourMatchesCountry } from '../src/data/toursData.ts';
 import { tourGalleryAlt } from '../src/utils/imageAlt.ts';
-import { destinationFaqs, destinationGuide } from '../src/data/destinationGuides.ts';
+import { articleDestinationIds, destinationArticles, destinationFaqs, destinationGuide } from '../src/data/destinationGuides.ts';
 import { LANDING_PAGES, findLandingPage, landingPagesForDestination, landingPagesForTour, landingTours, type LandingPage } from '../src/data/landingPages.ts';
 import { formatDay, pageUpdatedDay, tourUpdatedDay } from '../src/seo/pageDates.ts';
 import type { DestinationCountry } from '../src/data/toursData.ts';
@@ -154,7 +154,7 @@ function displayDate(iso: string | undefined): string {
  * summary, cover and body. HTML bodies go through sanitizeJournalHtml; plain-text
  * bodies are escaped paragraph by paragraph.
  */
-function articleBody(post: Post): string {
+function articleBody(post: Post, tours: Tour[]): string {
   const published = displayDate(post.published_at);
   const updated = displayDate(post.updated_at);
   const dates = published
@@ -178,7 +178,13 @@ function articleBody(post: Post): string {
         .filter(Boolean)
         .map((para) => `<p>${esc(para)}</p>`)
         .join('');
-  return dates + summary + cover + bodyHtml + '<p><a href="/blog">More from the Travel Journal</a></p>';
+  const destinations = destinationCountriesWithTours(tours);
+  const ids = articleDestinationIds(post.tags, destinations);
+  const destinationLinks = destinations
+    .filter((c) => ids.includes(c.id))
+    .map((c) => `<p><a href="/destinations/${esc(c.id)}">${esc(c.name)} tours &amp; travel guide</a></p>`)
+    .join('');
+  return dates + summary + cover + bodyHtml + destinationLinks + '<p><a href="/blog">More from the Travel Journal</a></p>';
 }
 
 // ---------------------------------------------------------------------------
@@ -341,7 +347,7 @@ function tourDetailBody(tour: Tour, tours: Tour[]): string {
   );
 }
 
-function destinationGuideBody(country: DestinationCountry): string {
+function destinationGuideBody(country: DestinationCountry, posts: Post[]): string {
   const guide = destinationGuide(country.id);
   if (!guide) return '';
   const name = esc(country.name);
@@ -370,6 +376,14 @@ function destinationGuideBody(country: DestinationCountry): string {
     })() +
     `<h3>Food to try</h3><ul>${guide.food.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` +
     `<h3>Good to know</h3><ul>${guide.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` +
+    (() => {
+      const articles = destinationArticles(country.id, country.name, posts).slice(0, 12);
+      return articles.length
+        ? `<h3>${name} travel articles</h3><ul>${articles
+            .map((p) => `<li><a href="/blog/${esc(p.slug)}">${esc(p.title)}</a></li>`)
+            .join('')}</ul>`
+        : '';
+    })() +
     `<h3>${name} travel FAQ</h3><dl>${destinationFaqs(country.name, guide)
       .map((f) => `<dt><strong>${esc(f.question)}</strong></dt><dd>${esc(f.answer)}</dd>`)
       .join('')}</dl></section>`
@@ -519,13 +533,16 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
   }
   if (segments[0] === 'blog' && segments[1]) {
     const post = input.posts.find((p) => p.slug === segments[1]);
-    if (post) return { heading: post.title, content: articleBody(post) };
+    if (post) return { heading: post.title, content: articleBody(post, tours) };
   }
   if (segments[0] === 'destinations' && segments[1]) {
     const country = destinationCountriesWithTours(tours).find((c) => c.id === segments[1]);
     if (country) {
       const matching = tours.filter((t) => tourMatchesCountry(t, country.name, country.continent));
-      return { heading: titleHeading, content: intro + tourList(matching) + destinationGuideBody(country) };
+      const toursHtml = matching.length
+        ? tourList(matching)
+        : `<p><strong>${esc(country.name)} tours are coming soon.</strong> We are preparing small group itineraries in ${esc(country.name)}. <a href="/contact">Contact us</a> to hear first when dates open.</p>`;
+      return { heading: titleHeading, content: intro + toursHtml + destinationGuideBody(country, input.posts) };
     }
   }
   if (segments.length === 1) {

@@ -1,7 +1,7 @@
 {
   "/": {
-    "updated": "2026-12-13",
-    "hash": "56180d29c6a8ceda"
+    "updated": "2026-12-14",
+    "hash": "7eb4e87b23cae048"
   },
   "/tours": {
     "updated": "2026-12-14",
@@ -53,7 +53,7 @@
   },
   "/sitemap": {
     "updated": "2026-12-14",
-    "hash": "c44bda0ba9aff94b"
+    "hash": "893fc914d647f6da"
   },
   "/tours/istanbul-small-group-city-and-secret-streets-tour-with-guide": {
     "updated": "2026-12-14",
@@ -209,7 +209,7 @@
   },
   "/destinations/turkiye": {
     "updated": "2026-12-14",
-    "hash": "83e6417ea01eaf8c"
+    "hash": "f27d06b1d48695ce"
   },
   "/destinations/hungary": {
     "updated": "2026-12-14",
@@ -237,7 +237,7 @@
   },
   "/destinations/jordan": {
     "updated": "2026-12-14",
-    "hash": "e9a98144cb7a521c"
+    "hash": "4c5d30716655ec65"
   },
   "/destinations/georgia": {
     "updated": "2026-12-14",
@@ -267,13 +267,17 @@
     "updated": "2026-12-14",
     "hash": "1b6d7c908214600a"
   },
+  "/destinations/japan": {
+    "updated": "2026-12-14",
+    "hash": "2e9ef28aa191abff"
+  },
   "/destinations/egypt": {
     "updated": "2026-12-14",
-    "hash": "232a9be3cb5eee9a"
+    "hash": "72934d24212a18d0"
   },
   "/destinations/morocco": {
     "updated": "2026-12-14",
-    "hash": "13d0170872349956"
+    "hash": "9ca9ba85c0379593"
   },
   "/destinations/tunisia": {
     "updated": "2026-12-14",

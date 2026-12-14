@@ -204,6 +204,11 @@ export const ToursPage: React.FC<ToursPageProps> = ({
     return result;
   }, [filteredTours, selectedContinent, selectedCountry]);
 
+  // A destination page for a country whose tours are not published yet.
+  const comingSoon =
+    !!destination &&
+    !tours.some((t) => t.is_published !== false && tourMatchesCountry(t, destination.name, destination.continent));
+
   const resetFilters = () => {
     setSearch('');
     clearFilters();
@@ -467,7 +472,31 @@ export const ToursPage: React.FC<ToursPageProps> = ({
         </div>
 
         {/* Empty State */}
-        {filteredTours.length === 0 && (
+        {comingSoon && destination && (
+          <div className="mt-12 rounded-xl border border-primary/30 bg-primary/5 p-8 sm:p-10 text-center">
+            <Sparkles className="mx-auto size-10 text-primary mb-3" aria-hidden="true" />
+            <h2 className="font-display text-2xl font-bold text-foreground">{destination.name} tours are coming soon</h2>
+            <p className="mt-2 text-sm sm:text-base text-muted-foreground max-w-xl mx-auto leading-relaxed">
+              We are preparing small group itineraries in {destination.name}. Contact us to hear first when dates open, or
+              to plan a private trip. Meanwhile, read our travel guide below.
+            </p>
+            <a
+              href="/contact"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                e.preventDefault();
+                window.history.pushState({}, '', '/contact');
+                window.dispatchEvent(new PopStateEvent('popstate'));
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
+            >
+              Ask about {destination.name}
+            </a>
+          </div>
+        )}
+
+        {filteredTours.length === 0 && !comingSoon && (
           <div className="mt-16 text-center rounded-xl border border-dashed border-border p-12 bg-card">
             <Compass className="mx-auto size-12 text-muted-foreground/60 mb-3" />
             <h3 className="font-display text-lg font-bold text-foreground">No journeys found</h3>

@@ -24,6 +24,8 @@ import {
 import { useTours } from '../context/ToursContext';
 import { POSTS_DATA } from '../data/postsData';
 import { LANDING_PAGES } from '../data/landingPages';
+import { destinationCountriesWithTours } from '../seo/routeMeta';
+import { tourMatchesCountry } from '../data/toursData';
 import { estimateReadingTimeMinutes, type JournalPostSummary } from '../utils/journalPosts';
 import { fetchJournalPosts } from '../utils/journalData';
 import { formatDay, newestDay, pageUpdatedDay, tourUpdatedDay } from '../seo/pageDates';
@@ -260,6 +262,26 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
     );
   }, [corePages, query]);
 
+  const destinationPages = useMemo(
+    () =>
+      destinationCountriesWithTours(tours).map((c) => ({
+        ...c,
+        path: `/destinations/${c.id}`,
+        tourCount: tours.filter((t) => t.is_published !== false && tourMatchesCountry(t, c.name, c.continent)).length,
+      })),
+    [tours]
+  );
+
+  const filteredDestinations = useMemo(() => {
+    if (!query) return destinationPages;
+    return destinationPages.filter(
+      (c) =>
+        c.name.toLowerCase().includes(query) ||
+        c.subtitle.toLowerCase().includes(query) ||
+        c.continent.toLowerCase().includes(query)
+    );
+  }, [destinationPages, query]);
+
   const filteredPolicies = useMemo(() => {
     if (!query) return policyPages;
     return policyPages.filter(
@@ -303,6 +325,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
 
   const totalEntries =
     filteredCore.length +
+    filteredDestinations.length +
     filteredPolicies.length +
     filteredMultiDay.length +
     filteredDayTours.length +
@@ -314,11 +337,12 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
     () =>
       newestDay([
         ...corePages.map((p) => pageUpdatedDay(p.path)),
+        ...destinationPages.map((c) => pageUpdatedDay(c.path)),
         ...policyPages.map((p) => pageUpdatedDay(p.path)),
         ...tours.map((t) => tourUpdatedDay(t)),
         ...journalPosts.map((p) => p.updated_at || p.published_at),
       ]),
-    [corePages, policyPages, tours, journalPosts]
+    [corePages, destinationPages, policyPages, tours, journalPosts]
   );
 
   return (
@@ -418,6 +442,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
               {[
                 { id: 'all', label: `All (${totalEntries})` },
                 { id: 'core', label: `Pages (${filteredCore.length})` },
+                { id: 'destinations', label: `Destinations (${filteredDestinations.length})` },
                 { id: 'multiday', label: `Multi-Day (${filteredMultiDay.length})` },
                 { id: 'day', label: `Day Tours (${filteredDayTours.length})` },
                 { id: 'ethics', label: `Ethics & Legal (${filteredPolicies.length})` },
@@ -484,6 +509,49 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
                   <div className="mt-3 pt-2 border-t border-neutral-100 flex items-center justify-between text-[0.6875rem] text-neutral-400">
                     <code className="text-primary/80 font-mono">{page.path}</code>
                     <UpdatedLabel day={pageUpdatedDay(page.path)} />
+                  </div>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Destinations */}
+        {(activeCategory === 'all' || activeCategory === 'destinations') && filteredDestinations.length > 0 && (
+          <section className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <div className="size-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+                  <MapPin className="size-4" />
+                </div>
+                <div>
+                  <h2 className="font-display text-xl font-bold text-neutral-900">Destinations</h2>
+                  <p className="text-xs text-neutral-500">Tours and a travel guide for each country we visit</p>
+                </div>
+              </div>
+              <span className="text-xs font-medium text-neutral-400">{filteredDestinations.length} countries</span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              {filteredDestinations.map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => onNavigate(c.path)}
+                  className="flex flex-col justify-between text-left p-4 rounded-2xl border border-neutral-200/80 bg-white hover:border-primary hover:shadow-md transition-all group cursor-pointer"
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-display text-sm font-semibold text-neutral-900 group-hover:text-primary transition-colors">
+                        {c.flag} {c.name} tours &amp; travel guide
+                      </span>
+                      <ArrowRight className="size-3.5 text-neutral-400 group-hover:text-primary group-hover:translate-x-0.5 transition-all shrink-0" />
+                    </div>
+                    <p className="text-xs text-neutral-600 line-clamp-2 leading-relaxed">{c.subtitle}</p>
+                  </div>
+                  <div className="mt-3 pt-2 border-t border-neutral-100 flex items-center justify-between text-[0.6875rem] text-neutral-400">
+                    <span>{c.tourCount === 0 ? 'Tours coming soon' : `${c.tourCount} ${c.tourCount === 1 ? 'tour' : 'tours'}`}</span>
+                    <UpdatedLabel day={pageUpdatedDay(c.path)} />
                   </div>
                 </button>
               ))}

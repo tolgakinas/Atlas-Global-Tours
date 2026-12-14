@@ -41537,6 +41537,11 @@ export interface DestinationCountry {
   description: string;
   heroImage: string;
   places: string[];
+  /**
+   * Give the country its destination page even before it has published
+   * tours (the page then says tours are coming soon).
+   */
+  listWithoutTours?: boolean;
 }
 
 export const DESTINATION_COUNTRIES: DestinationCountry[] = [
@@ -41692,6 +41697,17 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     description: "Climb the ancient fifth-century palace fortress of Sigiriya, ride the scenic mountain tea train, and track leopards in Yala.",
     heroImage: "/countries/sri-lanka.webp",
     places: ["Sigiriya Rock Fortress", "Kandy Temple of Tooth", "Ella Scenic Tea Train", "Yala Wildlife Safari"]
+  },
+  {
+    id: "japan",
+    name: "Japan",
+    continent: "Asia",
+    flag: "🇯🇵",
+    subtitle: "Temples, Bullet Trains & Mount Fuji",
+    description: "Kyoto's temples and gardens, the neon streets of Tokyo, Mount Fuji, ryokan stays with hot spring baths, and the shinkansen between them.",
+    heroImage: "/countries/japan.webp",
+    places: ["Tokyo", "Kyoto", "Nara", "Mount Fuji & Hakone", "Hiroshima & Miyajima"],
+    listWithoutTours: true
   },
 
   // AFRICA
