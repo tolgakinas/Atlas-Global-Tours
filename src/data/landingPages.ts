@@ -26,6 +26,8 @@ export interface LandingFaq {
 export interface LandingPage {
   /** URL path segment: /<slug> */
   slug: string;
+  /** Destination page (/destinations/<id>) that links to this page. */
+  destination: string;
   eyebrow: string;
   heading: string;
   /** <title> without the site name; withSiteName() adds it when it fits. */
@@ -45,6 +47,7 @@ export interface LandingPage {
 export const LANDING_PAGES: LandingPage[] = [
   {
     slug: 'gobekli-tepe-tours',
+    destination: 'turkiye',
     eyebrow: 'Southeastern Türkiye',
     heading: 'Göbekli Tepe Tours',
     seoTitle: 'Göbekli Tepe Tours: Small Group Trips',
@@ -119,6 +122,7 @@ export const LANDING_PAGES: LandingPage[] = [
 
   {
     slug: 'turkey-train-tours',
+    destination: 'turkiye',
     eyebrow: 'Rail journeys in Türkiye',
     heading: 'Turkey by Train: Rail Tours of Türkiye',
     seoTitle: 'Turkey by Train: Small Group Rail Tours',
@@ -193,6 +197,7 @@ export const LANDING_PAGES: LandingPage[] = [
 
   {
     slug: 'seven-churches-tours',
+    destination: 'turkiye',
     eyebrow: 'Christian heritage in Türkiye',
     heading: 'Seven Churches of Revelation Tours',
     seoTitle: 'Seven Churches of Revelation Tour, Türkiye',
@@ -283,4 +288,9 @@ export function landingTours<T extends { slug: string; is_published?: boolean }>
 /** Landing pages that list a tour, for links from the tour's own page. */
 export function landingPagesForTour(slug: string): LandingPage[] {
   return LANDING_PAGES.filter((p) => p.tourSlugs.includes(slug));
+}
+
+/** Landing pages linked from a destination page. */
+export function landingPagesForDestination(id: string): LandingPage[] {
+  return LANDING_PAGES.filter((p) => p.destination === id);
 }

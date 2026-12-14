@@ -17,7 +17,7 @@ import type { Tour } from '../src/data/toursData.ts';
 import { filterUpcomingDepartures, tourMatchesCountry } from '../src/data/toursData.ts';
 import { tourGalleryAlt } from '../src/utils/imageAlt.ts';
 import { destinationFaqs, destinationGuide } from '../src/data/destinationGuides.ts';
-import { LANDING_PAGES, findLandingPage, landingPagesForTour, landingTours, type LandingPage } from '../src/data/landingPages.ts';
+import { LANDING_PAGES, findLandingPage, landingPagesForDestination, landingPagesForTour, landingTours, type LandingPage } from '../src/data/landingPages.ts';
 import { formatDay, pageUpdatedDay, tourUpdatedDay } from '../src/seo/pageDates.ts';
 import type { DestinationCountry } from '../src/data/toursData.ts';
 import type { Post } from '../src/data/postsData.ts';
@@ -360,6 +360,14 @@ function destinationGuideBody(country: DestinationCountry): string {
     `<h3>Top places to visit in ${name}</h3><ul>${guide.highlights
       .map((h) => `<li><strong>${esc(h.name)}</strong>: ${esc(h.text)}</li>`)
       .join('')}</ul>` +
+    (() => {
+      const themed = landingPagesForDestination(country.id);
+      return themed.length
+        ? `<h3>Themed tours in ${name}</h3><ul>${themed
+            .map((p) => `<li><a href="/${esc(p.slug)}">${esc(p.heading)}</a>: ${esc(p.description)}</li>`)
+            .join('')}</ul>`
+        : '';
+    })() +
     `<h3>Food to try</h3><ul>${guide.food.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` +
     `<h3>Good to know</h3><ul>${guide.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` +
     `<h3>${name} travel FAQ</h3><dl>${destinationFaqs(country.name, guide)

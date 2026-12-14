@@ -1,14 +1,25 @@
 import React from 'react';
-import { Lightbulb, MapPin, UtensilsCrossed } from 'lucide-react';
+import { ArrowRight, Compass, Lightbulb, MapPin, UtensilsCrossed } from 'lucide-react';
 import type { DestinationCountry } from '../data/toursData';
 import { destinationFaqs, destinationGuide } from '../data/destinationGuides';
 import { FAQAccordion } from './FAQAccordion';
+import { landingPagesForDestination } from '../data/landingPages';
+
+/** In-app navigation for a plain link (same history update the app's navigate() makes). */
+function followLink(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+  e.preventDefault();
+  window.history.pushState({}, '', href);
+  window.dispatchEvent(new PopStateEvent('popstate'));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
 /** Travel guide for a destination page: overview, key facts, places, food, tips and FAQ. */
 export const DestinationGuide: React.FC<{ destination: DestinationCountry }> = ({ destination }) => {
   const guide = destinationGuide(destination.id);
   if (!guide) return null;
   const name = destination.name;
+  const themed = landingPagesForDestination(destination.id);
 
   const facts: Array<[string, string]> = [
     ['Capital', guide.capital],
@@ -62,6 +73,32 @@ export const DestinationGuide: React.FC<{ destination: DestinationCountry }> = (
           ))}
         </ul>
       </div>
+
+      {themed.length > 0 && (
+        <div className="mt-12">
+          <h3 className="flex items-center gap-2 font-display text-2xl font-bold text-foreground">
+            <Compass className="size-5 text-primary" aria-hidden="true" />
+            Themed tours in {name}
+          </h3>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {themed.map((page) => (
+              <li key={page.slug}>
+                <a
+                  href={`/${page.slug}`}
+                  onClick={(e) => followLink(e, `/${page.slug}`)}
+                  className="group flex h-full flex-col rounded-xl border border-border bg-card p-5 hover:border-primary hover:shadow-sm"
+                >
+                  <span className="flex items-center justify-between gap-2 font-semibold text-foreground group-hover:text-primary">
+                    {page.heading}
+                    <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+                  </span>
+                  <span className="mt-1 text-sm text-muted-foreground leading-relaxed">{page.description}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <div className="mt-12 grid gap-10 md:grid-cols-2">
         <div>
