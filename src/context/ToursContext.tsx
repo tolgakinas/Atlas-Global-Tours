@@ -85,7 +85,7 @@ const DEFAULT_SITE_CONTENT: SiteContent = {
   roomPolicyNoteTwin: 'Twin share can be shared by two same-gender travellers or friends (2 single beds).',
   roomPolicyNoteSingle: 'Single room for solo travelers (subject to apply single supplement: trip price + 15% more).',
   tiktokUrl: 'https://www.tiktok.com/@atlasglobaltours',
-  linkedinUrl: 'https://www.linkedin.com/company/atlasglobaltours',
+  linkedinUrl: 'https://www.linkedin.com/company/atlas-global-tours',
   facebookUrl: 'https://facebook.com/atlasglobaltours',
   instagramUrl: 'https://instagram.com/atlasglobaltours',
   xUrl: 'https://x.com/atlasglobaltours',
@@ -359,6 +359,9 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
     if (!next.bookmundiUrl || next.bookmundiUrl === 'https://bookmundi.com/') {
       next.bookmundiUrl = DEFAULT_SITE_CONTENT.bookmundiUrl;
+    }
+    if (!next.linkedinUrl || /linkedin\.com\/company\/atlasglobaltours\/?$/i.test(next.linkedinUrl)) {
+      next.linkedinUrl = DEFAULT_SITE_CONTENT.linkedinUrl;
     }
     return { ...DEFAULT_SITE_CONTENT, ...next };
   };

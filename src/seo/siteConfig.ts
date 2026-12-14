@@ -38,7 +38,7 @@ export const SOCIAL_PROFILES = [
   'https://facebook.com/atlasglobaltours',
   'https://instagram.com/atlasglobaltours',
   'https://www.tiktok.com/@atlasglobaltours',
-  'https://www.linkedin.com/company/atlasglobaltours',
+  'https://www.linkedin.com/company/atlas-global-tours',
   'https://www.pinterest.com/atlasglobaltours',
   'https://x.com/atlasglobaltours',
   'https://youtube.com/@atlasglobaltours',

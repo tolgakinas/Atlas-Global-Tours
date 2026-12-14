@@ -85,7 +85,7 @@ export const ContactPage: React.FC = () => {
       name: 'LinkedIn',
       subtitle: 'Atlas Global Tours · Corporate & Press',
       action: 'Connect',
-      href: siteContent.linkedinUrl || 'https://www.linkedin.com/company/atlasglobaltours',
+      href: siteContent.linkedinUrl || 'https://www.linkedin.com/company/atlas-global-tours',
       icon: <LinkedInIcon className="size-4" />,
       iconBg: 'bg-[#0A66C2] text-white',
       hoverClass: 'hover:bg-[#0A66C2] hover:border-[#0A66C2] hover:text-white',
