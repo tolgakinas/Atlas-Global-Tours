@@ -63,3 +63,31 @@ export function saleSummary(tours: Tour[]): { count: number; maxPercent: number;
     label: `${off} ${list.length} ${where}small-group tours`,
   };
 }
+
+export type DealStyle = 'culture' | 'active' | 'rail';
+
+/** The kind of trip, for picking a varied set of deals. */
+export function dealStyle(tour: Tour): DealStyle {
+  const text = `${tour.title} ${(tour.themes || []).join(' ')} ${tour.travel_style || ''}`.toLowerCase();
+  if (/\brail\b|\btrain\b/.test(text)) return 'rail';
+  if (/hik|trek|kayak|\bbik|adventure|\bdive\b/.test(text)) return 'active';
+  return 'culture';
+}
+
+/**
+ * Up to `count` deals that mix trip kinds: the biggest saving of each kind
+ * first (culture, active, rail), then the next biggest savings to fill up.
+ * Keeps the input order (biggest saving first) within each kind.
+ */
+export function mixedDeals<T extends { tour: Tour }>(deals: T[], count: number): T[] {
+  const picked: T[] = [];
+  for (const style of ['culture', 'active', 'rail'] as DealStyle[]) {
+    const first = deals.find((d) => dealStyle(d.tour) === style);
+    if (first && picked.length < count) picked.push(first);
+  }
+  for (const d of deals) {
+    if (picked.length >= count) break;
+    if (!picked.includes(d)) picked.push(d);
+  }
+  return picked;
+}
