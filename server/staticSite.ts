@@ -13,6 +13,7 @@
  * Used only by vite.config.ts. The Express server renders the same meta on
  * request (server/seo.ts), so both deployments answer alike.
  */
+import { HERO_POSTER_URL, HERO_SIZES, heroSrcSet } from '../src/data/heroMedia.ts';
 import type { Tour } from '../src/data/toursData.ts';
 import { filterUpcomingDepartures, tourMatchesCountry } from '../src/data/toursData.ts';
 import { tourGalleryAlt } from '../src/utils/imageAlt.ts';
@@ -323,7 +324,7 @@ function departuresSection(tour: Tour): string {
 
 function heroImage(tour: Tour): string {
   if (!tour.hero_image) return '';
-  return `<img src="${esc(tour.hero_image)}" alt="${esc(tour.title)}" decoding="async" referrerpolicy="no-referrer" />`;
+  return `<img src="${esc(tour.hero_image)}" alt="${esc(tour.title)}" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" />`;
 }
 
 function gallerySection(tour: Tour): string {
@@ -773,7 +774,21 @@ export function renderPageWithMeta(
     return withBody(injectRouteMeta(template, meta), body);
   }
   const { heading, content } = routeBody(path, meta, input);
-  return withBody(injectRouteMeta(template, meta), shellBody(heading, content));
+  return withBody(withRoutePreloads(injectRouteMeta(template, meta), path), shellBody(heading, content));
+}
+
+/**
+ * The homepage's largest image (the hero poster) is added by the app's
+ * JavaScript, so the browser would only find it late. Announce it in <head>.
+ */
+function withRoutePreloads(html: string, path: string): string {
+  if (path !== '/') return html;
+  const srcset = heroSrcSet(HERO_POSTER_URL);
+  const link =
+    `<link rel="preload" as="image" href="${esc(HERO_POSTER_URL)}" fetchpriority="high"` +
+    (srcset ? ` imagesrcset="${esc(srcset)}" imagesizes="${HERO_SIZES}"` : '') +
+    ' />';
+  return html.replace('</head>', `    ${link}\n  </head>`);
 }
 
 /** HTML for one route, or the 404 page when `path` is null. */

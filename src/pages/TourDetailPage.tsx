@@ -48,7 +48,7 @@ import { FAQAccordion, FAQItem } from '../components/FAQAccordion';
 import { landingPagesForTour } from '../data/landingPages';
 import { buildTourFaq } from '../utils/tourFaq';
 import { formatDay, tourUpdatedDay } from '../seo/pageDates';
-import { TourRouteMap } from '../components/TourRouteMap';
+import { LazyTourRouteMap as TourRouteMap } from '../components/LazyTourRouteMap';
 import { DayTourCalendarPicker } from '../components/DayTourCalendarPicker';
 import { DayTourPricingSelector } from '../components/DayTourPricingSelector';
 import { calculateDayTourPricing } from '../utils/dayTourPricing';
@@ -431,6 +431,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
           <img
             src={tour.hero_image || getTourFallbackImage(tour)}
             alt={tour.title}
+            fetchPriority="high"
             referrerPolicy="no-referrer"
             onError={(e) => {
               const target = e.currentTarget;

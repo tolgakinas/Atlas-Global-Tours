@@ -19,7 +19,7 @@ import { destinationCountriesWithTours } from '../seo/routeMeta';
 import { articleDestinationIds } from '../data/destinationGuides';
 import { fetchJournalPost } from '../utils/journalData';
 import { SafeArticleContent } from '../components/SafeArticleContent';
-import { BlogPostEditorModal } from '../components/BlogPostEditorModal';
+import { LazyBlogPostEditorModal as BlogPostEditorModal } from '../components/LazyModals';
 import { useAuth } from '../context/AuthContext';
 import { getAdminSessionToken } from '../utils/adminSession';
 import {

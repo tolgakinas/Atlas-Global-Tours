@@ -19,7 +19,7 @@ import {
 } from '../utils/journalPosts';
 import { useAuth } from '../context/AuthContext';
 import { getAdminSessionToken } from '../utils/adminSession';
-import { BlogPostEditorModal } from '../components/BlogPostEditorModal';
+import { LazyBlogPostEditorModal as BlogPostEditorModal } from '../components/LazyModals';
 
 interface BlogPageProps {
   onSelectPost: (slug: string) => void;

@@ -1,4 +1,3 @@
-import { auth } from '../firebase';
 
 /**
  * In-memory staff session store (Master Cockpit Admin & Operations Department).
@@ -142,6 +141,7 @@ export async function getActiveBearerToken(): Promise<string | null> {
     return userToken;
   }
   try {
+    const { auth } = await import('../firebase');
     const currentUser = auth.currentUser;
     if (currentUser) {
       const idToken = await currentUser.getIdToken();

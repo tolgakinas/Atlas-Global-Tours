@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTours } from '../context/ToursContext';
+import { HERO_SIZES, heroSrcSet } from '../data/heroMedia';
 
 const DEFAULT_HERO_LANDSCAPE_VIDEO_URL =
   'https://d25tul17qsylcj.cloudfront.net/asw_public_landscape_20241029.mp4';
@@ -40,6 +41,36 @@ export const HeroVideo: React.FC = () => {
     setLoaded(false);
   }, [activeVideoUrl]);
 
+  // Start the background video only after the page has loaded, so it does not
+  // compete with the page's code and the poster image. Skip it for visitors
+  // who ask for reduced motion or data saving; the poster stays.
+  const [videoAllowed, setVideoAllowed] = useState(false);
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (connection?.saveData || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let cancelled = false;
+    let idleId: number | undefined;
+    const allow = () => {
+      if (cancelled) return;
+      const idle = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number })
+        .requestIdleCallback;
+      if (idle) idleId = idle(() => !cancelled && setVideoAllowed(true), { timeout: 2000 });
+      else idleId = window.setTimeout(() => !cancelled && setVideoAllowed(true), 300);
+    };
+    if (document.readyState === 'complete') allow();
+    else window.addEventListener('load', allow, { once: true });
+    return () => {
+      cancelled = true;
+      window.removeEventListener('load', allow);
+      if (idleId !== undefined) {
+        const cancelIdle = (window as Window & { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
+        if (cancelIdle) cancelIdle(idleId);
+        window.clearTimeout(idleId);
+      }
+    };
+  }, []);
+
   return (
     <div
       className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none select-none"
@@ -48,6 +79,10 @@ export const HeroVideo: React.FC = () => {
       {/* Background Poster Image */}
       <img
         src={posterUrl}
+        srcSet={heroSrcSet(posterUrl)}
+        sizes={HERO_SIZES}
+        fetchPriority="high"
+        decoding="async"
         alt="Global expeditions scenic background"
         className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
           loaded ? 'opacity-0' : 'opacity-100'
@@ -55,15 +90,15 @@ export const HeroVideo: React.FC = () => {
       />
 
       {/* Responsive Full-Bleed MP4 Background Video (Landscape on desktop, Portrait on mobile) */}
+      {videoAllowed && (
       <video
         key={activeVideoUrl}
         src={activeVideoUrl}
-        poster={posterUrl}
         autoPlay
         muted
         loop
         playsInline
-        preload="auto"
+        preload="metadata"
         onLoadedData={() => setLoaded(true)}
         onCanPlay={() => setLoaded(true)}
         onError={() => setLoaded(false)}
@@ -71,6 +106,7 @@ export const HeroVideo: React.FC = () => {
           loaded ? 'opacity-100' : 'opacity-0'
         }`}
       />
+      )}
     </div>
   );
 };

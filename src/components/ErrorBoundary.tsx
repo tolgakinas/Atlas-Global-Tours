@@ -1,6 +1,6 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { AlertCircle, RefreshCw } from 'lucide-react';
-import { firebaseConfig } from '../firebase';
+import firebaseConfig from '../../firebase-applet-config.json';
 
 interface Props {
   children: ReactNode;
