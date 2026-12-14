@@ -1,14 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { onAuthStateChanged, signOut } from 'firebase/auth';
-import { auth } from '../firebase';
-import {
-  ensureAccount,
-  registerWithEmail,
-  sendPasswordReset,
-  signInWithEmail,
-  signInWithGoogleAccount,
-  type AccountRecord,
-} from '../services/accounts';
+import type { AccountRecord } from '../services/accounts';
+import { loadAccounts, loadFirebaseAuth, whenPageIdle } from '../services/firebaseLoader';
 import { apiFetchJson } from '../utils/apiClient';
 import {
   clearUserSessionToken,
@@ -785,8 +777,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   // Listen to Firebase Auth state changes (never stores auth tokens in localStorage)
+  // Firebase is large, so it loads after the page has rendered (right away on
+  // pages that need sign-in).
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
+    let cancelled = false;
+    let unsubscribe: (() => void) | undefined;
+    const start = async () => {
+      const [{ auth, onAuthStateChanged }, { ensureAccount }] = await Promise.all([
+        loadFirebaseAuth(),
+        loadAccounts(),
+      ]);
+      if (cancelled) return;
+      unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
       // Email accounts count as signed in only once their address is verified
       // (registration signs them out again right after sending the link).
       const isPasswordUser = fbUser?.providerData.every((p) => p.providerId === 'password');
@@ -810,8 +812,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         await refreshFromDatabase();
       }
       setAuthLoading(false);
-    });
-    return () => unsubscribe();
+      });
+    };
+    const needsAuthNow = /^\/(account|login|auth|admin|operations|advisor|consultant)(\/|$)|\/book\/?$/.test(
+      window.location.pathname
+    );
+    const cancelIdle = needsAuthNow
+      ? (void start().catch(() => setAuthLoading(false)), () => {})
+      : whenPageIdle(() => void start().catch(() => setAuthLoading(false)));
+    return () => {
+      cancelled = true;
+      cancelIdle();
+      unsubscribe?.();
+    };
   }, [refreshFromDatabase]);
 
   useEffect(() => {
@@ -844,7 +857,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   // Firebase Google Sign-In; profile and role come from Firestore users/{uid}.
   const signInWithGoogle = async (): Promise<User | null> => {
-    const result = await signInWithGoogleAccount();
+    const result = await (await loadAccounts()).signInWithGoogleAccount();
     if (!result.ok) {
       if (result.error === 'Sign-in was cancelled.') return null;
       throw new Error(result.error);
@@ -860,7 +873,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const registerAccount = async (
     payload: RegisterAccountPayload
   ): Promise<{ ok: true; pendingApproval: boolean; message: string } | { ok: false; error: string }> =>
-    registerWithEmail({
+    (await loadAccounts()).registerWithEmail({
       email: payload.email,
       password: payload.password,
       fullName: payload.fullName,
@@ -879,7 +892,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     | { ok: true; user: User; advisor: RegisteredAdvisor | null }
     | { ok: false; error: string; approvalStatus?: AccountApprovalStatus }
   > => {
-    const result = await signInWithEmail(email, password, portal);
+    const result = await (await loadAccounts()).signInWithEmail(email, password, portal);
     if (!result.ok) {
       return { ok: false, error: result.error, approvalStatus: result.approvalStatus };
     }
@@ -927,7 +940,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const logout = () => {
     void clearUserSessionToken();
-    void signOut(auth).catch(() => {});
+    void loadFirebaseAuth()
+      .then(({ auth, signOut }) => signOut(auth))
+      .catch(() => {});
     setUser(null);
   };
 
@@ -1319,7 +1334,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         authLoading,
         signInWithGoogle,
         signInWithEmailPassword,
-        sendPasswordReset,
+        sendPasswordReset: async (email: string) => (await loadAccounts()).sendPasswordReset(email),
         registerAccount,
         login,
         logout,

@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useMemo, useRef } from 'react';
+import { HERO_POSTER_URL } from '../data/heroMedia';
 import {
   Tour,
   TOURS_DATA,
@@ -69,7 +70,7 @@ const DEFAULT_SITE_CONTENT: SiteContent = {
   heroVideoUrl: 'https://d25tul17qsylcj.cloudfront.net/asw_public_landscape_20241029.mp4',
   heroVideoMobileUrl: 'https://d25tul17qsylcj.cloudfront.net/asw_public_portrait_20241029.mp4',
   vimeoId: '347747035',
-  vimeoPoster: 'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1600&q=80',
+  vimeoPoster: HERO_POSTER_URL,
   brandEthosTitle: 'Travel designed like you are visiting old friends.',
   brandEthosText1: 'We started Atlas Global Tours with one principle: skip the megaphone bus tours. Instead, we travel in small groups of up to 10 guests with local guides who grew up in the cities, coastlines, and regions they share with you.',
   brandEthosText2: 'Across continents, you will share meals at family tables, linger in historic old-town squares and local cafés, and explore iconic trails long after the day-tripper coaches have departed.',

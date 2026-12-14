@@ -3,7 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
+import { lazyPage } from './utils/lazyPage';
 import { CurrencyProvider } from './context/CurrencyContext';
 import { AuthProvider } from './context/AuthContext';
 import { ToursProvider, useTours } from './context/ToursContext';
@@ -14,29 +15,20 @@ import { Footer } from './components/Footer';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { ScrollUpDown } from './components/ScrollUpDown';
 import { TourComparisonBar } from './components/TourComparisonBar';
-import { TourComparisonModal } from './components/TourComparisonModal';
+import { LazyTourComparisonModal as TourComparisonModal } from './components/LazyModals';
 import { StickyInquiryBar } from './components/StickyInquiryBar';
 import { HomePage } from './pages/HomePage';
 import { ToursPage } from './pages/ToursPage';
 import { DayToursPage } from './pages/DayToursPage';
 import { TourDetailPage } from './pages/TourDetailPage';
-import { BookTourPage } from './pages/BookTourPage';
 import type { InstallmentTerms, PaymentPlanType } from './utils/paymentPlans';
 import { BlogPage } from './pages/BlogPage';
 import { BlogPostPage } from './pages/BlogPostPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
-import { NewsPage } from './pages/NewsPage';
 import { DealsPage } from './pages/DealsPage';
 import { DealsBanner } from './components/DealsBanner';
-import { TravelerLoginPage } from './pages/TravelerLoginPage';
-import { AccountPage } from './pages/AccountPage';
-import { OperationsPage } from './pages/OperationsPage';
-import { AdminPage } from './pages/AdminPage';
-import { AdvisorPage } from './pages/AdvisorPage';
-import { PoliciesPage, PolicyTab } from './pages/PoliciesPage';
-import { SitemapPage } from './pages/SitemapPage';
-import { ComparePage } from './pages/ComparePage';
+import type { PolicyTab } from './pages/PoliciesPage';
 import { LandingPage } from './pages/LandingPage';
 import { findLandingPage } from './data/landingPages';
 import { RoomingSelection } from './data/toursData';
@@ -45,6 +37,45 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import { applyRouteMeta } from './seo/applyMeta';
 import { findDestinationCountry, findTourBySlug, resolveRouteMeta } from './seo/routeMeta';
 import { updateWebMcpBridge } from './utils/webMcp';
+
+// Pages most visitors never open load on demand, keeping the first download
+// small. main.tsx preloads the chunk for the page the visitor lands on, so the
+// prerendered HTML stays on screen until that page is ready.
+const BookTourPage = lazyPage(() => import('./pages/BookTourPage'), 'BookTourPage');
+const NewsPage = lazyPage(() => import('./pages/NewsPage'), 'NewsPage');
+const TravelerLoginPage = lazyPage(() => import('./pages/TravelerLoginPage'), 'TravelerLoginPage');
+const AccountPage = lazyPage(() => import('./pages/AccountPage'), 'AccountPage');
+const OperationsPage = lazyPage(() => import('./pages/OperationsPage'), 'OperationsPage');
+const AdminPage = lazyPage(() => import('./pages/AdminPage'), 'AdminPage');
+const AdvisorPage = lazyPage(() => import('./pages/AdvisorPage'), 'AdvisorPage');
+const PoliciesPage = lazyPage(() => import('./pages/PoliciesPage'), 'PoliciesPage');
+const SitemapPage = lazyPage(() => import('./pages/SitemapPage'), 'SitemapPage');
+const ComparePage = lazyPage(() => import('./pages/ComparePage'), 'ComparePage');
+
+const POLICY_PATHS =
+  /^\/(terms|bookingterms|booking-terms|terms-and-conditions|privacy|privacypolicy|privacy-policy|modern-slavery|modern-slavery-act|sustainable-tourism|sustainability|responsible-travel|responsibletravel|fairtravels|fair-travels|atlas-cares|cares|policies)\/?$/;
+
+/** Starts loading the code for a lazily loaded page, if the path needs one. */
+export function preloadRoute(path: string): Promise<unknown> {
+  const p = path.toLowerCase();
+  if (p.startsWith('/tours/') && p.endsWith('/book')) return BookTourPage.preload();
+  if (/^\/news\/?$/.test(p)) return NewsPage.preload();
+  if (/^\/(login|auth)\/?$/.test(p)) return TravelerLoginPage.preload();
+  if (/^\/account\/?$/.test(p)) return AccountPage.preload();
+  if (/^\/operations(\/login)?\/?$/.test(p)) return OperationsPage.preload();
+  if (/^\/admin(\/login)?\/?$/.test(p)) return AdminPage.preload();
+  if (/^\/(advisor|consultant)\/?$/.test(p)) return AdvisorPage.preload();
+  if (/^\/sitemap(\/|\.html)?$/.test(p)) return SitemapPage.preload();
+  if (/^\/compare\/?$/.test(p)) return ComparePage.preload();
+  if (POLICY_PATHS.test(p)) return PoliciesPage.preload();
+  return Promise.resolve();
+}
+
+const PageFallback: React.FC = () => (
+  <div className="flex min-h-[60vh] items-center justify-center" role="status" aria-label="Loading">
+    <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary/30 border-t-primary" />
+  </div>
+);
 
 // Route guards: render a real 404 instead of silently falling back to
 // another tour or the homepage (prevents duplicate-content soft 404s).
@@ -125,7 +156,7 @@ const AppLayout: React.FC<{
   if (isCockpitRoute) {
     return (
       <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-foreground">
-        {renderCurrentPage()}
+        <Suspense fallback={<PageFallback />}>{renderCurrentPage()}</Suspense>
       </div>
     );
   }
@@ -135,7 +166,9 @@ const AppLayout: React.FC<{
       {!isBookingFlow && <DealsBanner currentPath={currentPath} onNavigate={navigate} />}
       <Navbar currentPath={currentPath} onNavigate={navigate} />
       {!isBookingFlow && <StickyInquiryBar />}
-      <main className="flex-1">{renderCurrentPage()}</main>
+      <main className="flex-1">
+        <Suspense fallback={<PageFallback />}>{renderCurrentPage()}</Suspense>
+      </main>
       <Footer onNavigate={navigate} />
       <ScrollUpDown />
 
