@@ -34,6 +34,8 @@ import { AdvisorPage } from './pages/AdvisorPage';
 import { PoliciesPage, PolicyTab } from './pages/PoliciesPage';
 import { SitemapPage } from './pages/SitemapPage';
 import { ComparePage } from './pages/ComparePage';
+import { LandingPage } from './pages/LandingPage';
+import { findLandingPage } from './data/landingPages';
 import { RoomingSelection } from './data/toursData';
 import { POSTS_DATA } from './data/postsData';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -264,6 +266,12 @@ export default function App() {
       const countryId = currentPath.replace('/destinations/', '').replace(/\/+$/, '');
       if (!countryId || countryId.includes('/')) return <NotFoundPage onNavigate={navigate} />;
       return <DestinationRoute countryId={countryId} onNavigate={navigate} onSelectTour={handleSelectTour} />;
+    }
+
+    // Topic landing pages: /gobekli-tepe-tours, /turkey-train-tours, /seven-churches-tours
+    const landing = findLandingPage(currentPath);
+    if (landing) {
+      return <LandingPage key={landing.slug} page={landing} onNavigate={navigate} onSelectTour={handleSelectTour} />;
     }
 
     // Dynamic blog detail: /blog/:slug

@@ -19,6 +19,7 @@ import {
   absoluteUrl,
 } from '../src/seo/siteConfig.ts';
 import { pageUpdatedDay, tourUpdatedDay } from '../src/seo/pageDates.ts';
+import { LANDING_PAGES, landingTours } from '../src/data/landingPages.ts';
 
 /** The fields of a journal post these builders read. */
 export interface AgentPost {
@@ -167,6 +168,10 @@ export function buildSitemapXml({ tours, posts, buildDate = new Date() }: AgentF
     const matching = live.filter((t) => tourMatchesCountry(t, country.name, country.continent));
     entries.push({ loc: absoluteUrl(path), lastmod: pageUpdatedDay(path, matching.map(tourEdit)) ?? today });
   }
+  for (const page of LANDING_PAGES) {
+    const path = `/${page.slug}`;
+    entries.push({ loc: absoluteUrl(path), lastmod: pageUpdatedDay(path, landingTours(page, live).map(tourEdit)) ?? today });
+  }
   for (const tour of live) {
     entries.push({ loc: absoluteUrl(`/tours/${tour.slug}`), lastmod: tourUpdatedDay(tour) ?? today });
   }
@@ -233,6 +238,12 @@ export function buildLlmsTxt({ tours, posts }: AgentFileInput): string {
     }
     lines.push('');
   }
+  lines.push(
+    '## Tour guides',
+    '',
+    ...LANDING_PAGES.map((p) => `- [${plain(p.heading, 80)}](${absoluteUrl(`/${p.slug}`)}): ${plain(p.description, 160)}`),
+    ''
+  );
   if (multiDay.length) {
     lines.push('## Multi-day tours', '', ...multiDay.map(tourLine), '');
   }

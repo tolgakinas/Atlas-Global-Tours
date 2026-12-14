@@ -24,6 +24,7 @@ import {
 } from '../src/seo/routeMeta.ts';
 import { CONTACT_EMAIL, CONTACT_PHONE, POSTAL_ADDRESS, SITE_NAME, absoluteUrl } from '../src/seo/siteConfig.ts';
 import { SITE_SUMMARY } from './agentFiles.ts';
+import { findLandingPage, landingTours } from '../src/data/landingPages.ts';
 
 /** The journal-post fields used here (bundled Post and stored JournalPost both fit). */
 export interface MarkdownPost {
@@ -212,6 +213,23 @@ function destinationDoc(id: string, input: PageMarkdownInput): string | null {
   ]);
 }
 
+function landingDoc(slug: string, input: PageMarkdownInput): string | null {
+  const page = findLandingPage(slug);
+  if (!page) return null;
+  const listed = landingTours(page, publishedTours(input));
+  const body: string[] = [...page.intro.slice(1).flatMap((p) => [mdEscape(p), '']), `## ${page.toursHeading}`, ''];
+  body.push(...(listed.length ? listed.map(tourListItem) : ['No departures are listed right now.']), '');
+  for (const s of page.sections) {
+    body.push(`## ${s.heading}`, '');
+    for (const p of s.paragraphs || []) body.push(mdEscape(p), '');
+    if (s.items?.length) body.push(...s.items.map((i) => `- **${mdEscape(i.name)}**: ${mdEscape(i.text)}`), '');
+  }
+  body.push('## Frequently asked questions', '');
+  for (const f of page.faqs) body.push(`### ${mdEscape(f.question)}`, '', mdEscape(f.answer), '');
+  body.push('## Plan your trip', '', ...page.related.map((l) => `- ${mdLink(l.label, l.href)}`));
+  return finish(`/${page.slug}`, page.heading, page.intro[0], body);
+}
+
 function staticDoc(path: string): string | null {
   const route = STATIC_ROUTES[path];
   if (!route || route.noindex) return null;
@@ -243,5 +261,6 @@ export function buildPageMarkdown(rawPath: string, input: PageMarkdownInput): st
     return post ? postDoc(post) : null;
   }
   if (seg[0] === 'destinations' && seg.length === 2) return destinationDoc(seg[1], input);
+  if (seg.length === 1 && findLandingPage(seg[0])) return landingDoc(seg[0], input);
   return staticDoc(path);
 }
