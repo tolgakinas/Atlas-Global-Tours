@@ -25032,7 +25032,7 @@ const RAW_TOURS_DATA: Tour[] = [
       "International flights",
       "Laundry",
       "Visa and travel documentation fees",
-      "Tips and gratuities (suggested $10+ per person per day)",
+      "Tips and gratuities (suggested USD 10+ per person per day)",
       "Activities or meals not specified in the itinerary",
       "Optional hot air balloon safari",
       "Extra activities not listed",

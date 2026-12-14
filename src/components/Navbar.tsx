@@ -143,7 +143,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
               type="button"
               onClick={() => setCurrencyDropdownOpen(!currencyDropdownOpen)}
               className="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-lg border border-border bg-white hover:bg-paper transition-colors text-xs font-semibold text-foreground cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-              title={`Active Currency: ${currency} (${CURRENCIES[currency].symbol})`}
+              title={`Active Currency: ${currency} (${CURRENCIES[currency].name})`}
               aria-label="Toggle currency selector"
               aria-expanded={currencyDropdownOpen}
             >
@@ -217,9 +217,6 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                         <div className="flex items-center gap-2">
                           <span className="text-sm select-none">{info.flag}</span>
                           <span className="font-semibold">{info.code}</span>
-                          <span className={`text-[0.7rem] ${isSelected ? 'text-primary-foreground/80' : 'text-muted-foreground'}`}>
-                            {info.symbol}
-                          </span>
                         </div>
                         <div className="flex items-center gap-1.5">
                           <span className={`text-[0.7rem] ${isSelected ? 'text-primary-foreground/90' : 'text-muted-foreground'}`}>

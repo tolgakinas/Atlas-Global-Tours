@@ -28,9 +28,9 @@ Some tours use one tour manager throughout the itinerary and add local experts a
 
 ## How Much Should You Tip?
 
-There is no universal number, but many guided tours provide suggested daily ranges for the main guide and driver. As a broad planning benchmark, travelers often set aside the equivalent of about $5 to $15 per traveler, per day for a lead guide, and roughly $3 to $10 per traveler, per day for a driver. Those figures can be lower or higher depending on the destination, group size, trip price, level of service, and local norms.
+There is no universal number, but many guided tours provide suggested daily ranges for the main guide and driver. As a broad planning benchmark, travelers often set aside the equivalent of about USD 5 to USD 15 per traveler, per day for a lead guide, and roughly USD 3 to USD 10 per traveler, per day for a driver. Those figures can be lower or higher depending on the destination, group size, trip price, level of service, and local norms.
 
-For a local specialist guide or activity host, the equivalent of $2 to $10 per traveler can be appropriate when tipping is customary. Hotel porters may receive a small local-currency tip per bag, while restaurant service depends on whether a service charge has already been added to the bill.
+For a local specialist guide or activity host, the equivalent of USD 2 to USD 10 per traveler can be appropriate when tipping is customary. Hotel porters may receive a small local-currency tip per bag, while restaurant service depends on whether a service charge has already been added to the bill.
 
 These are planning ranges, not obligations. A private driver-guide on a highly personalized itinerary may warrant more than a driver who supports a [large coach group](/blog/boutique-tours-versus-coach-tours). Likewise, a guide who went well beyond expectations, handled a medical issue calmly, or made special care feel effortless may deserve a more generous thank-you.
 

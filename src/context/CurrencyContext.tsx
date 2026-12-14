@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { formatWithCode } from '../utils/currencyFormat';
 
 export type Currency = 'USD' | 'EUR' | 'GBP' | 'AUD' | 'CAD' | 'NZD';
 
@@ -253,8 +254,7 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     // Convert to selected currency
     const targetRate = rates[currency] || 1.0;
     const converted = Math.round(eurBase * targetRate);
-    const symbol = CURRENCIES[currency]?.symbol || '$';
-    return `${symbol}${converted.toLocaleString()}`;
+    return formatWithCode(converted, currency);
   };
 
   const formatAmount = (amount: number, originalCurrency: string = 'EUR') => {
@@ -263,8 +263,7 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     const eurBase = amount / baseRate;
     const targetRate = rates[currency] || 1.0;
     const converted = Math.round(eurBase * targetRate);
-    const symbol = CURRENCIES[currency]?.symbol || '$';
-    return `${symbol}${converted.toLocaleString()}`;
+    return formatWithCode(converted, currency);
   };
 
   return (

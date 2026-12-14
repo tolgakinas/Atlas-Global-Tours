@@ -199,7 +199,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-1.5 text-xs font-semibold text-primary">
                     <Sparkles className="size-3.5" />
-                    <span>$150 Welcome Expedition Credit</span>
+                    <span>USD 150 Welcome Expedition Credit</span>
                   </div>
                   <p className="text-[0.7rem] text-muted-foreground">
                     Valid toward any guaranteed multi-day departure booking.
@@ -274,7 +274,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
               isFooter ? 'text-sidebar-foreground/75' : 'text-muted-foreground'
             }`}
           >
-            Curated small group departures, field dispatches from licensed guides, and an instant $150 credit for your next expedition.
+            Curated small group departures, field dispatches from licensed guides, and an instant USD 150 credit for your next expedition.
           </p>
         </div>
       )}
@@ -333,7 +333,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
                 </>
               ) : (
                 <>
-                  <span>Subscribe &amp; Get $150</span>
+                  <span>Subscribe &amp; Get USD 150</span>
                   <ArrowRight className="size-4" />
                 </>
               )}

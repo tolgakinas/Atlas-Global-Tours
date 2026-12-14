@@ -63,14 +63,7 @@ export const DeparturePricingManager: React.FC<DeparturePricingManagerProps> = (
   onChangeDepartures,
 }) => {
   const currencyCode = (tour.currency || 'EUR').toUpperCase();
-  const currencySymbol =
-    currencyCode === 'USD'
-      ? '$'
-      : currencyCode === 'GBP'
-      ? '£'
-      : currencyCode === 'EUR'
-      ? '€'
-      : `${currencyCode} `;
+  const currencySymbol = `${currencyCode} `;
 
   const upcomingDepartures = useMemo(
     () =>

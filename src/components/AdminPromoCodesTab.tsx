@@ -265,7 +265,7 @@ export const AdminPromoCodesTab: React.FC<AdminPromoCodesTabProps> = ({ onBanner
           code: normalizedCode,
           description:
             descriptionInput.trim() ||
-            `${discountType === 'percentage' ? `${Math.round(numericVal)}%` : `${currencyInput === 'EUR' ? '€' : '$'}${numericVal}`} promotional discount`,
+            `${discountType === 'percentage' ? `${Math.round(numericVal)}%` : `${currencyInput === 'EUR' ? 'EUR' : 'USD'} ${numericVal}`} promotional discount`,
           discountType,
           discountValue: discountValuePayload,
           currency: currencyInput,

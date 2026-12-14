@@ -324,7 +324,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               onClick={() => setIsNewsletterModalOpen(true)}
               className="text-sand hover:text-white underline underline-offset-4 font-semibold transition-colors cursor-pointer"
             >
-              Claim $150 Welcome Credit
+              Claim USD 150 Welcome Credit
             </button>
           </div>
         </div>
@@ -747,7 +747,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               onClick={() => setIsNewsletterModalOpen(true)}
               className="mt-5 text-xs font-semibold text-sand hover:text-white underline underline-offset-4 transition-colors cursor-pointer"
             >
-              Join the Atlas Explorer Circle for a $150 Welcome Credit
+              Join the Atlas Explorer Circle for a USD 150 Welcome Credit
             </button>
           </div>
         </div>

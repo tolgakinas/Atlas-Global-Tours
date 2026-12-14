@@ -59,6 +59,5 @@ export function formatPromoBenefitLabel(promo: {
     return `${promo.discountValue}% OFF`;
   }
   const amount = (promo.discountValue / 100).toFixed(2).replace(/\.00$/, '');
-  const symbol = promo.currency.toUpperCase() === 'EUR' ? '€' : '$';
-  return `${symbol}${amount} OFF`;
+  return `${(promo.currency || 'USD').toUpperCase()} ${amount} OFF`;
 }

@@ -191,7 +191,7 @@ export const RoomingSelector: React.FC<RoomingSelectorProps> = ({
               </div>
               <div className="text-right shrink-0">
                 <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 block">
-                  $0 Surcharge
+                  No Surcharge
                 </span>
                 <span className="text-[0.65rem] text-muted-foreground">Standard price</span>
               </div>

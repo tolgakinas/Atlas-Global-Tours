@@ -739,7 +739,7 @@ export function buildNewsletterWelcomeEmail(params: {
     nature: 'Active & Nature',
   };
   const interestLabel = topicLabelMap[params.topic] || 'All Small-Group Journeys';
-  const subject = `Your $150 Atlas Global Tours Welcome Credit (${params.voucherCode})`;
+  const subject = `Your USD 150 Atlas Global Tours Welcome Credit (${params.voucherCode})`;
 
   const html = `
     <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;">
@@ -748,12 +748,12 @@ export function buildNewsletterWelcomeEmail(params: {
           Atlas Explorer Circle · Welcome Credit
         </div>
         <h1 style="margin:6px 0 0;font-size:22px;line-height:1.3;">
-          Welcome — Here Is Your $150 Expedition Credit
+          Welcome — Here Is Your USD 150 Expedition Credit
         </h1>
       </div>
       <div style="padding:24px 28px;color:#374151;font-size:14px;line-height:1.6;">
         <p style="margin:0 0 14px;">
-          Thank you for joining the Atlas Explorer Circle (${escapeHtml(interestLabel)}). Use the code below at checkout on any multi-day small-group tour for $150 off your reservation:
+          Thank you for joining the Atlas Explorer Circle (${escapeHtml(interestLabel)}). Use the code below at checkout on any multi-day small-group tour for USD 150 off your reservation:
         </p>
         <div style="margin:18px 0;padding:16px 20px;background:#f8faf9;border:1px dashed #1e6b52;border-radius:10px;text-align:center;">
           <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:#6b7280;font-weight:700;">Promo Code</div>
@@ -775,7 +775,7 @@ export function buildNewsletterWelcomeEmail(params: {
     'ATLAS GLOBAL TOURS — WELCOME TO THE ATLAS EXPLORER CIRCLE',
     '==========================================================',
     `Interest focus: ${interestLabel}`,
-    `Your $150 Expedition Credit Promo Code: ${params.voucherCode}`,
+    `Your USD 150 Expedition Credit Promo Code: ${params.voucherCode}`,
     `Browse departures: ${safeSiteUrl}/tours`,
   ].join('\n');
 
