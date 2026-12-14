@@ -101,7 +101,7 @@ const DEFAULT_SITE_CONTENT: SiteContent = {
   getYourGuideUrl: 'https://www.getyourguide.com/atlas-global-tours-s644611/',
   trustpilotUrl: 'https://www.trustpilot.com/review/atlasglobaltours.com',
   responsibleTravelUrl: 'https://www.responsibletravel.com/',
-  tripadvisorUrl: 'https://www.tripadvisor.com/',
+  tripadvisorUrl: 'https://www.tripadvisor.com/Attraction_Review-g293974-d33351920-Reviews-Atlas_Global_Tours-Istanbul.html',
   bookmundiUrl: 'https://www.bookmundi.com/o/atlas-global-tours',
   trustedSiteUrl: 'https://www.trustedsite.com/verify?host=atlasglobaltours.com',
   trustedSiteLogoUrl: '/logos/trustedsite-certified-secure.svg',
@@ -353,6 +353,9 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
     if (next.whatsappUrl === 'https://wa.me/905067088939') {
       next.whatsappUrl = DEFAULT_SITE_CONTENT.whatsappUrl;
+    }
+    if (!next.tripadvisorUrl || /^https?:\/\/(www\.)?tripadvisor\.com\/?$/i.test(next.tripadvisorUrl)) {
+      next.tripadvisorUrl = DEFAULT_SITE_CONTENT.tripadvisorUrl;
     }
     if (!next.bookmundiUrl || next.bookmundiUrl === 'https://bookmundi.com/') {
       next.bookmundiUrl = DEFAULT_SITE_CONTENT.bookmundiUrl;

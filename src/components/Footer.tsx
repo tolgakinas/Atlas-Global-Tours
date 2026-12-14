@@ -926,11 +926,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
             {/* 8. Tripadvisor */}
             <a
-              href={siteContent.tripadvisorUrl || "https://www.tripadvisor.com/"}
+              href={siteContent.tripadvisorUrl || "https://www.tripadvisor.com/Attraction_Review-g293974-d33351920-Reviews-Atlas_Global_Tours-Istanbul.html"}
               target="_blank"
               rel="noopener noreferrer"
               className="flex flex-col items-center justify-center p-3 rounded-xl border border-white/20 bg-white shadow-xs transition-all hover:border-[#34E0A1] hover:shadow-md hover:-translate-y-0.5 cursor-pointer group h-16 w-full text-center"
-              title="Tripadvisor - Atlas Global Tours Traveler Reviews"
+              title="Atlas Global Tours on Tripadvisor"
               aria-label="Tripadvisor"
             >
               <img
