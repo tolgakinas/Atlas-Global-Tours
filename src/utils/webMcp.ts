@@ -1,11 +1,12 @@
 /**
- * WebMCP integration (W3C / Chrome `navigator.modelContext` API).
+ * WebMCP integration (Chrome `document.modelContext` / W3C draft
+ * `navigator.modelContext` API).
  *
  * Registers read-only discovery and navigation tools on page load so in-browser
  * AI agents can search Atlas Global Tours itineraries, inspect departures, list
  * destinations, read company policies, and navigate the app directly.
  *
- * Safe in all browsers: no-ops cleanly when `navigator.modelContext` is absent.
+ * Safe in all browsers: no-ops cleanly when neither API is present.
  */
 import {
   DESTINATION_COUNTRIES,
@@ -47,6 +48,9 @@ export interface NavigatorModelContext {
 
 declare global {
   interface Navigator {
+    readonly modelContext?: NavigatorModelContext;
+  }
+  interface Document {
     readonly modelContext?: NavigatorModelContext;
   }
 }
@@ -91,7 +95,8 @@ let bridge: WebMcpAppBridge = {
   },
 };
 
-const registeredToolNames = new Set<string>();
+/** Tool names already registered, per model context (document and/or navigator). */
+const registeredToolNames = new WeakMap<NavigatorModelContext, Set<string>>();
 let loadListenerAttached = false;
 
 function sanitizeInternalPath(raw: string): string | null {
@@ -446,53 +451,82 @@ function buildWebMcpTools(): WebMcpToolDefinition[] {
 /** Update the live React state/router callbacks backing registered WebMCP tools. */
 export function updateWebMcpBridge(next: Partial<WebMcpAppBridge>): void {
   bridge = { ...bridge, ...next };
-  // Also re-check registration in case the host agent injected navigator.modelContext after initial module load
+  // Also re-check registration in case the host agent injected modelContext after initial module load
   registerWebMcpTools();
 }
 
 /**
- * Register Atlas Global Tours WebMCP tools with `navigator.modelContext`.
- * Idempotent: safe to call on initial page load and again after hydration.
+ * The WebMCP contexts present on this page. Chrome exposes the API as
+ * `document.modelContext`; the W3C draft and some agents/extensions use
+ * `navigator.modelContext`. When both point at the same object it is listed once.
  */
-export function registerWebMcpTools(): boolean {
-  if (typeof navigator === 'undefined') return false;
-  const mc = navigator.modelContext;
-  if (!mc) {
-    if (typeof window !== 'undefined' && !loadListenerAttached) {
-      loadListenerAttached = true;
-      window.addEventListener('load', () => {
-        registerWebMcpTools();
-      }, { once: true });
-    }
-    return false;
+function modelContexts(): NavigatorModelContext[] {
+  const candidates = [
+    typeof document !== 'undefined' ? document.modelContext : undefined,
+    typeof navigator !== 'undefined' ? navigator.modelContext : undefined,
+  ];
+  const found: NavigatorModelContext[] = [];
+  for (const mc of candidates) {
+    if (mc && !found.includes(mc)) found.push(mc);
+  }
+  return found;
+}
+
+/** Register the tools on one context; true if it now holds them. */
+function registerOn(mc: NavigatorModelContext, tools: WebMcpToolDefinition[]): boolean {
+  let names = registeredToolNames.get(mc);
+  if (!names) {
+    names = new Set<string>();
+    registeredToolNames.set(mc, names);
   }
 
-  const tools = buildWebMcpTools();
-
   if (typeof mc.registerTool === 'function') {
-    let anyRegistered = false;
     for (const tool of tools) {
-      if (registeredToolNames.has(tool.name)) continue;
+      if (names.has(tool.name)) continue;
       try {
         mc.registerTool(tool);
-        registeredToolNames.add(tool.name);
-        anyRegistered = true;
+        names.add(tool.name);
       } catch {
         // Ignore duplicate or unsupported tool registration errors from host shims
       }
     }
-    return anyRegistered || registeredToolNames.size > 0;
+    return names.size > 0;
   }
 
-  if (typeof mc.provideContext === 'function' && registeredToolNames.size === 0) {
+  if (typeof mc.provideContext === 'function' && names.size === 0) {
     try {
       mc.provideContext({ tools });
-      tools.forEach((t) => registeredToolNames.add(t.name));
+      tools.forEach((t) => names.add(t.name));
       return true;
     } catch {
       return false;
     }
   }
 
-  return false;
+  return names.size > 0;
+}
+
+/**
+ * Register Atlas Global Tours WebMCP tools with `document.modelContext` and/or
+ * `navigator.modelContext`, whichever exist.
+ * Idempotent: safe to call on initial page load and again after hydration.
+ */
+export function registerWebMcpTools(): boolean {
+  // Re-check once the page has loaded, for a context an agent injects late.
+  if (typeof window !== 'undefined' && !loadListenerAttached) {
+    loadListenerAttached = true;
+    window.addEventListener('load', () => {
+      registerWebMcpTools();
+    }, { once: true });
+  }
+
+  const contexts = modelContexts();
+  if (contexts.length === 0) return false;
+
+  const tools = buildWebMcpTools();
+  let anyRegistered = false;
+  for (const mc of contexts) {
+    if (registerOn(mc, tools)) anyRegistered = true;
+  }
+  return anyRegistered;
 }
