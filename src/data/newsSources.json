@@ -9,12 +9,23 @@
     "id": "afar",
     "name": "AFAR",
     "homepage": "https://www.afar.com/",
-    "feed": "https://www.afar.com/index.atom"
+    "feed": "https://www.afar.com/magazine",
+    "format": "promo-listing",
+    "timeZone": "America/New_York"
   },
   {
     "id": "suitcase",
     "name": "SUITCASE Magazine",
     "homepage": "https://suitcasemag.com/",
     "feed": "https://suitcasemag.com/feed/"
+  },
+  {
+    "id": "cntraveler",
+    "name": "Condé Nast Traveler",
+    "homepage": "https://www.cntraveler.com/",
+    "feed": "https://www.cntraveler.com/feed/rss",
+    "excludeCategories": [
+      "Shopping"
+    ]
   }
 ]

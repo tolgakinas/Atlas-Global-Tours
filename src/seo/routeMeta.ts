@@ -78,7 +78,7 @@ export const STATIC_ROUTES: Record<string, StaticRoute> = {
   '/news': {
     title: "Travel News: The Latest Reads | Atlas Global Tours",
     description:
-      "The latest travel stories from BBC Travel, AFAR and SUITCASE Magazine, checked daily and tagged by destination and theme, with a link to every original article.",
+      "The latest travel stories from BBC Travel, Condé Nast Traveler, AFAR and SUITCASE Magazine, checked daily and tagged by destination and theme, with a link to every original article.",
     sitemap: true,
   },
   '/about': {
@@ -877,6 +877,7 @@ export function resolveRouteMeta(pathname: string, ctx: ResolveContext): RouteMe
               headline: item.title.slice(0, 110),
               url: item.url,
               datePublished: item.publishedAt || undefined,
+              image: item.image || undefined,
               keywords: item.keywords.join(', ') || undefined,
               publisher: { '@type': 'Organization', name: newsSource(item.sourceId)?.name },
             },
