@@ -1,0 +1,22 @@
+[
+  { "id": "turkiye", "names": ["Türkiye", "Turkiye", "Turkey"], "demonyms": ["Turkish"], "places": ["Istanbul", "İstanbul", "Cappadocia", "Göreme", "Goreme", "Ephesus", "Pamukkale", "Kaş", "Kekova", "Lycian Way", "Göbekli Tepe", "Gobekli Tepe", "Göbeklitepe", "Mount Nemrut", "Gaziantep", "Şanlıurfa", "Sanliurfa", "Urfa", "Antalya", "Bodrum", "Izmir", "İzmir", "Ankara", "Trabzon", "Sümela", "Gallipoli", "Bosphorus", "Anatolia", "Anatolian", "Kuşadası", "Kusadasi", "Hagia Sophia", "Topkapı", "Topkapi", "Grand Bazaar", "Fethiye", "Dalyan", "Galata"] },
+  { "id": "hungary", "names": ["Hungary"], "demonyms": ["Hungarian"], "places": ["Budapest", "Lake Balaton", "Danube Bend"] },
+  { "id": "romania", "names": ["Romania"], "demonyms": ["Romanian"], "places": ["Transylvania", "Bucharest", "Brașov", "Brasov", "Sighișoara", "Sighisoara", "Bran Castle", "Carpathians", "Carpathian Mountains", "Maramureș", "Maramures", "Sibiu"] },
+  { "id": "bosnia", "names": ["Bosnia", "Herzegovina"], "demonyms": ["Bosnian"], "places": ["Sarajevo", "Mostar", "Neretva"] },
+  { "id": "montenegro", "names": ["Montenegro"], "demonyms": ["Montenegrin"], "places": ["Kotor", "Bay of Kotor", "Perast", "Budva"] },
+  { "id": "croatia", "names": ["Croatia"], "demonyms": ["Croatian"], "places": ["Dubrovnik", "Dalmatia", "Dalmatian Coast", "Zagreb", "Hvar", "Plitvice", "Pelješac"] },
+  { "id": "serbia", "names": ["Serbia"], "demonyms": ["Serbian"], "places": ["Belgrade", "Novi Sad"] },
+  { "id": "jordan", "names": ["Jordan"], "demonyms": ["Jordanian"], "places": ["Petra", "Wadi Rum", "Dead Sea", "Amman", "Jerash", "Aqaba"] },
+  { "id": "georgia", "names": ["country of Georgia", "Republic of Georgia"], "demonyms": [], "places": ["Tbilisi", "Kazbegi", "Kakheti", "Batumi", "Svaneti", "Mtskheta", "Gudauri"] },
+  { "id": "armenia", "names": ["Armenia"], "demonyms": ["Armenian"], "places": ["Yerevan", "Lake Sevan", "Mount Ararat", "Garni", "Geghard", "Khor Virap"] },
+  { "id": "azerbaijan", "names": ["Azerbaijan"], "demonyms": ["Azerbaijani"], "places": ["Baku", "Sheki", "Gobustan"] },
+  { "id": "oman", "names": ["Oman"], "demonyms": ["Omani"], "places": ["Muscat", "Nizwa", "Wahiba Sands", "Musandam", "Wadi Shab", "Salalah"] },
+  { "id": "uae", "names": ["UAE", "United Arab Emirates"], "demonyms": ["Emirati"], "places": ["Dubai", "Abu Dhabi", "Liwa"] },
+  { "id": "vietnam", "names": ["Vietnam", "Viet Nam"], "demonyms": ["Vietnamese"], "places": ["Hanoi", "Halong Bay", "Ha Long Bay", "Hoi An", "Ho Chi Minh City", "Saigon", "Mekong Delta", "Da Nang"] },
+  { "id": "sri-lanka", "names": ["Sri Lanka"], "demonyms": ["Sri Lankan"], "places": ["Colombo", "Kandy", "Sigiriya", "Yala", "Galle"] },
+  { "id": "japan", "names": ["Japan"], "demonyms": ["Japanese"], "places": ["Tokyo", "Kyoto", "Osaka", "Nara", "Hiroshima", "Mount Fuji", "Hokkaido", "Hakone", "Okinawa"] },
+  { "id": "egypt", "names": ["Egypt"], "demonyms": ["Egyptian"], "places": ["Cairo", "Giza", "Luxor", "Aswan", "Abu Simbel", "Valley of the Kings", "Nile", "Sinai"] },
+  { "id": "morocco", "names": ["Morocco"], "demonyms": ["Moroccan"], "places": ["Marrakech", "Marrakesh", "Fez", "Fes", "Chefchaouen", "Casablanca", "Essaouira", "Merzouga", "Atlas Mountains", "Aït Benhaddou"] },
+  { "id": "tunisia", "names": ["Tunisia"], "demonyms": ["Tunisian"], "places": ["Tunis", "Carthage", "Djerba", "Sidi Bou Said", "El Jem", "Kairouan"] },
+  { "id": "kenya", "names": ["Kenya"], "demonyms": ["Kenyan"], "places": ["Nairobi", "Masai Mara", "Maasai Mara", "Amboseli", "Lake Nakuru", "Mombasa"] }
+]

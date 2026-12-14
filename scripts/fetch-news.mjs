@@ -8,6 +8,12 @@
  *     # reads <id>.xml / <id>.html instead of fetching, and article-page meta
  *     # from pages.json ({ url: { image, imageAlt, description, sponsored } })
  *
+ * Only reads about the site's own destinations are kept: a read must name one
+ * of them (src/data/newsDestinations.json: country names, demonyms in the
+ * headline, cities and sights). Each kept read records which destinations
+ * and places it mentions; the page uses them to link to matching
+ * destination pages and tours.
+ *
  * Run daily by .github/workflows/news-refresh.yml, which commits the file only
  * when it changed. Plain Node (18+), no dependencies, so the workflow needs
  * no npm install.
@@ -37,10 +43,12 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCES_FILE = path.join(ROOT, 'src/data/newsSources.json');
+const DESTINATIONS_FILE = path.join(ROOT, 'src/data/newsDestinations.json');
 const NEWS_FILE = path.join(ROOT, 'src/data/news.json');
 
 const MAX_PER_SOURCE = 30;
-const MAX_AGE_DAYS = 120;
+// Reads about the site's destinations are scarce, so they stay up to a year.
+const MAX_AGE_DAYS = 365;
 const MAX_KEYWORDS = 6;
 const SUMMARY_MAX = 300;
 const USER_AGENT = 'AtlasGlobalToursNewsBot/1.0 (+https://atlasglobaltours.com/news)';
@@ -405,6 +413,53 @@ export function extractKeywords({ title, summary, categories = [] }) {
 }
 
 // ---------------------------------------------------------------------------
+// The site's destinations
+// ---------------------------------------------------------------------------
+
+const DESTINATIONS = JSON.parse(fs.readFileSync(DESTINATIONS_FILE, 'utf8'));
+
+/** Case-sensitive whole-word match: these are proper nouns ("Turkey", not "turkey"). */
+function namesIn(text, term) {
+  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(^|[^\\p{L}])${escaped}(?=$|[^\\p{L}])`, 'u').test(text);
+}
+
+/**
+ * Which of the site's destinations a read is about: country names, cities
+ * and sights anywhere in the headline, summary or categories; nationality
+ * words ("Japanese") only in the headline.
+ */
+const OUR_NAMES = new Set(DESTINATIONS.flatMap((d) => [...d.names, ...d.places]).map((n) => n.toLowerCase()));
+OUR_NAMES.add('türkiye').add('united arab emirates').add('bosnia & herzegovina').add('georgia');
+
+/** Does the text name a country or major place that is not one of ours ("Japanese restaurants in New York")? */
+function namesOtherPlace(text) {
+  const lower = text.toLowerCase();
+  for (const [alias, label] of COUNTRY_NAMES) {
+    if (alias.length > 3 && !OUR_NAMES.has(label.toLowerCase()) && containsPhrase(lower, alias)) return true;
+  }
+  return PLACES.some((p) => !OUR_NAMES.has(p.toLowerCase()) && containsPhrase(lower, p));
+}
+
+export function matchDestinations({ title = '', summary = '', categories = [] }) {
+  const text = `${title}\n${summary}\n${categories.join('\n')}`.replace(/[’']s\b/g, '');
+  const destinations = [];
+  const places = [];
+  let elsewhere;
+  for (const d of DESTINATIONS) {
+    const placeHits = d.places.filter((p) => namesIn(text, p));
+    const named = placeHits.length > 0 || d.names.some((n) => namesIn(text, n));
+    // A nationality word alone counts only when no other country or city is named.
+    const byDemonym = !named && d.demonyms.some((n) => namesIn(title, n)) && !(elsewhere ??= namesOtherPlace(text));
+    const hit = named || byDemonym;
+    if (!hit) continue;
+    destinations.push(d.id);
+    for (const p of placeHits) if (!places.some((x) => x.toLowerCase() === p.toLowerCase())) places.push(p);
+  }
+  return { destinations, places };
+}
+
+// ---------------------------------------------------------------------------
 // Merge
 // ---------------------------------------------------------------------------
 
@@ -437,12 +492,13 @@ export function toItems(source, entries) {
         summary: truncate(e.summary, SUMMARY_MAX),
         author: e.author || undefined,
         publishedAt: e.publishedAt,
+        ...matchDestinations(e),
         image: preferredImage(e.image) || undefined,
         imageAlt: (preferredImage(e.image) && e.imageAlt) || undefined,
         keywords: extractKeywords(e),
       };
     })
-    .filter((i) => i.url);
+    .filter((i) => i.url && i.destinations.length > 0);
 }
 
 const sameContent = (a, b) =>
@@ -452,6 +508,8 @@ const sameContent = (a, b) =>
   a.publishedAt === b.publishedAt &&
   a.image === b.image &&
   a.imageAlt === b.imageAlt &&
+  JSON.stringify(a.destinations) === JSON.stringify(b.destinations) &&
+  JSON.stringify(a.places) === JSON.stringify(b.places) &&
   JSON.stringify(a.keywords) === JSON.stringify(b.keywords);
 
 /**
@@ -459,7 +517,13 @@ const sameContent = (a, b) =>
  * blockedIds: stored reads found to be sponsored, which are removed.
  */
 export function mergeNews(stored, freshBySource, now, blockedIds = new Set()) {
-  const byId = new Map((stored.items || []).filter((i) => !blockedIds.has(i.id)).map((i) => [i.id, i]));
+  const byId = new Map(
+    (stored.items || [])
+      .filter((i) => !blockedIds.has(i.id))
+      .map((i) => ({ ...i, ...matchDestinations(i) }))
+      .filter((i) => i.destinations.length > 0)
+      .map((i) => [i.id, i])
+  );
   let added = 0;
   let updated = 0;
   for (const items of Object.values(freshBySource)) {
@@ -485,8 +549,8 @@ export function mergeNews(stored, freshBySource, now, blockedIds = new Set()) {
       perSource.set(i.sourceId, n);
       return n <= MAX_PER_SOURCE;
     })
-    .map(({ id, sourceId, title, url, summary, author, publishedAt, image, imageAlt, loadedAt, updatedAt, keywords }) =>
-      JSON.parse(JSON.stringify({ id, sourceId, title, url, summary, author, publishedAt, image, imageAlt, loadedAt, updatedAt, keywords }))
+    .map(({ id, sourceId, title, url, summary, author, publishedAt, image, imageAlt, loadedAt, updatedAt, keywords, destinations, places }) =>
+      JSON.parse(JSON.stringify({ id, sourceId, title, url, summary, author, publishedAt, image, imageAlt, loadedAt, updatedAt, keywords, destinations, places }))
     );
 
   const removed = (stored.items || []).filter((i) => !items.some((x) => x.id === i.id)).length;
@@ -591,8 +655,12 @@ async function main() {
       const entries = isListing(source) ? parsePromoListing(text, { baseUrl: source.feed, timeZone: source.timeZone }) : parseFeed(text);
       if (entries.length === 0) throw new Error('no entries found');
       // Only the newest MAX_PER_SOURCE: an older one would be added and trimmed again on every run.
+      // Only reads about our destinations (judged on what the feed gives, so no
+      // article page is fetched for an unrelated read), newest MAX_PER_SOURCE:
+      // an older one would be added and trimmed again on every run.
       const listed = entries
         .filter((e) => e.title && e.url && !isSponsored(e) && !isExcluded(source, e))
+        .filter((e) => matchDestinations(e).destinations.length > 0)
         .sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || ''))
         .slice(0, MAX_PER_SOURCE);
       for (const e of entries) if (isSponsored(e) || isExcluded(source, e)) blocked.add(idForUrl(e.url));
@@ -601,7 +669,7 @@ async function main() {
       fresh[source.id] = toItems(source, listed);
       const withImage = fresh[source.id].filter((i) => i.image).length;
       console.log(
-        `${source.name}: ${entries.length} entries, ${fresh[source.id].length} kept, ${withImage} with images` +
+        `${source.name}: ${entries.length} entries, ${fresh[source.id].length} about our destinations, ${withImage} with images` +
           (pages.checked || pages.failed ? ` (${pages.checked} article pages read, ${pages.failed} failed)` : '') +
           (pages.skipped ? `, ${pages.skipped} left for the next run` : '')
       );
