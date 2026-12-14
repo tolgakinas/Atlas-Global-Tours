@@ -10,6 +10,7 @@ import { findLandingPage, landingTours, type LandingPage } from '../data/landing
 import type { DestinationCountry, Tour } from '../data/toursData.ts';
 import type { Post } from '../data/postsData.ts';
 import { NEWS_SOURCES } from '../data/news.ts';
+import { getTourDeal, saleSummary, toursOnSale } from '../utils/tourDeals.ts';
 import { tourGalleryAlt } from '../utils/imageAlt.ts';
 import {
   CONTACT_EMAIL,
@@ -73,6 +74,12 @@ export const STATIC_ROUTES: Record<string, StaticRoute> = {
     title: "Travel Journal: Guides & Trip Ideas | Atlas Global Tours",
     description:
       "Seasonal guides, hiking notes, culinary stories, and expedition dispatches from Atlas Global Tours field leaders.",
+    sitemap: true,
+  },
+  '/deals': {
+    title: "Tour Deals: Türkiye Small-Group Tours on Sale | Atlas Global Tours",
+    description:
+      "Save 25% on small-group Türkiye tours: culinary and cultural journeys, Cappadocia and Lycian Way hikes, Kaş adventures and Türkiye by rail, led by licensed local guides.",
     sitemap: true,
   },
   '/news': {
@@ -438,6 +445,27 @@ function homePageSchemas(
   return nodes;
 }
 
+/** The original price of a tour on sale, marked up as a strikethrough price. */
+function strikethroughPrice(tour: Tour): Record<string, unknown> {
+  const deal = getTourDeal(tour);
+  if (!deal) return {};
+  return {
+    priceSpecification: [
+      {
+        '@type': 'UnitPriceSpecification',
+        price: (deal.priceCents / 100).toFixed(2),
+        priceCurrency: tour.currency || 'USD',
+      },
+      {
+        '@type': 'UnitPriceSpecification',
+        priceType: 'https://schema.org/StrikethroughPrice',
+        price: (deal.originalCents / 100).toFixed(2),
+        priceCurrency: tour.currency || 'USD',
+      },
+    ],
+  };
+}
+
 /** A compact TouristTrip for list contexts (the tour page carries the full one). */
 function tourListItem(tour: Tour): object {
   const url = absoluteUrl(`/tours/${tour.slug}`);
@@ -455,6 +483,7 @@ function tourListItem(tour: Tour): object {
       price: (tour.price_cents / 100).toFixed(2),
       priceCurrency: tour.currency || 'USD',
       url,
+      ...strikethroughPrice(tour),
     };
   }
   return item;
@@ -529,6 +558,7 @@ export function tourJsonLd(
       priceCurrency: tour.currency || 'USD',
       availability: tourAvailability(tour),
       url,
+      ...strikethroughPrice(tour),
     };
   }
   if (rating && rating.totalReviews > 0) {
@@ -857,6 +887,27 @@ export function resolveRouteMeta(pathname: string, ctx: ResolveContext): RouteMe
       breadcrumbs([
         { name: 'Home', path: '/' },
         { name: isDay ? 'Day Tours' : 'Multi-Day Tours', path },
+      ]),
+    ];
+  } else if (path === '/deals') {
+    const onSale = toursOnSale(ctx.tours).map((x) => x.tour);
+    const summary = saleSummary(ctx.tours);
+    staticJsonLd = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: summary ? summary.label : 'Tour deals',
+        url: absoluteUrl('/deals'),
+        numberOfItems: onSale.length,
+        itemListElement: onSale.slice(0, 30).map((tour, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          item: tourListItem(tour),
+        })),
+      },
+      breadcrumbs([
+        { name: 'Home', path: '/' },
+        { name: 'Deals', path: '/deals' },
       ]),
     ];
   } else if (path === '/news') {

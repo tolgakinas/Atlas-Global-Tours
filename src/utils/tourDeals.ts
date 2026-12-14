@@ -1,0 +1,65 @@
+/**
+ * Tour deals: a tour is on sale when its data carries an `original_price_cents`
+ * above the price it is sold at. The sale price is always the real price
+ * (`price_cents` and each departure's `price_cents`); the original price is
+ * only shown struck through next to it.
+ *
+ * Pure module: shared by the website, the prerendered HTML and the agent files.
+ */
+import type { Tour } from '../data/toursData';
+
+export interface TourDeal {
+  /** The price before the discount, in cents. */
+  originalCents: number;
+  /** The price the tour is sold at, in cents. */
+  priceCents: number;
+  /** Whole-number percentage off, e.g. 25. */
+  percentOff: number;
+  savingsCents: number;
+}
+
+/**
+ * The deal for a tour, or null when it is not discounted. Pass a departure's
+ * price to get the original price for that departure (seasonal prices are
+ * discounted by the same percentage as the tour's base price).
+ */
+export function getTourDeal(tour: Tour, priceCents: number = tour.price_cents): TourDeal | null {
+  const original = Number(tour.original_price_cents);
+  const base = Number(tour.price_cents);
+  if (!Number.isFinite(original) || !(base > 0) || original <= base || !(priceCents > 0)) return null;
+  const ratio = base / original;
+  const originalCents = priceCents === base ? original : Math.round(priceCents / ratio / 100) * 100;
+  const percentOff = Math.round((1 - priceCents / originalCents) * 100);
+  if (percentOff < 1) return null;
+  return { originalCents, priceCents, percentOff, savingsCents: originalCents - priceCents };
+}
+
+/** Published tours on sale, biggest saving first. */
+export function toursOnSale(tours: Tour[]): Array<{ tour: Tour; deal: TourDeal }> {
+  return tours
+    .filter((t) => t.is_published !== false)
+    .map((tour) => ({ tour, deal: getTourDeal(tour) }))
+    .filter((x): x is { tour: Tour; deal: TourDeal } => x.deal !== null)
+    .sort(
+      (a, b) =>
+        b.deal.percentOff - a.deal.percentOff ||
+        b.deal.savingsCents - a.deal.savingsCents ||
+        a.tour.title.localeCompare(b.tour.title)
+    );
+}
+
+/** The headline for the current sale, built from the tours on sale. */
+export function saleSummary(tours: Tour[]): { count: number; maxPercent: number; label: string } | null {
+  const list = toursOnSale(tours);
+  if (list.length === 0) return null;
+  const maxPercent = Math.max(...list.map((x) => x.deal.percentOff));
+  const minPercent = Math.min(...list.map((x) => x.deal.percentOff));
+  const countries = new Set(list.flatMap((x) => x.tour.countries || []));
+  const where = countries.size === 1 ? `${[...countries][0]} ` : '';
+  const off = minPercent === maxPercent ? `${maxPercent}% off` : `Up to ${maxPercent}% off`;
+  return {
+    count: list.length,
+    maxPercent,
+    label: `${off} ${list.length} ${where}small-group tours`,
+  };
+}

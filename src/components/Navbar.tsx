@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Menu, X, User, ChevronDown, LogOut, Check, SlidersHorizontal } from 'lucide-react';
+import { Menu, X, User, ChevronDown, LogOut, Check, SlidersHorizontal, BadgePercent } from 'lucide-react';
 import { useCurrency, Currency, CURRENCIES } from '../context/CurrencyContext';
 import { useAuth } from '../context/AuthContext';
 import { useComparison } from '../context/ComparisonContext';
@@ -45,6 +45,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
   const navLinks = [
     { label: 'Multi-day Tours', path: '/tours' },
     { label: 'Day Tours', path: '/day-tours' },
+    { label: 'Deals', path: '/deals' },
     { label: 'Journal', path: '/blog' },
     { label: 'About Us', path: '/about' },
     { label: 'Contact', path: '/contact' },
@@ -94,10 +95,19 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                 className={`relative py-2 text-sm font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-primary ${
                   isActive
                     ? 'text-primary'
-                    : 'text-foreground/85 hover:text-primary'
+                    : link.path === '/deals'
+                      ? 'text-cta hover:text-cta/80'
+                      : 'text-foreground/85 hover:text-primary'
                 }`}
               >
-                {link.label}
+                {link.path === '/deals' ? (
+                  <span className="inline-flex items-center gap-1">
+                    <BadgePercent className="size-4" aria-hidden="true" />
+                    {link.label}
+                  </span>
+                ) : (
+                  link.label
+                )}
                 {isActive && (
                   <span
                     className="absolute inset-x-0 -bottom-[1.15rem] h-[2.5px] bg-primary rounded-full"
@@ -304,7 +314,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                   href={link.path}
                   onClick={(e) => { e.preventDefault(); handleLinkClick(link.path); }}
                   className={`border-b border-border/70 py-3.5 text-left text-sm font-semibold cursor-pointer ${
-                    isActive ? 'text-primary' : 'text-foreground'
+                    isActive ? 'text-primary' : link.path === '/deals' ? 'text-cta' : 'text-foreground'
                   }`}
                 >
                   {link.label}
