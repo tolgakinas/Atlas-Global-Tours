@@ -13,6 +13,7 @@ import {
   buildSitemapXml,
 } from './server/agentFiles.ts';
 import {buildMcpServerCard, buildStaticMcpBundle} from './server/mcpServer.ts';
+import {AGENT_SKILLS_BASE_PATH, buildAgentSkillsIndex, loadAgentSkills} from './server/agentSkills.ts';
 import {buildPageMarkdown, markdownFileName} from './server/pageMarkdown.ts';
 import {buildRedirectRules, renderStaticPage, routeFileName, staticRoutePaths} from './server/staticSite.ts';
 import {staticSiteInput} from './server/siteInput.ts';
@@ -97,6 +98,16 @@ function agentFilesPlugin(): Plugin {
       write('.well-known/mcp/server-card.json', `${JSON.stringify(buildMcpServerCard(), null, 2)}\n`);
       // RFC 9727 API catalog, advertised from the homepage Link header.
       write('.well-known/api-catalog', `${JSON.stringify(buildApiCatalog(), null, 2)}\n`);
+
+      // Agent Skills discovery (RFC v0.2.0): each SKILL.md plus an index with its SHA-256.
+      const skills = loadAgentSkills();
+      for (const skill of skills) write(skill.path.slice(1), skill.content.toString('utf8'));
+      write(`${AGENT_SKILLS_BASE_PATH.slice(1)}/index.json`, `${JSON.stringify(buildAgentSkillsIndex(skills), null, 2)}\n`);
+      // Any agent may fetch these cross-origin.
+      write(
+        `${AGENT_SKILLS_BASE_PATH.slice(1)}/.htaccess`,
+        '<IfModule mod_headers.c>\n  Header set Access-Control-Allow-Origin "*"\n</IfModule>\n'
+      );
       write('mcp-data.json', JSON.stringify(buildStaticMcpBundle(TOURS_DATA)));
       fs.copyFileSync(path.resolve(__dirname, 'server/static/mcp.php'), path.join(outDir, 'mcp.php'));
     },
