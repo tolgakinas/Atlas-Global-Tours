@@ -6,6 +6,7 @@
 import { DESTINATION_COUNTRIES, tourMatchesCountry } from '../data/toursData.ts';
 import type { DestinationCountry, Tour } from '../data/toursData.ts';
 import type { Post } from '../data/postsData.ts';
+import { tourGalleryAlt } from '../utils/imageAlt.ts';
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
@@ -477,7 +478,14 @@ export function tourJsonLd(
     name: tour.title,
     description: tourDescription(tour),
     url,
-    image: [tourImage(tour), ...(tour.gallery || []).slice(0, 3)].filter((v, i, a) => v && a.indexOf(v) === i),
+    image: [tourImage(tour), ...(tour.gallery || []).slice(0, 3)]
+      .filter((v, i, a) => v && a.indexOf(v) === i)
+      .map((src, i) => ({
+        '@type': 'ImageObject',
+        url: src,
+        contentUrl: src,
+        caption: i === 0 ? tour.title : tourGalleryAlt(tour, src, (tour.gallery || []).indexOf(src)),
+      })),
     touristType: tour.tour_type === 'day' ? 'Day Tour' : 'Small Group Travel',
     provider: { '@id': `${SITE_ORIGIN}/#organization`, '@type': 'TravelAgency', name: SITE_NAME, url: `${SITE_ORIGIN}/` },
   };
