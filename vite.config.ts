@@ -4,7 +4,6 @@ import path from 'path';
 import fs from 'fs';
 import {defineConfig, Plugin} from 'vite';
 import {TOURS_DATA} from './src/data/toursData.ts';
-import {POSTS_DATA} from './src/data/postsData.ts';
 import {
   buildHomeMarkdown,
   buildHtaccess,
@@ -15,7 +14,8 @@ import {
 import {buildMcpServerCard, buildStaticMcpBundle} from './server/mcpServer.ts';
 import {buildPageMarkdown, markdownFileName} from './server/pageMarkdown.ts';
 import {buildRedirectRules, renderStaticPage, routeFileName, staticRoutePaths} from './server/staticSite.ts';
-import {getBundledArticles} from './server/journalBundle.ts';
+import {staticSiteInput} from './server/siteInput.ts';
+import {stalePagePaths} from './server/pageFingerprint.ts';
 import {toJournalSummary, type JournalPost} from './src/utils/journalPosts.ts';
 
 /**
@@ -31,17 +31,8 @@ function agentFilesPlugin(): Plugin {
       outDir = path.resolve(config.root, config.build.outDir);
     },
     closeBundle() {
-      const seenSlugs = new Set<string>();
-      const posts = [
-        ...POSTS_DATA.filter((p) => p.status === 'published' || p.status === 'publish'),
-        ...getBundledArticles().map((a) => a.post),
-      ].filter((p) => {
-        const key = p.slug.toLowerCase();
-        if (seenSlugs.has(key)) return false;
-        seenSlugs.add(key);
-        return true;
-      });
-      const input = {tours: TOURS_DATA, posts};
+      const input = staticSiteInput();
+      const {posts} = input;
       const write = (name: string, content: string) => {
         const file = path.join(outDir, name);
         fs.mkdirSync(path.dirname(file), {recursive: true});
@@ -91,6 +82,12 @@ function agentFilesPlugin(): Plugin {
 
       write('robots.txt', buildRobotsTxt());
       write('sitemap.xml', buildSitemapXml(input));
+      const stale = stalePagePaths(input);
+      if (stale.length) {
+        console.warn(
+          `[seo] ${stale.length} page(s) changed since their date in src/data/pageDates.json; run "npm run seo:dates" and commit: ${stale.slice(0, 10).join(', ')}${stale.length > 10 ? ', ...' : ''}`
+        );
+      }
       write('llms.txt', buildLlmsTxt(input));
       write('index.md', buildHomeMarkdown(input));
       write('.htaccess', buildHtaccess(buildRedirectRules(input)));

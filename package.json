@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
+    "seo:dates": "tsx scripts/update-page-dates.ts",
     "images:self-host": "node scripts/self-host-wp-images.mjs",
     "images:compress": "node scripts/compress-public-images.mjs"
   },

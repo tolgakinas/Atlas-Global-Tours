@@ -18,6 +18,7 @@ import {
   SITE_NAME,
   absoluteUrl,
 } from '../src/seo/siteConfig.ts';
+import { pageUpdatedDay, tourUpdatedDay } from '../src/seo/pageDates.ts';
 
 /** The fields of a journal post these builders read. */
 export interface AgentPost {
@@ -148,36 +149,26 @@ export function buildRobotsTxt(): string {
 export function buildSitemapXml({ tours, posts, buildDate = new Date() }: AgentFileInput): string {
   const today = buildDate.toISOString().slice(0, 10);
   const live = publishedTours(tours);
-  const tourDate = (t: Tour) => t.updated_at || t.created_at;
-  const allToursDate = latest(live.map(tourDate), today);
-  const dayToursDate = latest(live.filter((t) => t.tour_type === 'day').map(tourDate), today);
-  const multiDayDate = latest(live.filter((t) => t.tour_type !== 'day').map(tourDate), today);
+  // Tours, destinations and site pages: the date their content last changed
+  // (src/data/pageDates.json), or a newer admin edit of the tours they show.
+  const tourEdit = (t: Tour) => t.updated_at;
   const postDate = (p: AgentPost) => p.updated_at || p.published_at;
-  const blogDate = latest(posts.map(postDate), today);
-
-  const staticDate: Record<string, string> = {
-    '/': latest([allToursDate, blogDate], today),
-    '/tours': multiDayDate,
-    '/day-tours': dayToursDate,
-    '/blog': blogDate,
-    '/sitemap': latest([allToursDate, blogDate], today),
-  };
 
   const entries: Array<{ loc: string; lastmod: string }> = [];
   for (const [path, route] of Object.entries(STATIC_ROUTES)) {
     if (route.sitemap && !route.noindex) {
-      entries.push({ loc: absoluteUrl(path), lastmod: staticDate[path] || today });
+      const newer =
+        path === '/blog' ? posts.map(postDate) : path === '/' || path === '/sitemap' ? [...live.map(tourEdit), ...posts.map(postDate)] : [];
+      entries.push({ loc: absoluteUrl(path), lastmod: pageUpdatedDay(path, newer) ?? today });
     }
   }
   for (const country of destinationCountriesWithTours(live)) {
+    const path = `/destinations/${country.id}`;
     const matching = live.filter((t) => tourMatchesCountry(t, country.name, country.continent));
-    entries.push({
-      loc: absoluteUrl(`/destinations/${country.id}`),
-      lastmod: latest(matching.map(tourDate), today),
-    });
+    entries.push({ loc: absoluteUrl(path), lastmod: pageUpdatedDay(path, matching.map(tourEdit)) ?? today });
   }
   for (const tour of live) {
-    entries.push({ loc: absoluteUrl(`/tours/${tour.slug}`), lastmod: latest([tourDate(tour)], today) });
+    entries.push({ loc: absoluteUrl(`/tours/${tour.slug}`), lastmod: tourUpdatedDay(tour) ?? today });
   }
   for (const post of posts) {
     entries.push({ loc: absoluteUrl(`/blog/${post.slug}`), lastmod: latest([postDate(post)], today) });

@@ -19,11 +19,24 @@ import {
   Globe,
   Tag,
   Building,
+  RefreshCw,
 } from 'lucide-react';
 import { useTours } from '../context/ToursContext';
 import { POSTS_DATA } from '../data/postsData';
 import { estimateReadingTimeMinutes, type JournalPostSummary } from '../utils/journalPosts';
 import { fetchJournalPosts } from '../utils/journalData';
+import { formatDay, newestDay, pageUpdatedDay, tourUpdatedDay } from '../seo/pageDates';
+
+/** "Updated Dec 14, 2026" with an icon, for the cards below. */
+const UpdatedLabel: React.FC<{ day: string | null }> = ({ day }) =>
+  day ? (
+    <span className="inline-flex items-center gap-1 text-neutral-500 text-[0.6875rem]">
+      <RefreshCw className="size-3" aria-hidden="true" />
+      Updated <time dateTime={day}>{formatDay(day, true)}</time>
+    </span>
+  ) : (
+    <span />
+  );
 
 interface SitemapPageProps {
   onNavigate: (path: string) => void;
@@ -287,6 +300,19 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
     filteredDayTours.length +
     filteredPosts.length;
 
+
+  // Newest content change across every listed page, tour and article.
+  const lastUpdated = useMemo(
+    () =>
+      newestDay([
+        ...corePages.map((p) => pageUpdatedDay(p.path)),
+        ...policyPages.map((p) => pageUpdatedDay(p.path)),
+        ...tours.map((t) => tourUpdatedDay(t)),
+        ...journalPosts.map((p) => p.updated_at || p.published_at),
+      ]),
+    [corePages, policyPages, tours, journalPosts]
+  );
+
   return (
     <div className="min-h-screen bg-stone-50/60 pb-20 pt-6 sm:pt-8 text-neutral-900">
       <div className="container-page space-y-8">
@@ -335,6 +361,15 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
                 {policyPages.length} Ethics & Care Charters
               </span>
               <span>•</span>
+              {lastUpdated && (
+                <>
+                  <span className="flex items-center gap-1.5 font-medium text-neutral-700">
+                    <RefreshCw className="size-4 text-primary" aria-hidden="true" />
+                    Last updated <time dateTime={lastUpdated}>{formatDay(lastUpdated)}</time>
+                  </span>
+                  <span>•</span>
+                </>
+              )}
               <a
                 href="/sitemap.xml"
                 target="_blank"
@@ -440,9 +475,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
                   </div>
                   <div className="mt-3 pt-2 border-t border-neutral-100 flex items-center justify-between text-[0.6875rem] text-neutral-400">
                     <code className="text-primary/80 font-mono">{page.path}</code>
-                    <span className="bg-neutral-100 text-neutral-600 px-1.5 py-0.5 rounded">
-                      Pri: {page.priority}
-                    </span>
+                    <UpdatedLabel day={pageUpdatedDay(page.path)} />
                   </div>
                 </button>
               ))}
@@ -504,9 +537,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
                   </div>
 
                   <div className="mt-3 pt-2.5 border-t border-neutral-100 flex items-center justify-between text-xs">
-                    <span className="text-neutral-500 text-[0.6875rem]">
-                      Max {tour.max_pax || 10} travellers
-                    </span>
+                    <UpdatedLabel day={tourUpdatedDay(tour)} />
                     <span className="text-primary font-semibold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                       View itinerary <ArrowRight className="size-3" />
                     </span>
@@ -568,9 +599,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
                   </div>
 
                   <div className="mt-3 pt-2.5 border-t border-neutral-100 flex items-center justify-between text-xs">
-                    <span className="text-neutral-500 text-[0.6875rem]">
-                      Skip-the-line guide
-                    </span>
+                    <UpdatedLabel day={tourUpdatedDay(tour)} />
                     <span className="text-primary font-semibold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                       View details <ArrowRight className="size-3" />
                     </span>
@@ -628,7 +657,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
 
                   <div className="mt-3 pt-2 border-t border-neutral-100 flex items-center justify-between text-[0.6875rem] text-neutral-400">
                     <code className="text-emerald-700 font-mono">{policy.path}</code>
-                    <span className="text-neutral-500">Official Charter</span>
+                    <UpdatedLabel day={pageUpdatedDay(policy.path)} />
                   </div>
                 </button>
               ))}
@@ -689,9 +718,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
                   </div>
 
                   <div className="mt-3 pt-2 border-t border-neutral-100 flex items-center justify-between text-xs">
-                    <span className="text-neutral-400 text-[0.6875rem]">
-                      Published guide
-                    </span>
+                    <UpdatedLabel day={newestDay([post.updated_at, post.published_at])} />
                     <span className="text-purple-700 font-semibold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                       Read article <ArrowRight className="size-3" />
                     </span>

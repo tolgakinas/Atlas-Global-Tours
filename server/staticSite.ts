@@ -17,6 +17,7 @@ import type { Tour } from '../src/data/toursData.ts';
 import { filterUpcomingDepartures, tourMatchesCountry } from '../src/data/toursData.ts';
 import { tourGalleryAlt } from '../src/utils/imageAlt.ts';
 import { destinationFaqs, destinationGuide } from '../src/data/destinationGuides.ts';
+import { formatDay, pageUpdatedDay, tourUpdatedDay } from '../src/seo/pageDates.ts';
 import type { DestinationCountry } from '../src/data/toursData.ts';
 import type { Post } from '../src/data/postsData.ts';
 import { sanitizeJournalHtml } from '../src/utils/journalPosts.ts';
@@ -316,11 +317,13 @@ function tourDetailBody(tour: Tour, tours: Tour[]): string {
     '</nav>';
   const summary = plain(tour.summary, 1000);
   const related = relatedTours(tour, tours);
+  const updated = tourUpdatedDay(tour);
   return (
     crumbs +
     (summary ? `<p><strong>${esc(summary)}</strong></p>` : '') +
     heroImage(tour) +
     tourKeyFacts(tour) +
+    (updated ? `<p>Last updated: <time datetime="${updated}">${esc(formatDay(updated))}</time></p>` : '') +
     `<p><a href="/tours/${esc(tour.slug)}/book">Check dates and book</a></p>` +
     (tour.description ? `<section><h2>Tour overview</h2>${paragraphs(tour.description)}</section>` : '') +
     itinerarySection(tour) +
@@ -357,6 +360,50 @@ function destinationGuideBody(country: DestinationCountry): string {
     `<h3>${name} travel FAQ</h3><dl>${destinationFaqs(country.name, guide)
       .map((f) => `<dt><strong>${esc(f.question)}</strong></dt><dd>${esc(f.answer)}</dd>`)
       .join('')}</dl></section>`
+  );
+}
+
+function datedLink(href: string, text: string, day: string | null): string {
+  const date = day ? ` <small>(updated <time datetime="${day}">${esc(formatDay(day, true))}</time>)</small>` : '';
+  return `<li><a href="${esc(href)}">${esc(text)}</a>${date}</li>`;
+}
+
+/** The HTML sitemap: every page with the date its content last changed. */
+function sitemapBody(input: StaticSiteInput): string {
+  const tours = published(input);
+  const pageLinks = [...MAIN_NAV, ...LEGAL_NAV].filter(
+    ([href], i, all) => href !== '/sitemap' && all.findIndex(([h]) => h === href) === i
+  );
+  const postDay = (p: Post) => p.updated_at || p.published_at;
+  const posts = newestFirst(input.posts);
+  const all = [
+    ...pageLinks.map(([href]) => pageUpdatedDay(href)),
+    ...tours.map((t) => tourUpdatedDay(t)),
+    ...posts.map((p) => postDay(p)),
+  ];
+  const newest = all.filter((d): d is string => !!d).map((d) => d.slice(0, 10)).sort().pop();
+  const section = (heading: string, items: string[]) => (items.length ? `<h2>${esc(heading)}</h2><ul>${items.join('')}</ul>` : '');
+  return (
+    (newest ? `<p>Last updated: <time datetime="${newest}">${esc(formatDay(newest))}</time></p>` : '') +
+    section('Pages', pageLinks.map(([href, text]) => datedLink(href, text, pageUpdatedDay(href)))) +
+    section(
+      'Multi-day tours',
+      tours.filter((t) => t.tour_type !== 'day').map((t) => datedLink(`/tours/${t.slug}`, t.title, tourUpdatedDay(t)))
+    ) +
+    section(
+      'Day tours',
+      tours.filter((t) => t.tour_type === 'day').map((t) => datedLink(`/tours/${t.slug}`, t.title, tourUpdatedDay(t)))
+    ) +
+    section(
+      'Destinations',
+      destinationCountriesWithTours(tours).map((c) =>
+        datedLink(`/destinations/${c.id}`, `${c.name} tours & travel guide`, pageUpdatedDay(`/destinations/${c.id}`))
+      )
+    ) +
+    section(
+      'Travel journal',
+      posts.map((p) => datedLink(`/blog/${p.slug}`, p.title, (postDay(p) || '').slice(0, 10) || null))
+    )
   );
 }
 
@@ -401,6 +448,7 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
   }
   if (path === '/tours') return { heading: titleHeading, content: intro + tourList(tours.filter((t) => t.tour_type !== 'day')) };
   if (path === '/day-tours') return { heading: titleHeading, content: intro + tourList(tours.filter((t) => t.tour_type === 'day')) };
+  if (path === '/sitemap') return { heading: titleHeading, content: intro + sitemapBody(input) };
   if (path === '/blog') {
     const items = newestFirst(input.posts).map((p) => `<li><a href="/blog/${esc(p.slug)}">${esc(p.title)}</a></li>`).join('');
     return { heading: titleHeading, content: intro + (items ? `<ul>${items}</ul>` : '') };
@@ -434,6 +482,16 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
     }
   }
   return { heading: titleHeading, content: intro };
+}
+
+/**
+ * The no-JS heading and content for a route, without the shared header and
+ * footer. Used to fingerprint a page's content (server/pageFingerprint.ts).
+ */
+export function routeContentHtml(path: string, input: StaticSiteInput): string {
+  const meta = resolveRouteMeta(path, { tours: input.tours, posts: input.posts }) ?? notFoundMeta();
+  const { heading, content } = routeBody(path, meta, input);
+  return `<h1>${esc(heading)}</h1>${content}`;
 }
 
 function shellBody(heading: string, content: string): string {

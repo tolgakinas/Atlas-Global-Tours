@@ -1,11 +1,12 @@
 import React from 'react';
-import { ArrowRight, Star, SlidersHorizontal, Check } from 'lucide-react';
+import { ArrowRight, Star, SlidersHorizontal, Check, RefreshCw } from 'lucide-react';
 import { Tour } from '../data/toursData';
 import { useCurrency } from '../context/CurrencyContext';
 import { useReviews } from '../context/ReviewsContext';
 import { useComparison } from '../context/ComparisonContext';
 import { getTourFallbackImage } from '../utils/tourImageFallback';
 import { getTourPriceRange } from '../utils/departurePricing';
+import { formatDay, tourUpdatedDay } from '../seo/pageDates';
 
 interface TourCardProps {
   tour: Tour;
@@ -18,6 +19,7 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onSelect }) => {
   const { isTourInComparison, toggleTourComparison } = useComparison();
 
   const isCompared = isTourInComparison(tour.slug);
+  const updatedDay = tourUpdatedDay(tour);
   const ratingStats = getTourRatingStats(tour.slug, tour.title);
   const priceRange = getTourPriceRange(tour);
 
@@ -135,6 +137,15 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onSelect }) => {
             </>
           )}
         </div>
+
+        {updatedDay && (
+          <p className="mt-2 inline-flex items-center gap-1 text-[0.6875rem] text-muted-foreground">
+            <RefreshCw className="size-3 shrink-0" aria-hidden="true" />
+            <span>
+              Updated <time dateTime={updatedDay}>{formatDay(updatedDay, true)}</time>
+            </span>
+          </p>
+        )}
 
         {/* Bottom Pricing & View Itinerary Action */}
         <div className="mt-auto pt-4 flex items-end justify-between gap-3 border-t border-border">
