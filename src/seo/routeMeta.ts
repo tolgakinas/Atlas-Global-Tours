@@ -29,6 +29,12 @@ export interface RouteMeta {
   canonical?: string;
   image: string;
   imageAlt: string;
+  /**
+   * Page-specific link-preview image (og:image / twitter:image). Set on tour
+   * and blog post pages that have their own photo; every other page shares
+   * the logo card (SHARE_IMAGE_PATH).
+   */
+  shareImage?: { url: string; alt: string };
   ogType: 'website' | 'article';
   noindex: boolean;
   jsonLd: object[];
@@ -544,6 +550,13 @@ export function tourSeoTitle(tour: Pick<Tour, 'slug' | 'title'>): string {
   return withSiteName(TOUR_SEO_TITLES[tour.slug] || tour.title);
 }
 
+/** A page's own photo as its link-preview image, or undefined to keep the logo card. */
+function pageShareImage(src: string | null | undefined, alt: string): RouteMeta['shareImage'] {
+  const url = (src || '').trim();
+  if (!url || url === DEFAULT_OG_IMAGE) return undefined;
+  return { url: absoluteUrl(url), alt };
+}
+
 export function buildTourMeta(tour: Tour, rating?: { averageRating: number; totalReviews: number }): RouteMeta {
   const isDay = tour.tour_type === 'day' || tour.days <= 1;
   return {
@@ -553,6 +566,7 @@ export function buildTourMeta(tour: Tour, rating?: { averageRating: number; tota
     canonical: absoluteUrl(`/tours/${tour.slug}`),
     image: tourImage(tour),
     imageAlt: tour.title,
+    shareImage: pageShareImage(tour.hero_image || tour.gallery?.[0], tour.title),
     ogType: 'website',
     noindex: false,
     jsonLd: [
@@ -579,6 +593,7 @@ export function buildBlogPostMeta(
     canonical: url,
     image,
     imageAlt: cleanText(post.title),
+    shareImage: pageShareImage(post.cover_image, cleanText(post.title)),
     ogType: 'article',
     noindex: false,
     jsonLd: [

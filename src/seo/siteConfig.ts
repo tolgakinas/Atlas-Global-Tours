@@ -17,9 +17,9 @@ export const TWITTER_HANDLE = '@atlasglobaltours';
 export const DEFAULT_OG_IMAGE =
   'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1200&q=80';
 /**
- * Link-preview image for every page (og:image / twitter:image): the Atlas logo
- * on a white 1200x630 card, so shared links show the brand rather than a photo.
- * Page photos still go into each page's structured data.
+ * Default link-preview image (og:image / twitter:image): the Atlas logo on a
+ * white 1200x630 card. Tour and blog post pages use their own photo instead
+ * (RouteMeta.shareImage); every other page shows this brand card.
  */
 export const SHARE_IMAGE_PATH = '/og-image.png';
 export const SHARE_IMAGE_WIDTH = 1200;

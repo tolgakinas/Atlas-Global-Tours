@@ -269,7 +269,9 @@ function stripDefaultHeadTags(html: string): string {
 
 export function renderHeadTags(meta: RouteMeta): string {
   const e = escapeHtml;
-  const shareImage = absoluteUrl(SHARE_IMAGE_PATH);
+  const pageImage = meta.shareImage;
+  const shareImage = pageImage ? pageImage.url : absoluteUrl(SHARE_IMAGE_PATH);
+  const shareAlt = pageImage ? pageImage.alt : SHARE_IMAGE_ALT;
   const tags = [
     `<title>${e(meta.title)}</title>`,
     `<meta name="description" content="${e(meta.description)}" />`,
@@ -282,16 +284,17 @@ export function renderHeadTags(meta: RouteMeta): string {
     `<meta property="og:description" content="${e(meta.description)}" />`,
     meta.canonical ? `<meta property="og:url" content="${e(meta.canonical)}" />` : '',
     `<meta property="og:image" content="${e(shareImage)}" />`,
-    '<meta property="og:image:type" content="image/png" />',
-    `<meta property="og:image:width" content="${SHARE_IMAGE_WIDTH}" />`,
-    `<meta property="og:image:height" content="${SHARE_IMAGE_HEIGHT}" />`,
-    `<meta property="og:image:alt" content="${e(SHARE_IMAGE_ALT)}" />`,
+    // Type and size are known only for the logo card; page photos vary.
+    pageImage ? '' : '<meta property="og:image:type" content="image/png" />',
+    pageImage ? '' : `<meta property="og:image:width" content="${SHARE_IMAGE_WIDTH}" />`,
+    pageImage ? '' : `<meta property="og:image:height" content="${SHARE_IMAGE_HEIGHT}" />`,
+    `<meta property="og:image:alt" content="${e(shareAlt)}" />`,
     '<meta name="twitter:card" content="summary_large_image" />',
     `<meta name="twitter:site" content="${e(TWITTER_HANDLE)}" />`,
     `<meta name="twitter:title" content="${e(meta.title)}" />`,
     `<meta name="twitter:description" content="${e(meta.description)}" />`,
     `<meta name="twitter:image" content="${e(shareImage)}" />`,
-    `<meta name="twitter:image:alt" content="${e(SHARE_IMAGE_ALT)}" />`,
+    `<meta name="twitter:image:alt" content="${e(shareAlt)}" />`,
     ...meta.jsonLd.map((s) => `<script type="application/ld+json" data-seo-jsonld>${safeJsonForScript(s)}</script>`),
   ];
   return tags.filter(Boolean).map((t) => `    ${t}`).join('\n');
