@@ -55,18 +55,22 @@ export function applyRouteMeta(meta: RouteMeta) {
   setMeta('property', 'og:title', meta.title);
   setMeta('property', 'og:description', meta.description);
   setMeta('property', 'og:url', meta.canonical ?? null);
-  setMeta('property', 'og:image', absoluteUrl(SHARE_IMAGE_PATH));
-  setMeta('property', 'og:image:type', 'image/png');
-  setMeta('property', 'og:image:width', String(SHARE_IMAGE_WIDTH));
-  setMeta('property', 'og:image:height', String(SHARE_IMAGE_HEIGHT));
-  setMeta('property', 'og:image:alt', SHARE_IMAGE_ALT);
+  const pageImage = meta.shareImage;
+  const shareImage = pageImage ? pageImage.url : absoluteUrl(SHARE_IMAGE_PATH);
+  const shareAlt = pageImage ? pageImage.alt : SHARE_IMAGE_ALT;
+  setMeta('property', 'og:image', shareImage);
+  // Type and size are known only for the logo card; page photos vary.
+  setMeta('property', 'og:image:type', pageImage ? null : 'image/png');
+  setMeta('property', 'og:image:width', pageImage ? null : String(SHARE_IMAGE_WIDTH));
+  setMeta('property', 'og:image:height', pageImage ? null : String(SHARE_IMAGE_HEIGHT));
+  setMeta('property', 'og:image:alt', shareAlt);
 
   setMeta('name', 'twitter:card', 'summary_large_image');
   setMeta('name', 'twitter:site', TWITTER_HANDLE);
   setMeta('name', 'twitter:title', meta.title);
   setMeta('name', 'twitter:description', meta.description);
-  setMeta('name', 'twitter:image', absoluteUrl(SHARE_IMAGE_PATH));
-  setMeta('name', 'twitter:image:alt', SHARE_IMAGE_ALT);
+  setMeta('name', 'twitter:image', shareImage);
+  setMeta('name', 'twitter:image:alt', shareAlt);
 
   document.head.querySelectorAll('script[data-seo-jsonld]').forEach((el) => el.remove());
   for (const schema of meta.jsonLd) {
