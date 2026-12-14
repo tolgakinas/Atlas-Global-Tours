@@ -2146,6 +2146,43 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
                   </div>
                 </div>
 
+                {/* Tripadvisor */}
+                <div className="space-y-1.5 rounded-lg border border-border/60 bg-muted/20 p-3.5">
+                  <div className="flex items-center justify-between">
+                    <label className="text-xs font-semibold text-foreground flex items-center gap-1.5">
+                      <span className="size-2 rounded-full bg-[#34e0a1]"></span>
+                      Tripadvisor Listing URL
+                    </label>
+                    <a
+                      href={siteContent.tripadvisorUrl || "https://www.tripadvisor.com/Attraction_Review-g293974-d33351920-Reviews-Atlas_Global_Tours-Istanbul.html"}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[0.68rem] text-primary hover:underline flex items-center gap-1 cursor-pointer"
+                    >
+                      Test Link <ExternalLink className="size-2.5" />
+                    </a>
+                  </div>
+                  <input
+                    type="url"
+                    value={siteContent.tripadvisorUrl ?? ''}
+                    placeholder="https://www.tripadvisor.com/Attraction_Review-g293974-d33351920-Reviews-Atlas_Global_Tours-Istanbul.html"
+                    onChange={(e) => updateSiteContent({ tripadvisorUrl: e.target.value })}
+                    className="w-full rounded-md border border-input bg-background p-2 text-foreground font-mono text-xs"
+                  />
+                  <div className="flex items-center gap-3 pt-1">
+                    <div className="rounded-md bg-white border border-border p-2 flex items-center justify-center h-10 w-28 shrink-0">
+                      <img
+                        src="/logos/tripadvisor-logo.svg"
+                        alt="Tripadvisor Preview"
+                        className="max-h-5 max-w-full object-contain"
+                      />
+                    </div>
+                    <p className="text-[0.65rem] text-muted-foreground leading-relaxed">
+                      Atlas Global Tours listing on Tripadvisor, linked from the footer logo.
+                    </p>
+                  </div>
+                </div>
+
                 {/* Bookmundi */}
                 <div className="space-y-1.5 rounded-lg border border-border/60 bg-muted/20 p-3.5">
                   <div className="flex items-center justify-between">

@@ -43,6 +43,7 @@ export const SOCIAL_PROFILES = [
   'https://x.com/atlasglobaltours',
   'https://youtube.com/@atlasglobaltours',
   'https://www.trustpilot.com/review/atlasglobaltours.com',
+  'https://www.tripadvisor.com/Attraction_Review-g293974-d33351920-Reviews-Atlas_Global_Tours-Istanbul.html',
 ];
 
 export function absoluteUrl(pathOrUrl: string): string {
