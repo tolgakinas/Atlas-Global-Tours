@@ -241,6 +241,58 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
       window.removeEventListener('resize', update);
     };
   }, [sectionNavTop]);
+
+  // Scroll-spy: the section under the bar is highlighted in it. Listed in page order.
+  const sectionLinks: Array<{ id: string; label: string }> = [
+    { id: 'tour-route-map', label: 'Route Map' },
+    { id: 'tour-overview', label: 'Overview' },
+    { id: 'itinerary-section', label: 'Itinerary' },
+    { id: 'inclusions-section', label: 'Inclusions' },
+    { id: 'reviews-section', label: 'Reviews' },
+    { id: 'faq-accordion-section', label: 'FAQs' },
+  ];
+  const sectionIdsKey = sectionLinks.map((l) => l.id).join(',');
+  const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
+  useEffect(() => {
+    const ids = sectionIdsKey.split(',');
+    const update = () => {
+      const navHeight = sectionNavRef.current?.offsetHeight ?? 0;
+      const line = sectionNavTop + navHeight + 24;
+      const present = ids
+        .map((id) => document.getElementById(id))
+        .filter((el): el is HTMLElement => el !== null)
+        .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+      // The section whose start most recently passed under the bar.
+      let active: string | null = null;
+      for (const el of present) {
+        if (el.getBoundingClientRect().top <= line) active = el.id;
+      }
+      // At the very bottom the last sections may never reach the line.
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atBottom && present.length > 0 && active) active = present[present.length - 1].id;
+      setActiveSectionId(active);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [sectionNavTop, sectionIdsKey]);
+
+  // Keep the highlighted button in view when the bar scrolls sideways (phones).
+  useEffect(() => {
+    const nav = sectionNavRef.current;
+    if (!nav || !activeSectionId) return;
+    const btn = nav.querySelector<HTMLElement>(`[data-section="${activeSectionId}"]`);
+    if (!btn) return;
+    const left = btn.offsetLeft - nav.offsetLeft;
+    const right = left + btn.offsetWidth;
+    if (left < nav.scrollLeft || right > nav.scrollLeft + nav.clientWidth) {
+      nav.scrollTo({ left: Math.max(0, left - 16), behavior: 'smooth' });
+    }
+  }, [activeSectionId]);
   const scrollToSection = (el: HTMLElement) => {
     const navHeight = sectionNavRef.current?.offsetHeight ?? 0;
     const top = el.getBoundingClientRect().top + window.scrollY - (sectionNavTop + navHeight + 12);
@@ -584,68 +636,34 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
               {tour.title}
             </button>
             <span aria-hidden="true" className="h-5 w-px shrink-0 bg-border" />
-            <button
-              type="button"
-              onClick={() => {
-                const el = document.getElementById('tour-route-map');
-                if (el) scrollToSection(el);
-              }}
-              className="flex items-center gap-1.5 rounded-lg bg-primary/15 px-2.5 py-1.5 text-xs font-bold text-primary hover:bg-primary/25 transition-colors shrink-0 cursor-pointer shadow-2xs"
-            >
-              <Compass className="size-3.5 text-primary" />
-              <span>Route Map</span>
-              <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                const el = document.getElementById('tour-overview');
-                if (el) scrollToSection(el);
-              }}
-              className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground transition-colors shrink-0 cursor-pointer"
-            >
-              Overview
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                const el = document.getElementById('itinerary-section');
-                if (el) scrollToSection(el);
-              }}
-              className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground transition-colors shrink-0 cursor-pointer"
-            >
-              Itinerary
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                const el = document.getElementById('inclusions-section');
-                if (el) scrollToSection(el);
-              }}
-              className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground transition-colors shrink-0 cursor-pointer"
-            >
-              Inclusions
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                const el = document.getElementById('faq-accordion-section');
-                if (el) scrollToSection(el);
-              }}
-              className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground transition-colors shrink-0 cursor-pointer"
-            >
-              FAQs
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                const el = document.getElementById('reviews-section');
-                if (el) scrollToSection(el);
-              }}
-              className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground transition-colors shrink-0 cursor-pointer"
-            >
-              Reviews
-            </button>
+            {sectionLinks.map(({ id, label }) => {
+              const isActive = activeSectionId === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  data-section={id}
+                  aria-current={isActive ? 'location' : undefined}
+                  onClick={() => {
+                    const el = document.getElementById(id);
+                    if (el) scrollToSection(el);
+                  }}
+                  className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs transition-colors shrink-0 cursor-pointer ${
+                    isActive
+                      ? 'bg-primary font-bold text-primary-foreground shadow-xs'
+                      : 'font-semibold text-muted-foreground hover:bg-muted hover:text-foreground'
+                  }`}
+                >
+                  {id === 'tour-route-map' && (
+                    <Compass className={`size-3.5 ${isActive ? 'text-primary-foreground' : 'text-primary'}`} />
+                  )}
+                  <span>{label}</span>
+                  {id === 'tour-route-map' && (
+                    <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
+                  )}
+                </button>
+              );
+            })}
           </nav>
 
           {/* Interactive Tour Route Map Visualization (Top Placement with Anchor) */}
