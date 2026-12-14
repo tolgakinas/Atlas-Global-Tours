@@ -3,8 +3,9 @@
  *
  * - One HTML file per known route (/tours → tours.html, /tours/x → tours/x.html,
  *   / → index.html), each with that route's <head> tags and JSON-LD, plus a
- *   plain-HTML version of the page inside #root (heading, summary, links) for
- *   crawlers and agents that do not run JavaScript. React's createRoot replaces
+ *   plain-HTML version of the page inside #root for crawlers and agents that
+ *   do not run JavaScript (tour pages carry the full overview, itinerary,
+ *   inclusions, departures and photos). React's createRoot replaces
  *   it on load, so visitors see the app as before.
  * - 404.html for everything else; .htaccess serves it with a real 404 status.
  * - Apache/LiteSpeed 301 rules mirroring resolveRedirect() in server/seo.ts.
@@ -13,7 +14,8 @@
  * request (server/seo.ts), so both deployments answer alike.
  */
 import type { Tour } from '../src/data/toursData.ts';
-import { tourMatchesCountry } from '../src/data/toursData.ts';
+import { filterUpcomingDepartures, tourMatchesCountry } from '../src/data/toursData.ts';
+import { tourGalleryAlt } from '../src/utils/imageAlt.ts';
 import type { Post } from '../src/data/postsData.ts';
 import { sanitizeJournalHtml } from '../src/utils/journalPosts.ts';
 import {
@@ -174,6 +176,161 @@ function articleBody(post: Post): string {
   return dates + summary + cover + bodyHtml + '<p><a href="/blog">More from the Travel Journal</a></p>';
 }
 
+// ---------------------------------------------------------------------------
+// Tour detail page (no-JS body): the same sections the React page shows
+// ---------------------------------------------------------------------------
+
+const MAX_DEPARTURES = 8;
+const MAX_GALLERY = 8;
+
+function paragraphs(raw: string | undefined | null): string {
+  return (raw || '')
+    .split(/\n\s*\n/)
+    .map((para) => plain(para, 5000))
+    .filter(Boolean)
+    .map((para) => `<p>${esc(para)}</p>`)
+    .join('');
+}
+
+function money(cents: number, currency: string | undefined): string {
+  const amount = Math.round(cents / 100).toLocaleString('en-US');
+  const code = (currency || 'USD').toUpperCase();
+  return code === 'USD' ? `$${amount}` : `${amount} ${code}`;
+}
+
+function longDate(iso: string): string {
+  const d = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+}
+
+function tourKeyFacts(tour: Tour): string {
+  const isDay = tour.tour_type === 'day';
+  const rows: Array<[string, string]> = [];
+  if (isDay) {
+    if (tour.duration_hours) rows.push(['Duration', `${tour.duration_hours} hours`]);
+  } else if (tour.days) {
+    rows.push(['Duration', tour.nights ? `${tour.days} days, ${tour.nights} nights` : `${tour.days} days`]);
+  }
+  if (tour.countries?.length) rows.push([tour.countries.length > 1 ? 'Countries' : 'Country', tour.countries.join(', ')]);
+  if (tour.price_cents) rows.push(['Price', `From ${money(tour.price_cents, tour.currency)} per person`]);
+  if (tour.max_pax) rows.push(['Group size', tour.min_pax ? `${tour.min_pax} to ${tour.max_pax} travelers` : `Up to ${tour.max_pax} travelers`]);
+  if (tour.difficulty) rows.push(['Difficulty', tour.difficulty]);
+  if (tour.activity_level) rows.push(['Activity level', tour.activity_level]);
+  if (tour.travel_style) rows.push(['Travel style', tour.travel_style]);
+  if (tour.themes?.length) rows.push(['Themes', tour.themes.join(', ')]);
+  const meals = [
+    tour.meals_breakfasts ? `${tour.meals_breakfasts} breakfasts` : '',
+    tour.meals_lunches ? `${tour.meals_lunches} lunches` : '',
+    tour.meals_dinners ? `${tour.meals_dinners} dinners` : '',
+  ].filter(Boolean);
+  if (meals.length) rows.push(['Meals included', meals.join(', ')]);
+  if (tour.best_time) rows.push(['Best time to go', plain(tour.best_time, 200)]);
+  if (tour.meeting_point) rows.push(['Meeting point', plain(tour.meeting_point, 200)]);
+  if (isDay && tour.departure_days) {
+    rows.push(['Runs', tour.departure_time ? `${tour.departure_days}, ${tour.departure_time}` : tour.departure_days]);
+  }
+  if (!rows.length) return '';
+  return `<dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
+}
+
+function itinerarySection(tour: Tour): string {
+  const days = [...(tour.daysList || [])].sort((a, b) => a.day_number - b.day_number);
+  if (!days.length) return '';
+  const isDay = tour.tour_type === 'day';
+  const items = days
+    .map((d) => {
+      const label = isDay ? `Stop ${d.day_number}` : `Day ${d.day_number}`;
+      const title = plain(d.title, 200);
+      return `<h3>${esc(title ? `${label}: ${title}` : label)}</h3>${paragraphs(d.body)}`;
+    })
+    .join('');
+  return `<section><h2>${isDay ? 'What you will see' : 'Day-by-day itinerary'}</h2>${items}</section>`;
+}
+
+function listSection(heading: string, items: string[] | undefined): string {
+  const clean = (items || []).map((i) => plain(i, 300)).filter(Boolean);
+  if (!clean.length) return '';
+  return `<h3>${esc(heading)}</h3><ul>${clean.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
+}
+
+function departuresSection(tour: Tour): string {
+  if (tour.tour_type === 'day') return '';
+  const upcoming = filterUpcomingDepartures(tour.departuresList)
+    .filter((d) => d.status !== 'cancelled')
+    .sort((a, b) => a.start_date.localeCompare(b.start_date))
+    .slice(0, MAX_DEPARTURES);
+  if (!upcoming.length) return '';
+  const rows = upcoming
+    .map((d) => {
+      const left = Math.max(0, (d.capacity || 0) - (d.seats_booked || 0));
+      const status = d.status === 'guaranteed' ? 'Guaranteed' : left > 0 ? `${left} places left` : 'Full';
+      const price = d.price_cents || tour.price_cents;
+      return (
+        `<tr><td>${esc(longDate(d.start_date))}</td><td>${esc(longDate(d.end_date))}</td>` +
+        `<td>${price ? esc(money(price, tour.currency)) : ''}</td><td>${esc(status)}</td></tr>`
+      );
+    })
+    .join('');
+  return (
+    '<section><h2>Upcoming departures</h2><table><thead><tr><th>Starts</th><th>Ends</th><th>Price per person</th><th>Availability</th></tr></thead>' +
+    `<tbody>${rows}</tbody></table>` +
+    `<p><a href="/tours/${esc(tour.slug)}/book">See all dates and book</a></p></section>`
+  );
+}
+
+function heroImage(tour: Tour): string {
+  if (!tour.hero_image) return '';
+  return `<img src="${esc(tour.hero_image)}" alt="${esc(tour.title)}" decoding="async" referrerpolicy="no-referrer" />`;
+}
+
+function gallerySection(tour: Tour): string {
+  const gallery = (tour.gallery || []).slice(0, MAX_GALLERY);
+  if (!gallery.length) return '';
+  const figures = gallery
+    .map((url, i) => {
+      const alt = tourGalleryAlt(tour, url, i);
+      return `<figure><img src="${esc(url)}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></figure>`;
+    })
+    .join('');
+  return `<section><h2>Tour gallery</h2>${figures}</section>`;
+}
+
+function relatedTours(tour: Tour, tours: Tour[]): Tour[] {
+  const others = tours.filter((t) => t.slug !== tour.slug);
+  const samePlace = others.filter((t) => (tour.region && t.region === tour.region) || (tour.place && t.place === tour.place));
+  if (samePlace.length >= 3) return samePlace.slice(0, 3);
+  const sameType = others.filter((t) => !samePlace.includes(t) && t.tour_type === tour.tour_type);
+  return [...samePlace, ...sameType].slice(0, 3);
+}
+
+function tourDetailBody(tour: Tour, tours: Tour[]): string {
+  const isDay = tour.tour_type === 'day';
+  const destinations = destinationCountriesWithTours(tours).filter((c) => tourMatchesCountry(tour, c.name, c.continent));
+  const crumbs =
+    `<nav aria-label="Breadcrumb"><a href="/">Home</a> › ` +
+    (isDay ? '<a href="/day-tours">Day tours</a>' : '<a href="/tours">Multi-day tours</a>') +
+    destinations.map((c) => ` › <a href="/destinations/${esc(c.id)}">${esc(c.name)}</a>`).join('') +
+    '</nav>';
+  const summary = plain(tour.summary, 1000);
+  const related = relatedTours(tour, tours);
+  return (
+    crumbs +
+    (summary ? `<p><strong>${esc(summary)}</strong></p>` : '') +
+    heroImage(tour) +
+    tourKeyFacts(tour) +
+    `<p><a href="/tours/${esc(tour.slug)}/book">Check dates and book</a></p>` +
+    (tour.description ? `<section><h2>Tour overview</h2>${paragraphs(tour.description)}</section>` : '') +
+    itinerarySection(tour) +
+    (tour.includes?.length || tour.excludes?.length
+      ? `<section><h2>Inclusions</h2>${listSection("What's included", tour.includes)}${listSection('Not included', tour.excludes)}</section>`
+      : '') +
+    departuresSection(tour) +
+    gallerySection(tour) +
+    (related.length ? `<section><h2>You might also like</h2>${tourList(related)}</section>` : '')
+  );
+}
+
 function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { heading: string; content: string } {
   const tours = published(input);
   const segments = path.split('/').filter(Boolean);
@@ -222,17 +379,18 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
   if (segments[0] === 'tours' && segments[1]) {
     const tour = tours.find((t) => t.slug === segments[1]);
     if (tour) {
-      const facts = tourFacts(tour);
       const book = segments[2] === 'book';
-      return {
-        heading: book ? `Book ${tour.title}` : tour.title,
-        content:
-          (facts ? `<p>${esc(facts)}</p>` : '') +
-          `<p>${esc(plain(tour.summary || tour.description, 600))}</p>` +
-          (book
-            ? `<p><a href="/tours/${esc(tour.slug)}">Tour details and itinerary</a></p>`
-            : `<p><a href="/tours/${esc(tour.slug)}/book">Check dates and book</a></p>`),
-      };
+      if (book) {
+        const facts = tourFacts(tour);
+        return {
+          heading: `Book ${tour.title}`,
+          content:
+            (facts ? `<p>${esc(facts)}</p>` : '') +
+            `<p>${esc(plain(tour.summary || tour.description, 600))}</p>` +
+            `<p><a href="/tours/${esc(tour.slug)}">Tour details and itinerary</a></p>`,
+        };
+      }
+      return { heading: tour.title, content: tourDetailBody(tour, tours) };
     }
   }
   if (segments[0] === 'blog' && segments[1]) {
