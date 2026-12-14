@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { getTourDeal } from '../utils/tourDeals';
 import {
   MapPin,
   Calendar,
@@ -224,6 +225,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
   const basePricePerPersonCents = selectedDeparture
     ? selectedDeparture.price_cents
     : tour.price_cents;
+  const deal = getTourDeal(tour, basePricePerPersonCents);
 
   const dayTourPricing = useMemo(() => {
     return calculateDayTourPricing(basePricePerPersonCents, passengers);
@@ -867,8 +869,21 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
               </span>
               <div className="mt-2 flex items-baseline justify-between">
                 <div>
-                  <span className="text-xs uppercase tracking-wider text-muted-foreground">From</span>
-                  <div className="font-display text-3xl font-bold text-primary">
+                  {deal ? (
+                    <span className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                      <span className="rounded-md bg-cta px-2 py-0.5 font-bold uppercase tracking-wider text-cta-foreground">
+                        {deal.percentOff}% off
+                      </span>
+                      <span className="tabular-nums">
+                        <span className="sr-only">Was </span>
+                        <s>{formatPrice(deal.originalCents, tour.currency)}</s>
+                      </span>
+                    </span>
+                  ) : (
+                    <span className="text-xs uppercase tracking-wider text-muted-foreground">From</span>
+                  )}
+                  <div className={`font-display text-3xl font-bold ${deal ? 'text-cta' : 'text-primary'}`}>
+                    {deal && <span className="sr-only">Now </span>}
                     {formatPrice(basePricePerPersonCents, tour.currency)}
                     <span className="text-xs font-normal text-muted-foreground ml-1">/ person</span>
                   </div>
@@ -878,6 +893,22 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                   <span>Instant Confirmation</span>
                 </span>
               </div>
+
+              {deal && (
+                <p className="mt-2 text-xs font-semibold text-cta">
+                  You save {formatPrice(deal.savingsCents, tour.currency)} per person.{' '}
+                  <a
+                    href="/deals"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('/deals');
+                    }}
+                    className="underline underline-offset-2 hover:text-cta/80"
+                  >
+                    See all deals
+                  </a>
+                </p>
+              )}
 
               {/* Rating Reassurance in booking card */}
               <div className="mt-2.5 flex items-center justify-between border-t border-border/60 pt-2 text-xs">

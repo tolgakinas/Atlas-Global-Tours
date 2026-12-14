@@ -1,11 +1,11 @@
 {
   "/": {
     "updated": "2026-12-14",
-    "hash": "7eb4e87b23cae048"
+    "hash": "c80a79940a2a3b79"
   },
   "/tours": {
     "updated": "2026-12-14",
-    "hash": "832f4e9bff18fca3"
+    "hash": "9859583f37954d3c"
   },
   "/day-tours": {
     "updated": "2026-12-14",
@@ -14,6 +14,10 @@
   "/blog": {
     "updated": "2026-12-14",
     "hash": "6ef7f1417e941660"
+  },
+  "/deals": {
+    "updated": "2026-12-14",
+    "hash": "84199f8b47f44721"
   },
   "/about": {
     "updated": "2026-12-14",
@@ -53,7 +57,7 @@
   },
   "/sitemap": {
     "updated": "2026-12-14",
-    "hash": "893fc914d647f6da"
+    "hash": "3fe8041d3a2b2db4"
   },
   "/tours/istanbul-small-group-city-and-secret-streets-tour-with-guide": {
     "updated": "2026-12-14",
@@ -89,31 +93,31 @@
   },
   "/tours/immersive-eastern-turkiye": {
     "updated": "2026-12-14",
-    "hash": "6e2b01c67af35938"
+    "hash": "96c5eeb0258eca71"
   },
   "/tours/hike-bike-kayak-in-kas-turkey": {
     "updated": "2026-12-14",
-    "hash": "76cc9ed001f41f8f"
+    "hash": "56619eebcffba35e"
   },
   "/tours/immersive-aegean-turkiye-culinary-cultural-tour": {
     "updated": "2026-12-14",
-    "hash": "4ba31d2cfb14fbd9"
+    "hash": "99c385322ee11f81"
   },
   "/tours/seven-churches-turkey": {
     "updated": "2026-12-14",
-    "hash": "d237e0a80331f0dd"
+    "hash": "6440ab6838ea5e8c"
   },
   "/tours/shortbreak-eastern-turkiye": {
     "updated": "2026-12-14",
-    "hash": "3c37b8e5182cec9a"
+    "hash": "444ceb8adb89a85a"
   },
   "/tours/immersive-western-turkiye": {
     "updated": "2026-12-14",
-    "hash": "af8cbd429fdfcd14"
+    "hash": "3be9a434d3aa485e"
   },
   "/tours/immersive-eastern-western-turkey": {
     "updated": "2026-12-14",
-    "hash": "8df8dff3ddb93a89"
+    "hash": "3d75621fac18917e"
   },
   "/tours/istanbul-short-break-tour": {
     "updated": "2026-12-14",
@@ -121,31 +125,31 @@
   },
   "/tours/cappadocia-hiking-adventure": {
     "updated": "2026-12-14",
-    "hash": "68965901346e7c21"
+    "hash": "da91933fc05ab028"
   },
   "/tours/lycian-way-hike-in-turkey": {
     "updated": "2026-12-14",
-    "hash": "0c7c4cd1df271e65"
+    "hash": "ae1647521c606aac"
   },
   "/tours/6-day-istanbul-adventure-culture-nature-sea": {
     "updated": "2026-12-14",
-    "hash": "ae12b9bb62764ac6"
+    "hash": "9c331e8db74fe249"
   },
   "/tours/immersive-all-turkiye-culinary-cultural-tour": {
     "updated": "2026-12-14",
-    "hash": "49787111e1f905bd"
+    "hash": "d90c21baa7ae3998"
   },
   "/tours/immersive-western-turkiye-tour-gallipoli-dalyan-aphrodisias": {
     "updated": "2026-12-14",
-    "hash": "db7368b026dace27"
+    "hash": "45acb99c368686c4"
   },
   "/tours/turkiye-by-rail": {
     "updated": "2026-12-14",
-    "hash": "316ea9dea0daa686"
+    "hash": "da6bb94c2417ed18"
   },
   "/tours/western-turkiye-by-rail": {
     "updated": "2026-12-14",
-    "hash": "91a5aedf6959ffb2"
+    "hash": "c696b2750d0e92ab"
   },
   "/tours/sunrise-walking-tour-of-istanbul-with-traditional-breakfast": {
     "updated": "2026-12-14",
@@ -153,19 +157,19 @@
   },
   "/tours/immersive-classic-vietnam": {
     "updated": "2026-12-14",
-    "hash": "685669f3803b537d"
+    "hash": "4b9d2c9e224837fa"
   },
   "/tours/immersive-kenya-safari": {
     "updated": "2026-12-14",
-    "hash": "243748a690b13fee"
+    "hash": "f76e1b080d4f2443"
   },
   "/tours/immersive-sri-lanka-tour": {
     "updated": "2026-12-14",
-    "hash": "c1f57b64748c486c"
+    "hash": "b481c1a9a1f38105"
   },
   "/tours/immersive-jordan": {
     "updated": "2026-12-14",
-    "hash": "cc4937f070428ac2"
+    "hash": "dafb6d30908bc521"
   },
   "/tours/immersive-egypt-jordan": {
     "updated": "2026-12-14",
@@ -173,7 +177,7 @@
   },
   "/tours/immersive-transylvania": {
     "updated": "2026-12-14",
-    "hash": "c10b72c7565d16db"
+    "hash": "f7081d3a42576d89"
   },
   "/tours/immersive-tunisia": {
     "updated": "2026-12-14",
@@ -185,11 +189,11 @@
   },
   "/tours/immersive-balkans": {
     "updated": "2026-12-14",
-    "hash": "91ec204fca5810ac"
+    "hash": "4cf989d03db5206c"
   },
   "/tours/immersive-georgia-armenia-azarbaijan": {
     "updated": "2026-12-14",
-    "hash": "d48b49699d405a8a"
+    "hash": "5858c9dc339dddc9"
   },
   "/tours/immersive-egypt": {
     "updated": "2026-12-14",
@@ -197,7 +201,7 @@
   },
   "/tours/immersive-oman-emirates": {
     "updated": "2026-12-14",
-    "hash": "7566d11a9c46f7d0"
+    "hash": "c69a60d801a31ce0"
   },
   "/tours/cairo-old-town-walking-tour-with-local-guide": {
     "updated": "2026-12-14",
@@ -205,11 +209,11 @@
   },
   "/tours/pure-ephesus-shore-excursion-avoid-the-carpet-leather-factory-stops": {
     "updated": "2026-12-14",
-    "hash": "35e70feecd13153a"
+    "hash": "af8ac8d636fa567d"
   },
   "/destinations/turkiye": {
     "updated": "2026-12-14",
-    "hash": "f27d06b1d48695ce"
+    "hash": "8bd1295bb97e37f0"
   },
   "/destinations/hungary": {
     "updated": "2026-12-14",
@@ -289,14 +293,14 @@
   },
   "/gobekli-tepe-tours": {
     "updated": "2026-12-14",
-    "hash": "5bad3be6fd8cba14"
+    "hash": "54df06efd8e70f49"
   },
   "/turkey-train-tours": {
     "updated": "2026-12-14",
-    "hash": "63c8f8f1d5365858"
+    "hash": "51f8f408c7071453"
   },
   "/seven-churches-tours": {
     "updated": "2026-12-14",
-    "hash": "e7f46da478d99d5c"
+    "hash": "ae1b8229889c688c"
   }
 }

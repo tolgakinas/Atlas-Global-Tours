@@ -6,6 +6,7 @@ import { useReviews } from '../context/ReviewsContext';
 import { useComparison } from '../context/ComparisonContext';
 import { getTourFallbackImage } from '../utils/tourImageFallback';
 import { getTourPriceRange } from '../utils/departurePricing';
+import { getTourDeal } from '../utils/tourDeals';
 import { formatDay, tourUpdatedDay } from '../seo/pageDates';
 
 interface TourCardProps {
@@ -22,6 +23,7 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onSelect }) => {
   const updatedDay = tourUpdatedDay(tour);
   const ratingStats = getTourRatingStats(tour.slug, tour.title);
   const priceRange = getTourPriceRange(tour);
+  const deal = getTourDeal(tour, priceRange.minPriceCents);
 
   const durationLabel =
     tour.tour_type === 'day'
@@ -65,6 +67,12 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onSelect }) => {
         <span className="absolute left-3 top-3 z-10 rounded-md bg-ink/88 backdrop-blur-xs px-2.5 py-1 text-[0.68rem] font-bold uppercase tracking-wider text-white">
           {durationLabel}
         </span>
+
+        {deal && (
+          <span className="absolute left-3 bottom-3 z-10 rounded-md bg-cta px-2.5 py-1 text-[0.72rem] font-bold uppercase tracking-wider text-cta-foreground shadow-sm">
+            {deal.percentOff}% off
+          </span>
+        )}
 
         {/* Functional Compare Toggle (Top Right) */}
         <button
@@ -153,15 +161,26 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onSelect }) => {
             <span className="block text-[0.68rem] font-medium text-muted-foreground">
               {tour.tour_type === 'day' ? 'Adult fare from' : 'Land only from'}
             </span>
+            {deal && (
+              <span className="block text-xs text-muted-foreground tabular-nums">
+                <span className="sr-only">Was </span>
+                <s>{formatPrice(deal.originalCents, tour.currency)}</s>
+              </span>
+            )}
             <div className="flex items-baseline gap-1 mt-0.5">
-              <span className="font-display text-xl font-bold text-ink tabular-nums">
+              <span className={`font-display text-xl font-bold tabular-nums ${deal ? 'text-cta' : 'text-ink'}`}>
+                {deal && <span className="sr-only">now </span>}
                 {formatPrice(priceRange.minPriceCents, tour.currency)}
               </span>
               <span className="text-xs text-muted-foreground">
                 {tour.tour_type === 'day' ? '/ adult' : '/ person'}
               </span>
             </div>
-            {priceRange.hasSeasonalVariation ? (
+            {deal ? (
+              <span className="block text-[0.68rem] font-semibold text-cta tabular-nums">
+                You save {formatPrice(deal.savingsCents, tour.currency)}
+              </span>
+            ) : priceRange.hasSeasonalVariation ? (
               <span className="block text-[0.68rem] font-medium text-muted-foreground tabular-nums">
                 Seasonal up to {formatPrice(priceRange.maxPriceCents, tour.currency)}
               </span>

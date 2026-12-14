@@ -27,6 +27,8 @@ import { BlogPostPage } from './pages/BlogPostPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { NewsPage } from './pages/NewsPage';
+import { DealsPage } from './pages/DealsPage';
+import { DealsBanner } from './components/DealsBanner';
 import { TravelerLoginPage } from './pages/TravelerLoginPage';
 import { AccountPage } from './pages/AccountPage';
 import { OperationsPage } from './pages/OperationsPage';
@@ -128,6 +130,7 @@ const AppLayout: React.FC<{
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
+      {!isBookingFlow && <DealsBanner currentPath={currentPath} onNavigate={navigate} />}
       <Navbar currentPath={currentPath} onNavigate={navigate} />
       {!isBookingFlow && <StickyInquiryBar />}
       <main className="flex-1">{renderCurrentPage()}</main>
@@ -313,6 +316,9 @@ export default function App() {
       case '/blog':
       case '/blog/':
         return <BlogPage onSelectPost={handleSelectPost} onNavigate={navigate} />;
+      case '/deals':
+      case '/deals/':
+        return <DealsPage onSelectTour={handleSelectTour} onNavigate={navigate} />;
       case '/news':
       case '/news/':
         return <NewsPage onNavigate={navigate} />;

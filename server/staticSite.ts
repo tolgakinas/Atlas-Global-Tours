@@ -52,6 +52,7 @@ import {
 } from '../src/data/contactContent.ts';
 import { NEWS_ITEMS, NEWS_SOURCES, NEWS_UPDATED_AT, newsDate, newsKeywordCounts, newsSource } from '../src/data/news.ts';
 import { newsLinks } from '../src/data/newsLinks.ts';
+import { getTourDeal, toursOnSale } from '../src/utils/tourDeals.ts';
 import { injectRouteMeta } from './seo.ts';
 import { LEGACY_PATH_REDIRECTS, LEGACY_POST_SLUGS, LEGACY_PREFIX_REDIRECTS } from './legacyUrls.ts';
 
@@ -66,6 +67,7 @@ const HOME_HEADING = 'Small group immersive tours run by locals.';
 const MAIN_NAV: Array<[string, string]> = [
   ['/tours', 'Multi-day tours'],
   ['/day-tours', 'Day tours'],
+  ['/deals', 'Deals'],
   ['/blog', 'Journal'],
   ['/about', 'About us'],
   ['/contact', 'Contact'],
@@ -118,6 +120,11 @@ function tourFacts(tour: Tour): string {
     const amount = Math.round(tour.price_cents / 100).toLocaleString('en-US');
     const currency = (tour.currency || 'USD').toUpperCase();
     facts.push(currency === 'USD' ? `from $${amount}` : `from ${amount} ${currency}`);
+    const deal = getTourDeal(tour);
+    if (deal) {
+      const was = Math.round(deal.originalCents / 100).toLocaleString('en-US');
+      facts.push(`${deal.percentOff}% off, was ${currency === 'USD' ? `$${was}` : `${was} ${currency}`}`);
+    }
   }
   return facts.join(' · ');
 }
@@ -244,7 +251,15 @@ function tourKeyFacts(tour: Tour): string {
     rows.push(['Duration', tour.nights ? `${tour.days} days, ${tour.nights} nights` : `${tour.days} days`]);
   }
   if (tour.countries?.length) rows.push([tour.countries.length > 1 ? 'Countries' : 'Country', tour.countries.join(', ')]);
-  if (tour.price_cents) rows.push(['Price', `From ${money(tour.price_cents, tour.currency)} per person`]);
+  if (tour.price_cents) {
+    const deal = getTourDeal(tour);
+    rows.push([
+      'Price',
+      deal
+        ? `From ${money(tour.price_cents, tour.currency)} per person, ${deal.percentOff}% off (was ${money(deal.originalCents, tour.currency)})`
+        : `From ${money(tour.price_cents, tour.currency)} per person`,
+    ]);
+  }
   if (tour.max_pax) rows.push(['Group size', tour.min_pax ? `${tour.min_pax} to ${tour.max_pax} travelers` : `Up to ${tour.max_pax} travelers`]);
   if (tour.difficulty) rows.push(['Difficulty', tour.difficulty]);
   if (tour.activity_level) rows.push(['Activity level', tour.activity_level]);
@@ -649,6 +664,13 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
   if (path === '/tours') return { heading: titleHeading, content: intro + tourList(tours.filter((t) => t.tour_type !== 'day')) };
   if (path === '/day-tours') return { heading: titleHeading, content: intro + tourList(tours.filter((t) => t.tour_type === 'day')) };
   if (path === '/sitemap') return { heading: titleHeading, content: intro + sitemapBody(input) };
+  if (path === '/deals') {
+    const onSale = toursOnSale(tours).map((x) => x.tour);
+    return {
+      heading: titleHeading,
+      content: intro + (onSale.length ? tourList(onSale) : '<p>There are no tours on sale right now. <a href="/tours">See all tours</a>.</p>'),
+    };
+  }
   if (path === '/news') return { heading: 'The latest reads from the travel world', content: newsBody(intro, tours) };
   if (path === '/about') return { heading: ABOUT_HERO.heading, content: aboutBody() };
   if (path === '/contact') return { heading: CONTACT_COPY.heading, content: contactBody() };
