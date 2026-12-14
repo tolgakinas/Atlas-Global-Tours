@@ -31,7 +31,25 @@ import {
   resolveRouteMeta,
   type RouteMeta,
 } from '../src/seo/routeMeta.ts';
-import { CONTACT_EMAIL, CONTACT_PHONE, POSTAL_ADDRESS, SITE_NAME } from '../src/seo/siteConfig.ts';
+import { CONTACT_EMAIL, CONTACT_PHONE, POSTAL_ADDRESS, SITE_NAME, SOCIAL_PROFILES } from '../src/seo/siteConfig.ts';
+import {
+  ABOUT_CULTURE,
+  ABOUT_HERO,
+  ABOUT_IMPACT_STATS,
+  ABOUT_PILLARS,
+  ABOUT_RESPONSIBLE,
+  ABOUT_STORY,
+  ABOUT_TESTIMONIALS,
+  type RichText,
+} from '../src/data/aboutContent.ts';
+import {
+  BOOKINGS_EMAIL,
+  CONTACT_COPY,
+  OFFICE_MAP_URL,
+  PHONE_DISPLAY,
+  PHONE_HREF,
+  WHATSAPP_HREF,
+} from '../src/data/contactContent.ts';
 import { injectRouteMeta } from './seo.ts';
 import { LEGACY_PATH_REDIRECTS, LEGACY_POST_SLUGS, LEGACY_PREFIX_REDIRECTS } from './legacyUrls.ts';
 
@@ -475,6 +493,84 @@ function sitemapBody(input: StaticSiteInput): string {
   );
 }
 
+function richText(text: RichText): string {
+  return text.map((part) => (typeof part === 'string' ? esc(part) : `<strong>${esc(part.strong)}</strong>`)).join('');
+}
+
+/** Social profile label from its URL (facebook.com/x → Facebook). */
+function profileLabel(url: string): string {
+  const host = new URL(url).hostname.replace(/^www\./, '');
+  const names: Record<string, string> = {
+    'facebook.com': 'Facebook',
+    'instagram.com': 'Instagram',
+    'tiktok.com': 'TikTok',
+    'linkedin.com': 'LinkedIn',
+    'pinterest.com': 'Pinterest',
+    'x.com': 'X (Twitter)',
+    'youtube.com': 'YouTube',
+    'trustpilot.com': 'Trustpilot reviews',
+    'tripadvisor.com': 'Tripadvisor',
+  };
+  return names[host] ?? host;
+}
+
+function aboutBody(): string {
+  const story =
+    `<p>${esc(ABOUT_HERO.tagline)}</p>` +
+    `<h2>${esc(ABOUT_STORY.eyebrow)}</h2>` +
+    ABOUT_STORY.paragraphs.map((p) => `<p>${richText(p)}</p>`).join('') +
+    `<p>${esc(ABOUT_STORY.turn)}</p><p>${esc(ABOUT_STORY.community)}</p><p><strong>${esc(ABOUT_STORY.closing)}</strong></p>` +
+    '<p><a href="/tours">Explore all journeys</a> · <a href="/contact">Contact our team</a></p>';
+  const pillars =
+    '<h2>How we travel</h2>' +
+    ABOUT_PILLARS.map((p) => `<h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>`).join('');
+  const culture =
+    `<h2>${esc(ABOUT_CULTURE.eyebrow)}: ${esc(ABOUT_CULTURE.heading)}</h2>` +
+    `<blockquote><p>${richText(ABOUT_CULTURE.quote)}</p></blockquote>` +
+    `<h3>Mission</h3><p>${esc(ABOUT_CULTURE.mission)}</p>` +
+    `<h3>Vision</h3><p>${esc(ABOUT_CULTURE.vision)}</p>` +
+    `<h3>Values</h3><ul>${ABOUT_CULTURE.values.map((v) => `<li>${esc(v)}</li>`).join('')}</ul>`;
+  const stats =
+    '<h2>Atlas Global Tours in numbers</h2><ul>' +
+    ABOUT_IMPACT_STATS.map((s) => `<li><strong>${esc(s.value)}</strong> ${esc(s.label)}</li>`).join('') +
+    '</ul>';
+  const testimonials =
+    `<h2>${esc(ABOUT_TESTIMONIALS.eyebrow)}: ${esc(ABOUT_TESTIMONIALS.heading)}</h2><p>${esc(ABOUT_TESTIMONIALS.intro)}</p>` +
+    ABOUT_TESTIMONIALS.items
+      .map(
+        (t) =>
+          `<figure><blockquote><p>${esc(t.text)}</p></blockquote>` +
+          `<figcaption>${esc(t.name)}, verified traveler, ${esc(t.trip)} (${t.rating} out of 5)</figcaption></figure>`
+      )
+      .join('');
+  const responsible =
+    `<h2>${esc(ABOUT_RESPONSIBLE.heading)}</h2><p>${richText(ABOUT_RESPONSIBLE.text)}</p>` +
+    `<ul>${ABOUT_RESPONSIBLE.links.map((l) => `<li><a href="${l.href}">${esc(l.label)}</a></li>`).join('')}</ul>`;
+  const follow =
+    '<h2>Follow our community</h2><ul>' +
+    SOCIAL_PROFILES.map((url) => `<li><a href="${esc(url)}" rel="noopener">${esc(profileLabel(url))}</a></li>`).join('') +
+    '</ul>';
+  return story + pillars + culture + stats + testimonials + responsible + follow;
+}
+
+function contactBody(): string {
+  const address = `${POSTAL_ADDRESS.streetAddress}, ${POSTAL_ADDRESS.addressLocality}, ${POSTAL_ADDRESS.addressRegion} ${POSTAL_ADDRESS.postalCode}, USA`;
+  return (
+    `<p>${esc(CONTACT_COPY.intro)}</p>` +
+    `<h2>${esc(CONTACT_COPY.directHeading)}</h2><dl>` +
+    `<dt>${esc(CONTACT_COPY.emailLabel)}</dt><dd><a href="mailto:${BOOKINGS_EMAIL}">${BOOKINGS_EMAIL}</a></dd>` +
+    `<dt>${esc(CONTACT_COPY.phoneLabel)}</dt><dd><a href="${PHONE_HREF}">${esc(PHONE_DISPLAY)}</a> · <a href="${WHATSAPP_HREF}" rel="noopener">Message on WhatsApp</a></dd>` +
+    `<dt>${esc(CONTACT_COPY.addressLabel)}</dt><dd>AGT Group LLC, <a href="${esc(OFFICE_MAP_URL)}" rel="noopener">${esc(address)}</a></dd>` +
+    '<dt>Office hours</dt><dd>Monday to Friday, 09:00–18:00 (Albuquerque time)</dd>' +
+    '</dl>' +
+    `<h2>${esc(CONTACT_COPY.responseHeading)}</h2><p>${esc(CONTACT_COPY.responseText)}</p>` +
+    `<h2>${esc(CONTACT_COPY.formHeading)}</h2><p>${esc(CONTACT_COPY.formIntro)} The inquiry form needs JavaScript; without it, email <a href="mailto:${BOOKINGS_EMAIL}">${BOOKINGS_EMAIL}</a> with your preferred region, dates and group size.</p>` +
+    `<h2>${esc(CONTACT_COPY.channelsHeading)}</h2><p>${esc(CONTACT_COPY.channelsIntro)}</p><ul>` +
+    SOCIAL_PROFILES.map((url) => `<li><a href="${esc(url)}" rel="noopener">${esc(profileLabel(url))}</a></li>`).join('') +
+    '</ul>'
+  );
+}
+
 function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { heading: string; content: string } {
   const tours = published(input);
   const segments = path.split('/').filter(Boolean);
@@ -517,6 +613,8 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
   if (path === '/tours') return { heading: titleHeading, content: intro + tourList(tours.filter((t) => t.tour_type !== 'day')) };
   if (path === '/day-tours') return { heading: titleHeading, content: intro + tourList(tours.filter((t) => t.tour_type === 'day')) };
   if (path === '/sitemap') return { heading: titleHeading, content: intro + sitemapBody(input) };
+  if (path === '/about') return { heading: ABOUT_HERO.heading, content: aboutBody() };
+  if (path === '/contact') return { heading: CONTACT_COPY.heading, content: contactBody() };
   if (path === '/blog') {
     const items = newestFirst(input.posts).map((p) => `<li><a href="/blog/${esc(p.slug)}">${esc(p.title)}</a></li>`).join('');
     return { heading: titleHeading, content: intro + (items ? `<ul>${items}</ul>` : '') };

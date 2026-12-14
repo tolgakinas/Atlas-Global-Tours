@@ -25,12 +25,16 @@ import {
 import { sendInquiryNotification } from '../utils/bookingNotifications';
 import { MonthYearSelect } from '../components/MonthYearSelect';
 
-const OFFICE_ADDRESS = '1209 MOUNTAIN ROAD PL NE STE N., NM 87110, ALBUQUERQUE';
-const OFFICE_MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(OFFICE_ADDRESS)}`;
-const OFFICE_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(OFFICE_ADDRESS)}`;
-const PHONE_HREF = 'tel:+15055816707';
-const PHONE_DISPLAY = '+1(505) 581 6707';
-const WHATSAPP_HREF = 'https://wa.me/15055816707';
+import {
+  BOOKINGS_EMAIL,
+  CONTACT_COPY,
+  OFFICE_ADDRESS,
+  OFFICE_DIRECTIONS_URL,
+  OFFICE_MAP_URL,
+  PHONE_DISPLAY,
+  PHONE_HREF,
+  WHATSAPP_HREF,
+} from '../data/contactContent';
 
 export const ContactPage: React.FC = () => {
   const { addMessage, user } = useAuth();
@@ -162,12 +166,12 @@ export const ContactPage: React.FC = () => {
       <section className="bg-ink text-white border-b border-white/10">
         <div className="container-page py-12 lg:py-16">
           <header className="max-w-3xl space-y-3">
-            <p className="eyebrow text-sand">Get in Touch</p>
+            <p className="eyebrow text-sand">{CONTACT_COPY.eyebrow}</p>
             <h1 className="text-3xl font-display font-bold sm:text-4xl lg:text-5xl text-white leading-tight">
-              Tell us where you're thinking of going.
+              {CONTACT_COPY.heading}
             </h1>
             <p className="text-white/80 text-sm sm:text-base leading-relaxed max-w-2xl">
-              Whether it's a set departure, a private group, or a route you've been sketching for years, our specialists will respond personally with honest guidance.
+              {CONTACT_COPY.intro}
             </p>
           </header>
         </div>
@@ -210,10 +214,10 @@ export const ContactPage: React.FC = () => {
                 <div className="space-y-5">
                   <div className="border-b border-border pb-4">
                     <h2 className="font-display text-xl font-bold text-foreground">
-                      Send an Expedition Inquiry
+                      {CONTACT_COPY.formHeading}
                     </h2>
                     <p className="text-xs sm:text-sm text-muted-foreground mt-1">
-                      Share your preferred region, dates, or questions and a specialist will prepare tailored guidance.
+                      {CONTACT_COPY.formIntro}
                     </p>
                   </div>
 
@@ -327,21 +331,21 @@ export const ContactPage: React.FC = () => {
           <aside className="flex flex-col gap-5 h-full">
             <div className="rounded-xl border border-border bg-card p-6 shadow-xs flex-1 flex flex-col">
               <h2 className="font-display text-lg font-bold text-foreground border-b border-border pb-3.5">
-                Direct Contact
+                {CONTACT_COPY.directHeading}
               </h2>
 
               <div className="divide-y divide-border text-xs sm:text-sm flex-1 flex flex-col justify-between">
                 {/* Email */}
                 <div className="py-4 first:pt-4">
                   <a
-                    href="mailto:bookings@atlasglobaltours.com"
+                    href={`mailto:${BOOKINGS_EMAIL}`}
                     className="group flex items-start gap-3 transition-colors"
                   >
                     <Mail className="size-4 text-primary shrink-0 mt-0.5" />
                     <div className="min-w-0">
-                      <span className="font-semibold block text-foreground">Email Inquiries</span>
+                      <span className="font-semibold block text-foreground">{CONTACT_COPY.emailLabel}</span>
                       <span className="text-muted-foreground group-hover:text-primary group-hover:underline underline-offset-2 transition-colors break-all">
-                        bookings@atlasglobaltours.com
+                        {BOOKINGS_EMAIL}
                       </span>
                     </div>
                   </a>
@@ -351,7 +355,7 @@ export const ContactPage: React.FC = () => {
                 <div className="py-4 space-y-3">
                   <div className="flex items-center gap-2.5">
                     <Phone className="size-4 text-primary shrink-0" />
-                    <span className="font-semibold text-foreground">Phone & WhatsApp</span>
+                    <span className="font-semibold text-foreground">{CONTACT_COPY.phoneLabel}</span>
                   </div>
                   <div className="flex flex-col gap-2">
                     <a
@@ -385,7 +389,7 @@ export const ContactPage: React.FC = () => {
                     <MapPin className="size-4 text-primary shrink-0 mt-0.5" />
                     <div className="space-y-0.5">
                       <span className="font-semibold block text-foreground group-hover:text-primary transition-colors">
-                        Global Operations & Hubs
+                        {CONTACT_COPY.addressLabel}
                       </span>
                       <span className="text-muted-foreground group-hover:text-foreground group-hover:underline underline-offset-2 transition-colors leading-relaxed block">
                         {OFFICE_ADDRESS}
@@ -422,11 +426,11 @@ export const ContactPage: React.FC = () => {
               <div className="flex items-center gap-2 text-foreground">
                 <Clock className="size-4 text-primary shrink-0" />
                 <h3 className="text-xs font-bold tracking-wide uppercase">
-                  Response Guarantee
+                  {CONTACT_COPY.responseHeading}
                 </h3>
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                We reply to every traveler inquiry personally from our global expedition specialists within 12 hours.
+                {CONTACT_COPY.responseText}
               </p>
             </div>
           </aside>
@@ -436,13 +440,13 @@ export const ContactPage: React.FC = () => {
         <section className="border-t border-border pt-10 space-y-6">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
             <div>
-              <span className="eyebrow text-primary text-[0.6875rem]">Follow & Connect</span>
+              <span className="eyebrow text-primary text-[0.6875rem]">{CONTACT_COPY.channelsEyebrow}</span>
               <h2 className="font-display text-2xl font-bold text-foreground mt-1">
-                Official Channels
+                {CONTACT_COPY.channelsHeading}
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-muted-foreground max-w-xl leading-relaxed md:text-right">
-              Watch real expedition clips, guide field stories, and departure updates across our official accounts.
+              {CONTACT_COPY.channelsIntro}
             </p>
           </div>
 
