@@ -638,6 +638,12 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
           .map((p) => `<li><a href="/blog/${esc(p.slug)}">${esc(p.title)}</a></li>`)
           .join('')}</ul>`
       : '';
+    const deals = toursOnSale(tours).filter(({ tour }) => (tour.countries || []).some((c) => /^t(ü|u)rk/i.test(c)));
+    const dealsHtml = deals.length
+      ? `<h2>Türkiye Sale: ${Math.max(...deals.map((d) => d.deal.percentOff))}% off ${deals.length} small-group tours</h2>` +
+        tourList(deals.slice(0, 3).map((d) => d.tour)) +
+        `<p><a href="/deals">See all ${deals.length} Türkiye deals</a></p>`
+      : '';
     const faqHtml =
       `<h2>Frequently Asked Questions</h2><dl>` +
       HOME_FAQS.map((f) => `<dt><strong>${esc(f.question)}</strong></dt><dd>${esc(f.answer)}</dd>`).join('') +
@@ -655,6 +661,7 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
       content:
         intro +
         searchFormHtml +
+        dealsHtml +
         `<h2>Multi-day small group tours</h2>${tourList(tours.filter((t) => t.tour_type !== 'day'))}` +
         `<h2>Day tours</h2>${tourList(tours.filter((t) => t.tour_type === 'day'))}` +
         journalHtml +
