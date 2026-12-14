@@ -1105,8 +1105,11 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({
                     className="h-6 w-auto object-contain"
                   />
                 </a>
-                <div
-                  className="rounded-lg bg-white p-2 border border-border flex items-center justify-center h-10 shadow-xs shrink-0"
+                <a
+                  href="https://www.irs.gov/businesses"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg bg-white p-2 border border-border hover:border-primary transition-all flex items-center justify-center h-10 shadow-xs cursor-pointer shrink-0"
                   title="IRS Compliant Registered US Tour Operator"
                 >
                   <img
@@ -1114,7 +1117,7 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({
                     alt="IRS"
                     className="h-6 w-auto object-contain"
                   />
-                </div>
+                </a>
               </div>
               <p className="text-[0.6875rem] text-muted-foreground leading-relaxed">
                 Atlas Global Tours is registered in good standing under US Federal and New Mexico state laws, in compliance with IRS corporate reporting and ASTA standards.
