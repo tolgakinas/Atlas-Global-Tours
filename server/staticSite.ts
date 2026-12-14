@@ -561,7 +561,11 @@ function newsBody(intro: string): string {
     const source = newsSource(item.sourceId);
     const published = item.publishedAt ? ` · Published <time datetime="${esc(item.publishedAt)}">${esc(newsDate(item.publishedAt))}</time>` : '';
     return (
-      `<li><article><h2><a href="${esc(item.url)}" rel="noopener">${esc(item.title)}</a></h2>` +
+      `<li><article>` +
+      (item.image
+        ? `<img src="${esc(item.image)}" alt="${esc(item.imageAlt ?? '')}" loading="lazy" referrerpolicy="no-referrer" width="624" height="351">`
+        : '') +
+      `<h2><a href="${esc(item.url)}" rel="noopener">${esc(item.title)}</a></h2>` +
       `<p>${esc(source?.name ?? '')}${published} · Loaded <time datetime="${esc(item.loadedAt)}">${esc(newsDate(item.loadedAt))}</time></p>` +
       (item.summary ? `<p>${esc(item.summary)}</p>` : '') +
       (item.keywords.length ? `<p>Keywords: ${item.keywords.map(esc).join(', ')}</p>` : '') +

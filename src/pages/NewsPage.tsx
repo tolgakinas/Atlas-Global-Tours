@@ -7,9 +7,47 @@ import {
   newsDate,
   newsKeywordCounts,
   newsSource,
+  type NewsItem,
 } from '../data/news';
 
 const TOP_KEYWORDS = 16;
+
+/**
+ * The article's own cover photo, shown from the publisher's server and linked
+ * to the article. Falls back to a plain panel with the source name when a read
+ * has no photo or the publisher's image fails to load.
+ */
+const NewsCardImage: React.FC<{ item: NewsItem; sourceName: string; eager: boolean }> = ({ item, sourceName, eager }) => {
+  const [failed, setFailed] = useState(false);
+  const showImage = Boolean(item.image) && !failed;
+  return (
+    <a
+      href={item.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      tabIndex={-1}
+      aria-hidden="true"
+      className="group block aspect-[16/9] overflow-hidden rounded-t-xl bg-ink"
+    >
+      {showImage ? (
+        <img
+          src={item.image}
+          alt={item.imageAlt ?? ''}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+          referrerPolicy="no-referrer"
+          onError={() => setFailed(true)}
+          className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+      ) : (
+        <span className="flex size-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-ink to-primary/80 text-white/80">
+          <Newspaper className="size-7" />
+          <span className="text-xs font-semibold tracking-wide uppercase">{sourceName}</span>
+        </span>
+      )}
+    </a>
+  );
+};
 
 export const NewsPage: React.FC = () => {
   const [sourceId, setSourceId] = useState<string>('all');
@@ -98,11 +136,13 @@ export const NewsPage: React.FC = () => {
         {visible.length === 0 ? (
           <p className="mt-10 text-sm text-muted-foreground">No reads match this filter yet.</p>
         ) : (
-          <ul className="mt-8 grid gap-5 md:grid-cols-2">
-            {visible.map((item) => {
+          <ul className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {visible.map((item, index) => {
               const source = newsSource(item.sourceId);
               return (
-                <li key={item.id} className="flex flex-col rounded-xl border border-border bg-card p-6 shadow-xs">
+                <li key={item.id} className="flex flex-col rounded-xl border border-border bg-card shadow-xs">
+                  <NewsCardImage item={item} sourceName={source?.name ?? 'Source'} eager={index < 3} />
+                  <div className="flex flex-1 flex-col p-6">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
                     <Newspaper className="size-3.5 text-primary" />
                     {source ? (
@@ -170,6 +210,7 @@ export const NewsPage: React.FC = () => {
                     </a>
                   </div>
                   </div>
+                  </div>
                 </li>
               );
             })}
@@ -218,13 +259,14 @@ export const NewsPage: React.FC = () => {
                 <a href={s.homepage} target="_blank" rel="noopener noreferrer" className="font-semibold text-foreground hover:text-primary hover:underline">
                   {s.name}
                 </a>{' '}
-                — {sourceCounts[s.id] ?? 0} reads, from its public feed
+                — {sourceCounts[s.id] ?? 0} reads, from its {s.format === 'promo-listing' ? 'latest-articles page' : 'public feed'}
               </li>
             ))}
           </ul>
           <p className="mt-3">
-            Headlines and summaries are the publishers&apos; own, taken from their public feeds and checked every 24 hours. Articles
-            belong to their publishers and open on their sites. &ldquo;Loaded&rdquo; is the date a read first appeared here.
+            Headlines, summaries and cover photos are the publishers&apos; own, taken from their public feeds and article share
+            tags and checked every 24 hours; photos are shown from the publishers&apos; servers. Sponsored posts are left out.
+            Articles belong to their publishers and open on their sites. &ldquo;Loaded&rdquo; is the date a read first appeared here.
           </p>
         </section>
       </div>

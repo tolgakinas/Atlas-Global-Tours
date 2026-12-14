@@ -1,7 +1,8 @@
 /**
- * Travel reads for /news, pulled daily from the publishers' RSS/Atom feeds by
- * scripts/fetch-news.mjs (.github/workflows/news-refresh.yml). Only the
- * syndicated headline, short summary, date and link are stored; every read
+ * Travel reads for /news, pulled daily from the publishers' RSS/Atom feeds (or
+ * latest-articles page) by scripts/fetch-news.mjs
+ * (.github/workflows/news-refresh.yml). Only the headline, short summary, date,
+ * link and the address of the article's own share image are stored; every read
  * links back to the original article.
  */
 import NEWS_JSON from './news.json';
@@ -11,7 +12,10 @@ export interface NewsSource {
   id: string;
   name: string;
   homepage: string;
+  /** Feed URL, or the latest-articles page when format is 'promo-listing'. */
   feed: string;
+  format?: 'promo-listing';
+  timeZone?: string;
 }
 
 export interface NewsItem {
@@ -23,6 +27,9 @@ export interface NewsItem {
   author?: string;
   /** When the publisher published it (ISO). */
   publishedAt: string | null;
+  /** The article's cover/share image on the publisher's server. */
+  image?: string;
+  imageAlt?: string;
   /** When it was first pulled onto this site (ISO). */
   loadedAt: string;
   /** When its headline or summary last changed upstream (ISO). */

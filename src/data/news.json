@@ -1,6 +1,26 @@
 {
-  "updatedAt": "2026-12-14T13:31:18Z",
+  "updatedAt": "2026-12-14T13:47:29Z",
   "items": [
+    {
+      "id": "84b7a39fbe1cd4e4",
+      "sourceId": "afar",
+      "title": "The Best Christmas Trip in North America Feels Like Europe, Without the Jet Lag",
+      "url": "https://www.afar.com/magazine/quebec-city-at-christmas-what-to-do-eat-and-where-to-stay",
+      "summary": "A Québec City local shares how she spends the holidays in the city, from a German Christmas market and a historic toboggan run to a ferry ride with the best city views.",
+      "author": "Pamela MacNaughtan",
+      "publishedAt": "2026-12-14T13:00:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/318aeff/2147483647/strip/true/crop/3000x1679+0+321/resize/840x470!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2Fec%2Fc7%2F78b4c0d6406795bfbd66234983d5%2F11-gc-hero-shutterstock-2720891621.jpg",
+      "imageAlt": "Quebec City, Quebec, Canada - December 18 2025: Old Quebec City decorated with Christmas decorations, lights, with a market selling Christmas oriented merchandise.",
+      "loadedAt": "2026-12-14T13:47:29Z",
+      "keywords": [
+        "Holiday Travel",
+        "Québec City",
+        "Food & Drink",
+        "History",
+        "Culture",
+        "Winter Travel"
+      ]
+    },
     {
       "id": "38f6dbdd31cc8d63",
       "sourceId": "bbc-travel",
@@ -8,11 +28,28 @@
       "url": "https://www.bbc.com/travel/article/20261211-julmust-the-swedish-holiday-soda-that-rivals-coke",
       "summary": "Each Christmas, julmust takes the nation by storm",
       "publishedAt": "2026-12-14T13:00:00.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
+      "image": "https://ychef.files.bbci.co.uk/624x351/p0pstcn7.jpg",
+      "loadedAt": "2026-12-14T13:47:29Z",
       "keywords": [
         "Sweden",
         "Food & Drink",
         "Culture"
+      ]
+    },
+    {
+      "id": "67571f6c10488e9d",
+      "sourceId": "afar",
+      "title": "Why Do Airplanes Dim the Cabin Lights During Takeoff and Landing?",
+      "url": "https://www.afar.com/magazine/why-airplanes-dim-cabin-lights-for-takeoff-and-landing",
+      "summary": "One of the many mysteries of air travel actually has a potentially life-saving explanation.",
+      "author": "Ramsey Qubein",
+      "publishedAt": "2026-12-14T08:35:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/919f8a2/2147483647/strip/true/crop/3000x1500+0+493/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2Ffd%2F4f%2Fb3d5c0464e1dac3cb5f24b50a8cd%2F14-cabindimlights-takenori-okada-mii-f5bjfrs-unsplash.jpg",
+      "imageAlt": "Airplane Cabin",
+      "loadedAt": "2026-12-14T13:47:29Z",
+      "keywords": [
+        "Air Travel",
+        "History"
       ]
     },
     {
@@ -22,9 +59,9 @@
       "url": "https://www.bbc.com/travel/article/20261211-perus-mysterious-talking-knots",
       "summary": "Peruvian artisans are teaching travellers to tie ancient \"talking knots\"",
       "publishedAt": "2026-12-13T14:00:00.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
+      "image": "https://ychef.files.bbci.co.uk/624x351/p0psprcn.jpg",
+      "loadedAt": "2026-12-14T13:47:29Z",
       "keywords": [
-        "Peru",
         "Museums & Art",
         "History"
       ]
@@ -36,10 +73,61 @@
       "url": "https://www.bbc.com/travel/article/20261210-camping-all-alone-in-the-okefenokee-swamp",
       "summary": "It's home to 20,000 alligators and no people",
       "publishedAt": "2026-12-12T14:00:00.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
+      "image": "https://ychef.files.bbci.co.uk/624x351/p0psrrp8.jpg",
+      "loadedAt": "2026-12-14T13:47:29Z",
       "keywords": [
-        "United States",
         "Nature & Wildlife"
+      ]
+    },
+    {
+      "id": "08b6803d4fbff805",
+      "sourceId": "afar",
+      "title": "Rome Just Opened Several Major Ancient Sites to Visitors, Including a Gladiator School and Mosaic Masterpiece",
+      "url": "https://www.afar.com/magazine/rome-opens-several-ancient-sites-to-visitors",
+      "summary": "Following archaeological excavations and restoration efforts, there's never been a better time for history lovers to visit the Italian capital with a number of significant Ancient Roman sites newly accessible to the public.",
+      "author": "Erica Firpo",
+      "publishedAt": "2026-12-11T20:15:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/50196ba/2147483647/strip/true/crop/3000x1500+0+78/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2F8a%2F2e%2F095c1f1b446fa24440d1b31451de%2Fitaly-ludus-magnus-rome-pr-min10970.jpg",
+      "imageAlt": "The Ludus Magnus gladiator training complex with Rome's Colosseum in the background",
+      "loadedAt": "2026-12-14T13:47:29Z",
+      "keywords": [
+        "Rome",
+        "History"
+      ]
+    },
+    {
+      "id": "fc3c670448eafc2d",
+      "sourceId": "afar",
+      "title": "A British Bed-and-Breakfast Concept With Serious Culinary Cred Arrives in California’s Wine Country",
+      "url": "https://www.afar.com/hotels/in-depth-review-of-the-selvedge-a-single-thread-inn",
+      "summary": "The new 11-room inn by the team behind the three-Michelin-starred SingleThread reimagines the British bed-and-breakfast in the heart of California wine country.",
+      "author": "Erin Feher",
+      "publishedAt": "2026-12-11T18:03:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/f9d3208/2147483647/strip/true/crop/3000x1500+0+250/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2F0d%2F68%2Fe2c8d5864911ab34a4bbabe40337%2Fdiptych-the-selvedge-exterior-adahliacole-colinpeck.jpg",
+      "imageAlt": "Selvedge exterior and interior",
+      "loadedAt": "2026-12-14T13:47:29Z",
+      "keywords": [
+        "Hotels",
+        "United Kingdom",
+        "California",
+        "Food & Drink"
+      ]
+    },
+    {
+      "id": "2ec79e859dcd3f49",
+      "sourceId": "afar",
+      "title": "Inside the New Guggenheim Abu Dhabi: What to See at Frank Gehry’s Final Museum",
+      "url": "https://www.afar.com/magazine/visiting-the-guggenheim-abu-dhabi-tickets-hours-tips",
+      "summary": "The Guggenheim Abu Dhabi opens to the public December 11 in the UAE capital's burgeoning Saadiyat Cultural District. We got an early look.",
+      "author": "Katy Gillett",
+      "publishedAt": "2026-12-11T16:24:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/00245cc/2147483647/strip/true/crop/3000x1500+0+250/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2F61%2Fac%2F6f1192b642c49ff76a8a9f59b93c%2F11-hero-guggenheim-abu-dhabi-architecture-4.jpg",
+      "imageAlt": "Guggenheim Abu Dhabi opens with a weekend of special programming.",
+      "loadedAt": "2026-12-14T13:47:29Z",
+      "keywords": [
+        "Museums & Art",
+        "Abu Dhabi",
+        "Culture"
       ]
     },
     {
@@ -47,10 +135,11 @@
       "sourceId": "suitcase",
       "title": "Inside Kai, Copenhagen’s Palatial New Public Bathhouse",
       "url": "https://suitcasemag.com/kai-copenhagen-bathhouse-first-look/",
-      "summary": "",
+      "summary": "The Kengo Kuma masterpiece is Copenhagen’s newest swim spot – and visiting costs less than a smørrebrød open sandwich.",
       "author": "James Manning",
       "publishedAt": "2026-12-11T15:17:36.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
+      "image": "https://suitcasemag.com/wp-content/uploads/2026/12/kai-copenhagen-hero-giuseppe-liverino.jpg",
+      "loadedAt": "2026-12-14T13:47:29Z",
       "keywords": [
         "Architecture",
         "Copenhagen",
@@ -60,33 +149,123 @@
       ]
     },
     {
+      "id": "22d6f6143cd81249",
+      "sourceId": "afar",
+      "title": "Which State Really Has the Best Snow on Earth?",
+      "url": "https://www.afar.com/magazine/why-does-utah-claim-to-have-the-best-snow-on-earth",
+      "summary": "Utah has trademarked the “greatest snow on earth”—here’s the science behind the claim, how other ski destinations compare, and what climate change means for the powder.",
+      "author": "Joey Skladany",
+      "publishedAt": "2026-12-11T14:18:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/8d146ba/2147483647/strip/true/crop/3000x1500+0+250/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2F16%2Fc9%2F79bcfa0f419380f534745a42affd%2F10-bestsnow-header-vsl-skiresorts-hirez-austendiamondphotography-87-2.jpg",
+      "imageAlt": "Ski Resort in Salt Lake City",
+      "loadedAt": "2026-12-14T13:47:29Z",
+      "keywords": [
+        "Winter Sports",
+        "Utah",
+        "Outdoors",
+        "Winter Travel"
+      ]
+    },
+    {
       "id": "43f314a45361b9d8",
       "sourceId": "bbc-travel",
       "title": "The world's largest museum is opening in India",
       "url": "https://www.bbc.com/travel/article/20261210-india-is-opening-the-worlds-largest-museum",
       "summary": "It will aim to tell the 5,000-year story of 1.5 billion people",
       "publishedAt": "2026-12-11T13:00:00.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
+      "image": "https://ychef.files.bbci.co.uk/624x351/p0psjg72.jpg",
+      "loadedAt": "2026-12-14T13:47:29Z",
       "keywords": [
         "India",
         "Museums & Art"
       ]
     },
     {
-      "id": "559dc99b132e3ac8",
+      "id": "133283e81d476343",
       "sourceId": "afar",
-      "title": "7 Unforgettable Reasons to Visit Greenland",
-      "url": "https://www.afar.com/magazine/7-unforgettable-reasons-to-visit-greenland",
-      "summary": "Discover 7 reasons to visit Greenland on an expedition cruise, from exploring icebergs and Arctic wildlife to experiencing Inuit culture and local cuisine.",
-      "publishedAt": "2026-12-10T21:39:49.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
+      "title": "This Small European City Is the Ultimate Must-Visit for Christmas Lovers",
+      "url": "https://www.afar.com/magazine/a-winter-guide-to-salzburg-austria",
+      "summary": "Mozart's hometown offers a more intimate Christmas market experience.",
+      "author": "Joe Flick",
+      "publishedAt": "2026-12-11T09:56:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/c858d5b/2147483647/strip/true/crop/3000x1500+0+250/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2F41%2F5b%2F1581f87346fdae6bca816aad5f4a%2F10-2212-christkindlmarkt-005gmb-0068-pano.jpg",
+      "imageAlt": "©TSG Tourismus Salzburg GmbH/G. Breitegger",
+      "loadedAt": "2026-12-14T13:47:29Z",
       "keywords": [
-        "Greenland",
-        "Arctic",
+        "Holiday Travel",
         "Food & Drink",
         "Culture",
+        "Winter Travel"
+      ]
+    },
+    {
+      "id": "b89a78d97cee9180",
+      "sourceId": "afar",
+      "title": "The Next Time You Fly into the USA on a Connecting Flight, You May Be Able to Skip This Frustrating Procedure",
+      "url": "https://www.afar.com/magazine/why-do-you-have-to-re-check-your-bag-on-connecting-flights",
+      "summary": "Ever wondered why you have to collect and recheck your luggage after landing in the United States? We sought out some answers.",
+      "author": "Bailey Berg",
+      "publishedAt": "2026-12-10T22:24:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/3df68be/2147483647/strip/true/crop/3000x1500+0+250/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2F33%2Ff8%2F26c5508841c886c4e2086d74b096%2Fricardo-cruz-tcx-2yadfj4-unsplash.jpg",
+      "imageAlt": "A black-and-white image of a person looking closely at a flight departures board at the airport",
+      "loadedAt": "2026-12-14T13:47:29Z",
+      "keywords": [
+        "Air Travel",
+        "United States"
+      ]
+    },
+    {
+      "id": "ea1ba85f892cbc59",
+      "sourceId": "afar",
+      "title": "Sauna Lifts, Slingshots, and Other Fun Gondolas, Whether You Ski or Not",
+      "url": "https://www.afar.com/magazine/unusual-gondolas-and-lifts-to-ride-even-if-you-dont-ski",
+      "summary": "From Utah to Finland, ride up mountains on some of the strangest mechanisms in the world.",
+      "author": "Andy Cochrane",
+      "publishedAt": "2026-12-10T20:43:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/629fccc/2147483647/strip/true/crop/3000x1500+0+252/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2F19%2F5d%2F3eafa4c549f78e164dd2ec154243%2F10-gondola-sauna-esko-liukas-saunagondola3.jpg",
+      "imageAlt": "Sauna Gondola at Ylläs Ski Resort",
+      "loadedAt": "2026-12-14T13:47:29Z",
+      "keywords": [
+        "Finland",
+        "Utah",
         "Nature & Wildlife",
-        "Cruises"
+        "Outdoors",
+        "Wellness"
+      ]
+    },
+    {
+      "id": "4dd1931549bbeeb4",
+      "sourceId": "afar",
+      "title": "The 20 Best Luxury Resorts in Bali and the Indonesian Islands",
+      "url": "https://www.afar.com/hotels/best-resorts-bali-indonesia",
+      "summary": "Surf, sand, culture, and craftsmanship—these are 20 of the best properties on Bali and across the Indonesian archipelago.",
+      "author": "Kathryn Romeyn",
+      "publishedAt": "2026-12-10T15:39:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/1e67a20/2147483647/strip/true/crop/5979x2990+0+498/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2F7d%2Ffc%2Fcabba280488db1e9a57ede1ebbdb%2Fbps06021-hdr-24661807-1.jpg",
+      "imageAlt": "The bathtubs at Buahan, a Banyan Tree Escape face the Balinese jungle.",
+      "loadedAt": "2026-12-14T13:47:29Z",
+      "keywords": [
+        "Hotels",
+        "Bali",
+        "Culture",
+        "Beaches & Islands"
+      ]
+    },
+    {
+      "id": "8299c8070d2f9f81",
+      "sourceId": "afar",
+      "title": "Gifts for Travelers Who Love to Fly: Airline Merch They’ll Actually Wear",
+      "url": "https://www.afar.com/magazine/best-gifts-for-frequent-fliers-airline-merch-theyll-love",
+      "summary": "From American's retro-logo denim jacket to Cathay Pacific's 747-inspired bags, these airline merch picks make stylish (and nerdy) holiday gifts for frequent fliers.",
+      "author": "Billie Cohen",
+      "publishedAt": "2026-12-10T13:35:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/9882fce/2147483647/strip/true/crop/2000x1000+0+167/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2F60%2F91%2Fb6110eef4da08abc7705246c39e3%2Fairlinemerch-lede.jpg",
+      "imageAlt": "AirlineMerch_Lede.jpg",
+      "loadedAt": "2026-12-14T13:47:29Z",
+      "keywords": [
+        "Packing & Gear",
+        "Culture",
+        "Air Travel"
       ]
     },
     {
@@ -96,10 +275,66 @@
       "url": "https://www.bbc.com/travel/article/20261209-turkeys-11000-year-old-mysteries-carved-into-stone",
       "summary": "New discoveries are unearthing mysterious stories from the distant past",
       "publishedAt": "2026-12-10T13:00:00.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
+      "image": "https://ychef.files.bbci.co.uk/624x351/p0psbfvx.jpg",
+      "loadedAt": "2026-12-14T13:47:29Z",
       "keywords": [
         "Türkiye",
         "History"
+      ]
+    },
+    {
+      "id": "e269fbb685d42a2c",
+      "sourceId": "afar",
+      "title": "The Essential Guide to Visiting Taos, New Mexico, in Winter",
+      "url": "https://www.afar.com/magazine/things-to-do-in-taos-in-the-winter",
+      "summary": "Here's everything you need to know about traveling to Taos in the winter—snowshoes not necessary.",
+      "author": "Mae Hamilton",
+      "publishedAt": "2026-12-09T23:33:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/7176010/2147483647/strip/true/crop/3000x1500+0+492/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2F01%2F6d%2F640d48854164ae3111054400a479%2F9-taos-ski-shutterstock-2693733763.jpg",
+      "imageAlt": "Taos Ski Valley, nestled in the Sangre de Cristo Mountains of northern New Mexico, is the state's largest ski resort.<br/><br/><br/>",
+      "loadedAt": "2026-12-14T13:47:29Z",
+      "keywords": [
+        "Travel Tips",
+        "New Mexico",
+        "Taos",
+        "Winter Travel"
+      ]
+    },
+    {
+      "id": "3d19737440808d79",
+      "sourceId": "afar",
+      "title": "Forget the Ski Slopes: These 12 Restaurants Are Why You Should Visit Colorado Now",
+      "url": "https://www.afar.com/magazine/best-restaurants-in-colorado",
+      "summary": "From Taiwanese food in Denver to Afro-Mediterranean cuisine in Aspen, the chefs at these 12 restaurants are making culinary magic in the Rocky Mountains.",
+      "author": "Nicholas DeRenzo",
+      "publishedAt": "2026-12-09T17:41:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/4d321c5/2147483647/strip/true/crop/3000x1500+0+251/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2Fab%2Ff2%2F528569f5489cba2efeb4728f6990%2Falma-opening-menu-115.jpg",
+      "imageAlt": "Plates with Mexican food, including a piece of fish with greens, tostadas, and tartare, being prepared by a chef with tattooed hands ",
+      "loadedAt": "2026-12-14T13:47:29Z",
+      "keywords": [
+        "Food & Drink",
+        "Colorado",
+        "Aspen",
+        "Denver",
+        "Nature & Wildlife",
+        "Outdoors"
+      ]
+    },
+    {
+      "id": "1949e1b7d71eb5dd",
+      "sourceId": "afar",
+      "title": "6 U.S. Mainland Beaches That Look Straight out of the Caribbean",
+      "url": "https://www.afar.com/magazine/us-beaches-that-feel-like-the-caribbean",
+      "summary": "Caribbean beaches are gorgeous, but the lower 48 has its own beautiful stretches of sand.",
+      "author": "Becca Blond",
+      "publishedAt": "2026-12-09T16:48:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/96f2315/2147483647/strip/true/crop/3000x1500+0+250/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2F6e%2F3e%2F43b100474a6291cfee39f4a28ec8%2F9-mainlandbeaches-miami-luise-and-nic-4wno0xvb6ba-unsplash.jpg",
+      "imageAlt": "A street in Miami with art deco buildings, palm trees, and a green bike path",
+      "loadedAt": "2026-12-14T13:47:29Z",
+      "keywords": [
+        "Beaches & Islands",
+        "United States",
+        "Caribbean"
       ]
     },
     {
@@ -107,10 +342,11 @@
       "sourceId": "suitcase",
       "title": "At This Japanese Hotel You Can Meet the Maker Who Designed Your Room",
       "url": "https://suitcasemag.com/bed-and-craft-inami-japan-hotel-review/",
-      "summary": "",
+      "summary": "In Inami, Bed and Craft’s suites are dreamt up by local craftspeople.",
       "author": "James Manning",
       "publishedAt": "2026-12-09T15:23:40.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
+      "image": "https://suitcasemag.com/wp-content/uploads/2026/12/9-suitcase_hero_PC_Lucy_Kehoe_DSCF1484.jpg",
+      "loadedAt": "2026-12-14T13:47:29Z",
       "keywords": [
         "Design",
         "Hotels",
@@ -119,20 +355,103 @@
       ]
     },
     {
-      "id": "a37270c338aa98f5",
+      "id": "68156295c9c16c79",
       "sourceId": "afar",
-      "title": "5-Day Asturias Road Trip Through Northern Spain",
-      "url": "https://www.afar.com/magazine/5-day-asturias-road-trip-through-northern-spain",
-      "summary": "Plan an Asturias road trip through northern Spain, with stops in mountain villages, historic Oviedo, traditional cider houses, coastal trails, and local restaurants.",
-      "publishedAt": "2026-12-07T21:04:44.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
+      "title": "14 Google Maps Tricks That Make Trip Planning Easier",
+      "url": "https://www.afar.com/magazine/the-google-maps-features-all-travelers-should-know-about",
+      "summary": "Its newest AI tools can build a day-by-day itinerary and tell you which bookmarked restaurant has a table tonight. Its older, overlooked features are just as handy once you land.",
+      "author": "Billie Cohen",
+      "publishedAt": "2026-12-09T14:26:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/7ca53c6/2147483647/strip/true/crop/3000x1500+0+317/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2Fbb%2Fcc%2F03b1a2534d4981da4e4e0c7907b4%2F9-googlemaps-antonio-gross-lszyprm8aky-unsplash.jpg",
+      "imageAlt": "google maps",
+      "loadedAt": "2026-12-14T13:47:29Z",
       "keywords": [
-        "Spain",
-        "Asturias",
-        "Food & Drink",
-        "History",
+        "Travel Tips",
+        "Food & Drink"
+      ]
+    },
+    {
+      "id": "a0df8ec26c511e23",
+      "sourceId": "afar",
+      "title": "These Cookbook Shops Are Worth Planning a Trip Around, for the Cooking Classes, Tastings, and Chef Talks",
+      "url": "https://www.afar.com/magazine/5-culinary-bookstores-across-the-us-that-offer-more-than-just-recipes",
+      "summary": "Eat up!",
+      "author": "Emma Orlow",
+      "publishedAt": "2026-12-08T22:31:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/a1911a5/2147483647/strip/true/crop/1281x641+0+56/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2F8d%2F0c%2F413eef4acad70a6e864e362dabe4%2Foriginal-omnivore-handout.jpg",
+      "imageAlt": "Collect vintage culinary tomes? Make San Francisco’s Omnivore Books on Food your next stop.",
+      "loadedAt": "2026-12-14T13:47:29Z",
+      "keywords": [
         "Culture",
-        "Nature & Wildlife"
+        "Food & Drink"
+      ]
+    },
+    {
+      "id": "1e1de13dc5d0fb9a",
+      "sourceId": "afar",
+      "title": "You Have to Snowshoe or Ski at Night to Reach These 8 Winter Dinners",
+      "url": "https://www.afar.com/magazine/winter-dinners-you-can-only-reach-by-ski-or-snowshoe",
+      "summary": "From a candlelit yurt in the Colorado Rockies to an open-fire feast in Finnish Lapland, these memorable meals are worth trekking for.",
+      "author": "Bailey Berg",
+      "publishedAt": "2026-12-08T18:42:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/f8df5b0/2147483647/strip/true/crop/3000x1500+0+500/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2Fff%2F40%2Ffe3396c0448db8c30db53e3d9028%2F8-snowshoe-palisadetahoe-snow-shoe-dinner-50.jpg",
+      "imageAlt": "People in snow",
+      "loadedAt": "2026-12-14T13:47:29Z",
+      "keywords": [
+        "Colorado",
+        "Food & Drink",
+        "Outdoors",
+        "Winter Travel"
+      ]
+    },
+    {
+      "id": "0819c1476ce8a874",
+      "sourceId": "afar",
+      "title": "The 10 Best Places to Travel in February",
+      "url": "https://www.afar.com/magazine/10-best-places-to-travel-in-february",
+      "summary": "Take flight in February.",
+      "author": "Mark Ellwood",
+      "publishedAt": "2026-12-08T17:48:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/828f2b7/2147483647/strip/true/crop/3000x1500+0+262/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2Fdc%2Fb7%2Fc2baf8204f5d935bf4e71d6b8189%2F8-febtravel-nils-huenerfuerst-8yyz4fmxpkq-unsplash.jpg",
+      "imageAlt": "Astoria-Megler Bridge / Oregon",
+      "loadedAt": "2026-12-14T13:47:29Z",
+      "keywords": [
+        "Air Travel",
+        "Trip Ideas"
+      ]
+    },
+    {
+      "id": "5034d5611d14974b",
+      "sourceId": "afar",
+      "title": "6 U.S. Ski Resorts Where You Can Have the Slopes to Yourself",
+      "url": "https://www.afar.com/magazine/crowd-free-ski-resorts-in-the-us",
+      "summary": "Don't want to fight the lift lines on your next ski trip? Consider these six resorts around the United States.",
+      "author": "Anna Fiorentino",
+      "publishedAt": "2026-12-07T18:25:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/65f9709/2147483647/strip/true/crop/2048x1024+0+273/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2Fc8%2Ff3%2Fb5bd591b484a893945e6ee7abe05%2F7-skiresort-saddleback-001vc1-8-23hr0218.jpg",
+      "imageAlt": "Saddleback Ski resort",
+      "loadedAt": "2026-12-14T13:47:29Z",
+      "keywords": [
+        "Winter Sports",
+        "United States",
+        "Hotels",
+        "Outdoors"
+      ]
+    },
+    {
+      "id": "7407242f425fcf05",
+      "sourceId": "afar",
+      "title": "Dallas Fort Worth Airport Just Added Private Spaces You Can Book Without Lounge Status",
+      "url": "https://www.afar.com/magazine/gate-escape-private-rental-spaces-open-at-dallas-airport",
+      "summary": "The company Gate Escape has unveiled its first airport location in DFW’s Terminal A with individual work and entertainment spaces to rent.",
+      "author": "Bailey Berg",
+      "publishedAt": "2026-12-07T17:26:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/101e6a4/2147483647/strip/true/crop/2048x1024+0+256/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2F4b%2Faf%2Fa713ceb34a7db30d1de29012fa74%2Fgate-escape-dfw-01-storefront.jpg",
+      "imageAlt": "The exterior of Gate Escape, with cubicles travelers can rent, at Dallas Fort-Worth Airport",
+      "loadedAt": "2026-12-14T13:47:29Z",
+      "keywords": [
+        "Air Travel",
+        "Dallas"
       ]
     },
     {
@@ -142,7 +461,8 @@
       "url": "https://www.bbc.com/travel/article/20261205-the-safari-helping-rescue-the-worlds-most-trafficked-mammal",
       "summary": "\"This is the first time many people get to see a pangolin with their own eyes\"",
       "publishedAt": "2026-12-07T13:00:00.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
+      "image": "https://ychef.files.bbci.co.uk/624x351/p0prlq8g.jpg",
+      "loadedAt": "2026-12-14T13:47:29Z",
       "keywords": [
         "Mozambique",
         "Nature & Wildlife",
@@ -156,7 +476,8 @@
       "url": "https://www.bbc.com/travel/article/20261203-why-some-spaniards-pronounce-words-with-a-th-sound",
       "summary": "Why does \"cerveza\" sound different in Madrid and Seville?",
       "publishedAt": "2026-12-06T14:00:00.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
+      "image": "https://ychef.files.bbci.co.uk/624x351/p0pr9dyb.jpg",
+      "loadedAt": "2026-12-14T13:47:29Z",
       "keywords": [
         "Spain",
         "Madrid",
@@ -171,10 +492,58 @@
       "url": "https://www.bbc.com/travel/article/20261203-julmys-the-swedish-art-of-christmas-cosiness",
       "summary": "How to get into the Christmas spirit like a Swede",
       "publishedAt": "2026-12-05T14:00:00.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
+      "image": "https://ychef.files.bbci.co.uk/624x351/p0pr8n15.jpg",
+      "loadedAt": "2026-12-14T13:47:29Z",
       "keywords": [
         "Sweden",
         "Culture"
+      ]
+    },
+    {
+      "id": "9d6312a7c44c5414",
+      "sourceId": "afar",
+      "title": "Inside the New Private Miami Airport Terminal Reviving the Golden Age of Air Travel",
+      "url": "https://www.afar.com/magazine/a-review-of-ps-miami-miamis-airports-new-private-terminal",
+      "summary": "Welcome to PS MIA at Miami Airport, a restored Pan Am landmark that lets commercial travelers bypass the crowds at the Miami airport, sip champagne, and ride to their aircraft in a chauffeured BMW.",
+      "author": "Paul Rubio",
+      "publishedAt": "2026-12-04T23:39:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/52785b8/2147483647/strip/true/crop/3000x1500+0+251/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2F94%2F76%2F76cdc519453db74282fa14e1a4f6%2F20260610-jennapeffley-reserveps-mia-shot5-ctyd-0664.jpg",
+      "imageAlt": "The courtyard area of the PS Miami private airport terminal experience with decorative pools and striped lounge chairs all around",
+      "loadedAt": "2026-12-14T13:47:29Z",
+      "keywords": [
+        "Air Travel",
+        "Miami"
+      ]
+    },
+    {
+      "id": "b8b933a38548935c",
+      "sourceId": "afar",
+      "title": "New York City’s JFK Airport Debuts Its First New Terminal in Nearly Two Decades",
+      "url": "https://www.afar.com/magazine/a-first-look-at-jfks-new-terminal-6",
+      "summary": "We were at JFK as Terminal 6 opened to the public. Here’s the info, including the airlines it will serve, what’s inside, the lounges that will debut, and travelers’ first reactions.",
+      "author": "Rachel Chang",
+      "publishedAt": "2026-12-04T23:35:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/3aba4cc/2147483647/strip/true/crop/2560x1280+0+172/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2Fdc%2F90%2Fe77e76334b38b99c113d6e9ac153%2F2026jg18-009-edit-scaled.jpg",
+      "imageAlt": "A bright-and-airy central hall in the new Terminal 6 at JFK Airport with high ceilings and a large oval-shaped skylight",
+      "loadedAt": "2026-12-14T13:47:29Z",
+      "keywords": [
+        "Air Travel",
+        "New York"
+      ]
+    },
+    {
+      "id": "c992fed1e53db5b5",
+      "sourceId": "afar",
+      "title": "United Fliers Can Now Skip Bag Recheck and Security on Select International Flight Connections",
+      "url": "https://www.afar.com/magazine/united-joins-tsas-one-stop-security-program",
+      "summary": "United is the latest airline to join TSA's One Stop Security program. Here's what the means for travelers.",
+      "author": "Bailey Berg",
+      "publishedAt": "2026-12-04T17:32:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/026dc4d/2147483647/strip/true/crop/3000x1500+0+250/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2F73%2F88%2F0032d0774270a4643f09a5f24ba1%2Fchris-hardy-at8a-bammus-unsplash.jpg",
+      "imageAlt": "A trio of baggage claim carousels at an airport in black-and-white",
+      "loadedAt": "2026-12-14T13:47:29Z",
+      "keywords": [
+        "Air Travel"
       ]
     },
     {
@@ -184,7 +553,8 @@
       "url": "https://www.bbc.com/travel/article/20261202-ohitorisama-the-japanese-art-of-dining-alone",
       "summary": "From sushi counters to ramen booths, Japan makes eating alone a pleasure",
       "publishedAt": "2026-12-04T13:00:00.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
+      "image": "https://ychef.files.bbci.co.uk/624x351/p0pr2rhj.jpg",
+      "loadedAt": "2026-12-14T13:47:29Z",
       "keywords": [
         "Japan",
         "Food & Drink",
@@ -192,35 +562,50 @@
       ]
     },
     {
-      "id": "efa626a10fb0b8e1",
+      "id": "2d4e877fdf0efb03",
       "sourceId": "afar",
-      "title": "Turks and Caicos: Beaches, Reefs, and Island Escapes",
-      "url": "https://www.afar.com/magazine/turks-and-caicos-beaches-reefs-and-island-escapes",
-      "summary": "Plan a Turks and Caicos vacation with a guide to the islands’ best beaches, snorkeling, scuba diving, private-island resorts, outdoor activities, and wellness experiences.",
-      "publishedAt": "2026-12-03T18:27:22.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
+      "title": "After an 8-Year Pause, Delta Is Finally Returning to This Buzzing Asia City",
+      "url": "https://www.afar.com/magazine/delta-adds-singapore-to-growing-asia-flight-roster",
+      "summary": "The move follows the recent addition of nonstop flights to Manila and Tokyo, as Delta’s Asia expansion continues to advance.",
+      "author": "Bailey Berg",
+      "publishedAt": "2026-12-03T23:45:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/b2b6b73/2147483647/strip/true/crop/3000x1500+0+250/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2F60%2F00%2F2343a3214618b73d1ada44544f28%2Fmatt-briney-owhqq52gfes-unsplash.jpg",
+      "imageAlt": "Colorful buildings and hanging red lanterns on South Bridge Road in Singapore's Chinatown",
+      "loadedAt": "2026-12-14T13:47:29Z",
       "keywords": [
-        "Turks & Caicos Islands",
-        "Hotels",
-        "Nature & Wildlife",
-        "Outdoors",
-        "Beaches & Islands",
-        "Wellness"
+        "Air Travel",
+        "Tokyo",
+        "Manila"
       ]
     },
     {
-      "id": "a7b96797e5e151dc",
+      "id": "6db09a2d1666f568",
       "sourceId": "afar",
-      "title": "A Guide to Madrid’s Food, Wine, and Dining Culture",
-      "url": "https://www.afar.com/magazine/a-guide-to-madrids-food-wine-and-dining-culture",
-      "summary": "Explore Madrid’s food scene with a guide to traditional tapas bars, historic restaurants, Michelin-starred dining, local markets, regional wineries, and cocktail bars.",
-      "publishedAt": "2026-12-03T18:25:57.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
+      "title": "Where to Travel This Winter for a Warm-Weather Escape",
+      "url": "https://www.afar.com/magazine/places-to-go-if-you-want-sun-for-the-winter-holidays",
+      "summary": "Toasty sunshine is only a plane ticket away.",
+      "author": "Daliah Singer",
+      "publishedAt": "2026-12-03T17:31:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/225afb2/2147483647/strip/true/crop/3000x1500+0+250/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2F84%2F09%2F9dd05f23461c9ef0a8c610605f7e%2F2-mexico-pawel-kozak-luhglpbmwyq-unsplash.jpg",
+      "imageAlt": "Puerto Escondido",
+      "loadedAt": "2026-12-14T13:47:29Z",
       "keywords": [
-        "Madrid",
-        "Food & Drink",
-        "History",
-        "Culture"
+        "Winter Travel",
+        "Trip Ideas"
+      ]
+    },
+    {
+      "id": "b074c4cdec7b44a4",
+      "sourceId": "afar",
+      "title": "Where to Go in 2027: The Next Great Places to Travel",
+      "url": "https://www.afar.com/magazine/the-best-places-to-travel-in-2027",
+      "summary": "These 14 global destinations are making a name, staking their claim, and changing the way we travel in the coming year.",
+      "publishedAt": "2026-12-03T14:46:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/71d3a6d/2147483647/strip/true/crop/6000x3000+0+0/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2Fcf%2F66%2F0bc63d6d49ea9754d44ea9a355e0%2Fwtg2027-lede.jpg",
+      "imageAlt": "WTG2027_Lede.jpg",
+      "loadedAt": "2026-12-14T13:47:29Z",
+      "keywords": [
+        "Trip Ideas"
       ]
     },
     {
@@ -230,11 +615,46 @@
       "url": "https://www.bbc.com/travel/article/20261202-sky-city-the-1000-year-old-nation-hiding-inside-the-us",
       "summary": "It's perched high atop a rock in the deserts of New Mexico",
       "publishedAt": "2026-12-03T13:00:00.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
+      "image": "https://ychef.files.bbci.co.uk/624x351/p0pr35nq.jpg",
+      "loadedAt": "2026-12-14T13:47:29Z",
       "keywords": [
-        "United States",
         "New Mexico",
         "History"
+      ]
+    },
+    {
+      "id": "8bf53fe68ee11947",
+      "sourceId": "afar",
+      "title": "9 Lantern Festivals Worth Planning a Trip Around, From Hawaiʻi to Chiang Mai",
+      "url": "https://www.afar.com/magazine/lantern-festivals-thatll-brighten-your-life",
+      "summary": "The colorful events are rooted in ancient cultural traditions.",
+      "author": "Bailey Berg",
+      "publishedAt": "2026-12-03T07:57:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/6407c45/2147483647/strip/true/crop/6048x3024+0+500/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2F74%2F05%2Fa46238c04d00a6cf285ed327663c%2F3-lanterfestival-lede-shutterstock-2559276291.jpg",
+      "imageAlt": "Rows of people-shaped lanterns lining a river at night in Seoul, South Korea",
+      "loadedAt": "2026-12-14T13:47:29Z",
+      "keywords": [
+        "Culture",
+        "History",
+        "Festivals"
+      ]
+    },
+    {
+      "id": "a91a237c859819f7",
+      "sourceId": "afar",
+      "title": "The Best Winter Road Trips in the U.S.",
+      "url": "https://www.afar.com/magazine/winter-road-trip-ideas",
+      "summary": "Why winter is the best time to take a leisurely trip through the South or visit Utah's popular national parks.",
+      "author": "Chloe Arrojado",
+      "publishedAt": "2026-12-02T19:52:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/0a8d62d/2147483647/strip/true/crop/2500x1250+0+209/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2Fdd%2F95%2Fe4b3db3141cd8b6a64ccf91483da%2F1-roadtrips-gc-jason-thompson-ds3undx6inq-unsplash.jpg",
+      "imageAlt": "Grand Canyon",
+      "loadedAt": "2026-12-14T13:47:29Z",
+      "keywords": [
+        "Road Trips",
+        "United States",
+        "Utah",
+        "Winter Travel"
       ]
     },
     {
@@ -242,10 +662,11 @@
       "sourceId": "suitcase",
       "title": "This Korean Hotel is an Architectural Marvel on a Volcanic Island",
       "url": "https://suitcasemag.com/podo-hotel-jeju-review-architecture-art-volcanic-island/",
-      "summary": "",
+      "summary": "It’s an architectural marvel on a volcanic island.",
       "author": "James Manning",
       "publishedAt": "2026-12-02T16:42:00.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
+      "image": "https://suitcasemag.com/wp-content/uploads/2026/12/2-SUITCASE_PODO-HOTEL_exterior_cr.-PodoHotel-4-1500x1000.jpg",
+      "loadedAt": "2026-12-14T13:47:29Z",
       "keywords": [
         "Architecture",
         "Museums & Art",
@@ -256,14 +677,49 @@
       ]
     },
     {
+      "id": "c415a387990d5927",
+      "sourceId": "afar",
+      "title": "Flight Canceled? How Your Points and Miles Could Help Get You Home",
+      "url": "https://www.afar.com/magazine/how-to-use-points-and-miles-as-a-holiday-flight-backup-plan",
+      "summary": "After a nationwide ground stop, points experts explain how award flights, hotel points, and card protections can act as insurance for December trips.",
+      "author": "Bailey Berg",
+      "publishedAt": "2026-12-02T15:00:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/39af071/2147483647/strip/true/crop/3872x1936+0+328/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2Fe6%2Fbb%2Fbd74112026942e6bfbd9c2745bfd%2Foriginal-shutterstock-53286562.jpg",
+      "imageAlt": "Europe Flight Canceled or Delayed? This EU Law Ensures Compensation",
+      "loadedAt": "2026-12-14T13:47:29Z",
+      "keywords": [
+        "Points & Miles",
+        "Hotels",
+        "Air Travel"
+      ]
+    },
+    {
+      "id": "057e34d5a08ced37",
+      "sourceId": "afar",
+      "title": "Is Southwest Going Global? A New Partnership Means Flights to Paris and Tahiti",
+      "url": "https://www.afar.com/magazine/southwest-and-french-bee-partner-on-paris-and-tahiti-flights",
+      "summary": "Southwest’s roster of international airline alliances has grown to 12, including its latest union with French Bee.",
+      "author": "Bailey Berg",
+      "publishedAt": "2026-12-01T23:36:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/c448f6a/2147483647/strip/true/crop/3000x1500+0+270/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2Ff2%2Fa8%2F79059d8b4e169fba2b001ea74667%2Ftheo-manach-h8ilwjvtwo0-unsplash.jpg",
+      "imageAlt": "View of a classic Paris building with blue skies and clouds up above and a street lamp in the foreground",
+      "loadedAt": "2026-12-14T13:47:29Z",
+      "keywords": [
+        "Air Travel",
+        "Paris",
+        "Tahiti"
+      ]
+    },
+    {
       "id": "b92d82d1e5e577d5",
       "sourceId": "suitcase",
       "title": "Inside Kanal, Belgium’s Spectacular New Art Museum",
       "url": "https://suitcasemag.com/kanal-brussels-centre-pompidou-art-museum-first-look/",
-      "summary": "",
+      "summary": "In partnership with Centre Pompidou, Kanal converts a 1930s modernist landmark into one of Europe’s largest modern art museums.",
       "author": "James Manning",
       "publishedAt": "2026-11-26T12:27:47.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
+      "image": "https://suitcasemag.com/wp-content/uploads/2026/11/27-SUITCASE_HEADER_Kanal-Exterior-Image-2-©SebastianSchaevers-1500x1000.jpg",
+      "loadedAt": "2026-12-14T13:47:29Z",
       "keywords": [
         "Architecture",
         "Museums & Art",
@@ -277,10 +733,11 @@
       "sourceId": "suitcase",
       "title": "Foraging, Cocktails and Fireside Feasting at an Intimate Foodie Retreat",
       "url": "https://suitcasemag.com/kitchen-in-the-wild-cornwall-intimate-foodie-weekend-trip/",
-      "summary": "",
+      "summary": "Kitchen in the Wild’s chef-hosted weekend retreats feature slow food, cocktails, crafts and foraging workshops.",
       "author": "James Manning",
       "publishedAt": "2026-11-24T16:07:07.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
+      "image": "https://suitcasemag.com/wp-content/uploads/2026/11/HERO_KITW-Scotland_beach-lunch_credit-Andrew-Whitton.jpg",
+      "loadedAt": "2026-12-14T13:47:29Z",
       "keywords": [
         "Food & Drink",
         "United Kingdom",
@@ -293,112 +750,17 @@
       "sourceId": "suitcase",
       "title": "Parisian Swagger Meets Roman Grandeur at a New Italian Hotel",
       "url": "https://suitcasemag.com/experimental-roma-hotel-review/",
-      "summary": "",
+      "summary": "Parisian swagger meets Roman grandeur at Experimental Group’s new Rome hotel, from the rooftop pool to the basement cocktail club.",
       "author": "James Manning",
       "publishedAt": "2026-11-20T18:44:25.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
+      "image": "https://suitcasemag.com/wp-content/uploads/2026/11/HERO_Italy_Experimental-Roma_PR_EXPERIMENTAL_JUNE262281.jpg",
+      "loadedAt": "2026-12-14T13:47:29Z",
       "keywords": [
         "Hotels",
         "Italy",
         "Rome",
+        "Food & Drink",
         "History"
-      ]
-    },
-    {
-      "id": "b382ff7491844e07",
-      "sourceId": "afar",
-      "title": "Stay Steps From the Slopes at Sundance Mountain Resort",
-      "url": "https://www.afar.com/magazine/stay-steps-from-the-slopes-at-sundance-mountain-resort",
-      "summary": "Discover the new 63-room Inn at Sundance Mountain Resort, featuring ski-in, ski-out access, expanded ski terrain, dining, and year-round activities.",
-      "publishedAt": "2026-11-19T17:07:09.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
-      "keywords": [
-        "Food & Drink",
-        "Hotels",
-        "Nature & Wildlife",
-        "Outdoors"
-      ]
-    },
-    {
-      "id": "689ff89740c05a9a",
-      "sourceId": "afar",
-      "title": "Explore Utah's Sundance Mountain Resort This Winter",
-      "url": "https://www.afar.com/magazine/explore-utahs-sundance-mountain-resort-this-winter",
-      "summary": "Plan a winter trip to Sundance Mountain Resort in Utah with details on new ski terrain, its ski-in, ski-out hotel, dining, spa amenities, and outdoor activities.",
-      "publishedAt": "2026-11-18T17:53:02.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
-      "keywords": [
-        "Utah",
-        "Food & Drink",
-        "Hotels",
-        "Nature & Wildlife",
-        "Outdoors",
-        "Wellness"
-      ]
-    },
-    {
-      "id": "45b770cd05f4d4bd",
-      "sourceId": "afar",
-      "title": "Explore Anguilla's Beaches, Food and Luxury Resorts",
-      "url": "https://www.afar.com/magazine/explore-anguillas-beaches-food-and-luxury-resorts",
-      "summary": "Plan a winter getaway to Anguilla with a guide to its best beaches, Caribbean restaurants, luxury resorts, local hospitality, and BermudAir flights.",
-      "publishedAt": "2026-11-17T16:14:33.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
-      "keywords": [
-        "Anguilla",
-        "Caribbean",
-        "Food & Drink",
-        "Hotels",
-        "Beaches & Islands"
-      ]
-    },
-    {
-      "id": "10d26f4fe0ef3d54",
-      "sourceId": "afar",
-      "title": "Explore Sundance Mountain Resort in Every Season",
-      "url": "https://www.afar.com/magazine/explore-sundance-mountain-resort-in-every-season",
-      "summary": "Explore Sundance Mountain Resort in Utah for uncrowded skiing, art workshops, mountain dining, spa experiences, live music, and year-round outdoor activities.",
-      "publishedAt": "2026-11-17T16:11:06.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
-      "keywords": [
-        "Utah",
-        "Food & Drink",
-        "Hotels",
-        "Culture",
-        "Nature & Wildlife",
-        "Outdoors"
-      ]
-    },
-    {
-      "id": "c84800e905672314",
-      "sourceId": "afar",
-      "title": "Belize Long Weekend: Reef, Rainforest and Adventure",
-      "url": "https://www.afar.com/magazine/belize-long-weekend-reef-rainforest-and-adventure",
-      "summary": "Plan a Belize long weekend with snorkeling at the Great Blue Hole, rainforest waterfall hikes, Garifuna cultural experiences, Maya ruins, and Caribbean island escapes.",
-      "publishedAt": "2026-11-16T19:56:47.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
-      "keywords": [
-        "Belize",
-        "Caribbean",
-        "History",
-        "Culture",
-        "Nature & Wildlife",
-        "Outdoors"
-      ]
-    },
-    {
-      "id": "c15cdb58b5d80e66",
-      "sourceId": "afar",
-      "title": "Things to Do in Madrid: Art, Flamenco and Culture",
-      "url": "https://www.afar.com/magazine/things-to-do-in-madrid-art-flamenco-and-culture",
-      "summary": "Explore Madrid beyond the Prado with cultural experiences including private museum tours, historic frescoes, opera, flamenco, and regional landmarks.",
-      "publishedAt": "2026-11-13T21:38:55.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
-      "keywords": [
-        "Madrid",
-        "Museums & Art",
-        "History",
-        "Culture"
       ]
     },
     {
@@ -406,10 +768,11 @@
       "sourceId": "suitcase",
       "title": "Six New Spots in Paris to Add to Your Hitlist",
       "url": "https://suitcasemag.com/paris-best-new-spots-recent-openings-hotlist/",
-      "summary": "",
+      "summary": "The best new spots in Paris include standout restaurants, bars, bakeries and culture and nightlife spaces. Bookmark them for your next trip.",
       "author": "James Manning",
       "publishedAt": "2026-11-12T16:31:45.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
+      "image": "https://suitcasemag.com/wp-content/uploads/2026/11/HERO_Paris_Le-Petit-Manis_PR.jpg",
+      "loadedAt": "2026-12-14T13:47:29Z",
       "keywords": [
         "Culture",
         "Food & Drink",
@@ -419,42 +782,15 @@
       ]
     },
     {
-      "id": "67f076c2f680967e",
-      "sourceId": "afar",
-      "title": "Waldorf Astoria Beverly Hills: A Wellness Escape",
-      "url": "https://www.afar.com/magazine/waldorf-astoria-beverly-hills-a-wellness-escape",
-      "summary": "Discover Waldorf Astoria Beverly Hills, featuring personalized wellness, La Prairie Spa treatments, rooftop swimming, fitness, fine dining, and luxury transportation around Los Angeles.",
-      "publishedAt": "2026-11-11T17:05:38.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
-      "keywords": [
-        "Los Angeles",
-        "Food & Drink",
-        "Wellness"
-      ]
-    },
-    {
-      "id": "a3a462108f669535",
-      "sourceId": "afar",
-      "title": "Celebrate Milestones at Conrad Washington, DC",
-      "url": "https://www.afar.com/magazine/celebrate-milestones-at-conrad-washington-dc",
-      "summary": "Celebrate birthdays, anniversaries, and other milestones at Conrad Washington, DC, with curated experiences, fine dining, contemporary art, and holiday events.",
-      "publishedAt": "2026-11-11T17:03:10.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
-      "keywords": [
-        "Washington",
-        "Food & Drink",
-        "Culture"
-      ]
-    },
-    {
       "id": "c22cdedd4e5b84c0",
       "sourceId": "suitcase",
       "title": "Munich’s Emerging Art Scene Has a New Place to Stay (and Play)",
       "url": "https://suitcasemag.com/the-dean-munich-autograph-collection-hotel-review/",
-      "summary": "",
+      "summary": "The Dean Munich, Autograph Collection is a stylish new opening in the Westend that’s already attracting the city’s emerging art scene.",
       "author": "James Manning",
       "publishedAt": "2026-11-06T13:21:10.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
+      "image": "https://suitcasemag.com/wp-content/uploads/2026/11/HERO_Germany_Munich_06-23-26-TD-Munich0347_credit-The-Dean-Munich.jpg",
+      "loadedAt": "2026-12-14T13:47:29Z",
       "keywords": [
         "Museums & Art",
         "Germany",
@@ -467,10 +803,11 @@
       "sourceId": "suitcase",
       "title": "On the Samhain Trail Through Ireland’s Most Mystical Places",
       "url": "https://suitcasemag.com/samhain-trail-ireland-midlands-mystical-places/",
-      "summary": "",
+      "summary": "Spend Samhain in the Heartlands of Ireland, Counties Longford and Westmeath, visiting sacred hills, burial mounds and portals to the Otherworld.",
       "author": "James Manning",
       "publishedAt": "2026-10-26T19:46:48.000Z",
-      "loadedAt": "2026-12-14T13:31:18Z",
+      "image": "https://suitcasemag.com/wp-content/uploads/2026/10/HERO_Ireland_The-Summoning-at-Dun-na-Si-Amenity-and-Heritage-Park-Moate_PR_55607289270_o_credit-Visit-Westmeath.jpg",
+      "loadedAt": "2026-12-14T13:47:29Z",
       "keywords": [
         "Autumn",
         "Culture",

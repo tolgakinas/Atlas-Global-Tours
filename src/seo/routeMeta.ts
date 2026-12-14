@@ -877,6 +877,7 @@ export function resolveRouteMeta(pathname: string, ctx: ResolveContext): RouteMe
               headline: item.title.slice(0, 110),
               url: item.url,
               datePublished: item.publishedAt || undefined,
+              image: item.image || undefined,
               keywords: item.keywords.join(', ') || undefined,
               publisher: { '@type': 'Organization', name: newsSource(item.sourceId)?.name },
             },
