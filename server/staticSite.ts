@@ -86,6 +86,9 @@ const LEGAL_NAV: Array<[string, string]> = [
   ['/sitemap', 'Sitemap'],
 ];
 
+/** Images in the no-JS page keep a reserved 16:9 box, so loading them never shifts the layout. */
+const SHELL_IMG_STYLE = 'display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:cover';
+
 function esc(value: string): string {
   return value
     .replace(/&/g, '&amp;')
@@ -324,7 +327,8 @@ function departuresSection(tour: Tour): string {
 
 function heroImage(tour: Tour): string {
   if (!tour.hero_image) return '';
-  return `<img src="${esc(tour.hero_image)}" alt="${esc(tour.title)}" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" />`;
+  // A fixed box (16:9, cropped) so the photo arriving does not push the text down (layout shift).
+  return `<img src="${esc(tour.hero_image)}" alt="${esc(tour.title)}" width="1600" height="900" style="${SHELL_IMG_STYLE}" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" />`;
 }
 
 function gallerySection(tour: Tour): string {
@@ -333,7 +337,7 @@ function gallerySection(tour: Tour): string {
   const figures = gallery
     .map((url, i) => {
       const alt = tourGalleryAlt(tour, url, i);
-      return `<figure><img src="${esc(url)}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></figure>`;
+      return `<figure><img src="${esc(url)}" alt="${esc(alt)}" width="1600" height="900" style="${SHELL_IMG_STYLE}" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></figure>`;
     })
     .join('');
   return `<section><h2>Tour gallery</h2>${figures}</section>`;
