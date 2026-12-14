@@ -65,7 +65,9 @@ const DestinationRoute: React.FC<{
   const { tours } = useTours();
   const destination = findDestinationCountry(tours, countryId);
   if (!destination) return <NotFoundPage onNavigate={onNavigate} />;
-  return <ToursPage key={destination.id} destination={destination} onSelectTour={onSelectTour} />;
+  return (
+    <ToursPage key={destination.id} destination={destination} onSelectTour={onSelectTour} onNavigate={onNavigate} />
+  );
 };
 
 // Inner layout component to access comparison context
