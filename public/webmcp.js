@@ -1,7 +1,8 @@
 /*
  * WebMCP: exposes the site's read-only tools to in-browser AI agents through
- * navigator.modelContext. Each tool runs through the site's MCP endpoint
- * (/mcp, JSON-RPC tools/call), so results match the remote MCP server.
+ * document.modelContext and/or navigator.modelContext. Each tool runs through
+ * the site's MCP endpoint (/mcp, JSON-RPC tools/call), so results match the
+ * remote MCP server.
  * Keep names, descriptions and schemas in step with server/mcpServer.ts.
  */
 (function () {
@@ -116,9 +117,23 @@
     };
   }
 
-  function register() {
-    var mc = typeof navigator !== 'undefined' && navigator.modelContext;
-    if (!mc) return false;
+  // Chrome exposes the API as document.modelContext; the W3C draft and some
+  // agents/extensions use navigator.modelContext. Register on each one present.
+  function modelContexts() {
+    var found = [];
+    var candidates = [
+      typeof document !== 'undefined' ? document.modelContext : null,
+      typeof navigator !== 'undefined' ? navigator.modelContext : null
+    ];
+    candidates.forEach(function (mc) {
+      if (mc && found.indexOf(mc) === -1) found.push(mc);
+    });
+    return found;
+  }
+
+  var registered = []; // contexts already given the tools
+
+  function registerOn(mc) {
     var tools = TOOLS.map(toWebMcpTool);
     try {
       if (typeof mc.registerTool === 'function') {
@@ -126,7 +141,7 @@
           try {
             mc.registerTool(tool);
           } catch (e) {
-            /* already registered (e.g. script loaded twice) */
+            /* already registered (e.g. by the app or a second copy of this script) */
           }
         });
         return true;
@@ -141,14 +156,20 @@
     return false;
   }
 
+  function register() {
+    modelContexts().forEach(function (mc) {
+      if (registered.indexOf(mc) === -1 && registerOn(mc)) registered.push(mc);
+    });
+    return registered.length > 0;
+  }
+
   if (!register()) {
-    // Some agents/extensions inject navigator.modelContext after the script runs.
+    // Some agents/extensions inject modelContext after the script runs.
     var tries = 0;
     var timer = setInterval(function () {
       if (register() || ++tries >= 20) clearInterval(timer);
     }, 250);
-    window.addEventListener('load', function () {
-      register();
-    });
   }
+  // Catch a context that appears late, e.g. the other of the two APIs.
+  window.addEventListener('load', register);
 })();
