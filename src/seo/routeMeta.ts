@@ -4,6 +4,7 @@
  * Pure module: no DOM, no Node APIs.
  */
 import { DESTINATION_COUNTRIES, tourMatchesCountry } from '../data/toursData.ts';
+import { destinationFaqs, destinationGuide } from '../data/destinationGuides.ts';
 import type { DestinationCountry, Tour } from '../data/toursData.ts';
 import type { Post } from '../data/postsData.ts';
 import { tourGalleryAlt } from '../utils/imageAlt.ts';
@@ -585,6 +586,7 @@ export function buildBlogPostMeta(
 export function buildDestinationMeta(country: DestinationCountry, tours: Tour[]): RouteMeta {
   const path = `/destinations/${country.id}`;
   const matching = tours.filter((t) => t.is_published !== false && tourMatchesCountry(t, country.name, country.continent));
+  const guide = destinationGuide(country.id);
   return {
     status: 200,
     title: `${country.name} Small Group Tours | ${SITE_NAME}`,
@@ -613,6 +615,20 @@ export function buildDestinationMeta(country: DestinationCountry, tours: Tour[])
         { name: 'Tours', path: '/tours' },
         { name: country.name, path },
       ]),
+      ...(guide
+        ? [
+            {
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              '@id': `${absoluteUrl(path)}#faq`,
+              mainEntity: destinationFaqs(country.name, guide).map((faq) => ({
+                '@type': 'Question',
+                name: faq.question,
+                acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 }

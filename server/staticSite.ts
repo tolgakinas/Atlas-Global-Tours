@@ -16,6 +16,8 @@
 import type { Tour } from '../src/data/toursData.ts';
 import { filterUpcomingDepartures, tourMatchesCountry } from '../src/data/toursData.ts';
 import { tourGalleryAlt } from '../src/utils/imageAlt.ts';
+import { destinationFaqs, destinationGuide } from '../src/data/destinationGuides.ts';
+import type { DestinationCountry } from '../src/data/toursData.ts';
 import type { Post } from '../src/data/postsData.ts';
 import { sanitizeJournalHtml } from '../src/utils/journalPosts.ts';
 import {
@@ -331,6 +333,33 @@ function tourDetailBody(tour: Tour, tours: Tour[]): string {
   );
 }
 
+function destinationGuideBody(country: DestinationCountry): string {
+  const guide = destinationGuide(country.id);
+  if (!guide) return '';
+  const name = esc(country.name);
+  const facts: Array<[string, string]> = [
+    ['Capital', guide.capital],
+    ['Currency', guide.currency],
+    ['Languages', guide.languages],
+    ['Time zone', guide.timeZone],
+    ['Best time to visit', guide.bestTime],
+  ];
+  return (
+    `<section><h2>Visiting ${name}</h2>` +
+    guide.overview.map((p) => `<p>${esc(p)}</p>`).join('') +
+    `<p><strong>When to go:</strong> ${esc(guide.bestTimeDetail)}</p>` +
+    `<h3>${name} at a glance</h3><dl>${facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` +
+    `<h3>Top places to visit in ${name}</h3><ul>${guide.highlights
+      .map((h) => `<li><strong>${esc(h.name)}</strong>: ${esc(h.text)}</li>`)
+      .join('')}</ul>` +
+    `<h3>Food to try</h3><ul>${guide.food.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` +
+    `<h3>Good to know</h3><ul>${guide.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` +
+    `<h3>${name} travel FAQ</h3><dl>${destinationFaqs(country.name, guide)
+      .map((f) => `<dt><strong>${esc(f.question)}</strong></dt><dd>${esc(f.answer)}</dd>`)
+      .join('')}</dl></section>`
+  );
+}
+
 function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { heading: string; content: string } {
   const tours = published(input);
   const segments = path.split('/').filter(Boolean);
@@ -401,7 +430,7 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
     const country = destinationCountriesWithTours(tours).find((c) => c.id === segments[1]);
     if (country) {
       const matching = tours.filter((t) => tourMatchesCountry(t, country.name, country.continent));
-      return { heading: titleHeading, content: intro + tourList(matching) };
+      return { heading: titleHeading, content: intro + tourList(matching) + destinationGuideBody(country) };
     }
   }
   return { heading: titleHeading, content: intro };
