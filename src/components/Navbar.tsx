@@ -61,7 +61,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
   const currencyList: Currency[] = ['USD', 'EUR', 'AUD', 'NZD', 'CAD', 'GBP'];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-white/96 backdrop-blur-md">
+    <header data-sticky-header className="sticky top-0 z-50 border-b border-border bg-white/96 backdrop-blur-md">
       <div className="container-page flex h-18 items-center justify-between gap-6 lg:gap-8">
         {/* Zone 1: Brand Wordmark */}
         <a
