@@ -39,6 +39,7 @@ import {
   type AgentFileInput,
 } from './agentFiles.ts';
 import { AGENT_SKILLS_INDEX_PATH, buildAgentSkillsIndex, loadAgentSkills } from './agentSkills.ts';
+import { ARD_MANIFEST_PATHS, buildArdManifest } from './ardManifest.ts';
 import { buildPageMarkdown } from './pageMarkdown.ts';
 import { LEGACY_PATH_REDIRECTS, LEGACY_POST_SLUGS, LEGACY_PREFIX_REDIRECTS } from './legacyUrls.ts';
 
@@ -191,6 +192,15 @@ export function registerSeoFileRoutes(app: Express, deps: SeoDeps) {
         .send(skill.content);
     });
   }
+  // ARD manifest (current and predecessor paths, same document).
+  const ardManifest = `${JSON.stringify(buildArdManifest(agentSkills), null, 2)}\n`;
+  app.get([...ARD_MANIFEST_PATHS], (_req, res) => {
+    res
+      .set('Content-Type', 'application/json; charset=utf-8')
+      .set('Access-Control-Allow-Origin', '*')
+      .set('Cache-Control', cache)
+      .send(ardManifest);
+  });
   app.get('/sitemap.xml', (_req, res) => {
     res.type('application/xml').set('Cache-Control', cache).send(buildSitemapXml(deps));
   });
