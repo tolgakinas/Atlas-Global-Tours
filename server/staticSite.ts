@@ -55,6 +55,7 @@ import { newsLinks } from '../src/data/newsLinks.ts';
 import { getTourDeal, mixedDeals, toursOnSale } from '../src/utils/tourDeals.ts';
 import { injectRouteMeta } from './seo.ts';
 import { LEGACY_PATH_REDIRECTS, LEGACY_POST_SLUGS, LEGACY_PREFIX_REDIRECTS } from './legacyUrls.ts';
+import { formatCentsWithCode } from '../src/utils/currencyFormat.ts';
 
 export interface StaticSiteInput {
   tours: Tour[];
@@ -117,13 +118,10 @@ function tourFacts(tour: Tour): string {
   }
   if (tour.countries?.length) facts.push(tour.countries.join(', '));
   if (tour.price_cents) {
-    const amount = Math.round(tour.price_cents / 100).toLocaleString('en-US');
-    const currency = (tour.currency || 'USD').toUpperCase();
-    facts.push(currency === 'USD' ? `from $${amount}` : `from ${amount} ${currency}`);
+    facts.push(`from ${formatCentsWithCode(tour.price_cents, tour.currency)}`);
     const deal = getTourDeal(tour);
     if (deal) {
-      const was = Math.round(deal.originalCents / 100).toLocaleString('en-US');
-      facts.push(`${deal.percentOff}% off, was ${currency === 'USD' ? `$${was}` : `${was} ${currency}`}`);
+      facts.push(`${deal.percentOff}% off, was ${formatCentsWithCode(deal.originalCents, tour.currency)}`);
     }
   }
   return facts.join(' · ');
@@ -231,9 +229,7 @@ function paragraphs(raw: string | undefined | null): string {
 }
 
 function money(cents: number, currency: string | undefined): string {
-  const amount = Math.round(cents / 100).toLocaleString('en-US');
-  const code = (currency || 'USD').toUpperCase();
-  return code === 'USD' ? `$${amount}` : `${amount} ${code}`;
+  return formatCentsWithCode(cents, currency);
 }
 
 function longDate(iso: string): string {

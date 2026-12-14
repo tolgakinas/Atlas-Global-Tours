@@ -21,6 +21,7 @@ import {
 import { pageUpdatedDay, tourUpdatedDay } from '../src/seo/pageDates.ts';
 import { NEWS_UPDATED_AT } from '../src/data/news.ts';
 import { LANDING_PAGES, landingTours } from '../src/data/landingPages.ts';
+import { formatCentsWithCode } from '../src/utils/currencyFormat.ts';
 
 /** The fields of a journal post these builders read. */
 export interface AgentPost {
@@ -136,9 +137,7 @@ function plain(raw: string | undefined, max = 220): string {
 
 function formatPrice(tour: Tour): string | null {
   if (!tour.price_cents) return null;
-  const amount = Math.round(tour.price_cents / 100).toLocaleString('en-US');
-  const currency = (tour.currency || 'USD').toUpperCase();
-  return currency === 'USD' ? `from $${amount}` : `from ${amount} ${currency}`;
+  return `from ${formatCentsWithCode(tour.price_cents, tour.currency)}`;
 }
 
 function tourFacts(tour: Tour): string {

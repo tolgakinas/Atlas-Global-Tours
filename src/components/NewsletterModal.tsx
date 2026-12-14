@@ -114,11 +114,11 @@ export const NewsletterModal: React.FC<NewsletterModalProps> = ({
               id="newsletter-modal-title"
               className="text-2xl sm:text-3xl font-display font-bold text-background leading-tight"
             >
-              Unlock $150 Off Your Next Expedition
+              Unlock USD 150 Off Your Next Expedition
             </h2>
 
             <p className="text-xs sm:text-sm text-background/80 max-w-lg leading-relaxed">
-              Join the Atlas Explorer Circle for early access to guaranteed small-group departures (avg. 6–8 guests, max 10), field notes from licensed local guides, and an instant $150 welcome credit voucher.
+              Join the Atlas Explorer Circle for early access to guaranteed small-group departures (avg. 6–8 guests, max 10), field notes from licensed local guides, and an instant USD 150 welcome credit voucher.
             </p>
           </div>
         </div>
@@ -142,7 +142,7 @@ export const NewsletterModal: React.FC<NewsletterModalProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-border text-xs text-muted-foreground">
             <div className="flex items-center gap-2">
               <Gift className="size-4 text-primary shrink-0" />
-              <span>$150 Welcome Credit</span>
+              <span>USD 150 Welcome Credit</span>
             </div>
             <div className="flex items-center gap-2">
               <Compass className="size-4 text-primary shrink-0" />

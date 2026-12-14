@@ -1,3 +1,4 @@
+import { formatWithCode } from './currencyFormat';
 export type PaymentPlanType = 'deposit_installments' | 'full_pay';
 export type InstallmentTerms = 1 | 2 | 3 | 4;
 
@@ -705,12 +706,7 @@ export function formatExactCurrency(amountCents: number, currency: string = 'USD
   const code = (currency || 'USD').toUpperCase();
   const amount = amountCents / 100;
   try {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: code,
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    }).format(amount);
+    return formatWithCode(amount, code, 2);
   } catch {
     return `${code} ${amount.toFixed(2)}`;
   }

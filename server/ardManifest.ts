@@ -30,7 +30,7 @@ const MCP_QUERIES = [
 const SKILL_QUERIES: Record<string, string[]> = {
   'atlas-tour-finder': [
     'plan a small group trip to Türkiye with a local guide',
-    'compare guided tours in Egypt under $3,000 per person',
+    'compare guided tours in Egypt under USD 3,000 per person',
     'find a tour with departures in May for a family of four',
     'help me book an Atlas Global Tours trip',
   ],

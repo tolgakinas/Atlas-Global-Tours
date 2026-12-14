@@ -26,6 +26,7 @@ import { CONTACT_EMAIL, CONTACT_PHONE, POSTAL_ADDRESS, SITE_NAME, absoluteUrl } 
 import { SITE_SUMMARY } from './agentFiles.ts';
 import { findLandingPage, landingTours } from '../src/data/landingPages.ts';
 import { destinationArticles } from '../src/data/destinationGuides.ts';
+import { formatCentsWithCode } from '../src/utils/currencyFormat.ts';
 
 /** The journal-post fields used here (bundled Post and stored JournalPost both fit). */
 export interface MarkdownPost {
@@ -69,7 +70,7 @@ function isDayTour(tour: Tour): boolean {
 
 function formatPrice(cents: number, currency = 'USD'): string {
   try {
-    return new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumFractionDigits: 0 }).format(cents / 100);
+    return formatCentsWithCode(cents, currency);
   } catch {
     return `${currency} ${Math.round(cents / 100)}`;
   }
