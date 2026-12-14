@@ -17,6 +17,7 @@ import type { Tour } from '../src/data/toursData.ts';
 import { filterUpcomingDepartures, tourMatchesCountry } from '../src/data/toursData.ts';
 import { tourGalleryAlt } from '../src/utils/imageAlt.ts';
 import { destinationFaqs, destinationGuide } from '../src/data/destinationGuides.ts';
+import { LANDING_PAGES, findLandingPage, landingTours, type LandingPage } from '../src/data/landingPages.ts';
 import { formatDay, pageUpdatedDay, tourUpdatedDay } from '../src/seo/pageDates.ts';
 import type { DestinationCountry } from '../src/data/toursData.ts';
 import type { Post } from '../src/data/postsData.ts';
@@ -129,6 +130,7 @@ export function staticRoutePaths(input: StaticSiteInput): string[] {
     ...tours.flatMap((t) => [`/tours/${t.slug}`, `/tours/${t.slug}/book`]),
     ...input.posts.map((p) => `/blog/${p.slug}`),
     ...destinationCountriesWithTours(tours).map((c) => `/destinations/${c.id}`),
+    ...LANDING_PAGES.map((p) => `/${p.slug}`),
   ];
 }
 
@@ -363,6 +365,36 @@ function destinationGuideBody(country: DestinationCountry): string {
   );
 }
 
+/** No-JS body of a topic landing page (/gobekli-tepe-tours and the like). */
+function landingBody(page: LandingPage, tours: Tour[]): string {
+  const crumbs =
+    `<nav aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/tours">Tours</a> › ${esc(page.heading)}</nav>`;
+  const sections = page.sections
+    .map(
+      (s) =>
+        `<h2>${esc(s.heading)}</h2>` +
+        (s.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join('') +
+        (s.items?.length
+          ? `<ul>${s.items.map((i) => `<li><strong>${esc(i.name)}</strong>: ${esc(i.text)}</li>`).join('')}</ul>`
+          : '')
+    )
+    .join('');
+  const listed = landingTours(page, tours);
+  return (
+    crumbs +
+    page.intro.map((p) => `<p>${esc(p)}</p>`).join('') +
+    `<h2>${esc(page.toursHeading)}</h2>` +
+    (listed.length ? tourList(listed) : '<p>No departures are listed right now. <a href="/contact">Contact us</a> for upcoming dates.</p>') +
+    sections +
+    `<h2>Frequently asked questions</h2><dl>${page.faqs
+      .map((f) => `<dt><strong>${esc(f.question)}</strong></dt><dd>${esc(f.answer)}</dd>`)
+      .join('')}</dl>` +
+    `<h2>Plan your trip</h2><ul>${page.related
+      .map((l) => `<li><a href="${esc(l.href)}">${esc(l.label)}</a></li>`)
+      .join('')}</ul>`
+  );
+}
+
 function datedLink(href: string, text: string, day: string | null): string {
   const date = day ? ` <small>(updated <time datetime="${day}">${esc(formatDay(day, true))}</time>)</small>` : '';
   return `<li><a href="${esc(href)}">${esc(text)}</a>${date}</li>`;
@@ -399,6 +431,10 @@ function sitemapBody(input: StaticSiteInput): string {
       destinationCountriesWithTours(tours).map((c) =>
         datedLink(`/destinations/${c.id}`, `${c.name} tours & travel guide`, pageUpdatedDay(`/destinations/${c.id}`))
       )
+    ) +
+    section(
+      'Tour guides',
+      LANDING_PAGES.map((p) => datedLink(`/${p.slug}`, p.heading, pageUpdatedDay(`/${p.slug}`)))
     ) +
     section(
       'Travel journal',
@@ -480,6 +516,10 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
       const matching = tours.filter((t) => tourMatchesCountry(t, country.name, country.continent));
       return { heading: titleHeading, content: intro + tourList(matching) + destinationGuideBody(country) };
     }
+  }
+  if (segments.length === 1) {
+    const landing = findLandingPage(segments[0]);
+    if (landing) return { heading: landing.heading, content: landingBody(landing, tours) };
   }
   return { heading: titleHeading, content: intro };
 }

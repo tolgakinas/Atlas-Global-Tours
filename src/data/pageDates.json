@@ -53,7 +53,7 @@
   },
   "/sitemap": {
     "updated": "2026-12-14",
-    "hash": "020a5f4f2148fb3f"
+    "hash": "c44bda0ba9aff94b"
   },
   "/tours/istanbul-small-group-city-and-secret-streets-tour-with-guide": {
     "updated": "2026-12-14",
@@ -282,5 +282,17 @@
   "/destinations/kenya": {
     "updated": "2026-12-14",
     "hash": "7b196b101b7f97ef"
+  },
+  "/gobekli-tepe-tours": {
+    "updated": "2026-12-14",
+    "hash": "5bad3be6fd8cba14"
+  },
+  "/turkey-train-tours": {
+    "updated": "2026-12-14",
+    "hash": "63c8f8f1d5365858"
+  },
+  "/seven-churches-tours": {
+    "updated": "2026-12-14",
+    "hash": "e7f46da478d99d5c"
   }
 }

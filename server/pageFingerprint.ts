@@ -31,6 +31,9 @@ export const PAGE_SOURCE_FILES: Record<string, string[]> = {
   '/sustainable-tourism': ['src/pages/PoliciesPage.tsx'],
   '/responsible-travel': ['src/pages/PoliciesPage.tsx'],
   '/atlas-cares': ['src/pages/PoliciesPage.tsx'],
+  '/gobekli-tepe-tours': ['src/pages/LandingPage.tsx'],
+  '/turkey-train-tours': ['src/pages/LandingPage.tsx'],
+  '/seven-churches-tours': ['src/pages/LandingPage.tsx'],
 };
 
 const DEPARTURES_RE = /<section><h2>Upcoming departures<\/h2>[\s\S]*?<\/section>/g;

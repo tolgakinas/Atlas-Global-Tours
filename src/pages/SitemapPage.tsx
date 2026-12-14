@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { useTours } from '../context/ToursContext';
 import { POSTS_DATA } from '../data/postsData';
+import { LANDING_PAGES } from '../data/landingPages';
 import { estimateReadingTimeMinutes, type JournalPostSummary } from '../utils/journalPosts';
 import { fetchJournalPosts } from '../utils/journalData';
 import { formatDay, newestDay, pageUpdatedDay, tourUpdatedDay } from '../seo/pageDates';
@@ -117,6 +118,13 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
         category: 'core',
         priority: '0.85',
       },
+      ...LANDING_PAGES.map((page) => ({
+        title: page.heading,
+        path: `/${page.slug}`,
+        description: page.description,
+        category: 'core',
+        priority: '0.8',
+      })),
       {
         title: 'Side-by-Side Tour Comparison Matrix',
         path: '/compare',

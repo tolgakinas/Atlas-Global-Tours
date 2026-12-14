@@ -6,6 +6,7 @@
 import { DESTINATION_COUNTRIES, tourMatchesCountry } from '../data/toursData.ts';
 import { destinationFaqs, destinationGuide } from '../data/destinationGuides.ts';
 import { TOUR_SEO_TITLES } from './tourSeoTitles.ts';
+import { findLandingPage, landingTours, type LandingPage } from '../data/landingPages.ts';
 import type { DestinationCountry, Tour } from '../data/toursData.ts';
 import type { Post } from '../data/postsData.ts';
 import { tourGalleryAlt } from '../utils/imageAlt.ts';
@@ -651,6 +652,58 @@ export function buildDestinationMeta(country: DestinationCountry, tours: Tour[])
   };
 }
 
+export function buildLandingMeta(page: LandingPage, tours: Tour[]): RouteMeta {
+  const path = `/${page.slug}`;
+  const listed = landingTours(page, tours);
+  const hero = listed[0]?.hero_image;
+  return {
+    status: 200,
+    title: withSiteName(page.seoTitle),
+    description: truncateDescription(page.description),
+    canonical: absoluteUrl(path),
+    image: hero ? absoluteUrl(hero) : DEFAULT_OG_IMAGE,
+    imageAlt: page.heading,
+    ogType: 'website',
+    noindex: false,
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        '@id': `${absoluteUrl(path)}#webpage`,
+        name: page.heading,
+        description: page.description,
+        url: absoluteUrl(path),
+        isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+        mainEntity: {
+          '@type': 'ItemList',
+          name: page.toursHeading,
+          itemListElement: listed.map((t, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            url: absoluteUrl(`/tours/${t.slug}`),
+            name: t.title,
+          })),
+        },
+      },
+      breadcrumbs([
+        { name: 'Home', path: '/' },
+        { name: 'Tours', path: '/tours' },
+        { name: page.heading, path },
+      ]),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        '@id': `${absoluteUrl(path)}#faq`,
+        mainEntity: page.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+        })),
+      },
+    ],
+  };
+}
+
 export function notFoundMeta(): RouteMeta {
   return {
     status: 404,
@@ -704,6 +757,11 @@ export function resolveRouteMeta(pathname: string, ctx: ResolveContext): RouteMe
   if (segments[0] === 'destinations' && segments.length === 2) {
     const country = findDestinationCountry(ctx.tours, segments[1]);
     return country ? buildDestinationMeta(country, ctx.tours) : notFoundMeta();
+  }
+
+  if (segments.length === 1) {
+    const landing = findLandingPage(segments[0]);
+    if (landing) return buildLandingMeta(landing, ctx.tours);
   }
 
   const route = STATIC_ROUTES[path];
