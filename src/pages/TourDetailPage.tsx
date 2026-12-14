@@ -225,6 +225,22 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
   const stickyHeaderOffset = useStickyHeaderOffset();
   const sectionNavTop = stickyHeaderOffset + 8;
   const sectionNavRef = useRef<HTMLElement>(null);
+  // True once the bar is stuck below the header: it then gets a slightly darker background.
+  const [sectionNavStuck, setSectionNavStuck] = useState(false);
+  useEffect(() => {
+    const update = () => {
+      const el = sectionNavRef.current;
+      if (!el) return;
+      setSectionNavStuck(window.scrollY > 0 && el.getBoundingClientRect().top <= sectionNavTop + 0.5);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [sectionNavTop]);
   const scrollToSection = (el: HTMLElement) => {
     const navHeight = sectionNavRef.current?.offsetHeight ?? 0;
     const top = el.getBoundingClientRect().top + window.scrollY - (sectionNavTop + navHeight + 12);
@@ -552,7 +568,12 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
             ref={sectionNavRef}
             aria-label="Tour sections"
             style={{ top: sectionNavTop }}
-            className="sticky z-30 mt-6 flex items-center gap-1 overflow-x-auto rounded-xl border border-border/80 bg-card/95 p-1.5 backdrop-blur-md shadow-xs scrollbar-none"
+            data-stuck={sectionNavStuck || undefined}
+            className={`sticky z-30 mt-6 flex items-center gap-1 overflow-x-auto rounded-xl border p-1.5 backdrop-blur-md scrollbar-none transition-colors duration-200 ${
+              sectionNavStuck
+                ? 'border-primary/20 bg-secondary/95 shadow-md'
+                : 'border-border/80 bg-card/95 shadow-xs'
+            }`}
           >
             <button
               type="button"
