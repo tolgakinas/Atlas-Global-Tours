@@ -1015,10 +1015,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </a>
 
             {/* IRS Logo Card */}
-            <div
-              className="flex items-center justify-center gap-3.5 rounded-xl border border-white/20 bg-white px-4 py-3 shadow-xs transition-all h-16 w-full"
+            <a
+              href="https://www.irs.gov/businesses"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-3.5 rounded-xl border border-white/20 bg-white px-4 py-3 shadow-xs transition-all h-16 w-full hover:border-primary hover:shadow-md"
               title="IRS - Internal Revenue Service Registered & Tax Compliant U.S. Business Entity"
-              aria-label="IRS - Internal Revenue Service"
+              aria-label="IRS - Internal Revenue Service (opens irs.gov)"
             >
               <img
                 src={siteContent.irsLogoUrl || "https://1000logos.net/wp-content/uploads/2022/03/IRS-Logo-1862-500x281.png"}
@@ -1033,7 +1036,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <span className="text-xs font-bold text-neutral-900 block leading-tight">IRS Compliant</span>
                 <span className="text-[0.6875rem] text-neutral-500 leading-tight">Registered U.S. Business Entity</span>
               </div>
-            </div>
+            </a>
 
             {/* TrustedSite Certified SECURE Badge & Script Container (https://cdn.ywxi.net/js/1.js) */}
             <div className="relative w-full">
