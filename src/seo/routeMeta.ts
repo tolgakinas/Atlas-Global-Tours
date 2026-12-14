@@ -5,6 +5,7 @@
  */
 import { DESTINATION_COUNTRIES, tourMatchesCountry } from '../data/toursData.ts';
 import { destinationFaqs, destinationGuide } from '../data/destinationGuides.ts';
+import { TOUR_SEO_TITLES } from './tourSeoTitles.ts';
 import type { DestinationCountry, Tour } from '../data/toursData.ts';
 import type { Post } from '../data/postsData.ts';
 import { tourGalleryAlt } from '../utils/imageAlt.ts';
@@ -43,43 +44,43 @@ interface StaticRoute {
 /** Canonical static routes. Keys have no trailing slash. */
 export const STATIC_ROUTES: Record<string, StaticRoute> = {
   '/': {
-    title: "Atlas Global Tours | Authentic Small Group Journeys Worldwide",
+    title: "Small Group Tours Led by Local Guides | Atlas Global Tours",
     description:
       "Small group multi-day expeditions and day tours worldwide across Europe, Asia, Africa, and the Middle East — run exclusively by licensed local guides.",
     sitemap: true,
   },
   '/tours': {
-    title: "Multi-Day Small Group Expeditions | Atlas Global Tours",
+    title: "Multi-Day Small Group Tours | Atlas Global Tours",
     description:
       "Explore small-group multi-day journeys across Europe, Asia, Africa, and the Middle East led exclusively by licensed local guides.",
     sitemap: true,
   },
   '/day-tours': {
-    title: "Day Tours & Guided Excursions | Atlas Global Tours",
+    title: "Small Group Day Tours & Excursions | Atlas Global Tours",
     description:
       "Small-group day tours and cultural walking excursions led by licensed local historians with skip-the-line access.",
     sitemap: true,
   },
   '/blog': {
-    title: "Travel Journal & Field Notes | Atlas Global Tours",
+    title: "Travel Journal: Guides & Trip Ideas | Atlas Global Tours",
     description:
       "Seasonal guides, hiking notes, culinary stories, and expedition dispatches from Atlas Global Tours field leaders.",
     sitemap: true,
   },
   '/about': {
-    title: "About Our Mission & Licensed Local Guides | Atlas Global Tours",
+    title: "About Us: Small Groups, Local Guides | Atlas Global Tours",
     description:
       "Founded in 2012, Atlas Global Tours operates small-group journeys of up to 10 guests with 100% licensed local guides.",
     sitemap: true,
   },
   '/contact': {
-    title: "Contact & Custom Trip Inquiry | Atlas Global Tours",
+    title: "Contact Us & Custom Trip Requests | Atlas Global Tours",
     description:
       "Speak directly with our expedition specialists by email, phone, or WhatsApp for tailored itineraries and group departures.",
     sitemap: true,
   },
   '/advisor': {
-    title: "Travel Advisor & Agent Portal | Atlas Global Tours",
+    title: "Travel Advisor & Agent Program | Atlas Global Tours",
     description:
       "Partner with Atlas Global Tours: dedicated travel advisor portal with competitive commissions and direct support.",
     sitemap: true,
@@ -95,7 +96,7 @@ export const STATIC_ROUTES: Record<string, StaticRoute> = {
     sitemap: true,
   },
   '/modern-slavery-act': {
-    title: "Modern Slavery & Human Trafficking Statement | Atlas Global Tours",
+    title: "Modern Slavery Statement | Atlas Global Tours",
     description: "Transparency statement on ethical labor standards and human rights across our global supply chain.",
     sitemap: true,
   },
@@ -115,7 +116,7 @@ export const STATIC_ROUTES: Record<string, StaticRoute> = {
     sitemap: true,
   },
   '/sitemap': {
-    title: "HTML Sitemap & Directory | Atlas Global Tours",
+    title: "Sitemap: All Tours & Pages | Atlas Global Tours",
     description: "Complete directory of small-group tours, field journal dispatches, sustainability charters, and booking portals at Atlas Global Tours.",
     sitemap: true,
   },
@@ -523,11 +524,28 @@ export function tourJsonLd(
   return schema;
 }
 
+/**
+ * "<title> | Atlas Global Tours" when that fits in Google's ~60 characters,
+ * otherwise the title alone.
+ */
+export function withSiteName(title: string): string {
+  const clean = title.replace(/\s+/g, ' ').trim();
+  const full = `${clean} | ${SITE_NAME}`;
+  return full.length <= MAX_TITLE_LENGTH ? full : clean;
+}
+
+const MAX_TITLE_LENGTH = 60;
+
+/** Search title for a tour page (src/seo/tourSeoTitles.ts), falling back to the tour's own title. */
+export function tourSeoTitle(tour: Pick<Tour, 'slug' | 'title'>): string {
+  return withSiteName(TOUR_SEO_TITLES[tour.slug] || tour.title);
+}
+
 export function buildTourMeta(tour: Tour, rating?: { averageRating: number; totalReviews: number }): RouteMeta {
   const isDay = tour.tour_type === 'day' || tour.days <= 1;
   return {
     status: 200,
-    title: `${tour.title} | ${SITE_NAME}`,
+    title: tourSeoTitle(tour),
     description: tourDescription(tour),
     canonical: absoluteUrl(`/tours/${tour.slug}`),
     image: tourImage(tour),
@@ -589,7 +607,7 @@ export function buildDestinationMeta(country: DestinationCountry, tours: Tour[])
   const guide = destinationGuide(country.id);
   return {
     status: 200,
-    title: `${country.name} Small Group Tours | ${SITE_NAME}`,
+    title: withSiteName(guide ? `${country.name} Tours & Travel Guide` : `${country.name} Small Group Tours`),
     description: truncateDescription(
       `Small group tours in ${country.name} with licensed local guides: ${country.subtitle}. ${country.description}`
     ),

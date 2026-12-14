@@ -22,6 +22,7 @@ import {
   Sparkles,
   CalendarClock,
   MessageSquare,
+  RefreshCw,
 } from 'lucide-react';
 import {
   Tour,
@@ -42,6 +43,7 @@ import { DepartureDropdown } from '../components/DepartureDropdown';
 import { RoomingSelector } from '../components/RoomingSelector';
 import { FAQAccordion, FAQItem } from '../components/FAQAccordion';
 import { buildTourFaq } from '../utils/tourFaq';
+import { formatDay, tourUpdatedDay } from '../seo/pageDates';
 import { TourRouteMap } from '../components/TourRouteMap';
 import { DayTourCalendarPicker } from '../components/DayTourCalendarPicker';
 import { DayTourPricingSelector } from '../components/DayTourPricingSelector';
@@ -214,6 +216,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
   }, [tour]);
 
   const isDayTour = tour.tour_type === 'day' || tour.days === 1;
+  const updatedDay = tourUpdatedDay(tour);
 
   // Pricing calculation
   const basePricePerPersonCents = selectedDeparture
@@ -431,6 +434,18 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                 <Check className="size-3.5" />
                 <span className="tabular-nums">{ratingStats.percentRecommended}% recommend</span>
               </span>
+
+              {updatedDay && (
+                <>
+                  <span className="text-border hidden sm:inline" aria-hidden="true">·</span>
+                  <span className="inline-flex items-center gap-1 text-muted-foreground">
+                    <RefreshCw className="size-3.5" aria-hidden="true" />
+                    <span>
+                      Updated <time dateTime={updatedDay}>{formatDay(updatedDay)}</time>
+                    </span>
+                  </span>
+                </>
+              )}
 
               <span className="text-border hidden sm:inline" aria-hidden="true">·</span>
 
