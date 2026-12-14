@@ -364,7 +364,14 @@ function destinationGuideBody(country: DestinationCountry, posts: Post[]): strin
     `<p><strong>When to go:</strong> ${esc(guide.bestTimeDetail)}</p>` +
     `<h3>${name} at a glance</h3><dl>${facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` +
     `<h3>Top places to visit in ${name}</h3><ul>${guide.highlights
-      .map((h) => `<li><strong>${esc(h.name)}</strong>: ${esc(h.text)}</li>`)
+      .map(
+        (h) =>
+          `<li><strong>${esc(h.name)}</strong>: ${esc(h.text)}` +
+          (h.image
+            ? `<br><img src="${esc(h.image.src)}" alt="${esc(h.image.alt)}" width="800" height="450" loading="lazy" style="max-width:100%;height:auto">`
+            : '') +
+          '</li>'
+      )
       .join('')}</ul>` +
     (() => {
       const themed = landingPagesForDestination(country.id);

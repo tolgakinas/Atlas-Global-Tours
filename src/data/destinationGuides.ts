@@ -11,6 +11,8 @@
 export interface DestinationHighlight {
   name: string;
   text: string;
+  /** Optional photo (self-hosted path) and its alt text. */
+  image?: { src: string; alt: string };
 }
 
 export interface DestinationGuide {
@@ -386,12 +388,12 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
     bestTime: 'March to May and October to November',
     bestTimeDetail: 'Spring brings cherry blossoms and autumn brings red maple leaves, with mild weather in both. Summer is hot and humid, and June is the rainy season in most of the country.',
     highlights: [
-      { name: 'Tokyo', text: 'Shrines, markets, gardens and modern districts like Shibuya and Shinjuku.' },
-      { name: 'Kyoto', text: 'Over a thousand temples and shrines, including Fushimi Inari and Kinkaku-ji.' },
-      { name: 'Nara', text: 'Tōdai-ji’s giant bronze Buddha and the deer of Nara Park.' },
-      { name: 'Mount Fuji and Hakone', text: 'Lake views of Fuji, hot spring towns and mountain railways.' },
-      { name: 'Hiroshima and Miyajima', text: 'The Peace Memorial and the floating torii gate of Itsukushima Shrine.' },
-      { name: 'Osaka', text: 'Osaka Castle and the street food of Dōtonbori.' },
+      { name: 'Tokyo', text: 'Shrines, markets, gardens and modern districts like Shibuya and Shinjuku.', image: { src: '/images/japan/tokyo.webp', alt: 'Tokyo Tower rising above the Tokyo skyline' } },
+      { name: 'Kyoto', text: 'Over a thousand temples and shrines, including Fushimi Inari and Kinkaku-ji.', image: { src: '/images/japan/kyoto.webp', alt: 'Red gate and pagoda of Kiyomizu-dera temple in Kyoto' } },
+      { name: 'Nara', text: 'Tōdai-ji’s giant bronze Buddha and the deer of Nara Park.', image: { src: '/images/japan/nara.webp', alt: 'Sika deer among stone lanterns in Nara Park' } },
+      { name: 'Mount Fuji and Hakone', text: 'Lake views of Fuji, hot spring towns and mountain railways.', image: { src: '/images/japan/mount-fuji.webp', alt: 'Snow-capped Mount Fuji above a lake and forested hills' } },
+      { name: 'Hiroshima and Miyajima', text: 'The Peace Memorial and the floating torii gate of Itsukushima Shrine.', image: { src: '/images/japan/miyajima.webp', alt: 'The floating torii gate of Itsukushima Shrine on Miyajima' } },
+      { name: 'Osaka', text: 'Osaka Castle and the street food of Dōtonbori.', image: { src: '/images/japan/osaka.webp', alt: 'Osaka Castle among cherry blossoms' } },
     ],
     food: ['Sushi and sashimi', 'Ramen', 'Tempura', 'Okonomiyaki and takoyaki', 'Kaiseki dinner', 'Matcha and wagashi sweets'],
     tips: [

@@ -77,7 +77,7 @@ export const POSTS_DATA: Post[] = [
     "title": "The best time to visit Türkiye",
     "excerpt": "Season-by-season guidance for Istanbul, Cappadocia and the coast.",
     "body": "Türkiye rewards travellers year round, but each season has its own character.\n\nSpring (April–June) brings mild days, wildflowers in Cappadocia and comfortable walking weather in Istanbul.\n\nAutumn (September–October) is our favourite window: warm sea, harvest season in the Aegean and thinner crowds at the major sites.\n\nWinter is quiet and atmospheric — snow over the fairy chimneys, empty palaces, and the lowest prices of the year.",
-    "cover_image": null,
+    "cover_image": "/journal/best-time-to-visit-turkey.webp",
     "tags": [
       "planning",
       "seasons"

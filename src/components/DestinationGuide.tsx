@@ -68,9 +68,21 @@ export const DestinationGuide: React.FC<{ destination: DestinationCountry }> = (
         </h3>
         <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {guide.highlights.map((h) => (
-            <li key={h.name} className="rounded-xl border border-border bg-card p-5">
-              <p className="font-semibold text-foreground">{h.name}</p>
-              <p className="mt-1 text-sm text-muted-foreground leading-relaxed">{h.text}</p>
+            <li key={h.name} className="overflow-hidden rounded-xl border border-border bg-card">
+              {h.image && (
+                <img
+                  src={h.image.src}
+                  alt={h.image.alt}
+                  loading="lazy"
+                  width={800}
+                  height={450}
+                  className="aspect-[16/9] w-full object-cover"
+                />
+              )}
+              <div className="p-5">
+                <p className="font-semibold text-foreground">{h.name}</p>
+                <p className="mt-1 text-sm text-muted-foreground leading-relaxed">{h.text}</p>
+              </div>
             </li>
           ))}
         </ul>
