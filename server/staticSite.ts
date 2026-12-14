@@ -50,6 +50,7 @@ import {
   PHONE_HREF,
   WHATSAPP_HREF,
 } from '../src/data/contactContent.ts';
+import { NEWS_ITEMS, NEWS_SOURCES, NEWS_UPDATED_AT, newsDate, newsKeywordCounts, newsSource } from '../src/data/news.ts';
 import { injectRouteMeta } from './seo.ts';
 import { LEGACY_PATH_REDIRECTS, LEGACY_POST_SLUGS, LEGACY_PREFIX_REDIRECTS } from './legacyUrls.ts';
 
@@ -65,6 +66,7 @@ const MAIN_NAV: Array<[string, string]> = [
   ['/tours', 'Multi-day tours'],
   ['/day-tours', 'Day tours'],
   ['/blog', 'Journal'],
+  ['/news', 'News'],
   ['/about', 'About us'],
   ['/contact', 'Contact'],
 ];
@@ -553,6 +555,30 @@ function aboutBody(): string {
   return story + pillars + culture + stats + testimonials + responsible + follow;
 }
 
+function newsBody(intro: string): string {
+  const sources = NEWS_SOURCES.map((s) => `<a href="${esc(s.homepage)}" rel="noopener">${esc(s.name)}</a>`).join(', ');
+  const items = NEWS_ITEMS.map((item) => {
+    const source = newsSource(item.sourceId);
+    const published = item.publishedAt ? ` · Published <time datetime="${esc(item.publishedAt)}">${esc(newsDate(item.publishedAt))}</time>` : '';
+    return (
+      `<li><article><h2><a href="${esc(item.url)}" rel="noopener">${esc(item.title)}</a></h2>` +
+      `<p>${esc(source?.name ?? '')}${published} · Loaded <time datetime="${esc(item.loadedAt)}">${esc(newsDate(item.loadedAt))}</time></p>` +
+      (item.summary ? `<p>${esc(item.summary)}</p>` : '') +
+      (item.keywords.length ? `<p>Keywords: ${item.keywords.map(esc).join(', ')}</p>` : '') +
+      '</article></li>'
+    );
+  }).join('');
+  const keywords = newsKeywordCounts()
+    .map(({ keyword, count }) => `<li>${esc(keyword)} (${count})</li>`)
+    .join('');
+  return (
+    intro +
+    `<p>Last updated ${esc(newsDate(NEWS_UPDATED_AT))}. Sources: ${sources}. Checked every 24 hours; each headline links to the original article.</p>` +
+    `<ul>${items}</ul>` +
+    `<h2>Browse by keyword</h2><ul>${keywords}</ul>`
+  );
+}
+
 function contactBody(): string {
   const address = `${POSTAL_ADDRESS.streetAddress}, ${POSTAL_ADDRESS.addressLocality}, ${POSTAL_ADDRESS.addressRegion} ${POSTAL_ADDRESS.postalCode}, USA`;
   return (
@@ -613,6 +639,7 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
   if (path === '/tours') return { heading: titleHeading, content: intro + tourList(tours.filter((t) => t.tour_type !== 'day')) };
   if (path === '/day-tours') return { heading: titleHeading, content: intro + tourList(tours.filter((t) => t.tour_type === 'day')) };
   if (path === '/sitemap') return { heading: titleHeading, content: intro + sitemapBody(input) };
+  if (path === '/news') return { heading: 'The latest reads from the travel world', content: newsBody(intro) };
   if (path === '/about') return { heading: ABOUT_HERO.heading, content: aboutBody() };
   if (path === '/contact') return { heading: CONTACT_COPY.heading, content: contactBody() };
   if (path === '/blog') {

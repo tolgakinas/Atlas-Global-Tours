@@ -1,0 +1,47 @@
+# Refreshes the /news page once a day from the publishers' RSS/Atom feeds
+# (src/data/newsSources.json). scripts/fetch-news.mjs rewrites
+# src/data/news.json only when there are new or changed reads; this job then
+# commits it to main, which redeploys the site. No new reads, no commit.
+#
+# Run it by hand from the Actions tab ("Run workflow") to refresh right away.
+name: Refresh travel news
+
+on:
+  schedule:
+    - cron: '23 5 * * *' # every day at 05:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch feeds
+        run: node scripts/fetch-news.mjs
+
+      - name: Commit new reads
+        run: |
+          if git diff --quiet -- src/data/news.json; then
+            echo "No new or changed reads."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/news.json
+          git commit -m "Refresh travel news ($(date -u +%Y-%m-%d))"
+          git push origin HEAD:main

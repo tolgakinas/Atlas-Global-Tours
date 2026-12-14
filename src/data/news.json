@@ -1,0 +1,482 @@
+{
+  "updatedAt": "2026-12-14T13:31:18Z",
+  "items": [
+    {
+      "id": "38f6dbdd31cc8d63",
+      "sourceId": "bbc-travel",
+      "title": "Julmust: The Swedish holiday soda that rivals Coke",
+      "url": "https://www.bbc.com/travel/article/20261211-julmust-the-swedish-holiday-soda-that-rivals-coke",
+      "summary": "Each Christmas, julmust takes the nation by storm",
+      "publishedAt": "2026-12-14T13:00:00.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "Sweden",
+        "Food & Drink",
+        "Culture"
+      ]
+    },
+    {
+      "id": "5857e155dbaa2a4a",
+      "sourceId": "bbc-travel",
+      "title": "The mysterious Inca code you can learn to tie",
+      "url": "https://www.bbc.com/travel/article/20261211-perus-mysterious-talking-knots",
+      "summary": "Peruvian artisans are teaching travellers to tie ancient \"talking knots\"",
+      "publishedAt": "2026-12-13T14:00:00.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "Peru",
+        "Museums & Art",
+        "History"
+      ]
+    },
+    {
+      "id": "afeaf024764ae7ea",
+      "sourceId": "bbc-travel",
+      "title": "The US wilderness where people go to disappear",
+      "url": "https://www.bbc.com/travel/article/20261210-camping-all-alone-in-the-okefenokee-swamp",
+      "summary": "It's home to 20,000 alligators and no people",
+      "publishedAt": "2026-12-12T14:00:00.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "United States",
+        "Nature & Wildlife"
+      ]
+    },
+    {
+      "id": "31b57a6fbbd1d82d",
+      "sourceId": "suitcase",
+      "title": "Inside Kai, Copenhagen’s Palatial New Public Bathhouse",
+      "url": "https://suitcasemag.com/kai-copenhagen-bathhouse-first-look/",
+      "summary": "",
+      "author": "James Manning",
+      "publishedAt": "2026-12-11T15:17:36.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "Architecture",
+        "Copenhagen",
+        "Denmark",
+        "Wellness",
+        "Hotels"
+      ]
+    },
+    {
+      "id": "43f314a45361b9d8",
+      "sourceId": "bbc-travel",
+      "title": "The world's largest museum is opening in India",
+      "url": "https://www.bbc.com/travel/article/20261210-india-is-opening-the-worlds-largest-museum",
+      "summary": "It will aim to tell the 5,000-year story of 1.5 billion people",
+      "publishedAt": "2026-12-11T13:00:00.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "India",
+        "Museums & Art"
+      ]
+    },
+    {
+      "id": "559dc99b132e3ac8",
+      "sourceId": "afar",
+      "title": "7 Unforgettable Reasons to Visit Greenland",
+      "url": "https://www.afar.com/magazine/7-unforgettable-reasons-to-visit-greenland",
+      "summary": "Discover 7 reasons to visit Greenland on an expedition cruise, from exploring icebergs and Arctic wildlife to experiencing Inuit culture and local cuisine.",
+      "publishedAt": "2026-12-10T21:39:49.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "Greenland",
+        "Arctic",
+        "Food & Drink",
+        "Culture",
+        "Nature & Wildlife",
+        "Cruises"
+      ]
+    },
+    {
+      "id": "b23751ad61053a80",
+      "sourceId": "bbc-travel",
+      "title": "Turkey's 11,000-year-old mysteries carved in stone",
+      "url": "https://www.bbc.com/travel/article/20261209-turkeys-11000-year-old-mysteries-carved-into-stone",
+      "summary": "New discoveries are unearthing mysterious stories from the distant past",
+      "publishedAt": "2026-12-10T13:00:00.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "Türkiye",
+        "History"
+      ]
+    },
+    {
+      "id": "eaa18880134c7798",
+      "sourceId": "suitcase",
+      "title": "At This Japanese Hotel You Can Meet the Maker Who Designed Your Room",
+      "url": "https://suitcasemag.com/bed-and-craft-inami-japan-hotel-review/",
+      "summary": "",
+      "author": "James Manning",
+      "publishedAt": "2026-12-09T15:23:40.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "Design",
+        "Hotels",
+        "Japan",
+        "Museums & Art"
+      ]
+    },
+    {
+      "id": "a37270c338aa98f5",
+      "sourceId": "afar",
+      "title": "5-Day Asturias Road Trip Through Northern Spain",
+      "url": "https://www.afar.com/magazine/5-day-asturias-road-trip-through-northern-spain",
+      "summary": "Plan an Asturias road trip through northern Spain, with stops in mountain villages, historic Oviedo, traditional cider houses, coastal trails, and local restaurants.",
+      "publishedAt": "2026-12-07T21:04:44.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "Spain",
+        "Asturias",
+        "Food & Drink",
+        "History",
+        "Culture",
+        "Nature & Wildlife"
+      ]
+    },
+    {
+      "id": "9a489fc75359a731",
+      "sourceId": "bbc-travel",
+      "title": "The safari helping rescue Mozambique's pangolins",
+      "url": "https://www.bbc.com/travel/article/20261205-the-safari-helping-rescue-the-worlds-most-trafficked-mammal",
+      "summary": "\"This is the first time many people get to see a pangolin with their own eyes\"",
+      "publishedAt": "2026-12-07T13:00:00.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "Mozambique",
+        "Nature & Wildlife",
+        "Sustainable Travel"
+      ]
+    },
+    {
+      "id": "d4f751e6970735eb",
+      "sourceId": "bbc-travel",
+      "title": "The myth of the 'Spanish lisp'",
+      "url": "https://www.bbc.com/travel/article/20261203-why-some-spaniards-pronounce-words-with-a-th-sound",
+      "summary": "Why does \"cerveza\" sound different in Madrid and Seville?",
+      "publishedAt": "2026-12-06T14:00:00.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "Spain",
+        "Madrid",
+        "Seville",
+        "Culture"
+      ]
+    },
+    {
+      "id": "7f7e4f0aac1abef3",
+      "sourceId": "bbc-travel",
+      "title": "Julmys: The Swedish art of 'Christmas cosiness'",
+      "url": "https://www.bbc.com/travel/article/20261203-julmys-the-swedish-art-of-christmas-cosiness",
+      "summary": "How to get into the Christmas spirit like a Swede",
+      "publishedAt": "2026-12-05T14:00:00.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "Sweden",
+        "Culture"
+      ]
+    },
+    {
+      "id": "825caf88278fc3bb",
+      "sourceId": "bbc-travel",
+      "title": "Ohitorisama: The Japanese art of dining alone",
+      "url": "https://www.bbc.com/travel/article/20261202-ohitorisama-the-japanese-art-of-dining-alone",
+      "summary": "From sushi counters to ramen booths, Japan makes eating alone a pleasure",
+      "publishedAt": "2026-12-04T13:00:00.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "Japan",
+        "Food & Drink",
+        "Solo Travel"
+      ]
+    },
+    {
+      "id": "efa626a10fb0b8e1",
+      "sourceId": "afar",
+      "title": "Turks and Caicos: Beaches, Reefs, and Island Escapes",
+      "url": "https://www.afar.com/magazine/turks-and-caicos-beaches-reefs-and-island-escapes",
+      "summary": "Plan a Turks and Caicos vacation with a guide to the islands’ best beaches, snorkeling, scuba diving, private-island resorts, outdoor activities, and wellness experiences.",
+      "publishedAt": "2026-12-03T18:27:22.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "Turks & Caicos Islands",
+        "Hotels",
+        "Nature & Wildlife",
+        "Outdoors",
+        "Beaches & Islands",
+        "Wellness"
+      ]
+    },
+    {
+      "id": "a7b96797e5e151dc",
+      "sourceId": "afar",
+      "title": "A Guide to Madrid’s Food, Wine, and Dining Culture",
+      "url": "https://www.afar.com/magazine/a-guide-to-madrids-food-wine-and-dining-culture",
+      "summary": "Explore Madrid’s food scene with a guide to traditional tapas bars, historic restaurants, Michelin-starred dining, local markets, regional wineries, and cocktail bars.",
+      "publishedAt": "2026-12-03T18:25:57.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "Madrid",
+        "Food & Drink",
+        "History",
+        "Culture"
+      ]
+    },
+    {
+      "id": "381fd5c74bc44a0e",
+      "sourceId": "bbc-travel",
+      "title": "The 1,000-year-old nation inside the US",
+      "url": "https://www.bbc.com/travel/article/20261202-sky-city-the-1000-year-old-nation-hiding-inside-the-us",
+      "summary": "It's perched high atop a rock in the deserts of New Mexico",
+      "publishedAt": "2026-12-03T13:00:00.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "United States",
+        "New Mexico",
+        "History"
+      ]
+    },
+    {
+      "id": "a1c19348fa7564bf",
+      "sourceId": "suitcase",
+      "title": "This Korean Hotel is an Architectural Marvel on a Volcanic Island",
+      "url": "https://suitcasemag.com/podo-hotel-jeju-review-architecture-art-volcanic-island/",
+      "summary": "",
+      "author": "James Manning",
+      "publishedAt": "2026-12-02T16:42:00.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "Architecture",
+        "Museums & Art",
+        "Hotels",
+        "South Korea",
+        "Nature & Wildlife",
+        "Beaches & Islands"
+      ]
+    },
+    {
+      "id": "b92d82d1e5e577d5",
+      "sourceId": "suitcase",
+      "title": "Inside Kanal, Belgium’s Spectacular New Art Museum",
+      "url": "https://suitcasemag.com/kanal-brussels-centre-pompidou-art-museum-first-look/",
+      "summary": "",
+      "author": "James Manning",
+      "publishedAt": "2026-11-26T12:27:47.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "Architecture",
+        "Museums & Art",
+        "Belgium",
+        "Brussels",
+        "Culture"
+      ]
+    },
+    {
+      "id": "235b928cefff95e8",
+      "sourceId": "suitcase",
+      "title": "Foraging, Cocktails and Fireside Feasting at an Intimate Foodie Retreat",
+      "url": "https://suitcasemag.com/kitchen-in-the-wild-cornwall-intimate-foodie-weekend-trip/",
+      "summary": "",
+      "author": "James Manning",
+      "publishedAt": "2026-11-24T16:07:07.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "Food & Drink",
+        "United Kingdom",
+        "Outdoors",
+        "Wellness"
+      ]
+    },
+    {
+      "id": "2fb42894d8ba6382",
+      "sourceId": "suitcase",
+      "title": "Parisian Swagger Meets Roman Grandeur at a New Italian Hotel",
+      "url": "https://suitcasemag.com/experimental-roma-hotel-review/",
+      "summary": "",
+      "author": "James Manning",
+      "publishedAt": "2026-11-20T18:44:25.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "Hotels",
+        "Italy",
+        "Rome",
+        "History"
+      ]
+    },
+    {
+      "id": "b382ff7491844e07",
+      "sourceId": "afar",
+      "title": "Stay Steps From the Slopes at Sundance Mountain Resort",
+      "url": "https://www.afar.com/magazine/stay-steps-from-the-slopes-at-sundance-mountain-resort",
+      "summary": "Discover the new 63-room Inn at Sundance Mountain Resort, featuring ski-in, ski-out access, expanded ski terrain, dining, and year-round activities.",
+      "publishedAt": "2026-11-19T17:07:09.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "Food & Drink",
+        "Hotels",
+        "Nature & Wildlife",
+        "Outdoors"
+      ]
+    },
+    {
+      "id": "689ff89740c05a9a",
+      "sourceId": "afar",
+      "title": "Explore Utah's Sundance Mountain Resort This Winter",
+      "url": "https://www.afar.com/magazine/explore-utahs-sundance-mountain-resort-this-winter",
+      "summary": "Plan a winter trip to Sundance Mountain Resort in Utah with details on new ski terrain, its ski-in, ski-out hotel, dining, spa amenities, and outdoor activities.",
+      "publishedAt": "2026-11-18T17:53:02.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "Utah",
+        "Food & Drink",
+        "Hotels",
+        "Nature & Wildlife",
+        "Outdoors",
+        "Wellness"
+      ]
+    },
+    {
+      "id": "45b770cd05f4d4bd",
+      "sourceId": "afar",
+      "title": "Explore Anguilla's Beaches, Food and Luxury Resorts",
+      "url": "https://www.afar.com/magazine/explore-anguillas-beaches-food-and-luxury-resorts",
+      "summary": "Plan a winter getaway to Anguilla with a guide to its best beaches, Caribbean restaurants, luxury resorts, local hospitality, and BermudAir flights.",
+      "publishedAt": "2026-11-17T16:14:33.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "Anguilla",
+        "Caribbean",
+        "Food & Drink",
+        "Hotels",
+        "Beaches & Islands"
+      ]
+    },
+    {
+      "id": "10d26f4fe0ef3d54",
+      "sourceId": "afar",
+      "title": "Explore Sundance Mountain Resort in Every Season",
+      "url": "https://www.afar.com/magazine/explore-sundance-mountain-resort-in-every-season",
+      "summary": "Explore Sundance Mountain Resort in Utah for uncrowded skiing, art workshops, mountain dining, spa experiences, live music, and year-round outdoor activities.",
+      "publishedAt": "2026-11-17T16:11:06.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "Utah",
+        "Food & Drink",
+        "Hotels",
+        "Culture",
+        "Nature & Wildlife",
+        "Outdoors"
+      ]
+    },
+    {
+      "id": "c84800e905672314",
+      "sourceId": "afar",
+      "title": "Belize Long Weekend: Reef, Rainforest and Adventure",
+      "url": "https://www.afar.com/magazine/belize-long-weekend-reef-rainforest-and-adventure",
+      "summary": "Plan a Belize long weekend with snorkeling at the Great Blue Hole, rainforest waterfall hikes, Garifuna cultural experiences, Maya ruins, and Caribbean island escapes.",
+      "publishedAt": "2026-11-16T19:56:47.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "Belize",
+        "Caribbean",
+        "History",
+        "Culture",
+        "Nature & Wildlife",
+        "Outdoors"
+      ]
+    },
+    {
+      "id": "c15cdb58b5d80e66",
+      "sourceId": "afar",
+      "title": "Things to Do in Madrid: Art, Flamenco and Culture",
+      "url": "https://www.afar.com/magazine/things-to-do-in-madrid-art-flamenco-and-culture",
+      "summary": "Explore Madrid beyond the Prado with cultural experiences including private museum tours, historic frescoes, opera, flamenco, and regional landmarks.",
+      "publishedAt": "2026-11-13T21:38:55.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "Madrid",
+        "Museums & Art",
+        "History",
+        "Culture"
+      ]
+    },
+    {
+      "id": "9e6fea0f1fd57c33",
+      "sourceId": "suitcase",
+      "title": "Six New Spots in Paris to Add to Your Hitlist",
+      "url": "https://suitcasemag.com/paris-best-new-spots-recent-openings-hotlist/",
+      "summary": "",
+      "author": "James Manning",
+      "publishedAt": "2026-11-12T16:31:45.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "Culture",
+        "Food & Drink",
+        "France",
+        "Paris",
+        "Hotels"
+      ]
+    },
+    {
+      "id": "67f076c2f680967e",
+      "sourceId": "afar",
+      "title": "Waldorf Astoria Beverly Hills: A Wellness Escape",
+      "url": "https://www.afar.com/magazine/waldorf-astoria-beverly-hills-a-wellness-escape",
+      "summary": "Discover Waldorf Astoria Beverly Hills, featuring personalized wellness, La Prairie Spa treatments, rooftop swimming, fitness, fine dining, and luxury transportation around Los Angeles.",
+      "publishedAt": "2026-11-11T17:05:38.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "Los Angeles",
+        "Food & Drink",
+        "Wellness"
+      ]
+    },
+    {
+      "id": "a3a462108f669535",
+      "sourceId": "afar",
+      "title": "Celebrate Milestones at Conrad Washington, DC",
+      "url": "https://www.afar.com/magazine/celebrate-milestones-at-conrad-washington-dc",
+      "summary": "Celebrate birthdays, anniversaries, and other milestones at Conrad Washington, DC, with curated experiences, fine dining, contemporary art, and holiday events.",
+      "publishedAt": "2026-11-11T17:03:10.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "Washington",
+        "Food & Drink",
+        "Culture"
+      ]
+    },
+    {
+      "id": "c22cdedd4e5b84c0",
+      "sourceId": "suitcase",
+      "title": "Munich’s Emerging Art Scene Has a New Place to Stay (and Play)",
+      "url": "https://suitcasemag.com/the-dean-munich-autograph-collection-hotel-review/",
+      "summary": "",
+      "author": "James Manning",
+      "publishedAt": "2026-11-06T13:21:10.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "Museums & Art",
+        "Germany",
+        "Hotels",
+        "Munich"
+      ]
+    },
+    {
+      "id": "d274b5c1a5a5ab1a",
+      "sourceId": "suitcase",
+      "title": "On the Samhain Trail Through Ireland’s Most Mystical Places",
+      "url": "https://suitcasemag.com/samhain-trail-ireland-midlands-mystical-places/",
+      "summary": "",
+      "author": "James Manning",
+      "publishedAt": "2026-10-26T19:46:48.000Z",
+      "loadedAt": "2026-12-14T13:31:18Z",
+      "keywords": [
+        "Autumn",
+        "Culture",
+        "Ireland",
+        "Outdoors"
+      ]
+    }
+  ]
+}

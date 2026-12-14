@@ -62,7 +62,8 @@ export function pageFingerprint(routePath: string, input: StaticSiteInput): stri
 /** Pages tracked in pageDates.json: every indexable page except journal posts, which carry their own dates. */
 export function trackedPagePaths(input: StaticSiteInput): string[] {
   return staticRoutePaths(input).filter((p) => {
-    if (p.startsWith('/blog/') || p.endsWith('/book')) return false;
+    // /news changes daily via the news bot; its sitemap date is the feed's last update.
+    if (p.startsWith('/blog/') || p.endsWith('/book') || p === '/news') return false;
     const meta = resolveRouteMeta(p, { tours: input.tours, posts: input.posts });
     return !!meta && meta.status === 200 && !meta.noindex;
   });
