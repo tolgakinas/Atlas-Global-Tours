@@ -38,17 +38,60 @@ export interface AgentFileInput {
   buildDate?: Date;
 }
 
+/** RFC 9727 API catalog: where agents find the site's public APIs. */
+export const API_CATALOG_PATH = '/.well-known/api-catalog';
+export const API_CATALOG_MEDIA_TYPE = 'application/linkset+json';
+/** Content-Type with the RFC 9727 profile parameter (used where the server can send it). */
+export const API_CATALOG_CONTENT_TYPE = `${API_CATALOG_MEDIA_TYPE}; profile="https://www.rfc-editor.org/info/rfc9727"`;
+
 /**
- * RFC 8288 Link header for the homepage: points agents at the llms.txt guide,
- * the Markdown alternate and the sitemap. (The MCP server card is found at its
- * well-known path, /.well-known/mcp/server-card.json.)
+ * Agent resources the homepage advertises in its RFC 8288 Link header: the
+ * llms.txt guide, the Markdown alternate, the MCP server card, the API catalog
+ * and the sitemap.
  */
-export const HOME_LINK_HEADER = [
-  '</llms.txt>; rel="describedby"; type="text/plain"',
-  '</index.md>; rel="alternate"; type="text/markdown"',
-  '</.well-known/mcp/server-card.json>; rel="describedby"; type="application/json"',
-  '</sitemap.xml>; rel="sitemap"; type="application/xml"',
-].join(', ');
+const HOME_LINKS: { href: string; rel: string; type: string }[] = [
+  { href: '/llms.txt', rel: 'describedby', type: 'text/plain' },
+  { href: '/index.md', rel: 'alternate', type: 'text/markdown' },
+  { href: '/.well-known/mcp/server-card.json', rel: 'describedby', type: 'application/json' },
+  { href: API_CATALOG_PATH, rel: 'api-catalog', type: API_CATALOG_MEDIA_TYPE },
+  { href: '/sitemap.xml', rel: 'sitemap', type: 'application/xml' },
+];
+
+/** The homepage Link header, with media types (sent by the Node server). */
+export const HOME_LINK_HEADER = HOME_LINKS.map(
+  (l) => `<${l.href}>; rel="${l.rel}"; type="${l.type}"`
+).join(', ');
+
+/**
+ * The same links with no quote characters, for .htaccess. The LiteSpeed server
+ * the static site runs on passes backslash-escaped quotes through literally,
+ * which leaves the header unparseable; rel values are valid unquoted tokens,
+ * while type values (which contain "/") cannot be, so they are left out.
+ */
+export const HOME_LINK_HEADER_UNQUOTED = HOME_LINKS.map((l) => `<${l.href}>; rel=${l.rel}`).join(', ');
+
+/**
+ * RFC 9727 API catalog (application/linkset+json, RFC 9264). The site's one
+ * public API is the read-only MCP endpoint: its machine-readable description
+ * is the MCP server card, and llms.txt documents how agents should use the site.
+ * (/api/* routes are private to the admin and checkout and are not listed.)
+ */
+export function buildApiCatalog(): { linkset: Record<string, unknown>[] } {
+  const mcpUrl = absoluteUrl('/mcp');
+  return {
+    linkset: [
+      {
+        anchor: absoluteUrl(API_CATALOG_PATH),
+        item: [{ href: mcpUrl, title: 'Atlas Global Tours MCP server (read-only tour search and availability)' }],
+      },
+      {
+        anchor: mcpUrl,
+        'service-desc': [{ href: absoluteUrl('/.well-known/mcp/server-card.json'), type: 'application/json' }],
+        'service-doc': [{ href: absoluteUrl('/llms.txt'), type: 'text/plain' }],
+      },
+    ],
+  };
+}
 
 /** How content may be used (https://contentsignals.org). */
 export const CONTENT_SIGNAL = 'search=yes, ai-input=yes, ai-train=no';
@@ -352,14 +395,23 @@ AddType text/plain .txt
 AddType application/json .json
 AddCharset utf-8 .md .txt .xml .json .html
 
+# RFC 9727 API catalog: an extensionless file served as a linkset.
+<Files "api-catalog">
+  ForceType ${API_CATALOG_MEDIA_TYPE}
+</Files>
+
 <IfModule mod_headers.c>
   # The homepage has an HTML and a Markdown representation, and advertises
   # its agent resources with an RFC 8288 Link header.
   <FilesMatch "^(index\\.html|index\\.md)$">
     Header append Vary Accept
-    Header set Link "${HOME_LINK_HEADER.replace(/"/g, '\\"')}"
+    Header set Link "${HOME_LINK_HEADER_UNQUOTED}"
   </FilesMatch>
   <Files "llms.txt">
+    Header set Cache-Control "public, max-age=3600"
+  </Files>
+  <Files "api-catalog">
+    Header set Access-Control-Allow-Origin "*"
     Header set Cache-Control "public, max-age=3600"
   </Files>
   <Files "server-card.json">

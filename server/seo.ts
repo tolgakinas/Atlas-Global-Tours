@@ -28,7 +28,10 @@ import {
   absoluteUrl,
 } from '../src/seo/siteConfig.ts';
 import {
+  API_CATALOG_CONTENT_TYPE,
+  API_CATALOG_PATH,
   HOME_LINK_HEADER,
+  buildApiCatalog,
   buildHomeMarkdown,
   buildLlmsTxt,
   buildRobotsTxt as buildAgentRobotsTxt,
@@ -159,6 +162,14 @@ export function registerSeoFileRoutes(app: Express, deps: SeoDeps) {
   const cache = 'public, max-age=3600';
   app.get('/robots.txt', (_req, res) => {
     res.type('text/plain').set('Cache-Control', cache).send(buildRobotsTxt());
+  });
+  // RFC 9727 API catalog (GET and HEAD; Express answers HEAD from the GET route).
+  app.get(API_CATALOG_PATH, (_req, res) => {
+    res
+      .set('Content-Type', API_CATALOG_CONTENT_TYPE)
+      .set('Access-Control-Allow-Origin', '*')
+      .set('Cache-Control', cache)
+      .send(`${JSON.stringify(buildApiCatalog(), null, 2)}\n`);
   });
   app.get('/sitemap.xml', (_req, res) => {
     res.type('application/xml').set('Cache-Control', cache).send(buildSitemapXml(deps));

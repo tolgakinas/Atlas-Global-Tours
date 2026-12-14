@@ -5,6 +5,7 @@ import fs from 'fs';
 import {defineConfig, Plugin} from 'vite';
 import {TOURS_DATA} from './src/data/toursData.ts';
 import {
+  buildApiCatalog,
   buildHomeMarkdown,
   buildHtaccess,
   buildLlmsTxt,
@@ -94,6 +95,8 @@ function agentFilesPlugin(): Plugin {
 
       // MCP: server card (SEP-1649) + the PHP endpoint and the catalogue it serves.
       write('.well-known/mcp/server-card.json', `${JSON.stringify(buildMcpServerCard(), null, 2)}\n`);
+      // RFC 9727 API catalog, advertised from the homepage Link header.
+      write('.well-known/api-catalog', `${JSON.stringify(buildApiCatalog(), null, 2)}\n`);
       write('mcp-data.json', JSON.stringify(buildStaticMcpBundle(TOURS_DATA)));
       fs.copyFileSync(path.resolve(__dirname, 'server/static/mcp.php'), path.join(outDir, 'mcp.php'));
     },
