@@ -1,4 +1,5 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { useStickyHeaderOffset } from '../hooks/useStickyHeaderOffset';
 import { getTourDeal } from '../utils/tourDeals';
 import {
   MapPin,
@@ -219,6 +220,16 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
   }, [tour]);
 
   const isDayTour = tour.tour_type === 'day' || tour.days === 1;
+
+  // The section bar sticks just below the site's own sticky bars.
+  const stickyHeaderOffset = useStickyHeaderOffset();
+  const sectionNavTop = stickyHeaderOffset + 8;
+  const sectionNavRef = useRef<HTMLElement>(null);
+  const scrollToSection = (el: HTMLElement) => {
+    const navHeight = sectionNavRef.current?.offsetHeight ?? 0;
+    const top = el.getBoundingClientRect().top + window.scrollY - (sectionNavTop + navHeight + 12);
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  };
   const updatedDay = tourUpdatedDay(tour);
 
   // Pricing calculation
@@ -419,7 +430,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                 type="button"
                 onClick={() => {
                   const el = document.getElementById('reviews-section');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  if (el) scrollToSection(el);
                 }}
                 className="group inline-flex items-center gap-1.5 font-semibold text-ink hover:text-primary transition-colors cursor-pointer"
               >
@@ -536,27 +547,41 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
             </div>
           </div>
 
-          {/* Quick-Jump Section Navigation */}
-          <div className="sticky top-4 z-20 mt-6 flex items-center gap-2 overflow-x-auto rounded-xl border border-border/80 bg-card/95 p-1.5 backdrop-blur-md shadow-xs scrollbar-none">
+          {/* Quick-Jump Section Navigation: the trip name, then the sections. Sticks below the site header. */}
+          <nav
+            ref={sectionNavRef}
+            aria-label="Tour sections"
+            style={{ top: sectionNavTop }}
+            className="sticky z-30 mt-6 flex items-center gap-1 overflow-x-auto rounded-xl border border-border/80 bg-card/95 p-1.5 backdrop-blur-md shadow-xs scrollbar-none"
+          >
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              title={`${tour.title}: back to top`}
+              className="max-w-[14rem] shrink-0 truncate rounded-lg px-2.5 py-1.5 text-left font-display text-sm font-bold text-ink hover:text-primary transition-colors cursor-pointer xl:max-w-[18rem]"
+            >
+              {tour.title}
+            </button>
+            <span aria-hidden="true" className="h-5 w-px shrink-0 bg-border" />
             <button
               type="button"
               onClick={() => {
                 const el = document.getElementById('tour-route-map');
-                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (el) scrollToSection(el);
               }}
-              className="flex items-center gap-1.5 rounded-lg bg-primary/15 px-3 py-1.5 text-xs font-bold text-primary hover:bg-primary/25 transition-colors shrink-0 cursor-pointer shadow-2xs"
+              className="flex items-center gap-1.5 rounded-lg bg-primary/15 px-2.5 py-1.5 text-xs font-bold text-primary hover:bg-primary/25 transition-colors shrink-0 cursor-pointer shadow-2xs"
             >
               <Compass className="size-3.5 text-primary" />
-              <span>Interactive Route Map</span>
+              <span>Route Map</span>
               <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
             </button>
             <button
               type="button"
               onClick={() => {
                 const el = document.getElementById('tour-overview');
-                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (el) scrollToSection(el);
               }}
-              className="rounded-lg px-3 py-1.5 text-xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground transition-colors shrink-0 cursor-pointer"
+              className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground transition-colors shrink-0 cursor-pointer"
             >
               Overview
             </button>
@@ -564,19 +589,19 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
               type="button"
               onClick={() => {
                 const el = document.getElementById('itinerary-section');
-                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (el) scrollToSection(el);
               }}
-              className="rounded-lg px-3 py-1.5 text-xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground transition-colors shrink-0 cursor-pointer"
+              className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground transition-colors shrink-0 cursor-pointer"
             >
-              Day-by-Day Itinerary
+              Itinerary
             </button>
             <button
               type="button"
               onClick={() => {
                 const el = document.getElementById('inclusions-section');
-                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (el) scrollToSection(el);
               }}
-              className="rounded-lg px-3 py-1.5 text-xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground transition-colors shrink-0 cursor-pointer"
+              className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground transition-colors shrink-0 cursor-pointer"
             >
               Inclusions
             </button>
@@ -584,9 +609,9 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
               type="button"
               onClick={() => {
                 const el = document.getElementById('faq-accordion-section');
-                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (el) scrollToSection(el);
               }}
-              className="rounded-lg px-3 py-1.5 text-xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground transition-colors shrink-0 cursor-pointer"
+              className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground transition-colors shrink-0 cursor-pointer"
             >
               FAQs
             </button>
@@ -594,13 +619,13 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
               type="button"
               onClick={() => {
                 const el = document.getElementById('reviews-section');
-                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (el) scrollToSection(el);
               }}
-              className="rounded-lg px-3 py-1.5 text-xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground transition-colors shrink-0 cursor-pointer"
+              className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground transition-colors shrink-0 cursor-pointer"
             >
               Reviews
             </button>
-          </div>
+          </nav>
 
           {/* Interactive Tour Route Map Visualization (Top Placement with Anchor) */}
           <TourRouteMap
@@ -698,7 +723,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                             onClick={() => {
                               setSelectedMapDay(day.day_number);
                               const mapEl = document.getElementById('tour-route-map');
-                              if (mapEl) mapEl.scrollIntoView({ behavior: 'smooth' });
+                              if (mapEl) scrollToSection(mapEl);
                             }}
                             className="text-[0.68rem] text-primary hover:underline font-semibold flex items-center gap-1 hidden sm:inline-flex px-2 py-0.5 rounded bg-primary/10 cursor-pointer"
                           >
@@ -740,7 +765,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                               onClick={() => {
                                 setSelectedMapDay(day.day_number);
                                 const mapEl = document.getElementById('tour-route-map');
-                                if (mapEl) mapEl.scrollIntoView({ behavior: 'smooth' });
+                                if (mapEl) scrollToSection(mapEl);
                               }}
                               className="inline-flex items-center gap-1 text-primary hover:text-primary/80 font-bold text-[0.72rem] cursor-pointer"
                             >
@@ -916,7 +941,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                   type="button"
                   onClick={() => {
                     const el = document.getElementById('reviews-section');
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                    if (el) scrollToSection(el);
                   }}
                   className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-primary transition-colors cursor-pointer"
                 >
