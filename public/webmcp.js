@@ -44,6 +44,25 @@
       }
     },
     {
+      name: 'check_availability',
+      description:
+        'Bookable departures between two dates, optionally for one tour (slug) or one country, with seats left. ' +
+        'Only departures with room for the whole party are returned. The window defaults to the next 90 days (at most 366). ' +
+        'Seats and prices are confirmed at checkout on the booking URL.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          slug: { type: 'string', description: 'Tour slug or tour URL. Omit to search every tour.' },
+          country: { type: 'string', description: 'Only tours in this country, e.g. "Jordan".' },
+          from: { type: 'string', description: 'Earliest start date, YYYY-MM-DD (default today; past dates become today).' },
+          to: { type: 'string', description: 'Latest start date, YYYY-MM-DD (default 90 days after "from").' },
+          travelers: { type: 'number', description: 'Party size; departures with fewer seats left are skipped (default 1).' },
+          limit: { type: 'number', description: 'Maximum departures returned (1–100, default 30).' }
+        },
+        additionalProperties: false
+      }
+    },
+    {
       name: 'list_destinations',
       description: 'Countries Atlas Global Tours operates in, with the number of tours and the destination page URL.',
       inputSchema: { type: 'object', properties: {}, additionalProperties: false }

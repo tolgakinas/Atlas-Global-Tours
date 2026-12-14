@@ -45,9 +45,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
       {/* Hero Header */}
       <section className="relative h-[48vh] min-h-[340px] overflow-hidden bg-ink image-fade">
         <img
-          src="https://atlasglobaltours.com/wp-content/uploads/2025/01/patient-woman-doing-pottery-1365x2048.jpg"
+          src="/images/about-hero.jpg"
           alt="Local artisan crafting pottery in Cappadocia"
-          className="size-full object-cover object-center"
+          width={2400}
+          height={1600}
+          className="size-full object-cover object-[50%_22%]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/50 to-ink/30" />
         <div className="container-page absolute inset-0 z-10 flex flex-col justify-end pb-12">
