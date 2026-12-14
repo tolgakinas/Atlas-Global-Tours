@@ -38,6 +38,7 @@ import {
   buildSitemapXml as buildAgentSitemapXml,
   type AgentFileInput,
 } from './agentFiles.ts';
+import { AGENT_SKILLS_INDEX_PATH, buildAgentSkillsIndex, loadAgentSkills } from './agentSkills.ts';
 import { buildPageMarkdown } from './pageMarkdown.ts';
 import { LEGACY_PATH_REDIRECTS, LEGACY_POST_SLUGS, LEGACY_PREFIX_REDIRECTS } from './legacyUrls.ts';
 
@@ -171,6 +172,25 @@ export function registerSeoFileRoutes(app: Express, deps: SeoDeps) {
       .set('Cache-Control', cache)
       .send(`${JSON.stringify(buildApiCatalog(), null, 2)}\n`);
   });
+  // Agent Skills discovery index and the SKILL.md files it lists (read once at startup).
+  const agentSkills = loadAgentSkills();
+  const agentSkillsIndex = `${JSON.stringify(buildAgentSkillsIndex(agentSkills), null, 2)}\n`;
+  app.get(AGENT_SKILLS_INDEX_PATH, (_req, res) => {
+    res
+      .set('Content-Type', 'application/json; charset=utf-8')
+      .set('Access-Control-Allow-Origin', '*')
+      .set('Cache-Control', cache)
+      .send(agentSkillsIndex);
+  });
+  for (const skill of agentSkills) {
+    app.get(skill.path, (_req, res) => {
+      res
+        .set('Content-Type', 'text/markdown; charset=utf-8')
+        .set('Access-Control-Allow-Origin', '*')
+        .set('Cache-Control', cache)
+        .send(skill.content);
+    });
+  }
   app.get('/sitemap.xml', (_req, res) => {
     res.type('application/xml').set('Cache-Control', cache).send(buildSitemapXml(deps));
   });
