@@ -41,6 +41,7 @@ import { TourReviewsSection } from '../components/TourReviewsSection';
 import { DepartureDropdown } from '../components/DepartureDropdown';
 import { RoomingSelector } from '../components/RoomingSelector';
 import { FAQAccordion, FAQItem } from '../components/FAQAccordion';
+import { buildTourFaq } from '../utils/tourFaq';
 import { TourRouteMap } from '../components/TourRouteMap';
 import { DayTourCalendarPicker } from '../components/DayTourCalendarPicker';
 import { DayTourPricingSelector } from '../components/DayTourPricingSelector';
@@ -315,68 +316,14 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
     [totalPriceCents, tour.currency, isMultiDay, selectedDepartureDate]
   );
 
-  const faqItems: FAQItem[] = useMemo(() => {
-    const mealParts: string[] = [];
-    if (tour.meals_breakfasts) mealParts.push(`${tour.meals_breakfasts} Breakfasts`);
-    if (tour.meals_lunches) mealParts.push(`${tour.meals_lunches} Lunches`);
-    if (tour.meals_dinners) mealParts.push(`${tour.meals_dinners} Dinners`);
-    const mealSummary =
-      mealParts.length > 0 ? mealParts.join(', ') : 'daily breakfast and curated regional lunches/dinners';
-
-    const roomingFaq: FAQItem = isDayTour
-      ? {
-          question: 'Does this Day Tour include hotel accommodation, and how are group discounts calculated?',
-          category: 'Booking & Pricing',
-          answer: `This is a guided day city excursion and does NOT include overnight accommodation (you remain at your own hotel or apartment in Istanbul). Because there is no lodging required, rooming options and single supplement charges are completely removed. Adult tickets are charged per person, and our automated group pricing rewards parties of 4 to 12 guests with tiered savings up to 20% off per person!`
-        }
-      : {
-          question: 'What are the rooming arrangements, and how does the single supplement work?',
-          category: 'Rooming & Lodging',
-          answer: `We provide three accommodation configurations on all departures:
-• Double Room: 1 large queen/king bed designed for couples (${tour.room_policy_notes?.double || 'standard tour price, 0% supplement'}).
-• Twin Share: 2 separate single beds for two friends or two matched same-gender travelers (${tour.room_policy_notes?.twin || 'share with a companion and pay $0 single supplement'}).
-• Single Room: Guaranteed private room with en-suite bath for solo travelers, subject to a +${singleSupplementPercent}% single supplement (+${formatPrice(supplementPerPersonCents, tour.currency)}). All room preferences can be selected during checkout.`
-        };
-
-    return [
-      roomingFaq,
-      {
-        question: 'What is the maximum group size and what can I expect from the travel pace?',
-        category: 'Itinerary & Pace',
-        answer: `All our departures are strictly small groups capped at a maximum of ${Math.min(tour.max_pax || 10, 10)} guests (averaging 6 to 8 guests). This intimate footprint allows us to access boutique hotels, charming family-run eateries, and narrow historic neighborhoods that coach buses cannot reach. The pace is designed to balance guided cultural highlights with leisurely free time.`
-      },
-      {
-        question: 'Are departure dates guaranteed to operate, and what is your cancellation policy?',
-        category: 'Booking & Pricing',
-        answer: `Yes, all departures with bookings are 100% guaranteed — we never cancel a trip due to minimum group thresholds. You can reserve your journey today with a 20% deposit. If your plans change, enjoy 100% risk-free cancellation with a full refund up to 30 days prior to departure.`
-      },
-      {
-        question: 'Where is the arrival meeting point, and are airport transfers included?',
-        category: 'Arrival & Logistics',
-        answer: `Complimentary airport arrival and departure transfers are included. On Day 1, our professional driver will greet you at the airport arrivals terminal holding an Atlas Global Tours greeting sign. Your official journey begins at ${tour.meeting_point || 'our starting boutique hotel'}, where you will meet your guide and fellow travelers for the welcome orientation.`
-      },
-      {
-        question: 'What meals are included, and can you cater to dietary restrictions?',
-        category: 'Itinerary & Pace',
-        answer: `This ${tour.days}-day tour includes ${mealSummary}. We take culinary traditions seriously, showcasing authentic local cuisine at neighborhood venues. We happily cater to vegetarian, vegan, gluten-free, halal, diabetic, and allergy-sensitive dietary needs — simply indicate your requirements during booking.`
-      },
-      {
-        question: 'What physical fitness level is required, and what should I pack?',
-        category: 'Itinerary & Pace',
-        answer: `This journey is rated as ${tour.difficulty || 'Moderate'} activity level. Travelers should be comfortable walking 3 to 6 km (2 to 4 miles) per day over ancient cobblestones, uneven paths, and gentle hills. We recommend sturdy walking shoes, layers for varying temperatures, and modest attire (covering shoulders and knees) for entering mosques and sacred heritage sites.`
-      },
-      {
-        question: 'Who will guide this journey?',
-        category: 'General',
-        answer: `Your journey is led throughout by 100% licensed, university-educated Ministry of Culture and Tourism national guides who are native locals fluent in English. They bring history alive with engaging storytelling, personal anecdotes, and insider access to hidden culinary and artisan quarters.`
-      },
-      {
-        question: 'Do I need a tourist visa or travel insurance?',
-        category: 'Arrival & Logistics',
-        answer: `Most travelers holding passports from the United States, Canada, the United Kingdom, and the European Union can enter Türkiye visa-free or by obtaining a rapid electronic visa (e-Visa) via the official government portal prior to travel. Comprehensive international travel medical insurance is strongly recommended for peace of mind.`
-      }
-    ];
-  }, [tour, singleSupplementPercent, supplementPerPersonCents, formatPrice]);
+  const faqItems: FAQItem[] = useMemo(
+    () =>
+      buildTourFaq(tour, {
+        singleSupplementPercent,
+        singleSupplementPrice: `+${formatPrice(supplementPerPersonCents, tour.currency)}`,
+      }),
+    [tour, singleSupplementPercent, supplementPerPersonCents, formatPrice]
+  );
 
   const schemaFaqItems = useMemo(
     () =>
