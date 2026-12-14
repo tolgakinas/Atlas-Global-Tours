@@ -706,8 +706,15 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
     const country = destinationCountriesWithTours(tours).find((c) => c.id === segments[1]);
     if (country) {
       const matching = tours.filter((t) => tourMatchesCountry(t, country.name, country.continent));
+      const sale = toursOnSale(matching);
+      const pcts = sale.map((d) => d.deal.percentOff);
+      const off = sale.length && Math.min(...pcts) !== Math.max(...pcts) ? `Up to ${Math.max(...pcts)}% off` : `${Math.max(0, ...pcts)}% off`;
+      const saleHtml = sale.length
+        ? `<p><strong>${esc(country.name)} Sale: ${off} ${sale.length} ${esc(country.name)} small-group tours.</strong> ` +
+          `Sale prices on every departure. <a href="/deals">See the ${esc(country.name)} deals</a>.</p>`
+        : '';
       const toursHtml = matching.length
-        ? tourList(matching)
+        ? saleHtml + tourList(matching)
         : `<p><strong>${esc(country.name)} tours are coming soon.</strong> We are preparing small group itineraries in ${esc(country.name)}. <a href="/contact">Contact us</a> to hear first when dates open.</p>`;
       return { heading: titleHeading, content: intro + toursHtml + destinationGuideBody(country, input.posts) };
     }

@@ -5,6 +5,7 @@ import { useTours } from '../context/ToursContext';
 import { useComparison } from '../context/ComparisonContext';
 import { TourCard } from '../components/TourCard';
 import { DestinationGuide } from '../components/DestinationGuide';
+import { DestinationDealsBanner } from '../components/DestinationDealsBanner';
 
 interface ToursPageProps {
   onSelectTour: (slug: string) => void;
@@ -13,6 +14,7 @@ interface ToursPageProps {
   initialCountry?: string;
   /** Set on /destinations/:country landing pages: pre-filters and gives the page its own heading. */
   destination?: DestinationCountry;
+  onNavigate?: (path: string) => void;
 }
 
 export const ToursPage: React.FC<ToursPageProps> = ({
@@ -21,6 +23,7 @@ export const ToursPage: React.FC<ToursPageProps> = ({
   initialRegion,
   initialCountry,
   destination,
+  onNavigate,
 }) => {
   const {
     tours,
@@ -300,6 +303,8 @@ export const ToursPage: React.FC<ToursPageProps> = ({
       </section>
 
       <div className="container-page py-8 lg:py-10">
+        {destination && <DestinationDealsBanner destination={destination} onNavigate={onNavigate} />}
+
         {/* 1. Continents Navigation Tabs */}
         <div className="border-b border-border pb-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
