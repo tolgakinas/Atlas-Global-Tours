@@ -43,7 +43,7 @@ export const STATIC_ROUTES: Record<string, StaticRoute> = {
   '/': {
     title: "Atlas Global Tours | Authentic Small Group Journeys Worldwide",
     description:
-      "Small group multi-day expeditions and day tours worldwide across Europe, Asia, Africa, the Mediterranean, and the Americas — run exclusively by licensed local guides.",
+      "Small group multi-day expeditions and day tours worldwide across Europe, Asia, Africa, and the Middle East — run exclusively by licensed local guides.",
     sitemap: true,
   },
   '/tours': {

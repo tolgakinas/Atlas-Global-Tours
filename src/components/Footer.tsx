@@ -363,7 +363,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </a>
 
               <p className="text-[0.8125rem] text-sidebar-foreground/70 leading-relaxed max-w-sm">
-                Direct boutique tour operator running small-group multi-day expeditions and day journeys led exclusively by licensed local guides across Europe, Asia, Africa, the Mediterranean, and the Americas.
+                Direct boutique tour operator running small-group multi-day expeditions and day journeys led exclusively by licensed local guides across Europe, Asia, Africa, and the Middle East.
               </p>
 
               {/* Direct Contact Quick Links */}
