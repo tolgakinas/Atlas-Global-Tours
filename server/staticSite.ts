@@ -52,7 +52,7 @@ import {
 } from '../src/data/contactContent.ts';
 import { NEWS_ITEMS, NEWS_SOURCES, NEWS_UPDATED_AT, newsDate, newsKeywordCounts, newsSource } from '../src/data/news.ts';
 import { newsLinks } from '../src/data/newsLinks.ts';
-import { getTourDeal, toursOnSale } from '../src/utils/tourDeals.ts';
+import { getTourDeal, mixedDeals, toursOnSale } from '../src/utils/tourDeals.ts';
 import { injectRouteMeta } from './seo.ts';
 import { LEGACY_PATH_REDIRECTS, LEGACY_POST_SLUGS, LEGACY_PREFIX_REDIRECTS } from './legacyUrls.ts';
 
@@ -641,7 +641,7 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
     const deals = toursOnSale(tours).filter(({ tour }) => (tour.countries || []).some((c) => /^t(ü|u)rk/i.test(c)));
     const dealsHtml = deals.length
       ? `<h2>Türkiye Sale: ${Math.max(...deals.map((d) => d.deal.percentOff))}% off ${deals.length} small-group tours</h2>` +
-        tourList(deals.slice(0, 3).map((d) => d.tour)) +
+        tourList(mixedDeals(deals, 3).map((d) => d.tour)) +
         `<p><a href="/deals">See all ${deals.length} Türkiye deals</a></p>`
       : '';
     const faqHtml =
