@@ -164,8 +164,10 @@ export function findTourBySlug(tours: Tour[], slug: string): Tour | undefined {
 }
 
 export function destinationCountriesWithTours(tours: Tour[]): DestinationCountry[] {
-  return DESTINATION_COUNTRIES.filter((c) =>
-    tours.some((t) => t.is_published !== false && tourMatchesCountry(t, c.name, c.continent))
+  return DESTINATION_COUNTRIES.filter(
+    (c) =>
+      c.listWithoutTours ||
+      tours.some((t) => t.is_published !== false && tourMatchesCountry(t, c.name, c.continent))
   );
 }
 
@@ -618,17 +620,21 @@ export function buildDestinationMeta(country: DestinationCountry, tours: Tour[])
     ogType: 'website',
     noindex: false,
     jsonLd: [
-      {
-        '@context': 'https://schema.org',
-        '@type': 'ItemList',
-        name: `${country.name} tours`,
-        itemListElement: matching.map((t, i) => ({
-          '@type': 'ListItem',
-          position: i + 1,
-          url: absoluteUrl(`/tours/${t.slug}`),
-          name: t.title,
-        })),
-      },
+      ...(matching.length
+        ? [
+            {
+              '@context': 'https://schema.org',
+              '@type': 'ItemList',
+              name: `${country.name} tours`,
+              itemListElement: matching.map((t, i) => ({
+                '@type': 'ListItem',
+                position: i + 1,
+                url: absoluteUrl(`/tours/${t.slug}`),
+                name: t.title,
+              })),
+            },
+          ]
+        : []),
       breadcrumbs([
         { name: 'Home', path: '/' },
         { name: 'Tours', path: '/tours' },

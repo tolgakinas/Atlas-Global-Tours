@@ -25,6 +25,7 @@ import {
 import { CONTACT_EMAIL, CONTACT_PHONE, POSTAL_ADDRESS, SITE_NAME, absoluteUrl } from '../src/seo/siteConfig.ts';
 import { SITE_SUMMARY } from './agentFiles.ts';
 import { findLandingPage, landingTours } from '../src/data/landingPages.ts';
+import { destinationArticles } from '../src/data/destinationGuides.ts';
 
 /** The journal-post fields used here (bundled Post and stored JournalPost both fit). */
 export interface MarkdownPost {
@@ -209,7 +210,15 @@ function destinationDoc(id: string, input: PageMarkdownInput): string | null {
     '',
     `## Tours (${matching.length})`,
     '',
-    ...matching.map(tourListItem),
+    ...(matching.length
+      ? matching.map(tourListItem)
+      : [`${country.name} tours are coming soon. ${mdLink('Contact us', '/contact')} to hear first when dates open.`]),
+    ...(() => {
+      const articles = destinationArticles(country.id, country.name, input.posts).slice(0, 12);
+      return articles.length
+        ? ['', `## ${country.name} travel articles`, '', ...articles.map((p) => `- ${mdLink(p.title, `/blog/${p.slug}`)}`)]
+        : [];
+    })(),
   ]);
 }
 

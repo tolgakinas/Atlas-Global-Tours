@@ -8,11 +8,15 @@ import {
   Check,
   Clock,
   Loader2,
+  MapPin,
   Pencil,
   Share2,
   Tag,
 } from 'lucide-react';
 import { POSTS_DATA } from '../data/postsData';
+import { useTours } from '../context/ToursContext';
+import { destinationCountriesWithTours } from '../seo/routeMeta';
+import { articleDestinationIds } from '../data/destinationGuides';
 import { fetchJournalPost } from '../utils/journalData';
 import { SafeArticleContent } from '../components/SafeArticleContent';
 import { BlogPostEditorModal } from '../components/BlogPostEditorModal';
@@ -56,6 +60,7 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
 
   const [post, setPost] = useState<JournalPost | null>(() => findLocalPost(slug));
   const [related, setRelated] = useState<JournalPostSummary[]>([]);
+  const { tours } = useTours();
   const [loading, setLoading] = useState<boolean>(() => !findLocalPost(slug));
   const [notFound, setNotFound] = useState(false);
   const [copiedShare, setCopiedShare] = useState(false);
@@ -156,6 +161,10 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
       </div>
     );
   }
+
+  const destinationPages = destinationCountriesWithTours(tours);
+  const destinationIds = articleDestinationIds(post.tags, destinationPages);
+  const articleDestinations = destinationPages.filter((c) => destinationIds.includes(c.id));
 
   return (
     <div className="min-h-screen py-12 lg:py-16">
@@ -283,6 +292,27 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
             )}
           </button>
         </div>
+
+        {articleDestinations.length > 0 && (
+          <nav aria-label="Destinations in this article" className="mt-8 flex flex-wrap gap-3">
+            {articleDestinations.map((c) => (
+              <a
+                key={c.id}
+                href={`/destinations/${c.id}`}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onNavigate(`/destinations/${c.id}`);
+                }}
+                className="inline-flex items-center gap-2 rounded-lg border border-primary/30 bg-primary/5 px-4 py-2.5 text-sm font-medium text-primary hover:bg-primary/10"
+              >
+                <MapPin className="size-4 shrink-0" aria-hidden="true" />
+                {c.name} tours &amp; travel guide
+                <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+              </a>
+            ))}
+          </nav>
+        )}
 
         {/* Related Dispatches */}
         {related.length > 0 && (

@@ -19,6 +19,7 @@ import {
   tourMatchesCountry,
 } from '../data/toursData';
 import { useTours } from '../context/ToursContext';
+import { destinationCountriesWithTours } from '../seo/routeMeta';
 
 interface HomePageProps {
   onNavigate: (path: string) => void;
@@ -140,6 +141,11 @@ export const HomePage: React.FC<HomePageProps> = ({
       onNavigate('/tours');
     }
   };
+
+  const destinationPageIds = useMemo(
+    () => new Set(destinationCountriesWithTours(tours).map((c) => c.id)),
+    [tours]
+  );
 
   const handleCountryClick = (country: DestinationCountry) => {
     if (onSelectCountry) {
@@ -440,12 +446,18 @@ export const HomePage: React.FC<HomePageProps> = ({
               );
               const count = matchingTours.length;
               const fallback = fallbackImages[country.continent] || fallbackImages.Europe;
+              const pagePath = destinationPageIds.has(country.id) ? `/destinations/${country.id}` : null;
 
               return (
-                <button
+                <a
                   key={country.id}
-                  type="button"
-                  onClick={() => handleCountryClick(country)}
+                  href={pagePath || '/tours'}
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                    e.preventDefault();
+                    if (pagePath) onNavigate(pagePath);
+                    else handleCountryClick(country);
+                  }}
                   className="group relative flex flex-col justify-end text-left overflow-hidden rounded-xl border border-border bg-ink p-5 h-76 cursor-pointer transition-all duration-200 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <img
@@ -468,7 +480,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       <span>{country.continent}</span>
                       <span aria-hidden="true">·</span>
                       <span className="tabular-nums">
-                        {count} {count === 1 ? 'Tour' : 'Tours'}
+                        {count === 0 ? 'Coming soon' : `${count} ${count === 1 ? 'Tour' : 'Tours'}`}
                       </span>
                     </div>
 
@@ -485,7 +497,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       <ArrowRight className="size-3.5 shrink-0 text-sand transition-transform group-hover:translate-x-1" />
                     </div>
                   </div>
-                </button>
+                </a>
               );
             })}
           </div>
