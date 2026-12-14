@@ -1,19 +1,13 @@
 import React, { useState, useMemo } from 'react';
 import {
-  Star,
   ThumbsUp,
   MessageSquare,
   ShieldCheck,
-  CheckCircle2,
   MapPin,
   Calendar,
-  ArrowUpDown,
   Search,
   ChevronDown,
   Building2,
-  Compass,
-  DollarSign,
-  BedDouble,
   PenLine,
   X,
 } from 'lucide-react';
@@ -95,30 +89,10 @@ export const TourReviewsSection: React.FC<TourReviewsSectionProps> = ({
   const hasActiveFilters = starFilter !== 'all' || typeFilter !== 'all' || searchQuery.trim().length > 0;
 
   const categoryItems = [
-    {
-      key: 'guide',
-      label: 'Licensed Guide & Knowledge',
-      score: stats.categoryAverages.guide,
-      Icon: Compass,
-    },
-    {
-      key: 'itinerary',
-      label: 'Itinerary & Pacing',
-      score: stats.categoryAverages.itinerary,
-      Icon: Calendar,
-    },
-    {
-      key: 'value',
-      label: 'Value for Money',
-      score: stats.categoryAverages.value,
-      Icon: DollarSign,
-    },
-    {
-      key: 'accommodation',
-      label: 'Accommodation & Comfort',
-      score: stats.categoryAverages.accommodation,
-      Icon: BedDouble,
-    },
+    { key: 'guide', label: 'Guide', score: stats.categoryAverages.guide },
+    { key: 'itinerary', label: 'Itinerary', score: stats.categoryAverages.itinerary },
+    { key: 'value', label: 'Value', score: stats.categoryAverages.value },
+    { key: 'accommodation', label: 'Comfort', score: stats.categoryAverages.accommodation },
   ];
 
   const resetAllFilters = () => {
@@ -129,178 +103,91 @@ export const TourReviewsSection: React.FC<TourReviewsSectionProps> = ({
 
   return (
     <section id="reviews-section" className="mt-14 scroll-mt-24">
-      {/* Editorial Section Header */}
-      <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
-          <p className="text-[0.7rem] font-bold uppercase tracking-[0.16em] text-primary">
-            Guest Feedback
-          </p>
-          <h2 className="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
-            Traveler Reviews &amp; Ratings
-          </h2>
-          <p className="mt-1.5 text-sm text-muted-foreground">
-            Authentic experiences shared by guests who traveled on this journey with Atlas Global Tours.
-          </p>
-        </div>
-
+      {/* Header: title and one quiet action */}
+      <div className="flex items-end justify-between gap-4 border-b border-border pb-4">
+        <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">Traveler reviews</h2>
         <button
           type="button"
           onClick={() => setWriteModalOpen(true)}
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-xs font-bold tracking-wide text-primary-foreground shadow-xs transition-colors duration-150 hover:bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 cursor-pointer"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-xs font-semibold text-ink transition-colors hover:border-primary/50 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
         >
           <PenLine className="size-3.5 shrink-0" aria-hidden="true" />
-          <span>Write a Review</span>
+          <span>Write a review</span>
         </button>
       </div>
 
-      {/* Unified Two-Tier Rating Summary Card (Zero Nested Boxes) */}
-      <div className="mb-8 overflow-hidden rounded-2xl border border-border bg-card shadow-[0_1px_2px_rgba(11,37,69,0.04)]">
-        {/* Top Tier: Overall Score + Interactive Star Breakdown */}
-        <div className="grid grid-cols-1 divide-y divide-border/80 md:grid-cols-12 md:divide-x md:divide-y-0">
-          {/* Overall Score Summary */}
-          <div className="flex flex-col items-center justify-center px-6 py-7 text-center md:col-span-5 md:items-start md:text-left">
-            <div className="flex items-baseline gap-1.5">
-              <span className="font-display text-5xl font-bold leading-none text-ink tabular-nums">
-                {stats.averageRating.toFixed(1)}
-              </span>
-              <span className="text-base font-medium text-muted-foreground tabular-nums">
-                / 5
-              </span>
-            </div>
-
-            <div className="mt-3">
-              <StarRating rating={stats.averageRating} size="md" />
-            </div>
-
-            <p className="mt-2 text-xs font-medium text-muted-foreground tabular-nums">
-              Based on <span className="font-semibold text-ink">{stats.totalReviews}</span> verified{' '}
-              {stats.totalReviews === 1 ? 'review' : 'reviews'}
-            </p>
-
-            <div className="mt-4 flex items-center gap-2 border-t border-border/70 pt-3.5 text-xs text-muted-foreground">
-              <CheckCircle2 className="size-4 shrink-0 text-success" aria-hidden="true" />
-              <span>
-                <strong className="font-semibold text-ink tabular-nums">
-                  {stats.percentRecommended}%
-                </strong>{' '}
-                of travelers recommend this tour
-              </span>
-            </div>
+      {/* Summary: overall score, star breakdown (rows filter), category scores */}
+      <div className="grid gap-6 border-b border-border py-6 sm:grid-cols-[auto_1fr] sm:gap-10">
+        <div className="flex flex-col items-start">
+          <div className="flex items-baseline gap-1">
+            <span className="font-display text-4xl font-bold leading-none text-ink tabular-nums">
+              {stats.averageRating.toFixed(1)}
+            </span>
+            <span className="text-sm text-muted-foreground">/ 5</span>
           </div>
-
-          {/* Interactive Rating Breakdown */}
-          <div className="flex flex-col justify-center px-6 py-6 md:col-span-7">
-            <div className="mb-3 flex items-center justify-between gap-2">
-              <span className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-muted-foreground">
-                Rating Breakdown
-              </span>
-              {starFilter !== 'all' ? (
-                <button
-                  type="button"
-                  onClick={() => setStarFilter('all')}
-                  className="text-[0.7rem] font-semibold text-primary hover:underline cursor-pointer"
-                >
-                  Showing {starFilter}-star · Clear
-                </button>
-              ) : (
-                <span className="text-[0.7rem] text-muted-foreground">
-                  Select a row to filter
-                </span>
-              )}
-            </div>
-
-            <div className="space-y-1.5">
-              {[5, 4, 3, 2, 1].map((stars) => {
-                const count = stats.distribution[stars] || 0;
-                const percent = stats.totalReviews > 0 ? Math.round((count / stats.totalReviews) * 100) : 0;
-                const isActiveFilter = starFilter === stars;
-
-                return (
-                  <button
-                    key={stars}
-                    type="button"
-                    aria-pressed={isActiveFilter}
-                    onClick={() => setStarFilter(isActiveFilter ? 'all' : stars)}
-                    className={`group flex w-full items-center gap-3 rounded-lg px-2 py-1.5 text-left text-xs transition-colors cursor-pointer ${
-                      isActiveFilter
-                        ? 'bg-secondary font-semibold text-primary'
-                        : 'hover:bg-paper'
-                    }`}
-                  >
-                    <span className="inline-flex w-9 shrink-0 items-center gap-1 font-semibold text-ink tabular-nums">
-                      <span>{stars}</span>
-                      <Star className="size-3.5 shrink-0 fill-sand text-sand" aria-hidden="true" />
-                    </span>
-
-                    <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
-                      <div
-                        className="h-full rounded-full bg-sand transition-all duration-300"
-                        style={{ width: `${percent}%` }}
-                      />
-                    </div>
-
-                    <span className="w-16 shrink-0 text-right text-xs tabular-nums">
-                      <span className="font-semibold text-ink">{count}</span>
-                      <span className="ml-1 text-[0.6875rem] text-muted-foreground">
-                        ({percent}%)
-                      </span>
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+          <div className="mt-2">
+            <StarRating rating={stats.averageRating} size="sm" />
           </div>
+          <p className="mt-2 text-xs text-muted-foreground tabular-nums">
+            {stats.totalReviews} verified {stats.totalReviews === 1 ? 'review' : 'reviews'} ·{' '}
+            {stats.percentRecommended}% recommend
+          </p>
         </div>
 
-        {/* Bottom Tier: Spacious 2x2 Journey Category Ratings Strip */}
-        <div className="border-t border-border/80 bg-paper/70 px-6 py-5">
-          <p className="mb-4 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-muted-foreground">
-            Journey Category Ratings
-          </p>
-
-          <div className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
-            {categoryItems.map(({ key, label, score, Icon }) => {
-              const fillPercent = Math.min(100, Math.max(0, (score / 5) * 100));
-              return (
-                <div key={key} className="min-w-0">
-                  <div className="flex items-center justify-between gap-3 text-xs">
-                    <span className="inline-flex min-w-0 items-center gap-2 font-medium text-ink">
-                      <Icon className="size-4 shrink-0 text-primary" aria-hidden="true" />
-                      <span className="truncate">{label}</span>
-                    </span>
-                    <span className="shrink-0 whitespace-nowrap font-bold text-ink tabular-nums">
-                      {score.toFixed(1)}
-                      <span className="font-normal text-muted-foreground"> / 5</span>
-                    </span>
-                  </div>
-                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-border/80">
-                    <div
-                      className="h-full rounded-full bg-primary transition-all duration-300"
-                      style={{ width: `${fillPercent}%` }}
-                    />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+        <div className="space-y-0.5" role="group" aria-label="Filter by rating">
+          {[5, 4, 3, 2, 1].map((stars) => {
+            const count = stats.distribution[stars] || 0;
+            const percent = stats.totalReviews > 0 ? Math.round((count / stats.totalReviews) * 100) : 0;
+            const isActiveFilter = starFilter === stars;
+            return (
+              <button
+                key={stars}
+                type="button"
+                aria-pressed={isActiveFilter}
+                aria-label={`${stars} stars: ${count} ${count === 1 ? 'review' : 'reviews'}`}
+                onClick={() => setStarFilter(isActiveFilter ? 'all' : stars)}
+                className={`flex w-full items-center gap-3 rounded-md px-1.5 py-1 text-left text-xs transition-colors cursor-pointer ${
+                  isActiveFilter ? 'bg-secondary text-primary' : 'text-muted-foreground hover:bg-paper'
+                }`}
+              >
+                <span className="w-3 shrink-0 font-medium tabular-nums">{stars}</span>
+                <span className="h-1 flex-1 overflow-hidden rounded-full bg-muted">
+                  <span
+                    className="block h-full rounded-full bg-sand transition-all duration-300"
+                    style={{ width: `${percent}%` }}
+                  />
+                </span>
+                <span className="w-4 shrink-0 text-right tabular-nums">{count}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Clean Filter & Search Toolbar */}
-      <div className="mb-6 rounded-xl border border-border bg-paper/50 p-4 space-y-3">
-        <div className="flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center">
-          {/* Keyword Search */}
+      <dl className="grid grid-cols-2 gap-x-6 gap-y-2 border-b border-border py-4 text-xs sm:grid-cols-4">
+        {categoryItems.map(({ key, label, score }) => (
+          <div key={key} className="flex items-baseline justify-between gap-2 sm:justify-start">
+            <dt className="text-muted-foreground">{label}</dt>
+            <dd className="font-semibold text-ink tabular-nums">{score.toFixed(1)}</dd>
+          </div>
+        ))}
+      </dl>
+
+      {/* Toolbar: search, sort, traveler type */}
+      <div className="mb-6 space-y-3 py-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+              className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground"
               aria-hidden="true"
             />
             <input
-              type="text"
-              placeholder="Search reviews by keyword (e.g. guide, itinerary, hotel)..."
+              type="search"
+              aria-label="Search reviews"
+              placeholder="Search reviews"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-lg border border-input bg-card py-2 pl-9 pr-8 text-xs text-ink placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
+              className="w-full rounded-lg border border-border bg-transparent py-2 pl-8 pr-8 text-xs text-ink placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
             />
             {searchQuery && (
               <button
@@ -313,108 +200,53 @@ export const TourReviewsSection: React.FC<TourReviewsSectionProps> = ({
               </button>
             )}
           </div>
-
-          {/* Sort Selector */}
-          <div className="flex shrink-0 items-center gap-2">
-            <ArrowUpDown className="size-3.5 text-muted-foreground" aria-hidden="true" />
-            <label htmlFor="reviews-sort-select" className="whitespace-nowrap text-xs text-muted-foreground">
-              Sort by
-            </label>
-            <select
-              id="reviews-sort-select"
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as 'recent' | 'highest' | 'lowest' | 'helpful')}
-              className="rounded-lg border border-input bg-card px-3 py-2 text-xs font-medium text-ink focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 cursor-pointer"
-            >
-              <option value="recent">Most Recent</option>
-              <option value="highest">Highest Rating</option>
-              <option value="lowest">Lowest Rating</option>
-              <option value="helpful">Most Helpful</option>
-            </select>
-          </div>
+          <select
+            id="reviews-sort-select"
+            aria-label="Sort reviews"
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value as 'recent' | 'highest' | 'lowest' | 'helpful')}
+            className="rounded-lg border border-border bg-transparent px-3 py-2 text-xs text-ink focus:border-primary focus:outline-none cursor-pointer"
+          >
+            <option value="recent">Most recent</option>
+            <option value="highest">Highest rating</option>
+            <option value="lowest">Lowest rating</option>
+            <option value="helpful">Most helpful</option>
+          </select>
         </div>
 
-        {/* Filter Controls */}
-        <div className="flex flex-wrap items-center gap-2 border-t border-border/70 pt-3">
-          <span className="mr-1 text-[0.6875rem] font-bold uppercase tracking-wider text-muted-foreground">
-            Filter:
-          </span>
-
-          {/* Star Filters */}
-          <div className="flex flex-wrap gap-1.5">
-            <button
-              type="button"
-              onClick={() => setStarFilter('all')}
-              className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
-                starFilter === 'all'
-                  ? 'bg-primary text-primary-foreground'
-                  : 'border border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-ink'
-              }`}
-            >
-              All Stars
-            </button>
-            {[5, 4, 3].map((s) => (
-              <button
-                key={s}
-                type="button"
-                onClick={() => setStarFilter(s)}
-                className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-semibold tabular-nums transition-colors cursor-pointer ${
-                  starFilter === s
-                    ? 'bg-primary text-primary-foreground'
-                    : 'border border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-ink'
-                }`}
-              >
-                <span>{s}</span>
-                <Star
-                  className={`size-3 ${
-                    starFilter === s
-                      ? 'fill-primary-foreground text-primary-foreground'
-                      : 'fill-sand text-sand'
-                  }`}
-                  aria-hidden="true"
-                />
-              </button>
-            ))}
-          </div>
-
-          <div className="mx-1 hidden h-4 w-px bg-border sm:block" aria-hidden="true" />
-
-          {/* Traveler Type Filters */}
-          <div className="flex flex-wrap gap-1.5">
-            <button
-              type="button"
-              onClick={() => setTypeFilter('all')}
-              className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
-                typeFilter === 'all'
-                  ? 'bg-secondary text-secondary-foreground'
-                  : 'border border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-ink'
-              }`}
-            >
-              All Travelers
-            </button>
-            {(['Couple', 'Solo', 'Family', 'Friends'] as TravelerType[]).map((t) => (
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs" role="group" aria-label="Filter by traveler type">
+          {(['all', 'Couple', 'Solo', 'Family', 'Friends'] as Array<TravelerType | 'all'>).map((t) => {
+            const active = typeFilter === t;
+            return (
               <button
                 key={t}
                 type="button"
+                aria-pressed={active}
                 onClick={() => setTypeFilter(t)}
-                className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
-                  typeFilter === t
-                    ? 'bg-secondary text-secondary-foreground'
-                    : 'border border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-ink'
+                className={`border-b-2 pb-0.5 transition-colors cursor-pointer ${
+                  active
+                    ? 'border-primary font-semibold text-ink'
+                    : 'border-transparent text-muted-foreground hover:text-ink'
                 }`}
               >
-                {t}
+                {t === 'all' ? 'All travelers' : t}
               </button>
-            ))}
-          </div>
+            );
+          })}
+
+          {starFilter !== 'all' && (
+            <span className="text-muted-foreground">
+              · {starFilter}-star reviews
+            </span>
+          )}
 
           {hasActiveFilters && (
             <button
               type="button"
               onClick={resetAllFilters}
-              className="ml-auto text-xs font-semibold text-primary hover:underline cursor-pointer"
+              className="ml-auto font-semibold text-primary hover:underline cursor-pointer"
             >
-              Reset Filters
+              Clear filters
             </button>
           )}
         </div>
