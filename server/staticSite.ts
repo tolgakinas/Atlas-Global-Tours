@@ -17,7 +17,7 @@ import type { Tour } from '../src/data/toursData.ts';
 import { filterUpcomingDepartures, tourMatchesCountry } from '../src/data/toursData.ts';
 import { tourGalleryAlt } from '../src/utils/imageAlt.ts';
 import { destinationFaqs, destinationGuide } from '../src/data/destinationGuides.ts';
-import { LANDING_PAGES, findLandingPage, landingTours, type LandingPage } from '../src/data/landingPages.ts';
+import { LANDING_PAGES, findLandingPage, landingPagesForTour, landingTours, type LandingPage } from '../src/data/landingPages.ts';
 import { formatDay, pageUpdatedDay, tourUpdatedDay } from '../src/seo/pageDates.ts';
 import type { DestinationCountry } from '../src/data/toursData.ts';
 import type { Post } from '../src/data/postsData.ts';
@@ -328,6 +328,9 @@ function tourDetailBody(tour: Tour, tours: Tour[]): string {
     (updated ? `<p>Last updated: <time datetime="${updated}">${esc(formatDay(updated))}</time></p>` : '') +
     `<p><a href="/tours/${esc(tour.slug)}/book">Check dates and book</a></p>` +
     (tour.description ? `<section><h2>Tour overview</h2>${paragraphs(tour.description)}</section>` : '') +
+    landingPagesForTour(tour.slug)
+      .map((p) => `<p><a href="/${esc(p.slug)}">${esc(p.heading)}: travel guide &amp; FAQ</a></p>`)
+      .join('') +
     itinerarySection(tour) +
     (tour.includes?.length || tour.excludes?.length
       ? `<section><h2>Inclusions</h2>${listSection("What's included", tour.includes)}${listSection('Not included', tour.excludes)}</section>`
