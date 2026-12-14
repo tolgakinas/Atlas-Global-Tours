@@ -17,6 +17,7 @@ import {
   ShieldCheck,
   HelpCircle,
   ArrowRight,
+  BookOpen,
   Compass,
   SlidersHorizontal,
   Sparkles,
@@ -42,6 +43,7 @@ import { TourReviewsSection } from '../components/TourReviewsSection';
 import { DepartureDropdown } from '../components/DepartureDropdown';
 import { RoomingSelector } from '../components/RoomingSelector';
 import { FAQAccordion, FAQItem } from '../components/FAQAccordion';
+import { landingPagesForTour } from '../data/landingPages';
 import { buildTourFaq } from '../utils/tourFaq';
 import { formatDay, tourUpdatedDay } from '../seo/pageDates';
 import { TourRouteMap } from '../components/TourRouteMap';
@@ -614,6 +616,27 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
               ))}
             </div>
           </section>
+
+          {landingPagesForTour(tour.slug).length > 0 && (
+            <nav aria-label="Travel guides for this tour" className="mt-4 flex flex-wrap gap-3">
+              {landingPagesForTour(tour.slug).map((page) => (
+                <a
+                  key={page.slug}
+                  href={`/${page.slug}`}
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                    e.preventDefault();
+                    onNavigate(`/${page.slug}`);
+                  }}
+                  className="inline-flex items-center gap-2 rounded-lg border border-primary/30 bg-primary/5 px-4 py-2.5 text-sm font-medium text-primary hover:bg-primary/10"
+                >
+                  <BookOpen className="size-4 shrink-0" aria-hidden="true" />
+                  {page.heading}: travel guide &amp; FAQ
+                  <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+                </a>
+              ))}
+            </nav>
+          )}
 
           {/* Day by Day Itinerary Section */}
           {tour.daysList && tour.daysList.length > 0 && (

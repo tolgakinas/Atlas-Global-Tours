@@ -279,3 +279,8 @@ export function landingTours<T extends { slug: string; is_published?: boolean }>
     .map((slug) => tours.find((t) => t.slug === slug))
     .filter((t): t is T => !!t && t.is_published !== false);
 }
+
+/** Landing pages that list a tour, for links from the tour's own page. */
+export function landingPagesForTour(slug: string): LandingPage[] {
+  return LANDING_PAGES.filter((p) => p.tourSlugs.includes(slug));
+}
