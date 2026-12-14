@@ -106,6 +106,8 @@ export function feedImage(block) {
     const url = attr(attrs, 'url') || attr(attrs, 'href');
     if (!url) continue;
     const type = attr(attrs, 'type');
+    // Some feeds put video clips in media:thumbnail.
+    if (/^(video|audio)\//i.test(type) || /^(video|audio)$/i.test(attr(attrs, 'medium')) || /\.(mp4|m4v|webm|mov|m3u8|mp3)(\?|$)/i.test(url)) continue;
     if (name.toLowerCase() === 'link' && !/enclosure/i.test(attr(attrs, 'rel'))) continue;
     if (name.toLowerCase() === 'media:thumbnail' || /^image\//i.test(type) || attr(attrs, 'medium') === 'image' || (!type && /\.(jpe?g|png|webp|gif)(\?|$)/i.test(url))) return url;
   }
@@ -232,7 +234,10 @@ export function parseArticleMeta(html, pageUrl) {
 /** Use a larger size of known publisher CDN thumbnails (BBC's feed images are 144x81). */
 export function preferredImage(url) {
   if (!url || !/^https:\/\//i.test(url)) return '';
-  return url.replace(/^(https:\/\/ychef\.files\.bbci\.co\.uk\/)\d+x\d+\//i, '$1624x351/');
+  return url
+    .replace(/^(https:\/\/ychef\.files\.bbci\.co\.uk\/)\d+x\d+\//i, '$1624x351/')
+    // Condé Nast feeds link full-size originals (up to 9600px); ask for a 16:9 crop 1280px wide.
+    .replace(/^(https:\/\/media\.cntraveler\.com\/photos\/[0-9a-f]+\/)master\/pass\//i, '$116:9/w_1280,c_limit/');
 }
 
 /** Drop tracking parameters so the same article always has the same URL. */
@@ -262,7 +267,8 @@ function truncate(text, max) {
 
 const GENERIC_CATEGORIES = new Set(
   ['stories', 'guides', 'insider guides', 'hotlists', 'news', 'features', 'travel', 'uncategorized', 'sponsored content', 'sponsored', 'partner content', 'europe', 'asia', 'africa', 'americas',
-    'trending news', 'travel news', 'where to travel next', 'where to go in winter', 'in the magazine', 'tips + news', 'inspiration']
+    'trending news', 'travel news', 'where to travel next', 'where to go in winter', 'in the magazine', 'tips + news', 'inspiration',
+    'destinations', 'news & advice', "readers' choice awards"]
 );
 
 /** Publisher categories renamed to this page's keyword names. */
@@ -285,6 +291,8 @@ const CATEGORY_LABELS = {
   'loyalty + rewards': 'Points & Miles',
   'packing tips + gear': 'Packing & Gear',
   'travel tips + etiquette': 'Travel Tips',
+  'wellness & spas': 'Wellness',
+  'train journeys': 'Train Travel',
 };
 
 // Country names and common short forms only: nationality adjectives ("German
@@ -333,12 +341,13 @@ const PLACES = [
   'Amman', 'Petra', 'Wadi Rum', 'Cairo', 'Marrakech', 'Fez', 'Tunis', 'Sahara', 'Dubai', 'Jerusalem',
   'Athens', 'Rome', 'Venice', 'Florence', 'Milan', 'Naples', 'Sicily', 'Paris', 'Lyon', 'Provence', 'Madrid',
   'Barcelona', 'Seville', 'Asturias', 'Costa Brava', 'Lisbon', 'Porto', 'London', 'Cornwall', 'Edinburgh',
-  'Dublin', 'Amsterdam', 'Brussels', 'Copenhagen', 'Stockholm', 'Oslo', 'Berlin', 'Munich', 'Vienna', 'Prague',
+  'Dublin', 'Amsterdam', 'Brussels', 'Antwerp', 'Copenhagen', 'Stockholm', 'Oslo', 'Berlin', 'Munich', 'Vienna', 'Prague',
   'Budapest', 'Kraków', 'Dubrovnik', 'Kotor', 'Sarajevo', 'Mostar', 'Belgrade', 'Transylvania', 'Tbilisi',
   'Yerevan', 'Baku', 'Tokyo', 'Kyoto', 'Osaka', 'Seoul', 'Jeju', 'Bangkok', 'Bali', 'Singapore', 'Hong Kong',
   'Delhi', 'Mumbai', 'Kerala', 'Rajasthan', 'New York', 'Los Angeles', 'Washington', 'Utah', 'New Mexico',
   'Hawaii', 'Alaska', 'Florida', 'California', 'Colorado', 'Aspen', 'Denver', 'Taos', 'Miami', 'Dallas', 'Chicago',
   'San Francisco', 'New Orleans', 'Québec City', 'Montreal', 'Vancouver', 'Salzburg', 'Abu Dhabi', 'Tahiti', 'Manila',
+  'São Paulo', 'Rio de Janeiro', 'Buenos Aires', 'Mexico City', 'Kathmandu', 'Sydney', 'Melbourne', 'Cape Town', 'Marrakesh',
   'Patagonia', 'Caribbean', 'Balkans',
   'Caucasus', 'Arctic', 'Antarctica', 'Scandinavia', 'Andes', 'Amazon', 'Himalayas', 'Alps',
 ];
@@ -360,6 +369,8 @@ const THEMES = {
   'Trip Ideas': ['best places to travel', 'where to travel', 'where to go', 'places to go', 'places to travel'],
   'Festivals': ['festival', 'festivals', 'lantern'],
   'Cruises': ['cruise', 'cruises', 'expedition cruise'],
+  'Train Travel': ['train', 'trains', 'rail', 'railway', 'sleeper train', 'eurostar'],
+  'Family Travel': ['family', 'families', 'kids', 'children'],
   'Solo Travel': ['alone', 'solo'],
   'Sustainable Travel': ['sustainable', 'conservation', 'rescue', 'responsible'],
 };
@@ -378,7 +389,10 @@ export function extractKeywords({ title, summary, categories = [] }) {
     if (k && !out.some((x) => x.toLowerCase() === k.toLowerCase())) out.push(k);
   };
 
-  for (const c of categories) if (!GENERIC_CATEGORIES.has(c.toLowerCase())) add(CATEGORY_LABELS[c.toLowerCase()] ?? c.replace(/\s\+\s/g, ' & '));
+  for (const raw of categories) {
+    const c = raw.split(' / ').pop().trim(); // "Inspiration / Food & Drink" -> "Food & Drink"
+    if (!GENERIC_CATEGORIES.has(c.toLowerCase())) add(CATEGORY_LABELS[c.toLowerCase()] ?? c.replace(/\s\+\s/g, ' & '));
+  }
   // US states and regions named after countries must not tag the country.
   const countryText = text.replace(/\bnew (mexico|jersey|south wales)\b|\b(south|latin|central|north) america\b/g, ' ');
   for (const [alias, country] of COUNTRY_NAMES) if (alias.length > 2 && containsPhrase(countryText, alias)) add(country);
@@ -404,9 +418,15 @@ export function isSponsored(entry) {
 
 export const idForUrl = (url) => itemId(canonicalUrl(url));
 
+/** Entries in a source's excludeCategories (e.g. Condé Nast's coupon and gear "Shopping" posts). */
+export function isExcluded(source, entry) {
+  const excluded = (source.excludeCategories || []).map((c) => c.toLowerCase());
+  return entry.categories.some((c) => excluded.includes(c.toLowerCase()));
+}
+
 export function toItems(source, entries) {
   return entries
-    .filter((e) => e.title && e.url && !isSponsored(e))
+    .filter((e) => e.title && e.url && !isSponsored(e) && !isExcluded(source, e))
     .map((e) => {
       const url = canonicalUrl(e.url);
       return {
@@ -572,10 +592,10 @@ async function main() {
       if (entries.length === 0) throw new Error('no entries found');
       // Only the newest MAX_PER_SOURCE: an older one would be added and trimmed again on every run.
       const listed = entries
-        .filter((e) => e.title && e.url && !isSponsored(e))
+        .filter((e) => e.title && e.url && !isSponsored(e) && !isExcluded(source, e))
         .sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || ''))
         .slice(0, MAX_PER_SOURCE);
-      for (const e of entries) if (isSponsored(e)) blocked.add(idForUrl(e.url));
+      for (const e of entries) if (isSponsored(e) || isExcluded(source, e)) blocked.add(idForUrl(e.url));
       const pages = await completeEntries(listed, storedById, budget);
       for (const e of listed) if (e.sponsored) blocked.add(idForUrl(e.url));
       fresh[source.id] = toItems(source, listed);

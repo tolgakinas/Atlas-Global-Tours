@@ -197,7 +197,7 @@ export const NewsPage: React.FC = () => {
                   <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-4 text-xs text-muted-foreground">
                     <span>
                       Loaded <time dateTime={item.loadedAt}>{newsDate(item.loadedAt)}</time>
-                      {item.updatedAt ? ` · refreshed ${newsDate(item.updatedAt)}` : ''}
+                      {item.updatedAt && newsDate(item.updatedAt) !== newsDate(item.loadedAt) ? ` · refreshed ${newsDate(item.updatedAt)}` : ''}
                     </span>
                     <a
                       href={item.url}

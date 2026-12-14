@@ -15,6 +15,8 @@ export interface NewsSource {
   /** Feed URL, or the latest-articles page when format is 'promo-listing'. */
   feed: string;
   format?: 'promo-listing';
+  /** Feed categories whose posts are left out (e.g. coupon and shopping posts). */
+  excludeCategories?: string[];
   timeZone?: string;
 }
 

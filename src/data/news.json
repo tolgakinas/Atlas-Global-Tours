@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T13:47:29Z",
+  "updatedAt": "2026-12-14T13:52:45Z",
   "items": [
     {
       "id": "84b7a39fbe1cd4e4",
@@ -53,6 +53,21 @@
       ]
     },
     {
+      "id": "0d1e8afa9cecea5c",
+      "sourceId": "cntraveler",
+      "title": "The Best Hotels in Hong Kong Where Iconic Victoria Harbour Views Meet Unforgettable Stays",
+      "url": "https://www.cntraveler.com/gallery/best-hotels-hong-kong",
+      "summary": "The top addresses to know about from Central to Tsim Sha Tsui and beyond.",
+      "author": "Lee Cobaj",
+      "publishedAt": "2026-12-13T15:00:00.000Z",
+      "image": "https://media.cntraveler.com/photos/6a17029d712da9b93a13de45/16:9/w_1280,c_limit/RWHKG_Accomodations_Grand-Harbour-Balcony-Suite_3--Rosewood-Hong-Kong-Triple-Crown-March26-PR-Global.jpg",
+      "loadedAt": "2026-12-14T13:51:50Z",
+      "keywords": [
+        "Hotels",
+        "Hong Kong"
+      ]
+    },
+    {
       "id": "5857e155dbaa2a4a",
       "sourceId": "bbc-travel",
       "title": "The mysterious Inca code you can learn to tie",
@@ -64,6 +79,36 @@
       "keywords": [
         "Museums & Art",
         "History"
+      ]
+    },
+    {
+      "id": "6aa66ad9e05c6b6e",
+      "sourceId": "cntraveler",
+      "title": "The 8 Biggest Wellness Travel Trends of 2027",
+      "url": "https://www.cntraveler.com/story/the-8-biggest-wellness-travel-trends-of-2027",
+      "summary": "From nervous system recovery retreats to scholarly symposiums, these trends are proof that we’ve finally found the right mind-body-approach to wellness.",
+      "author": "Jen Murphy",
+      "publishedAt": "2026-12-13T10:00:00.000Z",
+      "image": "https://media.cntraveler.com/photos/6b1af7b6c9a2528d2bbc78a7/16:9/w_1280,c_limit/CHS%20Final-0044.jpeg",
+      "loadedAt": "2026-12-14T13:51:50Z",
+      "keywords": [
+        "Wellness"
+      ]
+    },
+    {
+      "id": "204579683db22c64",
+      "sourceId": "cntraveler",
+      "title": "The Best Restaurants in São Paulo—South America’s Ever-Changing Food City",
+      "url": "https://www.cntraveler.com/story/the-best-restaurants-in-sao-paulo-south-americas-ever-changing-food-city",
+      "summary": "From elevated Brazilian classics to innovative fusion that celebrates the city's diasporas, the hardest choice in São Paulo is choosing what to eat first.",
+      "author": "Rafael Tonon",
+      "publishedAt": "2026-12-13T10:00:00.000Z",
+      "image": "https://media.cntraveler.com/photos/6b1c6663473b1109b15aa5c8/16:9/w_1280,c_limit/Untitled%20Design%20(20).png",
+      "loadedAt": "2026-12-14T13:51:50Z",
+      "updatedAt": "2026-12-14T13:52:45Z",
+      "keywords": [
+        "Food & Drink",
+        "São Paulo"
       ]
     },
     {
@@ -80,6 +125,85 @@
       ]
     },
     {
+      "id": "acb23a7e64f4365e",
+      "sourceId": "cntraveler",
+      "title": "9 Hotels With Breathtaking Views, From the Parthenon to the Sydney Opera House",
+      "url": "https://www.cntraveler.com/gallery/hotels-with-breathtaking-views-from-the-parthenon-to-the-sydney-opera-house",
+      "summary": "Sometimes, the room with a view is worth the splurge.",
+      "author": "Jessica Sulima",
+      "publishedAt": "2026-12-12T12:30:00.000Z",
+      "image": "https://media.cntraveler.com/photos/6b1ad06ae7497c4b7224a480/16:9/w_1280,c_limit/Guest%20Room%20_Tsukihashi_%204%20-%20HOSHINOYA%20Kyoto.jpg",
+      "loadedAt": "2026-12-14T13:51:50Z",
+      "updatedAt": "2026-12-14T13:52:45Z",
+      "keywords": [
+        "Hotels",
+        "Sydney",
+        "Culture"
+      ]
+    },
+    {
+      "id": "cb587fda45a5aed2",
+      "sourceId": "cntraveler",
+      "title": "6 Culinary Experiences Worth Traveling for in 2027, From Jamaica to Taiwan",
+      "url": "https://www.cntraveler.com/story/6-culinary-experiences-worth-traveling-for-in-2027-from-jamaica-to-taiwan",
+      "summary": "Innovative programs are offering travelers new ways to connect dining and destination.",
+      "author": "Heather Greenwood Davis",
+      "publishedAt": "2026-12-12T12:00:00.000Z",
+      "image": "https://media.cntraveler.com/photos/6b1c642088c535962f4bab90/16:9/w_1280,c_limit/Untitled%20Design%20(20).png",
+      "loadedAt": "2026-12-14T13:51:50Z",
+      "keywords": [
+        "Food & Drink",
+        "Jamaica",
+        "Taiwan"
+      ]
+    },
+    {
+      "id": "99335871a8a59e69",
+      "sourceId": "cntraveler",
+      "title": "Where to Travel as a Couple in 2027",
+      "url": "https://www.cntraveler.com/story/best-vacation-spots-for-traveling-couples",
+      "summary": "From Napa Valley to Patagonia, here’s where to book that trip with your favorite person.",
+      "author": "Jessica Sulima",
+      "publishedAt": "2026-12-11T23:05:34.000Z",
+      "image": "https://media.cntraveler.com/photos/6b1c372488c535962f4baaca/16:9/w_1280,c_limit/(Rooms)%20Nayara%20Tent%203%20LR.jpeg",
+      "loadedAt": "2026-12-14T13:51:50Z",
+      "keywords": [
+        "Hotels",
+        "Patagonia",
+        "Trip Ideas"
+      ]
+    },
+    {
+      "id": "4ddac17e837ca2c1",
+      "sourceId": "cntraveler",
+      "title": "11 Best Vrbos for a Miami Bachelorette, Whether You Want a Waterfront Oasis or a Flashy Pad Close to the City’s Nightlife",
+      "url": "https://www.cntraveler.com/gallery/best-vrbos-for-a-bachelorette-in-miami-whether-you-want-a-waterfront-oasis-or-a-flashy-pad-close-to-the-citys-nightlife",
+      "summary": "These group-friendly rentals offer private hot tubs, outdoor kitchens, and waterfront views.",
+      "author": "Sara Liss",
+      "publishedAt": "2026-12-11T21:58:15.000Z",
+      "image": "https://media.cntraveler.com/photos/6b1b20bb05e8e11af02fb453/16:9/w_1280,c_limit/vrbo.jpg",
+      "loadedAt": "2026-12-14T13:51:50Z",
+      "keywords": [
+        "Hotels",
+        "Miami"
+      ]
+    },
+    {
+      "id": "c3cd5e3564506fb0",
+      "sourceId": "cntraveler",
+      "title": "The Top Hotels in London: 2026 Readers’ Choice Awards",
+      "url": "https://www.cntraveler.com/gallery/readers-choice-awards-london-hotels",
+      "summary": "Nothing beats the pleasure of checking into these London hotels.",
+      "author": "CNT Editors",
+      "publishedAt": "2026-12-11T20:23:43.000Z",
+      "image": "https://media.cntraveler.com/photos/618409c95e4ee49d38bde422/16:9/w_1280,c_limit/Kimpton%20Fitzroy%20London_VIL_6366.jpg",
+      "loadedAt": "2026-12-14T13:51:50Z",
+      "keywords": [
+        "Hotels",
+        "London"
+      ]
+    },
+    {
       "id": "08b6803d4fbff805",
       "sourceId": "afar",
       "title": "Rome Just Opened Several Major Ancient Sites to Visitors, Including a Gladiator School and Mosaic Masterpiece",
@@ -93,6 +217,22 @@
       "keywords": [
         "Rome",
         "History"
+      ]
+    },
+    {
+      "id": "8e845e17c08363dd",
+      "sourceId": "cntraveler",
+      "title": "22 Best Airbnbs in Sicily for a Southern Italian Getaway",
+      "url": "https://www.cntraveler.com/gallery/best-airbnbs-in-sicily",
+      "summary": "From Catania to Palermo, these rentals will make you fall in love with Sicily.",
+      "author": "Laura Delarato",
+      "publishedAt": "2026-12-11T18:08:23.000Z",
+      "image": "https://media.cntraveler.com/photos/6b19e24138e9c2093683887e/16:9/w_1280,c_limit/377bbb3d-45a5-4215-b911-2c852bc8bee5.jpg",
+      "loadedAt": "2026-12-14T13:51:50Z",
+      "keywords": [
+        "Hotels",
+        "Italy",
+        "Sicily"
       ]
     },
     {
@@ -149,6 +289,22 @@
       ]
     },
     {
+      "id": "453fe3a705b20725",
+      "sourceId": "cntraveler",
+      "title": "8 Family-Friendly Hotels in Japan Built for Curious Kids and Stress-Free Travel",
+      "url": "https://www.cntraveler.com/gallery/family-friendly-hotels-in-japan-built-for-curious-kids-and-stress-free-travel",
+      "summary": "From adventurous hotels enmeshed in nature to kid-centric stays at the top of the world, these are the most wonderful places to settle in with children in Japan.",
+      "author": "Kathryn Romeyn",
+      "publishedAt": "2026-12-11T14:30:00.000Z",
+      "image": "https://media.cntraveler.com/photos/6ad90a4b34d929cdda638791/16:9/w_1280,c_limit/Patina-Osaka_Wellness-Pool_High-Res_01.jpg",
+      "loadedAt": "2026-12-14T13:51:50Z",
+      "keywords": [
+        "Hotels",
+        "Japan",
+        "Family Travel"
+      ]
+    },
+    {
       "id": "22d6f6143cd81249",
       "sourceId": "afar",
       "title": "Which State Really Has the Best Snow on Earth?",
@@ -181,6 +337,38 @@
       ]
     },
     {
+      "id": "483ee0156e1a80b2",
+      "sourceId": "cntraveler",
+      "title": "US Travelers Paid an Average of $1,000 For Domestic Flights This Holiday Season",
+      "url": "https://www.cntraveler.com/story/us-travelers-paid-an-average-of-dollar1000-for-domestic-holiday-flights-this-year",
+      "summary": "Holiday travelers paid 14% more for airfare in 2026. Here's where they are heading.",
+      "author": "Jessica Puckett",
+      "publishedAt": "2026-12-11T10:00:00.000Z",
+      "image": "https://media.cntraveler.com/photos/6b1b1ea5de681f4e18dc5def/16:9/w_1280,c_limit/GettyImages-184978828.jpg",
+      "loadedAt": "2026-12-14T13:51:50Z",
+      "keywords": [
+        "Air Travel",
+        "Culture"
+      ]
+    },
+    {
+      "id": "e3a57b3f9b5db550",
+      "sourceId": "cntraveler",
+      "title": "A New Eurostar Service From London to Antwerp Is Launching in Time for the Holidays",
+      "url": "https://www.cntraveler.com/story/a-new-eurostar-service-from-london-to-antwerp-is-launching-in-time-for-the-holidays",
+      "summary": "Tickets are already on sale, with journeys taking just two hours and 45 minutes.",
+      "author": "Shahed Ezaydi, Alessia Armenise",
+      "publishedAt": "2026-12-11T10:00:00.000Z",
+      "image": "https://media.cntraveler.com/photos/6a720fad14ef9fdb4bf3c8a1/16:9/w_1280,c_limit/antwerp-GettyImages-1496401949.jpg",
+      "loadedAt": "2026-12-14T13:51:50Z",
+      "updatedAt": "2026-12-14T13:52:03Z",
+      "keywords": [
+        "Train Travel",
+        "London",
+        "Antwerp"
+      ]
+    },
+    {
       "id": "133283e81d476343",
       "sourceId": "afar",
       "title": "This Small European City Is the Ultimate Must-Visit for Christmas Lovers",
@@ -196,6 +384,136 @@
         "Food & Drink",
         "Culture",
         "Winter Travel"
+      ]
+    },
+    {
+      "id": "5927aaa8116d25a9",
+      "sourceId": "cntraveler",
+      "title": "The Best Places to Go in Central and South America 2027",
+      "url": "https://www.cntraveler.com/story/best-places-to-go-in-central-and-south-america-2027",
+      "summary": "For winter ice-hiking, chef-driven retreats, and jaw-dropping nature.",
+      "author": "Megan Spurrell",
+      "publishedAt": "2026-12-11T07:00:00.000Z",
+      "image": "https://media.cntraveler.com/photos/6b1981d306ec01b1b0157c58/16:9/w_1280,c_limit/BPTG%20CENTRAL%20SAledeUK_96564860.jpg",
+      "loadedAt": "2026-12-14T13:51:50Z",
+      "keywords": [
+        "Food & Drink",
+        "Outdoors",
+        "Winter Travel",
+        "Trip Ideas"
+      ]
+    },
+    {
+      "id": "fe0da9124980e1be",
+      "sourceId": "cntraveler",
+      "title": "The Best Places to Go in Africa in 2027",
+      "url": "https://www.cntraveler.com/story/best-places-to-go-in-africa-2027",
+      "summary": "For eagerly anticipated museums, cross-border safaris, and a once-in-a-generation superbloom.",
+      "author": "Sarah Khan",
+      "publishedAt": "2026-12-11T07:00:00.000Z",
+      "image": "https://media.cntraveler.com/photos/6b1982f917c0d4c9c3f0a4e3/16:9/w_1280,c_limit/BPTG%20global%20list%20ledeUK_96564860.jpg",
+      "loadedAt": "2026-12-14T13:51:50Z",
+      "keywords": [
+        "Museums & Art",
+        "Trip Ideas"
+      ]
+    },
+    {
+      "id": "fa910a07703db36f",
+      "sourceId": "cntraveler",
+      "title": "The Best Places to Go in Europe in 2027",
+      "url": "https://www.cntraveler.com/story/the-best-places-to-go-in-europe-in-2027",
+      "summary": "From cinematic mountains to glittering, under-the-radar islands, these are the places making waves in the coming year",
+      "author": "Olivia Morelli",
+      "publishedAt": "2026-12-11T07:00:00.000Z",
+      "image": "https://media.cntraveler.com/photos/6b19843c5358d82a30133578/16:9/w_1280,c_limit/BPTG%20EUROPE%20ledeUK_96564860.jpg",
+      "loadedAt": "2026-12-14T13:51:50Z",
+      "keywords": [
+        "Nature & Wildlife",
+        "Beaches & Islands",
+        "Trip Ideas"
+      ]
+    },
+    {
+      "id": "9bda64d7f0344845",
+      "sourceId": "cntraveler",
+      "title": "The Best Places to Go in Asia in 2027",
+      "url": "https://www.cntraveler.com/story/best-places-to-go-in-asia-in-2027",
+      "summary": "With new hiking trails, a slow food revival, and plenty of big city energy, Asia is buzzing in 2027.",
+      "author": "Malavika Bhattacharya",
+      "publishedAt": "2026-12-11T07:00:00.000Z",
+      "image": "https://media.cntraveler.com/photos/6b1984bc40fda47a2bebbf43/16:9/w_1280,c_limit/BPTG%20global%20list%20ledeUK_965648605.jpg",
+      "loadedAt": "2026-12-14T13:51:50Z",
+      "keywords": [
+        "Food & Drink",
+        "Outdoors",
+        "Trip Ideas"
+      ]
+    },
+    {
+      "id": "e6e1a3ff0b5d934d",
+      "sourceId": "cntraveler",
+      "title": "The Best Places to Go in Australia, New Zealand, and the South Pacific in 2027",
+      "url": "https://www.cntraveler.com/story/best-places-to-go-in-australia-new-zealand-and-the-south-pacific-2027",
+      "summary": "For castaway islands, earthy food-and-wine scenes, and underrated cities.",
+      "author": "Chloe Sachdev",
+      "publishedAt": "2026-12-11T07:00:00.000Z",
+      "image": "https://media.cntraveler.com/photos/6b19821ab1ec10ee847bad51/16:9/w_1280,c_limit/BPTG%20USE%20FOR%20LIST%20Australia.jpg",
+      "loadedAt": "2026-12-14T13:51:50Z",
+      "keywords": [
+        "Australia",
+        "New Zealand",
+        "Food & Drink",
+        "Beaches & Islands",
+        "Trip Ideas"
+      ]
+    },
+    {
+      "id": "482f308f95ca052c",
+      "sourceId": "cntraveler",
+      "title": "The 27 Best Places to Go in 2027",
+      "url": "https://www.cntraveler.com/story/27-best-places-to-go-in-2027",
+      "summary": "For off-grid hiking trails, the newest batch of cool-kid cities, and beaches to escape to.",
+      "author": "Arati Menon, Megan Spurrell",
+      "publishedAt": "2026-12-11T07:00:00.000Z",
+      "loadedAt": "2026-12-14T13:51:50Z",
+      "keywords": [
+        "Outdoors",
+        "Beaches & Islands",
+        "Trip Ideas"
+      ]
+    },
+    {
+      "id": "4309f65e9d3eb8e0",
+      "sourceId": "cntraveler",
+      "title": "The Best Places to Go in North America and the Caribbean in 2027",
+      "url": "https://www.cntraveler.com/story/best-places-to-go-in-north-america-mexico-and-the-caribbean-2027",
+      "summary": "For immersive cultural escapes, off-grid retreats, and slow journeys through the mountains.",
+      "author": "Shannon McMahon, Arati Menon",
+      "publishedAt": "2026-12-11T07:00:00.000Z",
+      "loadedAt": "2026-12-14T13:51:50Z",
+      "keywords": [
+        "Caribbean",
+        "Culture",
+        "Nature & Wildlife",
+        "Trip Ideas"
+      ]
+    },
+    {
+      "id": "e50746fb8edaba57",
+      "sourceId": "cntraveler",
+      "title": "My Favorite Airbnb: A Restored Newari Courtyard Airbnb in the Kathmandu Valley",
+      "url": "https://www.cntraveler.com/story/my-favorite-airbnb-a-restored-newari-courtyard-airbnb-in-the-kathmandu-valley",
+      "summary": "On a return visit to Nepal, this newly opened, restored loft welcomed writer Dana McMahan back to Patan.",
+      "author": "Dana McMahan",
+      "publishedAt": "2026-12-10T22:34:35.000Z",
+      "image": "https://media.cntraveler.com/photos/6b1873f75c5541afcbfe27ee/16:9/w_1280,c_limit/4.png",
+      "loadedAt": "2026-12-14T13:51:50Z",
+      "updatedAt": "2026-12-14T13:52:45Z",
+      "keywords": [
+        "Hotels",
+        "Nepal",
+        "Kathmandu"
       ]
     },
     {
@@ -215,6 +533,38 @@
       ]
     },
     {
+      "id": "21e5d3d69124563f",
+      "sourceId": "cntraveler",
+      "title": "The 34 Best Christmas Markets in Europe, From Monaco to Montreux",
+      "url": "https://www.cntraveler.com/gallery/best-christmas-markets-in-europe",
+      "summary": "Surrounded by snow-capped cathedrals and wooden chalets, these Christmas markets in Europe are as festive as it gets.",
+      "author": "Lane Nieset, Caitlin Morton",
+      "publishedAt": "2026-12-10T20:51:30.000Z",
+      "image": "https://media.cntraveler.com/photos/671fda57f6183b099494ab31/16:9/w_1280,c_limit/1281451068",
+      "loadedAt": "2026-12-14T13:51:50Z",
+      "keywords": [
+        "Monaco",
+        "Food & Drink",
+        "Culture",
+        "Winter Travel"
+      ]
+    },
+    {
+      "id": "7211e9efb7ab895d",
+      "sourceId": "cntraveler",
+      "title": "Our Readers Say This Californian City Is the Best Place to Eat in the US",
+      "url": "https://www.cntraveler.com/gallery/best-food-cities-in-the-us-readers-choice-awards",
+      "summary": "Good eating from coast to coast, from Oakland’s birria tacos to Houston’s Viet-Cajun crawfish",
+      "author": "Sharan Kuganesan, Oset Babür-Winter",
+      "publishedAt": "2026-12-10T20:45:16.000Z",
+      "image": "https://media.cntraveler.com/photos/6b1a16ab70fdf5d5006429d8/16:9/w_1280,c_limit/16.png",
+      "loadedAt": "2026-12-14T13:51:50Z",
+      "keywords": [
+        "Food & Drink",
+        "Beaches & Islands"
+      ]
+    },
+    {
       "id": "ea1ba85f892cbc59",
       "sourceId": "afar",
       "title": "Sauna Lifts, Slingshots, and Other Fun Gondolas, Whether You Ski or Not",
@@ -231,6 +581,39 @@
         "Nature & Wildlife",
         "Outdoors",
         "Wellness"
+      ]
+    },
+    {
+      "id": "2374ddb292b5cce9",
+      "sourceId": "cntraveler",
+      "title": "11 Family-Friendly Winter Vacations to Shake Up Your 2027",
+      "url": "https://www.cntraveler.com/story/where-families-are-headed-for-winter-break",
+      "summary": "From the Swiss Alps to the shores of Morocco, these are the family-friendly escapes redefining winter break 2025.",
+      "author": "Jenn Sinrich",
+      "publishedAt": "2026-12-10T20:08:03.000Z",
+      "image": "https://media.cntraveler.com/photos/6b1b0344b024171463ffd17c/16:9/w_1280,c_limit/GettyImages-155443295.jpg",
+      "loadedAt": "2026-12-14T13:51:50Z",
+      "keywords": [
+        "Family Travel",
+        "Morocco",
+        "Alps",
+        "Winter Travel"
+      ]
+    },
+    {
+      "id": "27941dd2066bc6d9",
+      "sourceId": "cntraveler",
+      "title": "6 Exciting New Train Journeys Debuting in 2027, From Japan to Australia",
+      "url": "https://www.cntraveler.com/story/6-exciting-new-train-journeys-debuting-in-2027-from-japan-to-australia",
+      "summary": "The world's most luxurious sleeper trains are launching new routes across the globe next year—and we can't wait to hop aboard.",
+      "author": "Jessica Puckett",
+      "publishedAt": "2026-12-10T19:47:24.000Z",
+      "image": "https://media.cntraveler.com/photos/6b19c4f1cee4dcd8da2731fe/16:9/w_1280,c_limit/JBRE-The-Ghan-Flinders-Ranges-28-scaled.jpg",
+      "loadedAt": "2026-12-14T13:51:50Z",
+      "keywords": [
+        "Train Travel",
+        "Australia",
+        "Japan"
       ]
     },
     {
