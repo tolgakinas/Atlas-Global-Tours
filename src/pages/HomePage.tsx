@@ -9,6 +9,7 @@ import {
   HeartHandshake,
   ChevronDown,
   Star,
+  BadgePercent,
 } from 'lucide-react';
 import { HeroVideo } from '../components/HeroVideo';
 import { TourCard } from '../components/TourCard';
@@ -20,6 +21,7 @@ import {
 } from '../data/toursData';
 import { useTours } from '../context/ToursContext';
 import { destinationCountriesWithTours } from '../seo/routeMeta';
+import { toursOnSale } from '../utils/tourDeals';
 
 interface HomePageProps {
   onNavigate: (path: string) => void;
@@ -37,6 +39,11 @@ export const HomePage: React.FC<HomePageProps> = ({
 }) => {
   const { tours, siteContent, setSearchQuery, setSelectedActivityFilter } = useTours();
   const [selectedContinent, setSelectedContinent] = useState<string>('All');
+  const turkiyeDeals = useMemo(
+    () => toursOnSale(tours).filter(({ tour }) => (tour.countries || []).some((c) => /^t(ü|u)rk/i.test(c))),
+    [tours]
+  );
+  const turkiyeDealsPercent = turkiyeDeals.reduce((max, d) => Math.max(max, d.deal.percentOff), 0);
   const [isNewsletterModalOpen, setIsNewsletterModalOpen] = useState<boolean | undefined>(undefined);
 
   // Hero "Find Your Tour" search controls
@@ -339,6 +346,46 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
       </section>
+
+      {/* Türkiye deals: the tours on sale, biggest saving first */}
+      {turkiyeDeals.length > 0 && (
+        <section className="bg-background py-16 lg:py-20 border-b border-border" aria-labelledby="home-deals-heading">
+          <div className="container-page">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div className="max-w-2xl">
+                <p className="eyebrow text-cta inline-flex items-center gap-1.5">
+                  <BadgePercent className="size-4" aria-hidden="true" />
+                  Türkiye Sale
+                </p>
+                <h2 id="home-deals-heading" className="mt-2 text-3xl sm:text-4xl font-display font-bold text-ink">
+                  {turkiyeDealsPercent}% off {turkiyeDeals.length} Türkiye small-group tours
+                </h2>
+                <p className="mt-2.5 text-sm sm:text-base text-muted-foreground leading-relaxed">
+                  Culinary and cultural journeys, Cappadocia and Lycian Way hikes, Kaş adventures and Türkiye by rail, led by
+                  licensed local guides. The sale price applies to every departure.
+                </p>
+              </div>
+              <a
+                href="/deals"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/deals');
+                }}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-cta px-4 py-2.5 text-sm font-bold text-cta-foreground hover:bg-cta/90 transition-colors self-start md:self-auto whitespace-nowrap shadow-sm"
+              >
+                <span>See all {turkiyeDeals.length} Türkiye deals</span>
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </a>
+            </div>
+
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {turkiyeDeals.slice(0, 3).map(({ tour }) => (
+                <TourCard key={tour.id} tour={tour} onSelect={() => onSelectTour(tour.slug)} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 3. Ways to Travel (Collette Discovery Pathways) */}
       <section className="bg-background py-16 lg:py-20 border-b border-border">
