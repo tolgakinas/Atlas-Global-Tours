@@ -1,0 +1,64 @@
+/**
+ * Travel reads for /news, pulled daily from the publishers' RSS/Atom feeds by
+ * scripts/fetch-news.mjs (.github/workflows/news-refresh.yml). Only the
+ * syndicated headline, short summary, date and link are stored; every read
+ * links back to the original article.
+ */
+import NEWS_JSON from './news.json';
+import SOURCES_JSON from './newsSources.json';
+
+export interface NewsSource {
+  id: string;
+  name: string;
+  homepage: string;
+  feed: string;
+}
+
+export interface NewsItem {
+  id: string;
+  sourceId: string;
+  title: string;
+  url: string;
+  summary: string;
+  author?: string;
+  /** When the publisher published it (ISO). */
+  publishedAt: string | null;
+  /** When it was first pulled onto this site (ISO). */
+  loadedAt: string;
+  /** When its headline or summary last changed upstream (ISO). */
+  updatedAt?: string;
+  keywords: string[];
+}
+
+interface NewsData {
+  updatedAt: string;
+  items: NewsItem[];
+}
+
+const NEWS = NEWS_JSON as NewsData;
+
+export const NEWS_SOURCES = SOURCES_JSON as NewsSource[];
+export const NEWS_ITEMS: NewsItem[] = NEWS.items;
+/** When the list of reads last changed. */
+export const NEWS_UPDATED_AT: string = NEWS.updatedAt;
+
+export function newsSource(id: string): NewsSource | undefined {
+  return NEWS_SOURCES.find((s) => s.id === id);
+}
+
+/** Keywords with how many reads carry each, most common first. */
+export function newsKeywordCounts(items: NewsItem[] = NEWS_ITEMS): Array<{ keyword: string; count: number }> {
+  const counts = new Map<string, number>();
+  for (const item of items) for (const k of item.keywords) counts.set(k, (counts.get(k) ?? 0) + 1);
+  return [...counts.entries()]
+    .map(([keyword, count]) => ({ keyword, count }))
+    .sort((a, b) => b.count - a.count || a.keyword.localeCompare(b.keyword));
+}
+
+/** "Dec 14, 2026" in UTC, or '' for a missing date. */
+export function newsDate(iso: string | null | undefined): string {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "bbc-travel",
+    "name": "BBC Travel",
+    "homepage": "https://www.bbc.com/travel",
+    "feed": "https://www.bbc.com/travel/feed.rss"
+  },
+  {
+    "id": "afar",
+    "name": "AFAR",
+    "homepage": "https://www.afar.com/",
+    "feed": "https://www.afar.com/index.atom"
+  },
+  {
+    "id": "suitcase",
+    "name": "SUITCASE Magazine",
+    "homepage": "https://suitcasemag.com/",
+    "feed": "https://suitcasemag.com/feed/"
+  }
+]

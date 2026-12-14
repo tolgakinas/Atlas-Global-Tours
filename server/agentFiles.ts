@@ -19,6 +19,7 @@ import {
   absoluteUrl,
 } from '../src/seo/siteConfig.ts';
 import { pageUpdatedDay, tourUpdatedDay } from '../src/seo/pageDates.ts';
+import { NEWS_UPDATED_AT } from '../src/data/news.ts';
 import { LANDING_PAGES, landingTours } from '../src/data/landingPages.ts';
 
 /** The fields of a journal post these builders read. */
@@ -202,7 +203,7 @@ export function buildSitemapXml({ tours, posts, buildDate = new Date() }: AgentF
   for (const [path, route] of Object.entries(STATIC_ROUTES)) {
     if (route.sitemap && !route.noindex) {
       const newer =
-        path === '/blog' ? posts.map(postDate) : path === '/' || path === '/sitemap' ? [...live.map(tourEdit), ...posts.map(postDate)] : [];
+        path === '/news' ? [NEWS_UPDATED_AT] : path === '/blog' ? posts.map(postDate) : path === '/' || path === '/sitemap' ? [...live.map(tourEdit), ...posts.map(postDate)] : [];
       entries.push({ loc: absoluteUrl(path), lastmod: pageUpdatedDay(path, newer) ?? today });
     }
   }

@@ -26,6 +26,7 @@ import { BlogPage } from './pages/BlogPage';
 import { BlogPostPage } from './pages/BlogPostPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
+import { NewsPage } from './pages/NewsPage';
 import { TravelerLoginPage } from './pages/TravelerLoginPage';
 import { AccountPage } from './pages/AccountPage';
 import { OperationsPage } from './pages/OperationsPage';
@@ -312,6 +313,9 @@ export default function App() {
       case '/blog':
       case '/blog/':
         return <BlogPage onSelectPost={handleSelectPost} onNavigate={navigate} />;
+      case '/news':
+      case '/news/':
+        return <NewsPage />;
       case '/about':
       case '/about/':
         return <AboutPage onNavigate={navigate} />;

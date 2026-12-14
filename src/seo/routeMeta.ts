@@ -9,6 +9,7 @@ import { TOUR_SEO_TITLES } from './tourSeoTitles.ts';
 import { findLandingPage, landingTours, type LandingPage } from '../data/landingPages.ts';
 import type { DestinationCountry, Tour } from '../data/toursData.ts';
 import type { Post } from '../data/postsData.ts';
+import { NEWS_ITEMS, NEWS_SOURCES, newsSource } from '../data/news.ts';
 import { tourGalleryAlt } from '../utils/imageAlt.ts';
 import {
   CONTACT_EMAIL,
@@ -72,6 +73,12 @@ export const STATIC_ROUTES: Record<string, StaticRoute> = {
     title: "Travel Journal: Guides & Trip Ideas | Atlas Global Tours",
     description:
       "Seasonal guides, hiking notes, culinary stories, and expedition dispatches from Atlas Global Tours field leaders.",
+    sitemap: true,
+  },
+  '/news': {
+    title: "Travel News: The Latest Reads | Atlas Global Tours",
+    description:
+      "The latest travel stories from BBC Travel, AFAR and SUITCASE Magazine, checked daily and tagged by destination and theme, with a link to every original article.",
     sitemap: true,
   },
   '/about': {
@@ -847,6 +854,38 @@ export function resolveRouteMeta(pathname: string, ctx: ResolveContext): RouteMe
       breadcrumbs([
         { name: 'Home', path: '/' },
         { name: isDay ? 'Day Tours' : 'Multi-Day Tours', path },
+      ]),
+    ];
+  } else if (path === '/news') {
+    staticJsonLd = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: route.title,
+        description: route.description,
+        url: absoluteUrl('/news'),
+        isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+        citation: NEWS_SOURCES.map((s) => ({ '@type': 'Periodical', name: s.name, url: s.homepage })),
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: NEWS_ITEMS.length,
+          itemListElement: NEWS_ITEMS.slice(0, 30).map((item, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            item: {
+              '@type': 'NewsArticle',
+              headline: item.title.slice(0, 110),
+              url: item.url,
+              datePublished: item.publishedAt || undefined,
+              keywords: item.keywords.join(', ') || undefined,
+              publisher: { '@type': 'Organization', name: newsSource(item.sourceId)?.name },
+            },
+          })),
+        },
+      },
+      breadcrumbs([
+        { name: 'Home', path: '/' },
+        { name: 'Travel News', path: '/news' },
       ]),
     ];
   } else if (path === '/blog') {
