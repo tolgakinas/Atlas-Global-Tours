@@ -19,6 +19,7 @@ import {buildPageMarkdown, markdownFileName} from './server/pageMarkdown.ts';
 import {buildRedirectRules, renderStaticPage, routeFileName, staticRoutePaths} from './server/staticSite.ts';
 import {staticSiteInput} from './server/siteInput.ts';
 import {stalePagePaths} from './server/pageFingerprint.ts';
+import {ensureGoogleTagInDist, withGoogleTag} from './server/googleTag.ts';
 import {toJournalSummary, type JournalPost} from './src/utils/journalPosts.ts';
 
 /**
@@ -114,6 +115,25 @@ function agentFilesPlugin(): Plugin {
       );
       write('mcp-data.json', JSON.stringify(buildStaticMcpBundle(TOURS_DATA)));
       fs.copyFileSync(path.resolve(__dirname, 'server/static/mcp.php'), path.join(outDir, 'mcp.php'));
+
+      // Last: every HTML page gets exactly one Google tag right after <head>
+      // (new static pages included); the build fails if a page can't.
+      const tag = ensureGoogleTagInDist(outDir);
+      console.log(
+        `[google-tag] ${tag.pages} page(s) checked` +
+          (tag.added.length ? `; tag added to ${tag.added.length}: ${tag.added.slice(0, 10).join(', ')}` : '')
+      );
+    },
+  };
+}
+
+/** Puts the Google tag (server/googleTag.ts) right after <head> in index.html, in dev and build. */
+function googleTagPlugin(): Plugin {
+  return {
+    name: 'google-tag',
+    transformIndexHtml: {
+      order: 'pre',
+      handler: (html) => withGoogleTag(html.replace(/\n\s*<!-- The Google tag is injected here[^>]*-->/, '')),
     },
   };
 }
@@ -159,7 +179,7 @@ function tourSeoPlugin(): Plugin {
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss(), tourSeoPlugin(), agentFilesPlugin()],
+    plugins: [googleTagPlugin(), react(), tailwindcss(), tourSeoPlugin(), agentFilesPlugin()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
