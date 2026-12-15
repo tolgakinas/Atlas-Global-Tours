@@ -25,6 +25,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { marked } from 'marked';
+import { addImageDimensions } from './imageSize.ts';
 import {
   estimateReadingTimeMinutes,
   inferJournalTags,
@@ -129,7 +130,8 @@ function parseArticle(
   }
 
   const bodyMd = lines.filter((_, i) => i !== titleIdx && i !== summaryIdx).join('\n').trim();
-  const html = sanitizeJournalHtml(marked.parse(bodyMd, { gfm: true, async: false }) as string);
+  // Photos get their real width and height so the page does not shift while they load.
+  const html = addImageDimensions(sanitizeJournalHtml(marked.parse(bodyMd, { gfm: true, async: false }) as string));
   if (!title || !html) return null;
 
   const excerpt = (summary || stripHtmlTags(html).slice(0, 220)).slice(0, 320);

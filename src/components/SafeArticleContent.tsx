@@ -268,13 +268,21 @@ function renderDomNode(
       const src = (el.getAttribute('src') || '').trim();
       if (!isSafeImageUrl(src)) return null;
       const alt = (el.getAttribute('alt') || 'Travel journal photograph').trim();
+      // Keep the real size the server added, so the browser reserves the space (no layout shift).
+      const size = (name: string) => {
+        const n = Number(el.getAttribute(name));
+        return Number.isInteger(n) && n > 0 && n <= 10000 ? n : undefined;
+      };
       return (
         <img
           key={key}
           src={src}
           alt={alt}
+          width={size('width')}
+          height={size('height')}
           loading="lazy"
-          className="my-6 w-full rounded-xl border border-border object-cover shadow-sm"
+          decoding="async"
+          className="my-6 h-auto w-full rounded-xl border border-border object-cover shadow-sm"
         />
       );
     }

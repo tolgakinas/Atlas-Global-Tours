@@ -57,6 +57,7 @@ import { getTourDeal, mixedDeals, toursOnSale } from '../src/utils/tourDeals.ts'
 import { injectRouteMeta } from './seo.ts';
 import { LEGACY_PATH_REDIRECTS, LEGACY_POST_SLUGS, LEGACY_PREFIX_REDIRECTS } from './legacyUrls.ts';
 import { formatCentsWithCode } from '../src/utils/currencyFormat.ts';
+import { addImageDimensions, localImageSize } from './imageSize.ts';
 
 export interface StaticSiteInput {
   tours: Tour[];
@@ -194,13 +195,15 @@ function articleBody(post: Post, tours: Tour[]): string {
       '</p>'
     : '';
   const summary = `<p><strong>${esc(plain(post.metaDescription || post.excerpt, 600))}</strong></p>`;
+  // The cover's real size where the file is ours (Journal covers are 1600x900 or 1280x720).
+  const coverSize = localImageSize(post.cover_image) ?? { width: 1600, height: 900 };
   const cover = post.cover_image
-    ? `<p><img src="${esc(post.cover_image)}" alt="${esc(post.title)}" width="1600" height="900" style="max-width:100%;height:auto"></p>`
+    ? `<p><img src="${esc(post.cover_image)}" alt="${esc(post.title)}" width="${coverSize.width}" height="${coverSize.height}" fetchpriority="high" decoding="async" style="max-width:100%;height:auto"></p>`
     : '';
   const body = (post.body || '').trim();
   const isHtml = post.contentFormat === 'html' || /^<(p|h[1-6]|ul|ol|div|figure|blockquote)\b/i.test(body);
   const bodyHtml = isHtml
-    ? sanitizeJournalHtml(body)
+    ? addImageDimensions(sanitizeJournalHtml(body))
     : body
         .split(/\n{2,}/)
         .map((para) => para.trim())
