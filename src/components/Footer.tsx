@@ -1263,6 +1263,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <p>© 2026 Atlas Global Tours by AGT Group LLC. All Rights Reserved.</p>
           <p>Small groups (max 10–12) · Licensed local regional guides · Authentic cultural journeys</p>
         </div>
+        <div className="container-page mt-2 flex justify-center sm:justify-start">
+          {/* A plain link: the XML sitemap is a static file, not an app page. */}
+          <a
+            href="/sitemap.xml"
+            className="inline-flex items-center gap-1 hover:text-sidebar-primary transition-colors"
+            title="XML sitemap of every indexable page"
+          >
+            XML Sitemap
+          </a>
+        </div>
       </div>
     </footer>
   );
