@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Self-host the WordPress images the app still loads from
- * https://atlasglobaltours.com/wp-content/uploads/...
+ * https://atlasglobaltours.com/wp-content/uploads/... (also www. and the
+ * oldsite. subdomain the WordPress install moved to)
  *
  * 1. Scans src/ for those URLs.
  * 2. Copies or downloads each file and saves it as compressed WebP at
@@ -30,7 +31,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC_DIR = path.join(ROOT, 'src');
 const OUT_DIR = path.join(ROOT, 'public', 'images', 'wp');
 const PUBLIC_PREFIX = '/images/wp/';
-const URL_RE = /https?:\/\/(?:www\.)?atlasglobaltours\.com\/wp-content\/uploads\/([^"'\s)`<>\\]+)/g;
+const URL_RE = /https?:\/\/(?:(?:www|oldsite)\.)?atlasglobaltours\.com\/wp-content\/uploads\/([^"'\s)`<>\\]+)/g;
 const SCAN_EXT = new Set(['.ts', '.tsx', '.js', '.jsx', '.json', '.css', '.html', '.md']);
 const MEDIA_EXT = /\.(jpe?g|png|webp|gif|avif|svg|mp4|webm)$/i;
 
@@ -111,14 +112,23 @@ async function obtain(url, rel) {
     }
   }
   if (USE_ARCHIVE) {
-    // id_ asks the Wayback Machine for the original bytes, without its toolbar/rewrites.
-    const archived = `https://web.archive.org/web/2024id_/${url.replace(/^http:/, 'https:')}`;
-    for (let attempt = 0; attempt < 3; attempt++) {
-      try {
-        return { buf: await fetchMedia(archived), source: 'archive' };
-      } catch (err) {
-        if (attempt === 2) errors.push(`archive: ${err.message}`);
-        else await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+    // Files on oldsite. were served from the main domain before the move, so the
+    // Wayback Machine may only have them under that address: try both.
+    const httpsUrl = url.replace(/^http:/, 'https:');
+    const candidates = [...new Set([httpsUrl, httpsUrl.replace('://oldsite.', '://')])];
+    archive: for (const candidate of candidates) {
+      // id_ asks the Wayback Machine for the original bytes, without its toolbar/rewrites.
+      const archived = `https://web.archive.org/web/2024id_/${candidate}`;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          return { buf: await fetchMedia(archived), source: 'archive' };
+        } catch (err) {
+          if (attempt === 2) {
+            errors.push(`archive ${candidate}: ${err.message}`);
+            continue archive;
+          }
+          await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+        }
       }
     }
   }
