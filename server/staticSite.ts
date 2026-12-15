@@ -51,7 +51,7 @@ import {
   PHONE_HREF,
   WHATSAPP_HREF,
 } from '../src/data/contactContent.ts';
-import { NEWS_ITEMS, NEWS_SOURCES, NEWS_UPDATED_AT, newsDate, newsKeywordCounts, newsSource } from '../src/data/news.ts';
+import { NEWS_ITEMS, NEWS_SOURCES, NEWS_UPDATED_AT, newsCredit, newsDate, newsKeywordCounts } from '../src/data/news.ts';
 import { newsLinks } from '../src/data/newsLinks.ts';
 import { getTourDeal, mixedDeals, toursOnSale } from '../src/utils/tourDeals.ts';
 import { injectRouteMeta } from './seo.ts';
@@ -574,7 +574,7 @@ function aboutBody(): string {
 function newsBody(intro: string, tours: Tour[]): string {
   const sources = NEWS_SOURCES.map((s) => `<a href="${esc(s.homepage)}" rel="noopener">${esc(s.name)}</a>`).join(', ');
   const items = NEWS_ITEMS.map((item) => {
-    const source = newsSource(item.sourceId);
+    const credit = newsCredit(item);
     const published = item.publishedAt ? ` · Published <time datetime="${esc(item.publishedAt)}">${esc(newsDate(item.publishedAt))}</time>` : '';
     return (
       `<li><article>` +
@@ -582,7 +582,7 @@ function newsBody(intro: string, tours: Tour[]): string {
         ? `<img src="${esc(item.image)}" alt="${esc(item.imageAlt ?? '')}" loading="lazy" referrerpolicy="no-referrer" width="624" height="351">`
         : '') +
       `<h2><a href="${esc(item.url)}" rel="noopener">${esc(item.title)}</a></h2>` +
-      `<p>${esc(source?.name ?? '')}${published} · Loaded <time datetime="${esc(item.loadedAt)}">${esc(newsDate(item.loadedAt))}</time></p>` +
+      `<p>${esc(credit.name)}${published} · Loaded <time datetime="${esc(item.loadedAt)}">${esc(newsDate(item.loadedAt))}</time></p>` +
       (item.summary ? `<p>${esc(item.summary)}</p>` : '') +
       (item.keywords.length ? `<p>Keywords: ${item.keywords.map(esc).join(', ')}</p>` : '') +
       (() => {

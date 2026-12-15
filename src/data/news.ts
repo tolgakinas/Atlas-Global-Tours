@@ -14,7 +14,15 @@ export interface NewsSource {
   homepage: string;
   /** Feed URL, or the latest-articles page when format is 'promo-listing'. */
   feed: string;
-  format?: 'promo-listing';
+  format?: 'promo-listing' | 'google-news';
+  /** Several feeds read as one source (Google News searches in more than one edition). */
+  feeds?: string[];
+  /** Reads older than this many days are dropped (default: a year). */
+  maxAgeDays?: number;
+  /** Only reads about these destinations are kept. */
+  destinations?: string[];
+  /** Publisher hosts whose stories are left out. */
+  excludePublishers?: string[];
   /** Feed categories whose posts are left out (e.g. coupon and shopping posts). */
   excludeCategories?: string[];
   timeZone?: string;
@@ -27,6 +35,11 @@ export interface NewsItem {
   url: string;
   summary: string;
   author?: string;
+  /** The article's own publisher, for reads found through an aggregator (Google News). */
+  publisher?: string;
+  publisherUrl?: string;
+  /** The aggregator's id for the read, so it is not looked up again. */
+  via?: string;
   /** When the publisher published it (ISO). */
   publishedAt: string | null;
   /** The article's cover/share image on the publisher's server. */
@@ -57,6 +70,13 @@ export const NEWS_UPDATED_AT: string = NEWS.updatedAt;
 
 export function newsSource(id: string): NewsSource | undefined {
   return NEWS_SOURCES.find((s) => s.id === id);
+}
+
+/** Who to credit for a read: its own publisher, else the source it came from. */
+export function newsCredit(item: NewsItem): { name: string; homepage?: string } {
+  if (item.publisher) return { name: item.publisher, homepage: item.publisherUrl };
+  const source = newsSource(item.sourceId);
+  return { name: source?.name ?? 'Source', homepage: source?.homepage };
 }
 
 /** Keywords with how many reads carry each, most common first. */

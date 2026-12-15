@@ -7,8 +7,8 @@ import {
   NEWS_SOURCES,
   NEWS_UPDATED_AT,
   newsDate,
+  newsCredit,
   newsKeywordCounts,
-  newsSource,
   type NewsItem,
 } from '../data/news';
 
@@ -146,24 +146,26 @@ export const NewsPage: React.FC<{ onNavigate: (path: string) => void }> = ({ onN
         ) : (
           <ul className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {visible.map((item, index) => {
-              const source = newsSource(item.sourceId);
+              const credit = newsCredit(item);
               const links = newsLinks(item, tours);
               return (
                 <li key={item.id} className="flex flex-col rounded-xl border border-border bg-card shadow-xs">
-                  <NewsCardImage item={item} sourceName={source?.name ?? 'Source'} eager={index < 3} />
+                  <NewsCardImage item={item} sourceName={credit.name} eager={index < 3} />
                   <div className="flex flex-1 flex-col p-6">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
                     <Newspaper className="size-3.5 text-primary" />
-                    {source ? (
+                    {credit.homepage ? (
                       <a
-                        href={source.homepage}
+                        href={credit.homepage}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="font-semibold text-foreground hover:text-primary hover:underline underline-offset-2"
                       >
-                        {source.name}
+                        {credit.name}
                       </a>
-                    ) : null}
+                    ) : (
+                      <span className="font-semibold text-foreground">{credit.name}</span>
+                    )}
                     {item.publishedAt && (
                       <>
                         <span aria-hidden="true">·</span>
@@ -240,7 +242,7 @@ export const NewsPage: React.FC<{ onNavigate: (path: string) => void }> = ({ onN
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 font-semibold text-primary hover:underline underline-offset-2"
                     >
-                      Read on {source?.name ?? 'source'}
+                      Read on {credit.name}
                       <ArrowUpRight className="size-3.5" />
                     </a>
                   </div>
@@ -294,13 +296,16 @@ export const NewsPage: React.FC<{ onNavigate: (path: string) => void }> = ({ onN
                 <a href={s.homepage} target="_blank" rel="noopener noreferrer" className="font-semibold text-foreground hover:text-primary hover:underline">
                   {s.name}
                 </a>{' '}
-                — {sourceCounts[s.id] ?? 0} reads, from its {s.format === 'promo-listing' ? 'latest-articles page' : 'public feed'}
+                — {sourceCounts[s.id] ?? 0} reads, from{' '}
+                {s.format === 'google-news'
+                  ? `a Google News search of the last ${s.maxAgeDays ?? 30} days; each read credits and links its own publisher`
+                  : `its ${s.format === 'promo-listing' ? 'latest-articles page' : 'public feed'}`}
               </li>
             ))}
           </ul>
           <p className="mt-3">
-            Headlines, summaries and cover photos are the publishers&apos; own, taken from their public feeds and article share
-            tags and checked every 24 hours; photos are shown from the publishers&apos; servers. Sponsored posts are left out.
+            Headlines, summaries and cover photos are the publishers&apos; own, taken from their public feeds, Google News and
+            article share tags and checked every 24 hours; photos are shown from the publishers&apos; servers. Sponsored posts are left out.
             Articles belong to their publishers and open on their sites. &ldquo;Loaded&rdquo; is the date a read first appeared here.
           </p>
         </section>

@@ -27,5 +27,27 @@
     "excludeCategories": [
       "Shopping"
     ]
+  },
+  {
+    "id": "google-news-turkiye",
+    "name": "Google News · Türkiye travel",
+    "homepage": "https://news.google.com/search?q=travel%20T%C3%BCrkiye%20when%3A30d&hl=en-US&gl=US&ceid=US%3Aen",
+    "feed": "https://news.google.com/rss/search?q=(%22travel+to+Turkey%22+OR+%22Turkey+travel%22+OR+%22T%C3%BCrkiye+travel%22+OR+%22travel+to+T%C3%BCrkiye%22+OR+%22Turkiye+travel%22+OR+%22Turkey+tourism%22+OR+%22T%C3%BCrkiye+tourism%22+OR+%22visit+T%C3%BCrkiye%22)+-Thanksgiving+when:30d&hl=en-US&gl=US&ceid=US:en",
+    "feeds": [
+      "https://news.google.com/rss/search?q=(%22travel+to+Turkey%22+OR+%22Turkey+travel%22+OR+%22T%C3%BCrkiye+travel%22+OR+%22travel+to+T%C3%BCrkiye%22+OR+%22Turkiye+travel%22+OR+%22Turkey+tourism%22+OR+%22T%C3%BCrkiye+tourism%22+OR+%22visit+T%C3%BCrkiye%22)+-Thanksgiving+when:30d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(%22travel+to+Turkey%22+OR+%22Turkey+travel%22+OR+%22T%C3%BCrkiye+travel%22+OR+%22travel+to+T%C3%BCrkiye%22+OR+%22Turkiye+travel%22+OR+%22Turkey+tourism%22+OR+%22T%C3%BCrkiye+tourism%22+OR+%22visit+T%C3%BCrkiye%22)+-Thanksgiving+when:30d&hl=en-GB&gl=GB&ceid=GB:en",
+      "https://news.google.com/rss/search?q=%22travel%22+(Turkey+OR+T%C3%BCrkiye+OR+Turkiye)+-Thanksgiving+when:30d&hl=en-US&gl=US&ceid=US:en"
+    ],
+    "format": "google-news",
+    "maxAgeDays": 30,
+    "destinations": [
+      "turkiye"
+    ],
+    "excludePublishers": [
+      "newsbreak.com",
+      "openpr.com",
+      "pravdareport.com",
+      "pravda.ru"
+    ]
   }
 ]
