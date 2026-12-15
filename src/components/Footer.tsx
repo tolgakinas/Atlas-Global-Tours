@@ -1229,6 +1229,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             >
               Sitemap
             </a>
+            <span className="text-sidebar-foreground/30">•</span>
+            {/* A plain link: the XML sitemap is a static file, not an app page. */}
+            <a
+              href="/sitemap.xml"
+              className="hover:text-sidebar-primary transition-colors cursor-pointer text-left"
+              title="XML sitemap of every indexable page"
+            >
+              Sitemap (XML)
+            </a>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-[0.6875rem] text-sidebar-foreground/50">
@@ -1262,6 +1271,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         <div className="container-page flex flex-col sm:flex-row items-center justify-between gap-2">
           <p>© 2026 Atlas Global Tours by AGT Group LLC. All Rights Reserved.</p>
           <p>Small groups (max 10–12) · Licensed local regional guides · Authentic cultural journeys</p>
+        </div>
+        <div className="container-page mt-2 flex justify-center sm:justify-start">
+          {/* A plain link: the XML sitemap is a static file, not an app page. */}
+          <a
+            href="/sitemap.xml"
+            className="inline-flex items-center gap-1 hover:text-sidebar-primary transition-colors"
+            title="XML sitemap of every indexable page"
+          >
+            XML Sitemap
+          </a>
         </div>
       </div>
     </footer>
