@@ -54,6 +54,8 @@ const SUMMARY_MAX = 300;
 const USER_AGENT = 'AtlasGlobalToursNewsBot/1.0 (+https://atlasglobaltours.com/news)';
 /** Article pages fetched per run to fill in images and summaries. */
 const MAX_PAGE_FETCHES = 45;
+/** Google News links looked up per run (separate from the article pages above). */
+const MAX_GOOGLE_RESOLVES = 40;
 
 // ---------------------------------------------------------------------------
 // Feed parsing (RSS 2.0 and Atom; regex is enough for these well-formed feeds)
@@ -134,7 +136,15 @@ export function parseFeed(xml) {
     publishedAt: isoDate(isAtom ? tag(b, 'published') || tag(b, 'updated') : tag(b, 'pubDate') || tag(b, 'dc:date')),
     categories: tags(b, 'category').map(cleanText).filter(Boolean),
     image: feedImage(b),
+    ...feedPublisher(b),
   }));
+}
+
+/** An RSS <source url="...">Name</source> (Google News puts the real publisher there). */
+function feedPublisher(block) {
+  const m = block.match(/<source\b([^>]*)>([\s\S]*?)<\/source>/i);
+  if (!m) return {};
+  return { publisher: cleanText(m[2]), publisherUrl: attr(m[1], 'url') };
 }
 
 // ---------------------------------------------------------------------------
@@ -203,6 +213,102 @@ export function parsePromoListing(html, { baseUrl, timeZone } = {}) {
     });
   }
   return entries;
+}
+
+// ---------------------------------------------------------------------------
+// Google News search feeds (format "google-news")
+//
+// A search feed names stories from many publishers. Each entry links to a
+// news.google.com redirect page; the read stores the publisher's own article
+// URL, name and share image instead, so it credits and links the original.
+// Searches like "travel Turkey" also match Thanksgiving travel and politics,
+// so a read is kept only when its headline is about travel or tourism.
+// ---------------------------------------------------------------------------
+
+export const isGoogleNews = (source) => source.format === 'google-news';
+
+/** Headline words that make a story about travel or tourism. */
+const TRAVEL_TOPIC =
+  /\b(travel(s|led|ling|ler|lers|ed|ing|er|ers)?|touris(m|t|ts)|holiday(s|makers?)?|vacation(s|ers)?|trip(s)?|itinerar(y|ies)|things to do|sightseeing|hotel(s)?|resort(s)?|flight(s)?|airline(s)?|airport(s)?|visa(s)?(-free)?|cruise(s)?|destination(s)?|beach(es)?|museum(s)?|archaeolog\w*|ancient|ruins|cuisine|dish(es)?|buffet(s)?|food|train|rail|balloon(s)?|bazaar|hike|hiking|trek(king)?|ski(ing)?|guide)\b/i;
+
+/** Headline words for stories that are not travel reads, whatever they say about travel. */
+const OFF_TOPIC =
+  /\b(thanksgiving|turkey (trot|day|drop|dinner|night|chaos)|turkey trots?|arrest(s|ed)?|raids?|travel bans?|watchlist|terroris[mt]|military|delegation|minister meets|haftar|hegseth|court(house)?|probe|lawsuit|football|soccer|galatasaray|beşiktaş|besiktas|fenerbahçe|fenerbahce|fans|pitch|dental|surgery|hair transplant|election|sanctions?|steal(ing|s)?|stole|busted|jailed|sentenced|fraud(ster)?|investors?|CBI)\b/i;
+
+export function isTravelStory(title) {
+  return TRAVEL_TOPIC.test(title) && !OFF_TOPIC.test(title);
+}
+
+const STORY_STOPWORDS = new Set(['turke', 'türki', 'turki', 'trave', 'touri', 'visit', 'about', 'their', 'there', 'which', 'after', 'years', 'thing', 'where', 'great', 'guide']);
+
+/** Distinctive word stems of a headline (first five letters of each longer word). */
+function storyStems(title) {
+  return new Set(
+    title
+      .toLowerCase()
+      .split(/[^\p{L}\d-]+/u)
+      .filter((w) => w.length >= 5)
+      .map((w) => w.slice(0, 5))
+      .filter((w) => !STORY_STOPWORDS.has(w))
+  );
+}
+
+/**
+ * One read per story: several outlets often carry the same news ("Türkiye
+ * suspends visa-free travel for Montenegrins"). Headlines sharing two or more
+ * distinctive stems count as one story; the earliest report is kept.
+ */
+export function dropDuplicateStories(entries) {
+  const kept = [];
+  const oldestFirst = [...entries].sort((a, b) => (a.publishedAt || '').localeCompare(b.publishedAt || ''));
+  for (const e of oldestFirst) {
+    const stems = storyStems(e.title);
+    const dup = kept.some((k) => [...k.stems].filter((x) => stems.has(x)).length >= 2);
+    if (!dup) kept.push({ e, stems });
+  }
+  const keep = new Set(kept.map((k) => k.e));
+  return entries.filter((e) => keep.has(e));
+}
+
+/** "Headline - Publisher" -> "Headline". */
+export function stripPublisherSuffix(title, publisher) {
+  if (!publisher) return title;
+  const suffix = ` - ${publisher}`;
+  return title.endsWith(suffix) ? title.slice(0, -suffix.length).trim() : title;
+}
+
+/** The article id in a news.google.com/rss/articles/<id> link. */
+export function googleNewsId(url) {
+  const m = String(url).match(/^https:\/\/news\.google\.com\/(?:rss\/)?(?:articles|read)\/([A-Za-z0-9_-]+)/);
+  return m ? m[1] : '';
+}
+
+/**
+ * The publisher URL behind a Google News article id. Older ids carry it in
+ * their base64 payload; newer ("AU_yqL") ids are looked up the way the
+ * news.google.com redirect page does, with the signature that page holds.
+ */
+async function resolveGoogleNewsUrl(id) {
+  const payload = Buffer.from(id.replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('latin1');
+  const direct = payload.match(/https?:\/\/[\x21-\x7e]+/);
+  if (direct && !payload.includes('AU_yqL')) return direct[0];
+
+  const page = await fetchText(`https://news.google.com/rss/articles/${id}`, 'text/html');
+  const sig = page.match(/data-n-a-sg="([^"]+)"/)?.[1];
+  const ts = page.match(/data-n-a-ts="([^"]+)"/)?.[1];
+  if (!sig || !ts) throw new Error('no redirect signature');
+  const inner = `["garturlreq",[["X","X",["X","X"],null,null,1,1,"US:en",null,1,null,null,null,null,null,0,1],"X","X",1,[1,1,1],1,1,null,0,0,null,0],"${id}",${ts},"${sig}"]`;
+  const res = await fetch('https://news.google.com/_/DotsSplashUi/data/batchexecute', {
+    method: 'POST',
+    headers: { 'content-type': 'application/x-www-form-urlencoded;charset=UTF-8', 'user-agent': USER_AGENT },
+    body: new URLSearchParams({ 'f.req': JSON.stringify([[['Fbv4je', inner]]]) }),
+    signal: AbortSignal.timeout(20000),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const text = await res.text();
+  const m = text.match(/\\"garturlres\\",\\"(https?:[^"\\]+)/) ?? text.match(/"garturlres","(https?:[^"]+)/);
+  if (!m) throw new Error('no article URL in response');
+  return m[1].replace(/\\u0026/g, '&').replace(/\\\//g, '/');
 }
 
 // ---------------------------------------------------------------------------
@@ -481,7 +587,7 @@ export function isExcluded(source, entry) {
 
 export function toItems(source, entries) {
   return entries
-    .filter((e) => e.title && e.url && !isSponsored(e) && !isExcluded(source, e))
+    .filter((e) => e.title && e.url && !isSponsored(e) && !isExcluded(source, e) && !e.offTopic)
     .map((e) => {
       const url = canonicalUrl(e.url);
       return {
@@ -496,9 +602,13 @@ export function toItems(source, entries) {
         image: preferredImage(e.image) || undefined,
         imageAlt: (preferredImage(e.image) && e.imageAlt) || undefined,
         keywords: extractKeywords(e),
+        // Aggregated sources (Google News) credit the article's own publisher.
+        publisher: (isGoogleNews(source) && e.publisher) || undefined,
+        publisherUrl: (isGoogleNews(source) && e.publisherUrl) || undefined,
+        via: e.via || undefined,
       };
     })
-    .filter((i) => i.url && i.destinations.length > 0);
+    .filter((i) => i.url && i.destinations.length > 0 && !googleNewsId(i.url));
 }
 
 const sameContent = (a, b) =>
@@ -508,6 +618,7 @@ const sameContent = (a, b) =>
   a.publishedAt === b.publishedAt &&
   a.image === b.image &&
   a.imageAlt === b.imageAlt &&
+  a.publisher === b.publisher &&
   JSON.stringify(a.destinations) === JSON.stringify(b.destinations) &&
   JSON.stringify(a.places) === JSON.stringify(b.places) &&
   JSON.stringify(a.keywords) === JSON.stringify(b.keywords);
@@ -516,7 +627,7 @@ const sameContent = (a, b) =>
  * Merge fresh items for the sources that answered into the stored list.
  * blockedIds: stored reads found to be sponsored, which are removed.
  */
-export function mergeNews(stored, freshBySource, now, blockedIds = new Set()) {
+export function mergeNews(stored, freshBySource, now, blockedIds = new Set(), maxAgeDaysBySource = {}) {
   const byId = new Map(
     (stored.items || [])
       .filter((i) => !blockedIds.has(i.id))
@@ -539,18 +650,18 @@ export function mergeNews(stored, freshBySource, now, blockedIds = new Set()) {
     }
   }
 
-  const cutoff = Date.parse(now) - MAX_AGE_DAYS * 86400000;
+  const cutoff = (sourceId) => Date.parse(now) - (maxAgeDaysBySource[sourceId] ?? MAX_AGE_DAYS) * 86400000;
   const perSource = new Map();
   const items = [...byId.values()]
-    .filter((i) => Date.parse(i.publishedAt || i.loadedAt) >= cutoff)
+    .filter((i) => Date.parse(i.publishedAt || i.loadedAt) >= cutoff(i.sourceId))
     .sort((a, b) => (b.publishedAt || b.loadedAt).localeCompare(a.publishedAt || a.loadedAt))
     .filter((i) => {
       const n = (perSource.get(i.sourceId) || 0) + 1;
       perSource.set(i.sourceId, n);
       return n <= MAX_PER_SOURCE;
     })
-    .map(({ id, sourceId, title, url, summary, author, publishedAt, image, imageAlt, loadedAt, updatedAt, keywords, destinations, places }) =>
-      JSON.parse(JSON.stringify({ id, sourceId, title, url, summary, author, publishedAt, image, imageAlt, loadedAt, updatedAt, keywords, destinations, places }))
+    .map(({ id, sourceId, title, url, summary, author, publisher, publisherUrl, via, publishedAt, image, imageAlt, loadedAt, updatedAt, keywords, destinations, places }) =>
+      JSON.parse(JSON.stringify({ id, sourceId, title, url, summary, author, publisher, publisherUrl, via, publishedAt, image, imageAlt, loadedAt, updatedAt, keywords, destinations, places }))
     );
 
   const removed = (stored.items || []).filter((i) => !items.some((x) => x.id === i.id)).length;
@@ -578,6 +689,11 @@ const isListing = (source) => source.format === 'promo-listing';
 
 async function loadSource(source) {
   if (fixturesDir()) return fs.readFileSync(path.join(fixturesDir(), `${source.id}.${isListing(source) ? 'html' : 'xml'}`), 'utf8');
+  if (source.feeds) {
+    // Several search feeds (e.g. US and UK editions): their items, one after another.
+    const docs = await Promise.all(source.feeds.map((f) => fetchText(f, 'application/rss+xml, application/xml;q=0.9, */*;q=0.5')));
+    return docs.join('\n');
+  }
   return fetchText(
     source.feed,
     isListing(source) ? 'text/html,application/xhtml+xml' : 'application/rss+xml, application/atom+xml, application/xml;q=0.9, */*;q=0.5'
@@ -593,6 +709,43 @@ async function loadArticleMeta(url) {
     return page;
   }
   return parseArticleMeta(await fetchText(url, 'text/html,application/xhtml+xml'), url);
+}
+
+/**
+ * Point Google News entries at the publisher's own article. Entries already
+ * stored reuse the URL found on an earlier run (by their Google id, kept as
+ * "via"); the rest are looked up within the page budget, and dropped when the
+ * lookup fails (the next run tries again). Mutates and returns the entries.
+ */
+async function resolveGoogleNewsEntries(entries, stored, budget = { left: MAX_GOOGLE_RESOLVES }) {
+  const byVia = new Map((stored.items || []).filter((i) => i.via).map((i) => [i.via, i.url]));
+  const out = [];
+  let failed = 0;
+  for (const e of entries) {
+    const id = googleNewsId(e.url);
+    if (!id) continue;
+    e.title = stripPublisherSuffix(e.title, e.publisher);
+    e.summary = ''; // Google's description only repeats the headline; the article's own summary is read below.
+    e.via = id;
+    if (byVia.has(id)) {
+      e.url = byVia.get(id);
+      out.push(e);
+      continue;
+    }
+    if (budget.left <= 0) continue;
+    budget.left--;
+    try {
+      e.url = fixturesDir() ? (await loadArticleMeta(e.url)).url : await resolveGoogleNewsUrl(id);
+      if (!e.url || googleNewsId(e.url)) throw new Error('unresolved');
+      out.push(e);
+    } catch {
+      failed++;
+    }
+  }
+  // The same story found by two searches resolves to one article.
+  const seen = new Set();
+  const unique = out.filter((e) => !seen.has(idForUrl(e.url)) && seen.add(idForUrl(e.url)));
+  return { entries: unique, failed };
 }
 
 /**
@@ -630,6 +783,8 @@ async function completeEntries(entries, storedById, budget) {
           e.imageAlt = page.imageAlt || e.imageAlt || '';
         }
         if (!e.summary && page.description) e.summary = page.description;
+        // Search feeds: a headline like "Turkey Travel Trouble" may be about Thanksgiving.
+        if (e.via && OFF_TOPIC.test(page.description || '')) e.offTopic = true;
       } catch {
         failed++;
       }
@@ -658,11 +813,28 @@ async function main() {
       // Only reads about our destinations (judged on what the feed gives, so no
       // article page is fetched for an unrelated read), newest MAX_PER_SOURCE:
       // an older one would be added and trimmed again on every run.
-      const listed = entries
+      const maxAgeCutoff = source.maxAgeDays ? Date.parse(now) - source.maxAgeDays * 86400000 : -Infinity;
+      let listed = entries
         .filter((e) => e.title && e.url && !isSponsored(e) && !isExcluded(source, e))
-        .filter((e) => matchDestinations(e).destinations.length > 0)
-        .sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || ''))
-        .slice(0, MAX_PER_SOURCE);
+        .filter((e) => !source.excludePublishers?.some((p) => (e.publisherUrl || '').includes(p)))
+        .filter((e) => !isGoogleNews(source) || isTravelStory(stripPublisherSuffix(e.title, e.publisher)))
+        .filter((e) => !source.maxAgeDays || Date.parse(e.publishedAt || '') >= maxAgeCutoff)
+        .filter((e) => {
+          const { destinations } = matchDestinations(e);
+          return source.destinations ? destinations.some((d) => source.destinations.includes(d)) : destinations.length > 0;
+        })
+        .sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || ''));
+      if (isGoogleNews(source)) {
+        listed = dropDuplicateStories(
+          listed.map((e) => ({ ...e, title: stripPublisherSuffix(e.title, e.publisher) }))
+        );
+      }
+      listed = listed.slice(0, MAX_PER_SOURCE);
+      if (isGoogleNews(source)) {
+        const resolved = await resolveGoogleNewsEntries(listed, stored);
+        listed = resolved.entries;
+        if (resolved.failed) console.log(`${source.name}: ${resolved.failed} Google News links could not be resolved; the next run tries again.`);
+      }
       for (const e of entries) if (isSponsored(e) || isExcluded(source, e)) blocked.add(idForUrl(e.url));
       const pages = await completeEntries(listed, storedById, budget);
       for (const e of listed) if (e.sponsored) blocked.add(idForUrl(e.url));
@@ -683,7 +855,8 @@ async function main() {
     process.exit(1);
   }
 
-  const { news, added, updated, removed, changed } = mergeNews(stored, fresh, now, blocked);
+  const maxAgeDays = Object.fromEntries(sources.filter((s) => s.maxAgeDays).map((s) => [s.id, s.maxAgeDays]));
+  const { news, added, updated, removed, changed } = mergeNews(stored, fresh, now, blocked, maxAgeDays);
   if (!changed && fs.existsSync(NEWS_FILE)) {
     console.log('No new or changed reads.');
     return;
