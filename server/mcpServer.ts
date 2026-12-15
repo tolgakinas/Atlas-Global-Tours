@@ -126,7 +126,7 @@ function tourDetail(tour: Tour) {
       .map((d) => ({ day: d.day_number, title: plain(d.title, 200), description: plain(d.body, 800) })),
     upcoming_departures: upcomingDepartures(tour),
     departure_days: tour.departure_days || null,
-    image: tour.hero_image || null,
+    image: tour.hero_image ? absoluteUrl(tour.hero_image) : null,
   };
 }
 

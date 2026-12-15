@@ -532,8 +532,8 @@ export function tourJsonLd(
       .filter((v, i, a) => v && a.indexOf(v) === i)
       .map((src, i) => ({
         '@type': 'ImageObject',
-        url: src,
-        contentUrl: src,
+        url: absoluteUrl(src),
+        contentUrl: absoluteUrl(src),
         caption: i === 0 ? tour.title : tourGalleryAlt(tour, src, (tour.gallery || []).indexOf(src)),
       })),
     touristType: tour.tour_type === 'day' ? 'Day Tour' : 'Small Group Travel',

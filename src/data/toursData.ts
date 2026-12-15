@@ -1,4 +1,6 @@
 // Auto-extracted authentic data for Atlas Global Tours
+import { withAvailableImages } from '../utils/availableTourImages';
+
 export interface TourDay {
   id: string;
   tour_id: string;
@@ -6336,10 +6338,10 @@ export const TOURS_DATA: Tour[] = RAW_TOURS_DATA.map(({ departureRuns, ...tour }
     (tour.tour_type === 'day' || tour.days === 1) && listed.length === 0
       ? buildDayTourDeparturesThrough2028(tour as Tour)
       : listed;
-  return {
+  return withAvailableImages({
     ...tour,
     departuresList: filterUpcomingDepartures(rawDepartures),
-  } as Tour;
+  } as Tour);
 });
 
 export interface DestinationRegion {

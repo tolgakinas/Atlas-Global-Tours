@@ -9,6 +9,7 @@
 import { filterUpcomingDepartures } from '../data/toursData';
 import type { Tour, TourDeparture } from '../data/toursData';
 import { applyDepartureOverridesToTour } from './departurePricing';
+import { withAvailableImages } from './availableTourImages';
 
 export interface CatalogueTourOverride {
   tourId: string;
@@ -82,8 +83,11 @@ export function mergeTourCatalogue(
     opsDepsByTour.set(d.tourId, list);
   });
 
-  // Apply Operations DB departures + DB seat overrides
-  return merged.map((t) => {
+  // Apply Operations DB departures + DB seat overrides; staff-saved images can
+  // also point at the dead WordPress host, so screen them here too.
+  return merged.map((t) => withDeparturesAndSeats(withAvailableImages(t)));
+
+  function withDeparturesAndSeats(t: Tour): Tour {
     let depList = filterUpcomingDepartures(t.departuresList);
 
     // Merge any Operations Panel departure overrides/additions for this tour
@@ -140,5 +144,5 @@ export function mergeTourCatalogue(
         };
       }),
     };
-  });
+  }
 }
