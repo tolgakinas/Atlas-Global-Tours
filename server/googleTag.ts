@@ -15,7 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-export const GOOGLE_TAG_ID = 'GTM-PM39QSWF';
+export const GOOGLE_TAG_ID = 'GTM-PLW5W82T';
 
 export const GOOGLE_TAG_SRC = `https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_ID}`;
 

@@ -1,12 +1,12 @@
 ---
 name: google-tag
-description: Keep the Google tag (Google Tag Manager container GTM-PM39QSWF) on every page of atlasglobaltours.com. Use whenever a page, route, landing page, destination, tour, blog post or static HTML file is added or changed, when index.html or vite.config.ts is edited, when the Google tag / GTM / Google Analytics container is changed, or when checking that the live site loads the tag.
+description: Keep the Google tag (Google Tag Manager container GTM-PLW5W82T) on every page of atlasglobaltours.com. Use whenever a page, route, landing page, destination, tour, blog post or static HTML file is added or changed, when index.html or vite.config.ts is edited, when the Google tag / GTM / Google Analytics container is changed, or when checking that the live site loads the tag.
 ---
 
 # Google tag on every page
 
 The site loads exactly one Google tag: Google Tag Manager container
-**GTM-PM39QSWF**. Google's rule is one tag per page, as the first element
+**GTM-PLW5W82T**. Google's rule is one tag per page, as the first element
 right after `<head>`.
 
 ## Where it lives
@@ -46,7 +46,7 @@ Static `.html` files in `public/` get it at build time. After adding pages:
    the build did not fail.
 2. Spot-check one new page:
    `grep -A2 '<head>' dist/<page>.html` shows the GTM comment and
-   `gtm.js?id=GTM-PM39QSWF` first.
+   `gtm.js?id=GTM-PLW5W82T` first.
 3. After the deploy, run the live check below on the new URLs.
 
 ## Changing the container
@@ -65,13 +65,23 @@ curl -s https://atlasglobaltours.com/sitemap.xml | grep -oE '<loc>[^<]+' | sed '
   | sort | awk '{print $1, $2}' | uniq -c
 ```
 
-The expected output is one line: `<N> 1 gtm.js?id=GTM-PM39QSWF;`, where N
+The expected output is one line: `<N> 1 gtm.js?id=GTM-PLW5W82T;`, where N
 is the number of URLs. Any other line names pages to fix.
 
 To confirm the container is published and has tags, fetch
-`https://www.googletagmanager.com/gtm.js?id=GTM-PM39QSWF` (the host must be
+`https://www.googletagmanager.com/gtm.js?id=GTM-PLW5W82T` (the host must be
 allowed in the environment):
 - **Published:** a 200 response.
-- **Has tags:** `"function":"__googtag"` or `__gaawe` entries appear. A
-  container with only `__e`/`__f`/`__u` entries is published but has no
-  tags, so nothing reaches Google Analytics.
+- **Has a GA4 tag:** the file contains the measurement id (`G-GK15LKMN0M`
+  as of Dec 2026) and `"function":"__gct"` / `"function":"__dest_ga"`
+  entries. A container with only `__e`/`__f`/`__u` entries is published but
+  has no tags, so nothing reaches Google Analytics.
+
+```bash
+curl -s "https://www.googletagmanager.com/gtm.js?id=GTM-PLW5W82T" \
+  | grep -oE '"version":"[0-9]+"|"function":"__(gct|dest_ga)"|G-[A-Z0-9]{8,12}' | sort | uniq -c
+```
+
+Only one container may be on the site. If the owner sets up another
+container that sends to the same GA4 property, switch to it (Changing the
+container); never load both, or every visit is counted twice.
