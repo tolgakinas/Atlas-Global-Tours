@@ -35,8 +35,34 @@ const JOURNAL_STORE_FILE = path.join(DATA_DIR, 'journal-posts.json');
 const INDEXNOW_STORE_FILE = path.join(DATA_DIR, 'soro-indexnow.json');
 const SORO_CONFIG_FILE = path.join(DATA_DIR, 'soro-config.json');
 
-// Strictly allowlisted legacy WordPress origin for importing already-published Soro posts
-const WORDPRESS_POSTS_ENDPOINT = 'https://oldsite.atlasglobaltours.com/wp-json/wp/v2/posts';
+// Legacy WordPress import. The old WordPress site (oldsite.atlasglobaltours.com)
+// is offline, so the sync is off unless JOURNAL_WORDPRESS_URL names a WordPress
+// site again. Only https origins on atlasglobaltours.com or its subdomains are
+// accepted, so the server never fetches an arbitrary host.
+const WORDPRESS_SYNC_DISABLED_MESSAGE =
+  'WordPress sync is off: the old WordPress site is offline. Journal articles come from content/journal and the admin editor. Set JOURNAL_WORDPRESS_URL to turn the sync back on.';
+
+function getWordPressPostsEndpoint(): string | null {
+  const raw = (process.env.JOURNAL_WORDPRESS_URL || '').trim();
+  if (!raw) return null;
+  try {
+    const url = new URL(raw);
+    const host = url.hostname.toLowerCase();
+    const allowedHost = host === 'atlasglobaltours.com' || host.endsWith('.atlasglobaltours.com');
+    if (url.protocol !== 'https:' || !allowedHost) {
+      console.warn('[Journal] Ignoring JOURNAL_WORDPRESS_URL: only https://*.atlasglobaltours.com is allowed.');
+      return null;
+    }
+    return `${url.origin}/wp-json/wp/v2/posts`;
+  } catch {
+    console.warn('[Journal] Ignoring JOURNAL_WORDPRESS_URL: not a valid URL.');
+    return null;
+  }
+}
+
+export function isWordPressSyncEnabled(): boolean {
+  return getWordPressPostsEndpoint() !== null;
+}
 const SORO_CONNECTOR_VERSION = '1.5.0';
 const JOURNAL_AUTO_SYNC_INTERVAL_MS = 24 * 60 * 60 * 1000; // 24 hours
 const INITIAL_BOOT_SYNC_DELAY_MS = 8_000;
@@ -373,6 +399,8 @@ export async function syncWordPressJournalPosts(): Promise<{
   syncedAt: string;
 }> {
   if (inFlightSync) return inFlightSync;
+  const endpoint = getWordPressPostsEndpoint();
+  if (!endpoint) throw new Error(WORDPRESS_SYNC_DISABLED_MESSAGE);
 
   inFlightSync = (async () => {
     const fetchedWpPosts: WpRawPost[] = [];
@@ -380,7 +408,7 @@ export async function syncWordPressJournalPosts(): Promise<{
     const maxPages = 10; // Safety ceiling: up to 1,000 posts
 
     for (let page = 1; page <= maxPages; page++) {
-      const url = `${WORDPRESS_POSTS_ENDPOINT}?per_page=${perPage}&page=${page}&status=publish&_embed`;
+      const url = `${endpoint}?per_page=${perPage}&page=${page}&status=publish&_embed`;
       const res = await fetch(url, {
         headers: { Accept: 'application/json', 'User-Agent': 'AtlasGlobalTours-JournalSync/1.0' },
         signal: AbortSignal.timeout(15000),
@@ -504,7 +532,11 @@ async function getPopulatedJournalStore(): Promise<JournalStoreData> {
     }
   }
 
-  // First-run automatic import of existing published articles from atlasglobaltours.com
+  if (!isWordPressSyncEnabled()) {
+    return ensureCuratedEditorialPosts({ lastSyncedAt: null, posts: [], seededCuratedIds: [] });
+  }
+
+  // First-run automatic import of existing published articles from WordPress
   try {
     await syncWordPressJournalPosts();
     return ensureCuratedEditorialPosts(readJournalStore());
@@ -552,7 +584,7 @@ async function runScheduledJournalSync(): Promise<void> {
 }
 
 function maybeTriggerStaleBackgroundSync(lastSyncedAt: string | null): void {
-  if (inFlightSync) return;
+  if (inFlightSync || !isWordPressSyncEnabled()) return;
   const now = Date.now();
   if (now - lastAutoSyncAttemptMs < STALE_RETRY_COOLDOWN_MS) return;
 
@@ -566,6 +598,10 @@ function maybeTriggerStaleBackgroundSync(lastSyncedAt: string | null): void {
 function startJournalAutoSyncScheduler(): void {
   if (autoSyncSchedulerStarted) return;
   autoSyncSchedulerStarted = true;
+  if (!isWordPressSyncEnabled()) {
+    console.log('[Journal] WordPress sync is off (JOURNAL_WORDPRESS_URL not set); serving bundled and admin articles.');
+    return;
+  }
 
   const startupTimer = setTimeout(() => {
     void (async () => {
@@ -868,8 +904,10 @@ export function registerJournalAndSoroRoutes(
     const soroCount = store.posts.filter((p) => p.source === 'soro').length;
     const wpCount = store.posts.filter((p) => p.source === 'wordpress').length;
     const draftCount = store.posts.filter((p) => p.status !== 'published' && p.status !== 'publish').length;
-    const computedNextSyncAt =
-      nextScheduledSyncAt ||
+    const syncEnabled = isWordPressSyncEnabled();
+    const computedNextSyncAt = !syncEnabled
+      ? null
+      : nextScheduledSyncAt ||
       (store.lastSyncedAt && !Number.isNaN(Date.parse(store.lastSyncedAt))
         ? new Date(Date.parse(store.lastSyncedAt) + JOURNAL_AUTO_SYNC_INTERVAL_MS).toISOString()
         : new Date(Date.now() + JOURNAL_AUTO_SYNC_INTERVAL_MS).toISOString());
@@ -887,10 +925,11 @@ export function registerJournalAndSoroRoutes(
       wordpressCount: wpCount,
       draftCount,
       lastSyncedAt: store.lastSyncedAt,
-      autoSyncEnabled: true,
+      autoSyncEnabled: syncEnabled,
       autoSyncIntervalHours: 24,
       nextSyncAt: computedNextSyncAt,
-      lastAutoSyncError,
+      lastAutoSyncError: syncEnabled ? lastAutoSyncError : null,
+      syncDisabledReason: syncEnabled ? null : WORDPRESS_SYNC_DISABLED_MESSAGE,
       posts: store.posts.map(toJournalSummary),
     });
   });
@@ -1266,6 +1305,10 @@ export function registerJournalAndSoroRoutes(
   });
 
   app.post('/api/admin/journal/sync', requireAdminAuth, async (_req: Request, res: Response) => {
+    if (!isWordPressSyncEnabled()) {
+      res.status(409).json({ ok: false, disabled: true, error: WORDPRESS_SYNC_DISABLED_MESSAGE });
+      return;
+    }
     try {
       const result = await syncWordPressJournalPosts();
       lastAutoSyncError = null;

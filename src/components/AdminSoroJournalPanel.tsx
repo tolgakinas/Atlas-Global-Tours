@@ -48,6 +48,7 @@ interface JournalAdminStatus {
   autoSyncIntervalHours?: number;
   nextSyncAt?: string | null;
   lastAutoSyncError?: string | null;
+  syncDisabledReason?: string | null;
   posts: JournalPostSummary[];
 }
 
@@ -464,20 +465,28 @@ export const AdminSoroJournalPanel: React.FC<AdminSoroJournalPanelProps> = ({
             <button
               type="button"
               onClick={handleSyncNow}
-              disabled={syncing}
+              disabled={syncing || status?.autoSyncEnabled === false}
+              title={status?.syncDisabledReason || undefined}
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-xs font-bold text-primary-foreground hover:bg-primary/90 disabled:opacity-50 transition-colors cursor-pointer shadow-xs shrink-0"
             >
               <RefreshCw className={`size-3.5 ${syncing ? 'animate-spin' : ''}`} />
               <span>{syncing ? 'Syncing Posts...' : 'Sync Published Posts Now'}</span>
             </button>
           </div>
-          <span className="inline-flex items-center gap-1.5 text-[0.68rem] font-medium text-emerald-700 dark:text-emerald-400">
-            <Clock className="size-3 shrink-0" />
-            <span>
-              Auto-sync active every {status?.autoSyncIntervalHours ?? 24}h
-              {status?.nextSyncAt ? ` · Next: ${new Date(status.nextSyncAt).toLocaleString()}` : ''}
+          {status?.autoSyncEnabled === false ? (
+            <span className="inline-flex items-center gap-1.5 text-[0.68rem] font-medium text-muted-foreground">
+              <Clock className="size-3 shrink-0" />
+              <span>WordPress sync off: the old WordPress site is offline</span>
             </span>
-          </span>
+          ) : (
+            <span className="inline-flex items-center gap-1.5 text-[0.68rem] font-medium text-emerald-700 dark:text-emerald-400">
+              <Clock className="size-3 shrink-0" />
+              <span>
+                Auto-sync active every {status?.autoSyncIntervalHours ?? 24}h
+                {status?.nextSyncAt ? ` · Next: ${new Date(status.nextSyncAt).toLocaleString()}` : ''}
+              </span>
+            </span>
+          )}
         </div>
       </div>
 
