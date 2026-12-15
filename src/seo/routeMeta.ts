@@ -625,7 +625,8 @@ export function buildBlogPostMeta(
 ): RouteMeta {
   const url = absoluteUrl(`/blog/${post.slug}`);
   const description = truncateDescription(post.metaDescription || post.excerpt || post.body || post.title);
-  const image = post.cover_image || DEFAULT_OG_IMAGE;
+  // Full web address: schema.org and social cards need absolute image URLs.
+  const image = post.cover_image ? absoluteUrl(post.cover_image) : DEFAULT_OG_IMAGE;
   return {
     status: 200,
     title: `${cleanText(post.title)} | ${SITE_NAME}`,
@@ -944,6 +945,7 @@ export function resolveRouteMeta(pathname: string, ctx: ResolveContext): RouteMe
           '@type': 'BlogPosting',
           headline: cleanText(post.title).slice(0, 110),
           url: absoluteUrl(`/blog/${post.slug}`),
+          image: post.cover_image ? absoluteUrl(post.cover_image) : undefined,
           datePublished: post.published_at || post.created_at || undefined,
         })),
       },
