@@ -2,26 +2,6 @@
   "updatedAt": "2026-12-15T08:28:53Z",
   "items": [
     {
-      "id": "6ccb65927b52d5bf",
-      "sourceId": "google-news-turkiye",
-      "title": "Israel warns against travel to Turkey",
-      "url": "https://www.botasot.info/en/evrope-bota/1819064/izraeli-paralajmeron-kunder-udhetimeve-drejt-turqise/",
-      "summary": "",
-      "publisher": "Bota Sot",
-      "publisherUrl": "https://www.botasot.info",
-      "via": "CBMiowFBVV95cUxNdl8yRTRocVEzeTBPQUs1YjUybk54S0dfLTk4NHJHbVZTc0FBVklxdFdDakVtRlBhNk0zSlZjZzR1SWpMX0x4UkYwMHp5ZDZjbTZSc3QwV2tWakFnaUNRaVE4ckctdEg2Q1BoVmRNY1F1M0JwVTlxRUFOMXZYSUIyRmdFZHZDUGRSa2JTczdzTWVHeGoyZEJRaEw4Q2I1cDFDZXpB",
-      "publishedAt": "2026-12-13T09:15:55.000Z",
-      "loadedAt": "2026-12-15T08:28:53Z",
-      "keywords": [
-        "Israel",
-        "Türkiye"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": []
-    },
-    {
       "id": "2ec79e859dcd3f49",
       "sourceId": "afar",
       "title": "Inside the New Guggenheim Abu Dhabi: What to See at Frank Gehry’s Final Museum",
@@ -187,31 +167,6 @@
       ],
       "destinations": [
         "japan"
-      ],
-      "places": []
-    },
-    {
-      "id": "dbee3b423b8b948a",
-      "sourceId": "google-news-turkiye",
-      "title": "There will be train travel from Turkey to Damascus! Minister Uraloğlu gave a date.",
-      "url": "https://en.haberler.com/there-will-be-train-travel-from-turkey-to-damascus-2352659/",
-      "summary": "Minister of Transport and Infrastructure Abdulkadir Uraloğlu announced that important decisions were taken to revive the historic Hejaz Railway at the Second Turkey-Syria-Jordan Transport Ministers Meeting held in Syria's capital, Damascus. Providing information about the railway corridor that will…",
-      "publisher": "Haberler.com",
-      "publisherUrl": "https://en.haberler.com",
-      "via": "CBMiiwFBVV95cUxOckdXQnNNcGY4R2tJRGlmRXNaRF9KcTlsZTVGUngzQi1FYlpWc0JFbmdoc2FENFd3UUJrZ0ZyN2h1Rkoxbl8tNEZZRldZakxuR0VYLXlIRnliSDBFaWxhcUs0elN4VVpfWVlsTXNDbFF3Nkxybnc2b2JZbmZnNlVXUEpWVzc5NmJ1SGNV",
-      "publishedAt": "2026-12-09T02:34:41.000Z",
-      "image": "https://foto.haberler.com/haber/2026/12/02/uraloglu-sam-da-hicaz-demiryolu-modernizasyonu-20484693_9543_k.jpg",
-      "loadedAt": "2026-12-15T08:28:53Z",
-      "keywords": [
-        "Jordan",
-        "Syria",
-        "Türkiye",
-        "History",
-        "Train Travel"
-      ],
-      "destinations": [
-        "turkiye",
-        "jordan"
       ],
       "places": []
     },
