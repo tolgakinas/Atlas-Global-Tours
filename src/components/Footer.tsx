@@ -1229,6 +1229,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             >
               Sitemap
             </a>
+            <span className="text-sidebar-foreground/30">•</span>
+            {/* A plain link: the XML sitemap is a static file, not an app page. */}
+            <a
+              href="/sitemap.xml"
+              className="hover:text-sidebar-primary transition-colors cursor-pointer text-left"
+              title="XML sitemap of every indexable page"
+            >
+              Sitemap (XML)
+            </a>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-[0.6875rem] text-sidebar-foreground/50">
