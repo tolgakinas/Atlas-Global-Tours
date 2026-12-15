@@ -70,6 +70,7 @@ India's heritage is not waiting behind museum glass. It is in the morning chant 
 
 ## Keep planning
 
+- [Indian Heritage Sites Worth Seeing in Depth](/blog/indian-heritage-sites-worth-seeing-in-depth)
 - [7 Best Egypt Nile Experiences Worth Planning For](/blog/best-egypt-nile-experiences)
 - [8 Best Jordan Archaeological Experiences](/blog/best-jordan-archaeological-experiences)
 - [Cultural Immersion Travel Experiences That Matter](/blog/cultural-immersion-travel-experiences-that-matter)
