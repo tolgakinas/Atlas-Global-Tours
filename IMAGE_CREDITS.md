@@ -28,6 +28,12 @@ Photos added from free stock libraries. Neither license requires attribution; th
 | `public/journal/india-festival-travel-guide-2.webp` | ha11ok | https://pixabay.com/photos/light-ghi-lamp-dark-bokeh-night-1097599/ |
 | `public/journal/india-food-and-history-tours-2.webp` | 1222komalkumari1222 | https://pixabay.com/photos/food-indian-cuisine-spicy-tasty-6056720/ |
 | `public/journal/india-local-guide-experience-2.webp` | dedishari | https://pixabay.com/photos/hawa-mahal-palace-architecture-6156123/ |
+| `public/journal/how-to-read-local-guide-reviews.webp` | guruwalk | https://pixabay.com/photos/free-tour-tour-travel-guide-6134526/ |
+| `public/journal/how-to-read-local-guide-reviews-petra.webp` | stocksnap | https://pixabay.com/photos/petra-jordan-treasury-ancient-4763602/ |
+| `public/journal/how-to-read-local-guide-reviews-marrakech.webp` | a_different_perspective | https://pixabay.com/photos/marrakech-souk-morocco-2421230/ |
+| `public/journal/indian-heritage-sites-worth-seeing-in-depth.webp` | mailanmaik | https://pixabay.com/photos/agra-in-the-morning-india-unesco-4117670/ |
+| `public/journal/indian-heritage-sites-worth-seeing-in-depth-amber-fort.webp` | susanfleming | https://pixabay.com/photos/amber-fort-jaipur-architecture-5227035/ |
+| `public/journal/indian-heritage-sites-worth-seeing-in-depth-ellora-kailasa.webp` | ahmetyuksek | https://pixabay.com/photos/temple-kailas-temple-kailasatemple-3711082/ |
 | `public/journal/indias-most-meaningful-heritage-experiences-2.webp` | nonmisvegliate | https://pixabay.com/photos/taj-mahal-architecture-tourism-trip-3654227/ |
 | `public/journal/why-small-group-india-tours-work-better-2.webp` | TonW | https://pixabay.com/photos/india-varinasia-ganges-boats-1309206/ |
 | `public/journal/nepal-guided-tours-solo-travelers-2.webp` | nepalidevu | https://pixabay.com/photos/mount-everest-mountains-trekking-6395759/ |

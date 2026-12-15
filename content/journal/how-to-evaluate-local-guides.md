@@ -66,6 +66,7 @@ A great local guide will help you see more than the destination's highlights. Th
 
 ## Keep planning
 
+- [How to Read Local Guide Reviews Before You Book](/blog/how-to-read-local-guide-reviews)
 - [What Do Tour Guides Handle on a Trip?](/blog/what-do-tour-guides-handle)
 - [How to Travel With Local Guides Well](/blog/how-to-travel-with-local-guides-well)
 - [A Guide to Moroccan Riads for Thoughtful Travelers](/blog/guide-to-moroccan-riads)

@@ -72,6 +72,7 @@ If India is calling, it is worth choosing the kind of travel experience that let
 
 ## Keep planning
 
+- [Indian Heritage Sites Worth Seeing in Depth](/blog/indian-heritage-sites-worth-seeing-in-depth)
 - [Why Small Group Armenia Tours Work Better](/blog/why-small-group-armenia-tours-work-better)
 - [Why Small Group Egypt Tours Work Better](/blog/why-small-group-egypt-tours-work-better)
 - [Why Small Group Jordan Tours Work Better](/blog/why-small-group-jordan-tours-work-better)

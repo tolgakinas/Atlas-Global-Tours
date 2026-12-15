@@ -78,6 +78,7 @@ As you compare tours, look for reviews that reflect the memories you hope to bri
 
 ## Keep planning
 
+- [How to Read Local Guide Reviews Before You Book](/blog/how-to-read-local-guide-reviews)
 - [How to Read Guided Cultural Trip Reviews](/blog/how-to-read-guided-cultural-trip-reviews)
 - [How to Evaluate Local Guides Before You Travel](/blog/how-to-evaluate-local-guides)
 - [What Morocco Tour Reviews Should Tell You](/blog/morocco-tour-reviews)
