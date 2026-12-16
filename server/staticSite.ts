@@ -32,6 +32,7 @@ import {
   resolveRouteMeta,
   type RouteMeta,
 } from '../src/seo/routeMeta.ts';
+import { policyBodyHtml } from './policyPages.tsx';
 import { CONTACT_EMAIL, CONTACT_PHONE, POSTAL_ADDRESS, SITE_NAME, SOCIAL_PROFILES } from '../src/seo/siteConfig.ts';
 import {
   ABOUT_CULTURE,
@@ -731,6 +732,8 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
     const landing = findLandingPage(segments[0]);
     if (landing) return { heading: landing.heading, content: landingBody(landing, tours) };
   }
+  const policy = policyBodyHtml(path);
+  if (policy) return { heading: titleHeading, content: policy };
   return { heading: titleHeading, content: intro };
 }
 

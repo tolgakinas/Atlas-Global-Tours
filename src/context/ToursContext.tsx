@@ -992,6 +992,9 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 };
 
+/** Like useTours, but returns undefined outside a ToursProvider (used when pages are prerendered at build time). */
+export const useOptionalTours = () => useContext(ToursContext);
+
 export const useTours = () => {
   const context = useContext(ToursContext);
   if (!context) {

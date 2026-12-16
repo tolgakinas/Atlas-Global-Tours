@@ -22,7 +22,7 @@ import {
   AlertCircle,
   HelpCircle,
 } from 'lucide-react';
-import { useTours } from '../context/ToursContext';
+import { useOptionalTours } from '../context/ToursContext';
 
 export type PolicyTab =
   | 'terms'
@@ -43,7 +43,8 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<PolicyTab>(initialTab);
   const [copiedLink, setCopiedLink] = useState(false);
-  const { siteContent } = useTours();
+  // Optional so the page can also be prerendered at build time, outside the providers.
+  const siteContent: { astaLogoUrl?: string; irsLogoUrl?: string } = useOptionalTours()?.siteContent ?? {};
 
   useEffect(() => {
     if (initialTab) {
