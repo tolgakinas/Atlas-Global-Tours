@@ -1,0 +1,316 @@
+{
+  "istanbul-small-group-city-and-secret-streets-tour-with-guide": {
+    "hero": "/images/envato/basilica-cistern-teal.webp",
+    "gallery": [
+      "/images/envato/basilica-cistern-columns.webp",
+      "/images/envato/hagia-sophia-sunset.webp",
+      "/images/envato/hagia-sophia-interior.webp",
+      "/images/envato/blue-mosque-palms.webp",
+      "/images/envato/obelisk-blue-mosque.webp",
+      "/images/envato/topkapi-gate.webp",
+      "/images/envato/grand-bazaar-lamps.webp",
+      "/images/envato/spice-market.webp",
+      "/images/envato/hagia-sophia-aerial.webp"
+    ]
+  },
+  "istanbul-topkapi-palace-and-harem-guided-tour": {
+    "hero": "/images/envato/topkapi-gate.webp",
+    "gallery": [
+      "/images/envato/hagia-sophia-aerial.webp"
+    ]
+  },
+  "istanbul-kick-start-tour-first-time-visitor-essentials": {
+    "hero": "/images/envato/hagia-sophia-sunset.webp",
+    "gallery": [
+      "/images/envato/blue-mosque-sunset.webp",
+      "/images/envato/basilica-cistern-columns.webp",
+      "/images/envato/topkapi-gate.webp",
+      "/images/envato/grand-bazaar-lamps.webp",
+      "/images/envato/spice-market.webp",
+      "/images/envato/galata-bridge-dusk.webp"
+    ]
+  },
+  "topkapi-palace-with-harem-blue-mosque-guided-tour": {
+    "hero": "/images/envato/blue-mosque-sunset.webp",
+    "gallery": [
+      "/images/envato/topkapi-gate.webp",
+      "/images/envato/blue-mosque-palms.webp"
+    ]
+  },
+  "multi-cultural-istanbul-galata-tower-fener-and-balat-golden-horn-by-ferry": {
+    "hero": "/images/envato/balat-houses.webp",
+    "gallery": [
+      "/images/envato/galata-tower-street.webp",
+      "/images/envato/galata-bridge-dusk.webp"
+    ]
+  },
+  "best-of-istanbul-basilica-cistern-blue-mosque-grand-bazaar": {
+    "hero": "/images/envato/basilica-cistern-columns.webp",
+    "gallery": [
+      "/images/envato/blue-mosque-palms.webp",
+      "/images/envato/grand-bazaar-lamps.webp",
+      "/images/envato/basilica-cistern-teal.webp",
+      "/images/envato/hagia-sophia-sunset.webp"
+    ]
+  },
+  "istanbul-modern-city-walking-taksim-to-galata-with-secret-passages": {
+    "hero": "/images/envato/istiklal-tram.webp",
+    "gallery": [
+      "/images/envato/galata-tower-street.webp"
+    ]
+  },
+  "byzantium-hagia-sophia-and-basilica-cistern-shared-tour": {
+    "hero": "/images/envato/hagia-sophia-interior.webp",
+    "gallery": [
+      "/images/envato/hagia-sophia-sunset.webp",
+      "/images/envato/basilica-cistern-teal.webp",
+      "/images/envato/basilica-cistern-columns.webp",
+      "/images/envato/hagia-sophia-aerial.webp"
+    ]
+  },
+  "immersive-eastern-turkiye": {
+    "hero": "/images/envato/nemrut-heads.webp",
+    "gallery": [
+      "/images/envato/gobeklitepe-pillars.webp",
+      "/images/envato/balikligol-sanliurfa.webp",
+      "/images/envato/mardin-old-town.webp",
+      "/images/envato/akdamar-lake-van.webp",
+      "/images/envato/ani-church.webp"
+    ]
+  },
+  "hike-bike-kayak-in-kas-turkey": {
+    "hero": "/images/envato/kekova-gulet.webp",
+    "gallery": [
+      "/images/envato/simena-castle.webp",
+      "/images/envato/lycian-coast.webp",
+      "/images/envato/antalya-harbour.webp"
+    ]
+  },
+  "immersive-aegean-turkiye-culinary-cultural-tour": {
+    "hero": "/images/envato/ephesus-celsus.webp",
+    "gallery": [
+      "/images/envato/pamukkale-aerial.webp"
+    ]
+  },
+  "seven-churches-turkey": {
+    "hero": "/images/envato/ephesus-celsus.webp",
+    "gallery": [
+      "/images/envato/pamukkale-terraces.webp"
+    ]
+  },
+  "shortbreak-eastern-turkiye": {
+    "hero": "/images/envato/gobeklitepe-pillars.webp",
+    "gallery": [
+      "/images/envato/nemrut-heads.webp",
+      "/images/envato/balikligol-sanliurfa.webp",
+      "/images/envato/mardin-old-town.webp"
+    ]
+  },
+  "immersive-western-turkiye": {
+    "hero": "/images/envato/bodrum-castle-dusk.webp",
+    "gallery": [
+      "/images/envato/ephesus-celsus.webp",
+      "/images/envato/pamukkale-aerial.webp",
+      "/images/envato/cappadocia-balloons-sunrise.webp",
+      "/images/envato/goreme-love-valley.webp"
+    ]
+  },
+  "immersive-eastern-western-turkey": {
+    "hero": "/images/envato/cappadocia-balloons-sunrise.webp",
+    "gallery": [
+      "/images/envato/nemrut-heads.webp",
+      "/images/envato/gobeklitepe-pillars.webp",
+      "/images/envato/hagia-sophia-aerial.webp",
+      "/images/envato/ephesus-celsus.webp",
+      "/images/envato/pamukkale-aerial.webp"
+    ]
+  },
+  "istanbul-short-break-tour": {
+    "hero": "/images/envato/ortakoy-dawn.webp",
+    "gallery": [
+      "/images/envato/hagia-sophia-sunset.webp",
+      "/images/envato/blue-mosque-sunset.webp",
+      "/images/envato/basilica-cistern-teal.webp",
+      "/images/envato/grand-bazaar-lamps.webp",
+      "/images/envato/dolmabahce-palace.webp"
+    ]
+  },
+  "cappadocia-hiking-adventure": {
+    "hero": "/images/envato/goreme-love-valley.webp",
+    "gallery": [
+      "/images/envato/cappadocia-balloons-sunrise.webp"
+    ]
+  },
+  "lycian-way-hike-in-turkey": {
+    "hero": "/images/envato/oludeniz-lagoon.webp",
+    "gallery": [
+      "/images/envato/lycian-coast.webp",
+      "/images/envato/simena-castle.webp",
+      "/images/envato/kekova-gulet.webp"
+    ]
+  },
+  "6-day-istanbul-adventure-culture-nature-sea": {
+    "hero": "/images/envato/princes-islands.webp",
+    "gallery": [
+      "/images/envato/suleymaniye.webp",
+      "/images/envato/galata-bridge-dusk.webp",
+      "/images/envato/ortakoy-dawn.webp"
+    ],
+    "exclude": [
+      "aerial-view-of-a-hillside-seaside-town-with-a-stone-aqueduct"
+    ]
+  },
+  "immersive-all-turkiye-culinary-cultural-tour": {
+    "hero": "/images/envato/hagia-sophia-aerial.webp",
+    "gallery": [
+      "/images/envato/cappadocia-balloons-sunrise.webp",
+      "/images/envato/ephesus-celsus.webp",
+      "/images/envato/pamukkale-aerial.webp",
+      "/images/envato/gobeklitepe-pillars.webp",
+      "/images/envato/mardin-old-town.webp",
+      "/images/envato/spice-market.webp"
+    ]
+  },
+  "immersive-western-turkiye-tour-gallipoli-dalyan-aphrodisias": {
+    "hero": "/images/envato/gallipoli-memorial.webp",
+    "gallery": [
+      "/images/envato/ephesus-celsus.webp",
+      "/images/envato/pamukkale-terraces.webp"
+    ]
+  },
+  "turkiye-by-rail": {
+    "hero": null,
+    "gallery": [
+      "/images/envato/sumela-monastery.webp",
+      "/images/envato/ani-church.webp"
+    ]
+  },
+  "western-turkiye-by-rail": {
+    "hero": null,
+    "gallery": [
+      "/images/envato/cappadocia-balloons-sunrise.webp",
+      "/images/envato/mevlana-konya.webp",
+      "/images/envato/ephesus-celsus.webp",
+      "/images/envato/pamukkale-terraces.webp",
+      "/images/envato/gallipoli-memorial.webp"
+    ]
+  },
+  "sunrise-walking-tour-of-istanbul-with-traditional-breakfast": {
+    "hero": "/images/envato/blue-mosque-palms.webp",
+    "gallery": [
+      "/images/envato/hagia-sophia-sunset.webp",
+      "/images/envato/obelisk-blue-mosque.webp",
+      "/images/envato/galata-bridge-dusk.webp",
+      "/images/envato/spice-market.webp"
+    ]
+  },
+  "immersive-classic-vietnam": {
+    "hero": null,
+    "gallery": [
+      "/images/envato/ha-long-bay.webp",
+      "/images/envato/hoi-an-lanterns.webp"
+    ],
+    "exclude": [
+      "huge-rock-outcrop-rising-above-green-parkland-and-trees"
+    ]
+  },
+  "immersive-kenya-safari": {
+    "hero": "/images/envato/amboseli-kilimanjaro.webp",
+    "gallery": [
+      "/images/envato/masai-mara-elephants.webp"
+    ],
+    "exclude": [
+      "herd-of-elephants-bathing-in-a-wide-river",
+      "herd-of-elephants-crossing-a-shallow-tropical-river",
+      "elephants-and-riders-silhouetted-under-an-acacia-tree"
+    ]
+  },
+  "immersive-sri-lanka-tour": {
+    "hero": "/images/envato/nine-arch-bridge.webp",
+    "gallery": [
+      "/images/envato/sigiriya-rock.webp"
+    ]
+  },
+  "immersive-jordan": {
+    "hero": "/images/envato/petra-treasury.webp",
+    "gallery": [
+      "/images/envato/wadi-rum.webp"
+    ]
+  },
+  "immersive-egypt-jordan": {
+    "hero": "/images/envato/giza-pyramids-sunset.webp",
+    "gallery": [
+      "/images/envato/petra-treasury.webp",
+      "/images/envato/wadi-rum.webp",
+      "/images/envato/abu-simbel.webp",
+      "/images/envato/karnak-hypostyle.webp"
+    ]
+  },
+  "immersive-transylvania": {
+    "hero": "/images/envato/bran-castle.webp",
+    "gallery": [
+      "/images/envato/sighisoara-rooftops.webp",
+      "/images/envato/budapest-parliament.webp"
+    ]
+  },
+  "immersive-tunisia": {
+    "hero": "/images/envato/sidi-bou-said.webp",
+    "gallery": [
+      "/images/envato/el-jem-amphitheatre.webp"
+    ],
+    "exclude": [
+      "octagonal-historic-watchtower-on-a-riverside-promenade"
+    ]
+  },
+  "immersive-morocco": {
+    "hero": "/images/envato/ait-benhaddou.webp",
+    "gallery": [
+      "/images/envato/chefchaouen-street.webp",
+      "/images/envato/fes-tannery.webp",
+      "/images/envato/sahara-camel-caravan.webp"
+    ]
+  },
+  "immersive-balkans": {
+    "hero": "/images/envato/dubrovnik-walls.webp",
+    "gallery": [
+      "/images/envato/mostar-old-bridge.webp",
+      "/images/envato/kotor-bay.webp",
+      "/images/envato/budapest-parliament.webp"
+    ]
+  },
+  "immersive-georgia-armenia-azarbaijan": {
+    "hero": "/images/envato/tbilisi-old-town.webp",
+    "gallery": [
+      "/images/envato/geghard.webp",
+      "/images/envato/baku-flame-towers.webp"
+    ]
+  },
+  "immersive-egypt": {
+    "hero": "/images/envato/abu-simbel.webp",
+    "gallery": [
+      "/images/envato/giza-pyramids-sunset.webp",
+      "/images/envato/karnak-hypostyle.webp",
+      "/images/envato/felucca-aswan.webp"
+    ]
+  },
+  "immersive-oman-emirates": {
+    "hero": "/images/envato/sultan-qaboos-mosque.webp",
+    "gallery": [
+      "/images/envato/wadi-bani-khalid.webp",
+      "/images/envato/sheikh-zayed-mosque.webp"
+    ]
+  },
+  "cairo-old-town-walking-tour-with-local-guide": {
+    "hero": null,
+    "gallery": [
+      "/images/envato/giza-pyramids-sunset.webp"
+    ]
+  },
+  "pure-ephesus-shore-excursion-avoid-the-carpet-leather-factory-stops": {
+    "hero": "/images/envato/ephesus-celsus.webp",
+    "gallery": [],
+    "exclude": [
+      "carved-basket-capital-columns-among-ancient-stone-ruins"
+    ]
+  }
+}
