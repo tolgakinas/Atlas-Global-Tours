@@ -72,20 +72,22 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onSelect }) => {
 
   const maxGuestsLabel = `Max ${tour.max_pax || 10} guests`;
 
-  const handleCardKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
-    if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
-      e.preventDefault();
-      onSelect(tour.slug);
+  const tourHref = `/tours/${tour.slug}`;
+
+  // A real <a href> so search engines can discover every tour page.
+  // Plain left-clicks keep the in-app navigation; Ctrl/Cmd/middle-click
+  // fall through to the browser so "open in new tab" works.
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+      return;
     }
+    e.preventDefault();
+    onSelect(tour.slug);
   };
 
   return (
     <article
-      role="button"
-      tabIndex={0}
-      onClick={() => onSelect(tour.slug)}
-      onKeyDown={handleCardKeyDown}
-      className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-[0_1px_2px_rgba(11,37,69,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_12px_28px_-12px_rgba(11,37,69,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 cursor-pointer"
+      className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-[0_1px_2px_rgba(11,37,69,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_12px_28px_-12px_rgba(11,37,69,0.18)] focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 cursor-pointer"
     >
       {/* 16:10 Editorial Photo with Clean Icon Overlays */}
       <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-muted">
@@ -175,7 +177,15 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onSelect }) => {
 
         {/* Title (Fixed 2-line slot so adjacent cards align across rows) */}
         <h3 className="mt-2.5 min-h-[3.125rem] font-display text-[1.125rem] font-bold leading-[1.35] text-ink transition-colors duration-150 group-hover:text-primary line-clamp-2">
-          {tour.title}
+          {/* Stretched link: its ::after overlay makes the whole card clickable.
+              The Compare button (z-10) stays above it. */}
+          <a
+            href={tourHref}
+            onClick={handleLinkClick}
+            className="focus-visible:outline-none after:absolute after:inset-0 after:content-['']"
+          >
+            {tour.title}
+          </a>
         </h3>
 
         {/* Summary (Fixed 2-line slot so dividers & spec grids align cleanly) */}
