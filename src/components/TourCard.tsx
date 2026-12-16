@@ -17,6 +17,7 @@ import { useCurrency } from '../context/CurrencyContext';
 import { useReviews } from '../context/ReviewsContext';
 import { useComparison } from '../context/ComparisonContext';
 import { getTourFallbackImage } from '../utils/tourImageFallback';
+import { tourHeroAlt } from '../utils/imageAlt';
 import { getTourPriceRange } from '../utils/departurePricing';
 import { getTourDeal } from '../utils/tourDeals';
 
@@ -90,7 +91,7 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onSelect }) => {
       <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-muted">
         <img
           src={tour.hero_image || getTourFallbackImage(tour)}
-          alt={tour.title}
+          alt={tourHeroAlt(tour)}
           loading="lazy"
           referrerPolicy="no-referrer"
           onError={(e) => {

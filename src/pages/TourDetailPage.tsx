@@ -55,7 +55,7 @@ import { calculateDayTourPricing } from '../utils/dayTourPricing';
 import { useTourFaqSchema } from '../utils/tourSeo';
 import { ShareTourModal } from '../components/ShareTourModal';
 import { getTourFallbackImage } from '../utils/tourImageFallback';
-import { tourGalleryAlt } from '../utils/imageAlt';
+import { tourGalleryAlt, tourHeroAlt } from '../utils/imageAlt';
 import {
   calculatePaymentPlan,
   evaluateBookingCutoff,
@@ -430,7 +430,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
         <div className="relative h-[48vh] min-h-[320px] w-full overflow-hidden bg-ink image-fade sm:h-[58vh]">
           <img
             src={tour.hero_image || getTourFallbackImage(tour)}
-            alt={tour.title}
+            alt={tourHeroAlt(tour)}
             fetchPriority="high"
             referrerPolicy="no-referrer"
             onError={(e) => {

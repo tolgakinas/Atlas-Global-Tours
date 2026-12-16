@@ -57,3 +57,10 @@ Photos added from free stock libraries. Neither license requires attribution; th
 | `public/images/japan/mount-fuji.webp` | JiJiky | https://pixabay.com/photos/fujiyama-mtfuji-mount-fuji-mountain-3718208/ |
 | `public/images/japan/miyajima.webp` | JordyMeow | https://pixabay.com/photos/hiroshima-japan-japanese-landmark-725801/ |
 | `public/images/japan/osaka.webp` | nguyendinhson067 | https://pixabay.com/photos/cherry-blossoms-japan-osaka-6329828/ |
+
+## Bókun product photos
+
+`public/images/tours/<tour-slug>/` holds the photos of the matching Bókun product (vendor
+account, 24 products), resized to WebP. They are the same photos the tours already use on
+Bókun. `src/data/bokunTourPhotos.json` maps each tour slug to its Bókun product id, hero and
+gallery; the alt text for each photo is in `src/data/galleryAlts.json`.

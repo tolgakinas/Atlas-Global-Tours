@@ -16,7 +16,7 @@
 import { HERO_POSTER_URL, HERO_SIZES, heroSrcSet } from '../src/data/heroMedia.ts';
 import type { Tour } from '../src/data/toursData.ts';
 import { filterUpcomingDepartures, tourMatchesCountry } from '../src/data/toursData.ts';
-import { tourGalleryAlt } from '../src/utils/imageAlt.ts';
+import { tourGalleryAlt, tourHeroAlt } from '../src/utils/imageAlt.ts';
 import { articleDestinationIds, destinationArticles, destinationFaqs, destinationGuide } from '../src/data/destinationGuides.ts';
 import { LANDING_PAGES, findLandingPage, landingPagesForDestination, landingPagesForTour, landingTours, type LandingPage } from '../src/data/landingPages.ts';
 import { formatDay, pageUpdatedDay, tourUpdatedDay } from '../src/seo/pageDates.ts';
@@ -331,7 +331,7 @@ function departuresSection(tour: Tour): string {
 function heroImage(tour: Tour): string {
   if (!tour.hero_image) return '';
   // A fixed box (16:9, cropped) so the photo arriving does not push the text down (layout shift).
-  return `<img src="${esc(tour.hero_image)}" alt="${esc(tour.title)}" width="1600" height="900" style="${SHELL_IMG_STYLE}" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" />`;
+  return `<img src="${esc(tour.hero_image)}" alt="${esc(tourHeroAlt(tour))}" width="1600" height="900" style="${SHELL_IMG_STYLE}" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" />`;
 }
 
 function gallerySection(tour: Tour): string {
