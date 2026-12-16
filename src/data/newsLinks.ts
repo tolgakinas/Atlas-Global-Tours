@@ -35,7 +35,7 @@ function mentions(haystack: string, place: string): boolean {
   return words.includes(` ${p} `) || (p.length >= 8 && words.replace(/ /g, '').includes(p.replace(/ /g, '')));
 }
 
-export function newsLinks(item: NewsItem, tours: Tour[]): NewsLink[] {
+export function newsLinks(item: Pick<NewsItem, 'destinations' | 'places'>, tours: Tour[]): NewsLink[] {
   const live = tours.filter((t) => t.is_published !== false);
   const countries = destinationCountriesWithTours(live);
   const links: NewsLink[] = [];
