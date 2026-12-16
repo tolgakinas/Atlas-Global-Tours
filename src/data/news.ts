@@ -7,6 +7,7 @@
  */
 import NEWS_JSON from './news.json';
 import SOURCES_JSON from './newsSources.json';
+import BRIEFS_JSON from './newsBriefs.json';
 
 export interface NewsSource {
   id: string;
@@ -56,6 +57,35 @@ export interface NewsItem {
   places?: string[];
 }
 
+/**
+ * A Türkiye travel brief written by our team (src/data/newsBriefs.json): our
+ * own headline and short summary of a news story, crediting and linking the
+ * original. Images are only the site's own or licensed photos, never the
+ * publisher's. The daily fetcher does not touch this file.
+ */
+export interface NewsBrief {
+  id: string;
+  /** Our headline. */
+  title: string;
+  /** Our own summary (about 40-60 words), not the publisher's text. */
+  summary: string;
+  /** The original article's headline. */
+  sourceTitle: string;
+  publisher: string;
+  publisherUrl: string;
+  /** The original article. */
+  url: string;
+  publishedAt: string;
+  /** When the brief was added to the site (ISO). */
+  addedAt: string;
+  /** A site-hosted photo (path under public/). */
+  image: string;
+  imageAlt: string;
+  keywords: string[];
+  destinations: string[];
+  places: string[];
+}
+
 interface NewsData {
   updatedAt: string;
   items: NewsItem[];
@@ -64,7 +94,12 @@ interface NewsData {
 const NEWS = NEWS_JSON as NewsData;
 
 export const NEWS_SOURCES = SOURCES_JSON as NewsSource[];
-export const NEWS_ITEMS: NewsItem[] = NEWS.items;
+export const NEWS_BRIEFS: NewsBrief[] = [...(BRIEFS_JSON as { items: NewsBrief[] }).items].sort((a, b) =>
+  b.publishedAt.localeCompare(a.publishedAt)
+);
+const BRIEF_URLS = new Set(NEWS_BRIEFS.map((b) => b.url));
+/** Feed reads, minus any story we already cover with our own brief. */
+export const NEWS_ITEMS: NewsItem[] = NEWS.items.filter((item) => !BRIEF_URLS.has(item.url));
 /** When the list of reads last changed. */
 export const NEWS_UPDATED_AT: string = NEWS.updatedAt;
 
