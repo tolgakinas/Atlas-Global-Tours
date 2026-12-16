@@ -11,7 +11,7 @@ import type { DestinationCountry, Tour } from '../data/toursData.ts';
 import type { Post } from '../data/postsData.ts';
 import { NEWS_SOURCES } from '../data/news.ts';
 import { getTourDeal, saleSummary, toursOnSale } from '../utils/tourDeals.ts';
-import { tourGalleryAlt } from '../utils/imageAlt.ts';
+import { tourGalleryAlt, tourHeroAlt } from '../utils/imageAlt.ts';
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
@@ -534,7 +534,7 @@ export function tourJsonLd(
         '@type': 'ImageObject',
         url: absoluteUrl(src),
         contentUrl: absoluteUrl(src),
-        caption: i === 0 ? tour.title : tourGalleryAlt(tour, src, (tour.gallery || []).indexOf(src)),
+        caption: i === 0 ? tourHeroAlt(tour) : tourGalleryAlt(tour, src, (tour.gallery || []).indexOf(src)),
       })),
     touristType: tour.tour_type === 'day' ? 'Day Tour' : 'Small Group Travel',
     provider: { '@id': `${SITE_ORIGIN}/#organization`, '@type': 'TravelAgency', name: SITE_NAME, url: `${SITE_ORIGIN}/` },
@@ -605,7 +605,7 @@ export function buildTourMeta(tour: Tour, rating?: { averageRating: number; tota
     description: tourDescription(tour),
     canonical: absoluteUrl(`/tours/${tour.slug}`),
     image: tourImage(tour),
-    imageAlt: tour.title,
+    imageAlt: tourHeroAlt(tour),
     shareImage: pageShareImage(tour.hero_image || tour.gallery?.[0], tour.title),
     ogType: 'website',
     noindex: false,

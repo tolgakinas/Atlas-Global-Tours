@@ -19,6 +19,22 @@ function clip(text: string): string {
   return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,:;–-]\s*$/, '').trim();
 }
 
+/** "<what the photo shows> – <tour>", or the description alone when both don't fit. */
+function withTitle(described: string, title: string): string {
+  const full = `${described} – ${title}`;
+  return full.length <= MAX_ALT ? full : clip(described);
+}
+
+/**
+ * Alt text for a tour's hero photo: what it shows and the tour, when the
+ * photo has a description; otherwise the tour title.
+ */
+export function tourHeroAlt(tour: Pick<Tour, 'title' | 'hero_image'>): string {
+  const described = tour.hero_image ? ALTS[tour.hero_image] : undefined;
+  const title = tour.title.trim();
+  return described ? withTitle(described, title) : title;
+}
+
 /**
  * Descriptive alt text for a tour gallery photo: what the photo shows (from
  * src/data/galleryAlts.json, built by scripts/generate-gallery-alts.mjs)
@@ -32,7 +48,7 @@ export function tourGalleryAlt(
 ): string {
   const described = ALTS[imageUrl];
   const title = tour.title.trim();
-  if (described) return clip(`${described} – ${title}`);
+  if (described) return withTitle(described, title);
   const where = countriesLabel(tour);
   return clip(
     where
