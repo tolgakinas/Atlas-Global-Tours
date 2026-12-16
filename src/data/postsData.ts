@@ -139,7 +139,8 @@ export const POSTS_DATA: Post[] = [
     "slug": "culinary-journey-gaziantep-urfa",
     "seoTitle": "Gaziantep & Urfa Food Guide",
     "title": "The Flavors of Mesopotamia: A Food Guide to Gaziantep and Urfa",
-    "excerpt": "Why southeast Türkiye is UNESCO-designated gastronomy capital.",
+    "excerpt": "Why southeast Türkiye is a UNESCO-designated gastronomy capital.",
+    "metaDescription": "A food guide to Gaziantep and Urfa in southeast Türkiye: pistachio baklava, katmer, beyran soup, Urfa isot pepper and charcoal-grilled kebabs.",
     "body": "From copper workshops ringing through the old bazaar to the rich scent of clarified sheep butter (sade yağ) sizzling in trays of emerald pistachio baklava, Gaziantep is a feast for every sense.\n\nIn Urfa, the spices take on a fiery, smoky warmth. Urfa isot pepper is cured in the sun until dark purple and deeply aromatic, elevating raw çiğ köfte and charcoal-grilled lamb kebabs into world-class art.\n\nMust-try dishes:\n- Beyran çorbası (rich spiced lamb neck soup for breakfast)\n- Katmer (crispy phyllo with clotted cream and pistachios)\n- Haşhaş kebabı with roasted garlic and tomatoes.",
     "cover_image": "/journal/culinary-journey-gaziantep-urfa.webp",
     "tags": [

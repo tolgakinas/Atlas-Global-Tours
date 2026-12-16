@@ -79,7 +79,7 @@ export const STATIC_ROUTES: Record<string, StaticRoute> = {
   '/deals': {
     title: "Tour Deals: Türkiye Small-Group Tours | Atlas Global Tours",
     description:
-      "Save 25% on small-group Türkiye tours: culinary and cultural journeys, Cappadocia and Lycian Way hikes, Kaş adventures and Türkiye by rail, led by licensed local guides.",
+      "Save 25% on small-group Türkiye tours: culinary and cultural journeys, Cappadocia and Lycian Way hikes and Türkiye by rail, led by licensed local guides.",
     sitemap: true,
   },
   '/news': {
@@ -206,6 +206,9 @@ function cleanText(raw: string): string {
     .replace(/\s+/g, ' ')
     .trim();
 }
+
+/** Shorter descriptions are often replaced by Google and waste the snippet. */
+const MIN_DESCRIPTION_LENGTH = 70;
 
 export function truncateDescription(raw: string, max = 158): string {
   const text = cleanText(raw);
@@ -625,7 +628,10 @@ export function buildBlogPostMeta(
   post: Post & { metaDescription?: string; authorName?: string; seoTitle?: string }
 ): RouteMeta {
   const url = absoluteUrl(`/blog/${post.slug}`);
-  const description = truncateDescription(post.metaDescription || post.excerpt || post.body || post.title);
+  // Search results show about 70-160 characters: use the first source long enough
+  // to fill that, so a short excerpt never becomes a one-line snippet.
+  const sources = [post.metaDescription, post.excerpt, post.body, post.title].map((v) => cleanText(v || '')).filter(Boolean);
+  const description = truncateDescription(sources.find((v) => v.length >= MIN_DESCRIPTION_LENGTH) || sources[0] || '');
   // Full web address: schema.org and social cards need absolute image URLs.
   const image = post.cover_image ? absoluteUrl(post.cover_image) : DEFAULT_OG_IMAGE;
   return {
