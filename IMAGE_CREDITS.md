@@ -175,3 +175,7 @@ Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal
 |---|---|---|
 | `public/journal/best-time-to-visit-turkey-2027-istanbul-tulips.webp` | dibrova | https://app.envato.com/photos/998f81a5-7432-4a79-aad7-ae3983b0a8c0 |
 | `public/journal/best-time-to-visit-turkey-2027-cappadocia-balloons.webp` | travnikovstudio | https://app.envato.com/photos/5d01f24c-e450-4af6-9350-5ed6827e40b9 |
+| `public/journal/best-time-to-visit-turkey-2027-ephesus.webp` | fokkebok | https://app.envato.com/photos/3a539906-5299-41bf-8848-f5f2ed5d43b0 |
+| `public/journal/best-time-to-visit-turkey-2027-kaputas-beach.webp` | seleznev_photos | https://app.envato.com/photos/04555781-040e-4433-bf76-0f85a06377e9 |
+| `public/journal/best-time-to-visit-turkey-2027-lycian-coast.webp` | High-Fliers | https://app.envato.com/photos/1248be2b-689f-4519-b6d1-75a610c22a90 |
+| `public/journal/best-time-to-visit-turkey-2027-cappadocia-winter.webp` | irenanna_sowinska | https://app.envato.com/photos/769ed914-6357-4e65-b6aa-b3c59f6b088d |
