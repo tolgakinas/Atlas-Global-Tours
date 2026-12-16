@@ -166,3 +166,12 @@ tours and their alt text is in `src/data/galleryAlts.json`.
 | sheikh-zayed-mosque.webp | [1cb14922-67b8-4617-952b-3e68d8a47ccc](https://app.envato.com/photos/1cb14922-67b8-4617-952b-3e68d8a47ccc) | 9336bb11-0cd7-4e80-a220-5d50e2409683 |
 | baku-flame-towers.webp | [dd78d951-4f9b-4dca-8c45-1ae9a5b60148](https://app.envato.com/photos/dd78d951-4f9b-4dca-8c45-1ae9a5b60148) | 9dc94715-b704-4a62-a5af-20d582f829af |
 | budapest-parliament.webp | [f1f779d9-f1d5-46d6-9a64-9ad214354c60](https://app.envato.com/photos/f1f779d9-f1d5-46d6-9a64-9ad214354c60) | 34aabeba-2cb8-4b3a-82a0-83efad60c3e3 |
+
+## Envato Elements
+
+Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal". License certificates are in the Envato account.
+
+| File | Author | Source |
+|---|---|---|
+| `public/journal/best-time-to-visit-turkey-2027-istanbul-tulips.webp` | dibrova | https://app.envato.com/photos/998f81a5-7432-4a79-aad7-ae3983b0a8c0 |
+| `public/journal/best-time-to-visit-turkey-2027-cappadocia-balloons.webp` | travnikovstudio | https://app.envato.com/photos/5d01f24c-e450-4af6-9350-5ed6827e40b9 |

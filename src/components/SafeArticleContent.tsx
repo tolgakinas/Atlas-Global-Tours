@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { isSafeHttpUrl, isSafeImageUrl, isSafeInternalPath } from '../utils/journalPosts';
+import { Temperature } from './Temperature';
 
 interface SafeArticleContentProps {
   content: string;
@@ -340,8 +341,14 @@ function renderDomNode(
           {children}
         </div>
       ) : null;
-    case 'span':
+    case 'span': {
+      // <span data-temp-c="20-28">20–28°C (68–82°F)</span> shows °F or °C by visitor country.
+      const tempC = el.getAttribute('data-temp-c');
+      if (tempC) {
+        return <Temperature key={key} celsius={tempC} fallback={children} />;
+      }
       return <span key={key}>{children}</span>;
+    }
     case 'dl':
       return (
         <dl key={key} className="my-5 space-y-2">
