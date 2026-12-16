@@ -15,6 +15,7 @@ import {
 import { StarRating } from './StarRating';
 import { useReviews } from '../context/ReviewsContext';
 import { useAuth } from '../context/AuthContext';
+import { recentMonths } from '../utils/travelDates';
 import { TravelerType } from '../data/reviewsData';
 
 interface WriteReviewModalProps {
@@ -56,7 +57,7 @@ export const WriteReviewModal: React.FC<WriteReviewModalProps> = ({
   const [authorName, setAuthorName] = useState('');
   const [authorEmail, setAuthorEmail] = useState('');
   const [authorLocation, setAuthorLocation] = useState('');
-  const [travelMonth, setTravelMonth] = useState('October 2026');
+  const [travelMonth, setTravelMonth] = useState(() => recentMonths()[0]);
   const [travelerType, setTravelerType] = useState<TravelerType>('Couple');
   const [recommended, setRecommended] = useState<boolean>(true);
   const [certified, setCertified] = useState<boolean>(true);
@@ -371,13 +372,11 @@ export const WriteReviewModal: React.FC<WriteReviewModalProps> = ({
                     onChange={(e) => setTravelMonth(e.target.value)}
                     className="w-full rounded-lg border border-input bg-background pl-9 pr-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none cursor-pointer"
                   >
-                    <option value="October 2026">October 2026</option>
-                    <option value="September 2026">September 2026</option>
-                    <option value="August 2026">August 2026</option>
-                    <option value="July 2026">July 2026</option>
-                    <option value="June 2026">June 2026</option>
-                    <option value="May 2026">May 2026</option>
-                    <option value="April 2026">April 2026</option>
+                    {recentMonths().map((month) => (
+                      <option key={month} value={month}>
+                        {month}
+                      </option>
+                    ))}
                     <option value="Earlier Season">Earlier Season</option>
                   </select>
                 </div>

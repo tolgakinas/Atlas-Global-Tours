@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
 import {
   MapPin,
   Calendar,
@@ -19,6 +19,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { sendInquiryNotification } from '../utils/bookingNotifications';
 import { InquiryDeliveryFallback, inquirySummary } from './InquiryDeliveryFallback';
+import { nextSeasonLabel, upcomingSeasons } from '../utils/travelDates';
 
 interface StickyInquiryBarProps {
   onSuccess?: (inquiryId: string) => void;
@@ -52,21 +53,22 @@ const PAX_OPTIONS = [
   '9–12 Travelers (Max Boutique Group)',
 ];
 
-const DATE_OPTIONS = [
-  'Flexible Dates / Next 3–6 Months',
-  'Spring 2026 (Apr – Jun)',
-  'Autumn 2026 (Sep – Nov)',
-  'Summer 2026 (Jul – Aug)',
-  'Winter 2026 / 2027',
-  'Specific Dates (I will specify)',
-];
+/** Seasons are worked out from today's date, so the menu never offers one that has passed. */
+function dateOptions(): string[] {
+  return [
+    'Flexible Dates / Next 3–6 Months',
+    ...upcomingSeasons().map((season) => season.label),
+    'Specific Dates (I will specify)',
+  ];
+}
 
 export const StickyInquiryBar: React.FC<StickyInquiryBarProps> = ({ onSuccess }) => {
   const { user, addMessage } = useAuth();
 
   // Form states
   const [destination, setDestination] = useState<string>('Türkiye (Istanbul, Cappadocia, Aegean)');
-  const [dates, setDates] = useState<string>('Spring 2026 (Apr – Jun)');
+  const DATE_OPTIONS = useMemo(dateOptions, []);
+  const [dates, setDates] = useState<string>(() => nextSeasonLabel());
   const [duration, setDuration] = useState<string>('7–10 Days (Recommended)');
   const [pax, setPax] = useState<string>('2 Travelers (Couple / Friends)');
   const [email, setEmail] = useState<string>(user?.email || '');
