@@ -77,7 +77,7 @@ export const STATIC_ROUTES: Record<string, StaticRoute> = {
     sitemap: true,
   },
   '/deals': {
-    title: "Tour Deals: Türkiye Small-Group Tours on Sale | Atlas Global Tours",
+    title: "Tour Deals: Türkiye Small-Group Tours | Atlas Global Tours",
     description:
       "Save 25% on small-group Türkiye tours: culinary and cultural journeys, Cappadocia and Lycian Way hikes, Kaş adventures and Türkiye by rail, led by licensed local guides.",
     sitemap: true,
@@ -622,7 +622,7 @@ export function buildTourMeta(tour: Tour, rating?: { averageRating: number; tota
 }
 
 export function buildBlogPostMeta(
-  post: Post & { metaDescription?: string; authorName?: string }
+  post: Post & { metaDescription?: string; authorName?: string; seoTitle?: string }
 ): RouteMeta {
   const url = absoluteUrl(`/blog/${post.slug}`);
   const description = truncateDescription(post.metaDescription || post.excerpt || post.body || post.title);
@@ -630,7 +630,7 @@ export function buildBlogPostMeta(
   const image = post.cover_image ? absoluteUrl(post.cover_image) : DEFAULT_OG_IMAGE;
   return {
     status: 200,
-    title: `${cleanText(post.title)} | ${SITE_NAME}`,
+    title: withSiteName(cleanText(post.seoTitle || post.title)),
     description,
     canonical: url,
     image,
@@ -804,7 +804,7 @@ export function resolveRouteMeta(pathname: string, ctx: ResolveContext): RouteMe
     if (segments.length === 3 && segments[2] === 'book') {
       return {
         ...buildTourMeta(tour),
-        title: `Book ${tour.title} | ${SITE_NAME}`,
+        title: withSiteName(`Book ${TOUR_SEO_TITLES[tour.slug] || tour.title}`),
         noindex: true,
         jsonLd: [],
       };
