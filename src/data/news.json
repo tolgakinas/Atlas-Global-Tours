@@ -1,6 +1,27 @@
 {
-  "updatedAt": "2026-12-15T08:28:53Z",
+  "updatedAt": "2026-12-16T01:23:40Z",
   "items": [
+    {
+      "id": "e609ed8c0eb2de7b",
+      "sourceId": "google-news-turkiye",
+      "title": "Türkiye raises travel aid limit for students in 2027",
+      "url": "https://www.dailysabah.com/turkiye/turkiye-raises-travel-aid-limit-for-students-in-2027/news",
+      "summary": "Türkiye has raised the upper limit of intercity travel assistance for students from low-income families to TL 3,000 ($69) per one-way trip in 2027, Family...",
+      "publisher": "Daily Sabah",
+      "publisherUrl": "https://www.dailysabah.com",
+      "via": "CBMilwFBVV95cUxOY3ZTdXF3Y19hWHNIZGpZMGVBMWJheURUZGZjRFdSanNYNTRKSkJyUUpLeVdyUElrZ19sOUFFSHFha05XdnF6RlBna0k1dV9vWUxVcHh4SnE3bUU2cHFIbzczU0Y2TlBnZUoxeTM4ekZJbU50U0xtLXZkMHNyTzFiOHhfcnhMNlNpOG9PSHhGZmN1TUZUVGY4",
+      "publishedAt": "2026-12-15T07:40:00.000Z",
+      "image": "https://idsb.tmgrup.com.tr/ly/uploads/images/2026/12/15/thumbs/1200x675/474905.jpg",
+      "loadedAt": "2026-12-16T01:23:40Z",
+      "keywords": [
+        "Türkiye",
+        "Family Travel"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
     {
       "id": "2ec79e859dcd3f49",
       "sourceId": "afar",
@@ -213,6 +234,25 @@
       "places": []
     },
     {
+      "id": "3aed1d1925897d6e",
+      "sourceId": "google-news-turkiye",
+      "title": "Visa-Free Europe for Turkish Citizens: Six Requirements Still Stand in the Way",
+      "url": "https://ftnnews.com/travel-news/news-from-turkey/visa-free-europe-turkish-citizens-six-remaining-requirements/",
+      "summary": "",
+      "publisher": "FTN news",
+      "publisherUrl": "https://ftnnews.com",
+      "via": "CBMirwFBVV95cUxQdUw1TGlOM0JMb0VVXzhqODJISjVTdHBYLVc2ZUNKQ2NHVFpxRVRsMTI0QXNjOHpOcWhJOWh5SVVXb0QxampUcFlTNkluR3ltRjdvZUcxQUs4NzlQckJWbVNxMDhoODdSZ1IzQzZQMVh3bmtzQmlUNW0weXdaOFZsVnhEaU8xZkhLZmJRZlFVd3MyTUFqbS04STV2QkFEc1VVQTlkbHdFdlpOQ2QzbFFJ",
+      "publishedAt": "2026-12-04T10:09:15.000Z",
+      "loadedAt": "2026-12-16T01:23:40Z",
+      "keywords": [
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
+    {
       "id": "2d4e877fdf0efb03",
       "sourceId": "afar",
       "title": "After an 8-Year Pause, Delta Is Finally Returning to This Buzzing Asia City",
@@ -272,6 +312,27 @@
       "keywords": [
         "Türkiye",
         "History"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
+    {
+      "id": "c08d9e0f88e3f70e",
+      "sourceId": "google-news-turkiye",
+      "title": "Travel Agencies Receive Government Payment For Bringing Tourists To Turkey Via Certain Airports During April And May 2016",
+      "url": "https://www.legal500.com/intelligence/turkey/corporate-commercial-law/travel-agencies-receive-government-payment-for-bringing-tourists-to-turkey-via-certain-airports-during-april-and-may-2016",
+      "summary": "Qualifying travel agencies which bring tourists to Turkey via certain airports during April and May 2016 will receive US $6,000 per flight from the Ministry of…",
+      "publisher": "Legal 500",
+      "publisherUrl": "https://www.legal500.com",
+      "via": "CBMimwJBVV95cUxPc0VVS2JreFgzRXNOd05Rb3RFc01UTnViTUVtaE01Z3JDRzloZms0ZXdYbmh2bjAxQktxOVhMRHd2MzFrMWEwanRlSzEwVkNCLVBvdUFmaDdla2x5TndSSFBWSEswcW5kRWJLU3dQenA1SEkyckJrMDVjMzBmM2F6dDRhOUdMXzRhTzRMTUZvWHhCQ0p2SmVBMHVKTHJ5MmdOWEo0SHhtMFRtRXNrQ2JsMXB6eEQxeFZndE9JUWN3NHNxV21rSDFwVVBFZFlUcDBsRjVJNXdGV0tpUGllSWFuM2RiWWx0RnFjelRZejNzcDA0TGZfYTNsckV2aElaTi1yWXVBa0NfYTdHU0JqQUlFanJvZFRLbzFVQjdv",
+      "publishedAt": "2026-12-02T07:35:59.000Z",
+      "image": "https://www.legal500.com/assets/dynamic/8c50594199d13712de48713a0a4a8f935fd100c6ea37a786061bf20655d09ccd/ma-main-stacked-logo-black-transparent.png",
+      "loadedAt": "2026-12-16T01:23:40Z",
+      "keywords": [
+        "Türkiye",
+        "Air Travel"
       ],
       "destinations": [
         "turkiye"
@@ -396,6 +457,25 @@
       "places": []
     },
     {
+      "id": "2bdf3c3d80ea8c68",
+      "sourceId": "google-news-turkiye",
+      "title": "Turkish Tourism Ends October and First Ten Months of 2026 in Negative Territory | Revenue Target Revised Downward",
+      "url": "https://money-tourism.gr/en/turkish-tourism-ends-october-and-first-ten-months-of-2026-in-negative-territory-revenue-target-revised-downward/",
+      "summary": "",
+      "publisher": "money-tourism.gr",
+      "publisherUrl": "https://money-tourism.gr",
+      "via": "CBMi1wFBVV95cUxOT3pDWXNHc25sUW1YeUdKTDBYVGNnZzh1alV4R0lHT1B0Z0pObnBWWEoyUzFlOUlyNGZFRzM5dVF1MXNaZU9ZS3licFVjUy10azFOWWlZb3hjWGdRaHZMUGxKc05wd3pTWGFlSzJ2MUlYWTFXRFNJMU1aWktsdEhUdEdMTW9zMmt4dlN5bVlnVmlSczZMTnc2X1dwaTNETjl4a1Rjelo3QmVRWDB3N2ZCMFhEdG9kc3J0c2QtSnF2UTFjR0hpRlNSOGpVbkFQTzBnZlc4ME9QTQ",
+      "publishedAt": "2026-11-25T08:00:00.000Z",
+      "loadedAt": "2026-12-16T01:23:40Z",
+      "keywords": [
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
+    {
       "id": "4794ae159f303788",
       "sourceId": "google-news-turkiye",
       "title": "The ancient mysteries of Göbekli Tepe",
@@ -419,6 +499,49 @@
       ]
     },
     {
+      "id": "9dba3de4d726542b",
+      "sourceId": "google-news-turkiye",
+      "title": "Istanbul Pesticide Deaths: Canadian Investigation Links Tourist Fatalities to Illegal Bedbug Fumigation",
+      "url": "https://greekcitytimes.com/2026/11/22/istanbul-pesticide-deaths-tourists-bedbug-fumigation/",
+      "summary": "",
+      "publisher": "Greek City Times",
+      "publisherUrl": "https://greekcitytimes.com",
+      "via": "CBMilgFBVV95cUxNRzluSDh2dWZoTGRoMVJJbkhuTTFjdWFQYk1tbWlJX0RUM29FMVBuRjM5a2xwRTNhQWtpUDFtcVNaejhJMUlOQm5YbVdoS3ZxWl9LTlFWVjItcVNLMk1ScXQwY3Z4UG8tSVhMVGNlY1FuYzNUa0NsSDNxcU51X05rRFp0V2dwZHpKYzFVWC1qZ2V2ZVJndkE",
+      "publishedAt": "2026-11-22T08:00:00.000Z",
+      "loadedAt": "2026-12-16T01:23:40Z",
+      "keywords": [
+        "Türkiye",
+        "Canada"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Istanbul"
+      ]
+    },
+    {
+      "id": "029ba1d8ee3f8736",
+      "sourceId": "google-news-turkiye",
+      "title": "'Just don't do it,' warns mum in plea after gran, 58, dies on Turkey holiday",
+      "url": "https://www.manchestereveningnews.co.uk/news/uk-news/just-dont-it-warns-mum-34932646",
+      "summary": "Amanda was rushed to intensive care after collapsing during her holiday and died after being put on life support",
+      "publisher": "Manchester Evening News",
+      "publisherUrl": "https://www.manchestereveningnews.co.uk",
+      "via": "CBMijAFBVV95cUxPY0tnY1FpalhCajNtMUF4Q0NqSG82ZTlvNTMtV3hTZUc1NGJhQ1NEOW9vUVNfcjktdnFYSVBiX1VDSFVhQzBPdFBVTEhONWQ5Vy14M0NfWkJ6NjRqTFVIVTFucm1MZnNETHBRd2d1ck5NYno1T2ViT3lON3pIWEVLVnhPS2h2blBZbVUtMtIBkgFBVV95cUxOTXJWWFU2ZEtvamNlQ1ZuVF95QW15MDRLQUlCazk0SXY5cWhmQWU3aGloZ1FwZkJiZmhlYkFiY0NYWWk4WHpDVlJqODdwN3NqbmdOQ3k0Y2dUUkw1YVczOTZ0THNLdEdSeUYwMnJicEJPdU1PMkllUjdpcTM1RFAtT3loTVlIUlFvTFgwNXZXTGFBdw",
+      "publishedAt": "2026-11-21T08:00:00.000Z",
+      "image": "https://i2-prod.manchestereveningnews.co.uk/article34932645.ece/ALTERNATES/s1200d/0_SWNS_TURKEY_HEART_004_179885_0000486.jpg",
+      "loadedAt": "2026-12-16T01:23:40Z",
+      "keywords": [
+        "Türkiye",
+        "Culture"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
+    {
       "id": "8608dc39caf8259d",
       "sourceId": "google-news-turkiye",
       "title": "Türkiye asks EU to ease Schengen visa processes at first Ankara talks with Commission",
@@ -440,6 +563,31 @@
       "places": [
         "Ankara"
       ]
+    },
+    {
+      "id": "37339abae8f9fdc4",
+      "sourceId": "google-news-turkiye",
+      "title": "Turkey, Morocco or a Swiss chalet? These are the new holiday-home hotspots for Britons",
+      "url": "https://www.telegraph.co.uk/travel/destinations/turkey-morocco-holiday-homes/",
+      "summary": "Rising costs and restrictive rules means the number of Britons owning properties in Spain has fallen. So where are we going instead?",
+      "publisher": "The Telegraph",
+      "publisherUrl": "https://www.telegraph.co.uk",
+      "via": "CBMigwFBVV95cUxOdE9BMlRPNTVSV2dXcXczYjl0WXhSREVjTUVIVnFVVGZWYkhXbkNueERnd0xTM0pCMThUYmQ5MjQtcFlTWG0yRUJNbHJQbVJ2WmRoM0QzcmxscUZxQzRnUVV1WlQtTm9WYkVDRGpjOTJSV2haeEJjX2VqTzBIZE56akdYQQ",
+      "publishedAt": "2026-11-20T08:00:00.000Z",
+      "image": "https://www.telegraph.co.uk/content/dam/briefs/2026/11/18/TELEMMGLPICT000512098500_17949996990530_trans_NvBQzQNjv4BqCvnljnVop3UHHJ2W1bCD8KK-r2Ah7ESvpwotPkTLueI.jpeg?impolicy=OG-Standard",
+      "loadedAt": "2026-12-16T01:23:40Z",
+      "keywords": [
+        "Spain",
+        "Morocco",
+        "Türkiye",
+        "Switzerland",
+        "Culture"
+      ],
+      "destinations": [
+        "turkiye",
+        "morocco"
+      ],
+      "places": []
     },
     {
       "id": "c8876110ff21e62d",
