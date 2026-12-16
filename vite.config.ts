@@ -92,6 +92,9 @@ function agentFilesPlugin(): Plugin {
       write('.well-known/mcp/server-card.json', `${JSON.stringify(buildMcpServerCard(), null, 2)}\n`);
       write('mcp-data.json', JSON.stringify(buildStaticMcpBundle(TOURS_DATA)));
       fs.copyFileSync(path.resolve(__dirname, 'server/static/mcp.php'), path.join(outDir, 'mcp.php'));
+
+      // Inquiry emails on the static host (no /api there): see server/static/inquiry.php.
+      fs.copyFileSync(path.resolve(__dirname, 'server/static/inquiry.php'), path.join(outDir, 'inquiry.php'));
     },
   };
 }

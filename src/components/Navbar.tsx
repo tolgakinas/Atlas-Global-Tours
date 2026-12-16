@@ -45,6 +45,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
   const navLinks = [
     { label: 'Multi-day Tours', path: '/tours' },
     { label: 'Day Tours', path: '/day-tours' },
+    { label: 'Tailor-Made', path: '/tailor-made' },
     { label: 'Journal', path: '/blog' },
     { label: 'About Us', path: '/about' },
     { label: 'Contact', path: '/contact' },

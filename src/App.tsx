@@ -26,6 +26,7 @@ import { BlogPage } from './pages/BlogPage';
 import { BlogPostPage } from './pages/BlogPostPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
+import { TailorMadePage } from './pages/TailorMadePage';
 import { TravelerLoginPage } from './pages/TravelerLoginPage';
 import { AccountPage } from './pages/AccountPage';
 import { OperationsPage } from './pages/OperationsPage';
@@ -192,10 +193,12 @@ export default function App() {
   }, []);
 
   const navigate = (path: string) => {
-    if (path !== currentPath) {
+    // A query string (e.g. /tailor-made?tour=<slug>) stays in the URL but not in the route key.
+    const pathname = path.split(/[?#]/)[0] || '/';
+    if (path !== window.location.pathname + window.location.search) {
       window.history.pushState({}, '', path);
-      setCurrentPath(path);
     }
+    if (pathname !== currentPath) setCurrentPath(pathname);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -310,6 +313,9 @@ export default function App() {
       case '/contact':
       case '/contact/':
         return <ContactPage />;
+      case '/tailor-made':
+      case '/tailor-made/':
+        return <TailorMadePage onNavigate={navigate} />;
       case '/login':
       case '/login/':
       case '/auth':

@@ -3,6 +3,7 @@ import { X, Send, Check, Clock } from 'lucide-react';
 import { Tour } from '../data/toursData';
 import { useAuth } from '../context/AuthContext';
 import { sendInquiryNotification } from '../utils/bookingNotifications';
+import { InquiryDeliveryFallback, inquirySummary } from './InquiryDeliveryFallback';
 import { MonthYearSelect } from './MonthYearSelect';
 
 interface InquiryModalProps {
@@ -32,9 +33,13 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
   const [guests, setGuests] = useState(initialGuests ? String(Math.min(8, Math.max(1, initialGuests))) : '2');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [deliveryFailed, setDeliveryFailed] = useState(false);
 
   useEffect(() => {
     if (isOpen) {
+      setSubmitted(false);
+      setDeliveryFailed(false);
       if (user?.name && !name) setName(user.name);
       if (user?.email && !email) setEmail(user.email);
       if (initialTravelDate) setTravelDate(initialTravelDate);
@@ -46,8 +51,10 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (sending) return;
+    setSending(true);
     const destinationLabel = tour ? tour.title : 'General Expedition Inquiry';
     const effectiveCutoffLabel =
       cutoffLabel || (tour?.tour_type === 'day' ? '48-Hour Cutoff' : '7-Day Cutoff');
@@ -61,7 +68,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
       guests,
       message: cutoffNotice ? `[Within ${effectiveCutoffLabel} Inquiry]\n${message}` : message,
     });
-    void sendInquiryNotification({
+    const result = await sendInquiryNotification({
       source: cutoffNotice
         ? `Last-Minute Departure Inquiry (${cutoffShort})`
         : tour
@@ -75,7 +82,13 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
       guests,
       message: cutoffNotice ? `[Within ${effectiveCutoffLabel} Inquiry]\n${message}` : message,
     });
+    setSending(false);
     setSubmitted(true);
+    if (!result.ok) {
+      // Keep the modal open so the visitor can send it another way.
+      setDeliveryFailed(true);
+      return;
+    }
     setTimeout(() => {
       setSubmitted(false);
       onClose();
@@ -92,7 +105,22 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
           <X className="size-4" />
         </button>
 
-        {submitted ? (
+        {submitted && deliveryFailed ? (
+          <div className="py-6">
+            <InquiryDeliveryFallback
+              subject={tour ? `Inquiry: ${tour.title}` : 'Trip inquiry'}
+              summary={inquirySummary({
+                Tour: tour ? tour.title : undefined,
+                Name: name,
+                Email: email,
+                Phone: phone,
+                'Travel date': travelDate,
+                Guests: guests ? String(guests) : undefined,
+                Message: message,
+              })}
+            />
+          </div>
+        ) : submitted ? (
           <div className="py-8 text-center">
             <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-success/20 text-success mb-4">
               <Check className="size-6" />
@@ -219,10 +247,11 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-colors shadow-sm cursor-pointer"
+                  disabled={sending}
+                  className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-colors shadow-sm cursor-pointer disabled:opacity-60 disabled:cursor-wait"
                 >
                   <Send className="size-3.5" />
-                  <span>Send Inquiry</span>
+                  <span>{sending ? 'Sending…' : 'Send Inquiry'}</span>
                 </button>
               </div>
             </form>

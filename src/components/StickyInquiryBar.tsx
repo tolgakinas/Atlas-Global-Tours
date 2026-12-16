@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { sendInquiryNotification } from '../utils/bookingNotifications';
+import { InquiryDeliveryFallback, inquirySummary } from './InquiryDeliveryFallback';
 
 interface StickyInquiryBarProps {
   onSuccess?: (inquiryId: string) => void;
@@ -75,6 +76,7 @@ export const StickyInquiryBar: React.FC<StickyInquiryBarProps> = ({ onSuccess })
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [referenceId, setReferenceId] = useState('');
+  const [deliveryFailed, setDeliveryFailed] = useState(false);
   const [emailError, setEmailError] = useState<string | null>(null);
 
   // Visibility / minimize controls
@@ -140,70 +142,72 @@ export const StickyInquiryBar: React.FC<StickyInquiryBarProps> = ({ onSuccess })
     return true;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!validateEmail(email)) {
+    if (!validateEmail(email) || isSubmitting) {
       return;
     }
 
     setIsSubmitting(true);
 
     const ref = `AGT-${Math.floor(100000 + Math.random() * 900000)}`;
+    const inquiryBody = `General Inquiry [${ref}]: Duration: ${duration}. Requested bespoke route & guaranteed departure pricing.`;
+    const senderName = user?.name || email.split('@')[0];
+    let delivered = false;
 
-    setTimeout(() => {
-      // Dispatch to AuthContext messages
-      try {
-        const inquiryBody = `General Inquiry [${ref}]: Duration: ${duration}. Requested bespoke route & guaranteed departure pricing.`;
-        const senderName = user?.name || email.split('@')[0];
-        addMessage({
-          name: senderName,
-          email: email.trim(),
-          destination,
-          travelDate: dates,
-          guests: pax,
-          message: inquiryBody,
-        });
-        void sendInquiryNotification({
-          source: 'Sticky Route Planner Bar',
-          name: senderName,
-          email: email.trim(),
-          destination,
-          travelDate: dates,
-          guests: pax,
-          message: inquiryBody,
-        });
-      } catch (err) {
-        console.error('Failed to dispatch inquiry message', err);
-      }
+    // Dispatch to AuthContext messages
+    try {
+      addMessage({
+        name: senderName,
+        email: email.trim(),
+        destination,
+        travelDate: dates,
+        guests: pax,
+        message: inquiryBody,
+      });
+      const result = await sendInquiryNotification({
+        source: 'Sticky Route Planner Bar',
+        name: senderName,
+        email: email.trim(),
+        destination,
+        travelDate: dates,
+        guests: pax,
+        message: inquiryBody,
+      });
+      delivered = result.ok;
+    } catch (err) {
+      console.error('Failed to dispatch inquiry message', err);
+    }
 
-      // Persist in localStorage backup
-      try {
-        const stored = localStorage.getItem('atlas_general_inquiries');
-        const list = stored ? JSON.parse(stored) : [];
-        list.push({
-          id: ref,
-          email: email.trim(),
-          destination,
-          dates,
-          duration,
-          pax,
-          createdAt: new Date().toISOString(),
-        });
-        localStorage.setItem('atlas_general_inquiries', JSON.stringify(list));
-      } catch (err) {
-        console.error('Failed to store inquiry', err);
-      }
+    // Persist in localStorage backup
+    try {
+      const stored = localStorage.getItem('atlas_general_inquiries');
+      const list = stored ? JSON.parse(stored) : [];
+      list.push({
+        id: ref,
+        email: email.trim(),
+        destination,
+        dates,
+        duration,
+        pax,
+        createdAt: new Date().toISOString(),
+      });
+      localStorage.setItem('atlas_general_inquiries', JSON.stringify(list));
+    } catch (err) {
+      console.error('Failed to store inquiry', err);
+    }
 
-      setReferenceId(ref);
-      setIsSubmitting(false);
-      setIsSuccess(true);
-      if (onSuccess) onSuccess(ref);
-    }, 550);
+    setReferenceId(ref);
+    setIsSubmitting(false);
+    setDeliveryFailed(!delivered);
+    setIsSuccess(true);
+    if (delivered && onSuccess) onSuccess(ref);
   };
 
   const handleReset = () => {
     setIsSuccess(false);
+    setDeliveryFailed(false);
     setReferenceId('');
     setEmailError(null);
   };
@@ -249,7 +253,29 @@ export const StickyInquiryBar: React.FC<StickyInquiryBarProps> = ({ onSuccess })
         /* Full Expanded Sticky Bar */
         <div className="border-b border-border bg-paper/95 backdrop-blur-md transition-colors">
           <div className="container-page py-2">
-            {isSuccess ? (
+            {isSuccess && deliveryFailed ? (
+              <div className="py-1 space-y-2">
+                <InquiryDeliveryFallback
+                  compact
+                  subject={`Route request ${referenceId}`}
+                  summary={inquirySummary({
+                    Reference: referenceId,
+                    Email: email.trim(),
+                    Destination: destination,
+                    Dates: dates,
+                    Duration: duration,
+                    Travellers: pax,
+                  })}
+                />
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  className="text-primary hover:underline font-medium text-xs cursor-pointer"
+                >
+                  Back to the form
+                </button>
+              </div>
+            ) : isSuccess ? (
               /* Success State Banner */
               <div className="flex items-center justify-between gap-3 py-1 text-xs">
                 <div className="flex items-center gap-2 min-w-0">

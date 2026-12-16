@@ -116,7 +116,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         'Design a private route for your family, friends, or travel club with dedicated guides and handpicked stays.',
       image: '/countries/turkiye-europe.webp',
       cta: 'Plan a Custom Trip',
-      onClick: () => onNavigate('/contact'),
+      onClick: () => onNavigate('/tailor-made'),
     },
   ];
 

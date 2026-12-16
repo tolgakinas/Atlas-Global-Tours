@@ -6,6 +6,7 @@
 import { DESTINATION_COUNTRIES, tourMatchesCountry } from '../data/toursData.ts';
 import type { DestinationCountry, Tour } from '../data/toursData.ts';
 import type { Post } from '../data/postsData.ts';
+import { TAILOR_MADE_FAQS, TAILOR_MADE_INTRO } from '../data/tailorMade.ts';
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
@@ -74,6 +75,12 @@ export const STATIC_ROUTES: Record<string, StaticRoute> = {
     title: "Contact & Custom Trip Inquiry | Atlas Global Tours",
     description:
       "Speak directly with our expedition specialists by email, phone, or WhatsApp for tailored itineraries and group departures.",
+    sitemap: true,
+  },
+  '/tailor-made': {
+    title: "Private & Tailor-Made Tours Planned Around You | Atlas Global Tours",
+    description:
+      "Private, tailor-made tours on your dates with your own licensed local guide, private driver and hand-picked hotels. Free, no-obligation proposal; a specialist replies within 12 hours.",
     sitemap: true,
   },
   '/advisor': {
@@ -145,6 +152,12 @@ export const ROUTE_ALIASES: Record<string, string> = {
   '/fair-travels': '/responsible-travel',
   '/cares': '/atlas-cares',
   '/sitemap.html': '/sitemap',
+  '/tailormade': '/tailor-made',
+  '/tailor-made-tours': '/tailor-made',
+  '/private-tours': '/tailor-made',
+  '/private-tour': '/tailor-made',
+  '/custom-tours': '/tailor-made',
+  '/custom-trip': '/tailor-made',
 };
 
 export function normalizePath(pathname: string): string {
@@ -703,6 +716,34 @@ export function resolveRouteMeta(pathname: string, ctx: ResolveContext): RouteMe
       breadcrumbs([
         { name: 'Home', path: '/' },
         { name: 'Contact', path: '/contact' },
+      ]),
+    ];
+  } else if (path === '/tailor-made') {
+    staticJsonLd = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        '@id': `${SITE_ORIGIN}/tailor-made#service`,
+        name: 'Private and tailor-made tours',
+        serviceType: 'Private tour planning',
+        description: TAILOR_MADE_INTRO,
+        url: absoluteUrl('/tailor-made'),
+        provider: { '@id': `${SITE_ORIGIN}/#organization` },
+        areaServed: destinationCountriesWithTours(ctx.tours).map((c) => ({ '@type': 'Country', name: c.name })),
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        '@id': `${SITE_ORIGIN}/tailor-made#faq`,
+        mainEntity: TAILOR_MADE_FAQS.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+        })),
+      },
+      breadcrumbs([
+        { name: 'Home', path: '/' },
+        { name: 'Tailor-Made Tours', path: '/tailor-made' },
       ]),
     ];
   } else if (path === '/tours' || path === '/day-tours') {

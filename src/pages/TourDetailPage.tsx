@@ -1236,6 +1236,18 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                   >
                     Inquire or request custom dates
                   </button>
+                  {tour.tour_type !== 'day' && (
+                    <a
+                      href={`/tailor-made?tour=${encodeURIComponent(tour.slug)}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(`/tailor-made?tour=${encodeURIComponent(tour.slug)}`);
+                      }}
+                      className="block text-center text-xs font-semibold text-primary hover:underline"
+                    >
+                      Make this tour private, on your own dates →
+                    </a>
+                  )}
                 </>
               )}
             </div>

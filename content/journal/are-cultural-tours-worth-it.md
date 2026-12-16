@@ -72,3 +72,4 @@ The best cultural tours do not tell you what to think about a destination. They 
 - [Authentic Cultural Itineraries That Feel Personal](/blog/authentic-cultural-itineraries)
 - [10 Best Cultural Trips in Asia for Meaningful Travel](/blog/best-cultural-trips-in-asia)
 - Browse all [small-group tours](/tours) with licensed local guides
+- Prefer to travel on your own? Plan a [private, tailor-made tour](/tailor-made) on your own dates

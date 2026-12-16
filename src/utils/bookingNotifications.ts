@@ -53,6 +53,8 @@ export interface InquiryEmailNotificationRequest {
   guests?: string;
   bookingReference?: string;
   message: string;
+  /** Hidden honeypot field; real visitors leave it empty. */
+  company_website?: string;
 }
 
 export interface InquiryEmailNotificationResult {
@@ -102,32 +104,42 @@ export async function sendAdminBookingNotification(
 /**
  * Dispatches website contact forms, tour inquiries, and traveller guide messages
  * to the operations inbox via Resend.
+ *
+ * On the Node server this is /api/inquiries/notify. The static Hostinger build
+ * has no /api (it answers with the HTML 404 page), so the request then goes to
+ * /inquiry.php (server/static/inquiry.php), which sends the same emails.
  */
 export async function sendInquiryNotification(
   payload: InquiryEmailNotificationRequest
 ): Promise<InquiryEmailNotificationResult> {
-  try {
-    const response = await fetch('/api/inquiries/notify', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-
-    const data = await response.json().catch(() => ({}));
-    return {
-      ok: Boolean(data.ok),
-      delivered: Boolean(data.delivered),
-      configured: Boolean(data.configured),
-      recipient: typeof data.recipient === 'string' ? data.recipient : 'bookings@atlasglobaltours.com',
-      error: typeof data.error === 'string' ? data.error : undefined,
-    };
-  } catch {
-    return {
-      ok: false,
-      delivered: false,
-      configured: false,
-      recipient: 'bookings@atlasglobaltours.com',
-      error: 'Unable to reach inquiry notification service.',
-    };
+  const failure: InquiryEmailNotificationResult = {
+    ok: false,
+    delivered: false,
+    configured: false,
+    recipient: 'bookings@atlasglobaltours.com',
+    error: 'Unable to reach inquiry notification service.',
+  };
+  const body = JSON.stringify(payload);
+  for (const url of ['/api/inquiries/notify', '/inquiry.php']) {
+    try {
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body,
+      });
+      const isJson = (response.headers.get('content-type') || '').includes('application/json');
+      if (!isJson) continue; // no endpoint here (static host 404 page): try the next one
+      const data = await response.json().catch(() => ({}));
+      return {
+        ok: Boolean(data.ok),
+        delivered: Boolean(data.delivered),
+        configured: Boolean(data.configured),
+        recipient: typeof data.recipient === 'string' ? data.recipient : 'bookings@atlasglobaltours.com',
+        error: typeof data.error === 'string' ? data.error : undefined,
+      };
+    } catch {
+      // network error: try the next endpoint
+    }
   }
+  return failure;
 }

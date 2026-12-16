@@ -26,6 +26,13 @@ import {
   type RouteMeta,
 } from '../src/seo/routeMeta.ts';
 import { CONTACT_EMAIL, CONTACT_PHONE, POSTAL_ADDRESS, SITE_NAME } from '../src/seo/siteConfig.ts';
+import {
+  TAILOR_MADE_FAQS,
+  TAILOR_MADE_HEADLINE,
+  TAILOR_MADE_INCLUDED,
+  TAILOR_MADE_INTRO,
+  TAILOR_MADE_STEPS,
+} from '../src/data/tailorMade.ts';
 import { injectRouteMeta } from './seo.ts';
 import { LEGACY_PATH_REDIRECTS, LEGACY_POST_SLUGS, LEGACY_PREFIX_REDIRECTS } from './legacyUrls.ts';
 
@@ -40,6 +47,7 @@ const HOME_HEADING = 'Small group immersive tours run by locals.';
 const MAIN_NAV: Array<[string, string]> = [
   ['/tours', 'Multi-day tours'],
   ['/day-tours', 'Day tours'],
+  ['/tailor-made', 'Tailor-made'],
   ['/blog', 'Journal'],
   ['/about', 'About us'],
   ['/contact', 'Contact'],
@@ -246,7 +254,63 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
       return { heading: titleHeading, content: intro + tourList(matching) };
     }
   }
+  if (path === '/tailor-made') return { heading: TAILOR_MADE_HEADLINE, content: tailorMadeBody(tours, input.posts) };
   return { heading: titleHeading, content: intro };
+}
+
+/** Journal articles about private and custom travel, linked from /tailor-made. */
+const TAILOR_MADE_ARTICLES = ['private-tours-versus-group-tours', 'custom-travel-versus-packaged-tours'];
+
+function tailorMadeBody(tours: Tour[], posts: Post[]): string {
+  const seen = new Set<string>();
+  const routes = tours
+    .filter((t) => t.tour_type !== 'day')
+    .sort((a, b) => Number(b.is_featured) - Number(a.is_featured))
+    .filter((t) => {
+      const key = t.countries?.[0] || t.title;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .slice(0, 6);
+  const articles = TAILOR_MADE_ARTICLES.map((slug) => posts.find((p) => p.slug === slug)).filter(
+    (p): p is Post => Boolean(p)
+  );
+  return (
+    `<p>${esc(TAILOR_MADE_INTRO)}</p>` +
+    '<p><a href="#plan">Request your free proposal</a> · ' +
+    `<a href="https://wa.me/15055816707">WhatsApp</a> · <a href="tel:${CONTACT_PHONE.replace(/[^+\d]/g, '')}">${esc(CONTACT_PHONE)}</a> · ` +
+    `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></p>` +
+    '<h2>How it works</h2><ol>' +
+    TAILOR_MADE_STEPS.map((step) => `<li><strong>${esc(step.title)}.</strong> ${esc(step.text)}</li>`).join('') +
+    '</ol>' +
+    '<h2>Included in every private trip</h2><ul>' +
+    TAILOR_MADE_INCLUDED.map((item) => `<li>${esc(item)}</li>`).join('') +
+    '</ul>' +
+    (routes.length
+      ? '<h2>Make any tour private</h2><ul>' +
+        routes
+          .map(
+            (t) =>
+              `<li><a href="/tours/${esc(t.slug)}">${esc(t.title)}</a> (${t.days} days) · ` +
+              `<a href="/tailor-made?tour=${esc(t.slug)}">Make it private</a></li>`
+          )
+          .join('') +
+        '</ul><p><a href="/tours">See all multi-day tours</a></p>'
+      : '') +
+    (articles.length
+      ? '<h2>Private or group travel?</h2><ul>' +
+        articles.map((p) => `<li><a href="/blog/${esc(p.slug)}">${esc(p.title)}</a></li>`).join('') +
+        '</ul>'
+      : '') +
+    '<h2 id="plan">Plan your private trip</h2>' +
+    '<p>Tell us where and when you would like to travel, who is coming, your hotel style, pace and budget. ' +
+    `The trip planner on this page needs JavaScript; you can also email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> ` +
+    'or message us on <a href="https://wa.me/15055816707">WhatsApp</a>.</p>' +
+    '<h2>Private and tailor-made tours: your questions</h2><dl>' +
+    TAILOR_MADE_FAQS.map((f) => `<dt><strong>${esc(f.question)}</strong></dt><dd>${esc(f.answer)}</dd>`).join('') +
+    '</dl>'
+  );
 }
 
 function shellBody(heading: string, content: string): string {

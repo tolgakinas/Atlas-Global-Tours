@@ -72,3 +72,4 @@ The right trip is not the one with the most stops or the fullest calendar. It is
 - [Authentic Food Tours Abroad That Feel Local](/blog/authentic-food-tours-abroad)
 - [7 Best UNESCO Sites in Jordan Worth Your Time](/blog/best-unesco-sites-in-jordan)
 - Browse our [small-group tours in Jordan](/destinations/jordan)
+- Prefer to travel on your own? Plan a [private, tailor-made tour](/tailor-made) on your own dates

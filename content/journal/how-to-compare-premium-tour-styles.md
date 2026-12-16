@@ -80,3 +80,4 @@ The best premium journey leaves you feeling cared for without feeling insulated 
 - [Authentic Food Tours Abroad That Feel Local](/blog/authentic-food-tours-abroad)
 - [12 Best Destinations for Solo Travelers Abroad](/blog/best-destinations-for-solo-travelers)
 - Browse all [small-group tours](/tours) with licensed local guides
+- Prefer to travel on your own? Plan a [private, tailor-made tour](/tailor-made) on your own dates

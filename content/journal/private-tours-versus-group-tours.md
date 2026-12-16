@@ -76,3 +76,4 @@ The most rewarding trip is rarely the one with the most stops or the most freedo
 - [Are Small Group Tours Worth It?](/blog/are-small-group-tours-worth-it)
 - [Why Balkans Small Group Journeys Feel Different](/blog/balkans-small-group-journeys)
 - Browse all [small-group tours](/tours) with licensed local guides
+- Prefer to travel on your own? Plan a [private, tailor-made tour](/tailor-made) on your own dates

@@ -552,11 +552,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <a
-                  href="/contact"
-                  onClick={(e) => { e.preventDefault(); onNavigate('/contact'); }}
+                  href="/tailor-made"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/tailor-made'); }}
                   className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
                 >
-                  Custom Trip Inquiry
+                  Tailor-Made &amp; Private Tours
                 </a>
               </li>
             </ul>

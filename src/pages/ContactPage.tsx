@@ -24,6 +24,7 @@ import {
 } from '../components/Footer';
 import { sendInquiryNotification } from '../utils/bookingNotifications';
 import { MonthYearSelect } from '../components/MonthYearSelect';
+import { InquiryDeliveryFallback, inquirySummary } from '../components/InquiryDeliveryFallback';
 
 const OFFICE_ADDRESS = '1209 MOUNTAIN ROAD PL NE STE N., NM 87110, ALBUQUERQUE';
 const OFFICE_MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(OFFICE_ADDRESS)}`;
@@ -42,9 +43,13 @@ export const ContactPage: React.FC = () => {
   const [travelDate, setTravelDate] = useState('');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [deliveryFailed, setDeliveryFailed] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (sending) return;
+    setSending(true);
     addMessage({
       name,
       email,
@@ -53,7 +58,7 @@ export const ContactPage: React.FC = () => {
       travelDate,
       message,
     });
-    void sendInquiryNotification({
+    const result = await sendInquiryNotification({
       source: 'Contact Page',
       name,
       email,
@@ -62,6 +67,8 @@ export const ContactPage: React.FC = () => {
       travelDate,
       message,
     });
+    setDeliveryFailed(!result.ok);
+    setSending(false);
     setSubmitted(true);
   };
 
@@ -181,9 +188,26 @@ export const ContactPage: React.FC = () => {
           <div className="rounded-xl border border-border bg-card p-6 sm:p-8 shadow-xs flex flex-col justify-between">
             {submitted ? (
               <div className="my-auto py-10 text-center space-y-4">
+                {!deliveryFailed && (
                 <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-success/15 text-success">
                   <Check className="size-6" />
                 </div>
+                )}
+                {deliveryFailed ? (
+                  <div className="text-left max-w-md mx-auto">
+                    <InquiryDeliveryFallback
+                      subject={`Inquiry from ${name}`}
+                      summary={inquirySummary({
+                        Name: name,
+                        Email: email,
+                        Phone: phone,
+                        Destination: destination,
+                        'Travel dates': travelDate,
+                        Message: message,
+                      })}
+                    />
+                  </div>
+                ) : (
                 <div className="space-y-2">
                   <h2 className="font-display text-2xl font-bold text-foreground">
                     Message Sent Successfully
@@ -192,11 +216,13 @@ export const ContactPage: React.FC = () => {
                     Thank you for reaching out, {name}. A member of our global travel team will reply personally within 12 hours.
                   </p>
                 </div>
+                )}
                 <div className="pt-2">
                   <button
                     type="button"
                     onClick={() => {
                       setSubmitted(false);
+                      setDeliveryFailed(false);
                       setMessage('');
                     }}
                     className="rounded-md bg-primary px-5 py-2.5 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer"
@@ -310,10 +336,11 @@ export const ContactPage: React.FC = () => {
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-2 border-t border-border">
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-7 py-3 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition-colors shadow-xs cursor-pointer whitespace-nowrap"
+                    disabled={sending}
+                    className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-7 py-3 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition-colors shadow-xs cursor-pointer whitespace-nowrap disabled:opacity-60 disabled:cursor-wait"
                   >
                     <Send className="size-3.5 shrink-0" />
-                    <span>Send Message</span>
+                    <span>{sending ? 'Sending…' : 'Send Message'}</span>
                   </button>
                   <p className="text-xs text-muted-foreground">
                     Direct specialist reply within 12 hours · No obligation
