@@ -1,3 +1,5 @@
+import nodemailer from 'nodemailer';
+
 export interface BookingNotificationPayload {
   reference: string;
   tourCode?: string;
@@ -45,12 +47,26 @@ export interface InquiryNotificationPayload {
   message: string;
 }
 
-export interface EmailConfig {
+export interface SmtpConfig {
   configured: boolean;
+  host: string;
+  port: number;
+  secure: boolean;
+  user: string;
+  pass: string;
+  from: string;
+  recipient: string;
+}
+
+export interface EmailConfig {
+  provider: 'smtp' | 'resend' | 'none';
+  configured: boolean;
+  smtp: SmtpConfig;
   apiKey: string;
   keyLooksValid: boolean;
   emailFrom: string;
   adminRecipient: string;
+  inquiryRecipient: string;
   senderDomain: string | null;
 }
 
@@ -58,6 +74,7 @@ export interface ResendSendResult {
   ok: boolean;
   delivered: boolean;
   configured: boolean;
+  provider?: 'smtp' | 'resend' | 'none';
   recipient: string;
   from: string;
   messageId: string | null;
@@ -75,11 +92,16 @@ export interface ResendDomainSummary {
 }
 
 export interface ResendDiagnostics {
+  provider: 'smtp' | 'resend' | 'none';
   configured: boolean;
   keyLooksValid: boolean;
   emailFrom: string;
   adminRecipient: string;
+  inquiryRecipient: string;
   senderDomain: string | null;
+  smtpHost?: string;
+  smtpPort?: number;
+  smtpSecure?: boolean;
   domainsChecked: boolean;
   domains: ResendDomainSummary[];
   senderDomainVerified: boolean | null;
@@ -90,6 +112,8 @@ const LEGACY_INFO_EMAIL = 'info@atlasglobaltours.com';
 const DEFAULT_ADMIN_EMAIL = 'bookings@atlasglobaltours.com';
 const DEFAULT_EMAIL_FROM = 'Atlas Global Tours <bookings@atlasglobaltours.com>';
 const RESEND_FALLBACK_FROM = 'Atlas Global Tours <onboarding@resend.dev>';
+const DEFAULT_SMTP_HOST = 'smtp.hostinger.com';
+const DEFAULT_SMTP_PORT = 465;
 
 function stripWrappingQuotes(value: string): string {
   const trimmed = value.trim();
@@ -100,6 +124,10 @@ function stripWrappingQuotes(value: string): string {
     return trimmed.slice(1, -1).trim();
   }
   return trimmed;
+}
+
+function sanitizeHeaderValue(value: string): string {
+  return value.replace(/[\r\n]+/g, ' ').trim();
 }
 
 export function extractEmailAddress(headerValue: string): string {
@@ -114,30 +142,202 @@ function extractDomain(headerValue: string): string | null {
   return addr.slice(atIdx + 1).toLowerCase() || null;
 }
 
+export function getSmtpConfig(): SmtpConfig {
+  const host = stripWrappingQuotes(process.env.SMTP_HOST || '') || DEFAULT_SMTP_HOST;
+  const rawPort = Number.parseInt(stripWrappingQuotes(process.env.SMTP_PORT || ''), 10);
+  const port =
+    Number.isInteger(rawPort) && rawPort >= 1 && rawPort <= 65535
+      ? rawPort
+      : DEFAULT_SMTP_PORT;
+
+  const rawSecure = stripWrappingQuotes(process.env.SMTP_SECURE || '').toLowerCase();
+  const secure =
+    rawSecure === 'true' || rawSecure === '1'
+      ? true
+      : rawSecure === 'false' || rawSecure === '0'
+        ? false
+        : port === 465;
+
+  const user = stripWrappingQuotes(process.env.SMTP_USER || '');
+  const pass = process.env.SMTP_PASS ?? '';
+  const rawSmtpFrom = stripWrappingQuotes(process.env.SMTP_FROM || '');
+  const rawInquiryRecipient = stripWrappingQuotes(process.env.INQUIRY_RECIPIENT_EMAIL || '');
+  const rawAdminEmail = stripWrappingQuotes(process.env.ADMIN_BOOKING_EMAIL || '');
+
+  // Hostinger SMTP requires the sender address to match the authenticated mailbox
+  const from = rawSmtpFrom
+    ? sanitizeHeaderValue(rawSmtpFrom)
+    : user
+      ? `Atlas Global Tours <${user}>`
+      : DEFAULT_EMAIL_FROM;
+
+  const recipient =
+    rawInquiryRecipient ||
+    (rawAdminEmail && rawAdminEmail.toLowerCase() !== LEGACY_INFO_EMAIL ? rawAdminEmail : '') ||
+    user ||
+    DEFAULT_ADMIN_EMAIL;
+
+  return {
+    configured: Boolean(host && user && pass),
+    host,
+    port,
+    secure,
+    user,
+    pass,
+    from,
+    recipient,
+  };
+}
+
 export function getEmailConfig(): EmailConfig {
+  const smtp = getSmtpConfig();
   const apiKey = stripWrappingQuotes(process.env.RESEND_API_KEY || '');
   const rawAdminEmail = stripWrappingQuotes(process.env.ADMIN_BOOKING_EMAIL || '');
+  const rawInquiryRecipient = stripWrappingQuotes(process.env.INQUIRY_RECIPIENT_EMAIL || '');
   const rawEmailFrom = stripWrappingQuotes(process.env.EMAIL_FROM || '');
 
   const adminRecipient =
     !rawAdminEmail || rawAdminEmail.toLowerCase() === LEGACY_INFO_EMAIL
-      ? DEFAULT_ADMIN_EMAIL
+      ? smtp.recipient || DEFAULT_ADMIN_EMAIL
       : rawAdminEmail;
 
+  const inquiryRecipient = rawInquiryRecipient || smtp.recipient || adminRecipient;
+
   const rawFromAddr = extractEmailAddress(rawEmailFrom);
-  const emailFrom =
+  const resendFrom =
     !rawEmailFrom || rawFromAddr === LEGACY_INFO_EMAIL
       ? DEFAULT_EMAIL_FROM
       : rawEmailFrom;
 
+  const provider: 'smtp' | 'resend' | 'none' = smtp.configured
+    ? 'smtp'
+    : apiKey
+      ? 'resend'
+      : 'none';
+
+  const effectiveFrom = provider === 'smtp' ? smtp.from : resendFrom;
+
   return {
-    configured: Boolean(apiKey),
+    provider,
+    configured: provider !== 'none',
+    smtp,
     apiKey,
-    keyLooksValid: /^re_[A-Za-z0-9_]{10,}$/.test(apiKey),
-    emailFrom,
+    keyLooksValid: provider === 'smtp' ? true : /^re_[A-Za-z0-9_]{10,}$/.test(apiKey),
+    emailFrom: effectiveFrom,
     adminRecipient,
-    senderDomain: extractDomain(emailFrom),
+    inquiryRecipient,
+    senderDomain: extractDomain(effectiveFrom),
   };
+}
+
+function createSmtpTransport(smtp: SmtpConfig) {
+  return nodemailer.createTransport({
+    host: smtp.host,
+    port: smtp.port,
+    secure: smtp.secure,
+    auth: {
+      user: smtp.user,
+      pass: smtp.pass,
+    },
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
+  });
+}
+
+function buildSmtpHint(smtp: SmtpConfig, errMessage: string, errCode?: string): string {
+  const lower = `${errCode || ''} ${errMessage}`.toLowerCase();
+  if (lower.includes('eauth') || lower.includes('535') || lower.includes('authentication')) {
+    return `Hostinger SMTP rejected login for "${smtp.user}" on ${smtp.host}:${smtp.port} (${smtp.secure ? 'SSL/TLS' : 'STARTTLS'}). Verify SMTP_USER (full mailbox address) and SMTP_PASS (that mailbox's password) in Settings -> Secrets.`;
+  }
+  if (lower.includes('553') || lower.includes('not owned') || lower.includes('sender')) {
+    return `Hostinger requires the sender address to match SMTP_USER (${smtp.user}). Leave SMTP_FROM empty or use "${smtp.user}".`;
+  }
+  if (
+    lower.includes('etimedout') ||
+    lower.includes('econnrefused') ||
+    lower.includes('enotfound') ||
+    lower.includes('esocket')
+  ) {
+    return `Could not connect to ${smtp.host}:${smtp.port} (${smtp.secure ? 'SSL/TLS' : 'STARTTLS'}). Confirm SMTP_HOST, SMTP_PORT (465), SMTP_SECURE (true), and outbound SMTP port access.`;
+  }
+  return 'Check your Hostinger SMTP environment variables (SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS) and try again.';
+}
+
+export async function sendSmtpEmail(params: {
+  to: string;
+  replyTo?: string;
+  subject: string;
+  html: string;
+  text: string;
+}): Promise<ResendSendResult> {
+  const smtp = getSmtpConfig();
+  const cleanTo = sanitizeHeaderValue(params.to);
+  const cleanReplyTo = params.replyTo ? sanitizeHeaderValue(params.replyTo) : undefined;
+  const cleanSubject = sanitizeHeaderValue(params.subject);
+
+  if (!smtp.configured) {
+    return {
+      ok: false,
+      delivered: false,
+      configured: false,
+      provider: 'none',
+      recipient: cleanTo,
+      from: smtp.from,
+      messageId: null,
+      error: 'Hostinger SMTP credentials (SMTP_USER and SMTP_PASS) are not configured.',
+      hint: 'Set SMTP_HOST=smtp.hostinger.com, SMTP_PORT=465, SMTP_SECURE=true, SMTP_USER, SMTP_PASS, and INQUIRY_RECIPIENT_EMAIL in server environment variables.',
+    };
+  }
+
+  const transporter = createSmtpTransport(smtp);
+
+  try {
+    const info = await transporter.sendMail({
+      from: smtp.from,
+      to: cleanTo,
+      replyTo: cleanReplyTo,
+      subject: cleanSubject,
+      text: params.text,
+      html: params.html,
+      envelope: {
+        from: smtp.user,
+        to: extractEmailAddress(cleanTo) || cleanTo,
+      },
+    });
+
+    return {
+      ok: true,
+      delivered: true,
+      configured: true,
+      provider: 'smtp',
+      recipient: cleanTo,
+      from: smtp.from,
+      messageId: typeof info.messageId === 'string' ? info.messageId : null,
+    };
+  } catch (err) {
+    const errObj = err as { message?: string; code?: string; responseCode?: number };
+    const rawMsg = typeof errObj?.message === 'string' ? errObj.message : 'SMTP delivery failed.';
+    const safeError = rawMsg.slice(0, 260);
+    const hint = buildSmtpHint(smtp, rawMsg, errObj?.code);
+
+    console.error(`[SMTP] Delivery failed to ${cleanTo} via ${smtp.host}:${smtp.port}: ${safeError}`);
+
+    return {
+      ok: false,
+      delivered: false,
+      configured: true,
+      provider: 'smtp',
+      recipient: cleanTo,
+      from: smtp.from,
+      providerStatus: typeof errObj?.responseCode === 'number' ? errObj.responseCode : undefined,
+      messageId: null,
+      error: safeError,
+      hint,
+    };
+  } finally {
+    transporter.close();
+  }
 }
 
 export function escapeHtml(value: string): string {
@@ -180,7 +380,7 @@ function buildActionableHint(params: {
   return undefined;
 }
 
-export async function sendResendEmail(params: {
+export async function sendTransactionalEmail(params: {
   to: string;
   replyTo?: string;
   subject: string;
@@ -189,29 +389,38 @@ export async function sendResendEmail(params: {
 }): Promise<ResendSendResult> {
   const config = getEmailConfig();
 
-  if (!config.configured) {
+  if (config.provider === 'smtp') {
+    return sendSmtpEmail(params);
+  }
+
+  if (config.provider !== 'resend') {
     return {
       ok: false,
       delivered: false,
       configured: false,
-      recipient: params.to,
+      provider: 'none',
+      recipient: sanitizeHeaderValue(params.to),
       from: config.emailFrom,
       messageId: null,
-      error: 'RESEND_API_KEY is not configured in server environment secrets.',
-      hint: 'Add RESEND_API_KEY in AI Studio -> Settings -> Secrets, then restart the app.',
+      error: 'Email sending is not configured. Set Hostinger SMTP_USER and SMTP_PASS in server environment variables.',
+      hint: 'Configure SMTP_HOST=smtp.hostinger.com, SMTP_PORT=465, SMTP_SECURE=true, SMTP_USER, SMTP_PASS, and INQUIRY_RECIPIENT_EMAIL in Settings -> Secrets.',
     };
   }
+
+  const cleanTo = sanitizeHeaderValue(params.to);
+  const cleanReplyTo = params.replyTo ? sanitizeHeaderValue(params.replyTo) : undefined;
+  const cleanSubject = sanitizeHeaderValue(params.subject);
 
   const postToResend = async (fromAddress: string) => {
     const payload: Record<string, unknown> = {
       from: fromAddress,
-      to: [params.to],
-      subject: params.subject,
+      to: [cleanTo],
+      subject: cleanSubject,
       html: params.html,
       text: params.text,
     };
-    if (params.replyTo) {
-      payload.reply_to = params.replyTo;
+    if (cleanReplyTo) {
+      payload.reply_to = cleanReplyTo;
     }
     return fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -231,7 +440,6 @@ export async function sendResendEmail(params: {
 
     let resendRes = await postToResend(usedFrom);
 
-    // Retry once with Resend's onboarding sender only when custom domain is not yet verified
     if (
       !resendRes.ok &&
       (resendRes.status === 403 || resendRes.status === 422) &&
@@ -268,20 +476,21 @@ export async function sendResendEmail(params: {
 
       const hint = buildActionableHint({
         senderDomain: config.senderDomain,
-        recipient: params.to,
+        recipient: cleanTo,
         providerStatus: resendRes.status,
         primaryError,
         finalError: providerMessage,
         usedFallback,
       });
 
-      console.error(`[Resend] Delivery failed to ${params.to} (${resendRes.status}): ${providerMessage}`);
+      console.error(`[Resend] Delivery failed to ${cleanTo} (${resendRes.status}): ${providerMessage}`);
 
       return {
         ok: false,
         delivered: false,
         configured: true,
-        recipient: params.to,
+        provider: 'resend',
+        recipient: cleanTo,
         from: usedFrom,
         primaryFrom: config.emailFrom,
         primaryError: primaryError || providerMessage,
@@ -297,7 +506,8 @@ export async function sendResendEmail(params: {
       ok: true,
       delivered: true,
       configured: true,
-      recipient: params.to,
+      provider: 'resend',
+      recipient: cleanTo,
       from: usedFrom,
       primaryFrom: config.emailFrom,
       primaryError,
@@ -313,7 +523,8 @@ export async function sendResendEmail(params: {
       ok: false,
       delivered: false,
       configured: true,
-      recipient: params.to,
+      provider: 'resend',
+      recipient: cleanTo,
       from: config.emailFrom,
       messageId: null,
       error: 'Unable to reach Resend API.',
@@ -322,28 +533,85 @@ export async function sendResendEmail(params: {
   }
 }
 
+// Backwards-compatible alias used by existing server routes
+export const sendResendEmail = sendTransactionalEmail;
+
 export async function getResendDiagnostics(): Promise<ResendDiagnostics> {
   const config = getEmailConfig();
+
+  if (config.provider === 'smtp') {
+    const transporter = createSmtpTransport(config.smtp);
+    try {
+      await transporter.verify();
+      return {
+        provider: 'smtp',
+        configured: true,
+        keyLooksValid: true,
+        emailFrom: config.smtp.from,
+        adminRecipient: config.adminRecipient,
+        inquiryRecipient: config.inquiryRecipient,
+        senderDomain: config.senderDomain,
+        smtpHost: config.smtp.host,
+        smtpPort: config.smtp.port,
+        smtpSecure: config.smtp.secure,
+        domainsChecked: true,
+        domains: config.senderDomain
+          ? [{ name: config.senderDomain, status: 'verified' }]
+          : [],
+        senderDomainVerified: true,
+        note: `Hostinger SMTP connected (${config.smtp.host}:${config.smtp.port}, ${config.smtp.secure ? 'SSL/TLS' : 'STARTTLS'}) as ${config.smtp.user}. Inquiries deliver to ${config.inquiryRecipient}.`,
+      };
+    } catch (err) {
+      const errObj = err as { message?: string; code?: string };
+      const rawMsg = typeof errObj?.message === 'string' ? errObj.message : 'SMTP verification failed.';
+      return {
+        provider: 'smtp',
+        configured: true,
+        keyLooksValid: false,
+        emailFrom: config.smtp.from,
+        adminRecipient: config.adminRecipient,
+        inquiryRecipient: config.inquiryRecipient,
+        senderDomain: config.senderDomain,
+        smtpHost: config.smtp.host,
+        smtpPort: config.smtp.port,
+        smtpSecure: config.smtp.secure,
+        domainsChecked: false,
+        domains: [],
+        senderDomainVerified: false,
+        note: buildSmtpHint(config.smtp, rawMsg, errObj?.code),
+      };
+    } finally {
+      transporter.close();
+    }
+  }
+
   if (!config.configured) {
     return {
+      provider: 'none',
       configured: false,
       keyLooksValid: false,
       emailFrom: config.emailFrom,
       adminRecipient: config.adminRecipient,
+      inquiryRecipient: config.inquiryRecipient,
       senderDomain: config.senderDomain,
+      smtpHost: config.smtp.host,
+      smtpPort: config.smtp.port,
+      smtpSecure: config.smtp.secure,
       domainsChecked: false,
       domains: [],
       senderDomainVerified: null,
-      note: 'RESEND_API_KEY is not set in Settings -> Secrets. Emails cannot be sent until it is added.',
+      note: 'SMTP_USER and SMTP_PASS are not set in environment secrets. Add your Hostinger mailbox credentials (smtp.hostinger.com:465 SSL/TLS) and INQUIRY_RECIPIENT_EMAIL to enable email delivery.',
     };
   }
 
   if (!config.keyLooksValid) {
     return {
+      provider: 'resend',
       configured: true,
       keyLooksValid: false,
       emailFrom: config.emailFrom,
       adminRecipient: config.adminRecipient,
+      inquiryRecipient: config.inquiryRecipient,
       senderDomain: config.senderDomain,
       domainsChecked: false,
       domains: [],
@@ -363,10 +631,12 @@ export async function getResendDiagnostics(): Promise<ResendDiagnostics> {
       const msg = typeof errJson.message === 'string' ? errJson.message : '';
       if (res.status === 401 && msg.toLowerCase().includes('restricted to only send')) {
         return {
+          provider: 'resend',
           configured: true,
           keyLooksValid: true,
           emailFrom: config.emailFrom,
           adminRecipient: config.adminRecipient,
+          inquiryRecipient: config.inquiryRecipient,
           senderDomain: config.senderDomain,
           domainsChecked: false,
           domains: [],
@@ -375,10 +645,12 @@ export async function getResendDiagnostics(): Promise<ResendDiagnostics> {
         };
       }
       return {
+        provider: 'resend',
         configured: true,
         keyLooksValid: res.status !== 401,
         emailFrom: config.emailFrom,
         adminRecipient: config.adminRecipient,
+        inquiryRecipient: config.inquiryRecipient,
         senderDomain: config.senderDomain,
         domainsChecked: false,
         domains: [],
@@ -416,13 +688,15 @@ export async function getResendDiagnostics(): Promise<ResendDiagnostics> {
 
     const note = senderDomainVerified
       ? `Sender domain "${config.senderDomain}" is verified in Resend and ready to deliver to any recipient.`
-      : `Sender domain "${config.senderDomain || config.emailFrom}" is not verified in Resend yet. Verify DNS records in Resend -> Domains, or send test emails to your Resend account owner address.`;
+      : `Sender domain "${config.senderDomain || config.emailFrom}" is not verified in Resend yet. Verify DNS records in Resend -> Domains, or configure Hostinger SMTP credentials.`;
 
     return {
+      provider: 'resend',
       configured: true,
       keyLooksValid: true,
       emailFrom: config.emailFrom,
       adminRecipient: config.adminRecipient,
+      inquiryRecipient: config.inquiryRecipient,
       senderDomain: config.senderDomain,
       domainsChecked: true,
       domains,
@@ -431,10 +705,12 @@ export async function getResendDiagnostics(): Promise<ResendDiagnostics> {
     };
   } catch {
     return {
+      provider: 'resend',
       configured: true,
       keyLooksValid: true,
       emailFrom: config.emailFrom,
       adminRecipient: config.adminRecipient,
+      inquiryRecipient: config.inquiryRecipient,
       senderDomain: config.senderDomain,
       domainsChecked: false,
       domains: [],

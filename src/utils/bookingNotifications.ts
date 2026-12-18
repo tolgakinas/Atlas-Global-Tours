@@ -59,13 +59,15 @@ export interface InquiryEmailNotificationResult {
   ok: boolean;
   delivered: boolean;
   configured: boolean;
+  provider?: 'smtp' | 'resend' | 'none';
   recipient?: string;
   error?: string;
+  hint?: string;
 }
 
 /**
  * Sends a booking alert + traveler confirmation to the backend notification route,
- * which dispatches emails via Resend when RESEND_API_KEY is configured.
+ * which dispatches emails via Hostinger SMTP (or Resend fallback).
  */
 export async function sendAdminBookingNotification(
   payload: BookingEmailNotificationRequest
@@ -101,7 +103,7 @@ export async function sendAdminBookingNotification(
 
 /**
  * Dispatches website contact forms, tour inquiries, and traveller guide messages
- * to the operations inbox via Resend.
+ * to the operations inbox via Hostinger SMTP (or Resend fallback).
  */
 export async function sendInquiryNotification(
   payload: InquiryEmailNotificationRequest
@@ -118,8 +120,13 @@ export async function sendInquiryNotification(
       ok: Boolean(data.ok),
       delivered: Boolean(data.delivered),
       configured: Boolean(data.configured),
+      provider:
+        data.provider === 'smtp' || data.provider === 'resend' || data.provider === 'none'
+          ? data.provider
+          : undefined,
       recipient: typeof data.recipient === 'string' ? data.recipient : 'bookings@atlasglobaltours.com',
       error: typeof data.error === 'string' ? data.error : undefined,
+      hint: typeof data.hint === 'string' ? data.hint : undefined,
     };
   } catch {
     return {

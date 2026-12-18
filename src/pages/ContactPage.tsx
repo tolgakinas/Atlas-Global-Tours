@@ -9,6 +9,7 @@ import {
   ExternalLink,
   Navigation,
   Clock,
+  Loader2,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTours } from '../context/ToursContext';
@@ -46,9 +47,14 @@ export const ContactPage: React.FC = () => {
   const [travelDate, setTravelDate] = useState('');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError(null);
+    setIsSubmitting(true);
+
     addMessage({
       name,
       email,
@@ -57,7 +63,8 @@ export const ContactPage: React.FC = () => {
       travelDate,
       message,
     });
-    void sendInquiryNotification({
+
+    const result = await sendInquiryNotification({
       source: 'Contact Page',
       name,
       email,
@@ -66,6 +73,14 @@ export const ContactPage: React.FC = () => {
       travelDate,
       message,
     });
+
+    setIsSubmitting(false);
+
+    if (result.configured && !result.delivered) {
+      setSubmitError(result.error || 'Could not deliver your message via email. Please try again.');
+      return;
+    }
+
     setSubmitted(true);
   };
 
@@ -311,13 +326,29 @@ export const ContactPage: React.FC = () => {
                   </div>
                 </div>
 
+                {submitError && (
+                  <p role="alert" className="text-xs font-medium text-destructive">
+                    {submitError}
+                  </p>
+                )}
+
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-2 border-t border-border">
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-7 py-3 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition-colors shadow-xs cursor-pointer whitespace-nowrap"
+                    disabled={isSubmitting}
+                    className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-7 py-3 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition-colors shadow-xs cursor-pointer whitespace-nowrap disabled:opacity-60"
                   >
-                    <Send className="size-3.5 shrink-0" />
-                    <span>Send Message</span>
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="size-3.5 shrink-0 animate-spin" />
+                        <span>Sending...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send className="size-3.5 shrink-0" />
+                        <span>Send Message</span>
+                      </>
+                    )}
                   </button>
                   <p className="text-xs text-muted-foreground">
                     Direct specialist reply within 12 hours · No obligation

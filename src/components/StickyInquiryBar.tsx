@@ -367,7 +367,7 @@ export const StickyInquiryBar: React.FC<StickyInquiryBarProps> = ({ onSuccess })
     return true;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setActiveDropdown(null);
 
@@ -383,56 +383,61 @@ export const StickyInquiryBar: React.FC<StickyInquiryBarProps> = ({ onSuccess })
       ? `${selectedTrip.title}${selectedTrip.code ? ` (${selectedTrip.code})` : ''}`
       : `Any / Custom Trip in ${destination}`;
     const destinationLabel = selectedTrip ? `${destination} — ${selectedTrip.title}` : destination;
+    const inquiryBody = `Quick Bar Inquiry [${ref}] | Destination: ${destination} | Trip: ${tripSummary} | Preferred Dates: ${dates} | Duration: ${duration} | Travelers: ${pax}.`;
+    const senderName = user?.name || email.trim().split('@')[0];
 
-    setTimeout(() => {
-      try {
-        const inquiryBody = `Quick Bar Inquiry [${ref}] | Destination: ${destination} | Trip: ${tripSummary} | Preferred Dates: ${dates} | Duration: ${duration} | Travelers: ${pax}.`;
-        const senderName = user?.name || email.trim().split('@')[0];
-        addMessage({
-          name: senderName,
-          email: email.trim(),
-          destination: destinationLabel,
-          travelDate: dates,
-          guests: pax,
-          message: inquiryBody,
-        });
-        void sendInquiryNotification({
-          source: 'Sticky Route Planner Bar',
-          name: senderName,
-          email: email.trim(),
-          destination: destinationLabel,
-          travelDate: dates,
-          guests: pax,
-          message: inquiryBody,
-        });
-      } catch (err) {
-        console.error('Failed to dispatch inquiry message', err);
-      }
+    try {
+      addMessage({
+        name: senderName,
+        email: email.trim(),
+        destination: destinationLabel,
+        travelDate: dates,
+        guests: pax,
+        message: inquiryBody,
+      });
+    } catch (err) {
+      console.error('Failed to save inquiry locally', err);
+    }
 
-      try {
-        const stored = localStorage.getItem('atlas_general_inquiries');
-        const list = stored ? JSON.parse(stored) : [];
-        list.push({
-          id: ref,
-          email: email.trim(),
-          destination,
-          tripSlug: selectedTrip?.slug || null,
-          tripTitle: selectedTrip?.title || 'Any / Custom Trip',
-          dates,
-          duration,
-          pax,
-          createdAt: new Date().toISOString(),
-        });
-        localStorage.setItem('atlas_general_inquiries', JSON.stringify(list));
-      } catch (err) {
-        console.error('Failed to store inquiry', err);
-      }
+    try {
+      const stored = localStorage.getItem('atlas_general_inquiries');
+      const list = stored ? JSON.parse(stored) : [];
+      list.push({
+        id: ref,
+        email: email.trim(),
+        destination,
+        tripSlug: selectedTrip?.slug || null,
+        tripTitle: selectedTrip?.title || 'Any / Custom Trip',
+        dates,
+        duration,
+        pax,
+        createdAt: new Date().toISOString(),
+      });
+      localStorage.setItem('atlas_general_inquiries', JSON.stringify(list));
+    } catch (err) {
+      console.error('Failed to store inquiry', err);
+    }
 
-      setReferenceId(ref);
-      setIsSubmitting(false);
-      setIsSuccess(true);
-      if (onSuccess) onSuccess(ref);
-    }, 450);
+    const delivery = await sendInquiryNotification({
+      source: 'Sticky Route Planner Bar',
+      name: senderName,
+      email: email.trim(),
+      destination: destinationLabel,
+      travelDate: dates,
+      guests: pax,
+      message: inquiryBody,
+    });
+
+    setIsSubmitting(false);
+
+    if (delivery.configured && !delivery.delivered) {
+      setEmailError(delivery.error || 'Could not deliver inquiry email. Please try again.');
+      return;
+    }
+
+    setReferenceId(ref);
+    setIsSuccess(true);
+    if (onSuccess) onSuccess(ref);
   };
 
   const handleReset = () => {

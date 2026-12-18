@@ -66,7 +66,7 @@ import {
   escapeHtml,
   getEmailConfig,
   getResendDiagnostics,
-  sendResendEmail,
+  sendTransactionalEmail,
   type BookingNotificationPayload,
 } from './server/emailService.ts';
 
@@ -1872,7 +1872,7 @@ async function startServer() {
     const config = getEmailConfig();
     if (!config.configured) {
       console.info(
-        `[Booking Notify] RESEND_API_KEY not configured; queued notification for ${reference} -> ${config.adminRecipient}`
+        `[Booking Notify] Email transport not configured; queued notification for ${reference} -> ${config.adminRecipient}`
       );
       res.status(200).json({
         ok: true,
@@ -1880,7 +1880,7 @@ async function startServer() {
         travelerDelivered: false,
         configured: false,
         recipient: config.adminRecipient,
-        hint: 'Add RESEND_API_KEY in Settings -> Secrets to enable transactional emails.',
+        hint: 'Add Hostinger SMTP_USER, SMTP_PASS, and INQUIRY_RECIPIENT_EMAIL in Settings -> Secrets to enable transactional emails.',
       });
       return;
     }
@@ -1889,14 +1889,14 @@ async function startServer() {
     const travelerEmail = buildTravelerConfirmationEmail(payload, getSafeAppBaseUrl(req));
 
     const [adminDelivery, travelerDelivery] = await Promise.all([
-      sendResendEmail({
+      sendTransactionalEmail({
         to: config.adminRecipient,
         replyTo: payload.leadEmail,
         subject: adminEmail.subject,
         html: adminEmail.html,
         text: adminEmail.text,
       }),
-      sendResendEmail({
+      sendTransactionalEmail({
         to: payload.leadEmail,
         replyTo: config.adminRecipient,
         subject: travelerEmail.subject,
@@ -1911,6 +1911,7 @@ async function startServer() {
       delivered: adminDelivery.delivered,
       travelerDelivered: travelerDelivery.delivered,
       configured: true,
+      provider: config.provider,
       recipient: config.adminRecipient,
       from: adminDelivery.from,
       messageId: adminDelivery.messageId,
@@ -1925,7 +1926,7 @@ async function startServer() {
     });
   });
 
-  // Public inquiry / contact / guide-message notification endpoint (strictly emails server-configured admin inbox)
+  // Public inquiry / contact / guide-message notification endpoint (strictly emails server-configured recipient mailbox via Hostinger SMTP)
   app.post('/api/inquiries/notify', async (req: Request, res: Response) => {
     const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
     if (isRateLimited(clientIp)) {
@@ -1951,12 +1952,14 @@ async function startServer() {
 
     const config = getEmailConfig();
     if (!config.configured) {
-      console.info(`[Inquiry Notify] RESEND_API_KEY not configured; inquiry from ${email} saved locally only.`);
+      console.info(`[Inquiry Notify] Hostinger SMTP not configured; inquiry from ${email} saved locally only.`);
       res.status(200).json({
         ok: true,
         delivered: false,
         configured: false,
-        recipient: config.adminRecipient,
+        provider: 'none',
+        recipient: config.inquiryRecipient,
+        hint: 'Set SMTP_HOST=smtp.hostinger.com, SMTP_PORT=465, SMTP_SECURE=true, SMTP_USER, SMTP_PASS, and INQUIRY_RECIPIENT_EMAIL in environment variables.',
       });
       return;
     }
@@ -1973,8 +1976,8 @@ async function startServer() {
       message,
     });
 
-    const result = await sendResendEmail({
-      to: config.adminRecipient,
+    const result = await sendTransactionalEmail({
+      to: config.inquiryRecipient,
       replyTo: email,
       subject: content.subject,
       html: content.html,
@@ -1984,7 +1987,7 @@ async function startServer() {
     res.status(result.delivered ? 200 : 502).json(result);
   });
 
-  // Public newsletter signup endpoint (sends welcome voucher + admin alert via Resend)
+  // Public newsletter signup endpoint (sends welcome voucher + admin alert via Hostinger SMTP / Resend)
   app.post('/api/newsletter/subscribe', async (req: Request, res: Response) => {
     const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
     if (isRateLimited(clientIp)) {
@@ -2028,15 +2031,15 @@ async function startServer() {
     });
 
     const [subscriberResult, adminResult] = await Promise.all([
-      sendResendEmail({
+      sendTransactionalEmail({
         to: email,
-        replyTo: config.adminRecipient,
+        replyTo: config.inquiryRecipient,
         subject: welcomeContent.subject,
         html: welcomeContent.html,
         text: welcomeContent.text,
       }),
-      sendResendEmail({
-        to: config.adminRecipient,
+      sendTransactionalEmail({
+        to: config.inquiryRecipient,
         replyTo: email,
         subject: adminContent.subject,
         html: adminContent.html,
@@ -2047,6 +2050,7 @@ async function startServer() {
     res.status(200).json({
       ok: true,
       configured: true,
+      provider: config.provider,
       voucherCode,
       subscriberDelivered: subscriberResult.delivered,
       adminDelivered: adminResult.delivered,
@@ -2058,7 +2062,7 @@ async function startServer() {
     });
   });
 
-  // Protected Admin Resend Diagnostics & Live Test Email Endpoints
+  // Protected Admin Email Diagnostics & Live Test Email Endpoints
   app.get('/api/admin/email/status', requireAdminAuth, async (_req: Request, res: Response) => {
     const diagnostics = await getResendDiagnostics();
     res.status(200).json({ ok: true, ...diagnostics });
@@ -2067,13 +2071,14 @@ async function startServer() {
   app.post('/api/admin/email/test', requireAdminAuth, async (req: Request, res: Response) => {
     const config = getEmailConfig();
     const rawRecipient = cleanSingleLine(req.body?.recipient, 254);
-    const targetRecipient = rawRecipient || config.adminRecipient;
+    const targetRecipient = rawRecipient || config.inquiryRecipient;
 
     if (!isValidEmail(targetRecipient)) {
       res.status(400).json({ ok: false, delivered: false, error: 'Please enter a valid recipient email address.' });
       return;
     }
 
+    const providerLabel = config.provider === 'smtp' ? 'Hostinger SMTP' : 'Transactional Email';
     const timestamp = new Date().toISOString();
     const html = `
       <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:560px;margin:0 auto;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;">
@@ -2081,10 +2086,10 @@ async function startServer() {
           <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;opacity:0.85;font-weight:600;">
             Atlas Global Tours · Email Delivery Test
           </div>
-          <h1 style="margin:6px 0 0;font-size:20px;">Resend Test Email Delivered</h1>
+          <h1 style="margin:6px 0 0;font-size:20px;">${escapeHtml(providerLabel)} Test Delivered</h1>
         </div>
         <div style="padding:20px 24px;font-size:14px;color:#374151;line-height:1.6;">
-          <p style="margin:0 0 12px;">Your Resend transactional email integration is working.</p>
+          <p style="margin:0 0 12px;">Your ${escapeHtml(providerLabel)} integration is working.</p>
           <p style="margin:0;font-size:12px;color:#6b7280;">
             Recipient: ${escapeHtml(targetRecipient)}<br/>
             Configured Sender: ${escapeHtml(config.emailFrom)}<br/>
@@ -2095,15 +2100,15 @@ async function startServer() {
     `;
 
     const text = [
-      'ATLAS GLOBAL TOURS — RESEND TEST EMAIL',
+      `ATLAS GLOBAL TOURS — ${providerLabel.toUpperCase()} TEST`,
       `Recipient: ${targetRecipient}`,
       `Configured Sender: ${config.emailFrom}`,
       `Sent At (UTC): ${timestamp}`,
     ].join('\n');
 
-    const result = await sendResendEmail({
+    const result = await sendTransactionalEmail({
       to: targetRecipient,
-      subject: '[Atlas Global Tours] Resend Transactional Email Test',
+      subject: `[Atlas Global Tours] ${providerLabel} Delivery Test`,
       html,
       text,
     });

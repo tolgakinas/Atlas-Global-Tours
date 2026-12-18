@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Send, Check, Clock } from 'lucide-react';
+import { X, Send, Check, Clock, Loader2 } from 'lucide-react';
 import { Tour } from '../data/toursData';
 import { useAuth } from '../context/AuthContext';
 import { sendInquiryNotification } from '../utils/bookingNotifications';
@@ -32,6 +32,8 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
   const [guests, setGuests] = useState(initialGuests ? String(Math.min(8, Math.max(1, initialGuests))) : '2');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -41,17 +43,23 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
       if (initialGuests) {
         setGuests(initialGuests >= 9 ? '9+' : String(Math.max(1, initialGuests)));
       }
+      setSubmitError(null);
     }
   }, [isOpen, initialTravelDate, initialGuests, user?.name, user?.email]);
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError(null);
+    setIsSubmitting(true);
+
     const destinationLabel = tour ? tour.title : 'General Expedition Inquiry';
     const effectiveCutoffLabel =
       cutoffLabel || (tour?.tour_type === 'day' ? '48-Hour Cutoff' : '7-Day Cutoff');
     const cutoffShort = tour?.tour_type === 'day' ? '<= 48 Hours' : '<= 7 Days';
+    const fullMessage = cutoffNotice ? `[Within ${effectiveCutoffLabel} Inquiry]\n${message}` : message;
+
     addMessage({
       name,
       email,
@@ -59,9 +67,10 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
       destination: destinationLabel,
       travelDate,
       guests,
-      message: cutoffNotice ? `[Within ${effectiveCutoffLabel} Inquiry]\n${message}` : message,
+      message: fullMessage,
     });
-    void sendInquiryNotification({
+
+    const result = await sendInquiryNotification({
       source: cutoffNotice
         ? `Last-Minute Departure Inquiry (${cutoffShort})`
         : tour
@@ -73,8 +82,16 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
       destination: destinationLabel,
       travelDate,
       guests,
-      message: cutoffNotice ? `[Within ${effectiveCutoffLabel} Inquiry]\n${message}` : message,
+      message: fullMessage,
     });
+
+    setIsSubmitting(false);
+
+    if (result.configured && !result.delivered) {
+      setSubmitError(result.error || 'Could not send your inquiry email. Please try again.');
+      return;
+    }
+
     setSubmitted(true);
     setTimeout(() => {
       setSubmitted(false);
@@ -209,20 +226,37 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
                 />
               </div>
 
+              {submitError && (
+                <p role="alert" className="text-xs font-medium text-destructive">
+                  {submitError}
+                </p>
+              )}
+
               <div className="flex items-center justify-end gap-3 pt-2">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="rounded-md border border-input px-4 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors cursor-pointer"
+                  disabled={isSubmitting}
+                  className="rounded-md border border-input px-4 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors cursor-pointer disabled:opacity-60"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-colors shadow-sm cursor-pointer"
+                  disabled={isSubmitting}
+                  className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-colors shadow-sm cursor-pointer disabled:opacity-60"
                 >
-                  <Send className="size-3.5" />
-                  <span>Send Inquiry</span>
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="size-3.5 animate-spin" />
+                      <span>Sending...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="size-3.5" />
+                      <span>Send Inquiry</span>
+                    </>
+                  )}
                 </button>
               </div>
             </form>
