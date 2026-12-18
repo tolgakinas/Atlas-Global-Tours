@@ -1,18 +1,59 @@
 {
-  "updatedAt": "2026-12-17T11:47:57Z",
+  "updatedAt": "2026-12-18T11:28:34Z",
   "items": [
+    {
+      "id": "773e49911b89aa77",
+      "sourceId": "cntraveler",
+      "title": "Hiking Mount Fuji, and Connecting With Its Community of Custodians",
+      "url": "https://www.cntraveler.com/story/hiking-mount-fuji-and-connecting-with-its-community-of-custodians",
+      "summary": "Along the trails of Mount Fuji, rustic lodges and cave shrines connect travelers with its custodians.",
+      "author": "Kate Crockett",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "image": "https://media.cntraveler.com/photos/6b20163d742bf708b00e3fcb/16:9/w_1280,c_limit/Mt_Fuji_%20Sep_Oct_26_L1060285%20Large.jpeg",
+      "loadedAt": "2026-12-18T11:28:34Z",
+      "keywords": [
+        "Outdoors"
+      ],
+      "destinations": [
+        "japan"
+      ],
+      "places": [
+        "Mount Fuji"
+      ]
+    },
+    {
+      "id": "19ac8ef028519ca0",
+      "sourceId": "google-news-turkiye",
+      "title": "Genre Keyword: Time Travel (Türkiye)",
+      "url": "https://www.boxofficemojo.com/genre/sg501149953/?area",
+      "summary": "",
+      "publisher": "Box Office Mojo",
+      "publisherUrl": "https://www.boxofficemojo.com",
+      "via": "CBMilwFBVV95cUxNWGZkUHBlYUhTWUFkdlBPaUpxMmRla0R5MDRJY2pfYWdaY21OY0s5Yk1vcVFmRnhua3A5WGxJWllicVFxeHE3akQwQUptczJxUWQ5TDJ1N2l1d3VncnlYOHhKakJJdXFULWg5b1VqeUVha0ZHem10OVdEaEFZbGY3dXFxQzROelVDeTNzaXdLLV9JS1BaS1Q4",
+      "publishedAt": "2026-12-17T00:07:54.000Z",
+      "image": "https://www.boxofficemojo.com/og-image.png",
+      "loadedAt": "2026-12-18T11:28:34Z",
+      "keywords": [
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
     {
       "id": "e609ed8c0eb2de7b",
       "sourceId": "google-news-turkiye",
-      "title": "Türkiye raises travel aid limit for students in 2027",
+      "title": "Türkiye raises travel aid limit for students in 2027 | Daily Sabah",
       "url": "https://www.dailysabah.com/turkiye/turkiye-raises-travel-aid-limit-for-students-in-2027/news",
       "summary": "Türkiye has raised the upper limit of intercity travel assistance for students from low-income families to TL 3,000 ($69) per one-way trip in 2027, Family...",
       "publisher": "Daily Sabah",
       "publisherUrl": "https://www.dailysabah.com",
-      "via": "CBMilwFBVV95cUxOY3ZTdXF3Y19hWHNIZGpZMGVBMWJheURUZGZjRFdSanNYNTRKSkJyUUpLeVdyUElrZ19sOUFFSHFha05XdnF6RlBna0k1dV9vWUxVcHh4SnE3bUU2cHFIbzczU0Y2TlBnZUoxeTM4ekZJbU50U0xtLXZkMHNyTzFiOHhfcnhMNlNpOG9PSHhGZmN1TUZUVGY4",
+      "via": "CBMilwFBVV95cUxOY3ZTdXF3Y19hWHNIZGpZMGVBMWJheURUZGZjRFdSanNYNTRKSkJyUUpLeVdyUElrZ19sOUFFSHFha05XdnF6RlBna0k1dV9vWUxVcHh4SnE3bUU2cHFIbzczU0Y2TlBnZUoxeTM4ekZJbU50U0xtLXZkMHNyTzFiOHhfcnhMNlNpOG9PSHhGZmN1TUZUVGY40gGcAUFVX3lxTE15ZDF3TmN6ZF9TMHcyeVRUUlpWYnRtMmhEOTk0Ylh1UTZlQzF3R0lmTXRkU091XzUtV3dvZm5ZR3oteFd2Qk5XMEVHNWRQMWVYVTdtNGNFUkZySnJCQlBfSHIyQnM0bzQ4VXhNU2ZTel9qRHdTYW9yTzQtWXJobTdDczkteTJGYk5oZmszUDFFdVB6Zks0SjJVOU5RXw",
       "publishedAt": "2026-12-15T07:40:00.000Z",
       "image": "https://idsb.tmgrup.com.tr/ly/uploads/images/2026/12/15/thumbs/1200x675/474905.jpg",
       "loadedAt": "2026-12-16T01:23:40Z",
+      "updatedAt": "2026-12-18T11:28:34Z",
       "keywords": [
         "Türkiye",
         "Family Travel"
@@ -216,6 +257,49 @@
       "places": []
     },
     {
+      "id": "3b5f96513821e855",
+      "sourceId": "google-news-turkiye",
+      "title": "Travel to Turkey from Australia: visas, costs, safety and tips",
+      "url": "https://www.revolut.com/en-AU/blog/post/travel-to-turkey-from-australia/",
+      "summary": "",
+      "publisher": "Revolut",
+      "publisherUrl": "https://www.revolut.com",
+      "via": "CBMifEFVX3lxTFBfdTJHOWJoWnBINnRiT3BrVU1NSTcxLWw5bnRLNXQwNjZ0MWdDUkY0aWFoY0hmaHdkbU1jc0FlaVQtdERreGgxalNOSm5hMi05UHA0eW40N3hQVWpvbGc4aWwzNUNXLThLdl9JTklLS1B5Wm9heklvUmc2eEE",
+      "publishedAt": "2026-12-05T14:48:15.000Z",
+      "loadedAt": "2026-12-18T11:28:34Z",
+      "keywords": [
+        "Australia",
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
+    {
+      "id": "a3d92fa72e14f050",
+      "sourceId": "google-news-turkiye",
+      "title": "KATA Leads Kenya’s Travel Trade Representation at TTI İzmir Türkiye 2026",
+      "url": "https://katakenya.org/kata-leads-kenyas-travel-trade-representation-at-tti-izmir-turkiye-2026/",
+      "summary": "",
+      "publisher": "Kenya Association of Travel Agents",
+      "publisherUrl": "https://katakenya.org",
+      "via": "CBMimgFBVV95cUxOOE9mWDcxemQ4bVRsdWhBdFpHQ095ZlRQSmVIZ0ppQlJvVUEyZ0wwbjRPcjRhVlBpRUhXRGZsd3ZlY3pvTHpuSnQyUEJhSUpIbjYwdkdIU2dwbkh5aFZzbXJSbzg0cnlmYkNIVTJkVmxBM003VUVDbEpZcmhGSkVsR3pWMTdRa2pHQ18xWk9SRUFWbjlrTFBUcWVB",
+      "publishedAt": "2026-12-04T14:14:35.000Z",
+      "loadedAt": "2026-12-18T11:28:34Z",
+      "keywords": [
+        "Kenya",
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye",
+        "kenya"
+      ],
+      "places": [
+        "İzmir"
+      ]
+    },
+    {
       "id": "825caf88278fc3bb",
       "sourceId": "bbc-travel",
       "title": "Ohitorisama: The Japanese art of dining alone",
@@ -296,6 +380,30 @@
       ],
       "destinations": [
         "turkiye"
+      ],
+      "places": []
+    },
+    {
+      "id": "2e94f32fac55a572",
+      "sourceId": "google-news-turkiye",
+      "title": "Türkiye, Syria and Jordan sign rail and road deal | Travel News",
+      "url": "https://en.yenisafak.com/life/turkiye-syria-and-jordan-sign-rail-and-road-deal-3726268",
+      "summary": "Türkiye, Syria and Jordan signed a transport agreement in Damascus to close rail gaps, restore parts of the Hejaz Railway and improve international highways.",
+      "publisher": "Yeni Safak English",
+      "publisherUrl": "https://en.yenisafak.com",
+      "via": "CBMijwFBVV95cUxPY2p0TmpvdVpIWHp3VmhQZ0FHX0pHdGRRN1pUVmxJVnZjZWgyamRVejY0Z2t0anowcWNnV1JMVEc5Qm9zTThEQ0o5dEg1aExJMzVqLWxWbjA3U1Y0UmhCbVc0ZzhINUExLXpQNi1pMDN4RjZ1cE5FOGlmeFJabFJOYTVyaENYNWpzbUxNUTVpTQ",
+      "publishedAt": "2026-12-03T08:00:00.000Z",
+      "image": "https://img.piri.net/piri/ys-en/img/2026/12/03/d8ec7c24-cvrg748bael3elbk7irkcf.webp",
+      "loadedAt": "2026-12-18T11:28:34Z",
+      "keywords": [
+        "Jordan",
+        "Syria",
+        "Türkiye",
+        "Train Travel"
+      ],
+      "destinations": [
+        "turkiye",
+        "jordan"
       ],
       "places": []
     },
@@ -460,6 +568,28 @@
       "places": []
     },
     {
+      "id": "ab6f00e094c234f3",
+      "sourceId": "google-news-turkiye",
+      "title": "Turkey suspends visa-free travel for Montenegrin citizens",
+      "url": "https://www.turkishminute.com/2026/11/27/turkey-suspends-visa-free-travel-for-montenegrin-citizens/",
+      "summary": "Turkey suspended visa-free entry for Montenegrin citizens possessing ordinary passports on Friday, following Montenegro’s decision to require visas for Turkish nationals from November 1. The decision, signed by President Recep Tayyip Erdoğan and published in Turkey’s Official Gazette on November…",
+      "publisher": "Turkish Minute",
+      "publisherUrl": "https://www.turkishminute.com",
+      "via": "CBMioAFBVV95cUxPN2VzSTZ6T21kMkpvTi1xVTRYTkwyVzE3ZHhLRi1hTFdGYk5IeXJ1aXY5Rkwyb1ZUdi1ZcHk1c3VXcVpCa0paZk14bDNYZWwyeUlpRXNDZ1RXWGZjMmlzSU5pMFVBZ1Q5UktFNW9HcWw5eVFYSjliNEVmeVh6RkV2aEtXdEFmS0VEa2pVYVRzVjlRS0VfUjV0SWtxN0RKVWN20gGmAUFVX3lxTFBMMmkwSEdTMnRHWnFpeHVKemdOekFYU0xuNGstbUFmVjUyWV9TQWMtY3J2eGp3UGlFeC12X0U1N2hIall2Qjg2bXdfQ3dCelZ1RVkxSGhSVWhEa2Q4anBOYmZJWU9IcG43TVFVcXBEa0RSUHE1eW1ncjNockhSaFBEZDhzTFVNb2pBaVhZWlh3MkdmTEgzZGd4YnJKNWRlcm1FcmxVaVE",
+      "publishedAt": "2026-11-27T08:00:00.000Z",
+      "image": "https://www.turkishminute.com/wp-content/uploads/2026/06/AFP__20091219__Par2957769__v2003__MidRes__SerbiaEuVisa.jpg",
+      "loadedAt": "2026-12-18T11:28:34Z",
+      "keywords": [
+        "Montenegro",
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye",
+        "montenegro"
+      ],
+      "places": []
+    },
+    {
       "id": "2bdf3c3d80ea8c68",
       "sourceId": "google-news-turkiye",
       "title": "Turkish Tourism Ends October and First Ten Months of 2026 in Negative Territory | Revenue Target Revised Downward",
@@ -524,6 +654,28 @@
       ]
     },
     {
+      "id": "5007de5c8cb1cce1",
+      "sourceId": "google-news-turkiye",
+      "title": "Türkiye, EU conduct technical talks for visa liberalization: Fidan",
+      "url": "https://www.hurriyetdailynews.com/turkiye-eu-conduct-technical-talks-for-visa-liberalization-fidan-229706",
+      "summary": "Türkiye’s top diplomat has announced that technical talks with the European Union are underway to secure visa-free Schengen travel for Turkish citizens, reiterating Ankara’s commitment to meeting the final six criteria for visa liberalization.",
+      "publisher": "Hürriyet Daily News",
+      "publisherUrl": "https://www.hurriyetdailynews.com",
+      "via": "CBMiqAFBVV95cUxQVXFhb0JMb1JzS2djMi1MZ0FxMTdTTG1MMWZxR3AycXFZVGZfVm1XNEJrUkduc0RQdHo4di1XUkNFeTFlSEhCWVMwTWZLY1JuV3VkU3BidTBVRDd1Y1ZHblJfTFI3UmYzUVRzanlYVUtpdndQZ1M4dVh3aXhmQ0ZjZXB3WTlpbUVEVVFLNFBwazVKOHNBWFFxYjh1RE9vX2pza1hmZHd5Njk",
+      "publishedAt": "2026-11-22T08:00:00.000Z",
+      "image": "https://image.hurimg.com/i/hurriyet/75/200x200/6b02d3ed9a30875a04578d80.jpg",
+      "loadedAt": "2026-12-18T11:28:34Z",
+      "keywords": [
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Ankara"
+      ]
+    },
+    {
       "id": "029ba1d8ee3f8736",
       "sourceId": "google-news-turkiye",
       "title": "'Just don't do it,' warns mum in plea after gran, 58, dies on Turkey holiday",
@@ -538,6 +690,26 @@
       "keywords": [
         "Türkiye",
         "Culture"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
+    {
+      "id": "59024cf6263cd14b",
+      "sourceId": "google-news-turkiye",
+      "title": "Türkiye to submit visa liberalization draft to parliament",
+      "url": "https://www.hurriyetdailynews.com/turkiye-to-submit-visa-liberalization-draft-to-parliament-229672",
+      "summary": "Türkiye plans to submit draft measures addressing the six remaining requirements for EU visa liberalization to parliament after budget debates, Foreign Minister Hakan Fidan said.",
+      "publisher": "Hürriyet Daily News",
+      "publisherUrl": "https://www.hurriyetdailynews.com",
+      "via": "CBMinwFBVV95cUxNcnNRZmptTkFlRmpvampaYWl1TnJWTDhRenpXLTJkb3U0blk3Q29Nbm5FUURJM20xUWdzbE5TS0VZTkV2MkRaRzBsV2VtY3ptZG5IY3I2MHl4MUp0RWxBdmN2NjRacGxuZnRFejZMRkxhMlJ0V01rWWl5cDFTTVlkMThxMk1tYjZWV0FSaU5VY293LVFJdUNzNldRczk3akU",
+      "publishedAt": "2026-11-21T08:00:00.000Z",
+      "image": "https://image.hurimg.com/i/hurriyet/75/200x200/6b014d653516f14679ccae24.jpg",
+      "loadedAt": "2026-12-18T11:28:34Z",
+      "keywords": [
+        "Türkiye"
       ],
       "destinations": [
         "turkiye"
@@ -606,6 +778,27 @@
       "loadedAt": "2026-12-15T08:28:53Z",
       "keywords": [
         "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
+    {
+      "id": "d8df3958ec5e9e7b",
+      "sourceId": "google-news-turkiye",
+      "title": "Turkey Earns More From Fewer Tourists, But Hotels Miss Out",
+      "url": "https://skift.com/2026/11/19/turkey-earns-more-from-fewer-tourists-but-hotels-miss-out/",
+      "summary": "Turkey earned 5% more from tourism in the third quarter from 1% fewer visitors, but hotels aren’t the ones capturing the gain.",
+      "publisher": "Skift",
+      "publisherUrl": "https://skift.com",
+      "via": "CBMikAFBVV95cUxORkU0Wjd3dkNha19IZnVFZTJFWHRRZVZXcC05UUpDX25OV3Fib1VuYjFKdW9WTUxrd2pzcS1tZkpPWGo5bWpsU241dXF6UjV6cHpnS1NKRUdKZm1iZmduS1NOQUF6QkE4N1ByZ09xMXhNVHFwbnpTRnRydWYzNDE3MlBPWkktaDNWa05TT3Y5M0I",
+      "publishedAt": "2026-11-19T08:00:00.000Z",
+      "image": "https://skift.com/wp-content/uploads/2023/01/Istanbul-Seqoya-Getty-scaled-e1682970050507.jpg?resize=1024,683",
+      "loadedAt": "2026-12-18T11:28:34Z",
+      "keywords": [
+        "Türkiye",
+        "Hotels"
       ],
       "destinations": [
         "turkiye"
