@@ -115,6 +115,8 @@ function agentFilesPlugin(): Plugin {
       );
       write('mcp-data.json', JSON.stringify(buildStaticMcpBundle(TOURS_DATA)));
       fs.copyFileSync(path.resolve(__dirname, 'server/static/mcp.php'), path.join(outDir, 'mcp.php'));
+      // Form notifications (contact, inquiries, newsletter) emailed via Hostinger SMTP.
+      fs.copyFileSync(path.resolve(__dirname, 'server/static/notify.php'), path.join(outDir, 'notify.php'));
 
       // Last: every HTML page gets exactly one Google tag right after <head>
       // (new static pages included); the build fails if a page can't.
