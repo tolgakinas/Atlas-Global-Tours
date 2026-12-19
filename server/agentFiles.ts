@@ -441,6 +441,13 @@ AddCharset utf-8 .md .txt .xml .json .html
   RewriteRule ^mcp/?$ /mcp.php [L]
   RewriteRule ^mcp-data\\.json$ - [R=404,L]
 
+  # Form notifications (contact, inquiries, newsletter), answered by notify.php,
+  # which emails them through Hostinger SMTP. The forms post to the same paths
+  # as on the Express server.
+  RewriteRule ^api/inquiries/notify/?$ /notify.php?type=inquiry [L]
+  RewriteRule ^api/newsletter/subscribe/?$ /notify.php?type=newsletter [L]
+  RewriteRule ^notify\\.php$ - [L]
+
   # Markdown for agents: "Accept: text/markdown" on the homepage gets /index.md.
   RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
   RewriteRule ^(index\\.html)?$ /index.md [L]
