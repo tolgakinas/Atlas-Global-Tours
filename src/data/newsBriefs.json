@@ -1,6 +1,102 @@
 {
-  "updatedAt": "2026-12-16T05:30:00Z",
+  "updatedAt": "2026-12-19T17:30:00Z",
   "items": [
+    {
+      "id": "brief-2026-12-19-istanbul-m12-metro-opens",
+      "title": "Istanbul opens a driverless metro line on the Asian side, free until New Year",
+      "summary": "Istanbul's new M12 metro line opens on 19 December 2026, running 13 km through Ümraniye, Ataşehir and Kadıköy on the Asian side. Nine of its 11 stations open now, and the city council voted to make rides free until the new year. The line connects with Marmaray and the M4 and M5 metro lines.",
+      "sourceTitle": "Istanbul's M12 metro line opens linking 3 districts, free until New Year's",
+      "publisher": "Türkiye Today",
+      "publisherUrl": "https://www.turkiyetoday.com",
+      "url": "https://www.turkiyetoday.com/nation/istanbuls-m12-metro-line-opens-linking-3-districts-free-until-new-years-3234784",
+      "publishedAt": "2026-12-19T00:00:02Z",
+      "addedAt": "2026-12-19T17:30:00Z",
+      "image": "/images/envato/istiklal-tram.webp",
+      "imageAlt": "Passengers on a red heritage tram on İstiklal Avenue in Istanbul",
+      "keywords": [
+        "Türkiye",
+        "Istanbul",
+        "Public Transport"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Istanbul"
+      ]
+    },
+    {
+      "id": "brief-2026-12-19-cappadocia-underground-cities-oral-history",
+      "title": "Cappadocia's underground cities get an oral-history project",
+      "summary": "A university project in Nevşehir will record how local people used Cappadocia's underground cities before they became museums. Over about 18 months, researchers will interview residents about 10 of the best-known sites, including Kaymaklı, and turn the stories into documentaries and books in Turkish and English for visitors.",
+      "sourceTitle": "Cappadocia's underground cities to be documented",
+      "publisher": "Hürriyet Daily News",
+      "publisherUrl": "https://www.hurriyetdailynews.com",
+      "url": "https://www.hurriyetdailynews.com/cappadocias-underground-cities-to-be-documented-230739",
+      "publishedAt": "2026-12-19T04:35:23Z",
+      "addedAt": "2026-12-19T17:30:00Z",
+      "image": "/images/envato/goreme-love-valley.webp",
+      "imageAlt": "Tall rock pillars in Love Valley near Göreme, Cappadocia",
+      "keywords": [
+        "Türkiye",
+        "Cappadocia",
+        "Heritage"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Cappadocia"
+      ]
+    },
+    {
+      "id": "brief-2026-12-19-tasteatlas-beyti-kebab-worlds-best-dish",
+      "title": "TasteAtlas names Türkiye's beyti kebab the world's best dish",
+      "summary": "Beyti kebab, ground meat grilled on a skewer, wrapped in lavash and served with tomato sauce, butter and yogurt, tops TasteAtlas's 2026-2027 list of the world's 100 best dishes. Eight Turkish dishes made the list, and Istanbul ranked third among food cities, after Tokyo and Paris.",
+      "sourceTitle": "TasteAtlas names Türkiye's 'Beyti kebab' world's best dish",
+      "publisher": "Hürriyet Daily News",
+      "publisherUrl": "https://www.hurriyetdailynews.com",
+      "url": "https://www.hurriyetdailynews.com/tasteatlas-names-turkiyes-beyti-kebab-worlds-best-dish-230733",
+      "publishedAt": "2026-12-19T04:34:27Z",
+      "addedAt": "2026-12-19T17:30:00Z",
+      "image": "/images/tours/shortbreak-eastern-turkiye/plate-of-kebabs-with-grilled-tomatoes-sumac-onions-and-rice.webp",
+      "imageAlt": "Plate of grilled kebabs with roasted tomatoes, sumac onions and rice",
+      "keywords": [
+        "Türkiye",
+        "Istanbul",
+        "Food"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Istanbul"
+      ]
+    },
+    {
+      "id": "brief-2026-12-18-istanbul-airport-europes-busiest",
+      "title": "Istanbul Airport is Europe's busiest for daily flights",
+      "summary": "Istanbul Airport handled an average of 1,318 flights a day between 7 and 13 December, the most in Europe, according to EUROCONTROL figures cited by Türkiye's transport minister. Madrid, Paris Charles de Gaulle, London Heathrow and Amsterdam followed. Istanbul's second airport, Sabiha Gökçen, came tenth with 740 daily flights.",
+      "sourceTitle": "Istanbul Airport ranks as Europe's busiest with 1,318 daily flights",
+      "publisher": "Hürriyet Daily News",
+      "publisherUrl": "https://www.hurriyetdailynews.com",
+      "url": "https://www.hurriyetdailynews.com/istanbul-airport-ranks-as-europes-busiest-with-1-318-daily-flights-230718",
+      "publishedAt": "2026-12-18T05:54:00Z",
+      "addedAt": "2026-12-19T17:30:00Z",
+      "image": "/images/envato/hagia-sophia-aerial.webp",
+      "imageAlt": "Aerial view of Hagia Sophia with the Bosphorus and Istanbul beyond",
+      "keywords": [
+        "Türkiye",
+        "Istanbul",
+        "Airports"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Istanbul"
+      ]
+    },
     {
       "id": "brief-2026-12-15-iga-unifree-uniga-duty-free",
       "title": "Istanbul Airport and Unifree team up on a new duty-free company",
@@ -13,9 +109,18 @@
       "addedAt": "2026-12-16T05:30:00Z",
       "image": "/images/envato/grand-bazaar-lamps.webp",
       "imageAlt": "Coloured mosaic lamps hanging in a shop in Istanbul's Grand Bazaar",
-      "keywords": ["Türkiye", "Istanbul", "Airports", "Shopping"],
-      "destinations": ["turkiye"],
-      "places": ["Istanbul"]
+      "keywords": [
+        "Türkiye",
+        "Istanbul",
+        "Airports",
+        "Shopping"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Istanbul"
+      ]
     },
     {
       "id": "brief-2026-12-15-pegasus-istanbul-bukhara",
@@ -29,9 +134,18 @@
       "addedAt": "2026-12-16T05:30:00Z",
       "image": "/images/tours/istanbul-short-break-tour/blue-mosque-minarets-seen-between-the-domes-of-hagia-sophia-istanbul.webp",
       "imageAlt": "Minarets of the Blue Mosque seen between the domes of Hagia Sophia in Istanbul",
-      "keywords": ["Türkiye", "Istanbul", "Flights", "Silk Road"],
-      "destinations": ["turkiye"],
-      "places": ["Istanbul"]
+      "keywords": [
+        "Türkiye",
+        "Istanbul",
+        "Flights",
+        "Silk Road"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Istanbul"
+      ]
     }
   ]
 }
