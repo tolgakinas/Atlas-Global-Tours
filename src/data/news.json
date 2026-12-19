@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T11:28:34Z",
+  "updatedAt": "2026-12-19T10:53:47Z",
   "items": [
     {
       "id": "773e49911b89aa77",
@@ -187,31 +187,6 @@
       "places": []
     },
     {
-      "id": "acc48ff136d72f0f",
-      "sourceId": "google-news-turkiye",
-      "title": "Türkiye: One of the Most Diverse Destinations for International Travelers",
-      "url": "https://www.globalrescue.com/common/blog/detail/turkiye-diverse-destination-international-travelers/",
-      "summary": "Planning Türkiye travel? Explore Istanbul, Cappadocia, ancient ruins, coastal adventure, business opportunities and safety considerations.",
-      "publisher": "Global Rescue LLC",
-      "publisherUrl": "https://www.globalrescue.com",
-      "via": "CBMiogFBVV95cUxPd25zRlZsSERfelRZWXd0NndHTFZ0NnloNnlVUjI3Q05mdUxjUm9MejJMdkNULWNPS1BVQkZSemJUVnVELVJWV0dyRTdwQ3hXVTFjY0RtLU9OWG5jNE91TzNGdjlqbGVRQjluWlpRRVc0Y3N3eHZVeFktczN1b2pFR0MxbHY5RlY4UUtqcW43U0syU0lWRmhEbTVOSTJyN0lCQUE",
-      "publishedAt": "2026-12-09T16:12:49.000Z",
-      "loadedAt": "2026-12-15T08:28:53Z",
-      "keywords": [
-        "Türkiye",
-        "History",
-        "Outdoors",
-        "Beaches & Islands"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": [
-        "Istanbul",
-        "Cappadocia"
-      ]
-    },
-    {
       "id": "eaa18880134c7798",
       "sourceId": "suitcase",
       "title": "At This Japanese Hotel You Can Meet the Maker Who Designed Your Room",
@@ -231,6 +206,32 @@
         "japan"
       ],
       "places": []
+    },
+    {
+      "id": "acc48ff136d72f0f",
+      "sourceId": "google-news-turkiye",
+      "title": "Türkiye: One of the Most Diverse Destinations for International Travelers",
+      "url": "https://www.globalrescue.com/common/blog/detail/turkiye-diverse-destination-international-travelers/",
+      "summary": "Planning Türkiye travel? Explore Istanbul, Cappadocia, ancient ruins, coastal adventure, business opportunities and safety considerations.",
+      "publisher": "Global Rescue LLC",
+      "publisherUrl": "https://www.globalrescue.com",
+      "via": "CBMiogFBVV95cUxPd25zRlZsSERfelRZWXd0NndHTFZ0NnloNnlVUjI3Q05mdUxjUm9MejJMdkNULWNPS1BVQkZSemJUVnVELVJWV0dyRTdwQ3hXVTFjY0RtLU9OWG5jNE91TzNGdjlqbGVRQjluWlpRRVc0Y3N3eHZVeFktczN1b2pFR0MxbHY5RlY4UUtqcW43U0syU0lWRmhEbTVOSTJyN0lCQUE",
+      "publishedAt": "2026-12-09T08:00:00.000Z",
+      "loadedAt": "2026-12-15T08:28:53Z",
+      "updatedAt": "2026-12-19T10:53:47Z",
+      "keywords": [
+        "Türkiye",
+        "History",
+        "Outdoors",
+        "Beaches & Islands"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Istanbul",
+        "Cappadocia"
+      ]
     },
     {
       "id": "06a1bec75d96c1be",
@@ -429,6 +430,29 @@
       "places": []
     },
     {
+      "id": "60a0a8776be4832e",
+      "sourceId": "google-news-turkiye",
+      "title": "Paloma Diamond Awards put Belgium–Türkiye tourism ties in the spotlight",
+      "url": "https://traveltomorrow.com/paloma-diamond-awards-put-belgium-turkiye-tourism-ties-in-the-spotlight/",
+      "summary": "Paloma Hotels Group honoured its leading Belgian travel partners at the 15th Paloma Diamond Awards on 1 December 2026 at Egmont Palace in Brussels. The ceremony […]",
+      "publisher": "Travel Tomorrow",
+      "publisherUrl": "https://traveltomorrow.com",
+      "via": "CBMioAFBVV95cUxPR0JXQ0luN3BYcm1WU1dmd3duMmpsUkRwajV6SVlzQktZeUlLWDI1akNvdXBJeERFd2VFU1JaaGQ3b29jY1Y5OFJlZ0wwdkVNNW9DVXBpM3BJbllzdFVmZTBwMThfMC1qUlZ2SDlaR2Z0eG9ZQkNaV3FlNXV6OHJ5TzFFM2RCNUk4bjdFbVBFNEFTcVFHSjVfLVJpOXRaUU5v",
+      "publishedAt": "2026-12-02T08:00:00.000Z",
+      "image": "https://traveltomorrow.com/wp-content/uploads/2026/12/PalomaDiamondAwards-7-scaled.jpg#189521",
+      "loadedAt": "2026-12-19T10:53:47Z",
+      "keywords": [
+        "Belgium",
+        "Türkiye",
+        "Brussels",
+        "Hotels"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
+    {
       "id": "c08d9e0f88e3f70e",
       "sourceId": "google-news-turkiye",
       "title": "Travel Agencies Receive Government Payment For Bringing Tourists To Turkey Via Certain Airports During April And May 2016",
@@ -471,6 +495,30 @@
       "places": [
         "Istanbul",
         "Antalya"
+      ]
+    },
+    {
+      "id": "78907c81e30e709e",
+      "sourceId": "google-news-turkiye",
+      "title": "HMRC issues warning to UK travellers heading to Turkey and Dubai",
+      "url": "https://www.bournemouthecho.co.uk/news/26770800.hmrc-warning-uk-travellers-heading-turkey-dubai/",
+      "summary": "HMRC warns that gangs are offering trips in return for smuggling cigarettes into the UK, with millions seized from air passengers.",
+      "publisher": "Bournemouth Echo",
+      "publisherUrl": "https://www.bournemouthecho.co.uk",
+      "via": "CBMinAFBVV95cUxNcF9FTFRSNzhLVk05dW5yTC1SSU5YaXNqWWtfblViaHBqQjNPdEdEalFLYmNsOFVhODFpYWxwLVpRd2s3ZkhMTF96T3RlLXEweG56blh6VVhoSmk3a1NoQmZCWFY5bExiMW1qOHh1YldoM1FDZ1RyLVp3N3pGbU5sSnFIV2FFd256QXRhR2lscFlVZmM3SGJYNzhKeGM",
+      "publishedAt": "2026-11-28T08:00:00.000Z",
+      "image": "https://www.bournemouthecho.co.uk/resources/images/21025248.jpg?type=og-image",
+      "loadedAt": "2026-12-19T10:53:47Z",
+      "keywords": [
+        "Türkiye",
+        "Dubai"
+      ],
+      "destinations": [
+        "turkiye",
+        "uae"
+      ],
+      "places": [
+        "Dubai"
       ]
     },
     {
@@ -761,47 +809,6 @@
       "destinations": [
         "turkiye",
         "morocco"
-      ],
-      "places": []
-    },
-    {
-      "id": "c8876110ff21e62d",
-      "sourceId": "google-news-turkiye",
-      "title": "Is it safe to travel to Turkey? Foreign Office updates advice for tourists",
-      "url": "https://www.independent.co.uk/travel/news-and-advice/url-turkey-safe-travel-fcdo-advice-us-iran-b3087891.html",
-      "summary": "Holidays have been operating as normal in Turkey despite nearby conflict in the Middle East",
-      "publisher": "The Independent",
-      "publisherUrl": "https://www.independent.co.uk",
-      "via": "CBMirgFBVV95cUxPMlctSlF3UkJLMXNMbVRZemZncFQ0WkZMVnBlR21fTXRnRDI0a1lZcURZNmF6bF82NkQ3T1R5QVBuSU5aXzQyajg1bGVtOWtWUjBzVDV6eWhUeVRub2ozT0hTWTJWNnRtZTQxclBzWlRLMzQ2Qzh2anhJbG5pSk9BR3ZFSUllR3hNM21hU3JMd2w2bGgwcWRZTHVIdDliMzQ2VllUOVVicGFFV1JmWFE",
-      "publishedAt": "2026-11-19T08:00:00.000Z",
-      "image": "https://static.independent.co.uk/2026/09/21/7/00/iStock-2229977143.jpeg?trim=0,0,0,0&width=1200&height=800&crop=1200:800",
-      "loadedAt": "2026-12-15T08:28:53Z",
-      "keywords": [
-        "Türkiye"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": []
-    },
-    {
-      "id": "d8df3958ec5e9e7b",
-      "sourceId": "google-news-turkiye",
-      "title": "Turkey Earns More From Fewer Tourists, But Hotels Miss Out",
-      "url": "https://skift.com/2026/11/19/turkey-earns-more-from-fewer-tourists-but-hotels-miss-out/",
-      "summary": "Turkey earned 5% more from tourism in the third quarter from 1% fewer visitors, but hotels aren’t the ones capturing the gain.",
-      "publisher": "Skift",
-      "publisherUrl": "https://skift.com",
-      "via": "CBMikAFBVV95cUxORkU0Wjd3dkNha19IZnVFZTJFWHRRZVZXcC05UUpDX25OV3Fib1VuYjFKdW9WTUxrd2pzcS1tZkpPWGo5bWpsU241dXF6UjV6cHpnS1NKRUdKZm1iZmduS1NOQUF6QkE4N1ByZ09xMXhNVHFwbnpTRnRydWYzNDE3MlBPWkktaDNWa05TT3Y5M0I",
-      "publishedAt": "2026-11-19T08:00:00.000Z",
-      "image": "https://skift.com/wp-content/uploads/2023/01/Istanbul-Seqoya-Getty-scaled-e1682970050507.jpg?resize=1024,683",
-      "loadedAt": "2026-12-18T11:28:34Z",
-      "keywords": [
-        "Türkiye",
-        "Hotels"
-      ],
-      "destinations": [
-        "turkiye"
       ],
       "places": []
     }
