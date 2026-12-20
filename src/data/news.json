@@ -1,6 +1,27 @@
 {
-  "updatedAt": "2026-12-19T10:53:47Z",
+  "updatedAt": "2026-12-20T10:56:48Z",
   "items": [
+    {
+      "id": "9d6f97d942ae9ca0",
+      "sourceId": "google-news-turkiye",
+      "title": "Turkey issues travel alert for Kyrgyzstan amid protests",
+      "url": "https://en.yenisafak.com/turkiye/turkey-issues-travel-alert-for-kyrgyzstan-amid-protests-3551047",
+      "summary": "Foreign Ministry asks citizens to refrain from visiting Central Asian country unless necessary",
+      "publisher": "Yeni Safak English",
+      "publisherUrl": "https://en.yenisafak.com",
+      "via": "CBMinAFBVV95cUxNVG9zcF9YdTFJQ05sTDNYdTVaSE1vSk93cVRSSnRlNkZ2RFlzQTljSjRwcnhHRl9pWGRwaE5DSEhvbTVYcjZDOEoydWdjTWt3QzQ2MERrRlBEUG5qWFYzSEUyMTR5eGxLS0lXd21qRTNvQUFkSy1TR0NpNkJYbEJhMU9aQU5FaHM0RUZLdDljZ2twTFRTQzZRNl9TSE4",
+      "publishedAt": "2026-12-18T22:06:50.000Z",
+      "image": "https://img.piri.net/resim/imagecrop/2020/10/06/02/49/resized_2c973-be5b2d4ddissssss.jpg",
+      "loadedAt": "2026-12-20T10:56:48Z",
+      "keywords": [
+        "Kyrgyzstan",
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
     {
       "id": "773e49911b89aa77",
       "sourceId": "cntraveler",
@@ -34,6 +55,27 @@
       "image": "https://www.boxofficemojo.com/og-image.png",
       "loadedAt": "2026-12-18T11:28:34Z",
       "keywords": [
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
+    {
+      "id": "246b8d360b16866a",
+      "sourceId": "google-news-turkiye",
+      "title": "First trip of Léon XIV to Turkey then to Lebanon at the end of November",
+      "url": "https://beninwebtv.com/en/first-trip-of-leon-xiv-to-turkey-then-to-lebanon-at-the-end-of-november/",
+      "summary": "The Vatican announced Tuesday 7 October that Pope Léon XIV will travel to Turkey then Lebanon from 27 November to 2 December for his f",
+      "publisher": "beninwebtv.com",
+      "publisherUrl": "https://beninwebtv.com",
+      "via": "CBMinwFBVV95cUxORTREcHVIVXBrVVNaSEZRMkRKaTFOQ2VvLUVEelZKWmtIZW4wbDZ4Q2NaS2dnUWlaWllaNTl6ZDlCR1ZhMnA4Rkg5T0JvaU81UDZGS1I0UFZRTThoN19wQU52c3RfRFJTUUNSc3VSUnpXLWNoczlDVmJ0TXFQQm1wOUZ5bkUtNVIwbGdkY3NQenZ6ZERoZUpJbHhBUURrTnM",
+      "publishedAt": "2026-12-15T17:20:59.000Z",
+      "image": "https://beninwebtv.com/en/wp-content/uploads/sites/3/2026/10/pape-leon-xiv-archive-en-b1af78be4613.webp",
+      "loadedAt": "2026-12-20T10:56:48Z",
+      "keywords": [
+        "Lebanon",
         "Türkiye"
       ],
       "destinations": [
@@ -258,6 +300,52 @@
       "places": []
     },
     {
+      "id": "6c519bfa4d94210a",
+      "sourceId": "google-news-turkiye",
+      "title": "Month-long Turkey holiday that's CHEAPER than rent - including flights & luggage",
+      "url": "https://www.thesun.ie/travel/18032350/cheaper-turkey-holiday-includes-flights-luggage/",
+      "summary": "RISING rents looming over our heads is a constant Debbie Downer but why not ditch your flat and swap it for a sunny spot abroad? EasyJet has revealed that a 28-night escape to Turkey costs up to £3…",
+      "publisher": "The Irish Sun",
+      "publisherUrl": "https://www.thesun.ie",
+      "via": "CBMijwFBVV95cUxNMU5zZm5RSlRoMXZNMGg2U2ZDOHBzMENmQnA0blJ6RzBBMUpKeVQ0eEJ5Z3NINDRMYm1wYkduN1BjbHBZdjJyaUgxbkw0aWpaQUtqUC1tUEpsU3pKeWlSc3NFTldIZFd5eF9sM1B1eGo2VHl4d2o1YlREbGRUN1gxLWd3YUVlOWlKbDhnczdaWQ",
+      "publishedAt": "2026-12-08T08:00:00.000Z",
+      "image": "https://www.thesun.ie/wp-content/uploads/sites/3/2026/12/stunning-aerial-view-side-ancient-1128381326.jpg?quality=90&strip=all&w=1920&h=1080&crop=1",
+      "imageAlt": "An image collage containing 3 images, Image 1 shows Aerial view of Side Ancient City in Antalya, showing its peninsula location, ruins, harbor, and coastline, Image 2 shows An aerial view of the Sun City Apartments complex, featuring a large outdoor swimming pool surrounded by palm trees, sun loungers, and multi-story hotel buildings with orange-tiled roofs, Image 3 shows Sun City Apartments with a swimming pool and water slide in Turkey",
+      "loadedAt": "2026-12-20T10:56:48Z",
+      "keywords": [
+        "Türkiye",
+        "Culture",
+        "Air Travel"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
+    {
+      "id": "ea117ce9df229e56",
+      "sourceId": "google-news-turkiye",
+      "title": "Ömer Karaca calls on Türkiye to subsidize Germany flights",
+      "url": "https://www.turizmekonomi.com/omer-karaca-calls-on-turkiye-to-subsidize-germany-flights",
+      "summary": "Schmetterling CEO Ömer Karaca says security concerns, price perceptions and reduced flight capacity are affecting German demand for Türkiye.",
+      "publisher": "Turizm Ekonomi",
+      "publisherUrl": "https://www.turizmekonomi.com",
+      "via": "CBMikAFBVV95cUxNZmI1LVFXLVpwM3JiS3hWUlRVdlpvTHVzbGVDdXd4Ump0MnB2a253N0NuQ2VZOVJITVB0S3J5MTB2dnhiV2p6Nl8xcEtQRlk1d24ybU9IUVlLYnktc1NCcE9OUkNBdjlUNDIwQ2otTnJjNWo5VVJmX2d6UTl4bW9ZRkFvcjNfUnRxZnZVblM1czE",
+      "publishedAt": "2026-12-06T08:00:00.000Z",
+      "image": "https://turizmekonomicom.teimg.com/crop/1280x720/turizmekonomi-com/uploads/2026/12/te-2026/2026-aralik/omer-karaca-ttn.jpg",
+      "imageAlt": "Ömer Karaca calls on Türkiye to subsidize Germany flights",
+      "loadedAt": "2026-12-20T10:56:48Z",
+      "keywords": [
+        "Germany",
+        "Türkiye",
+        "Air Travel"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
+    {
       "id": "3b5f96513821e855",
       "sourceId": "google-news-turkiye",
       "title": "Travel to Turkey from Australia: visas, costs, safety and tips",
@@ -414,12 +502,13 @@
       "title": "How Much Does It Cost to Travel to Turkey in 2026? A Budget Guide for Archaeology Lovers",
       "url": "https://popular-archaeology.com/article/how-much-does-it-cost-to-travel-to-turkey-in-2026-a-budget-guide-for-archaeology-lovers/",
       "summary": "",
-      "publisher": "Popular Archeology",
+      "publisher": "Popular Archaeology",
       "publisherUrl": "https://popular-archaeology.com",
       "via": "CBMixwFBVV95cUxQd01BeWNlS3lXLXNRWVQxUDFEYjRnbWhwZnd1QkhhaS1Fdjd0VkFKZUM2Nk56QkdVM01qQ0FqQ2UtS280bnkzSmZZWktzSjFsNUx2T1JlbkNTMUp3UEdONjFacFpycFVxNGswdnJoSlRfa3pvTnhIQlljcEFiX05GNklwRjB5WXppMXJ6Y3doRHNvTWZ3ZFJadHR2aTR3eU9oaWVRekhqajNoeUt5akVFeEZhSDBHajZvV3hrSTNhc2k1NEVrNVZB",
       "publishedAt": "2026-12-02T16:56:18.000Z",
       "image": "https://popular-archaeology.com/wp-content/uploads/2026/12/ephesussite.jpg",
       "loadedAt": "2026-12-15T08:28:53Z",
+      "updatedAt": "2026-12-20T10:56:48Z",
       "keywords": [
         "Türkiye",
         "History"
@@ -446,6 +535,27 @@
         "Türkiye",
         "Brussels",
         "Hotels"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
+    {
+      "id": "03ce2f00b29bb0c1",
+      "sourceId": "google-news-turkiye",
+      "title": "Yağcı: Türkiye is getting the price its tourism deserves",
+      "url": "https://www.turizmekonomi.com/yagci-turkiye-is-getting-the-price-its-tourism-deserves",
+      "summary": "TÜROFED President Erkan Yağcı said Türkiye was increasingly receiving prices that reflect its tourism service quality, while highlighting costs and competitiveness.",
+      "publisher": "Turizm Ekonomi",
+      "publisherUrl": "https://www.turizmekonomi.com",
+      "via": "CBMijgFBVV95cUxPSWtNR19SZ0phbnhFb29pWVhhWl85MTloVEk4OHBzSk8xeFFITWNYdTd1eU9naUprUTJDaGhwVFUtMWxYZ1JtNTY5aWVlZlF0Mkl2VXZsUWJsZTR0WXB1WWNRQWdwNjZORFRLdGViQmd6SUxEVjFBalpreEVsZjYwRDlUV1F1ZUw1eWVHUjNn",
+      "publishedAt": "2026-12-02T08:00:00.000Z",
+      "image": "https://turizmekonomicom.teimg.com/crop/1280x720/turizmekonomi-com/uploads/2026/12/te-2026/2026-aralik/erkan-yagci-ttn.jpg",
+      "imageAlt": "Yağcı: Türkiye is getting the price its tourism deserves",
+      "loadedAt": "2026-12-20T10:56:48Z",
+      "keywords": [
+        "Türkiye"
       ],
       "destinations": [
         "turkiye"
@@ -482,9 +592,10 @@
       "publisher": "Travel Tomorrow",
       "publisherUrl": "https://traveltomorrow.com",
       "via": "CBMihgFBVV95cUxOc1ZvS25IdFZ3QkQxX2tlN0Jtc0Vfc2pOVllmQnpyQUhPdDE3NmQ1eXhRWnUyX293RWUwalBEdmVfQ2Z3NlJXUDhLTDZ2ZEZFMWVYdS1VTm9NaGRYRGxjd0tTdkRvSjAzdjMyZ054UEpqckZzdG1vNVZFZU5VSVlfUVdhYmI0UQ",
-      "publishedAt": "2026-11-30T16:29:42.000Z",
+      "publishedAt": "2026-11-30T08:00:00.000Z",
       "image": "https://traveltomorrow.com/wp-content/uploads/2026/04/Bagci-opinion-RS.png",
       "loadedAt": "2026-12-15T08:28:53Z",
+      "updatedAt": "2026-12-20T10:56:48Z",
       "keywords": [
         "Türkiye",
         "Air Travel"
@@ -638,6 +749,29 @@
       "places": []
     },
     {
+      "id": "b5bddd7274c0f62c",
+      "sourceId": "google-news-turkiye",
+      "title": "Antalya targets year-round tourism with EXPO plan",
+      "url": "https://www.hurriyetdailynews.com/antalya-targets-year-round-tourism-with-expo-plan-229875",
+      "summary": "Culture and Tourism Minister Mehmet Nuri Ersoy has announced the Mediterranean province of Antalya’s EXPO grounds will host international congresses and fairs in winter and spring to boost visitor numbers.",
+      "publisher": "Hürriyet Daily News",
+      "publisherUrl": "https://www.hurriyetdailynews.com",
+      "via": "CBMilAFBVV95cUxOTXg5MWFUOWJfYmNVaVBnbENNTGozdl9Xb0NwbUNxMDF0cXVIcGFNc3dyLXBqWUtubkJWeE1TVjRwczA4LWZSSlVGUzRoNnA2SkRiQ2dLcG92ZmJMb2p3bW8wV2V4TVlicktHemZNRVE3djl4N2UyX0F2SW8zYzZtMVlFVWk1dF93ZGFoQjhINEtPTEVD",
+      "publishedAt": "2026-11-26T08:04:13.000Z",
+      "image": "https://image.hurimg.com/i/hurriyet/75/200x200/6b081211bb1c24f618126d60.jpg",
+      "loadedAt": "2026-12-20T10:56:48Z",
+      "keywords": [
+        "Culture",
+        "Winter Travel"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Antalya"
+      ]
+    },
+    {
       "id": "2bdf3c3d80ea8c68",
       "sourceId": "google-news-turkiye",
       "title": "Turkish Tourism Ends October and First Ten Months of 2026 in Negative Territory | Revenue Target Revised Downward",
@@ -722,95 +856,6 @@
       "places": [
         "Ankara"
       ]
-    },
-    {
-      "id": "029ba1d8ee3f8736",
-      "sourceId": "google-news-turkiye",
-      "title": "'Just don't do it,' warns mum in plea after gran, 58, dies on Turkey holiday",
-      "url": "https://www.manchestereveningnews.co.uk/news/uk-news/just-dont-it-warns-mum-34932646",
-      "summary": "Amanda was rushed to intensive care after collapsing during her holiday and died after being put on life support",
-      "publisher": "Manchester Evening News",
-      "publisherUrl": "https://www.manchestereveningnews.co.uk",
-      "via": "CBMijAFBVV95cUxPY0tnY1FpalhCajNtMUF4Q0NqSG82ZTlvNTMtV3hTZUc1NGJhQ1NEOW9vUVNfcjktdnFYSVBiX1VDSFVhQzBPdFBVTEhONWQ5Vy14M0NfWkJ6NjRqTFVIVTFucm1MZnNETHBRd2d1ck5NYno1T2ViT3lON3pIWEVLVnhPS2h2blBZbVUtMtIBkgFBVV95cUxOTXJWWFU2ZEtvamNlQ1ZuVF95QW15MDRLQUlCazk0SXY5cWhmQWU3aGloZ1FwZkJiZmhlYkFiY0NYWWk4WHpDVlJqODdwN3NqbmdOQ3k0Y2dUUkw1YVczOTZ0THNLdEdSeUYwMnJicEJPdU1PMkllUjdpcTM1RFAtT3loTVlIUlFvTFgwNXZXTGFBdw",
-      "publishedAt": "2026-11-21T08:00:00.000Z",
-      "image": "https://i2-prod.manchestereveningnews.co.uk/article34932645.ece/ALTERNATES/s1200d/0_SWNS_TURKEY_HEART_004_179885_0000486.jpg",
-      "loadedAt": "2026-12-16T01:23:40Z",
-      "keywords": [
-        "Türkiye",
-        "Culture"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": []
-    },
-    {
-      "id": "59024cf6263cd14b",
-      "sourceId": "google-news-turkiye",
-      "title": "Türkiye to submit visa liberalization draft to parliament",
-      "url": "https://www.hurriyetdailynews.com/turkiye-to-submit-visa-liberalization-draft-to-parliament-229672",
-      "summary": "Türkiye plans to submit draft measures addressing the six remaining requirements for EU visa liberalization to parliament after budget debates, Foreign Minister Hakan Fidan said.",
-      "publisher": "Hürriyet Daily News",
-      "publisherUrl": "https://www.hurriyetdailynews.com",
-      "via": "CBMinwFBVV95cUxNcnNRZmptTkFlRmpvampaYWl1TnJWTDhRenpXLTJkb3U0blk3Q29Nbm5FUURJM20xUWdzbE5TS0VZTkV2MkRaRzBsV2VtY3ptZG5IY3I2MHl4MUp0RWxBdmN2NjRacGxuZnRFejZMRkxhMlJ0V01rWWl5cDFTTVlkMThxMk1tYjZWV0FSaU5VY293LVFJdUNzNldRczk3akU",
-      "publishedAt": "2026-11-21T08:00:00.000Z",
-      "image": "https://image.hurimg.com/i/hurriyet/75/200x200/6b014d653516f14679ccae24.jpg",
-      "loadedAt": "2026-12-18T11:28:34Z",
-      "keywords": [
-        "Türkiye"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": []
-    },
-    {
-      "id": "8608dc39caf8259d",
-      "sourceId": "google-news-turkiye",
-      "title": "Türkiye asks EU to ease Schengen visa processes at first Ankara talks with Commission",
-      "url": "https://www.turkiyetoday.com/region/turkiye-asks-eu-to-ease-schengen-visa-processes-at-first-ankara-talks-with-commission-3232788",
-      "summary": "Türkiye asks Schengen states and the European Commission to ease visa procedures for Turkish citizens while keeping visa-free travel as its main goal",
-      "publisher": "Türkiye Today",
-      "publisherUrl": "https://www.turkiyetoday.com",
-      "via": "CBMiyAFBVV95cUxPM1IxbE41VkNGSUFhN1Q0MXVVNXF4NFF6R1ZsS3hlWVFZbVBtSmJzQ01md3B4bGxKQjNqZzJrSUZSY3hLbDM3MWstM2lSdkVlbmstZ3VJeS1LUlhaOF9tSExnMjE4UnoxZmV0U1JhanRIWVJiSloweG01dUZMSjZkLWtaRHdFYzRBQzlkNVpUczBWQlZ0UTR2SFZ5TG1qN3pVMkRXRERNUEZ6el95bXVSUk1BeDRtenliUFRNbzVHam5RY0ZZTG9ieg",
-      "publishedAt": "2026-11-20T08:00:00.000Z",
-      "image": "https://img.turkiyetoday.com/images/2026/11/19/turkiye-asks-eu-to-ease-schengen-visa-processes-at-first-ankara-talks-with-commission-3232788_20261119184141.jpeg",
-      "imageAlt": "Türkiye asks EU to ease Schengen visa processes at first Ankara talks with Commission",
-      "loadedAt": "2026-12-15T08:28:53Z",
-      "keywords": [
-        "Türkiye"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": [
-        "Ankara"
-      ]
-    },
-    {
-      "id": "37339abae8f9fdc4",
-      "sourceId": "google-news-turkiye",
-      "title": "Turkey, Morocco or a Swiss chalet? These are the new holiday-home hotspots for Britons",
-      "url": "https://www.telegraph.co.uk/travel/destinations/turkey-morocco-holiday-homes/",
-      "summary": "Rising costs and restrictive rules means the number of Britons owning properties in Spain has fallen. So where are we going instead?",
-      "publisher": "The Telegraph",
-      "publisherUrl": "https://www.telegraph.co.uk",
-      "via": "CBMigwFBVV95cUxOdE9BMlRPNTVSV2dXcXczYjl0WXhSREVjTUVIVnFVVGZWYkhXbkNueERnd0xTM0pCMThUYmQ5MjQtcFlTWG0yRUJNbHJQbVJ2WmRoM0QzcmxscUZxQzRnUVV1WlQtTm9WYkVDRGpjOTJSV2haeEJjX2VqTzBIZE56akdYQQ",
-      "publishedAt": "2026-11-20T08:00:00.000Z",
-      "image": "https://www.telegraph.co.uk/content/dam/briefs/2026/11/18/TELEMMGLPICT000512098500_17949996990530_trans_NvBQzQNjv4BqCvnljnVop3UHHJ2W1bCD8KK-r2Ah7ESvpwotPkTLueI.jpeg?impolicy=OG-Standard",
-      "loadedAt": "2026-12-16T01:23:40Z",
-      "keywords": [
-        "Spain",
-        "Morocco",
-        "Türkiye",
-        "Switzerland",
-        "Culture"
-      ],
-      "destinations": [
-        "turkiye",
-        "morocco"
-      ],
-      "places": []
     }
   ]
 }
