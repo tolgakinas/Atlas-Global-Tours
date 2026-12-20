@@ -1,6 +1,31 @@
 {
-  "updatedAt": "2026-12-19T17:30:00Z",
+  "updatedAt": "2026-12-20T05:30:00Z",
   "items": [
+    {
+      "id": "brief-2026-12-19-istanbul-new-year-luck-rituals",
+      "title": "How Istanbul gathers luck for the new year",
+      "summary": "Türkiye Today walks through the small rituals Istanbul keeps for New Year's Eve: stocking up on nuts and Turkish delight around the Spice Bazaar, a glass of boza in Vefa, roasted chestnuts on İstiklal, a kokina bouquet kept fresh for luck, wearing red, a game of tombala and a pomegranate smashed at the door at midnight.",
+      "sourceTitle": "Keep the kokina, smash the pomegranate: Istanbul's guide to a lucky year",
+      "publisher": "Türkiye Today",
+      "publisherUrl": "https://www.turkiyetoday.com",
+      "url": "https://www.turkiyetoday.com/lifestyle/how-istanbul-celebrates-the-holiday-season-from-lucky-flowers-to-midnight-rituals-kee-3234742",
+      "publishedAt": "2026-12-19T06:03:20Z",
+      "addedAt": "2026-12-20T05:30:00Z",
+      "image": "/images/tours/immersive-eastern-western-turkey/stall-of-turkish-delight-and-dried-fruit-at-the-spice-bazaar-istanbul.webp",
+      "imageAlt": "Stall of Turkish delight and dried fruit at the Spice Bazaar in Istanbul",
+      "keywords": [
+        "Türkiye",
+        "Istanbul",
+        "Culture",
+        "Food"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Istanbul"
+      ]
+    },
     {
       "id": "brief-2026-12-19-istanbul-m12-metro-opens",
       "title": "Istanbul opens a driverless metro line on the Asian side, free until New Year",
