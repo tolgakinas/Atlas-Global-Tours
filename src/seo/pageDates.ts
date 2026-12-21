@@ -8,6 +8,7 @@
  * unrelated edit does not make every page look new.
  */
 import PAGE_DATES_JSON from '../data/pageDates.json';
+import TOUR_CONTENT_DATES_JSON from '../data/tourContentDates.json';
 
 export interface PageDateEntry {
   /** YYYY-MM-DD */
@@ -17,6 +18,12 @@ export interface PageDateEntry {
 }
 
 export const PAGE_DATES = PAGE_DATES_JSON as Record<string, PageDateEntry>;
+
+/**
+ * When each tour's own details (copy, itinerary, inclusions, prices) last changed,
+ * keyed by slug. Site-wide sections do not move it; see server/tourContentDates.ts.
+ */
+export const TOUR_CONTENT_DATES = TOUR_CONTENT_DATES_JSON as Record<string, PageDateEntry>;
 
 /** YYYY-MM-DD from an ISO date or timestamp, or null when it is not a date. */
 export function isoDay(value: string | null | undefined): string | null {
@@ -36,9 +43,18 @@ export function pageUpdatedDay(path: string, newer: Array<string | null | undefi
   return newestDay([PAGE_DATES[path]?.updated, ...newer]);
 }
 
-/** Last-updated day of a tour page. A tour edited in the admin after the recorded date shows that edit's date. */
+/**
+ * Last-updated day shown for a tour: when its own details last changed, or a newer
+ * admin edit. Falls back to the whole-page date for a tour not yet recorded.
+ */
 export function tourUpdatedDay(tour: { slug: string; updated_at?: string | null }): string | null {
-  return pageUpdatedDay(`/tours/${tour.slug}`, [tour.updated_at]);
+  const own = TOUR_CONTENT_DATES[tour.slug]?.updated;
+  return own ? newestDay([own, tour.updated_at]) : pageUpdatedDay(`/tours/${tour.slug}`, [tour.updated_at]);
+}
+
+/** Whole-page last-modified day of a tour page, for sitemap.xml <lastmod>. */
+export function tourPageUpdatedDay(tour: { slug: string; updated_at?: string | null }): string | null {
+  return pageUpdatedDay(`/tours/${tour.slug}`, [tour.updated_at, tourUpdatedDay(tour)]);
 }
 
 /** "December 14, 2026" (or "Dec 14, 2026" when short). */

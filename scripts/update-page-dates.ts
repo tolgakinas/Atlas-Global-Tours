@@ -1,6 +1,8 @@
 /**
  * Refresh src/data/pageDates.json: a page whose content fingerprint changed
- * gets today's date; unchanged pages keep theirs.
+ * gets today's date; unchanged pages keep theirs. Then refresh
+ * src/data/tourContentDates.json the same way for each tour's own details
+ * (the "Updated" date shown on tour pages; see server/tourContentDates.ts).
  *
  *   npm run seo:dates
  *
@@ -17,6 +19,7 @@ import { fileURLToPath } from 'url';
 import { PAGE_SOURCE_FILES, pageFingerprint, trackedPagePaths } from '../server/pageFingerprint.ts';
 import { staticSiteInput } from '../server/siteInput.ts';
 import type { PageDateEntry } from '../src/seo/pageDates.ts';
+import { currentTourFingerprint } from '../server/tourContentDates.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FILE = path.join(ROOT, 'src/data/pageDates.json');
@@ -60,3 +63,21 @@ console.log(
 for (const route of changed) console.log(`  updated ${route}`);
 for (const route of added) console.log(`  added   ${route} (${next[route].updated})`);
 for (const route of removed) console.log(`  removed ${route}`);
+
+// Tour details (src/data/tourContentDates.json): the date shown as "Updated" on tours.
+const TOUR_FILE = path.join(ROOT, 'src/data/tourContentDates.json');
+const tourCurrent: Record<string, PageDateEntry> = fs.existsSync(TOUR_FILE) ? JSON.parse(fs.readFileSync(TOUR_FILE, 'utf8')) : {};
+const tourNext: Record<string, PageDateEntry> = {};
+const tourChanged: string[] = [];
+for (const tour of [...input.tours].sort((a, b) => a.slug.localeCompare(b.slug))) {
+  const hash = currentTourFingerprint(tour);
+  const prev = tourCurrent[tour.slug];
+  if (prev && prev.hash === hash) tourNext[tour.slug] = prev;
+  else {
+    tourNext[tour.slug] = { updated: today, hash };
+    tourChanged.push(tour.slug);
+  }
+}
+fs.writeFileSync(TOUR_FILE, `${JSON.stringify(tourNext, null, 2)}\n`);
+console.log(`tourContentDates.json: ${tourChanged.length} updated, ${Object.keys(tourNext).length} tours.`);
+for (const slug of tourChanged) console.log(`  updated ${slug}`);

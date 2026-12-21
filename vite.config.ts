@@ -19,6 +19,7 @@ import {buildPageMarkdown, markdownFileName} from './server/pageMarkdown.ts';
 import {buildRedirectRules, renderStaticPage, routeFileName, staticRoutePaths} from './server/staticSite.ts';
 import {staticSiteInput} from './server/siteInput.ts';
 import {stalePagePaths} from './server/pageFingerprint.ts';
+import {staleTourSlugs} from './server/tourContentDates.ts';
 import {ensureGoogleTagInDist, withGoogleTag} from './server/googleTag.ts';
 import {toJournalSummary, type JournalPost} from './src/utils/journalPosts.ts';
 import {journalPostsByTour} from './src/utils/tourJournal.ts';
@@ -114,6 +115,12 @@ function agentFilesPlugin(): Plugin {
       if (stale.length) {
         console.warn(
           `[seo] ${stale.length} page(s) changed since their date in src/data/pageDates.json; run "npm run seo:dates" and commit: ${stale.slice(0, 10).join(', ')}${stale.length > 10 ? ', ...' : ''}`
+        );
+      }
+      const staleTours = staleTourSlugs(input.tours);
+      if (staleTours.length) {
+        console.warn(
+          `[seo] ${staleTours.length} tour(s) changed since their date in src/data/tourContentDates.json; run "npm run seo:dates" and commit: ${staleTours.slice(0, 10).join(', ')}${staleTours.length > 10 ? ', ...' : ''}`
         );
       }
       write('llms.txt', buildLlmsTxt(input));

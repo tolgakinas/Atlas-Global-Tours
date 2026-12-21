@@ -18,7 +18,7 @@ import {
   SITE_NAME,
   absoluteUrl,
 } from '../src/seo/siteConfig.ts';
-import { pageUpdatedDay, tourUpdatedDay } from '../src/seo/pageDates.ts';
+import { pageUpdatedDay, tourPageUpdatedDay } from '../src/seo/pageDates.ts';
 import { NEWS_UPDATED_AT } from '../src/data/news.ts';
 import { LANDING_PAGES, landingTours } from '../src/data/landingPages.ts';
 import { formatCentsWithCode } from '../src/utils/currencyFormat.ts';
@@ -217,7 +217,7 @@ export function buildSitemapXml({ tours, posts, buildDate = new Date() }: AgentF
     entries.push({ loc: absoluteUrl(path), lastmod: pageUpdatedDay(path, landingTours(page, live).map(tourEdit)) ?? today });
   }
   for (const tour of live) {
-    entries.push({ loc: absoluteUrl(`/tours/${tour.slug}`), lastmod: tourUpdatedDay(tour) ?? today });
+    entries.push({ loc: absoluteUrl(`/tours/${tour.slug}`), lastmod: tourPageUpdatedDay(tour) ?? today });
   }
   for (const post of posts) {
     entries.push({ loc: absoluteUrl(`/blog/${post.slug}`), lastmod: latest([postDate(post)], today) });
