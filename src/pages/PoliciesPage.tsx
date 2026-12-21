@@ -829,10 +829,10 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* Item 1 */}
                     <div className="rounded-xl border border-border bg-card p-5 space-y-2">
-                      <h4 className="font-display font-bold text-base text-foreground flex items-center gap-2">
+                      <h3 className="font-display font-bold text-base text-foreground flex items-center gap-2">
                         <span className="size-6 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold">1</span>
                         Fair to Local Communities
-                      </h4>
+                      </h3>
                       <p className="text-xs text-muted-foreground leading-relaxed">
                         We ensure money stays within destination communities. By contracting locally based licensed guides, regional drivers, and family-owned boutique hotels, over 70% of ground tour expenditures directly empower host families, artisans, and village markets.
                       </p>
@@ -840,10 +840,10 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({
 
                     {/* Item 2 */}
                     <div className="rounded-xl border border-border bg-card p-5 space-y-2">
-                      <h4 className="font-display font-bold text-base text-foreground flex items-center gap-2">
+                      <h3 className="font-display font-bold text-base text-foreground flex items-center gap-2">
                         <span className="size-6 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold">2</span>
                         Fair Employment Practices
-                      </h4>
+                      </h3>
                       <p className="text-xs text-muted-foreground leading-relaxed">
                         We choose partners who pay guides and staff fair, living wages. We enforce reasonable driving shifts, safe equipment, and respectful treatment for all ground personnel. Our crew members are valued partners, not interchangeable commodities.
                       </p>
@@ -851,10 +851,10 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({
 
                     {/* Item 3 */}
                     <div className="rounded-xl border border-border bg-card p-5 space-y-2">
-                      <h4 className="font-display font-bold text-base text-foreground flex items-center gap-2">
+                      <h3 className="font-display font-bold text-base text-foreground flex items-center gap-2">
                         <span className="size-6 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold">3</span>
                         Fair Pricing for Travelers
-                      </h4>
+                      </h3>
                       <p className="text-xs text-muted-foreground leading-relaxed">
                         No hidden fees. No surprise surcharges at hotel check-in. No low-quality shortcuts or mandatory commission-based souvenir detours. We price our tours transparently and honestly, delivering true handcrafted value and boutique comfort.
                       </p>
@@ -862,10 +862,10 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({
 
                     {/* Item 4 */}
                     <div className="rounded-xl border border-border bg-card p-5 space-y-2">
-                      <h4 className="font-display font-bold text-base text-foreground flex items-center gap-2">
+                      <h3 className="font-display font-bold text-base text-foreground flex items-center gap-2">
                         <span className="size-6 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold">4</span>
                         Fair to the Environment
-                      </h4>
+                      </h3>
                       <p className="text-xs text-muted-foreground leading-relaxed">
                         Our tours are designed from the ground up to minimize ecological disturbance: strictly capped small group sizes, reduced waste protocols, trail conservation support, and uncompromising respect for wildlife and cultural monuments.
                       </p>
@@ -873,10 +873,10 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({
 
                     {/* Item 5 */}
                     <div className="rounded-xl border border-border bg-card p-5 space-y-2">
-                      <h4 className="font-display font-bold text-base text-foreground flex items-center gap-2">
+                      <h3 className="font-display font-bold text-base text-foreground flex items-center gap-2">
                         <span className="size-6 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold">5</span>
                         Fair, Honest Communication
-                      </h4>
+                      </h3>
                       <p className="text-xs text-muted-foreground leading-relaxed">
                         We promise crystal-clear accuracy regarding what is included, what is excluded, physical pace and terrain difficulty levels, and accommodation standards. Trust is the irreplaceable foundation of great travel.
                       </p>
@@ -884,10 +884,10 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({
 
                     {/* Item 6 */}
                     <div className="rounded-xl border border-border bg-card p-5 space-y-2">
-                      <h4 className="font-display font-bold text-base text-foreground flex items-center gap-2">
+                      <h3 className="font-display font-bold text-base text-foreground flex items-center gap-2">
                         <span className="size-6 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold">6</span>
                         Fair Experiences for Everyone
-                      </h4>
+                      </h3>
                       <p className="text-xs text-muted-foreground leading-relaxed">
                         We curate respectful, culturally sensitive journeys that celebrate host traditions and diversity—creating meaningful cross-cultural bridges that benefit travelers and locals alike.
                       </p>
