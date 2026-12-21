@@ -1,6 +1,9 @@
 /**
- * Pinterest catalog data source (https://help.pinterest.com/business/article/data-source-ingestion),
- * served at /pinterest-catalog.csv. One row per published tour, built from the
+ * Pinterest files built from the tour data:
+ * - /pinterest-catalog.csv: catalog data source (https://help.pinterest.com/business/article/data-source-ingestion).
+ * - /pinterest-bulk-pins.csv: "Create Pins in bulk" upload, one Pin per tour.
+ *
+ * The catalog has one row per published tour, built from the
  * same TouristTrip data the tour pages carry (tourJsonLd), so titles,
  * descriptions, images, prices and availability always match the site.
  *
@@ -8,10 +11,11 @@
  * and by the Express server (server/seo.ts).
  */
 import type { Tour } from '../src/data/toursData.ts';
-import { tourJsonLd } from '../src/seo/routeMeta.ts';
-import { SITE_NAME } from '../src/seo/siteConfig.ts';
+import { tourDescription, tourImage, tourJsonLd } from '../src/seo/routeMeta.ts';
+import { SITE_NAME, absoluteUrl } from '../src/seo/siteConfig.ts';
 
 export const PINTEREST_CATALOG_PATH = '/pinterest-catalog.csv';
+export const PINTEREST_BULK_PINS_PATH = '/pinterest-bulk-pins.csv';
 
 const COLUMNS = [
   'id',
@@ -85,4 +89,59 @@ export function buildPinterestCatalogCsv(tours: Tour[]): string {
     .filter((r): r is Row => r !== null);
   const lines = [COLUMNS.join(','), ...rows.map((r) => COLUMNS.map((c) => csvField(r[c])).join(','))];
   return `${lines.join('\n')}\n`;
+}
+
+// ---------------------------------------------------------------------------
+// Bulk Pin upload (Create Pins in bulk). Pinterest creates boards that do not exist yet.
+// ---------------------------------------------------------------------------
+
+const BULK_COLUMNS = ['Title', 'Media URL', 'Pinterest board', 'Thumbnail', 'Description', 'Link', 'Publish date', 'Keywords'] as const;
+
+/** Boards for multi-day tours outside Türkiye, by tour region. */
+const REGION_BOARDS: Record<string, string> = {
+  'North Africa': 'North Africa Tours',
+  'Middle East': 'Middle East Tours',
+  'Asia & Indian Ocean': 'Asia Tours',
+  'East Africa': 'Africa Safari Tours',
+  'Balkans & Eastern Europe': 'Balkans & Eastern Europe Tours',
+  'The Caucasus': 'Caucasus Tours',
+};
+
+/** Shortens to `max` characters at a word boundary. */
+function clip(text: string, max: number): string {
+  if (text.length <= max) return text;
+  return `${text.slice(0, max - 1).replace(/\s+\S*$/, '')}…`;
+}
+
+function tourBoard(tour: Tour, isDay: boolean): string {
+  const country = tour.countries?.[0] || '';
+  if (isDay) return tour.region === 'Istanbul & Marmara' ? 'Istanbul Day Tours' : `${country} Day Tours`;
+  if (country === 'Türkiye') return 'Türkiye Small Group Tours';
+  return REGION_BOARDS[tour.region || ''] || `${country} Tours`;
+}
+
+export function buildPinterestBulkPinsCsv(tours: Tour[]): string {
+  const rows = tours
+    .filter((t) => t.is_published !== false)
+    .map((tour) => {
+      const isDay = tour.tour_type === 'day' || tour.days <= 1;
+      const kind = isDay
+        ? tour.duration_hours ? `${tour.duration_hours}-hour day tour` : 'Day tour'
+        : `${tour.days}-day small group tour`;
+      const price = tour.price_cents > 0 ? ` From ${Math.round(tour.price_cents / 100)} ${tour.currency || 'USD'} per person.` : '';
+      const keywords = [...(tour.countries || []), tour.region, isDay ? 'day tour' : 'small group tour', 'guided tour', 'travel ideas']
+        .filter((k, i, a): k is string => !!k && a.indexOf(k) === i);
+      const row: Record<(typeof BULK_COLUMNS)[number], string> = {
+        Title: clip(tour.title, 100),
+        'Media URL': absoluteUrl(tourImage(tour)),
+        'Pinterest board': tourBoard(tour, isDay),
+        Thumbnail: '',
+        Description: clip(`${tourDescription(tour)} ${kind}, led by licensed local guides.${price}`, 500),
+        Link: `${absoluteUrl(`/tours/${tour.slug}`)}?utm_source=pinterest&utm_medium=social&utm_campaign=bulk_pins`,
+        'Publish date': '',
+        Keywords: keywords.join(', '),
+      };
+      return BULK_COLUMNS.map((c) => csvField(row[c])).join(',');
+    });
+  return `${[BULK_COLUMNS.join(','), ...rows].join('\n')}\n`;
 }

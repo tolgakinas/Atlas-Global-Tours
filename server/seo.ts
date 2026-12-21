@@ -4,7 +4,12 @@
  * status codes so crawlers and link-preview bots get real titles,
  * descriptions, canonicals and structured data without running JavaScript.
  */
-import { PINTEREST_CATALOG_PATH, buildPinterestCatalogCsv } from './pinterestCatalog.ts';
+import {
+  PINTEREST_BULK_PINS_PATH,
+  PINTEREST_CATALOG_PATH,
+  buildPinterestBulkPinsCsv,
+  buildPinterestCatalogCsv,
+} from './pinterestCatalog.ts';
 import type { Express, NextFunction, Request, Response } from 'express';
 import { TOURS_DATA } from '../src/data/toursData.ts';
 import type { Tour } from '../src/data/toursData.ts';
@@ -207,6 +212,9 @@ export function registerSeoFileRoutes(app: Express, deps: SeoDeps) {
   });
   app.get(PINTEREST_CATALOG_PATH, (_req, res) => {
     res.type('text/csv; charset=utf-8').set('Cache-Control', cache).send(buildPinterestCatalogCsv(agentInput(deps).tours));
+  });
+  app.get(PINTEREST_BULK_PINS_PATH, (_req, res) => {
+    res.type('text/csv; charset=utf-8').set('Cache-Control', cache).send(buildPinterestBulkPinsCsv(agentInput(deps).tours));
   });
   app.get('/llms.txt', (_req, res) => {
     res.type('text/plain; charset=utf-8').set('Cache-Control', cache).send(buildLlmsTxt(agentInput(deps)));
