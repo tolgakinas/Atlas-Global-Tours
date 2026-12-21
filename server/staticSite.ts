@@ -57,6 +57,13 @@ import { newsLinks } from '../src/data/newsLinks.ts';
 import { getTourDeal, mixedDeals, toursOnSale } from '../src/utils/tourDeals.ts';
 import { journalPostsForTour } from '../src/utils/tourJournal.ts';
 import { tourAtAGlance } from '../src/seo/tourAtAGlance.ts';
+import {
+  SULTANAHMET_COLUMNS,
+  SULTANAHMET_HEADING,
+  SULTANAHMET_INTRO,
+  SULTANAHMET_TOURS,
+  isSultanahmetTour,
+} from '../src/data/sultanahmetTours.ts';
 import { DAY_TOUR_GUIDES, DAY_TOUR_GUIDE_SECTIONS, guideSegments } from '../src/data/dayTourGuides.ts';
 import { injectRouteMeta } from './seo.ts';
 import { LEGACY_PATH_REDIRECTS, LEGACY_POST_SLUGS, LEGACY_PREFIX_REDIRECTS } from './legacyUrls.ts';
@@ -381,6 +388,25 @@ function dayTourGuideSection(tour: Tour): string {
   );
 }
 
+function sultanahmetSection(tour: Tour): string {
+  if (!isSultanahmetTour(tour.slug)) return '';
+  const head = SULTANAHMET_COLUMNS.map((c) => `<th scope="col">${esc(c.label)}</th>`).join('');
+  const rows = SULTANAHMET_TOURS.map((row) => {
+    const current = row.slug === tour.slug;
+    const name = current
+      ? `${esc(row.name)} (this tour)`
+      : `<a href="/tours/${esc(row.slug)}">${esc(row.name)}</a>`;
+    const cells = SULTANAHMET_COLUMNS.filter((c) => c.key !== 'name')
+      .map((c) => `<td>${esc(row[c.key])}</td>`)
+      .join('');
+    return `<tr${current ? ' aria-current="page"' : ''}><th scope="row">${name}</th>${cells}</tr>`;
+  }).join('');
+  return (
+    `<section><h2>${esc(SULTANAHMET_HEADING)}</h2><p>${esc(SULTANAHMET_INTRO)}</p>` +
+    `<table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></section>`
+  );
+}
+
 function tourDetailBody(tour: Tour, tours: Tour[], posts: Post[]): string {
   const isDay = tour.tour_type === 'day';
   const destinations = destinationCountriesWithTours(tours).filter((c) => tourMatchesCountry(tour, c.name, c.continent));
@@ -409,6 +435,7 @@ function tourDetailBody(tour: Tour, tours: Tour[], posts: Post[]): string {
       ? `<section><h2>Inclusions</h2>${listSection("What's included", tour.includes)}${listSection('Not included', tour.excludes)}</section>`
       : '') +
     dayTourGuideSection(tour) +
+    sultanahmetSection(tour) +
     departuresSection(tour) +
     gallerySection(tour) +
     journalSection(tour, posts) +

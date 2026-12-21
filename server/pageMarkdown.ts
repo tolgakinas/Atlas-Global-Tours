@@ -29,6 +29,7 @@ import { destinationArticles } from '../src/data/destinationGuides.ts';
 import { formatCentsWithCode } from '../src/utils/currencyFormat.ts';
 import { journalPostsForTour } from '../src/utils/tourJournal.ts';
 import { tourAtAGlance } from '../src/seo/tourAtAGlance.ts';
+import { sultanahmetMarkdown, isSultanahmetTour } from '../src/data/sultanahmetTours.ts';
 import { DAY_TOUR_GUIDES, DAY_TOUR_GUIDE_SECTIONS, guideSegments } from '../src/data/dayTourGuides.ts';
 
 /** The journal-post fields used here (bundled Post and stored JournalPost both fit). */
@@ -198,6 +199,7 @@ function tourDoc(tour: Tour, posts: MarkdownPost[]): string {
       body.push(`### ${heading}`, '', text, '');
     }
   }
+  if (isSultanahmetTour(tour.slug)) body.push(...sultanahmetMarkdown(tour.slug, mdLink));
   const journal = journalPostsForTour(tour, posts);
   if (journal.length) {
     body.push('## Read before you go', '', ...journal.map((l) => `- ${mdLink(l.title, `/blog/${l.slug}`)}`), '');
