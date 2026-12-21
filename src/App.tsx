@@ -20,7 +20,6 @@ import { StickyInquiryBar } from './components/StickyInquiryBar';
 import { HomePage } from './pages/HomePage';
 import { ToursPage } from './pages/ToursPage';
 import { DayToursPage } from './pages/DayToursPage';
-import { TourDetailPage } from './pages/TourDetailPage';
 import type { InstallmentTerms, PaymentPlanType } from './utils/paymentPlans';
 import { BlogPage } from './pages/BlogPage';
 import { BlogPostPage } from './pages/BlogPostPage';
@@ -41,6 +40,9 @@ import { updateWebMcpBridge } from './utils/webMcp';
 // Pages most visitors never open load on demand, keeping the first download
 // small. main.tsx preloads the chunk for the page the visitor lands on, so the
 // prerendered HTML stays on screen until that page is ready.
+// The tour page carries the booking widgets (departures, rooming, day-tour
+// calendar and pricing), reviews and its modals, so it loads as its own chunk.
+const TourDetailPage = lazyPage(() => import('./pages/TourDetailPage'), 'TourDetailPage');
 const BookTourPage = lazyPage(() => import('./pages/BookTourPage'), 'BookTourPage');
 const NewsPage = lazyPage(() => import('./pages/NewsPage'), 'NewsPage');
 const TravelerLoginPage = lazyPage(() => import('./pages/TravelerLoginPage'), 'TravelerLoginPage');
@@ -56,9 +58,21 @@ const POLICY_PATHS =
   /^\/(terms|bookingterms|booking-terms|terms-and-conditions|privacy|privacypolicy|privacy-policy|modern-slavery|modern-slavery-act|sustainable-tourism|sustainability|responsible-travel|responsibletravel|fairtravels|fair-travels|atlas-cares|cares|policies)\/?$/;
 
 /** Starts loading the code for a lazily loaded page, if the path needs one. */
+/**
+ * Fetches the code of the pages a visitor most likely opens next (a tour page,
+ * from any listing) once the current page is idle, so client-side navigation
+ * doesn't wait on a download.
+ */
+export function preloadLikelyRoutes(): void {
+  TourDetailPage.preload().catch(() => {
+    // A failed download is retried when the page is actually opened.
+  });
+}
+
 export function preloadRoute(path: string): Promise<unknown> {
   const p = path.toLowerCase();
   if (p.startsWith('/tours/') && p.endsWith('/book')) return BookTourPage.preload();
+  if (/^\/tours\/[^/]+\/?$/.test(p)) return TourDetailPage.preload();
   if (/^\/news\/?$/.test(p)) return NewsPage.preload();
   if (/^\/(login|auth)\/?$/.test(p)) return TravelerLoginPage.preload();
   if (/^\/account\/?$/.test(p)) return AccountPage.preload();

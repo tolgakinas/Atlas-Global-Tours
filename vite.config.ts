@@ -171,6 +171,40 @@ function agentFilesPlugin(): Plugin {
   };
 }
 
+/**
+ * The browser only needs alt text for photos the catalogue actually shows.
+ * src/data/galleryAlts.json also describes photos that are no longer used, so
+ * when src/utils/imageAlt.ts imports it for the client bundle this serves only
+ * the entries for the heroes and galleries in TOURS_DATA (after stock photos are
+ * filled in). The prerender reads the full file through Node, unchanged.
+ */
+function galleryAltsInUsePlugin(): Plugin {
+  const virtualId = '\0gallery-alts-in-use';
+  const altsFile = path.resolve(__dirname, 'src/data/galleryAlts.json');
+  return {
+    name: 'agt-gallery-alts-in-use',
+    enforce: 'pre',
+    resolveId(source, importer) {
+      if (source.endsWith('/data/galleryAlts.json') && importer?.replace(/\\/g, '/').endsWith('/src/utils/imageAlt.ts')) {
+        return virtualId;
+      }
+      return null;
+    },
+    load(id) {
+      if (id !== virtualId) return null;
+      this.addWatchFile(altsFile);
+      const all = JSON.parse(fs.readFileSync(altsFile, 'utf8')) as Record<string, string>;
+      const shown = new Set<string>();
+      for (const tour of TOURS_DATA) {
+        if (tour.hero_image) shown.add(tour.hero_image);
+        for (const url of tour.gallery || []) shown.add(url);
+      }
+      const inUse = Object.fromEntries(Object.entries(all).filter(([url]) => shown.has(url)));
+      return `export default ${JSON.stringify(inUse)};`;
+    },
+  };
+}
+
 /** Puts the Google tag (server/googleTag.ts) right after <head> in index.html, in dev and build. */
 function googleTagPlugin(): Plugin {
   return {
@@ -223,7 +257,7 @@ function tourSeoPlugin(): Plugin {
 
 export default defineConfig(() => {
   return {
-    plugins: [googleTagPlugin(), react(), tailwindcss(), tourSeoPlugin(), agentFilesPlugin()],
+    plugins: [googleTagPlugin(), galleryAltsInUsePlugin(), react(), tailwindcss(), tourSeoPlugin(), agentFilesPlugin()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
