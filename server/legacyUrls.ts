@@ -53,7 +53,7 @@ export const LEGACY_PATH_REDIRECTS: Record<string, string> = {
   '/trip-types-2': '/tours',
   '/trip-search-result': '/tours',
   '/trip-search-result-2': '/tours',
-  '/destination-2': '/tours',
+  '/destination-2': '/destinations',
   '/turkey_trips': '/destinations/turkiye',
   '/citybreaks': '/day-tours',
 
@@ -80,10 +80,9 @@ export const LEGACY_PATH_REDIRECTS: Record<string, string> = {
   '/thailand': '/tours',
 
   // WP Travel Engine destination taxonomy
-  '/destinations': '/tours',
-  '/destinations/europe': '/tours',
-  '/destinations/asia': '/tours',
-  '/destinations/africa_middle_east': '/tours',
+  '/destinations/europe': '/destinations',
+  '/destinations/asia': '/destinations',
+  '/destinations/africa_middle_east': '/destinations',
   '/destinations/europe/western_turkiye': '/destinations/turkiye',
   '/destinations/europe/eastern_turkiye': '/destinations/turkiye',
   '/destinations/europe/transylvania': '/destinations/romania',

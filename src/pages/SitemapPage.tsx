@@ -120,6 +120,13 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
         category: 'core',
         priority: '0.85',
       },
+      {
+        title: 'Destinations',
+        path: '/destinations',
+        description: 'Every country we visit, with its small-group tours and travel guide.',
+        category: 'core',
+        priority: '0.85',
+      },
       ...LANDING_PAGES.map((page) => ({
         title: page.heading,
         path: `/${page.slug}`,

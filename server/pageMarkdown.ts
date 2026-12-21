@@ -16,6 +16,7 @@ import { tourMatchesCountry } from '../src/data/toursData.ts';
 import {
   ROUTE_ALIASES,
   STATIC_ROUTES,
+  destinationCountriesWithTours,
   findDestinationCountry,
   findTourBySlug,
   normalizePath,
@@ -31,6 +32,7 @@ import { journalPostsForTour } from '../src/utils/tourJournal.ts';
 import { tourAtAGlance } from '../src/seo/tourAtAGlance.ts';
 import { sultanahmetMarkdown, isSultanahmetTour } from '../src/data/sultanahmetTours.ts';
 import { DAY_TOUR_GUIDES, DAY_TOUR_GUIDE_SECTIONS, guideSegments } from '../src/data/dayTourGuides.ts';
+import { DESTINATIONS_HUB_COPY, DESTINATION_CONTINENTS, tourCountLabel } from '../src/data/destinationsHubCopy.ts';
 import { TOURS_HUB_COPY } from '../src/data/toursHubCopy.ts';
 
 /** The journal-post fields used here (bundled Post and stored JournalPost both fit). */
@@ -129,7 +131,7 @@ function tourListItem(tour: Tour, groupSize = false): string {
   return `- ${mdLink(tour.title, `/tours/${tour.slug}`)}: ${facts}. ${mdEscape(tourDescription(tour))}`;
 }
 
-const MAIN_NAV = ['/tours', '/day-tours', '/blog', '/about', '/contact'];
+const MAIN_NAV = ['/tours', '/day-tours', '/destinations', '/blog', '/about', '/contact'];
 
 function contactMarkdown(): string {
   const a = POSTAL_ADDRESS;
@@ -154,6 +156,25 @@ function tourListDoc(path: '/tours' | '/day-tours', input: PageMarkdownInput): s
   const title = day ? 'Day tours & shore excursions' : TOURS_HUB_COPY.heading;
   const intro = day ? [] : [mdEscape(TOURS_HUB_COPY.intro), ''];
   return finish(path, title, route.description, [...intro, `${tours.length} tours.`, '', ...tours.map((t) => tourListItem(t, !day))]);
+}
+
+function destinationsListDoc(input: PageMarkdownInput): string {
+  const tours = publishedTours(input);
+  const countries = destinationCountriesWithTours(tours);
+  const body = DESTINATION_CONTINENTS.flatMap((continent) => {
+    const listed = countries.filter((c) => c.continent === continent);
+    if (!listed.length) return [];
+    return [
+      `## ${continent}`,
+      '',
+      ...listed.map((c) => {
+        const count = tours.filter((t) => tourMatchesCountry(t, c.name, c.continent)).length;
+        return `- ${mdLink(c.name, `/destinations/${c.id}`)} (${tourCountLabel(count)}): ${mdEscape(c.subtitle)}`;
+      }),
+      '',
+    ];
+  });
+  return finish('/destinations', DESTINATIONS_HUB_COPY.heading, DESTINATIONS_HUB_COPY.intro, body);
 }
 
 function blogListDoc(input: PageMarkdownInput): string {
@@ -292,6 +313,7 @@ export function buildPageMarkdown(rawPath: string, input: PageMarkdownInput): st
   const seg = path.split('/').filter(Boolean);
   if (path === '/') return null;
   if (path === '/tours' || path === '/day-tours') return tourListDoc(path, input);
+  if (path === '/destinations') return destinationsListDoc(input);
   if (path === '/blog') return blogListDoc(input);
   if (seg[0] === 'tours' && seg.length === 2) {
     const tour = findTourBySlug(publishedTours(input), seg[1]);

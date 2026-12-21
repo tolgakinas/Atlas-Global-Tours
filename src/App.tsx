@@ -19,6 +19,7 @@ import { LazyTourComparisonModal as TourComparisonModal } from './components/Laz
 import { StickyInquiryBar } from './components/StickyInquiryBar';
 import { HomePage } from './pages/HomePage';
 import { ToursPage } from './pages/ToursPage';
+import { DestinationsPage } from './pages/DestinationsPage';
 import { DayToursPage } from './pages/DayToursPage';
 import type { InstallmentTerms, PaymentPlanType } from './utils/paymentPlans';
 import { BlogPage } from './pages/BlogPage';
@@ -315,7 +316,7 @@ export default function App() {
     }
 
     // Destination landing pages: /destinations/:country
-    if (currentPath.startsWith('/destinations/')) {
+    if (currentPath.startsWith('/destinations/') && currentPath !== '/destinations/') {
       const countryId = currentPath.replace('/destinations/', '').replace(/\/+$/, '');
       if (!countryId || countryId.includes('/')) return <NotFoundPage onNavigate={navigate} />;
       return <DestinationRoute countryId={countryId} onNavigate={navigate} onSelectTour={handleSelectTour} />;
@@ -353,6 +354,9 @@ export default function App() {
       case '/day-tours':
       case '/day-tours/':
         return <DayToursPage onSelectTour={handleSelectTour} />;
+      case '/destinations':
+      case '/destinations/':
+        return <DestinationsPage onNavigate={navigate} />;
       case '/compare':
       case '/compare/':
         return (
