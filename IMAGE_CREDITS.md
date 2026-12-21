@@ -187,3 +187,7 @@ Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal
 | `public/journal/international-cultural-tours-with-local-guides-archaeologist.webp` | sementsova321 | https://app.envato.com/photos/3f276b1d-0bc4-4d60-be43-a03220b7f449 (licence 1212852f-4b90-48a3-b3a8-0c074771b02a) |
 | `public/journal/international-cultural-tours-with-local-guides-flatbread.webp` | Nastyaofly | https://app.envato.com/photos/26ffd2b2-bfff-483b-8710-a3d28ca58731 (licence cb1d9900-ae06-455d-908c-b96bb54ab1c2) |
 | `public/journal/international-cultural-tours-with-local-guides-potter.webp` | homydesign | https://app.envato.com/photos/40704043-2fdf-4d91-b612-ef26a4516e9e (licence 75f47505-6a1e-4010-b9be-d836d47f4ffe) |
+
+## World map (destinations page)
+
+`public/images/world-map.svg` is drawn from Natural Earth 1:110m land data (public domain), via the `world-atlas` package.

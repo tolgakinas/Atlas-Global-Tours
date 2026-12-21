@@ -18,7 +18,7 @@ import type { Tour } from '../src/data/toursData.ts';
 import { filterUpcomingDepartures, tourMatchesCountry } from '../src/data/toursData.ts';
 import { tourGalleryAlt, tourHeroAlt } from '../src/utils/imageAlt.ts';
 import { articleDestinationIds, destinationArticles, destinationFaqs, destinationGuide } from '../src/data/destinationGuides.ts';
-import { DESTINATIONS_HUB_COPY, DESTINATION_CONTINENTS, tourCountLabel } from '../src/data/destinationsHubCopy.ts';
+import { DESTINATIONS_HUB_COPY, groupByRegion, tourCountLabel } from '../src/data/destinationsHubCopy.ts';
 import { TOURS_HUB_COPY } from '../src/data/toursHubCopy.ts';
 import { LANDING_COMPARE_COLUMNS, LANDING_PAGES, findLandingPage, landingCompareRows, landingPagesForDestination, landingPagesForTour, landingTours, type LandingPage } from '../src/data/landingPages.ts';
 import { formatDay, pageUpdatedDay, tourUpdatedDay } from '../src/seo/pageDates.ts';
@@ -760,16 +760,14 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
   if (path === '/day-tours') return { heading: titleHeading, content: intro + tourList(tours.filter((t) => t.tour_type === 'day')) };
   if (path === '/destinations') {
     const countries = destinationCountriesWithTours(tours);
-    const lists = DESTINATION_CONTINENTS.map((continent) => {
-      const items = countries
-        .filter((c) => c.continent === continent)
-        .map((c) => {
+    const lists = groupByRegion(countries).map((group) => {
+      const items = group.countries.map((c) => {
           const count = tours.filter((t) => tourMatchesCountry(t, c.name, c.continent)).length;
           return `<li><a href="/destinations/${esc(c.id)}">${esc(c.name)}</a> (${esc(tourCountLabel(count))}): ${esc(c.subtitle)}</li>`;
         });
-      return items.length ? `<h2>${esc(continent)}</h2><ul>${items.join('')}</ul>` : '';
+      return `<h2>${esc(group.name)}</h2><ul>${items.join('')}</ul>`;
     }).join('');
-    return { heading: DESTINATIONS_HUB_COPY.heading, content: `<p>${esc(DESTINATIONS_HUB_COPY.intro)}</p>${lists}` };
+    return { heading: DESTINATIONS_HUB_COPY.heading, content: `<p>${esc(DESTINATIONS_HUB_COPY.eyebrow)}</p><p>${esc(DESTINATIONS_HUB_COPY.intro)}</p>${lists}` };
   }
   if (path === '/sitemap') return { heading: titleHeading, content: intro + sitemapBody(input) };
   if (path === '/deals') {

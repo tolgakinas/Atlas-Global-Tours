@@ -32,7 +32,7 @@ import { journalPostsForTour } from '../src/utils/tourJournal.ts';
 import { tourAtAGlance } from '../src/seo/tourAtAGlance.ts';
 import { sultanahmetMarkdown, isSultanahmetTour } from '../src/data/sultanahmetTours.ts';
 import { DAY_TOUR_GUIDES, DAY_TOUR_GUIDE_SECTIONS, guideSegments } from '../src/data/dayTourGuides.ts';
-import { DESTINATIONS_HUB_COPY, DESTINATION_CONTINENTS, tourCountLabel } from '../src/data/destinationsHubCopy.ts';
+import { DESTINATIONS_HUB_COPY, groupByRegion, tourCountLabel } from '../src/data/destinationsHubCopy.ts';
 import { TOURS_HUB_COPY } from '../src/data/toursHubCopy.ts';
 
 /** The journal-post fields used here (bundled Post and stored JournalPost both fit). */
@@ -161,20 +161,18 @@ function tourListDoc(path: '/tours' | '/day-tours', input: PageMarkdownInput): s
 function destinationsListDoc(input: PageMarkdownInput): string {
   const tours = publishedTours(input);
   const countries = destinationCountriesWithTours(tours);
-  const body = DESTINATION_CONTINENTS.flatMap((continent) => {
-    const listed = countries.filter((c) => c.continent === continent);
-    if (!listed.length) return [];
+  const body = groupByRegion(countries).flatMap((group) => {
     return [
-      `## ${continent}`,
+      `## ${group.name}`,
       '',
-      ...listed.map((c) => {
+      ...group.countries.map((c) => {
         const count = tours.filter((t) => tourMatchesCountry(t, c.name, c.continent)).length;
         return `- ${mdLink(c.name, `/destinations/${c.id}`)} (${tourCountLabel(count)}): ${mdEscape(c.subtitle)}`;
       }),
       '',
     ];
   });
-  return finish('/destinations', DESTINATIONS_HUB_COPY.heading, DESTINATIONS_HUB_COPY.intro, body);
+  return finish('/destinations', DESTINATIONS_HUB_COPY.eyebrow, DESTINATIONS_HUB_COPY.intro, body);
 }
 
 function blogListDoc(input: PageMarkdownInput): string {
