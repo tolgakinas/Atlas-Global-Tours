@@ -20,6 +20,7 @@ import {buildRedirectRules, renderStaticPage, routeFileName, staticRoutePaths} f
 import {staticSiteInput} from './server/siteInput.ts';
 import {stalePagePaths} from './server/pageFingerprint.ts';
 import {staleTourSlugs} from './server/tourContentDates.ts';
+import {itineraryIssues} from './server/itineraryCheck.ts';
 import {ensureGoogleTagInDist, withGoogleTag} from './server/googleTag.ts';
 import {toJournalSummary, type JournalPost} from './src/utils/journalPosts.ts';
 import {journalPostsByTour} from './src/utils/tourJournal.ts';
@@ -122,6 +123,16 @@ function agentFilesPlugin(): Plugin {
         console.warn(
           `[seo] ${staleTours.length} tour(s) changed since their date in src/data/tourContentDates.json; run "npm run seo:dates" and commit: ${staleTours.slice(0, 10).join(', ')}${staleTours.length > 10 ? ', ...' : ''}`
         );
+      }
+      const badStops = itineraryIssues(input.tours);
+      if (badStops.length) {
+        console.warn(
+          `[itinerary] ${badStops.length} placeholder stop(s) in src/data/toursData.ts daysList; give each a real title and body:`
+        );
+        for (const issue of badStops.slice(0, 20)) {
+          console.warn(`  ${issue.slug} stop ${issue.day} "${issue.title.slice(0, 60)}": ${issue.problems.join(', ')}`);
+        }
+        if (badStops.length > 20) console.warn(`  ... and ${badStops.length - 20} more`);
       }
       write('llms.txt', buildLlmsTxt(input));
       write('index.md', buildHomeMarkdown(input));
