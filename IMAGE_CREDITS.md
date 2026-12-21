@@ -183,3 +183,7 @@ Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal
 | `public/journal/how-to-choose-a-small-group-guided-tour-overseas-local-guide.webp` | africaimages | https://app.envato.com/photos/a42071a9-794c-4305-925b-29db1a6ae348 (licence 04754d4e-cbe4-426c-8c2e-850edba5e990) |
 | `public/journal/how-to-choose-a-small-group-guided-tour-overseas-shared-meal.webp` | bernardbodo | https://app.envato.com/photos/90ad6f83-f438-4ef8-ae17-c54546fbb07e (licence a29a4291-b5df-4eae-9c3e-7c044c126e08) |
 | `public/journal/how-to-choose-a-small-group-guided-tour-overseas-free-time.webp` | dasha11 | https://app.envato.com/photos/e232318b-be92-4d11-aff9-b2938f04482c (licence 51230275-8f13-4612-a1da-887f34dc50a9) |
+| `public/journal/international-cultural-tours-with-local-guides.webp` | AndriiKravtsov | https://app.envato.com/photos/944143e6-4eba-443f-8930-4b6678ac3fa6 (licence ffdff0b5-f933-4e11-af70-7929ed9eb72a) |
+| `public/journal/international-cultural-tours-with-local-guides-archaeologist.webp` | sementsova321 | https://app.envato.com/photos/3f276b1d-0bc4-4d60-be43-a03220b7f449 (licence 1212852f-4b90-48a3-b3a8-0c074771b02a) |
+| `public/journal/international-cultural-tours-with-local-guides-flatbread.webp` | Nastyaofly | https://app.envato.com/photos/26ffd2b2-bfff-483b-8710-a3d28ca58731 (licence cb1d9900-ae06-455d-908c-b96bb54ab1c2) |
+| `public/journal/international-cultural-tours-with-local-guides-potter.webp` | homydesign | https://app.envato.com/photos/40704043-2fdf-4d91-b612-ef26a4516e9e (licence 75f47505-6a1e-4010-b9be-d836d47f4ffe) |
