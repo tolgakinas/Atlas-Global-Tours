@@ -116,141 +116,146 @@ export const TourReviewsSection: React.FC<TourReviewsSectionProps> = ({
         </button>
       </div>
 
-      {/* Summary: overall score, star breakdown (rows filter), category scores */}
-      <div className="grid gap-6 border-b border-border py-6 sm:grid-cols-[auto_1fr] sm:gap-10">
-        <div className="flex flex-col items-start">
-          <div className="flex items-baseline gap-1">
-            <span className="font-display text-4xl font-bold leading-none text-ink tabular-nums">
-              {stats.averageRating.toFixed(1)}
-            </span>
-            <span className="text-sm text-muted-foreground">/ 5</span>
-          </div>
-          <div className="mt-2">
-            <StarRating rating={stats.averageRating} size="sm" />
-          </div>
-          <p className="mt-2 text-xs text-muted-foreground tabular-nums">
-            {stats.totalReviews} verified {stats.totalReviews === 1 ? 'review' : 'reviews'} ·{' '}
-            {stats.percentRecommended}% recommend
-          </p>
-        </div>
-
-        <div className="space-y-0.5" role="group" aria-label="Filter by rating">
-          {[5, 4, 3, 2, 1].map((stars) => {
-            const count = stats.distribution[stars] || 0;
-            const percent = stats.totalReviews > 0 ? Math.round((count / stats.totalReviews) * 100) : 0;
-            const isActiveFilter = starFilter === stars;
-            return (
-              <button
-                key={stars}
-                type="button"
-                aria-pressed={isActiveFilter}
-                aria-label={`${stars} stars: ${count} ${count === 1 ? 'review' : 'reviews'}`}
-                onClick={() => setStarFilter(isActiveFilter ? 'all' : stars)}
-                className={`flex w-full items-center gap-3 rounded-md px-1.5 py-1 text-left text-xs transition-colors cursor-pointer ${
-                  isActiveFilter ? 'bg-secondary text-primary' : 'text-muted-foreground hover:bg-paper'
-                }`}
-              >
-                <span className="w-3 shrink-0 font-medium tabular-nums">{stars}</span>
-                <span className="h-1 flex-1 overflow-hidden rounded-full bg-muted">
-                  <span
-                    className="block h-full rounded-full bg-sand transition-all duration-300"
-                    style={{ width: `${percent}%` }}
-                  />
+      {/* Summary and toolbar only once the tour has reviews */}
+      {stats.totalReviews > 0 && (
+        <>
+          {/* Summary: overall score, star breakdown (rows filter), category scores */}
+          <div className="grid gap-6 border-b border-border py-6 sm:grid-cols-[auto_1fr] sm:gap-10">
+            <div className="flex flex-col items-start">
+              <div className="flex items-baseline gap-1">
+                <span className="font-display text-4xl font-bold leading-none text-ink tabular-nums">
+                  {stats.averageRating.toFixed(1)}
                 </span>
-                <span className="w-4 shrink-0 text-right tabular-nums">{count}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
+                <span className="text-sm text-muted-foreground">/ 5</span>
+              </div>
+              <div className="mt-2">
+                <StarRating rating={stats.averageRating} size="sm" />
+              </div>
+              <p className="mt-2 text-xs text-muted-foreground tabular-nums">
+                {stats.totalReviews} verified {stats.totalReviews === 1 ? 'review' : 'reviews'} ·{' '}
+                {stats.percentRecommended}% recommend
+              </p>
+            </div>
 
-      <dl className="grid grid-cols-2 gap-x-6 gap-y-2 border-b border-border py-4 text-xs sm:grid-cols-4">
-        {categoryItems.map(({ key, label, score }) => (
-          <div key={key} className="flex items-baseline justify-between gap-2 sm:justify-start">
-            <dt className="text-muted-foreground">{label}</dt>
-            <dd className="font-semibold text-ink tabular-nums">{score.toFixed(1)}</dd>
+            <div className="space-y-0.5" role="group" aria-label="Filter by rating">
+              {[5, 4, 3, 2, 1].map((stars) => {
+                const count = stats.distribution[stars] || 0;
+                const percent = stats.totalReviews > 0 ? Math.round((count / stats.totalReviews) * 100) : 0;
+                const isActiveFilter = starFilter === stars;
+                return (
+                  <button
+                    key={stars}
+                    type="button"
+                    aria-pressed={isActiveFilter}
+                    aria-label={`${stars} stars: ${count} ${count === 1 ? 'review' : 'reviews'}`}
+                    onClick={() => setStarFilter(isActiveFilter ? 'all' : stars)}
+                    className={`flex w-full items-center gap-3 rounded-md px-1.5 py-1 text-left text-xs transition-colors cursor-pointer ${
+                      isActiveFilter ? 'bg-secondary text-primary' : 'text-muted-foreground hover:bg-paper'
+                    }`}
+                  >
+                    <span className="w-3 shrink-0 font-medium tabular-nums">{stars}</span>
+                    <span className="h-1 flex-1 overflow-hidden rounded-full bg-muted">
+                      <span
+                        className="block h-full rounded-full bg-sand transition-all duration-300"
+                        style={{ width: `${percent}%` }}
+                      />
+                    </span>
+                    <span className="w-4 shrink-0 text-right tabular-nums">{count}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        ))}
-      </dl>
 
-      {/* Toolbar: search, sort, traveler type */}
-      <div className="mb-6 space-y-3 py-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <div className="relative flex-1">
-            <Search
-              className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground"
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              aria-label="Search reviews"
-              placeholder="Search reviews"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-lg border border-border bg-transparent py-2 pl-8 pr-8 text-xs text-ink placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                aria-label="Clear search"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-muted-foreground hover:text-ink cursor-pointer"
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-2 border-b border-border py-4 text-xs sm:grid-cols-4">
+            {categoryItems.map(({ key, label, score }) => (
+              <div key={key} className="flex items-baseline justify-between gap-2 sm:justify-start">
+                <dt className="text-muted-foreground">{label}</dt>
+                <dd className="font-semibold text-ink tabular-nums">{score.toFixed(1)}</dd>
+              </div>
+            ))}
+          </dl>
+
+          {/* Toolbar: search, sort, traveler type */}
+          <div className="mb-6 space-y-3 py-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="relative flex-1">
+                <Search
+                  className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  aria-label="Search reviews"
+                  placeholder="Search reviews"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full rounded-lg border border-border bg-transparent py-2 pl-8 pr-8 text-xs text-ink placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Clear search"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-muted-foreground hover:text-ink cursor-pointer"
+                  >
+                    <X className="size-3.5" />
+                  </button>
+                )}
+              </div>
+              <select
+                id="reviews-sort-select"
+                aria-label="Sort reviews"
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as 'recent' | 'highest' | 'lowest' | 'helpful')}
+                className="rounded-lg border border-border bg-transparent px-3 py-2 text-xs text-ink focus:border-primary focus:outline-none cursor-pointer"
               >
-                <X className="size-3.5" />
-              </button>
-            )}
+                <option value="recent">Most recent</option>
+                <option value="highest">Highest rating</option>
+                <option value="lowest">Lowest rating</option>
+                <option value="helpful">Most helpful</option>
+              </select>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs" role="group" aria-label="Filter by traveler type">
+              {(['all', 'Couple', 'Solo', 'Family', 'Friends'] as Array<TravelerType | 'all'>).map((t) => {
+                const active = typeFilter === t;
+                return (
+                  <button
+                    key={t}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setTypeFilter(t)}
+                    className={`border-b-2 pb-0.5 transition-colors cursor-pointer ${
+                      active
+                        ? 'border-primary font-semibold text-ink'
+                        : 'border-transparent text-muted-foreground hover:text-ink'
+                    }`}
+                  >
+                    {t === 'all' ? 'All travelers' : t}
+                  </button>
+                );
+              })}
+
+              {starFilter !== 'all' && (
+                <span className="text-muted-foreground">
+                  · {starFilter}-star reviews
+                </span>
+              )}
+
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={resetAllFilters}
+                  className="ml-auto font-semibold text-primary hover:underline cursor-pointer"
+                >
+                  Clear filters
+                </button>
+              )}
+            </div>
           </div>
-          <select
-            id="reviews-sort-select"
-            aria-label="Sort reviews"
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as 'recent' | 'highest' | 'lowest' | 'helpful')}
-            className="rounded-lg border border-border bg-transparent px-3 py-2 text-xs text-ink focus:border-primary focus:outline-none cursor-pointer"
-          >
-            <option value="recent">Most recent</option>
-            <option value="highest">Highest rating</option>
-            <option value="lowest">Lowest rating</option>
-            <option value="helpful">Most helpful</option>
-          </select>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs" role="group" aria-label="Filter by traveler type">
-          {(['all', 'Couple', 'Solo', 'Family', 'Friends'] as Array<TravelerType | 'all'>).map((t) => {
-            const active = typeFilter === t;
-            return (
-              <button
-                key={t}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setTypeFilter(t)}
-                className={`border-b-2 pb-0.5 transition-colors cursor-pointer ${
-                  active
-                    ? 'border-primary font-semibold text-ink'
-                    : 'border-transparent text-muted-foreground hover:text-ink'
-                }`}
-              >
-                {t === 'all' ? 'All travelers' : t}
-              </button>
-            );
-          })}
-
-          {starFilter !== 'all' && (
-            <span className="text-muted-foreground">
-              · {starFilter}-star reviews
-            </span>
-          )}
-
-          {hasActiveFilters && (
-            <button
-              type="button"
-              onClick={resetAllFilters}
-              className="ml-auto font-semibold text-primary hover:underline cursor-pointer"
-            >
-              Clear filters
-            </button>
-          )}
-        </div>
-      </div>
+        </>
+      )}
 
       {/* Reviews List */}
       {displayedReviews.length > 0 ? (
@@ -414,7 +419,7 @@ export const TourReviewsSection: React.FC<TourReviewsSectionProps> = ({
         <div className="space-y-3 rounded-2xl border border-dashed border-border bg-paper/50 p-10 text-center">
           <MessageSquare className="mx-auto size-9 text-muted-foreground/50" aria-hidden="true" />
           <h3 className="font-display text-lg font-bold text-ink">
-            No matching reviews found
+            {hasActiveFilters ? 'No matching reviews found' : 'No reviews yet'}
           </h3>
           <p className="mx-auto max-w-sm text-xs text-muted-foreground">
             {hasActiveFilters

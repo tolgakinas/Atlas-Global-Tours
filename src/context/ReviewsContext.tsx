@@ -1,5 +1,12 @@
 import React, { createContext, useContext, useState, useEffect, useMemo, useCallback } from 'react';
-import { Review, INITIAL_REVIEWS, generateFallbackReviews, CategoryRatings } from '../data/reviewsData';
+import { Review, INITIAL_REVIEWS, CategoryRatings } from '../data/reviewsData';
+
+/**
+ * Reviews the site used to generate for tours without any (ids `gen-<slug>-<n>`).
+ * They may still sit in a visitor's localStorage or in the reviews table, so they
+ * are dropped wherever reviews are loaded.
+ */
+const isGeneratedReview = (r: Pick<Review, 'id'>): boolean => /^gen-/.test(r.id);
 import { apiFetchJson } from '../utils/apiClient';
 
 interface RatingStats {
@@ -39,9 +46,10 @@ export const ReviewsProvider: React.FC<{ children: React.ReactNode }> = ({ child
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
           // Merge with INITIAL_REVIEWS to ensure initial high-quality reviews are present
-          const existingIds = new Set(parsed.map((r: Review) => r.id));
+          const cached = (parsed as Review[]).filter((r) => !isGeneratedReview(r));
+          const existingIds = new Set(cached.map((r) => r.id));
           const missingInitial = INITIAL_REVIEWS.filter((r) => !existingIds.has(r.id));
-          return [...parsed, ...missingInitial];
+          return [...cached, ...missingInitial];
         }
       }
     } catch (e) {
@@ -69,7 +77,9 @@ export const ReviewsProvider: React.FC<{ children: React.ReactNode }> = ({ child
       }
       setReviews((prev) => {
         const byId = new Map<string, Review>();
-        res.data.reviews!.forEach((r) => byId.set(r.id, r));
+        res.data.reviews!.forEach((r) => {
+          if (!isGeneratedReview(r)) byId.set(r.id, r);
+        });
         prev.forEach((r) => {
           if (!byId.has(r.id)) byId.set(r.id, r);
         });
@@ -98,14 +108,7 @@ export const ReviewsProvider: React.FC<{ children: React.ReactNode }> = ({ child
   }, [votedIds]);
 
   const getReviewsForTour = useCallback(
-    (slug: string, tourTitle?: string): Review[] => {
-      const tourReviews = reviews.filter((r) => r.tourSlug === slug);
-      if (tourReviews.length > 0) {
-        return tourReviews;
-      }
-      // If no explicit reviews exist yet, generate realistic seed reviews for this tour
-      return generateFallbackReviews(slug, tourTitle || 'Atlas Global Tour');
-    },
+    (slug: string, _tourTitle?: string): Review[] => reviews.filter((r) => r.tourSlug === slug),
     [reviews]
   );
 
@@ -114,12 +117,13 @@ export const ReviewsProvider: React.FC<{ children: React.ReactNode }> = ({ child
       const tourReviews = getReviewsForTour(slug, tourTitle);
 
       if (tourReviews.length === 0) {
+        // No reviews: no score. Callers hide the rating when totalReviews is 0.
         return {
-          averageRating: 5.0,
+          averageRating: 0,
           totalReviews: 0,
           distribution: { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 },
-          categoryAverages: { guide: 5.0, itinerary: 5.0, value: 5.0, accommodation: 5.0 },
-          percentRecommended: 100,
+          categoryAverages: { guide: 0, itinerary: 0, value: 0, accommodation: 0 },
+          percentRecommended: 0,
         };
       }
 
@@ -178,14 +182,7 @@ export const ReviewsProvider: React.FC<{ children: React.ReactNode }> = ({ child
         createdAt: new Date().toISOString(),
       };
 
-      setReviews((prev) => {
-        const hasExistingReal = prev.some((r) => r.tourSlug === reviewData.tourSlug);
-        if (!hasExistingReal) {
-          const fallbacks = generateFallbackReviews(reviewData.tourSlug, 'Atlas Global Tour');
-          return [newReview, ...fallbacks, ...prev];
-        }
-        return [newReview, ...prev];
-      });
+      setReviews((prev) => [newReview, ...prev]);
 
       void apiFetchJson('/api/db/reviews', { method: 'POST', body: newReview }).catch(() => {});
       return newReview;

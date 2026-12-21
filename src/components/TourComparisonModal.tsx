@@ -426,14 +426,18 @@ export const TourComparisonModal: React.FC<TourComparisonModalProps> = ({
                         </h3>
 
                         {/* Rating */}
-                        <div className="flex items-center gap-1.5 mt-1.5 text-xs text-muted-foreground">
-                          <div className="flex items-center text-amber-500 font-bold">
-                            <Star className="size-3 fill-amber-400 text-amber-400 mr-0.5" />
-                            <span>{ratingStats.averageRating.toFixed(1)}</span>
+                        {ratingStats.totalReviews > 0 ? (
+                          <div className="flex items-center gap-1.5 mt-1.5 text-xs text-muted-foreground">
+                            <div className="flex items-center text-amber-500 font-bold">
+                              <Star className="size-3 fill-amber-400 text-amber-400 mr-0.5" />
+                              <span>{ratingStats.averageRating.toFixed(1)}</span>
+                            </div>
+                            <span>·</span>
+                            <span className="text-[0.68rem]">({ratingStats.totalReviews} reviews)</span>
                           </div>
-                          <span>·</span>
-                          <span className="text-[0.68rem]">({ratingStats.totalReviews} reviews)</span>
-                        </div>
+                        ) : (
+                          <div className="mt-1.5 text-[0.68rem] text-muted-foreground">No reviews yet</div>
+                        )}
                       </div>
 
                       {/* Header Bottom Price & Quick CTA */}

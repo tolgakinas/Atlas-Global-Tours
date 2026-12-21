@@ -166,13 +166,15 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onSelect }) => {
             <span className="truncate">{locationLabel}</span>
           </span>
 
-          <div className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-ink tabular-nums">
-            <Star className="size-3.5 shrink-0 fill-sand text-sand" aria-hidden="true" />
-            <span>{ratingStats.averageRating.toFixed(1)}</span>
-            <span className="text-[0.7rem] font-normal text-muted-foreground">
-              ({ratingStats.totalReviews})
-            </span>
-          </div>
+          {ratingStats.totalReviews > 0 && (
+            <div className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-ink tabular-nums">
+              <Star className="size-3.5 shrink-0 fill-sand text-sand" aria-hidden="true" />
+              <span>{ratingStats.averageRating.toFixed(1)}</span>
+              <span className="text-[0.7rem] font-normal text-muted-foreground">
+                ({ratingStats.totalReviews})
+              </span>
+            </div>
+          )}
         </div>
 
         {/* Title (Fixed 2-line slot so adjacent cards align across rows) */}

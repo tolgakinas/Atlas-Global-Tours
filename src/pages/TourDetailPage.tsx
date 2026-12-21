@@ -485,29 +485,33 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
 
             {/* Rating, Recommendation & Route Map Row */}
             <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs">
-              <button
-                type="button"
-                onClick={() => {
-                  const el = document.getElementById('reviews-section');
-                  if (el) scrollToSection(el);
-                }}
-                className="group inline-flex items-center gap-1.5 font-semibold text-ink hover:text-primary transition-colors cursor-pointer"
-              >
-                <StarRating rating={ratingStats.averageRating} size="xs" />
-                <span className="font-bold tabular-nums">
-                  {ratingStats.averageRating.toFixed(1)}
-                </span>
-                <span className="text-muted-foreground font-normal tabular-nums underline decoration-dotted">
-                  ({ratingStats.totalReviews} {ratingStats.totalReviews === 1 ? 'review' : 'reviews'})
-                </span>
-              </button>
+              {ratingStats.totalReviews > 0 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const el = document.getElementById('reviews-section');
+                      if (el) scrollToSection(el);
+                    }}
+                    className="group inline-flex items-center gap-1.5 font-semibold text-ink hover:text-primary transition-colors cursor-pointer"
+                  >
+                    <StarRating rating={ratingStats.averageRating} size="xs" />
+                    <span className="font-bold tabular-nums">
+                      {ratingStats.averageRating.toFixed(1)}
+                    </span>
+                    <span className="text-muted-foreground font-normal tabular-nums underline decoration-dotted">
+                      ({ratingStats.totalReviews} {ratingStats.totalReviews === 1 ? 'review' : 'reviews'})
+                    </span>
+                  </button>
 
-              <span className="text-border hidden sm:inline" aria-hidden="true">·</span>
+                  <span className="text-border hidden sm:inline" aria-hidden="true">·</span>
 
-              <span className="inline-flex items-center gap-1 font-medium text-success">
-                <Check className="size-3.5" />
-                <span className="tabular-nums">{ratingStats.percentRecommended}% recommend</span>
-              </span>
+                  <span className="inline-flex items-center gap-1 font-medium text-success">
+                    <Check className="size-3.5" />
+                    <span className="tabular-nums">{ratingStats.percentRecommended}% recommend</span>
+                  </span>
+                </>
+              )}
 
               {updatedDay && (
                 <>
@@ -965,7 +969,8 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                 </p>
               )}
 
-              {/* Rating Reassurance in booking card */}
+              {/* Rating Reassurance in booking card (only with real reviews) */}
+              {ratingStats.totalReviews > 0 && (
               <div className="mt-2.5 flex items-center justify-between border-t border-border/60 pt-2 text-xs">
                 <button
                   type="button"
@@ -987,6 +992,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                   {ratingStats.percentRecommended}% recommended
                 </span>
               </div>
+              )}
             </div>
 
             {/* Departure Date Selector: Interactive Calendar for Day Tours, Dropdown for Multi-day */}
