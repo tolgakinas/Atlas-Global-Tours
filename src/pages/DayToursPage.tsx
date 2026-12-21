@@ -81,7 +81,7 @@ export const DayToursPage: React.FC<DayToursPageProps> = ({ onSelectTour }) => {
               Day tours &amp; shore excursions
             </h1>
             <p className="mt-3 text-white/80 text-sm sm:text-base leading-relaxed">
-              Curated 2 to 6-hour walking tours and zero-shopping shore excursions led by licensed historian guides across Istanbul, Ephesus (Kuşadası Port), and Cairo.
+              Curated 2 to 6-hour walking tours and zero-shopping shore excursions for groups of up to 10, led by licensed historian guides across Istanbul, Ephesus (Kuşadası Port), and Cairo.
             </p>
           </div>
         </div>

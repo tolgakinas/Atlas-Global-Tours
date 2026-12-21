@@ -513,6 +513,10 @@ export interface DestinationFaq {
 export function destinationFaqs(name: string, guide: DestinationGuide): DestinationFaq[] {
   return [
     {
+      question: `How big are the groups on your ${name} tours?`,
+      answer: `Every ${name} tour is capped at 10 travelers, with an average of 6 to 8. Each tour is led by licensed local guides, and the inclusions list on every tour page shows how guiding works day by day.`,
+    },
+    {
       question: `When is the best time to visit ${name}?`,
       answer: `${guide.bestTime}. ${guide.bestTimeDetail}`,
     },
