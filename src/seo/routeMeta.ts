@@ -55,21 +55,21 @@ interface StaticRoute {
 /** Canonical static routes. Keys have no trailing slash. */
 export const STATIC_ROUTES: Record<string, StaticRoute> = {
   '/': {
-    title: "Small Group Tours Led by Local Guides | Atlas Global Tours",
+    title: "Small Group Tours, Max 10 Guests | Atlas Global Tours",
     description:
-      "Small group multi-day expeditions and day tours worldwide across Europe, Asia, Africa, and the Middle East — run exclusively by licensed local guides.",
+      "Small group tours capped at 10 guests (average 6–8) across Europe, Asia, Africa and the Middle East, run exclusively by licensed local guides.",
     sitemap: true,
   },
   '/tours': {
-    title: "Multi-Day Small Group Tours | Atlas Global Tours",
+    title: "Multi-Day Small Group Tours, Max 10 | Atlas Global Tours",
     description:
-      "Explore small-group multi-day journeys across Europe, Asia, Africa, and the Middle East led exclusively by licensed local guides.",
+      "Multi-day small group journeys of up to 10 travelers across Europe, Asia, Africa and the Middle East, led exclusively by licensed local guides.",
     sitemap: true,
   },
   '/day-tours': {
     title: "Small Group Day Tours & Excursions | Atlas Global Tours",
     description:
-      "Small-group day tours and cultural walking excursions led by licensed local historians with skip-the-line access.",
+      "Small-group day tours of up to 10 guests and cultural walking excursions led by licensed local historians with skip-the-line access.",
     sitemap: true,
   },
   '/blog': {
@@ -714,9 +714,9 @@ export function buildDestinationMeta(country: DestinationCountry, tours: Tour[])
   const guide = destinationGuide(country.id);
   return {
     status: 200,
-    title: withSiteName(guide ? `${country.name} Tours & Travel Guide` : `${country.name} Small Group Tours`),
+    title: withSiteName(`${country.name} Small Group Tours (Max 10)`),
     description: truncateDescription(
-      `Small group tours in ${country.name} with licensed local guides: ${country.subtitle}. ${country.description}`
+      `Small group tours in ${country.name}, capped at 10 travelers, with licensed local guides: ${country.subtitle}. ${country.description}`
     ),
     canonical: absoluteUrl(path),
     image: country.heroImage ? absoluteUrl(country.heroImage) : DEFAULT_OG_IMAGE,

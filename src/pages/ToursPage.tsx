@@ -242,7 +242,7 @@ export const ToursPage: React.FC<ToursPageProps> = ({
                     {destination.name} small group tours
                   </h1>
                   <p className="mt-3 text-white/80 text-sm sm:text-base leading-relaxed">
-                    {destination.description}
+                    {destination.description} Every tour is capped at 10 travelers, with an average of 6 to 8.
                   </p>
                 </>
               ) : (
@@ -252,7 +252,7 @@ export const ToursPage: React.FC<ToursPageProps> = ({
                     Guided multi-day tours worldwide
                   </h1>
                   <p className="mt-3 text-white/80 text-sm sm:text-base leading-relaxed">
-                    Explore curated small-group journeys organized by continent and country. Multi-country routes appear under every destination visited.
+                    Explore curated small-group journeys of up to 10 travelers, organized by continent and country. Multi-country routes appear under every destination visited.
                   </p>
                 </>
               )}
