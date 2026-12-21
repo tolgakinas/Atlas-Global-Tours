@@ -130,8 +130,8 @@ export const HeaderSearchBar: React.FC<HeaderSearchBarProps> = ({ onNavigate, cl
         <div
           className={`group flex items-center gap-2 rounded-lg border h-9 px-3 transition-all duration-150 ${
             isOpen
-              ? 'border-primary ring-2 ring-primary/20 shadow-sm bg-white w-56 lg:w-68 xl:w-76'
-              : 'border-border bg-paper/75 hover:border-primary/40 hover:bg-white w-40 lg:w-52 xl:w-60'
+              ? 'border-primary ring-2 ring-primary/20 shadow-sm bg-white w-56 lg:w-68 xl:w-48 2xl:w-56'
+              : 'border-border bg-paper/75 hover:border-primary/40 hover:bg-white w-40 lg:w-52 xl:w-36 2xl:w-48'
           }`}
         >
           <Search className="size-3.5 shrink-0 text-muted-foreground group-focus-within:text-primary transition-colors" />
@@ -145,7 +145,7 @@ export const HeaderSearchBar: React.FC<HeaderSearchBarProps> = ({ onNavigate, cl
             }}
             onFocus={() => setIsOpen(true)}
             onKeyDown={handleKeyDownInput}
-            placeholder="Search tours, places..."
+            placeholder="Search tours..."
             className="w-full bg-transparent text-xs text-foreground placeholder:text-muted-foreground/80 focus:outline-none"
             aria-label="Search tours by name, destination, or activity type"
           />
@@ -163,7 +163,7 @@ export const HeaderSearchBar: React.FC<HeaderSearchBarProps> = ({ onNavigate, cl
               <X className="size-3" />
             </button>
           ) : (
-            <kbd className="hidden xl:inline-flex items-center rounded border border-border/70 bg-muted/50 px-1 py-0.2 text-[0.6rem] font-mono text-muted-foreground select-none shrink-0">
+            <kbd className="hidden 2xl:inline-flex items-center rounded border border-border/70 bg-muted/50 px-1 py-0.2 text-[0.6rem] font-mono text-muted-foreground select-none shrink-0">
               /
             </kbd>
           )}

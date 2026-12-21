@@ -72,6 +72,12 @@ export const STATIC_ROUTES: Record<string, StaticRoute> = {
       "Small-group day tours of up to 10 guests and cultural walking excursions led by licensed local historians with skip-the-line access.",
     sitemap: true,
   },
+  '/destinations': {
+    title: "Tour Destinations: Small Groups | Atlas Global Tours",
+    description:
+      "Browse small group tours by country, from Türkiye, Jordan and Egypt to Vietnam: up to 10 guests, licensed local guides and a travel guide for each place.",
+    sitemap: true,
+  },
   '/blog': {
     title: "Travel Journal: Guides & Trip Ideas | Atlas Global Tours",
     description:
@@ -785,7 +791,7 @@ export function buildDestinationMeta(country: DestinationCountry, tours: Tour[])
         : []),
       breadcrumbs([
         { name: 'Home', path: '/' },
-        { name: 'Tours', path: '/tours' },
+        { name: 'Destinations', path: '/destinations' },
         { name: country.name, path },
       ]),
       ...(guide
@@ -984,6 +990,27 @@ export function resolveRouteMeta(pathname: string, ctx: ResolveContext): RouteMe
       breadcrumbs([
         { name: 'Home', path: '/' },
         { name: isDay ? 'Day Tours' : 'Multi-Day Tours', path },
+      ]),
+    ];
+  } else if (path === '/destinations') {
+    const countries = destinationCountriesWithTours(ctx.tours);
+    staticJsonLd = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: 'Tour destinations',
+        url: absoluteUrl(path),
+        numberOfItems: countries.length,
+        itemListElement: countries.map((c, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          url: absoluteUrl(`/destinations/${c.id}`),
+          name: c.name,
+        })),
+      },
+      breadcrumbs([
+        { name: 'Home', path: '/' },
+        { name: 'Destinations', path },
       ]),
     ];
   } else if (path === '/deals') {

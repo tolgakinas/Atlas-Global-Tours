@@ -1,7 +1,7 @@
 {
   "/": {
     "updated": "2026-12-21",
-    "hash": "a5a8c490b55fde6d"
+    "hash": "75bd8c5ec7ed0fa2"
   },
   "/tours": {
     "updated": "2026-12-21",
@@ -10,6 +10,10 @@
   "/day-tours": {
     "updated": "2026-12-21",
     "hash": "5f80464e1a9d75cf"
+  },
+  "/destinations": {
+    "updated": "2026-12-21",
+    "hash": "55b7932e47bad3d6"
   },
   "/blog": {
     "updated": "2026-12-21",
@@ -53,7 +57,7 @@
   },
   "/sitemap": {
     "updated": "2026-12-21",
-    "hash": "a7b872d23e583eb2"
+    "hash": "1c8774614e12aff9"
   },
   "/tours/istanbul-small-group-city-and-secret-streets-tour-with-guide": {
     "updated": "2026-12-21",

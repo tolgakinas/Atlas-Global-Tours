@@ -45,6 +45,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
   const navLinks = [
     { label: 'Multi-day Tours', path: '/tours' },
     { label: 'Day Tours', path: '/day-tours' },
+    { label: 'Destinations', path: '/destinations' },
     { label: 'Deals', path: '/deals' },
     { label: 'Journal', path: '/blog' },
     { label: 'About Us', path: '/about' },
@@ -82,7 +83,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
         </a>
 
         {/* Zone 2: Clean Single-Line Navigation Links */}
-        <nav className="hidden xl:flex items-center gap-5 2xl:gap-7" aria-label="Main navigation">
+        <nav className="hidden xl:flex items-center gap-4 2xl:gap-6" aria-label="Main navigation">
           {navLinks.map((link) => {
             const isActive =
               currentPath === link.path ||

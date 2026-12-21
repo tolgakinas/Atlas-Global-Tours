@@ -268,6 +268,7 @@ export function buildLlmsTxt({ tours, posts }: AgentFileInput): string {
     pageLink('/', 'Homepage'),
     pageLink('/tours', 'Multi-day small group tours'),
     pageLink('/day-tours', 'Day tours'),
+    pageLink('/destinations', 'Destinations by country'),
     pageLink('/about', 'About Atlas Global Tours'),
     pageLink('/contact', 'Contact and custom trip inquiry'),
     pageLink('/advisor', 'Travel advisor portal'),
