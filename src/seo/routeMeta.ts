@@ -665,10 +665,40 @@ export function buildTourMeta(tour: Tour, rating?: { averageRating: number; tota
   };
 }
 
+/**
+ * Question/answer pairs from an article's "Frequently asked questions" (or "FAQ")
+ * section: each <h3> under that <h2> is a question, and the text up to the next
+ * <h3> or <h2> is its answer. Returns [] for articles without such a section.
+ */
+export function extractArticleFaqs(html: string): { question: string; answer: string }[] {
+  const section = /<h2[^>]*>\s*(?:frequently asked questions|faqs?)\s*<\/h2>([\s\S]*?)(?=<h2[\s>]|$)/i.exec(html || '');
+  if (!section) return [];
+  const faqs: { question: string; answer: string }[] = [];
+  const re = /<h3[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h3[\s>]|$)/gi;
+  // cleanText drops entities, so decode the common ones first ("doesn&#39;t" -> "doesn't").
+  const text = (raw: string) =>
+    cleanText(
+      raw
+        .replace(/<[^>]*>/g, ' ')
+        .replace(/&#39;|&apos;|&#x27;/gi, "'")
+        .replace(/&quot;/gi, '"')
+        .replace(/&nbsp;/gi, ' ')
+        .replace(/&amp;/gi, '&')
+    );
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(section[1]))) {
+    const question = text(m[1]);
+    const answer = text(m[2]);
+    if (question && answer) faqs.push({ question, answer });
+  }
+  return faqs;
+}
+
 export function buildBlogPostMeta(
   post: Post & { metaDescription?: string; authorName?: string; seoTitle?: string }
 ): RouteMeta {
   const url = absoluteUrl(`/blog/${post.slug}`);
+  const faqs = extractArticleFaqs(post.body || '');
   // Search results show about 70-160 characters: use the first source long enough
   // to fill that, so a short excerpt never becomes a one-line snippet.
   const sources = [post.metaDescription, post.excerpt, post.body, post.title].map((v) => cleanText(v || '')).filter(Boolean);
@@ -704,6 +734,20 @@ export function buildBlogPostMeta(
         { name: 'Journal', path: '/blog' },
         { name: cleanText(post.title), path: `/blog/${post.slug}` },
       ]),
+      ...(faqs.length
+        ? [
+            {
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              '@id': `${url}#faq`,
+              mainEntity: faqs.map((faq) => ({
+                '@type': 'Question',
+                name: faq.question,
+                acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 }

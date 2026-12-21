@@ -1,7 +1,7 @@
 {
   "/": {
     "updated": "2026-12-21",
-    "hash": "98e0b6d89515fad9"
+    "hash": "324bbb6847cec411"
   },
   "/tours": {
     "updated": "2026-12-21",
@@ -12,8 +12,8 @@
     "hash": "5f80464e1a9d75cf"
   },
   "/blog": {
-    "updated": "2026-12-16",
-    "hash": "5c955747ce2eb5b4"
+    "updated": "2026-12-21",
+    "hash": "e5a7115b9a749818"
   },
   "/deals": {
     "updated": "2026-12-21",
@@ -53,7 +53,7 @@
   },
   "/sitemap": {
     "updated": "2026-12-21",
-    "hash": "74825c3226b95ef1"
+    "hash": "1ce4942de4dc7bb0"
   },
   "/tours/istanbul-small-group-city-and-secret-streets-tour-with-guide": {
     "updated": "2026-12-21",
@@ -157,11 +157,11 @@
   },
   "/tours/immersive-kenya-safari": {
     "updated": "2026-12-21",
-    "hash": "5bf702d991711729"
+    "hash": "baa53112ad3421e1"
   },
   "/tours/immersive-sri-lanka-tour": {
     "updated": "2026-12-21",
-    "hash": "7f84df7fc9805b47"
+    "hash": "9f427db2fd662d1e"
   },
   "/tours/immersive-jordan": {
     "updated": "2026-12-21",
