@@ -1,6 +1,32 @@
 {
-  "updatedAt": "2026-12-20T05:30:00Z",
+  "updatedAt": "2026-12-21T05:30:00Z",
   "items": [
+    {
+      "id": "brief-2026-12-20-cappadocia-new-year-occupancy",
+      "title": "Cappadocia hotels near full for New Year",
+      "summary": "Cappadocia's hotels are about 80% booked for New Year, and TÜRSAB's regional vice chair İsmail Sucu expects full occupancy with last-minute reservations. Göreme hotels are planning New Year's Eve dinners, decorations and in-room gifts, while balloon, ATV, horse and safari tours run, weather permitting. Locals hope for snow, which arrives most winters.",
+      "sourceTitle": "Cappadocia hotel occupancy hits 80% ahead of New Year's holiday",
+      "publisher": "Türkiye Today",
+      "publisherUrl": "https://www.turkiyetoday.com",
+      "url": "https://www.turkiyetoday.com/business/cappadocia-hotel-occupancy-hits-80-ahead-of-new-years-holiday-3234917",
+      "publishedAt": "2026-12-20T13:47:52Z",
+      "addedAt": "2026-12-21T05:30:00Z",
+      "image": "/images/envato/cappadocia-balloons-sunrise.webp",
+      "imageAlt": "Hot-air balloons over Cappadocia's fairy chimneys at sunrise",
+      "keywords": [
+        "Türkiye",
+        "Cappadocia",
+        "Hotels",
+        "New Year"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Cappadocia",
+        "Göreme"
+      ]
+    },
     {
       "id": "brief-2026-12-19-istanbul-new-year-luck-rituals",
       "title": "How Istanbul gathers luck for the new year",
