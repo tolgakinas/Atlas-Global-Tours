@@ -23,6 +23,16 @@ export interface LandingFaq {
   answer: string;
 }
 
+/** One tour's practical details, compared side by side with the page's other tours. */
+export interface LandingTourDetail {
+  /** Tour slug; also in tourSlugs. Length and group size come from the tour itself. */
+  slug: string;
+  startEnd: string;
+  route: string;
+  transport: string;
+  included: string;
+}
+
 export interface LandingPage {
   /** URL path segment: /<slug> */
   slug: string;
@@ -38,6 +48,8 @@ export interface LandingPage {
   /** Tours to list, best match first. Unpublished or missing slugs are skipped. */
   tourSlugs: string[];
   toursHeading: string;
+  /** Comparison table under the tours: start, route, transport and inclusions. */
+  compare?: { heading: string; intro: string; tours: LandingTourDetail[] };
   sections: LandingSection[];
   faqs: LandingFaq[];
   /** Internal links to related pages and journal articles. */
@@ -52,10 +64,10 @@ export const LANDING_PAGES: LandingPage[] = [
     heading: 'Göbekli Tepe Tours',
     seoTitle: 'Göbekli Tepe Tours: Small Group Trips',
     description:
-      'Small group Göbekli Tepe tours with licensed local guides: Şanlıurfa, Karahan Tepe, Mount Nemrut and Gaziantep. 6 to 18 days, with itineraries and dates.',
+      'Göbekli Tepe tours for up to 10 guests with licensed local guides. Compare 6 to 18-day trips from Istanbul by route, transport and what is included.',
     intro: [
-      'Göbekli Tepe, near Şanlıurfa in southeastern Türkiye, is the oldest known monumental site in the world. Its circles of carved T-shaped stone pillars were raised around 11,600 years ago, thousands of years before Stonehenge or the pyramids of Egypt, by people who had not yet invented farming or pottery.',
-      'Our small group tours visit Göbekli Tepe with a licensed local guide, together with the nearby site of Karahan Tepe, the Şanlıurfa Archaeology Museum and the old town of Şanlıurfa. Choose a 6-day trip focused on southeastern Türkiye, or a longer journey that combines Göbekli Tepe with Istanbul, Cappadocia and the rest of the country.',
+      'Our Göbekli Tepe tours are guided small-group trips of 6 to 18 days that start in Istanbul and take up to 10 guests to the oldest known monumental site in the world, near Şanlıurfa in southeastern Türkiye. Its circles of carved T-shaped stone pillars were raised around 11,600 years ago, thousands of years before Stonehenge or the pyramids of Egypt, by people who had not yet invented farming or pottery.',
+      'Every tour visits Göbekli Tepe with a licensed local guide, together with the nearby site of Karahan Tepe, the Şanlıurfa Archaeology Museum and the old town of Şanlıurfa. Choose a 6-day trip focused on southeastern Türkiye, or a longer journey that combines Göbekli Tepe with Istanbul, Cappadocia and the rest of the country.',
     ],
     tourSlugs: [
       'shortbreak-eastern-turkiye',
@@ -64,6 +76,41 @@ export const LANDING_PAGES: LandingPage[] = [
       'immersive-all-turkiye-culinary-cultural-tour',
     ],
     toursHeading: 'Tours that visit Göbekli Tepe',
+    compare: {
+      heading: 'Compare our Göbekli Tepe tours',
+      intro:
+        'All four tours start in Istanbul, take 2 to 10 guests and include entrance fees and a guide. They differ in length, route and how you reach the southeast.',
+      tours: [
+        {
+          slug: 'shortbreak-eastern-turkiye',
+          startEnd: 'Starts in Istanbul; ends with the flight back from Şanlıurfa to Istanbul',
+          route: 'Istanbul, Gaziantep, Adıyaman and Mount Nemrut, Göbekli Tepe, Şanlıurfa, Karahan Tepe',
+          transport: 'Domestic flights to Gaziantep and back from Şanlıurfa; private air-conditioned minibus',
+          included: 'Hotels, local meals, entrance fees, guide, lunch with a local family',
+        },
+        {
+          slug: 'immersive-eastern-turkiye',
+          startEnd: 'Starts in Istanbul; ends with the flight back from Kars to Istanbul',
+          route: 'Istanbul, Gaziantep, Mount Nemrut, Göbekli Tepe, Şanlıurfa, Karahan Tepe, Mardin, Van, Kars and Ani',
+          transport: 'Two domestic flights; private air-conditioned vehicle',
+          included: 'Hotels with breakfast, local meals, entrance fees, guide, lunch with a local family',
+        },
+        {
+          slug: 'immersive-eastern-western-turkey',
+          startEnd: 'Starts in Istanbul; ends with the flight back from Şanlıurfa to Istanbul',
+          route: 'Istanbul, Gallipoli, Troy, Ephesus, Antalya, Konya, Cappadocia, Gaziantep, Mount Nemrut, Göbekli Tepe, Şanlıurfa, Karahan Tepe',
+          transport: 'Overland to the southeast by air-conditioned vehicle; one domestic flight back',
+          included: 'Boutique hotels, local meals listed in the itinerary, entrance fees, tour leader and site guides',
+        },
+        {
+          slug: 'immersive-all-turkiye-culinary-cultural-tour',
+          startEnd: 'Starts in Istanbul; ends with the flight back from Kars to Istanbul',
+          route: 'Istanbul, Gallipoli, Troy, Ephesus, Antalya, Konya, Cappadocia, Gaziantep, Mount Nemrut, Göbekli Tepe, Şanlıurfa, Karahan Tepe, Mardin, Van, Kars and Ani',
+          transport: 'Overland to the southeast and east by private air-conditioned vehicle; one domestic flight back',
+          included: 'Hotels with breakfast, local meals, entrance fees, guide, lunch with a local family',
+        },
+      ],
+    },
     sections: [
       {
         heading: 'Why Göbekli Tepe matters',
@@ -85,7 +132,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         heading: 'Planning your visit',
         paragraphs: [
-          'Göbekli Tepe is about 15 km northeast of Şanlıurfa. Most travelers fly from Istanbul to Şanlıurfa or Gaziantep, about two hours, and continue by road. Our tours include the domestic flights and all transport in the region.',
+          'Göbekli Tepe is about 15 km northeast of Şanlıurfa. Most travelers fly from Istanbul to Şanlıurfa or Gaziantep, about two hours, and continue by road. Our 6 and 10-day tours fly from Istanbul to Gaziantep; the 14 and 18-day tours reach the southeast overland. The domestic flights in each itinerary and all transport in the region are included.',
           'The best months are April to June and September to October. Summers in Şanlıurfa are very hot, often above 40°C, and the site has little shade outside the roofed area. Plan for one and a half to two hours at Göbekli Tepe itself.',
         ],
       },
@@ -101,7 +148,11 @@ export const LANDING_PAGES: LandingPage[] = [
       },
       {
         question: 'How do I get to Göbekli Tepe from Istanbul?',
-        answer: 'Fly from Istanbul to Şanlıurfa (or Gaziantep), a flight of about two hours, then drive to the site. Our Göbekli Tepe tours include the domestic flights and transfers.',
+        answer: 'Fly from Istanbul to Şanlıurfa (or Gaziantep), a flight of about two hours, then drive to the site. Our 6 and 10-day Göbekli Tepe tours include the flight from Istanbul to Gaziantep and the road transport from there.',
+      },
+      {
+        question: 'What is included in a Göbekli Tepe tour?',
+        answer: 'Our tours include hotels, a guide, entrance fees, transport in the region, the domestic flights in the itinerary and the local meals listed. International flights, travel insurance and tips are not included. Each tour page has the full list.',
       },
       {
         question: 'How many days do I need for Göbekli Tepe?',
@@ -283,6 +334,34 @@ export function landingTours<T extends { slug: string; is_published?: boolean }>
   return page.tourSlugs
     .map((slug) => tours.find((t) => t.slug === slug))
     .filter((t): t is T => !!t && t.is_published !== false);
+}
+
+export interface LandingCompareRow extends LandingTourDetail {
+  title: string;
+  length: string;
+  group: string;
+}
+
+/** Column labels of the comparison table, after the tour's name. */
+export const LANDING_COMPARE_COLUMNS: Array<{ key: Exclude<keyof LandingCompareRow, 'slug' | 'title'>; label: string }> = [
+  { key: 'length', label: 'Length' },
+  { key: 'startEnd', label: 'Start and end' },
+  { key: 'route', label: 'Route' },
+  { key: 'transport', label: 'Transport' },
+  { key: 'included', label: 'Included' },
+  { key: 'group', label: 'Group size' },
+];
+
+/** Rows of the comparison table, for the published tours only. */
+export function landingCompareRows(
+  page: LandingPage,
+  tours: Array<{ slug: string; title: string; days: number; max_pax: number; is_published?: boolean }>,
+): LandingCompareRow[] {
+  const listed = landingTours(page, tours);
+  return (page.compare?.tours || []).flatMap((detail) => {
+    const tour = listed.find((t) => t.slug === detail.slug);
+    return tour ? [{ ...detail, title: tour.title, length: `${tour.days} days`, group: `Max ${tour.max_pax || 10} guests` }] : [];
+  });
 }
 
 /** Landing pages that list a tour, for links from the tour's own page. */

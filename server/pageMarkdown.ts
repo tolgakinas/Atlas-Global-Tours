@@ -24,7 +24,7 @@ import {
 } from '../src/seo/routeMeta.ts';
 import { CONTACT_EMAIL, CONTACT_PHONE, POSTAL_ADDRESS, SITE_NAME, absoluteUrl } from '../src/seo/siteConfig.ts';
 import { SITE_SUMMARY } from './agentFiles.ts';
-import { findLandingPage, landingTours } from '../src/data/landingPages.ts';
+import { LANDING_COMPARE_COLUMNS, findLandingPage, landingCompareRows, landingTours } from '../src/data/landingPages.ts';
 import { destinationArticles } from '../src/data/destinationGuides.ts';
 import { formatCentsWithCode } from '../src/utils/currencyFormat.ts';
 import { journalPostsForTour } from '../src/utils/tourJournal.ts';
@@ -124,8 +124,9 @@ function mdEscape(text: string): string {
   return (text || '').replace(/\s+/g, ' ').trim();
 }
 
-function tourListItem(tour: Tour): string {
-  return `- ${mdLink(tour.title, `/tours/${tour.slug}`)}: ${tourFacts(tour)}. ${mdEscape(tourDescription(tour))}`;
+function tourListItem(tour: Tour, groupSize = false): string {
+  const facts = groupSize ? `${tourFacts(tour)} · max ${tour.max_pax || 10} guests` : tourFacts(tour);
+  return `- ${mdLink(tour.title, `/tours/${tour.slug}`)}: ${facts}. ${mdEscape(tourDescription(tour))}`;
 }
 
 const MAIN_NAV = ['/tours', '/day-tours', '/blog', '/about', '/contact'];
@@ -151,7 +152,8 @@ function tourListDoc(path: '/tours' | '/day-tours', input: PageMarkdownInput): s
   const tours = publishedTours(input).filter((t) => (day ? isDayTour(t) : !isDayTour(t)));
   const route = STATIC_ROUTES[path];
   const title = day ? 'Day tours & shore excursions' : TOURS_HUB_COPY.heading;
-  return finish(path, title, route.description, [`${tours.length} tours.`, '', ...tours.map(tourListItem)]);
+  const intro = day ? [] : [mdEscape(TOURS_HUB_COPY.intro), ''];
+  return finish(path, title, route.description, [...intro, `${tours.length} tours.`, '', ...tours.map((t) => tourListItem(t, !day))]);
 }
 
 function blogListDoc(input: PageMarkdownInput): string {
@@ -233,7 +235,7 @@ function destinationDoc(id: string, input: PageMarkdownInput): string | null {
     `## Tours (${matching.length})`,
     '',
     ...(matching.length
-      ? matching.map(tourListItem)
+      ? matching.map((t) => tourListItem(t))
       : [`${country.name} tours are coming soon. ${mdLink('Contact us', '/contact')} to hear first when dates open.`]),
     ...(() => {
       const articles = destinationArticles(country.id, country.name, input.posts).slice(0, 12);
@@ -249,7 +251,15 @@ function landingDoc(slug: string, input: PageMarkdownInput): string | null {
   if (!page) return null;
   const listed = landingTours(page, publishedTours(input));
   const body: string[] = [...page.intro.slice(1).flatMap((p) => [mdEscape(p), '']), `## ${page.toursHeading}`, ''];
-  body.push(...(listed.length ? listed.map(tourListItem) : ['No departures are listed right now.']), '');
+  body.push(...(listed.length ? listed.map((t) => tourListItem(t)) : ['No departures are listed right now.']), '');
+  const rows = landingCompareRows(page, publishedTours(input));
+  if (page.compare && rows.length) {
+    body.push(`## ${page.compare.heading}`, '', mdEscape(page.compare.intro), '');
+    for (const r of rows) {
+      body.push(`### ${mdLink(r.title, `/tours/${r.slug}`)}`, '');
+      body.push(...LANDING_COMPARE_COLUMNS.map((c) => `- ${c.label}: ${mdEscape(r[c.key])}`), '');
+    }
+  }
   for (const s of page.sections) {
     body.push(`## ${s.heading}`, '');
     for (const p of s.paragraphs || []) body.push(mdEscape(p), '');

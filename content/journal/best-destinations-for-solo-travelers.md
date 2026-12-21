@@ -72,7 +72,7 @@ A solo journey is often where travelers rediscover their own pace. With the righ
 
 ## Keep planning
 
-- [12 Best Destinations for Cultural Travelers](/blog/best-destinations-for-cultural-travelers)
+- [Best Cultural Travel Experiences Around the World](/blog/best-destinations-for-cultural-travelers)
 - [10 Best Destinations for Cultural Immersion](/blog/best-destinations-cultural-immersion)
 - [Can Solo Travelers Join Tours? What to Know](/blog/can-solo-travelers-join-tours)
 - Browse our [small-group tours in Oman](/destinations/oman)

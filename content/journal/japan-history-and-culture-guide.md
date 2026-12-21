@@ -70,5 +70,5 @@ For travelers who want that balance of cultural depth and dependable planning, A
 
 - [Heritage Travel: See History Through Local Eyes](/blog/heritage-travel-local-culture)
 - [Small Group Guided Tours Japan Travelers Want](/blog/small-group-guided-tours-japan)
-- [12 Best Destinations for Cultural Travelers](/blog/best-destinations-for-cultural-travelers)
+- [Best Cultural Travel Experiences Around the World](/blog/best-destinations-for-cultural-travelers)
 - Browse all [small-group tours](/tours) with licensed local guides
