@@ -47,7 +47,7 @@ export const TOUR_SEO_TITLES: Record<string, string> = {
   'immersive-tunisia': '8-Day Tunisia Tour: Carthage to Sahara',
   'immersive-morocco': '12-Day Morocco Tour: Cities & Sahara',
   'immersive-balkans': 'Balkans Tour: Budapest to Kotor, 10 Days',
-  'immersive-georgia-armenia-azarbaijan': 'Georgia, Armenia & Azerbaijan Tour',
+  'immersive-georgia-armenia-azerbaijan': 'Georgia, Armenia & Azerbaijan Tour',
   'immersive-egypt': '9-Day Egypt Tour: Pyramids & Nile Cruise',
   'immersive-oman-emirates': '10-Day Oman & UAE Tour: Muscat to Dubai',
 };

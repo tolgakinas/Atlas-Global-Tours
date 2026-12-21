@@ -36,7 +36,7 @@
 `/blog/armenia-monastery-travel-guide` · published 2026-10-10
 
 - **Corrected:** "small-group tour": /are-small-group-tours-worth-it/ → /blog/are-small-group-tours-worth-it; "cultural depth": /cultural-immersion-travel-experiences-that-matter/ → /blog/cultural-immersion-travel-experiences-that-matter; "large coach itineraries": /boutique-tours-versus-coach-tours/ → /blog/boutique-tours-versus-coach-tours
-- **Added:** "Yerevan" → /tours/immersive-georgia-armenia-azarbaijan; "Türkiye" → /destinations/turkiye; "local guide" → /blog/how-local-guides-add-value; "small group" → /blog/benefits-of-small-group-travel; Keep planning → /blog/why-small-group-armenia-tours-work-better; Keep planning → /destinations/armenia
+- **Added:** "Yerevan" → /tours/immersive-georgia-armenia-azerbaijan; "Türkiye" → /destinations/turkiye; "local guide" → /blog/how-local-guides-add-value; "small group" → /blog/benefits-of-small-group-travel; Keep planning → /blog/why-small-group-armenia-tours-work-better; Keep planning → /destinations/armenia
 
 ### Authentic Cultural Itineraries That Feel Personal
 `/blog/authentic-cultural-itineraries` · published 2026-08-23
@@ -943,7 +943,7 @@
 `/blog/why-small-group-armenia-tours-work-better` · published 2026-07-08
 
 - **Corrected:** "Armenia tours": /armenia/ → /destinations/armenia; "small-group travel": /why-small-group-turkey-tours-work-better/ → /blog/why-small-group-turkey-tours-work-better; "Atlas Global Tours": /home-2/ → /
-- **Added:** "Yerevan" → /tours/immersive-georgia-armenia-azarbaijan; "solo travelers" → /blog/best-tours-for-solo-travelers; "local guides" → /blog/how-local-guides-add-value; "Independent travel" → /blog/guided-tours-vs-independent-travel; Keep planning → /blog/why-small-group-egypt-tours-work-better; Keep planning → /blog/why-small-group-india-tours-work-better; Keep planning → /blog/why-small-group-jordan-tours-work-better; Keep planning → /tours
+- **Added:** "Yerevan" → /tours/immersive-georgia-armenia-azerbaijan; "solo travelers" → /blog/best-tours-for-solo-travelers; "local guides" → /blog/how-local-guides-add-value; "Independent travel" → /blog/guided-tours-vs-independent-travel; Keep planning → /blog/why-small-group-egypt-tours-work-better; Keep planning → /blog/why-small-group-india-tours-work-better; Keep planning → /blog/why-small-group-jordan-tours-work-better; Keep planning → /tours
 
 ### Why Small Group Egypt Tours Work Better
 `/blog/why-small-group-egypt-tours-work-better` · published 2026-07-01

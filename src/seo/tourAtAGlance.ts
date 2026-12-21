@@ -85,7 +85,7 @@ export const TOUR_AT_A_GLANCE: Record<string, string> = {
     "A 12-day tour of Morocco for 2 to 10 people. It runs from Casablanca and Rabat to blue Chefchaouen and two days in Fes, over the Atlas to a Sahara camel ride and desert camp at Merzouga, then Todra Gorge, the Dades Valley, Ait Benhaddou and Marrakech. Hotels with breakfast, private transport and a local guide are included.",
   'immersive-balkans':
     'A 10-day tour through five Balkan countries for 2 to 10 people. It starts in Budapest and Pécs, then Belgrade, a hiking day in Tara National Park, Sarajevo and Mostar, and the Adriatic coast at Split, Dubrovnik and Kotor. Boutique hotels, all breakfasts, a private minibus, an experienced guide and listed entrance fees are included.',
-  'immersive-georgia-armenia-azarbaijan':
+  'immersive-georgia-armenia-azerbaijan':
     "A 10-day tour of Armenia, Georgia and Azerbaijan for 2 to 10 people. It covers Yerevan, Geghard and the Haghpat and Sanahin monasteries, wine country in Kakheti, Tbilisi, Gori and the cave town of Uplistsikhe, and Baku's walled old city. Boutique hotels, all breakfasts, three dinners, a cooking class and a guide are included.",
   'immersive-egypt':
     'A 9-day tour of Egypt for 2 to 10 people. It starts in Cairo with the pyramids and the Grand Egyptian Museum, then a Nile cruise from Aswan takes in Abu Simbel, Kom Ombo, Edfu and Karnak, the Valley of the Kings, and a Red Sea boat day at Hurghada. Hotels, the cruise and a licensed guide are included.',

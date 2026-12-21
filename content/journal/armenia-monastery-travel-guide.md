@@ -18,7 +18,7 @@ The best itinerary balances celebrated UNESCO-listed landmarks with quieter stop
 
 ### Geghard and Garni: Stone, Water, and Pagan History
 
-About an hour from [Yerevan](/tours/immersive-georgia-armenia-azarbaijan), Geghard Monastery is often a first highlight, and for good reason. Part of the complex is carved directly into the mountainside, its dark stone chambers shaped by acoustics, candlelight, and centuries of worship. The name Geghard refers to the spear traditionally believed to have pierced Christ’s side, once kept here as a sacred relic.
+About an hour from [Yerevan](/tours/immersive-georgia-armenia-azerbaijan), Geghard Monastery is often a first highlight, and for good reason. Part of the complex is carved directly into the mountainside, its dark stone chambers shaped by acoustics, candlelight, and centuries of worship. The name Geghard refers to the spear traditionally believed to have pierced Christ’s side, once kept here as a sacred relic.
 
 Pair Geghard with nearby Garni Temple, a first-century Greco-Roman temple that offers a revealing contrast to Armenia’s Christian heritage. The combination helps travelers understand Armenia not as a single-layered destination, but as a crossroads of older civilizations and enduring local identity. Allow time for the dramatic basalt formations of the Garni Gorge and a local lunch rather than treating this as a half-day dash from the capital.
 

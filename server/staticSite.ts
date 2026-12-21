@@ -66,7 +66,7 @@ import {
 } from '../src/data/sultanahmetTours.ts';
 import { DAY_TOUR_GUIDES, DAY_TOUR_GUIDE_SECTIONS, guideSegments } from '../src/data/dayTourGuides.ts';
 import { injectRouteMeta } from './seo.ts';
-import { LEGACY_PATH_REDIRECTS, LEGACY_POST_SLUGS, LEGACY_PREFIX_REDIRECTS } from './legacyUrls.ts';
+import { LEGACY_PATH_REDIRECTS, LEGACY_POST_SLUGS, LEGACY_PREFIX_REDIRECTS, TOUR_SLUG_RENAMES } from './legacyUrls.ts';
 import { formatCentsWithCode } from '../src/utils/currencyFormat.ts';
 import { addImageDimensions, localImageSize } from './imageSize.ts';
 
@@ -902,6 +902,20 @@ export function buildRedirectRules(input: StaticSiteInput): string {
   }
   for (const t of tours) {
     lines.push(`RewriteRule ^trip/${regexEscape(t.slug)}/?$ /tours/${t.slug} [NC,R=301,L]`);
+  }
+  // Renamed tours: the old slug (any case) → the new one, with or without /book.
+  for (const [from, to] of Object.entries(TOUR_SLUG_RENAMES)) {
+    lines.push(`RewriteRule ^tours/${regexEscape(from)}(/book)?/?$ /tours/${to}$1 [NC,R=301,L]`);
+    lines.push(`RewriteRule ^trip/${regexEscape(from)}/?$ /tours/${to} [NC,R=301,L]`);
+  }
+  // Tour URLs typed with capitals (/tours/Immersive-Egypt, /TOURS) → the lowercase page.
+  // The [A-Z] condition is case-sensitive, so lowercase requests never match.
+  lines.push('RewriteCond %{REQUEST_URI} [A-Z]', 'RewriteRule ^tours/?$ /tours [NC,R=301,L]');
+  for (const t of tours) {
+    lines.push(
+      'RewriteCond %{REQUEST_URI} [A-Z]',
+      `RewriteRule ^tours/${regexEscape(t.slug)}(/book)?/?$ /tours/${t.slug}$1 [NC,R=301,L]`
+    );
   }
   lines.push('RewriteRule ^trip/[^/]+/?$ /tours [NC,R=301,L]');
   for (const [prefix, to] of LEGACY_PREFIX_REDIRECTS) {

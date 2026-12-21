@@ -5673,7 +5673,7 @@ const RAW_TOURS_DATA: RawTour[] = [
   },
   {
     "id": "tour-immersive-georgia-armenia-azarbaijan",
-    "slug": "immersive-georgia-armenia-azarbaijan",
+    "slug": "immersive-georgia-armenia-azerbaijan",
     "title": "Immersive Georgia, Armenia & Azerbaijan",
     "code": "GAA",
     "summary": "Embark on an unforgettable tour of Armenia & Georgia & Azerbaijan, where ancient history meets stunning landscapes. From the towering peaks of the Caucasus Mountains to the vibrant streets of Tbilisi and Yerevan, this journey will immerse you in the rich cultural tapestry of both countries. Explore iconic sites like th",

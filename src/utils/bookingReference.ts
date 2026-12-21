@@ -41,7 +41,7 @@ export const OFFICIAL_TOUR_CODES_BY_SLUG: Record<string, string> = {
   'istanbul-short-break-tour': 'ISB',
   '6-day-istanbul-adventure-culture-nature-sea': 'IAK',
   'sunrise-walking-tour-of-istanbul-with-traditional-breakfast': 'SWT',
-  'immersive-georgia-armenia-azarbaijan': 'GAA',
+  'immersive-georgia-armenia-azerbaijan': 'GAA',
   'cairo-old-town-walking-tour-with-local-guide': 'COT',
   'pure-ephesus-shore-excursion-avoid-the-carpet-leather-factory-stops': 'PES',
 };

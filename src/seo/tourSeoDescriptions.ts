@@ -72,7 +72,7 @@ export const TOUR_SEO_DESCRIPTIONS: Record<string, string> = {
     "12-day Morocco tour: Casablanca, Rabat, Chefchaouen, Fes, a Sahara night in Merzouga, Todra Gorge, Ait Benhaddou and Marrakech. Max 10 guests.",
   'immersive-balkans':
     '10-day Balkans tour from Budapest to Kotor: Belgrade, Tara National Park, Sarajevo, Mostar, Split and Dubrovnik. Small group of up to 10 guests.',
-  'immersive-georgia-armenia-azarbaijan':
+  'immersive-georgia-armenia-azerbaijan':
     "10-day Caucasus tour from Yerevan to Baku: Geghard and Haghpat monasteries, Kakheti wine country, Tbilisi and Baku's walled old city. Max 10.",
   'immersive-egypt':
     "9-day Egypt tour: the Giza Pyramids and the Grand Egyptian Museum, a Nile cruise with Abu Simbel and Karnak, and the Valley of the Kings. Max 10.",

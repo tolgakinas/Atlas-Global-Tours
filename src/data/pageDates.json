@@ -1,11 +1,11 @@
 {
   "/": {
     "updated": "2026-12-21",
-    "hash": "02a056ce7ea44850"
+    "hash": "21b152d871cf6e6d"
   },
   "/tours": {
     "updated": "2026-12-21",
-    "hash": "d7fa71da2f3102fa"
+    "hash": "6ecaee6f74c700aa"
   },
   "/day-tours": {
     "updated": "2026-12-21",
@@ -53,7 +53,7 @@
   },
   "/sitemap": {
     "updated": "2026-12-21",
-    "hash": "654f15688a70d95b"
+    "hash": "2ce823dbdd1b3341"
   },
   "/tours/istanbul-small-group-city-and-secret-streets-tour-with-guide": {
     "updated": "2026-12-21",
@@ -187,9 +187,9 @@
     "updated": "2026-12-21",
     "hash": "9ea9cc9674989ebf"
   },
-  "/tours/immersive-georgia-armenia-azarbaijan": {
+  "/tours/immersive-georgia-armenia-azerbaijan": {
     "updated": "2026-12-21",
-    "hash": "6136b3494349d107"
+    "hash": "3e085c734fa46cb7"
   },
   "/tours/immersive-egypt": {
     "updated": "2026-12-21",
@@ -241,15 +241,15 @@
   },
   "/destinations/georgia": {
     "updated": "2026-12-21",
-    "hash": "5860ed687bdf30de"
+    "hash": "03cd3d503bc98162"
   },
   "/destinations/armenia": {
     "updated": "2026-12-21",
-    "hash": "65ccc3692293d5ce"
+    "hash": "6e4c4cd5fdbf8f78"
   },
   "/destinations/azerbaijan": {
     "updated": "2026-12-21",
-    "hash": "b13176d7480bf736"
+    "hash": "7e82740aedd99e31"
   },
   "/destinations/oman": {
     "updated": "2026-12-14",

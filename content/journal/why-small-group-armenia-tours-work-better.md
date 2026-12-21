@@ -16,7 +16,7 @@ There is also a practical advantage. Smaller groups can reach places and move at
 
 ## Why Armenia is especially suited to small-group travel
 
-Some destinations are built for volume. Armenia is better appreciated through access, context, and human connection. Its appeal is not only in major landmarks such as Geghard Monastery, Garni Temple, Lake Sevan, or the Cascade in [Yerevan](/tours/immersive-georgia-armenia-azarbaijan). It is also in the quieter moments around them - roadside fruit stands, village bakeries, mountain scenery that changes by the hour, and stories that make ancient sites feel immediate.
+Some destinations are built for volume. Armenia is better appreciated through access, context, and human connection. Its appeal is not only in major landmarks such as Geghard Monastery, Garni Temple, Lake Sevan, or the Cascade in [Yerevan](/tours/immersive-georgia-armenia-azerbaijan). It is also in the quieter moments around them - roadside fruit stands, village bakeries, mountain scenery that changes by the hour, and stories that make ancient sites feel immediate.
 
 That is why small group tours in Armenia often feel more rewarding than larger sightseeing programs. The country’s scale makes overland travel manageable, but the experience depends heavily on interpretation. A strong local guide can explain why one church matters architecturally, why another matters spiritually, and how Soviet history still shapes the modern landscape. Without that layer, travelers may see beautiful places without fully understanding them.
 

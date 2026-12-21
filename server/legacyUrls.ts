@@ -271,3 +271,12 @@ export const LEGACY_POST_SLUGS: ReadonlySet<string> = new Set([
   'how-to-plan-meaningful-travel',
   'tour-insurance-coverage',
 ]);
+
+/**
+ * Tour slugs that were renamed: old slug → new slug. The old /tours/, /tours/<slug>/book
+ * and /trip/ URLs 301 to the new ones. Image folders keep their old names.
+ */
+export const TOUR_SLUG_RENAMES: Record<string, string> = {
+  // "Azarbaijan" was a misspelling of Azerbaijan.
+  'immersive-georgia-armenia-azarbaijan': 'immersive-georgia-armenia-azerbaijan',
+};
