@@ -62,7 +62,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
 
   return (
     <header data-sticky-header className="sticky top-0 z-50 border-b border-border bg-white/96 backdrop-blur-md">
-      <div className="container-page flex h-18 items-center justify-between gap-6 lg:gap-8">
+      <div className="container-page flex h-18 items-center justify-between gap-3 sm:gap-6 lg:gap-8">
         {/* Zone 1: Brand Wordmark */}
         <a
           href="/"
@@ -82,7 +82,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
         </a>
 
         {/* Zone 2: Clean Single-Line Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-6 xl:gap-7" aria-label="Main navigation">
+        <nav className="hidden xl:flex items-center gap-5 2xl:gap-7" aria-label="Main navigation">
           {navLinks.map((link) => {
             const isActive =
               currentPath === link.path ||
@@ -128,17 +128,17 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
             <button
               type="button"
               onClick={openComparisonModal}
-              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-primary/25 bg-secondary text-secondary-foreground hover:bg-primary/15 transition-colors text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 h-9 px-2 sm:px-3 rounded-lg border border-primary/25 bg-secondary text-secondary-foreground hover:bg-primary/15 transition-colors text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0"
               title={`Compare ${comparedSlugs.length} selected tour${comparedSlugs.length !== 1 ? 's' : ''}`}
             >
               <SlidersHorizontal className="size-3.5" />
-              <span className="hidden xl:inline">Compare</span>
+              <span className="sr-only 2xl:not-sr-only">Compare</span>
               <span className="tabular-nums font-bold">({comparedSlugs.length})</span>
             </button>
           )}
 
-          {/* Clean Currency Switcher */}
-          <div className="relative" ref={currencyRef}>
+          {/* Clean Currency Switcher (narrow phones use the one in the mobile menu, so the menu button fits) */}
+          <div className="relative hidden min-[480px]:block" ref={currencyRef}>
             <button
               type="button"
               onClick={() => setCurrencyDropdownOpen(!currencyDropdownOpen)}
@@ -238,10 +238,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
               <button
                 type="button"
                 onClick={() => setUserDropdownOpen(!userDropdownOpen)}
+                aria-expanded={userDropdownOpen}
                 className="inline-flex items-center gap-1.5 h-9 text-xs font-semibold text-primary-foreground bg-primary hover:bg-primary/90 rounded-lg px-3.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <User className="size-3.5 shrink-0" />
-                <span className="truncate max-w-[90px] sm:max-w-[120px]">{user.name}</span>
+                <span className="sr-only sm:not-sr-only sm:truncate sm:max-w-[120px]">{user.name}</span>
                 <ChevronDown className="size-3.5 shrink-0" />
               </button>
 
@@ -281,7 +282,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
               className="inline-flex items-center gap-1.5 h-9 text-xs font-semibold text-primary-foreground bg-primary hover:bg-primary/90 rounded-lg px-3.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1"
             >
               <User className="size-3.5 shrink-0" />
-              <span>My Bookings</span>
+              <span className="sr-only sm:not-sr-only">My Bookings</span>
             </button>
           )}
 
@@ -290,7 +291,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle menu"
-            className="inline-flex size-10 items-center justify-center rounded-lg border border-border lg:hidden text-foreground hover:bg-paper cursor-pointer"
+            className="inline-flex size-10 items-center justify-center rounded-lg border border-border xl:hidden text-foreground hover:bg-paper cursor-pointer"
           >
             {mobileMenuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
@@ -299,7 +300,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
 
       {/* Mobile Drawer Navigation */}
       {mobileMenuOpen && (
-        <div className="border-t border-border bg-white lg:hidden shadow-lg">
+        <div className="border-t border-border bg-white xl:hidden shadow-lg">
           <nav className="container-page flex flex-col py-4">
             {navLinks.map((link) => {
               const isActive =
