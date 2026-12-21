@@ -1,6 +1,68 @@
 {
-  "updatedAt": "2026-12-20T10:56:48Z",
+  "updatedAt": "2026-12-21T13:17:37Z",
   "items": [
+    {
+      "id": "a4d72f0841d53ac2",
+      "sourceId": "google-news-turkiye",
+      "title": "Turkey meets all criteria for EU visa-free travel: Bozkır",
+      "url": "https://en.yenisafak.com/world/turkey-meets-all-criteria-for-eu-visa-free-travel-bozkir-2461405",
+      "summary": "Turkey's EU Minister Volkan Bozkır said Ankara has met all 72 criteria set by EU for Turkish citizens' visa-free travel in to Schengen area.",
+      "publisher": "Yeni Safak English",
+      "publisherUrl": "https://en.yenisafak.com",
+      "via": "CBMimwFBVV95cUxPcGR5Z0tpN01WVkZHeE9USE05enBHd1NjUk1FbEk2SWpSOWtEOGZsZGVoaTdyaXd4RFdCLTlvU3phU19YOENGMktjQ3FrV0xGRklSWmliQnVoRDJMOFNJRHpncVdJNEp4bW9fWUxhV2FrY3l5X0kzaFdPMm5sUmtBM1ZRSW1Vc1ZMRzNkSllkUTdibzJudjdTVG5pUQ",
+      "publishedAt": "2026-12-20T23:10:09.000Z",
+      "image": "https://img.piri.net/resim/imagecrop/2016/05/04/04/23/resized_57b26-A732243_03.jpg",
+      "loadedAt": "2026-12-21T13:17:37Z",
+      "keywords": [
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Ankara"
+      ]
+    },
+    {
+      "id": "cfcda82332b0e96e",
+      "sourceId": "bbc-travel",
+      "title": "The Japanese 'hell' where visitors come to unwind",
+      "url": "https://www.bbc.com/travel/article/20261216-the-japanese-hell-where-visitors-come-to-unwind",
+      "summary": "An ancient hot-spring tradition is being reinvented for modern life",
+      "publishedAt": "2026-12-20T14:00:00.000Z",
+      "image": "https://ychef.files.bbci.co.uk/624x351/p0ptkqxr.jpg",
+      "loadedAt": "2026-12-21T13:17:37Z",
+      "keywords": [
+        "Japan",
+        "History",
+        "Culture"
+      ],
+      "destinations": [
+        "japan"
+      ],
+      "places": []
+    },
+    {
+      "id": "6a1c19f64bae4016",
+      "sourceId": "google-news-turkiye",
+      "title": "Turkey cautions citizens about travel to 'anti-Turkey' Germany",
+      "url": "https://en.yenisafak.com/world/turkey-cautions-citizens-about-travel-to-anti-turkey-germany-2792509",
+      "summary": "Turkey cautions citizens about travel to 'anti-Turkey' Germany | Europe News - Yeni Safak English",
+      "publisher": "Yeni Safak English",
+      "publisherUrl": "https://en.yenisafak.com",
+      "via": "CBMioAFBVV95cUxPUWNCU0ZQQ3FsUUV2dWNFSWxKSXVYQ2dqd001NGhzdVc5bktPX3hjRUxSQ3BzU2ltRHd1dE95dmVBMjB0SkU5UUFZUkliNlpjYnhiV2hGa3BtakZlbWRhelI0djRPTjhoRDJYZDZUaDNTdVVqbG13c2t3N2FCZ21tLXBwdEo3ZHNjaGNOdG96ZGNfeVhaeDFHNW8yelFTdmEw",
+      "publishedAt": "2026-12-19T18:03:01.000Z",
+      "image": "https://img.piri.net/resim/imagecrop/2017/09/09/05/20/resized_317f4-b795667cresized_c65748de26f9f1.jpg",
+      "loadedAt": "2026-12-21T13:17:37Z",
+      "keywords": [
+        "Germany",
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
     {
       "id": "9d6f97d942ae9ca0",
       "sourceId": "google-news-turkiye",
@@ -811,50 +873,6 @@
       ],
       "places": [
         "Göbekli Tepe"
-      ]
-    },
-    {
-      "id": "9dba3de4d726542b",
-      "sourceId": "google-news-turkiye",
-      "title": "Istanbul Pesticide Deaths: Canadian Investigation Links Tourist Fatalities to Illegal Bedbug Fumigation",
-      "url": "https://greekcitytimes.com/2026/11/22/istanbul-pesticide-deaths-tourists-bedbug-fumigation/",
-      "summary": "",
-      "publisher": "Greek City Times",
-      "publisherUrl": "https://greekcitytimes.com",
-      "via": "CBMilgFBVV95cUxNRzluSDh2dWZoTGRoMVJJbkhuTTFjdWFQYk1tbWlJX0RUM29FMVBuRjM5a2xwRTNhQWtpUDFtcVNaejhJMUlOQm5YbVdoS3ZxWl9LTlFWVjItcVNLMk1ScXQwY3Z4UG8tSVhMVGNlY1FuYzNUa0NsSDNxcU51X05rRFp0V2dwZHpKYzFVWC1qZ2V2ZVJndkE",
-      "publishedAt": "2026-11-22T08:00:00.000Z",
-      "loadedAt": "2026-12-16T01:23:40Z",
-      "keywords": [
-        "Türkiye",
-        "Canada"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": [
-        "Istanbul"
-      ]
-    },
-    {
-      "id": "5007de5c8cb1cce1",
-      "sourceId": "google-news-turkiye",
-      "title": "Türkiye, EU conduct technical talks for visa liberalization: Fidan",
-      "url": "https://www.hurriyetdailynews.com/turkiye-eu-conduct-technical-talks-for-visa-liberalization-fidan-229706",
-      "summary": "Türkiye’s top diplomat has announced that technical talks with the European Union are underway to secure visa-free Schengen travel for Turkish citizens, reiterating Ankara’s commitment to meeting the final six criteria for visa liberalization.",
-      "publisher": "Hürriyet Daily News",
-      "publisherUrl": "https://www.hurriyetdailynews.com",
-      "via": "CBMiqAFBVV95cUxQVXFhb0JMb1JzS2djMi1MZ0FxMTdTTG1MMWZxR3AycXFZVGZfVm1XNEJrUkduc0RQdHo4di1XUkNFeTFlSEhCWVMwTWZLY1JuV3VkU3BidTBVRDd1Y1ZHblJfTFI3UmYzUVRzanlYVUtpdndQZ1M4dVh3aXhmQ0ZjZXB3WTlpbUVEVVFLNFBwazVKOHNBWFFxYjh1RE9vX2pza1hmZHd5Njk",
-      "publishedAt": "2026-11-22T08:00:00.000Z",
-      "image": "https://image.hurimg.com/i/hurriyet/75/200x200/6b02d3ed9a30875a04578d80.jpg",
-      "loadedAt": "2026-12-18T11:28:34Z",
-      "keywords": [
-        "Türkiye"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": [
-        "Ankara"
       ]
     }
   ]
