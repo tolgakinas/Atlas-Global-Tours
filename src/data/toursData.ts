@@ -3203,7 +3203,7 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Türkiye"
     ],
     "includes": [
-      "Accommodation for 19 nights in quality hotels with breakfast included",
+      "Accommodation for 17 nights in quality hotels with breakfast included",
       "Professional English-speaking guide throughout the tour",
       "Private transportation in air-conditioned vehicles",
       "All entrance fees",

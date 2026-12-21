@@ -68,5 +68,5 @@ Bring your patience to the tea table, your appetite to the shared meal, and your
 
 - [Five Unforgettable Turkiye Cultural Experiences](/blog/five-unforgettable-turkiye-cultural-experiences)
 - [Turkey Cultural Tours for Adults That Go Deeper](/blog/turkey-cultural-tours-for-adults)
-- [12 Best Destinations for Cultural Travelers](/blog/best-destinations-for-cultural-travelers)
+- [Best Cultural Travel Experiences Around the World](/blog/best-destinations-for-cultural-travelers)
 - Browse all [small-group tours](/tours) with licensed local guides

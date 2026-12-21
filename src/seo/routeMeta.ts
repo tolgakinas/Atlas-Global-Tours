@@ -61,7 +61,7 @@ export const STATIC_ROUTES: Record<string, StaticRoute> = {
     sitemap: true,
   },
   '/tours': {
-    title: "Small Group Tours: Cultural Trips for Up to 10 Guests",
+    title: "Small Group Tours, Max 10 Guests: Cultural Trips Abroad",
     description:
       "Small group tours of up to 10 guests across Europe, Asia, Africa and the Middle East: multi-day cultural trips led exclusively by licensed local guides.",
     sitemap: true,

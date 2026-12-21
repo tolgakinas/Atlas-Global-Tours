@@ -3,7 +3,7 @@ import { ArrowRight, BookOpen, MapPin } from 'lucide-react';
 import { useTours } from '../context/ToursContext';
 import { TourCard } from '../components/TourCard';
 import { FAQAccordion } from '../components/FAQAccordion';
-import { landingTours, type LandingPage as LandingPageData } from '../data/landingPages';
+import { LANDING_COMPARE_COLUMNS, landingCompareRows, landingTours, type LandingPage as LandingPageData } from '../data/landingPages';
 
 interface LandingPageProps {
   page: LandingPageData;
@@ -15,6 +15,7 @@ interface LandingPageProps {
 export const LandingPage: React.FC<LandingPageProps> = ({ page, onNavigate, onSelectTour }) => {
   const { tours } = useTours();
   const listed = landingTours(page, tours);
+  const compareRows = landingCompareRows(page, tours);
   const heroImage = listed[0]?.hero_image;
 
   const go = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -88,6 +89,50 @@ export const LandingPage: React.FC<LandingPageProps> = ({ page, onNavigate, onSe
             </p>
           )}
         </section>
+
+        {page.compare && compareRows.length > 0 && (
+          <section aria-labelledby="landing-compare-heading" className="mt-16 border-t border-border pt-12">
+            <h2 id="landing-compare-heading" className="text-3xl font-display font-bold text-foreground">
+              {page.compare.heading}
+            </h2>
+            <p className="mt-5 max-w-3xl text-sm sm:text-base leading-relaxed text-foreground/85">{page.compare.intro}</p>
+            <div
+              className="mt-6 overflow-x-auto rounded-xl border border-border bg-card"
+              role="region"
+              aria-labelledby="landing-compare-heading"
+              tabIndex={0}
+            >
+              <table className="w-full min-w-[64rem] text-left text-sm">
+                <thead className="border-b border-border bg-muted text-foreground">
+                  <tr>
+                    <th scope="col" className="px-4 py-3 font-semibold">Tour</th>
+                    {LANDING_COMPARE_COLUMNS.map((col) => (
+                      <th key={col.key} scope="col" className="px-4 py-3 font-semibold whitespace-nowrap">{col.label}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {compareRows.map((row) => (
+                    <tr key={row.slug} className="border-b border-border last:border-0 align-top">
+                      <th scope="row" className="min-w-44 px-4 py-4 font-semibold">
+                        <a
+                          href={`/tours/${row.slug}`}
+                          onClick={(e) => go(e, `/tours/${row.slug}`)}
+                          className="text-primary underline underline-offset-2"
+                        >
+                          {row.title}
+                        </a>
+                      </th>
+                      {LANDING_COMPARE_COLUMNS.map((col) => (
+                        <td key={col.key} className="px-4 py-4 leading-relaxed text-foreground/85">{row[col.key]}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
 
         {page.sections.map((section) => (
           <section key={section.heading} className="mt-16 border-t border-border pt-12">

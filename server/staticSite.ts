@@ -19,7 +19,7 @@ import { filterUpcomingDepartures, tourMatchesCountry } from '../src/data/toursD
 import { tourGalleryAlt, tourHeroAlt } from '../src/utils/imageAlt.ts';
 import { articleDestinationIds, destinationArticles, destinationFaqs, destinationGuide } from '../src/data/destinationGuides.ts';
 import { TOURS_HUB_COPY } from '../src/data/toursHubCopy.ts';
-import { LANDING_PAGES, findLandingPage, landingPagesForDestination, landingPagesForTour, landingTours, type LandingPage } from '../src/data/landingPages.ts';
+import { LANDING_COMPARE_COLUMNS, LANDING_PAGES, findLandingPage, landingCompareRows, landingPagesForDestination, landingPagesForTour, landingTours, type LandingPage } from '../src/data/landingPages.ts';
 import { formatDay, pageUpdatedDay, tourUpdatedDay } from '../src/seo/pageDates.ts';
 import type { DestinationCountry } from '../src/data/toursData.ts';
 import type { Post } from '../src/data/postsData.ts';
@@ -515,11 +515,25 @@ function landingBody(page: LandingPage, tours: Tour[]): string {
     )
     .join('');
   const listed = landingTours(page, tours);
+  const rows = landingCompareRows(page, tours);
+  const compare =
+    page.compare && rows.length
+      ? `<h2>${esc(page.compare.heading)}</h2><p>${esc(page.compare.intro)}</p>` +
+        `<table><thead><tr><th scope="col">Tour</th>${LANDING_COMPARE_COLUMNS.map((c) => `<th scope="col">${esc(c.label)}</th>`).join('')}</tr></thead>` +
+        `<tbody>${rows
+          .map(
+            (r) =>
+              `<tr><th scope="row"><a href="/tours/${esc(r.slug)}">${esc(r.title)}</a></th>` +
+              `${LANDING_COMPARE_COLUMNS.map((c) => `<td>${esc(r[c.key])}</td>`).join('')}</tr>`
+          )
+          .join('')}</tbody></table>`
+      : '';
   return (
     crumbs +
     page.intro.map((p) => `<p>${esc(p)}</p>`).join('') +
     `<h2>${esc(page.toursHeading)}</h2>` +
     (listed.length ? tourList(listed) : '<p>No departures are listed right now. <a href="/contact">Contact us</a> for upcoming dates.</p>') +
+    compare +
     sections +
     `<h2>Frequently asked questions</h2><dl>${page.faqs
       .map((f) => `<dt><strong>${esc(f.question)}</strong></dt><dd>${esc(f.answer)}</dd>`)
