@@ -179,3 +179,7 @@ Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal
 | `public/journal/best-time-to-visit-turkey-2027-kaputas-beach.webp` | seleznev_photos | https://app.envato.com/photos/04555781-040e-4433-bf76-0f85a06377e9 |
 | `public/journal/best-time-to-visit-turkey-2027-lycian-coast.webp` | High-Fliers | https://app.envato.com/photos/1248be2b-689f-4519-b6d1-75a610c22a90 |
 | `public/journal/best-time-to-visit-turkey-2027-cappadocia-winter.webp` | irenanna_sowinska | https://app.envato.com/photos/769ed914-6357-4e65-b6aa-b3c59f6b088d |
+| `public/journal/how-to-choose-a-small-group-guided-tour-overseas.webp` | africaimages | https://app.envato.com/photos/f59dcf4f-bd9f-4e23-8d3f-0c69bf46a791 (licence d6b1344f-3426-430a-b742-f33429bc2b24) |
+| `public/journal/how-to-choose-a-small-group-guided-tour-overseas-local-guide.webp` | africaimages | https://app.envato.com/photos/a42071a9-794c-4305-925b-29db1a6ae348 (licence 04754d4e-cbe4-426c-8c2e-850edba5e990) |
+| `public/journal/how-to-choose-a-small-group-guided-tour-overseas-shared-meal.webp` | bernardbodo | https://app.envato.com/photos/90ad6f83-f438-4ef8-ae17-c54546fbb07e (licence a29a4291-b5df-4eae-9c3e-7c044c126e08) |
+| `public/journal/how-to-choose-a-small-group-guided-tour-overseas-free-time.webp` | dasha11 | https://app.envato.com/photos/e232318b-be92-4d11-aff9-b2938f04482c (licence 51230275-8f13-4612-a1da-887f34dc50a9) |
