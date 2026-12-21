@@ -1,8 +1,8 @@
-# Oman Cultural Travel Guide for Meaningful Days
+# Oman Travel Guide: Culture, Places and Practical Tips
 
-> Our Oman cultural travel guide helps you experience forts, souqs, mountain villages, and Omani hospitality with confidence, care, and depth before you go.
+> Our Oman travel guide covers Muscat, Nizwa, mountain villages and the desert, with the customs and practical tips to travel with confidence.
 
-[Oman](/destinations/oman) does not reveal itself through a rushed checklist. Its most memorable moments often arrive quietly: the scent of frankincense drifting through a souq, coffee served with dates in a family home, a call to prayer carrying across a mountain village, or a local guide explaining why a fort was built exactly where it stands. This Oman cultural travel guide is for travelers who want those moments alongside the country’s celebrated landscapes and historic landmarks.
+[Oman](/destinations/oman) does not reveal itself through a rushed checklist. Its most memorable moments often arrive quietly: the scent of frankincense drifting through a souq, coffee served with dates in a family home, a call to prayer carrying across a mountain village, or a local guide explaining why a fort was built exactly where it stands. This Oman travel guide is for travelers who want those moments alongside the country’s celebrated landscapes and historic landmarks.
 
 For culturally curious travelers, Oman offers an unusually rewarding balance. It is deeply rooted in tradition yet welcoming to visitors, with a strong sense of hospitality and a travel experience that feels calm rather than crowded. Thoughtful planning matters, however. Distances are longer than they look, customs deserve genuine respect, and the richest experiences are often easier to access with knowledgeable local guidance.
 
@@ -13,6 +13,31 @@ Oman’s history is not confined to museum displays. It is present in the mud-br
 Muscat is a natural introduction. The capital pairs modern order with a distinctly Omani character, from the whitewashed architecture set against rugged hills to the measured pace of its waterfront neighborhoods. The Sultan Qaboos Grand [Mosque](/blog/how-to-respect-mosque-etiquette) is among the country’s most significant cultural sites. Visitors should dress conservatively, remove shoes before entering prayer areas, and plan their visit around opening hours for non-Muslims. The experience is as much about observing a place of worship respectfully as it is about admiring its craftsmanship.
 
 The National Museum and Bait Al Zubair provide useful context for Oman’s maritime history, tribal traditions, jewelry, dress, and domestic life. For travelers with limited time, a museum visit early in the journey can make later encounters feel more meaningful. You begin to recognize the silver khanjar dagger, the design of an old wooden door, or the importance of a frankincense burner with a deeper understanding.
+
+## Muscat Oman Travel Guide
+
+Most trips to Oman begin and end in Muscat, and the capital deserves more than a night between flights. The city stretches for miles along the coast between the sea and the Hajar Mountains, so it helps to think of it as a string of districts rather than a single center.
+
+**Places to see**
+
+- **Sultan Qaboos Grand Mosque.** Non-Muslim visitors are welcome in the morning, except on Fridays. Arms and legs must be covered, and women also cover their hair. Check the current visiting hours before you go, because they can change.
+- **Muttrah Corniche and Souq.** The waterfront promenade leads to the souq, a maze of covered lanes selling frankincense, silver, textiles and spices. Late afternoon and early evening, when the heat eases, is the best time to wander.
+- **Old Muscat.** The ceremonial Al Alam Palace is viewed from outside, framed by the Al Jalali and Al Mirani forts above the harbor. The National Museum and Bait Al Zubair are close by and give useful context for the rest of your trip.
+- **Muttrah Fort.** A short climb above the corniche for views over the harbor and the old town.
+- **Royal Opera House Muscat.** Worth seeing for its architecture even if you do not catch a performance.
+
+**Getting around**
+
+Muscat has no metro or tram, and distances between districts are long. Taxis and app-based taxis are the simplest way to move between sights. The state-run Mwasalat buses connect Muscat International Airport with Ruwi and run several city routes, which suits budget travelers with time to spare. Renting a car is straightforward for confident drivers, and traffic drives on the right. Outside the city, a 4WD is needed for mountain roads and desert tracks.
+
+**Planning details**
+
+- **When to go:** October to April brings warm days and pleasant evenings. From May to September, temperatures in Muscat regularly pass 40°C, and sightseeing is best kept to early morning and evening.
+- **How long to stay:** two full days cover the mosque, Muttrah and Old Muscat at an easy pace before you head inland.
+- **Money:** the currency is the Omani rial (OMR). Cards are widely accepted in hotels and malls; carry some cash for the souq and small shops.
+- **Entry:** requirements differ by nationality, so check the current rules with official Omani sources before you book.
+
+Our [Immersive Oman & Emirates tour](/tours/immersive-oman-emirates) starts with a welcome day in Muscat and Muttrah before heading to Jebel Akhdar, Nizwa, the Wahiba Sands and the coast.
 
 ## Visit Nizwa for Forts, Crafts, and Conversation
 
@@ -58,7 +83,7 @@ Independent travel is possible for confident drivers, particularly with a 4WD ve
 
 The strongest cultural experiences in Oman cannot always be scheduled to the minute. A conversation may run long over coffee. A market visit may become more interesting when a guide introduces you to a craftsperson. A mountain overlook may be less memorable than the farming village below it.
 
-Atlas Global Tours designs small-group travel around this kind of meaningful access, combining major heritage sites with the local encounters that give a destination its texture. With groups capped at 10 travelers and [experienced local guides](/blog/guided-tours-vs-independent-travel) alongside the journey, there is room for both reassurance and genuine connection.
+Atlas Global Tours designs small-group travel around this kind of meaningful access, combining major heritage sites with the local encounters that give a destination its texture. With groups capped at 10 travelers and [experienced local guides](/blog/guided-tours-vs-independent-travel) alongside the journey, there is room for both reassurance and genuine connection. To explore Oman with a local guide, see the full itinerary of our [Immersive Oman & Emirates tour](/tours/immersive-oman-emirates).
 
 Bring comfortable walking shoes, a respectful wardrobe, and enough unhurried attention to notice the details. In Oman, the most lasting souvenir may be the feeling of having been welcomed into a culture that has protected its traditions while meeting visitors with extraordinary generosity.
 

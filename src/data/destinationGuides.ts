@@ -8,14 +8,30 @@
  * exchange rates here: they change and differ by nationality.
  */
 
+export interface DestinationTourLink {
+  slug: string;
+  /** The tour's title, as shown on its page. */
+  label: string;
+}
+
 export interface DestinationHighlight {
   name: string;
   text: string;
   /** Optional photo (self-hosted path) and its alt text. */
   image?: { src: string; alt: string };
+  /** Atlas tours that visit this place, linked from the highlight. */
+  tours?: DestinationTourLink[];
 }
 
 export interface DestinationGuide {
+  /** Search title in place of the default "<Name> Small Group Tours (Max 10)". At most 60 characters. */
+  seoTitle?: string;
+  /** Page heading (H1) in place of the default "<Name> small group tours". */
+  heading?: string;
+  /** Opening paragraphs under the heading, in place of the country description. */
+  intro?: string[];
+  /** What a small-group tour here includes, as a short list under its own heading. */
+  offer?: { heading: string; points: string[] };
   /** 2 to 3 short paragraphs. */
   overview: string[];
   capital: string;
@@ -32,6 +48,22 @@ export interface DestinationGuide {
 
 export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
   turkiye: {
+    seoTitle: 'Turkey Tours: Small-Group Cultural Trips for Up to 10 Guests',
+    heading: 'Turkey tours in small groups',
+    intro: [
+      'Our Turkey tours are small-group cultural trips led by licensed local guides, from Istanbul and Cappadocia to Ephesus, the Lycian coast and the southeast around Göbekli Tepe. Every multi-day tour includes your guide and transport between stops, and almost all include hotels and entrance fees to the sites on the itinerary. Each tour page lists exactly what is included.',
+      'Every departure is capped at 10 travelers, with an average of 6 to 8. The cap holds on every date we run, so you travel with a small group and one guide rather than a coach load.',
+    ],
+    offer: {
+      heading: 'Small-group Turkey tours with Atlas',
+      points: [
+        'Groups of up to 10 travelers on every departure, with an average of 6 to 8.',
+        'Licensed local guides on every tour.',
+        'Hotels, transport between stops and entrance fees on almost every itinerary; each tour page lists its inclusions.',
+        'Trips from 3 days in Istanbul to 18 days across the whole country.',
+        'Themes from food and culture to hiking, sea kayaking, rail journeys and Christian heritage.',
+      ],
+    },
     overview: [
       'Türkiye sits where Europe meets Asia, and almost every great civilization of the ancient world left something behind here: Neolithic temples at Göbekli Tepe, Hittite capitals, Greek and Roman cities like Ephesus, Byzantine churches and Ottoman mosques and palaces.',
       'It is also a country of big landscapes. You can watch hot air balloons rise over the rock valleys of Cappadocia, walk the Lycian Way above the Mediterranean, soak in the white travertine terraces of Pamukkale and cruise the Bosphorus in Istanbul, all in one trip.',
@@ -45,11 +77,21 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
     bestTimeDetail:
       'Spring and autumn are warm without the summer heat, which suits sightseeing and hiking. July and August are best for the coast; winter is quieter and good for Istanbul and Cappadocia.',
     highlights: [
-      { name: 'Istanbul', text: 'Hagia Sophia, the Blue Mosque, Topkapı Palace, the Grand Bazaar and a cruise on the Bosphorus.' },
-      { name: 'Cappadocia', text: 'Fairy chimneys, cave churches, underground cities and sunrise balloon flights.' },
-      { name: 'Ephesus and Pamukkale', text: 'One of the best-preserved Roman cities, and the travertine terraces and ruins of Hierapolis.' },
-      { name: 'Kaş and the Lycian Way', text: 'A long-distance coastal trail, sea kayaking over the sunken city at Kekova, and quiet coves.' },
-      { name: 'Göbekli Tepe and Mount Nemrut', text: 'The world’s oldest known temple and the giant stone heads on a mountain summit.' },
+      { name: 'Istanbul', text: 'Hagia Sophia, the Blue Mosque, Topkapı Palace, the Grand Bazaar and a cruise on the Bosphorus.',
+        tours: [{ slug: 'istanbul-short-break-tour', label: 'Istanbul Short Break Tour' }, { slug: '6-day-istanbul-adventure-culture-nature-sea', label: 'Istanbul Adventure: Hike, Bike & Kayak' }],
+      },
+      { name: 'Cappadocia', text: 'Fairy chimneys, cave churches, underground cities and sunrise balloon flights.',
+        tours: [{ slug: 'cappadocia-hiking-adventure', label: 'Cappadocia 7-Day Hiking Adventure' }, { slug: 'western-turkiye-by-rail', label: 'Western Türkiye by Rail' }],
+      },
+      { name: 'Ephesus and Pamukkale', text: 'One of the best-preserved Roman cities, and the travertine terraces and ruins of Hierapolis.',
+        tours: [{ slug: 'immersive-aegean-turkiye-culinary-cultural-tour', label: 'Immersive Aegean Türkiye: Culinary & Cultural Tour' }, { slug: 'seven-churches-turkey', label: 'Christian Heritage Tour: Seven Churches of Revelation, Hagia Sophia, Chora & Nicaea' }],
+      },
+      { name: 'Kaş and the Lycian Way', text: 'A long-distance coastal trail, sea kayaking over the sunken city at Kekova, and quiet coves.',
+        tours: [{ slug: 'hike-bike-kayak-in-kas-turkey', label: 'Kaş: Hike, Bike, Kayak & Dive' }, { slug: 'lycian-way-hike-in-turkey', label: 'Lycian Way Hike with Boat Trip' }],
+      },
+      { name: 'Göbekli Tepe and Mount Nemrut', text: 'The world’s oldest known temple and the giant stone heads on a mountain summit.',
+        tours: [{ slug: 'immersive-eastern-turkiye', label: 'Immersive Eastern Türkiye: Culinary & Cultural Tour' }, { slug: 'shortbreak-eastern-turkiye', label: 'Immersive Southeastern Türkiye: Culinary & Cultural Tour' }],
+      },
     ],
     food: ['Meze and rakı', 'Turkish breakfast (kahvaltı)', 'Kebabs and lahmacun', 'Baklava and künefe', 'Turkish coffee and tea'],
     tips: [
