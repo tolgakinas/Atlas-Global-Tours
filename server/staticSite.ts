@@ -55,6 +55,7 @@ import {
 import { NEWS_ITEMS, NEWS_SOURCES, NEWS_UPDATED_AT, newsCredit, newsDate, newsKeywordCounts } from '../src/data/news.ts';
 import { newsLinks } from '../src/data/newsLinks.ts';
 import { getTourDeal, mixedDeals, toursOnSale } from '../src/utils/tourDeals.ts';
+import { journalPostsForTour } from '../src/utils/tourJournal.ts';
 import { injectRouteMeta } from './seo.ts';
 import { LEGACY_PATH_REDIRECTS, LEGACY_POST_SLUGS, LEGACY_PREFIX_REDIRECTS } from './legacyUrls.ts';
 import { formatCentsWithCode } from '../src/utils/currencyFormat.ts';
@@ -355,7 +356,16 @@ function relatedTours(tour: Tour, tours: Tour[]): Tour[] {
   return [...samePlace, ...sameType].slice(0, 3);
 }
 
-function tourDetailBody(tour: Tour, tours: Tour[]): string {
+function journalSection(tour: Tour, posts: Post[]): string {
+  const links = journalPostsForTour(tour, posts);
+  if (!links.length) return '';
+  const items = links
+    .map((l) => `<li><a href="/blog/${esc(l.slug)}">${esc(l.title)}</a>${l.excerpt ? ` — ${esc(plain(l.excerpt, 200))}` : ''}</li>`)
+    .join('');
+  return `<section><h2>Read before you go</h2><ul>${items}</ul></section>`;
+}
+
+function tourDetailBody(tour: Tour, tours: Tour[], posts: Post[]): string {
   const isDay = tour.tour_type === 'day';
   const destinations = destinationCountriesWithTours(tours).filter((c) => tourMatchesCountry(tour, c.name, c.continent));
   const crumbs =
@@ -383,6 +393,7 @@ function tourDetailBody(tour: Tour, tours: Tour[]): string {
       : '') +
     departuresSection(tour) +
     gallerySection(tour) +
+    journalSection(tour, posts) +
     (related.length ? `<section><h2>You might also like</h2>${tourList(related)}</section>` : '')
   );
 }
@@ -704,7 +715,7 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
             `<p><a href="/tours/${esc(tour.slug)}">Tour details and itinerary</a></p>`,
         };
       }
-      return { heading: tour.title, content: tourDetailBody(tour, tours) };
+      return { heading: tour.title, content: tourDetailBody(tour, tours, input.posts) };
     }
   }
   if (segments[0] === 'blog' && segments[1]) {

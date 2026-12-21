@@ -21,6 +21,7 @@ import {staticSiteInput} from './server/siteInput.ts';
 import {stalePagePaths} from './server/pageFingerprint.ts';
 import {ensureGoogleTagInDist, withGoogleTag} from './server/googleTag.ts';
 import {toJournalSummary, type JournalPost} from './src/utils/journalPosts.ts';
+import {journalPostsByTour} from './src/utils/tourJournal.ts';
 
 /**
  * The live site is a static deployment of dist/ (no Express), so the files the
@@ -77,6 +78,10 @@ function agentFilesPlugin(): Plugin {
           .map(({p}) => toJournalSummary(p));
         write(`journal-data/posts/${post.slug}.json`, JSON.stringify({ok: true, post, related}));
       }
+
+      // Journal posts to link from each tour page (src/utils/tourJournal.ts),
+      // keyed by tour slug; the tour page reads it (fetchTourJournalLinks).
+      write('journal-data/tour-posts.json', JSON.stringify(journalPostsByTour(input.tours, posts)));
 
       // GET /api/db/bootstrap (rewritten here by .htaccess): what the Express
       // route returns to an anonymous visitor with nothing stored, since the

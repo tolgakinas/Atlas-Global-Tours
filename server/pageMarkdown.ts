@@ -27,6 +27,7 @@ import { SITE_SUMMARY } from './agentFiles.ts';
 import { findLandingPage, landingTours } from '../src/data/landingPages.ts';
 import { destinationArticles } from '../src/data/destinationGuides.ts';
 import { formatCentsWithCode } from '../src/utils/currencyFormat.ts';
+import { journalPostsForTour } from '../src/utils/tourJournal.ts';
 
 /** The journal-post fields used here (bundled Post and stored JournalPost both fit). */
 export interface MarkdownPost {
@@ -161,7 +162,7 @@ function blogListDoc(input: PageMarkdownInput): string {
   );
 }
 
-function tourDoc(tour: Tour): string {
+function tourDoc(tour: Tour, posts: MarkdownPost[]): string {
   const path = `/tours/${tour.slug}`;
   const facts: string[] = [`- Duration: ${tourDuration(tour)}`];
   if (tour.price_cents > 0) facts.push(`- Price: from ${formatPrice(tour.price_cents, tour.currency)} per person`);
@@ -184,6 +185,10 @@ function tourDoc(tour: Tour): string {
   }
   if (tour.includes?.length) body.push('## Included', '', ...tour.includes.map((i) => `- ${mdEscape(i)}`), '');
   if (tour.excludes?.length) body.push('## Not included', '', ...tour.excludes.map((i) => `- ${mdEscape(i)}`), '');
+  const journal = journalPostsForTour(tour, posts);
+  if (journal.length) {
+    body.push('## Read before you go', '', ...journal.map((l) => `- ${mdLink(l.title, `/blog/${l.slug}`)}`), '');
+  }
   body.push('## Book', '', `Check dates and book online: ${absoluteUrl(`${path}/book`)}`);
   return finish(path, tour.title, tourDescription(tour), body);
 }
@@ -264,7 +269,7 @@ export function buildPageMarkdown(rawPath: string, input: PageMarkdownInput): st
   if (path === '/blog') return blogListDoc(input);
   if (seg[0] === 'tours' && seg.length === 2) {
     const tour = findTourBySlug(publishedTours(input), seg[1]);
-    return tour ? tourDoc(tour) : null;
+    return tour ? tourDoc(tour, input.posts) : null;
   }
   if (seg[0] === 'blog' && seg.length === 2) {
     const post = input.posts.find((p) => p.slug.toLowerCase() === seg[1].toLowerCase());
