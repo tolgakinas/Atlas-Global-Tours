@@ -12,7 +12,7 @@ import {
   buildRobotsTxt,
   buildSitemapXml,
 } from './server/agentFiles.ts';
-import {buildPinterestCatalogCsv} from './server/pinterestCatalog.ts';
+import {buildPinterestBulkPinsCsv, buildPinterestCatalogCsv} from './server/pinterestCatalog.ts';
 import {buildMcpServerCard, buildStaticMcpBundle} from './server/mcpServer.ts';
 import {AGENT_SKILLS_BASE_PATH, buildAgentSkillsIndex, loadAgentSkills} from './server/agentSkills.ts';
 import {ARD_MANIFEST_PATHS, buildArdManifest} from './server/ardManifest.ts';
@@ -114,6 +114,7 @@ function agentFilesPlugin(): Plugin {
       write('robots.txt', buildRobotsTxt());
       write('sitemap.xml', buildSitemapXml(input));
       write('pinterest-catalog.csv', buildPinterestCatalogCsv(input.tours));
+      write('pinterest-bulk-pins.csv', buildPinterestBulkPinsCsv(input.tours));
       const stale = stalePagePaths(input);
       if (stale.length) {
         console.warn(
