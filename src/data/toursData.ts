@@ -1326,7 +1326,7 @@ const RAW_TOURS_DATA: RawTour[] = [
     ],
     "includes": [
       "Guided tour with a professional English-speaking guide",
-      "Small group experience (maximum 8 guests)",
+      "Small group experience (maximum 10 guests)",
       "Easy ticket purchase assistance at the start of the tour"
     ],
     "excludes": [
@@ -4559,7 +4559,7 @@ const RAW_TOURS_DATA: RawTour[] = [
     "title": "Immersive Jordan: Petra to Wadi Rum",
     "code": "IJT",
     "summary": "Discover the natural wonders and ancient ruins of Jordan on a 6-day small-group journey from Amman to Petra and Wadi Rum. Explore Jerash and Ajloun Castle, spend a full day in Petra, and sleep under the stars in a Bedouin camp in Wadi Rum.",
-    "description": "Discover the natural wonders and ancient ruins of Jordan on a 6-day small-group journey from Amman to Petra and Wadi Rum. Begin in Amman with visits to the Citadel and Roman Theater. Explore the ancient ruins of Jerash and the hilltop Ajloun Castle before discovering Madaba’s famous mosaics and the views from Mount Nebo. Spend a full day in Petra, marveling at its rock-carved architecture. Experience the breathtaking landscapes of Wadi Rum with a jeep tour and a night under the stars in a Bedouin camp. Finally, relax in Aqaba by the Red Sea before returning to Amman for your departure.\n\nDay 1 -  Amman City ( Orientation walk )\n\nDay 2 - Amman City ( jerash Amman visit, Ajloun Castle, Cooking Class )\n\nDay 3 - Amman Wadi Rum ( Lawrence's Spring, Seven Pillars of Wisdom, Dramatic Sand Dunes, Ancient Rock petroglyphs ) UNESCO\n\nDay 4 - Amman City ( Petra & Paraoh's Castle, triumphal Arch, Amphitheatre ) UNESCO\n\nDay 5 - Amman City ( Dead Sea, Swimming Stop, Shobakcastle )\n\nDay 6 - Departure Day",
+    "description": "Discover the natural wonders and ancient ruins of Jordan on a 6-day small-group journey from Amman to Petra and Wadi Rum. Begin with an orientation walk in Amman. Explore the Roman ruins of Jerash and the hilltop Ajloun Castle, then cook a Jordanian meal at a cooking class. Experience the breathtaking landscapes of Wadi Rum with a jeep tour and a night under the stars in a Bedouin camp. Spend a full day in Petra, marveling at its rock-carved architecture, then float in the Dead Sea and visit Shobak Castle before your departure from Amman.\n\nDay 1 -  Amman City ( Orientation walk )\n\nDay 2 - Amman City ( jerash Amman visit, Ajloun Castle, Cooking Class )\n\nDay 3 - Amman Wadi Rum ( Lawrence's Spring, Seven Pillars of Wisdom, Dramatic Sand Dunes, Ancient Rock petroglyphs ) UNESCO\n\nDay 4 - Amman City ( Petra & Paraoh's Castle, triumphal Arch, Amphitheatre ) UNESCO\n\nDay 5 - Amman City ( Dead Sea, Swimming Stop, Shobakcastle )\n\nDay 6 - Departure Day",
     "hero_image": "https://oldsite.atlasglobaltours.com/wp-content/uploads/2025/01/pexels-spencer-4388167-scaled.jpg",
     "gallery": [
       "https://oldsite.atlasglobaltours.com/wp-content/uploads/2025/01/pexels-spencer-4388167-scaled.jpg",
@@ -4958,14 +4958,11 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Hungary"
     ],
     "includes": [
-      "International flights to Budapest and from Sofia",
-      "Visa fees (if required)",
-      "Travel insurance (highly recommended)",
-      "Lunches and dinners not specified in the itinerary",
-      "Drinks, personal expenses, and optional activities",
-      "Tips for guides and drivers",
-      "Porterage at hotels",
-      "Any entrance fees or services not explicitly mentioned under “Inclusions”"
+      "9 nights' accommodation in hotels",
+      "Meals: 9 breakfasts, 6 lunches and 5 dinners",
+      "Professional English-speaking tour guide",
+      "Private transportation in an air-conditioned vehicle",
+      "Entrance fees to the sites in the itinerary"
     ],
     "excludes": [
       "International flights to Budapest and from Sofia",
@@ -6109,7 +6106,7 @@ const RAW_TOURS_DATA: RawTour[] = [
   {
     "id": "85bb014e-7994-464d-8820-1224b2032450",
     "slug": "cairo-old-town-walking-tour-with-local-guide",
-    "title": "Cairo Old Town Walking Tour with Local Guide",
+    "title": "Giza Pyramids & Sphinx Half-Day Tour with Local Guide",
     "code": "COT",
     "summary": "Discover Cairo’s fascinating history on a private half day tour with a knowledgeable local guide and comfortable transportation. Explore iconic landmarks at your own pace, with no compulsory shopping stops, no hidden costs, and a seamless pickup and drop-off experience.",
     "description": "Discover Cairo’s fascinating history on a private half day tour with a knowledgeable local guide and comfortable transportation. Explore iconic landmarks at your own pace, with no compulsory shopping stops, no hidden costs, and a seamless pickup and drop-off experience.",

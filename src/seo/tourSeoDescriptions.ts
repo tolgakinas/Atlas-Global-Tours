@@ -20,12 +20,16 @@ export const TOUR_SEO_DESCRIPTIONS: Record<string, string> = {
     "3-hour walk from Taksim Square down İstiklal Street to Galata, through Beyoğlu's hidden arcades, churches and passages with a local guide. Max 10.",
   'byzantium-hagia-sophia-and-basilica-cistern-shared-tour':
     'A 2.5-hour small-group tour of Hagia Sophia and the Basilica Cistern with a licensed local guide, at a relaxed pace with help on tickets. Max 10.',
+  'multi-cultural-istanbul-galata-tower-fener-and-balat-golden-horn-by-ferry':
+    "4-hour walk from Galata Tower and the Kamondo Stairs, then a Golden Horn ferry to Fener and Balat's churches and old city walls. Fares included. Max 10.",
   'cairo-old-town-walking-tour-with-local-guide':
     'A 4-hour tour of the Giza Pyramids, the Great Sphinx and the Valley Temple with a local guide, hotel pickup and drop-off, and no shopping stops.',
 
   // Türkiye multi-day tours
   'immersive-eastern-turkiye':
     '10-day food and culture tour of eastern Türkiye: Gaziantep, Göbekli Tepe, Şanlıurfa, Mardin, Van, Kars and the ruins of Ani. Small group, max 10.',
+  'hike-bike-kayak-in-kas-turkey':
+    '7-day active trip in Kaş: kayak over sunken Kekova, mountain bike, dive, hike to Aperlai and see Xanthos and Saklıkent Gorge. Small group, max 10.',
   'immersive-aegean-turkiye-culinary-cultural-tour':
     '7-day food and history tour of western Türkiye: Istanbul, Gallipoli, Troy, Ephesus with a cooking class, Pamukkale and Antalya. Small group, max 10.',
   'seven-churches-turkey':

@@ -17,7 +17,7 @@ export const TOUR_SEO_TITLES: Record<string, string> = {
   'istanbul-modern-city-walking-taksim-to-galata-with-secret-passages': 'Taksim to Galata Walking Tour, Istanbul',
   'byzantium-hagia-sophia-and-basilica-cistern-shared-tour': 'Hagia Sophia & Basilica Cistern Tour',
   'sunrise-walking-tour-of-istanbul-with-traditional-breakfast': 'Istanbul Sunrise Walk with Breakfast',
-  'cairo-old-town-walking-tour-with-local-guide': 'Cairo Old Town Walking Tour',
+  'cairo-old-town-walking-tour-with-local-guide': 'Giza Pyramids & Sphinx Half-Day Tour',
   'pure-ephesus-shore-excursion-avoid-the-carpet-leather-factory-stops': 'Ephesus Shore Excursion, No Shop Stops',
 
   // Türkiye multi-day tours
