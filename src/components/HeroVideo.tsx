@@ -49,10 +49,6 @@ export const HeroVideo: React.FC = () => {
     if (typeof window === 'undefined') return;
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     if (connection?.saveData || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    // Automated browsers (agent-readiness scanners, headless renderers) get the
-    // poster only: the looping video keeps streaming, so the page never reaches
-    // network idle and their render times out.
-    if (navigator.webdriver) return;
     let cancelled = false;
     let idleId: number | undefined;
     const allow = () => {
