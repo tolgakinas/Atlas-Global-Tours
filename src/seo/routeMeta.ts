@@ -12,6 +12,7 @@ import type { Post } from '../data/postsData.ts';
 import { NEWS_SOURCES } from '../data/news.ts';
 import { getTourDeal, saleSummary, toursOnSale } from '../utils/tourDeals.ts';
 import { tourGalleryAlt, tourHeroAlt } from '../utils/imageAlt.ts';
+import { buildTourFaq } from '../utils/tourFaq.ts';
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
@@ -601,6 +602,42 @@ function pageShareImage(src: string | null | undefined, alt: string): RouteMeta[
   return { url: absoluteUrl(url), alt };
 }
 
+/**
+ * FAQPage for the FAQ section of a tour page (built by the same buildTourFaq the
+ * page renders), so it ships in the prerendered HTML. The single-supplement price
+ * is given in the tour's own currency. When the tour sets no supplement of its own,
+ * the page falls back to an admin-editable default that is unknown at build time,
+ * so that one question is left out rather than guessed.
+ */
+function tourFaqJsonLd(tour: Tour): object | null {
+  const ownPercent = tour.single_supplement_percent;
+  const ownCents =
+    typeof tour.single_supplement_cents === 'number' && tour.single_supplement_cents > 0
+      ? tour.single_supplement_cents
+      : undefined;
+  const knownSupplement = typeof ownPercent === 'number' || ownCents !== undefined;
+  const percent = ownPercent ?? 15;
+  const cents = ownCents ?? Math.round(tour.price_cents * (percent / 100));
+  const currency = tour.currency || 'USD';
+  const entries = buildTourFaq(tour, {
+    singleSupplementPercent: percent,
+    singleSupplementPrice: `+${currency} ${Math.round(cents / 100).toLocaleString('en-US')}`,
+  }).filter((e) => knownSupplement || !e.question.includes('single supplement work'));
+  if (entries.length === 0) return null;
+  const url = absoluteUrl(`/tours/${tour.slug}`);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    url,
+    mainEntity: entries.map((e) => ({
+      '@type': 'Question',
+      name: e.question,
+      acceptedAnswer: { '@type': 'Answer', text: e.answer },
+    })),
+  };
+}
+
 export function buildTourMeta(tour: Tour, rating?: { averageRating: number; totalReviews: number }): RouteMeta {
   const isDay = tour.tour_type === 'day' || tour.days <= 1;
   return {
@@ -620,7 +657,8 @@ export function buildTourMeta(tour: Tour, rating?: { averageRating: number; tota
         isDay ? { name: 'Day Tours', path: '/day-tours' } : { name: 'Tours', path: '/tours' },
         { name: tour.title, path: `/tours/${tour.slug}` },
       ]),
-    ],
+      tourFaqJsonLd(tour),
+    ].filter((node): node is object => node !== null),
   };
 }
 
@@ -959,6 +997,27 @@ export function resolveRouteMeta(pathname: string, ctx: ResolveContext): RouteMe
       breadcrumbs([
         { name: 'Home', path: '/' },
         { name: 'Journal', path: '/blog' },
+      ]),
+    ];
+  } else if (!route.noindex) {
+    // Policy and info pages (terms, privacy, charters, sitemap): name the page
+    // and its place in the site.
+    const name = route.title.replace(/\s*\|\s*Atlas Global Tours$/, '');
+    staticJsonLd = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        '@id': `${absoluteUrl(path)}#webpage`,
+        name,
+        description: route.description,
+        url: absoluteUrl(path),
+        isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+        publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+        inLanguage: 'en',
+      },
+      breadcrumbs([
+        { name: 'Home', path: '/' },
+        { name, path },
       ]),
     ];
   }

@@ -52,7 +52,6 @@ import { LazyTourRouteMap as TourRouteMap } from '../components/LazyTourRouteMap
 import { DayTourCalendarPicker } from '../components/DayTourCalendarPicker';
 import { DayTourPricingSelector } from '../components/DayTourPricingSelector';
 import { calculateDayTourPricing } from '../utils/dayTourPricing';
-import { useTourFaqSchema } from '../utils/tourSeo';
 import { ShareTourModal } from '../components/ShareTourModal';
 import { getTourFallbackImage } from '../utils/tourImageFallback';
 import { tourGalleryAlt, tourHeroAlt } from '../utils/imageAlt';
@@ -411,17 +410,8 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
     [tour, singleSupplementPercent, supplementPerPersonCents, formatPrice]
   );
 
-  const schemaFaqItems = useMemo(
-    () =>
-      faqItems
-        .filter((item): item is FAQItem & { answer: string } => typeof item.answer === 'string')
-        .map((item) => ({ question: item.question, answer: item.answer })),
-    [faqItems]
-  );
-
-  // FAQPage structured data for this tour's FAQ section. Title, canonical,
-  // TouristTrip and breadcrumbs come from the shared route meta (src/seo).
-  useTourFaqSchema(schemaFaqItems);
+  // FAQPage, TouristTrip, title, canonical and breadcrumbs for this page come
+  // from the shared route meta (src/seo/routeMeta.ts), so they are prerendered.
 
   return (
     <div className="min-h-screen pb-20">
