@@ -1,4 +1,4 @@
-# Best International Cultural Tours With Knowledgeable Local Guides
+# Best International Cultural Tours With Local Guides
 
 > Which international cultural tours suit travelers who want knowledgeable local guides? Five tour types, where expertise matters most and how to check it.
 
