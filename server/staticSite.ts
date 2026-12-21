@@ -56,6 +56,7 @@ import { NEWS_ITEMS, NEWS_SOURCES, NEWS_UPDATED_AT, newsCredit, newsDate, newsKe
 import { newsLinks } from '../src/data/newsLinks.ts';
 import { getTourDeal, mixedDeals, toursOnSale } from '../src/utils/tourDeals.ts';
 import { journalPostsForTour } from '../src/utils/tourJournal.ts';
+import { tourAtAGlance } from '../src/seo/tourAtAGlance.ts';
 import { injectRouteMeta } from './seo.ts';
 import { LEGACY_PATH_REDIRECTS, LEGACY_POST_SLUGS, LEGACY_PREFIX_REDIRECTS } from './legacyUrls.ts';
 import { formatCentsWithCode } from '../src/utils/currencyFormat.ts';
@@ -383,6 +384,7 @@ function tourDetailBody(tour: Tour, tours: Tour[], posts: Post[]): string {
     tourKeyFacts(tour) +
     (updated ? `<p>Last updated: <time datetime="${updated}">${esc(formatDay(updated))}</time></p>` : '') +
     `<p><a href="/tours/${esc(tour.slug)}/book">Check dates and book</a></p>` +
+    (tourAtAGlance(tour.slug) ? `<section><h2>Trip at a glance</h2><p>${esc(tourAtAGlance(tour.slug) || '')}</p></section>` : '') +
     (tour.description ? `<section><h2>Tour overview</h2>${paragraphs(tour.description)}</section>` : '') +
     landingPagesForTour(tour.slug)
       .map((p) => `<p><a href="/${esc(p.slug)}">${esc(p.heading)}: travel guide &amp; FAQ</a></p>`)

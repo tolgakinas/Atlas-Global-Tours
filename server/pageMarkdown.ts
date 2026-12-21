@@ -28,6 +28,7 @@ import { findLandingPage, landingTours } from '../src/data/landingPages.ts';
 import { destinationArticles } from '../src/data/destinationGuides.ts';
 import { formatCentsWithCode } from '../src/utils/currencyFormat.ts';
 import { journalPostsForTour } from '../src/utils/tourJournal.ts';
+import { tourAtAGlance } from '../src/seo/tourAtAGlance.ts';
 
 /** The journal-post fields used here (bundled Post and stored JournalPost both fit). */
 export interface MarkdownPost {
@@ -173,7 +174,8 @@ function tourDoc(tour: Tour, posts: MarkdownPost[]): string {
   if (tour.best_time) facts.push(`- Best time to go: ${mdEscape(tour.best_time)}`);
   if (tour.themes?.length) facts.push(`- Themes: ${tour.themes.join(', ')}`);
 
-  const body: string[] = ['## Key facts', '', ...facts];
+  const glance = tourAtAGlance(tour.slug);
+  const body: string[] = [...(glance ? ['## Trip at a glance', '', mdEscape(glance), ''] : []), '## Key facts', '', ...facts];
   const description = htmlToMarkdown(tour.description || tour.summary || '', 2);
   if (description) body.push('', '## Overview', '', description);
   if (tour.daysList?.length) {

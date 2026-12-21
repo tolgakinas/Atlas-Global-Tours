@@ -48,6 +48,7 @@ import { RoomingSelector } from '../components/RoomingSelector';
 import { FAQAccordion, FAQItem } from '../components/FAQAccordion';
 import { landingPagesForTour } from '../data/landingPages';
 import { buildTourFaq } from '../utils/tourFaq';
+import { tourAtAGlance } from '../seo/tourAtAGlance';
 import { formatDay, tourUpdatedDay } from '../seo/pageDates';
 import { LazyTourRouteMap as TourRouteMap } from '../components/LazyTourRouteMap';
 import { DayTourCalendarPicker } from '../components/DayTourCalendarPicker';
@@ -672,6 +673,17 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
           {/* Tour Overview Section */}
           <section id="tour-overview" className="mt-10">
             <h2 className="text-2xl font-display font-bold text-foreground">Tour overview</h2>
+            {tourAtAGlance(tour.slug) && (
+              <aside
+                aria-labelledby="trip-at-a-glance"
+                className="mt-4 rounded-xl border border-primary/30 bg-primary/5 p-5"
+              >
+                <h3 id="trip-at-a-glance" className="eyebrow text-primary">
+                  Trip at a glance
+                </h3>
+                <p className="mt-2 text-base leading-relaxed text-foreground">{tourAtAGlance(tour.slug)}</p>
+              </aside>
+            )}
             <div className="mt-4 space-y-4 text-sm text-foreground/85 leading-relaxed bg-card p-6 rounded-xl border border-border">
               {tour.description.split('\n\n').map((para, i) => (
                 <p key={i}>{para}</p>

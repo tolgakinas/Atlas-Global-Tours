@@ -22,6 +22,7 @@ import { pageUpdatedDay, tourUpdatedDay } from '../src/seo/pageDates.ts';
 import { NEWS_UPDATED_AT } from '../src/data/news.ts';
 import { LANDING_PAGES, landingTours } from '../src/data/landingPages.ts';
 import { formatCentsWithCode } from '../src/utils/currencyFormat.ts';
+import { tourAtAGlance } from '../src/seo/tourAtAGlance.ts';
 
 /** The fields of a journal post these builders read. */
 export interface AgentPost {
@@ -159,7 +160,7 @@ function publishedTours(tours: Tour[]): Tour[] {
 
 function tourLine(tour: Tour): string {
   const facts = tourFacts(tour);
-  const summary = plain(tour.summary, 180);
+  const summary = tourAtAGlance(tour.slug) || plain(tour.summary, 180);
   const detail = [facts, summary].filter(Boolean).join('. ');
   return `- [${plain(tour.title, 120)}](${absoluteUrl(`/tours/${tour.slug}`)})${detail ? `: ${detail}` : ''}`;
 }
