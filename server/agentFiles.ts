@@ -448,6 +448,11 @@ AddCharset utf-8 .md .txt .xml .json .html
   RewriteRule ^api/newsletter/subscribe/?$ /notify.php?type=newsletter [L]
   RewriteRule ^notify\\.php$ - [L]
 
+  # Workspace bootstrap: the static host has no database, so every visitor gets
+  # the anonymous, empty answer written at build time (the client then keeps its
+  # bundled tours, content and reviews), instead of a 404 on every page load.
+  RewriteRule ^api/db/bootstrap/?$ /api-data/bootstrap.json [L]
+
   # Markdown for agents: "Accept: text/markdown" on the homepage gets /index.md.
   RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
   RewriteRule ^(index\\.html)?$ /index.md [L]

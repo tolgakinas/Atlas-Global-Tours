@@ -78,6 +78,25 @@ function agentFilesPlugin(): Plugin {
         write(`journal-data/posts/${post.slug}.json`, JSON.stringify({ok: true, post, related}));
       }
 
+      // GET /api/db/bootstrap (rewritten here by .htaccess): what the Express
+      // route returns to an anonymous visitor with nothing stored, since the
+      // static host has no database.
+      write(
+        'api-data/bootstrap.json',
+        JSON.stringify({
+          ok: true,
+          user: null,
+          siteContent: null,
+          tourOverrides: [],
+          departures: [],
+          reviews: [],
+          bookings: [],
+          inquiries: [],
+          guides: [],
+          advisors: [],
+        })
+      );
+
       // Markdown version of every page (the homepage's is index.md, below).
       for (const route of staticRoutePaths(input)) {
         const markdown = buildPageMarkdown(route, input);
