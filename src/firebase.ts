@@ -1,6 +1,6 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider, OAuthProvider } from 'firebase/auth';
-import { getFirestore, doc, getDocFromServer } from 'firebase/firestore';
+import { getFirestore } from 'firebase/firestore';
 import firebaseConfig from '../firebase-applet-config.json';
 
 const app = initializeApp(firebaseConfig);
@@ -16,17 +16,10 @@ appleProvider.addScope('name');
 
 export const BOOTSTRAPPED_ADMIN_EMAIL = 'tolgakinas@gmail.com';
 
-// Validate connection to Firestore on startup
-async function testConnection() {
-  try {
-    await getDocFromServer(doc(db, 'test', 'connection'));
-  } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.error('Please check your Firebase configuration.');
-    }
-  }
-}
-void testConnection();
+// No Firestore read on startup: a read opens Firestore's Listen channel, which
+// stays open as a long poll, so the page never reaches network idle and
+// headless renderers (e.g. agent-readiness scanners checking WebMCP tools)
+// time out. Firestore is reached only when a signed-in user needs it.
 
 export enum OperationType {
   CREATE = 'create',
