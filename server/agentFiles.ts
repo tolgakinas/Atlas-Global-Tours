@@ -394,7 +394,8 @@ ErrorDocument 404 /404.html
 AddType text/markdown .md
 AddType text/plain .txt
 AddType application/json .json
-AddCharset utf-8 .md .txt .xml .json .html
+AddType text/csv .csv
+AddCharset utf-8 .md .txt .xml .json .html .csv
 
 # RFC 9727 API catalog: an extensionless file served as a linkset.
 <Files "api-catalog">
