@@ -57,6 +57,7 @@ import { newsLinks } from '../src/data/newsLinks.ts';
 import { getTourDeal, mixedDeals, toursOnSale } from '../src/utils/tourDeals.ts';
 import { journalPostsForTour } from '../src/utils/tourJournal.ts';
 import { tourAtAGlance } from '../src/seo/tourAtAGlance.ts';
+import { DAY_TOUR_GUIDES, DAY_TOUR_GUIDE_SECTIONS, guideSegments } from '../src/data/dayTourGuides.ts';
 import { injectRouteMeta } from './seo.ts';
 import { LEGACY_PATH_REDIRECTS, LEGACY_POST_SLUGS, LEGACY_PREFIX_REDIRECTS } from './legacyUrls.ts';
 import { formatCentsWithCode } from '../src/utils/currencyFormat.ts';
@@ -366,6 +367,20 @@ function journalSection(tour: Tour, posts: Post[]): string {
   return `<section><h2>Read before you go</h2><ul>${items}</ul></section>`;
 }
 
+function dayTourGuideSection(tour: Tour): string {
+  const guide = DAY_TOUR_GUIDES[tour.slug];
+  if (!guide) return '';
+  const html = (text: string) =>
+    guideSegments(text)
+      .map((seg) => (seg.href ? `<a href="${esc(seg.href)}">${esc(seg.text)}</a>` : esc(seg.text)))
+      .join('');
+  return (
+    '<section><h2>Good to know before you go</h2>' +
+    DAY_TOUR_GUIDE_SECTIONS.map(({ key, heading }) => `<h3>${esc(heading)}</h3><p>${html(guide[key])}</p>`).join('') +
+    '</section>'
+  );
+}
+
 function tourDetailBody(tour: Tour, tours: Tour[], posts: Post[]): string {
   const isDay = tour.tour_type === 'day';
   const destinations = destinationCountriesWithTours(tours).filter((c) => tourMatchesCountry(tour, c.name, c.continent));
@@ -393,6 +408,7 @@ function tourDetailBody(tour: Tour, tours: Tour[], posts: Post[]): string {
     (tour.includes?.length || tour.excludes?.length
       ? `<section><h2>Inclusions</h2>${listSection("What's included", tour.includes)}${listSection('Not included', tour.excludes)}</section>`
       : '') +
+    dayTourGuideSection(tour) +
     departuresSection(tour) +
     gallerySection(tour) +
     journalSection(tour, posts) +

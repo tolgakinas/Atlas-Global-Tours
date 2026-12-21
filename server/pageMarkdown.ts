@@ -29,6 +29,7 @@ import { destinationArticles } from '../src/data/destinationGuides.ts';
 import { formatCentsWithCode } from '../src/utils/currencyFormat.ts';
 import { journalPostsForTour } from '../src/utils/tourJournal.ts';
 import { tourAtAGlance } from '../src/seo/tourAtAGlance.ts';
+import { DAY_TOUR_GUIDES, DAY_TOUR_GUIDE_SECTIONS, guideSegments } from '../src/data/dayTourGuides.ts';
 
 /** The journal-post fields used here (bundled Post and stored JournalPost both fit). */
 export interface MarkdownPost {
@@ -187,6 +188,16 @@ function tourDoc(tour: Tour, posts: MarkdownPost[]): string {
   }
   if (tour.includes?.length) body.push('## Included', '', ...tour.includes.map((i) => `- ${mdEscape(i)}`), '');
   if (tour.excludes?.length) body.push('## Not included', '', ...tour.excludes.map((i) => `- ${mdEscape(i)}`), '');
+  const guide = DAY_TOUR_GUIDES[tour.slug];
+  if (guide) {
+    body.push('## Good to know before you go', '');
+    for (const { key, heading } of DAY_TOUR_GUIDE_SECTIONS) {
+      const text = guideSegments(guide[key])
+        .map((seg) => (seg.href ? mdLink(seg.text, seg.href) : seg.text.replace(/\s+/g, ' ')))
+        .join('');
+      body.push(`### ${heading}`, '', text, '');
+    }
+  }
   const journal = journalPostsForTour(tour, posts);
   if (journal.length) {
     body.push('## Read before you go', '', ...journal.map((l) => `- ${mdLink(l.title, `/blog/${l.slug}`)}`), '');

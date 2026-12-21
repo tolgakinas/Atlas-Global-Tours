@@ -4015,10 +4015,53 @@ const RAW_TOURS_DATA: RawTour[] = [
     "activity_level": "Moderate",
     "travel_style": "Small Group Cultural Immersion",
     "best_time": "Spring & Autumn",
-    "meals_breakfasts": 0,
+    "meals_breakfasts": 1,
     "meals_lunches": 0,
     "meals_dinners": 0,
-    "daysList": [],
+    "daysList": [
+      {
+        "id": "sunrise-stop-1",
+        "tour_id": "tour-sunrise-walking-tour-of-istanbul-with-traditional-breakfast",
+        "day_number": 1,
+        "title": "Sultanahmet Square at Sunrise",
+        "body": "Meet your guide in Sultanahmet Square while the old city is still quiet, as the first light reaches the domes and minarets."
+      },
+      {
+        "id": "sunrise-stop-2",
+        "tour_id": "tour-sunrise-walking-tour-of-istanbul-with-traditional-breakfast",
+        "day_number": 2,
+        "title": "The Hippodrome",
+        "body": "Walk the line of the Byzantine Hippodrome, once the chariot-racing heart of Constantinople, past the Egyptian Obelisk and the Serpentine Column."
+      },
+      {
+        "id": "sunrise-stop-3",
+        "tour_id": "tour-sunrise-walking-tour-of-istanbul-with-traditional-breakfast",
+        "day_number": 3,
+        "title": "Blue Mosque and Hagia Sophia from Outside",
+        "body": "See the Blue Mosque and Hagia Sophia in the soft morning light, before the crowds, and hear how each shaped the city. Both are seen from the outside."
+      },
+      {
+        "id": "sunrise-stop-4",
+        "tour_id": "tour-sunrise-walking-tour-of-istanbul-with-traditional-breakfast",
+        "day_number": 4,
+        "title": "Old City Back Streets",
+        "body": "Continue through the atmospheric streets of the old city as shops open and local life starts, learning the history behind what you pass."
+      },
+      {
+        "id": "sunrise-stop-5",
+        "tour_id": "tour-sunrise-walking-tour-of-istanbul-with-traditional-breakfast",
+        "day_number": 5,
+        "title": "Ferry to the Asian Side",
+        "body": "Take a local ferry across the Bosphorus to the Asian side, watching the city and the water come alive from the deck."
+      },
+      {
+        "id": "sunrise-stop-6",
+        "tour_id": "tour-sunrise-walking-tour-of-istanbul-with-traditional-breakfast",
+        "day_number": 6,
+        "title": "Traditional Turkish Breakfast",
+        "body": "Finish with a traditional Turkish breakfast of fresh bread, cheeses, olives, eggs, tomatoes, cucumbers, jams, honey and Turkish tea."
+      }
+    ],
     "departuresList": [],
     "updated_at": "2026-11-23T00:00:00.000Z",
     "departure_days": "6 Days a Week"
