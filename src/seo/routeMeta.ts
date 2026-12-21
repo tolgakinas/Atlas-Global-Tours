@@ -896,6 +896,10 @@ export function resolveRouteMeta(pathname: string, ctx: ResolveContext): RouteMe
       return {
         ...buildTourMeta(tour),
         title: withSiteName(`Book ${TOUR_SEO_TITLES[tour.slug] || tour.title}`),
+        // Kept out of search with noindex. The canonical points at this page, not
+        // the tour page: noindex plus a canonical elsewhere sends mixed signals, and
+        // the noindex could be carried over to the tour page.
+        canonical: absoluteUrl(`/tours/${tour.slug}/book`),
         noindex: true,
         jsonLd: [],
       };
