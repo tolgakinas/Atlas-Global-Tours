@@ -1,6 +1,57 @@
 {
-  "updatedAt": "2026-12-19T17:30:00Z",
+  "updatedAt": "2026-12-21T05:30:00Z",
   "items": [
+    {
+      "id": "brief-2026-12-20-cappadocia-new-year-occupancy",
+      "title": "Cappadocia hotels near full for New Year",
+      "summary": "Cappadocia's hotels are about 80% booked for New Year, and TÜRSAB's regional vice chair İsmail Sucu expects full occupancy with last-minute reservations. Göreme hotels are planning New Year's Eve dinners, decorations and in-room gifts, while balloon, ATV, horse and safari tours run, weather permitting. Locals hope for snow, which arrives most winters.",
+      "sourceTitle": "Cappadocia hotel occupancy hits 80% ahead of New Year's holiday",
+      "publisher": "Türkiye Today",
+      "publisherUrl": "https://www.turkiyetoday.com",
+      "url": "https://www.turkiyetoday.com/business/cappadocia-hotel-occupancy-hits-80-ahead-of-new-years-holiday-3234917",
+      "publishedAt": "2026-12-20T13:47:52Z",
+      "addedAt": "2026-12-21T05:30:00Z",
+      "image": "/images/envato/cappadocia-balloons-sunrise.webp",
+      "imageAlt": "Hot-air balloons over Cappadocia's fairy chimneys at sunrise",
+      "keywords": [
+        "Türkiye",
+        "Cappadocia",
+        "Hotels",
+        "New Year"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Cappadocia",
+        "Göreme"
+      ]
+    },
+    {
+      "id": "brief-2026-12-19-istanbul-new-year-luck-rituals",
+      "title": "How Istanbul gathers luck for the new year",
+      "summary": "Türkiye Today walks through the small rituals Istanbul keeps for New Year's Eve: stocking up on nuts and Turkish delight around the Spice Bazaar, a glass of boza in Vefa, roasted chestnuts on İstiklal, a kokina bouquet kept fresh for luck, wearing red, a game of tombala and a pomegranate smashed at the door at midnight.",
+      "sourceTitle": "Keep the kokina, smash the pomegranate: Istanbul's guide to a lucky year",
+      "publisher": "Türkiye Today",
+      "publisherUrl": "https://www.turkiyetoday.com",
+      "url": "https://www.turkiyetoday.com/lifestyle/how-istanbul-celebrates-the-holiday-season-from-lucky-flowers-to-midnight-rituals-kee-3234742",
+      "publishedAt": "2026-12-19T06:03:20Z",
+      "addedAt": "2026-12-20T05:30:00Z",
+      "image": "/images/tours/immersive-eastern-western-turkey/stall-of-turkish-delight-and-dried-fruit-at-the-spice-bazaar-istanbul.webp",
+      "imageAlt": "Stall of Turkish delight and dried fruit at the Spice Bazaar in Istanbul",
+      "keywords": [
+        "Türkiye",
+        "Istanbul",
+        "Culture",
+        "Food"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Istanbul"
+      ]
+    },
     {
       "id": "brief-2026-12-19-istanbul-m12-metro-opens",
       "title": "Istanbul opens a driverless metro line on the Asian side, free until New Year",
