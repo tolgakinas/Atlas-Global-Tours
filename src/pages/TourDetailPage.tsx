@@ -42,6 +42,7 @@ import { InquiryModal } from '../components/InquiryModal';
 import { TourCard } from '../components/TourCard';
 import { StarRating } from '../components/StarRating';
 import { TourReviewsSection } from '../components/TourReviewsSection';
+import { TourJournalLinks } from '../components/TourJournalLinks';
 import { DepartureDropdown } from '../components/DepartureDropdown';
 import { RoomingSelector } from '../components/RoomingSelector';
 import { FAQAccordion, FAQItem } from '../components/FAQAccordion';
@@ -1386,6 +1387,9 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
           </button>
         </div>
       )}
+
+      {/* Journal posts for this tour */}
+      <TourJournalLinks tourSlug={tour.slug} onNavigate={onNavigate} />
 
       {/* Related Tours */}
       <section className="container-page mt-16 pt-16 border-t border-border">

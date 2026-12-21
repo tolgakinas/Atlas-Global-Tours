@@ -35,3 +35,8 @@ export function fetchJournalPost<T>(slug: string): Promise<T | null> {
   const safe = encodeURIComponent(slug);
   return fetchJournal<T>(`/api/journal/posts/${safe}`, `${STATIC_BASE}/posts/${safe}.json`);
 }
+
+/** Journal posts to link from each tour page, keyed by tour slug (written at build time). */
+export function fetchTourJournalLinks<T>(): Promise<T | null> {
+  return fetchJson<T>(`${STATIC_BASE}/tour-posts.json`);
+}
