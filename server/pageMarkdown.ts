@@ -31,6 +31,7 @@ import { journalPostsForTour } from '../src/utils/tourJournal.ts';
 import { tourAtAGlance } from '../src/seo/tourAtAGlance.ts';
 import { sultanahmetMarkdown, isSultanahmetTour } from '../src/data/sultanahmetTours.ts';
 import { DAY_TOUR_GUIDES, DAY_TOUR_GUIDE_SECTIONS, guideSegments } from '../src/data/dayTourGuides.ts';
+import { TOURS_HUB_COPY } from '../src/data/toursHubCopy.ts';
 
 /** The journal-post fields used here (bundled Post and stored JournalPost both fit). */
 export interface MarkdownPost {
@@ -149,7 +150,7 @@ function tourListDoc(path: '/tours' | '/day-tours', input: PageMarkdownInput): s
   const day = path === '/day-tours';
   const tours = publishedTours(input).filter((t) => (day ? isDayTour(t) : !isDayTour(t)));
   const route = STATIC_ROUTES[path];
-  const title = day ? 'Day tours & shore excursions' : 'Guided multi-day tours worldwide';
+  const title = day ? 'Day tours & shore excursions' : TOURS_HUB_COPY.heading;
   return finish(path, title, route.description, [`${tours.length} tours.`, '', ...tours.map(tourListItem)]);
 }
 

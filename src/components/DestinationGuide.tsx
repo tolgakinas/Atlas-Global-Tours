@@ -61,6 +61,17 @@ export const DestinationGuide: React.FC<{ destination: DestinationCountry }> = (
         </aside>
       </div>
 
+      {guide.offer && (
+        <div className="mt-12">
+          <h3 className="font-display text-2xl font-bold text-foreground">{guide.offer.heading}</h3>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-sm sm:text-base leading-relaxed text-foreground/85">
+            {guide.offer.points.map((point) => (
+              <li key={point.slice(0, 40)}>{point}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       <div className="mt-12">
         <h3 className="flex items-center gap-2 font-display text-2xl font-bold text-foreground">
           <MapPin className="size-5 text-primary" aria-hidden="true" />
@@ -82,6 +93,19 @@ export const DestinationGuide: React.FC<{ destination: DestinationCountry }> = (
               <div className="p-5">
                 <p className="font-semibold text-foreground">{h.name}</p>
                 <p className="mt-1 text-sm text-muted-foreground leading-relaxed">{h.text}</p>
+                {h.tours && h.tours.length > 0 && (
+                  <p className="mt-3 text-sm leading-relaxed">
+                    <span className="text-muted-foreground">Tours here: </span>
+                    {h.tours.map((t, i) => (
+                      <React.Fragment key={t.slug}>
+                        {i > 0 && ', '}
+                        <a href={`/tours/${t.slug}`} className="font-medium text-primary hover:underline">
+                          {t.label}
+                        </a>
+                      </React.Fragment>
+                    ))}
+                  </p>
+                )}
               </div>
             </li>
           ))}

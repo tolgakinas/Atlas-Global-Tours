@@ -5,6 +5,8 @@ import { useTours } from '../context/ToursContext';
 import { useComparison } from '../context/ComparisonContext';
 import { TourCard } from '../components/TourCard';
 import { DestinationGuide } from '../components/DestinationGuide';
+import { destinationGuide } from '../data/destinationGuides';
+import { TOURS_HUB_COPY } from '../data/toursHubCopy';
 import { DestinationDealsBanner } from '../components/DestinationDealsBanner';
 
 interface ToursPageProps {
@@ -239,21 +241,23 @@ export const ToursPage: React.FC<ToursPageProps> = ({
                 <>
                   <span className="eyebrow text-sand">{destination.subtitle}</span>
                   <h1 className="mt-2.5 text-4xl font-display font-bold sm:text-5xl text-white leading-tight">
-                    {destination.name} small group tours
+                    {destinationGuide(destination.id)?.heading || `${destination.name} small group tours`}
                   </h1>
-                  <p className="mt-3 text-white/80 text-sm sm:text-base leading-relaxed">
-                    {destination.description} Every tour is capped at 10 travelers, with an average of 6 to 8.
-                  </p>
+                  {(destinationGuide(destination.id)?.intro || [
+                    `${destination.description} Every tour is capped at 10 travelers, with an average of 6 to 8.`,
+                  ]).map((para) => (
+                    <p key={para.slice(0, 40)} className="mt-3 text-white/80 text-sm sm:text-base leading-relaxed">
+                      {para}
+                    </p>
+                  ))}
                 </>
               ) : (
                 <>
                   <span className="eyebrow text-sand">Small Group Explorations</span>
                   <h1 className="mt-2.5 text-4xl font-display font-bold sm:text-5xl text-white leading-tight">
-                    Guided multi-day tours worldwide
+                    {TOURS_HUB_COPY.heading}
                   </h1>
-                  <p className="mt-3 text-white/80 text-sm sm:text-base leading-relaxed">
-                    Explore curated small-group journeys of up to 10 travelers, organized by continent and country. Multi-country routes appear under every destination visited.
-                  </p>
+                  <p className="mt-3 text-white/80 text-sm sm:text-base leading-relaxed">{TOURS_HUB_COPY.intro}</p>
                 </>
               )}
             </div>

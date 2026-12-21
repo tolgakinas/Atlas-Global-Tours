@@ -1270,7 +1270,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
       <div className="border-t border-sidebar-border/20 py-3 bg-sidebar/95 text-[0.6875rem] text-sidebar-foreground/50">
         <div className="container-page flex flex-col sm:flex-row items-center justify-between gap-2">
           <p>© 2026 Atlas Global Tours by AGT Group LLC. All Rights Reserved.</p>
-          <p>Small groups (max 10–12) · Licensed local regional guides · Authentic cultural journeys</p>
+          <p>Small groups (max 10) · Licensed local regional guides · Authentic cultural journeys</p>
         </div>
         <div className="container-page mt-2 flex justify-center sm:justify-start">
           {/* A plain link: the XML sitemap is a static file, not an app page. */}

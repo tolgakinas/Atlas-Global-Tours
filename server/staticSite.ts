@@ -18,6 +18,7 @@ import type { Tour } from '../src/data/toursData.ts';
 import { filterUpcomingDepartures, tourMatchesCountry } from '../src/data/toursData.ts';
 import { tourGalleryAlt, tourHeroAlt } from '../src/utils/imageAlt.ts';
 import { articleDestinationIds, destinationArticles, destinationFaqs, destinationGuide } from '../src/data/destinationGuides.ts';
+import { TOURS_HUB_COPY } from '../src/data/toursHubCopy.ts';
 import { LANDING_PAGES, findLandingPage, landingPagesForDestination, landingPagesForTour, landingTours, type LandingPage } from '../src/data/landingPages.ts';
 import { formatDay, pageUpdatedDay, tourUpdatedDay } from '../src/seo/pageDates.ts';
 import type { DestinationCountry } from '../src/data/toursData.ts';
@@ -143,11 +144,11 @@ function tourFacts(tour: Tour): string {
   return facts.join(' · ');
 }
 
-function tourList(tours: Tour[]): string {
+function tourList(tours: Tour[], opts: { groupSize?: boolean } = {}): string {
   if (!tours.length) return '';
   const items = tours
     .map((t) => {
-      const facts = tourFacts(t);
+      const facts = [tourFacts(t), opts.groupSize ? `max ${t.max_pax || 10} guests` : ''].filter(Boolean).join(' · ');
       return `<li><a href="/tours/${esc(t.slug)}">${esc(t.title)}</a>${facts ? ` — ${esc(facts)}` : ''}</li>`;
     })
     .join('');
@@ -459,10 +460,16 @@ function destinationGuideBody(country: DestinationCountry, posts: Post[]): strin
     guide.overview.map((p) => `<p>${esc(p)}</p>`).join('') +
     `<p><strong>When to go:</strong> ${esc(guide.bestTimeDetail)}</p>` +
     `<h3>${name} at a glance</h3><dl>${facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` +
+    (guide.offer
+      ? `<h3>${esc(guide.offer.heading)}</h3><ul>${guide.offer.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>`
+      : '') +
     `<h3>Top places to visit in ${name}</h3><ul>${guide.highlights
       .map(
         (h) =>
           `<li><strong>${esc(h.name)}</strong>: ${esc(h.text)}` +
+          (h.tours?.length
+            ? ` Tours here: ${h.tours.map((t) => `<a href="/tours/${esc(t.slug)}">${esc(t.label)}</a>`).join(', ')}.`
+            : '') +
           (h.image
             ? `<br><img src="${esc(h.image.src)}" alt="${esc(h.image.alt)}" width="800" height="450" loading="lazy" style="max-width:100%;height:auto">`
             : '') +
@@ -729,7 +736,11 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
         faqHtml,
     };
   }
-  if (path === '/tours') return { heading: titleHeading, content: intro + tourList(tours.filter((t) => t.tour_type !== 'day')) };
+  if (path === '/tours')
+    return {
+      heading: TOURS_HUB_COPY.heading,
+      content: `<p>${esc(TOURS_HUB_COPY.intro)}</p>` + tourList(tours.filter((t) => t.tour_type !== 'day'), { groupSize: true }),
+    };
   if (path === '/day-tours') return { heading: titleHeading, content: intro + tourList(tours.filter((t) => t.tour_type === 'day')) };
   if (path === '/sitemap') return { heading: titleHeading, content: intro + sitemapBody(input) };
   if (path === '/deals') {
@@ -781,7 +792,9 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
       const toursHtml = matching.length
         ? saleHtml + tourList(matching)
         : `<p><strong>${esc(country.name)} tours are coming soon.</strong> We are preparing small group itineraries in ${esc(country.name)}. <a href="/contact">Contact us</a> to hear first when dates open.</p>`;
-      return { heading: titleHeading, content: intro + toursHtml + destinationGuideBody(country, input.posts) };
+      const guide = destinationGuide(country.id);
+      const opening = guide?.intro ? guide.intro.map((p) => `<p>${esc(p)}</p>`).join('') : intro;
+      return { heading: guide?.heading || titleHeading, content: opening + toursHtml + destinationGuideBody(country, input.posts) };
     }
   }
   if (segments.length === 1) {

@@ -61,9 +61,9 @@ export const STATIC_ROUTES: Record<string, StaticRoute> = {
     sitemap: true,
   },
   '/tours': {
-    title: "Multi-Day Small Group Tours, Max 10 | Atlas Global Tours",
+    title: "Small Group Tours: Cultural Trips for Up to 10 Guests",
     description:
-      "Multi-day small group journeys of up to 10 travelers across Europe, Asia, Africa and the Middle East, led exclusively by licensed local guides.",
+      "Small group tours of up to 10 guests across Europe, Asia, Africa and the Middle East: multi-day cultural trips led exclusively by licensed local guides.",
     sitemap: true,
   },
   '/day-tours': {
@@ -758,7 +758,7 @@ export function buildDestinationMeta(country: DestinationCountry, tours: Tour[])
   const guide = destinationGuide(country.id);
   return {
     status: 200,
-    title: withSiteName(`${country.name} Small Group Tours (Max 10)`),
+    title: withSiteName(guide?.seoTitle || `${country.name} Small Group Tours (Max 10)`),
     description: truncateDescription(
       `Small group tours in ${country.name}, capped at 10 travelers, with licensed local guides: ${country.subtitle}. ${country.description}`
     ),
