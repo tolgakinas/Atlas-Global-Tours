@@ -13,6 +13,7 @@ import { NEWS_SOURCES } from '../data/news.ts';
 import { getTourDeal, saleSummary, toursOnSale } from '../utils/tourDeals.ts';
 import { tourGalleryAlt, tourHeroAlt } from '../utils/imageAlt.ts';
 import { buildTourFaq } from '../utils/tourFaq.ts';
+import { TOUR_SEO_DESCRIPTIONS } from './tourSeoDescriptions.ts';
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
@@ -495,6 +496,8 @@ function tourListItem(tour: Tour): object {
 }
 
 export function tourDescription(tour: Tour): string {
+  const written = TOUR_SEO_DESCRIPTIONS[tour.slug];
+  if (written) return written;
   const base = cleanText(tour.summary || tour.description || '');
   if (base.length >= 50) return truncateDescription(base);
   const kind = tour.tour_type === 'day' || tour.days <= 1 ? 'guided day tour' : `${tour.days}-day small group tour`;
