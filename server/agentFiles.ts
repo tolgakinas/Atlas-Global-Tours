@@ -471,11 +471,12 @@ AddCharset utf-8 .md .txt .xml .json .html
   RewriteCond %1 !^404$
   RewriteRule ^ /%1 [R=301,L]
 
+  # Legacy WordPress URLs and alternate spellings. Before the trailing-slash rule,
+  # so an old URL such as /trip/<slug>/ reaches its new page in one redirect.
+${redirectRules}
+
   # Trailing slash → canonical path without it.
   RewriteRule ^(.+)/$ /$1 [R=301,L]
-
-  # Legacy WordPress URLs and alternate spellings.
-${redirectRules}
 
   # The homepage.
   RewriteRule ^$ /index.html [L]

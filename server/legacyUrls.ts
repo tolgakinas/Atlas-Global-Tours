@@ -74,7 +74,7 @@ export const LEGACY_PATH_REDIRECTS: Record<string, string> = {
   '/balkans': '/tours/immersive-balkans',
   '/greece': '/tours',
   '/bulgaria': '/tours',
-  '/japan': '/tours',
+  '/japan': '/destinations/japan',
   '/india': '/tours',
   '/nepal': '/tours',
   '/thailand': '/tours',
@@ -109,7 +109,9 @@ export const LEGACY_PREFIX_REDIRECTS: Array<[string, string]> = [
   ['/trip_types/', '/tours'],
   ['/trip-types/', '/tours'],
   ['/difficulty/', '/tours'],
+  ['/trip-difficulty/', '/tours'],
   ['/trip_tag/', '/tours'],
+  ['/trip-tag/', '/tours'],
 ];
 
 /**

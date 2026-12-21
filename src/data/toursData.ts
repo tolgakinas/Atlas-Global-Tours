@@ -355,7 +355,7 @@ const RAW_TOURS_DATA: RawTour[] = [
         "id": "9d57339f-9ca6-44c2-98c8-11c41b1a827e",
         "tour_id": "077e0f0b-dc14-4b41-818a-16c39669bf40",
         "day_number": 1,
-        "title": "Basilica Cistern *",
+        "title": "Basilica Cistern (seen from outside)",
         "body": "This spacious Roman built cistern shows off impressive Roman engineering was commissioned by Emperor Justinian and built in 532. The largest surviving Byzantine cistern in İstanbul has been backdrop for many movies over time. Its cavernous depths make a great retreat on hot summer days."
       },
       {
@@ -376,14 +376,14 @@ const RAW_TOURS_DATA: RawTour[] = [
         "id": "bd3c1a19-356d-43d1-b245-51b64f79275a",
         "tour_id": "077e0f0b-dc14-4b41-818a-16c39669bf40",
         "day_number": 4,
-        "title": "Hagia Sophia Mosque *",
+        "title": "Hagia Sophia Mosque (seen from outside)",
         "body": "Began its life as a church in 532 AD, converted into a mosque after the Turkish conquest of Constantinople in 1453 and now a museum since 1935. By general consensus, it is the most important Byzantine structure and one of the world’s great monuments built under the direction of the Byzantine emperor Justinian I. Part of the UNESCO World Heritage site in Istanbul and famous for its lofty interior, stunning surviving mosaics and the massive dome..."
       },
       {
         "id": "07b3a272-3137-47bc-ba0f-0c5571824aaa",
         "tour_id": "077e0f0b-dc14-4b41-818a-16c39669bf40",
         "day_number": 5,
-        "title": "Topkapi Palace *",
+        "title": "Topkapi Palace (seen from outside)",
         "body": "Imperial residence of Ottoman sultans is the subject of more colorful stories than most of the world's museums put together. Libidinous sultans, ambitious courtiers, beautiful concubines and scheming eunuchs lived and worked here between the 15th and 19th centuries when it was the court of the Ottoman empire. About 24 sultans ruled from the Topkapı Palace for nearly four centuries during the Ottoman Empire's 600-year reign"
       },
       {
@@ -397,7 +397,7 @@ const RAW_TOURS_DATA: RawTour[] = [
         "id": "badc2e1c-1b9e-4d14-99d9-7aca81a3825c",
         "tour_id": "077e0f0b-dc14-4b41-818a-16c39669bf40",
         "day_number": 7,
-        "title": "Sultanahmet (Blue) Mosque *",
+        "title": "Sultanahmet (Blue) Mosque (seen from outside)",
         "body": "Sultan Ahmed Mosque, known as the Blue Mosque by many tourists because of its bluish interior decoration( blue tiles surrounding the walls of interior design), is the most important mosque of Istanbul standing next to the Byzantine Hippodrome in the old city center.."
       },
       {
@@ -441,13 +441,6 @@ const RAW_TOURS_DATA: RawTour[] = [
         "day_number": 13,
         "title": "Misir Carsisi (Spice Market)",
         "body": "No visit to Istanbul is complete without stopping by the atmospheric Spice Bazaar with roots dating back to 1660, this is one Istanbul's most famous bazaars. Vividly coloured spices are displayed alongside jewel-like lokum (Turkish delight) at this Ottoman-era marketplace, providing eye candy for the thousands of tourists and locals who make their way here every day. Stalls also sell caviar, dried herbs, honey, nuts and dried fruits."
-      },
-      {
-        "id": "23742bba-0351-4c96-9d73-5b967de212a7",
-        "tour_id": "077e0f0b-dc14-4b41-818a-16c39669bf40",
-        "day_number": 14,
-        "title": "*️⃣↘️",
-        "body": "* Seen from outside"
       }
     ],
     "departuresList": [],
@@ -573,20 +566,6 @@ const RAW_TOURS_DATA: RawTour[] = [
         "day_number": 6,
         "title": "Topkapı Palace Harem Section",
         "body": "Witness and learn about the intricate architecture of the palace and be intrigued by the Harem, once the private quarters of the sultans and their families."
-      },
-      {
-        "id": "a72d976e-63be-4ed8-8743-0b68a0374b7a",
-        "tour_id": "2dbca466-5ce7-49c7-87b8-5da9cb265037",
-        "day_number": 7,
-        "title": "Istanbul",
-        "body": ""
-      },
-      {
-        "id": "61c68275-bc98-4b7b-a9dd-fc8176f942dd",
-        "tour_id": "2dbca466-5ce7-49c7-87b8-5da9cb265037",
-        "day_number": 8,
-        "title": "*️⃣↘️",
-        "body": "* Seen from outside"
       }
     ],
     "departuresList": [],
@@ -661,14 +640,14 @@ const RAW_TOURS_DATA: RawTour[] = [
         "id": "57ac4782-6521-45b5-bc1a-cf53a21bb5e0",
         "tour_id": "3233b4a0-3efd-4698-82e4-919426d74f2f",
         "day_number": 1,
-        "title": "Binbirdirek, Sultan Ahmet ParkI No:2, ",
-        "body": "Walk through the Hippodrome: Obelisks, Roman history"
+        "title": "The Hippodrome",
+        "body": "Start at the Hippodrome, the Roman chariot-racing track of Constantinople, and its obelisks, with an introduction to the city’s Roman and Byzantine history."
       },
       {
         "id": "3d317efd-37b0-4cb0-9275-51e43b7dedff",
         "tour_id": "3233b4a0-3efd-4698-82e4-919426d74f2f",
         "day_number": 2,
-        "title": "Stop 2",
+        "title": "Blue Mosque, Hagia Sophia and the Old City Lanes",
         "body": "Exterior views of the Blue Mosque and Hagia Sophia\n\nOrientation around Sultanahmet tram area and transport systems\n\nWalk through the local lanes and hidden corners\nTour ends at the Puding Shop (Lale Restaurant) — time to relax or grab a bite!"
       }
     ],
@@ -778,22 +757,15 @@ const RAW_TOURS_DATA: RawTour[] = [
         "id": "ae664452-5827-45ad-ad14-6630dfe15b2f",
         "tour_id": "b8afd8a0-08f1-4100-968d-83a8f181a2e4",
         "day_number": 4,
-        "title": "Sogukcesme Sokak *",
+        "title": "Sogukcesme Sokak (seen from outside)",
         "body": "This is a small street with beautiful historic houses which are leaning against the wall of Topkapi Palace."
       },
       {
         "id": "e1c96fe3-56d5-46f9-93ea-b60ee356e78f",
         "tour_id": "b8afd8a0-08f1-4100-968d-83a8f181a2e4",
         "day_number": 5,
-        "title": "Hagia Sophia Mosque *",
+        "title": "Hagia Sophia Mosque (seen from outside)",
         "body": "Hagia Sophia the Church of Divine Wisdom, a fifteen hundred years old splendid monument, is a must see in Istanbul, built to be the world’s largest place of worship by Emperor Justinian in 532 AD."
-      },
-      {
-        "id": "83cf5e66-3389-47e2-8144-20e242155b9b",
-        "tour_id": "b8afd8a0-08f1-4100-968d-83a8f181a2e4",
-        "day_number": 6,
-        "title": "*️⃣↘️",
-        "body": "* Seen from outside / Pass by"
       }
     ],
     "departuresList": [],
@@ -891,7 +863,7 @@ const RAW_TOURS_DATA: RawTour[] = [
         "id": "36b6018f-f3a8-494f-867e-665df1d91eb2",
         "tour_id": "6a23d263-92ee-4e09-93cb-64febae46f35",
         "day_number": 2,
-        "title": "The Quincentennial Foundation Museum of Turkish Jews *",
+        "title": "The Quincentennial Foundation Museum of Turkish Jews (seen from outside)",
         "body": "Museum of Turkish Jews, where artifacts chronicling the history of Jewish people in Turkey, plus an art gallery & synagogue. Great to understand the history of Jewish people in Turkey"
       },
       {
@@ -926,7 +898,7 @@ const RAW_TOURS_DATA: RawTour[] = [
         "id": "5d4d3558-540f-4f2c-a7ab-887c2cdcf0af",
         "tour_id": "6a23d263-92ee-4e09-93cb-64febae46f35",
         "day_number": 7,
-        "title": "Ecumenical Patriarchate*",
+        "title": "Ecumenical Patriarchate (seen from outside)",
         "body": "Ecumenical Patriarchate is recognized as the spiritual center (basically the “Vatican”) of the Eastern Orthodox Christians."
       },
       {
@@ -947,7 +919,7 @@ const RAW_TOURS_DATA: RawTour[] = [
         "id": "b6ec9b02-692f-4e3c-be00-1321c932aa26",
         "tour_id": "6a23d263-92ee-4e09-93cb-64febae46f35",
         "day_number": 10,
-        "title": "Vlaherna Meryem Ana Church *",
+        "title": "Vlaherna Meryem Ana Church (seen from outside)",
         "body": "Very emotional and spiritual place."
       },
       {
@@ -970,20 +942,6 @@ const RAW_TOURS_DATA: RawTour[] = [
         "day_number": 13,
         "title": "Karaköy",
         "body": "Karaköy is one of the oldest and most historic districts of the city, and is today an important commercial center and transport hub."
-      },
-      {
-        "id": "7d452e4e-68d7-44fb-8549-5befc1ab39ac",
-        "tour_id": "6a23d263-92ee-4e09-93cb-64febae46f35",
-        "day_number": 14,
-        "title": "Istanbul",
-        "body": "Istanbul"
-      },
-      {
-        "id": "1d4ee239-658b-41e1-93ea-306099123b1e",
-        "tour_id": "6a23d263-92ee-4e09-93cb-64febae46f35",
-        "day_number": 15,
-        "title": "*️⃣↘️",
-        "body": "* Seen from outside"
       }
     ],
     "departuresList": [],
@@ -1110,13 +1068,6 @@ const RAW_TOURS_DATA: RawTour[] = [
         "day_number": 6,
         "title": "Kapalı Carşı ( Grand Bazaar )",
         "body": "Istanbul's Grand Bazaar is high on most tourists' itineraries, and for a good reason. This enormous site is the largest covered market in the world with 61 covered streets and over 4,000 shops on a total area of 30,700 m², attracting between 250,000 and 400,000 visitors daily..."
-      },
-      {
-        "id": "4fe97c08-30eb-4384-bfb6-d576236ceeec",
-        "tour_id": "4980f6f8-b5dd-4874-aa7b-f63c535b9615",
-        "day_number": 7,
-        "title": "*️⃣↘️",
-        "body": "* Seen from outside / Pass by"
       }
     ],
     "departuresList": [],
@@ -1197,159 +1148,139 @@ const RAW_TOURS_DATA: RawTour[] = [
     "meals_lunches": 0,
     "meals_dinners": 0,
     "daysList": [
-      {
-        "id": "02bdb1d7-c503-449c-8028-5d5c437a6c8b",
-        "tour_id": "8d2caa23-e9d9-45a5-a8f4-9dc3ab955c74",
-        "day_number": 1,
-        "title": "⭐  Beyoglu, the old European quarter of the city, is Istanbul’s bohemian quarter, full of cafes, street performers and trendy young people, was once the primary",
-        "body": ""
-      },
+      
       {
         "id": "1a5edba8-3920-4d9c-b88a-f34bc9b75e30",
         "tour_id": "8d2caa23-e9d9-45a5-a8f4-9dc3ab955c74",
-        "day_number": 2,
+        "day_number": 1,
         "title": "Taksim Square",
         "body": "Every great city has a central square, and Istanbul does not disappoint. Taksim square has a little bit of everything and is worth a trip to witness people and their interactions."
       },
       {
         "id": "54ef5805-5dfb-4845-8af9-3c18a1f84c58",
         "tour_id": "8d2caa23-e9d9-45a5-a8f4-9dc3ab955c74",
-        "day_number": 3,
+        "day_number": 2,
         "title": "Taksim Gezi Park",
-        "body": "Taksim Gezi Park"
+        "body": "The park beside Taksim Square, one of the few green spaces in central Beyoğlu."
       },
       {
         "id": "ac46c3a1-d05e-4f95-a62d-184f765ca56b",
         "tour_id": "8d2caa23-e9d9-45a5-a8f4-9dc3ab955c74",
-        "day_number": 4,
+        "day_number": 3,
         "title": "Republic Monument",
         "body": "Situated at Taksim Square, the heart of modern Istanbul, commemorate the formation of the Turkish Republic in 1923"
       },
       {
         "id": "b5deb600-37eb-4a66-88c4-a40ee39b1bb4",
         "tour_id": "8d2caa23-e9d9-45a5-a8f4-9dc3ab955c74",
-        "day_number": 5,
+        "day_number": 4,
         "title": "Balık Pazarı",
         "body": "A must see street full of amazing bars and fish meze restaurants."
       },
       {
         "id": "03209fc8-8674-4f10-aa35-80ce95557d75",
         "tour_id": "8d2caa23-e9d9-45a5-a8f4-9dc3ab955c74",
-        "day_number": 6,
+        "day_number": 5,
         "title": "Beyoğlu",
         "body": "Get to know the cosmopolitan culture of Istanbul on this guided walking tour. Explore the out of the beaten path of Beyoğlu neighborhood and learn where local people hang out, eat and drink."
       },
       {
         "id": "ae96dc5e-30f3-4fde-a72a-9a4b63b8fb4a",
         "tour_id": "8d2caa23-e9d9-45a5-a8f4-9dc3ab955c74",
-        "day_number": 7,
+        "day_number": 6,
         "title": "Hagia Triada Church",
         "body": "Beyoğlu was the primary neighborhood of the foreign community as well as non-Muslim Ottoman subjects. You will learn about how cosmopolitan the neighborhood once was."
       },
       {
         "id": "c7266ac5-5f66-4e44-9658-5ba28e2570a4",
         "tour_id": "8d2caa23-e9d9-45a5-a8f4-9dc3ab955c74",
-        "day_number": 8,
+        "day_number": 7,
         "title": "Çiçek Pasajı",
         "body": "Beyoglu is famous for its \"passages\", or arcades – part covered and part free in the sun – abounding with shops and restaurants. The most famous of these, the Çiçek Pasajı."
       },
       {
         "id": "4144a0da-bdca-433e-a1c2-0b68e1b21cd1",
         "tour_id": "8d2caa23-e9d9-45a5-a8f4-9dc3ab955c74",
-        "day_number": 9,
+        "day_number": 8,
         "title": "Avrupa Pasajı",
         "body": "Beyoglu the old European quarter of the city is Istanbul’s bohemian quarter, full of cafes, street performers and trendy young people."
       },
       {
         "id": "bf61dac2-ce83-43f4-b7f0-ffd80e81c2c8",
         "tour_id": "8d2caa23-e9d9-45a5-a8f4-9dc3ab955c74",
-        "day_number": 10,
+        "day_number": 9,
         "title": "Passage Hazzopulo",
-        "body": "Passage Hazzopulo"
+        "body": "One of Beyoğlu’s historic arcades: a quiet courtyard passage off İstiklal Street with an old tea garden."
       },
       {
         "id": "af5e0c3d-20bd-418b-b9da-4bebfe760fca",
         "tour_id": "8d2caa23-e9d9-45a5-a8f4-9dc3ab955c74",
-        "day_number": 11,
+        "day_number": 10,
         "title": "St Anthony of Padua",
         "body": "Venetian Neogotic Style largest Roman Catholic Church in Istanbul and has the largest community following its masses."
       },
       {
         "id": "85f153ba-0b78-4916-989d-82598ce96c39",
         "tour_id": "8d2caa23-e9d9-45a5-a8f4-9dc3ab955c74",
-        "day_number": 12,
+        "day_number": 11,
         "title": "İstiklal Street",
         "body": "In the Ottoman era, Beyoğlu (then known as Pera) was the European Quarter of Istanbul. Home to embassies and trading centers, as well as fine 19th-century, Parisian-style apartment houses."
       },
       {
         "id": "9a970e07-270c-457c-b2f6-c19c72600786",
         "tour_id": "8d2caa23-e9d9-45a5-a8f4-9dc3ab955c74",
-        "day_number": 13,
+        "day_number": 12,
         "title": "Pera Museum",
-        "body": "Pera Museum"
+        "body": "A private art museum in a 19th-century building on Meşrutiyet Street, best known for its Orientalist paintings, including Osman Hamdi Bey’s The Tortoise Trainer."
       },
       {
         "id": "004c81b9-442a-4ec1-b0bd-577058ddd386",
         "tour_id": "8d2caa23-e9d9-45a5-a8f4-9dc3ab955c74",
-        "day_number": 14,
-        "title": "The Quincentennial Foundation Museum of Turkish Jews *",
+        "day_number": 13,
+        "title": "The Quincentennial Foundation Museum of Turkish Jews (seen from outside)",
         "body": "Beyoğlu (formerly Pera) was the primary neighborhood of the foreign community as well as non-Muslim Ottoman subjects and gradually attained an European look with the arrival of foreign embassies."
       },
       {
         "id": "a5199db2-745e-443a-9d64-fd7b01277145",
         "tour_id": "8d2caa23-e9d9-45a5-a8f4-9dc3ab955c74",
-        "day_number": 15,
-        "title": "Galata Tower *",
+        "day_number": 14,
+        "title": "Galata Tower (seen from outside)",
         "body": "One of the city's most distinctive sights, this great fortification dating back to 1348 was erected by the mercantile Genoese Italians."
       },
       {
         "id": "2e7db5e9-c504-476d-aa4d-e0a3b733cb1c",
         "tour_id": "8d2caa23-e9d9-45a5-a8f4-9dc3ab955c74",
-        "day_number": 16,
+        "day_number": 15,
         "title": "Kamondo Stairs",
-        "body": "Kamondo Stairs"
+        "body": "The curving art nouveau staircase built by the Camondo banking family in the late 19th century, linking Karaköy’s old banking street to the Galata Tower."
       },
       {
         "id": "0e04fdb9-1f32-476e-bf37-eeeb0877fac1",
         "tour_id": "8d2caa23-e9d9-45a5-a8f4-9dc3ab955c74",
-        "day_number": 17,
-        "title": "Historic Areas of Istanbul, Istanbul 34093 Turkiye",
+        "day_number": 16,
+        "title": "Historic Areas of Istanbul",
         "body": "The historical city of Istanbul, the only city in the world located on two continents, was the capital of three great empires; Roman, Byzantine and the Ottoman Empire."
       },
       {
         "id": "72c1382a-c21b-4728-bdff-5b8be1f8b2ad",
         "tour_id": "8d2caa23-e9d9-45a5-a8f4-9dc3ab955c74",
-        "day_number": 18,
+        "day_number": 17,
         "title": "Karaköy",
         "body": "Karaköy is one of the oldest and most historic districts of the city, and is today an important commercial center and transport hub."
       },
       {
         "id": "4ed6f1dd-b4d4-4f16-b342-c5a08174a4ad",
         "tour_id": "8d2caa23-e9d9-45a5-a8f4-9dc3ab955c74",
-        "day_number": 19,
-        "title": "Galata köprüsü *",
+        "day_number": 18,
+        "title": "Galata köprüsü (seen from outside)",
         "body": "The bridge, which spans the two sides of the Golden Horn is an important place in the the daily life of the city."
       },
       {
         "id": "1024717a-01bc-4939-99cb-d39b487e9bac",
         "tour_id": "8d2caa23-e9d9-45a5-a8f4-9dc3ab955c74",
-        "day_number": 20,
+        "day_number": 19,
         "title": "Haliç",
         "body": "Halic (Golden Horn) means inlet in English separates the old and new sections of Istanbul."
-      },
-      {
-        "id": "9004d915-3b36-4023-89ca-c548c12cf4ca",
-        "tour_id": "8d2caa23-e9d9-45a5-a8f4-9dc3ab955c74",
-        "day_number": 21,
-        "title": "Istanbul",
-        "body": "Istanbul"
-      },
-      {
-        "id": "8c3e8075-8b72-4e70-8cce-d579fb9b3da2",
-        "tour_id": "8d2caa23-e9d9-45a5-a8f4-9dc3ab955c74",
-        "day_number": 22,
-        "title": "*️⃣↘️",
-        "body": "* Seen from outside"
       }
     ],
     "departuresList": [],
@@ -1425,14 +1356,14 @@ const RAW_TOURS_DATA: RawTour[] = [
         "id": "7b1cd142-436f-4f42-b6ee-16cf465c94b0",
         "tour_id": "cac84395-f80e-4bd0-a2e8-108f3748f752",
         "day_number": 1,
-        "title": "Sultan Ahmet, Ayasofya MeydanI No:1",
+        "title": "Hagia Sophia",
         "body": "Step inside one of the world’s most historic landmarks — once a church, then a mosque, then a museum, and now a mosque again. Marvel at its incredible dome, calligraphy panels, and surviving mosaics."
       },
       {
         "id": "717ad740-1f3f-462b-b4a9-8e56d0ee1bef",
         "tour_id": "cac84395-f80e-4bd0-a2e8-108f3748f752",
         "day_number": 2,
-        "title": "Alemdar Mahallesi, Yerebatan Caddesi, No:1/3",
+        "title": "Basilica Cistern",
         "body": "Descend into the magical underworld of ancient Constantinople. Walk among marble columns and spot the eerie Medusa heads that guard this sunken palace."
       }
     ],
