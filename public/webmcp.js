@@ -133,21 +133,49 @@
 
   var registered = []; // contexts already given the tools
 
+  // Names registered on each context, shared with src/utils/webMcp.ts through
+  // the same key, so the two never register one name twice: Chrome rejects a
+  // duplicate with an InvalidStateError that surfaces as a page error.
+  var REGISTRY_KEY = '__atlasWebMcpToolNames';
+
+  function registeredNames(mc) {
+    if (!(mc[REGISTRY_KEY] instanceof Set)) {
+      try {
+        Object.defineProperty(mc, REGISTRY_KEY, { value: new Set(), configurable: true });
+      } catch (e) {
+        return new Set();
+      }
+    }
+    return mc[REGISTRY_KEY];
+  }
+
   function registerOn(mc) {
     var tools = TOOLS.map(toWebMcpTool);
+    var names = registeredNames(mc);
     try {
       if (typeof mc.registerTool === 'function') {
         tools.forEach(function (tool) {
+          if (names.has(tool.name)) return;
           try {
-            mc.registerTool(tool);
+            var result = mc.registerTool(tool);
+            names.add(tool.name);
+            // Chrome's native API returns a Promise that rejects on a duplicate name.
+            if (result && typeof result.then === 'function') {
+              result.then(null, function () {
+                names.delete(tool.name);
+              });
+            }
           } catch (e) {
-            /* already registered (e.g. by the app or a second copy of this script) */
+            /* already registered or unsupported by this host */
           }
         });
         return true;
       }
-      if (typeof mc.provideContext === 'function') {
+      if (typeof mc.provideContext === 'function' && names.size === 0) {
         mc.provideContext({ tools: tools });
+        tools.forEach(function (tool) {
+          names.add(tool.name);
+        });
         return true;
       }
     } catch (e) {

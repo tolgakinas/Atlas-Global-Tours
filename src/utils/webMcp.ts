@@ -40,7 +40,11 @@ export interface WebMcpToolDefinition {
 }
 
 export interface NavigatorModelContext {
-  registerTool?: (tool: WebMcpToolDefinition, options?: { signal?: AbortSignal }) => void | (() => void);
+  /** Chrome's native API returns a Promise that rejects on a duplicate name. */
+  registerTool?: (
+    tool: WebMcpToolDefinition,
+    options?: { signal?: AbortSignal },
+  ) => void | (() => void) | Promise<unknown>;
   unregisterTool?: (name: string) => void;
   provideContext?: (options: { tools: WebMcpToolDefinition[] }) => void;
   clearContext?: () => void;
@@ -96,7 +100,25 @@ let bridge: WebMcpAppBridge = {
 };
 
 /** Tool names already registered, per model context (document and/or navigator). */
-const registeredToolNames = new WeakMap<NavigatorModelContext, Set<string>>();
+/**
+ * Names registered on each context. The set lives on the context itself under
+ * REGISTRY_KEY so public/webmcp.js (which uses the same key) and this module
+ * never register the same name twice: Chrome rejects a duplicate name with an
+ * InvalidStateError that would otherwise surface as a page error.
+ */
+const REGISTRY_KEY = '__atlasWebMcpToolNames';
+
+function registeredNames(mc: NavigatorModelContext): Set<string> {
+  const holder = mc as NavigatorModelContext & { [REGISTRY_KEY]?: Set<string> };
+  if (!(holder[REGISTRY_KEY] instanceof Set)) {
+    try {
+      Object.defineProperty(holder, REGISTRY_KEY, { value: new Set<string>(), configurable: true });
+    } catch {
+      return new Set<string>();
+    }
+  }
+  return holder[REGISTRY_KEY] as Set<string>;
+}
 let loadListenerAttached = false;
 
 function sanitizeInternalPath(raw: string): string | null {
@@ -474,18 +496,20 @@ function modelContexts(): NavigatorModelContext[] {
 
 /** Register the tools on one context; true if it now holds them. */
 function registerOn(mc: NavigatorModelContext, tools: WebMcpToolDefinition[]): boolean {
-  let names = registeredToolNames.get(mc);
-  if (!names) {
-    names = new Set<string>();
-    registeredToolNames.set(mc, names);
-  }
+  const names = registeredNames(mc);
 
   if (typeof mc.registerTool === 'function') {
     for (const tool of tools) {
       if (names.has(tool.name)) continue;
       try {
-        mc.registerTool(tool);
+        const result = mc.registerTool(tool);
         names.add(tool.name);
+        if (result && typeof (result as Promise<unknown>).then === 'function') {
+          (result as Promise<unknown>).catch(() => {
+            // Rejected (e.g. duplicate name): drop the name so a later call can retry.
+            names.delete(tool.name);
+          });
+        }
       } catch {
         // Ignore duplicate or unsupported tool registration errors from host shims
       }
