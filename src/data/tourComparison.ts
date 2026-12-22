@@ -536,3 +536,45 @@ export const GEORGIA_COMPARISON: DestinationComparison = {
     },
   ],
 };
+
+export const ARMENIA_COMPARISON: DestinationComparison = {
+  heading: 'Our Armenia tour at a glance',
+  intro:
+    'We run one tour that visits Armenia, with a maximum of 10 travelers. It begins with three days in Armenia, then continues to Georgia and Azerbaijan. The price is per person.',
+  tours: [
+    {
+      slug: 'immersive-georgia-armenia-azerbaijan',
+      landmarks: 'Echmiadzin Cathedral, Garni, Geghard Monastery, Lake Sevan, then Tbilisi, Kazbegi and Baku',
+      lesserKnown: 'Zvartnots, the forest monastery of Haghartsin, Haghpat and Sanahin monasteries',
+      experiences: 'Dinner with an Armenian family in Yerevan, dinner with a Molokan family, visit to a brandy factory',
+    },
+  ],
+  sections: [
+    {
+      heading: 'How to choose an Armenia trip for local culture',
+      intro: 'Many Armenia itineraries list similar monasteries. These points show how much time you will spend with people as well as places.',
+      items: [
+        { name: 'Meals in homes', text: 'Look for a named home meal, not only “local restaurants”. Our tour has two family dinners in three days.' },
+        { name: 'Group size', text: 'A small group can sit around one family table. Ours has a maximum of 10 travelers.' },
+        { name: 'The guide', text: 'Ask whether the guide is local and licensed. Ours is an officially licensed local guide.' },
+        { name: 'Pace', text: 'Check how many sites are planned each day, and how long the drives are. Ours are up to about 3.5 hours a day in Armenia.' },
+        { name: 'Minority communities', text: 'Armenia is home to small communities such as the Molokans, whose families came from Russia. On our tour you have dinner with one of them.' },
+      ],
+    },
+    {
+      heading: 'Three days in Armenia on our 10-day tour',
+      intro: 'This is the Armenian part of our tour. It starts in Yerevan, and the last seven days continue through Georgia to Baku.',
+      items: [
+        { name: 'Day 1, Yerevan', text: 'Welcome meeting at 1 pm, the Armenian Genocide Memorial, the History Museum and a visit to the brandy factory.' },
+        { name: 'Day 2, around Yerevan', text: 'Echmiadzin Cathedral, the ruins of Zvartnots, the temple of Garni and Geghard Monastery. Dinner with a family in the Kond quarter, with fresh lavash.' },
+        { name: 'Day 3, Lake Sevan and the north', text: 'The lake, the forest around Dilijan and Haghartsin, the UNESCO-listed monasteries of Haghpat and Sanahin, and dinner with a Molokan family.' },
+        { name: 'Days 4 to 10', text: 'Kakheti wine country, Tbilisi, Mtskheta and Kazbegi in Georgia, then a flight to Baku in Azerbaijan.' },
+      ],
+      link: { label: 'See the days in Georgia', href: '/destinations/georgia' },
+    },
+  ],
+  guide: {
+    label: 'our Armenia monastery travel guide',
+    href: '/blog/armenia-monastery-travel-guide',
+  },
+};
