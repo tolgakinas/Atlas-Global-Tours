@@ -459,8 +459,15 @@ AddCharset utf-8 .md .txt .xml .json .html .csv
   RewriteRule ^api/stripe/finalize-payment/?$ /payments.php?action=finalize [L]
   RewriteRule ^api/stripe/webhook/?$ /payments.php?action=webhook [L]
   RewriteRule ^api/promo-codes/validate/?$ /payments.php?action=promo [L]
+  RewriteRule ^api/stripe/change-plan/?$ /payments.php?action=plan [L]
   RewriteRule ^payments\\.php$ - [L]
-  RewriteRule ^(atlas-lib|payment-data)\\.php$ - [R=404,L]
+  RewriteRule ^(atlas-lib|payment-data|booking-store)\\.php$ - [R=404,L]
+
+  # Booking records shared by travellers and staff, answered by bookings.php.
+  RewriteRule ^api/db/bookings/?$ /bookings.php [L]
+  RewriteRule ^api/db/bookings/([A-Za-z0-9-]+)/?$ /bookings.php?path=$1 [L]
+  RewriteRule ^api/db/trips/?$ /bookings.php?path=trips [L]
+  RewriteRule ^bookings\\.php$ - [L]
 
   # Workspace bootstrap: the static host has no database, so every visitor gets
   # the anonymous, empty answer written at build time (the client then keeps its

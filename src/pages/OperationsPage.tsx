@@ -33,6 +33,9 @@ import { useAuth, Booking, Departure, Inquiry, Guide } from '../context/AuthCont
 import { useTours } from '../context/ToursContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { AdvisorClientVoucher } from '../components/AdvisorClientVoucher';
+import { BookingPaymentsModal } from '../components/BookingPaymentsModal';
+import { TripDetailsModal } from '../components/TripDetailsModal';
+import { useBookingSync } from '../utils/useBookingSync';
 import { calculateDayTourPricing } from '../utils/dayTourPricing';
 import { resolveTourCode } from '../utils/bookingReference';
 import {
@@ -123,6 +126,13 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
   const [financeNotes, setFinanceNotes] = useState('');
   const [manifestModalBooking, setManifestModalBooking] = useState<Booking | null>(null);
   const [voucherModalBooking, setVoucherModalBooking] = useState<Booking | null>(null);
+  const [paymentsBooking, setPaymentsBooking] = useState<Booking | null>(null);
+  const [tripModal, setTripModal] = useState<{
+    tourSlug: string;
+    tourTitle: string;
+    departureDate: string;
+    suggestedGuide?: string | null;
+  } | null>(null);
   const [manifestFeedback, setManifestFeedback] = useState<string | null>(null);
   const [printingManifest, setPrintingManifest] = useState(false);
 
@@ -153,6 +163,8 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
   const [newInqPhone, setNewInqPhone] = useState('');
   const [newInqDest, setNewInqDest] = useState('Worldwide Expeditions');
   const [newInqMsg, setNewInqMsg] = useState('');
+
+  useBookingSync(opsSession !== null);
 
   const handleOpsAuthorized = useCallback(
     (session: VerifiedOpsSession) => {
@@ -980,6 +992,22 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
 
                                 <button
                                   type="button"
+                                  onClick={() =>
+                                    setTripModal({
+                                      tourSlug: dep.tourSlug,
+                                      tourTitle: dep.tourTitle,
+                                      departureDate: dep.startDate,
+                                      suggestedGuide: dep.assignedGuide,
+                                    })
+                                  }
+                                  className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1 text-[0.7rem] font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                                >
+                                  <MapPin className="size-3" />
+                                  Trip details
+                                </button>
+
+                                <button
+                                  type="button"
                                   onClick={() => {
                                     const nextStatus: Record<Departure['status'], Departure['status']> = {
                                       confirmed: 'guaranteed',
@@ -1270,17 +1298,32 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
                                   <span>Manifest</span>
                                 </button>
 
-                                {b.isAdvisorBooking && (
-                                  <button
-                                    type="button"
-                                    onClick={() => setVoucherModalBooking(b)}
-                                    className="inline-flex items-center gap-1 rounded-md bg-slate-900 dark:bg-slate-700 text-white px-2 py-1 text-[0.68rem] font-semibold hover:opacity-90 cursor-pointer"
-                                    title="View Official Price-Free Client Voucher"
-                                  >
-                                    <Printer className="size-3" />
-                                    <span>Voucher</span>
-                                  </button>
-                                )}
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setTripModal({
+                                      tourSlug: b.tourSlug,
+                                      tourTitle: b.tourTitle,
+                                      departureDate: b.departureDate,
+                                      suggestedGuide: b.assignedGuide,
+                                    })
+                                  }
+                                  className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 px-2 py-1 text-[0.68rem] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                                  title="Hotels, meeting point and guide"
+                                >
+                                  <MapPin className="size-3" />
+                                  <span>Trip details</span>
+                                </button>
+
+                                <button
+                                  type="button"
+                                  onClick={() => setVoucherModalBooking(b)}
+                                  className="inline-flex items-center gap-1 rounded-md bg-slate-900 dark:bg-slate-700 text-white px-2 py-1 text-[0.68rem] font-semibold hover:opacity-90 cursor-pointer"
+                                  title={b.isAdvisorBooking ? 'Voucher without prices' : 'Voucher with payments'}
+                                >
+                                  <Printer className="size-3" />
+                                  <span>Voucher</span>
+                                </button>
 
                                 {/* Confirm / Cancel (Paid cancellations locked to Master Admin) */}
                                 {canToggleStatus ? (
@@ -1308,13 +1351,10 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
                                 {perms.canModifyPayments && (
                                   <button
                                     type="button"
-                                    onClick={() => {
-                                      const newPay = b.paymentStatus === 'paid' ? 'deposit_paid' : 'paid';
-                                      updateBooking(b.reference, { paymentStatus: newPay });
-                                    }}
+                                    onClick={() => setPaymentsBooking(b)}
                                     className="rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-1 text-[0.68rem] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer"
                                   >
-                                    Toggle Paid
+                                    Payments
                                   </button>
                                 )}
 
@@ -2636,7 +2676,7 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
       )}
 
       {/* ============================================================== */}
-      {/* MODAL 8: PRICE-FREE OFFICIAL CLIENT VOUCHER                    */}
+      {/* MODAL 8: TRAVEL VOUCHER                                        */}
       {/* ============================================================== */}
       {voucherModalBooking && (
         <AdvisorClientVoucher
@@ -2644,6 +2684,8 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
           onClose={() => setVoucherModalBooking(null)}
         />
       )}
+      {tripModal && <TripDetailsModal {...tripModal} onClose={() => setTripModal(null)} />}
+      {paymentsBooking && <BookingPaymentsModal booking={paymentsBooking} onClose={() => setPaymentsBooking(null)} />}
     </div>
   );
 };

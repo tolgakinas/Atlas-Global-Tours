@@ -14,7 +14,7 @@ export const appleProvider = new OAuthProvider('apple.com');
 appleProvider.addScope('email');
 appleProvider.addScope('name');
 
-export const BOOTSTRAPPED_ADMIN_EMAIL = 'tolgakinas@gmail.com';
+export { BOOTSTRAPPED_ADMIN_EMAIL } from './utils/adminAccount';
 
 // No Firestore read on startup: a read opens Firestore's Listen channel, which
 // stays open as a long poll, so the page never reaches network idle and

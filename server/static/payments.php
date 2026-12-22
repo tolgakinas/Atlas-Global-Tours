@@ -7,6 +7,7 @@
  *   POST /api/stripe/create-payment-intent -> payments.php?action=create
  *   POST /api/stripe/finalize-payment      -> payments.php?action=finalize
  *   POST /api/stripe/webhook               -> payments.php?action=webhook
+ *   POST /api/stripe/change-plan           -> payments.php?action=plan
  *   POST /api/promo-codes/validate         -> payments.php?action=promo
  *
  * The keys are NOT in this repository. They are read from a PHP file one level
@@ -31,11 +32,13 @@
  * written by the build, with the same rules as src/utils/paymentPlans.ts. Keep
  * the two in step: scripts/check-payment-parity.ts compares them.
  *
- * There is no database. Stripe holds what was sold: each payment carries its
- * tour, date and travellers, and the free places are counted from there.
+ * Stripe holds what was sold and paid: each payment carries its tour, date,
+ * travellers and instalments, and the free places are counted from there. The
+ * booking records (booking-store.php) copy the payment state from it.
  */
 
 require_once __DIR__ . '/atlas-lib.php';
+require_once __DIR__ . '/booking-store.php';
 
 define('STRIPE_VERSION', '2026-11-18.endive');
 
@@ -122,6 +125,27 @@ function convert_cents($cents, $from, $to) {
     return js_round($cents / $fromRate * $toRate);
 }
 
+/** How many instalments fit in the days left until the last payment is due. */
+function max_terms($window) {
+    return $window <= 0 ? 0 : ($window >= 60 ? 4 : ($window >= 30 ? 3 : ($window >= 14 ? 2 : 1)));
+}
+
+/** Equal instalments spread over the days left; the last one takes the remainder. */
+function installment_schedule($remaining, $currency, $terms, $window, $today) {
+    $base = intdiv($remaining, $terms);
+    $schedule = array();
+    for ($i = 1; $i <= $terms; $i++) {
+        $last = $i === $terms;
+        $offset = $last ? $window : max($i, js_round(max($terms, $window) * $i / $terms));
+        $schedule[] = array(
+            'installmentNumber' => $i, 'totalInstallments' => $terms,
+            'amountCents' => $base + ($last ? $remaining - $base * $terms : 0),
+            'currency' => $currency, 'dueDate' => gmdate('Y-m-d', $today + $offset * 86400), 'status' => 'pending',
+        );
+    }
+    return $schedule;
+}
+
 /** calculatePaymentPlan() of src/utils/paymentPlans.ts, for a dated departure. */
 function payment_plan($gross, $currency, $isMultiDay, $plan, $terms, $date, $promo, $now) {
     $day = 86400;
@@ -129,7 +153,7 @@ function payment_plan($gross, $currency, $isMultiDay, $plan, $terms, $date, $pro
     $departure = strtotime($date . 'T00:00:00Z');
     $window = intdiv($departure - $today, $day) - 7;
     $eligible = $window > 0;
-    $maxTerms = !$eligible ? 0 : ($window >= 60 ? 4 : ($window >= 30 ? 3 : ($window >= 14 ? 2 : 1)));
+    $maxTerms = max_terms($window);
 
     $promoCents = 0;
     if ($promo !== null && $gross > 100) {
@@ -161,17 +185,7 @@ function payment_plan($gross, $currency, $isMultiDay, $plan, $terms, $date, $pro
     $terms = is_int($terms) && $terms >= 1 && $terms <= $maxTerms ? $terms : $maxTerms;
     $charge = max(50, js_round($subtotal * (10 / 100)));
     $remaining = max(0, $subtotal - $charge);
-    $base = intdiv($remaining, $terms);
-    $schedule = array();
-    for ($i = 1; $i <= $terms; $i++) {
-        $last = $i === $terms;
-        $offset = $last ? $window : max($i, js_round(max($terms, $window) * $i / $terms));
-        $schedule[] = array(
-            'installmentNumber' => $i, 'totalInstallments' => $terms,
-            'amountCents' => $base + ($last ? $remaining - $base * $terms : 0),
-            'currency' => $currency, 'dueDate' => gmdate('Y-m-d', $today + $offset * $day), 'status' => 'pending',
-        );
-    }
+    $schedule = installment_schedule($remaining, $currency, $terms, $window, $today);
     return $result + array(
         'paymentPlan' => 'deposit_installments', 'installmentTerms' => $terms, 'fullPayDiscountPercent' => 0,
         'fullPayDiscountCents' => 0, 'netTotalCents' => $subtotal, 'depositPercent' => 10,
@@ -255,17 +269,114 @@ function format_money($cents, $currency) {
     return strtoupper($currency) . ' ' . number_format($cents / 100, 2, '.', ',');
 }
 
-/** Instalments kept in the payment's metadata as "amount|due date|link". */
+/** Instalments kept in the payment's metadata as "amount|due date|link|date paid|link id". */
 function stored_installments($meta, $currency) {
     $items = array();
-    for ($i = 1; $i <= 4 && !empty($meta["installment_$i"]); $i++) {
-        $parts = explode('|', $meta["installment_$i"], 3);
-        if (count($parts) !== 3) break;
-        $items[] = array('installmentNumber' => $i, 'amountCents' => (int) $parts[0], 'currency' => $currency,
-            'dueDate' => $parts[1], 'status' => 'pending', 'paymentLinkUrl' => $parts[2] !== '' ? $parts[2] : null);
+    for ($i = 1; $i <= 8 && !empty($meta["installment_$i"]); $i++) {
+        $parts = array_pad(explode('|', $meta["installment_$i"]), 5, '');
+        if ($parts[1] === '') break;
+        $item = array('installmentNumber' => $i, 'amountCents' => (int) $parts[0], 'currency' => $currency,
+            'dueDate' => $parts[1], 'status' => $parts[3] !== '' ? 'paid' : 'pending', 'paymentLinkUrl' => $parts[2] !== '' ? $parts[2] : null);
+        if ($parts[3] !== '') $item['paidAt'] = $parts[3];
+        if ($parts[4] !== '') $item['stripePaymentLinkId'] = $parts[4];
+        $items[] = $item;
     }
     foreach ($items as $k => $item) $items[$k]['totalInstallments'] = count($items);
     return $items;
+}
+
+function installment_text($item) {
+    return implode('|', array($item['amountCents'], $item['dueDate'], (string) $item['paymentLinkUrl'],
+        $item['status'] === 'paid' ? (isset($item['paidAt']) ? $item['paidAt'] : gmdate('Y-m-d')) : '',
+        isset($item['stripePaymentLinkId']) ? $item['stripePaymentLinkId'] : ''));
+}
+
+/**
+ * Makes the payment links that are still missing and writes the instalments back
+ * to the payment. $plan counts the plan changes, so a new plan gets new links.
+ */
+function save_installments($cfg, $pi, $installments, $plan) {
+    $id = $pi['id'];
+    $meta = $pi['metadata'];
+    $reference = $meta['booking_reference'];
+    $save = array();
+    $suffix = $plan > 0 ? "-p$plan" : '';
+    foreach ($installments as $k => $item) {
+        $n = $item['installmentNumber'];
+        $of = $item['totalInstallments'];
+        if ($item['paymentLinkUrl'] === null && $item['status'] !== 'paid') {
+            try {
+                $price = stripe_api($cfg, 'POST', 'prices', array(
+                    'currency' => $pi['currency'], 'unit_amount' => $item['amountCents'],
+                    'product_data' => array('name' => mb_substr($meta['tour_title'], 0, 110, 'UTF-8') . " — Installment $n/$of ($reference)"),
+                ), "price-$id-$n$suffix");
+                $link = stripe_api($cfg, 'POST', 'payment_links', array(
+                    'line_items' => array(array('price' => $price['id'], 'quantity' => 1)),
+                    'restrictions' => array('completed_sessions' => array('limit' => 1)),
+                    'metadata' => array(
+                        'booking_reference' => $reference, 'parent_payment_intent_id' => $id,
+                        'installment_number' => $n, 'total_installments' => $of, 'due_date' => $item['dueDate'],
+                        'plan' => $plan, 'lead_email' => $meta['lead_email'], 'tour_title' => $meta['tour_title'],
+                    ),
+                    'after_completion' => array('type' => 'hosted_confirmation', 'hosted_confirmation' => array(
+                        'custom_message' => "Thank you. We have received installment $n of $of for booking $reference.",
+                    )),
+                ), "link-$id-$n$suffix");
+                $installments[$k]['paymentLinkUrl'] = $link['url'];
+                $installments[$k]['stripePaymentLinkId'] = $link['id'];
+            } catch (StripeError $e) {
+                error_log("[payments.php] Payment link $n for $id failed: " . $e->getMessage());
+            }
+        }
+        $text = installment_text($installments[$k]);
+        if (!isset($meta["installment_$n"]) || $meta["installment_$n"] !== $text) $save["installment_$n"] = $text;
+    }
+    for ($n = count($installments) + 1; $n <= 8; $n++) {
+        if (!empty($meta["installment_$n"])) $save["installment_$n"] = '';
+    }
+    if ($plan > 0) $save += array('plan' => $plan, 'installment_terms' => count($installments));
+    return $save ? stripe_api($cfg, 'POST', "payment_intents/$id", array('metadata' => $save)) : $pi;
+}
+
+/** Closes a payment link and says whether it had already been paid. */
+function close_link($cfg, $item) {
+    if ($item['paymentLinkUrl'] === null) return false;
+    $id = isset($item['stripePaymentLinkId']) ? $item['stripePaymentLinkId'] : '';
+    if ($id === '') {
+        // Links made before their id was kept.
+        foreach (stripe_api($cfg, 'GET', 'payment_links', array('limit' => 100))['data'] as $link) {
+            if ($link['url'] === $item['paymentLinkUrl']) $id = $link['id'];
+        }
+        if ($id === '') throw new StripeError('The payment link was not found.');
+    }
+    stripe_api($cfg, 'POST', "payment_links/$id", array('active' => 'false'));
+    foreach (stripe_api($cfg, 'GET', 'checkout/sessions', array('payment_link' => $id, 'limit' => 100))['data'] as $session) {
+        if ($session['payment_status'] === 'paid') return true;
+        // Somebody may have the payment page open.
+        if ($session['status'] === 'open') stripe_api($cfg, 'POST', "checkout/sessions/{$session['id']}/expire");
+    }
+    return false;
+}
+
+/** Marks instalments as paid or not paid, by number, and closes the links of paid ones. */
+function mark_installments($cfg, $pi, $paid) {
+    $items = stored_installments($pi['metadata'], strtoupper($pi['currency']));
+    $plan = isset($pi['metadata']['plan']) ? (int) $pi['metadata']['plan'] : 0;
+    foreach ($items as $k => $item) {
+        $n = $item['installmentNumber'];
+        if (!isset($paid[$n]) || ($item['status'] === 'paid') === $paid[$n]) continue;
+        if ($paid[$n]) {
+            close_link($cfg, $item);
+            $items[$k]['status'] = 'paid';
+            $items[$k]['paidAt'] = gmdate('Y-m-d');
+        } else {
+            $items[$k]['status'] = 'pending';
+            unset($items[$k]['paidAt'], $items[$k]['stripePaymentLinkId']);
+            $items[$k]['paymentLinkUrl'] = null;
+            $plan = $plan + 1;
+        }
+    }
+    return save_installments($cfg, $pi, $items, $plan);
 }
 
 /** A payment made on this site that has gone through, or null. Used by notify.php. */
@@ -279,10 +390,10 @@ function verified_payment($cfg, $id, $reference) {
 }
 
 /** Emails the team; Stripe repeats the webhook call when this fails. */
-function mail_team($subject, $title, $rows, $replyTo) {
+function mail_team($subject, $title, $rows, $replyTo, $footer = 'Sent automatically after Stripe confirmed the payment.') {
     $mail = mail_config();
     if ($mail === null) throw new Exception('Mail settings are missing.');
-    list($text, $html) = build_email($title, $rows, 'Sent automatically after Stripe confirmed the payment.');
+    list($text, $html) = build_email($title, $rows, $footer);
     smtp_send($mail, $mail['recipient'], valid_email($replyTo) ? $replyTo : $mail['recipient'], $subject, $text, $html);
 }
 
@@ -325,6 +436,26 @@ function handle_webhook($cfg) {
             && isset($object['payment_status']) && $object['payment_status'] === 'paid') {
             $paid = format_money($object['amount_total'], $object['currency']);
             $part = $value('installment_number') . '/' . $value('total_installments');
+            // Before the email: a repeated call then finds it marked and only sends the email.
+            $pi = stripe_api($cfg, 'GET', 'payment_intents/' . $value('parent_payment_intent_id'));
+            $plan = isset($pi['metadata']['plan']) ? (int) $pi['metadata']['plan'] : 0;
+            $items = stored_installments($pi['metadata'], strtoupper($pi['currency']));
+            $k = null;
+            foreach ($items as $i => $item) {
+                if (isset($object['payment_link'], $item['stripePaymentLinkId']) && $item['stripePaymentLinkId'] === $object['payment_link']) $k = $i;
+            }
+            // Instalments saved before the link id was kept.
+            $number = (int) $value('installment_number') - 1;
+            if ($k === null && $plan === (int) $value('plan') && isset($items[$number]) && !isset($items[$number]['stripePaymentLinkId'])) $k = $number;
+            $current = $k !== null;
+            if ($current) {
+                if ($items[$k]['status'] !== 'paid') {
+                    $items[$k]['status'] = 'paid';
+                    $items[$k]['paidAt'] = gmdate('Y-m-d');
+                    $pi = save_installments($cfg, $pi, $items, $plan);
+                }
+                refresh_payment($pi);
+            }
             mail_team($test . "[Installment paid] [" . $value('booking_reference') . "] $paid ($part)", 'Installment paid', array(
                 'Booking Ref' => $value('booking_reference'),
                 'Amount' => $paid,
@@ -332,6 +463,7 @@ function handle_webhook($cfg) {
                 'Due date' => $value('due_date'),
                 'Email' => $value('lead_email'),
                 'Tour' => $value('tour_title'),
+                'Please check' => $current ? '' : 'This was paid with a link of an earlier payment plan, so the booking does not show it yet. Please compare it in Stripe.',
             ), $value('lead_email'));
         }
     } catch (Exception $e) {
@@ -363,7 +495,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     send_json(405, array('ok' => false, 'error' => 'Use POST.'));
 }
 if ($action === 'webhook') handle_webhook($cfg);
-if (!in_array($action, array('create', 'finalize', 'promo'), true)) {
+if (!in_array($action, array('create', 'finalize', 'promo', 'plan'), true)) {
     send_json(404, array('ok' => false, 'error' => 'Unknown request.'));
 }
 if (!$ready) send_json(503, array('ok' => false, 'error' => 'Card payment is not available right now.'));
@@ -372,6 +504,79 @@ if (rate_limited('pay', 40)) send_json(429, array('ok' => false, 'error' => 'Too
 $body = json_decode((string) file_get_contents('php://input', false, null, 0, 65536), true);
 if (!is_array($body)) $body = array();
 $field = function ($key, $max) use ($body) { return clean_line(isset($body[$key]) ? $body[$key] : '', $max); };
+
+if ($action === 'plan') {
+    $reference = $field('reference', 40);
+    $email = $field('email', 254);
+    $terms = isset($body['terms']) && is_int($body['terms']) ? $body['terms'] : 0;
+    $record = booking_dir() !== null && preg_match('/^[A-Za-z0-9-]{4,40}$/', $reference) === 1 ? read_record(booking_file($reference, $email)) : null;
+    $user = $record !== null ? signed_in_user($cfg) : null;
+    $allowed = $record !== null && (has_key($record, isset($body['accessKey']) ? $body['accessKey'] : '')
+        || ($user !== null && $user['role'] !== 'traveller') || owned_by($record['booking'], $user));
+    if (!$allowed) send_json(403, array('ok' => false, 'error' => 'Please open your booking again to change its payment plan.'));
+    $booking = $record['booking'];
+    if ($booking['status'] === 'cancelled') send_json(400, array('ok' => false, 'error' => 'This booking is cancelled.'));
+    try {
+        $pi = !empty($booking['stripePaymentIntentId']) ? stripe_api($cfg, 'GET', 'payment_intents/' . $booking['stripePaymentIntentId']) : null;
+        $items = $pi !== null ? stored_installments($pi['metadata'], strtoupper($pi['currency'])) : $booking['installments'];
+        $kept = array();
+        $open = 0;
+        foreach ($items as $item) {
+            if ($item['status'] !== 'paid') $open += $item['amountCents'];
+        }
+        $window = intdiv(strtotime($booking['departureDate'] . 'T00:00:00Z') - intdiv($now, 86400) * 86400, 86400) - 7;
+        if ($open === 0) send_json(400, array('ok' => false, 'error' => 'There is nothing left to pay.'));
+        $paidCount = count(array_filter($items, function ($item) { return $item['status'] === 'paid'; }));
+        if ($terms < 1 || $terms > min(8 - $paidCount, max(1, max_terms($window)))) send_json(400, array('ok' => false, 'error' => 'There is not enough time before departure for this many payments.'));
+        // Close every old link first. One that was just paid counts as paid.
+        $open = 0;
+        foreach ($items as $item) {
+            if ($item['status'] !== 'paid' && $pi !== null && close_link($cfg, $item)) {
+                $item['status'] = 'paid';
+                $item['paidAt'] = gmdate('Y-m-d');
+            }
+            if ($item['status'] === 'paid') $kept[] = $item;
+            else $open += $item['amountCents'];
+        }
+        foreach ($open > 0 ? installment_schedule($open, $items[0]['currency'], $terms, max(0, $window), intdiv($now, 86400) * 86400) : array() as $item) {
+            $kept[] = $item + array('paymentLinkUrl' => null);
+        }
+        foreach ($kept as $k => $item) {
+            $kept[$k]['installmentNumber'] = $k + 1;
+            $kept[$k]['totalInstallments'] = count($kept);
+        }
+        if ($pi !== null) {
+            $pi = save_installments($cfg, $pi, $kept, (isset($pi['metadata']['plan']) ? (int) $pi['metadata']['plan'] : 0) + 1);
+            $record = refresh_payment($pi);
+        } else {
+            $record = change_record(booking_file($reference, $email), function ($record) use ($kept, $terms) {
+                $record['booking'] = array_merge($record['booking'], array('installments' => $kept, 'installmentTerms' => $terms, 'updatedAt' => gmdate('c')));
+                return $record;
+            });
+        }
+    } catch (Exception $e) {
+        error_log("[payments.php] Changing the plan of $reference failed: " . $e->getMessage());
+        send_json(502, array('ok' => false, 'error' => 'The payment plan could not be changed just now. Please try again in a few minutes, before you pay.'));
+    }
+    $booking = $record['booking'];
+    $lines = array();
+    foreach ($booking['installments'] as $item) {
+        $lines[] = format_money($item['amountCents'], $item['currency']) . ($item['status'] === 'paid' ? ' paid' : ' by ' . $item['dueDate']
+            . (!empty($item['paymentLinkUrl']) ? ': ' . $item['paymentLinkUrl'] : ''));
+    }
+    $rows = array('Booking Ref' => $booking['reference'], 'Tour' => $booking['tourTitle'], 'Departure' => $booking['departureDate'],
+        'Still to pay' => format_money($booking['remainingBalanceCents'], $booking['currency']), 'Payments' => implode("\n", $lines));
+    try {
+        mail_team("[Payment plan changed] [{$booking['reference']}] " . clean_line($booking['leadName'], 120), 'Payment plan changed', $rows, $booking['leadEmail'], 'Sent automatically by the traveller portal.');
+        $mail = mail_config();
+        list($text, $html) = build_email('Your new payment plan', $rows, 'The earlier payment links no longer work. Please use the ones in this email.');
+        smtp_send($mail, $booking['leadEmail'], $mail['recipient'], "Your new payment plan {$booking['reference']}", $text, $html);
+    } catch (Exception $e) {
+        error_log('[payments.php] Plan email failed: ' . $e->getMessage());
+    }
+    unset($booking['internalNotes']);
+    send_json(200, array('ok' => true, 'booking' => $booking));
+}
 
 if ($action === 'finalize') {
     $id = $field('paymentIntentId', 120);
@@ -395,38 +600,9 @@ if ($action === 'finalize') {
             stripe_api($cfg, 'POST', "payment_intents/$id", array('metadata' => array('booking_reference' => $reference)), "ref-$id-$reference");
         }
         $currency = strtoupper($pi['currency']);
-        $installments = stored_installments($meta, $currency);
-        $links = array();
-        foreach ($installments as $k => $item) {
-            if ($item['paymentLinkUrl'] !== null) continue;
-            $n = $item['installmentNumber'];
-            $of = $item['totalInstallments'];
-            try {
-                $price = stripe_api($cfg, 'POST', 'prices', array(
-                    'currency' => $pi['currency'], 'unit_amount' => $item['amountCents'],
-                    'product_data' => array('name' => mb_substr($meta['tour_title'], 0, 110, 'UTF-8') . " — Installment $n/$of ($reference)"),
-                ), "price-$id-$n");
-                $link = stripe_api($cfg, 'POST', 'payment_links', array(
-                    'line_items' => array(array('price' => $price['id'], 'quantity' => 1)),
-                    'restrictions' => array('completed_sessions' => array('limit' => 1)),
-                    'metadata' => array(
-                        'booking_reference' => $reference, 'parent_payment_intent_id' => $id,
-                        'installment_number' => $n, 'total_installments' => $of, 'due_date' => $item['dueDate'],
-                        'lead_email' => $meta['lead_email'], 'tour_title' => $meta['tour_title'],
-                    ),
-                    'after_completion' => array('type' => 'hosted_confirmation', 'hosted_confirmation' => array(
-                        'custom_message' => "Thank you. We have received installment $n of $of for booking $reference.",
-                    )),
-                ), "link-$id-$n");
-                $installments[$k]['paymentLinkUrl'] = $link['url'];
-                $links["installment_$n"] = $item['amountCents'] . '|' . $item['dueDate'] . '|' . $link['url'];
-            } catch (StripeError $e) {
-                error_log("[payments.php] Payment link $n for $id failed: " . $e->getMessage());
-            }
-        }
-        if ($links) {
-            stripe_api($cfg, 'POST', "payment_intents/$id", array('metadata' => $links));
-        }
+        $pi['metadata']['booking_reference'] = $reference;
+        $pi = save_installments($cfg, $pi, stored_installments($meta, $currency), isset($meta['plan']) ? (int) $meta['plan'] : 0);
+        $installments = stored_installments($pi['metadata'], $currency);
         send_json(200, array(
             'ok' => true, 'verified' => true, 'status' => 'succeeded', 'paymentIntentId' => $id, 'bookingReference' => $reference,
             'amountPaidCents' => $pi['amount_received'], 'currency' => $currency,

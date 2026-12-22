@@ -1,0 +1,299 @@
+<?php
+/**
+ * Bookings for the static Hostinger deployment, where the Express server and its
+ * database (server/databaseRoutes.ts) do not run. .htaccess routes these here:
+ *
+ *   GET   /api/db/bookings              is the store working?
+ *   POST  /api/db/bookings              save a new booking
+ *   POST  /api/db/bookings/sync         the bookings this browser or user may see
+ *   POST  /api/db/bookings/lookup       open a booking elsewhere, with an emailed code
+ *   PATCH /api/db/bookings/<reference>  change a booking
+ *   POST  /api/db/trips                 hotels, meeting point and guide of a departure (staff)
+ *
+ * A booking opens for: a browser holding its key, a signed-in user with its email
+ * address, and staff. What was paid comes from Stripe or an admin, not the browser.
+ */
+
+define('ATLAS_PAYMENTS_AS_LIBRARY', true);
+require_once __DIR__ . '/payments.php';
+
+/** User data limited to plain text, numbers and small lists. */
+function clean_tree($value, $depth = 5) {
+    if (is_string($value)) return clean_text($value, 1000);
+    if (is_bool($value) || is_int($value) || is_float($value) || $value === null) return $value;
+    if (!is_array($value) || $depth === 0) return null;
+    $out = array();
+    foreach (array_slice($value, 0, 60, true) as $key => $item) {
+        if (is_int($key) || preg_match('/^[A-Za-z][A-Za-z0-9_]{0,40}$/', $key) === 1) $out[$key] = clean_tree($item, $depth - 1);
+    }
+    return $out;
+}
+
+/** The booking as this reader may see it, with the details of its trip. */
+function booking_for($record, $staff) {
+    $booking = $record['booking'];
+    if (!$staff) unset($booking['internalNotes']);
+    $trip = read_record(trip_file($booking['tourSlug'], $booking['departureDate']));
+    if ($trip !== null) $booking['tripDetails'] = $trip;
+    return $booking;
+}
+
+/** The privacy policy promises that medical and dietary notes go soon after the tour. */
+function forget_health_notes($file, $record) {
+    $booking = $record['booking'];
+    if (!empty($record['healthNotesRemoved']) || strtotime($booking['departureDate'] . 'T00:00:00Z') > time() - 60 * 86400) return $record;
+    return change_record($file, function ($record) {
+        unset($record['booking']['dietaryNotes']);
+        foreach (isset($record['booking']['travellers']) ? $record['booking']['travellers'] : array() as $i => $t) {
+            $record['booking']['travellers'][$i]['dietaryNotes'] = '';
+        }
+        foreach (isset($record['booking']['advisorDetails']['clients']) ? $record['booking']['advisorDetails']['clients'] : array() as $i => $c) {
+            $record['booking']['advisorDetails']['clients'][$i]['dietaryRequirements'] = '';
+            $record['booking']['advisorDetails']['clients'][$i]['medicalConditions'] = '';
+        }
+        $record['healthNotesRemoved'] = true;
+        return $record;
+    });
+}
+
+$path = isset($_GET['path']) ? (string) $_GET['path'] : '';
+$method = $_SERVER['REQUEST_METHOD'];
+$dir = booking_dir();
+if ($path === '' && $method === 'GET') send_json(200, array('ok' => $dir !== null, 'ready' => $dir !== null));
+if ($dir === null) send_json(503, array('ok' => false, 'error' => 'Bookings cannot be saved right now.'));
+if ($method !== 'POST' && $method !== 'PATCH') {
+    header('Allow: POST, PATCH');
+    send_json(405, array('ok' => false, 'error' => 'Use POST.'));
+}
+$limits = array('' => 20, 'sync' => 150, 'lookup' => 12, 'trips' => 60);
+if (rate_limited('book-' . ($path === '' ? 'new' : (isset($limits[$path]) ? $path : 'edit')), isset($limits[$path]) ? $limits[$path] : 60)) {
+    send_json(429, array('ok' => false, 'error' => 'Too many requests. Please try again in a few minutes.'));
+}
+$body = json_decode((string) file_get_contents('php://input', false, null, 0, 524288), true);
+if (!is_array($body)) $body = array();
+$cfg = stripe_config();
+$user = signed_in_user($cfg);
+$role = $user !== null ? $user['role'] : 'visitor';
+$staff = $role === 'admin' || $role === 'operations';
+$key = isset($body['accessKey']) ? $body['accessKey'] : '';
+$text = function ($from, $name, $max) { return clean_line(isset($from[$name]) ? $from[$name] : '', $max); };
+$isRef = function ($value) { return is_string($value) && preg_match('/^[A-Za-z0-9-]{4,40}$/', $value) === 1; };
+
+try {
+    if ($path === '') {
+        $in = clean_tree($body);
+        $reference = strtoupper($text($in, 'reference', 40));
+        $email = $text($in, 'leadEmail', 254);
+        $slug = $text($in, 'tourSlug', 160);
+        $title = tour_title($slug);
+        $date = $text($in, 'departureDate', 10);
+        $guests = isset($in['guests']) && is_int($in['guests']) ? $in['guests'] : 0;
+        if (!$isRef($reference) || !valid_email($email) || $title === '' || preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) !== 1 || $guests < 1 || $guests > 50) {
+            send_json(400, array('ok' => false, 'error' => 'Missing or invalid booking details.'));
+        }
+        $booking = array('id' => 'b-' . bin2hex(random_bytes(8)), 'reference' => $reference, 'tourSlug' => $slug, 'tourTitle' => $title,
+            'departureDate' => $date, 'guests' => $guests, 'leadEmail' => $email, 'status' => 'confirmed', 'paymentStatus' => 'pending',
+            'createdAt' => gmdate('c'), 'updatedAt' => gmdate('c'), 'paidAmountCents' => 0);
+        $created = isset($in['createdAt']) ? strtotime((string) $in['createdAt']) : false;
+        if ($created && $created < time()) $booking['createdAt'] = gmdate('c', $created);
+        foreach (array('tourCode', 'tourType', 'tourId', 'tourImage', 'currency', 'leadName', 'leadPhone', 'specialRequests', 'emergencyContactName',
+            'emergencyContactPhone', 'dietaryNotes', 'travellers', 'flightDetails', 'isAdvisorBooking', 'advisorDetails', 'totalPriceCents',
+            'grossTotalCents', 'promoCode', 'promoDiscountCents', 'fullPayDiscountCents', 'paymentPlan', 'installmentTerms') as $name) {
+            if (isset($in[$name])) $booking[$name] = $in[$name];
+        }
+        $booking['totalPriceCents'] = isset($booking['totalPriceCents']) && is_int($booking['totalPriceCents']) ? max(0, $booking['totalPriceCents']) : 0;
+        $booking['remainingBalanceCents'] = $booking['totalPriceCents'];
+        $booking['installments'] = array();
+        foreach (isset($in['installments']) && is_array($in['installments']) ? array_slice($in['installments'], 0, 4) : array() as $i => $item) {
+            if (!isset($item['amountCents'], $item['dueDate']) || !is_int($item['amountCents']) || preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $item['dueDate']) !== 1) continue;
+            $booking['installments'][] = array('installmentNumber' => $i + 1, 'totalInstallments' => count($in['installments']),
+                'amountCents' => $item['amountCents'], 'currency' => $text($booking, 'currency', 3), 'dueDate' => $item['dueDate'], 'status' => 'pending');
+        }
+        if ($text($in, 'stripePaymentIntentId', 120) !== '') {
+            $pi = verified_payment($cfg, $text($in, 'stripePaymentIntentId', 120), $reference);
+            if ($pi === null) send_json(402, array('ok' => false, 'error' => 'The card payment could not be checked.'));
+            $booking = array_merge($booking, payment_fields($pi));
+            if (isset($booking['advisorDetails'])) {
+                $booking['advisorDetails']['netOperatorAmountCents'] = $pi['amount_received'];
+                $booking['advisorDetails']['commissionAmountCents'] = max(0, $booking['totalPriceCents'] - $pi['amount_received']);
+            }
+        }
+        $conflict = false;
+        $record = change_record(booking_file($reference, $booking['leadEmail']), function ($record) use ($booking, $key, $staff, &$conflict) {
+            if ($record === null) return add_key(array('keys' => array(), 'booking' => $booking), $key);
+            // Sending it again changes nothing; only its own browser gets an answer.
+            $conflict = !$staff && !has_key($record, $key);
+            return null;
+        });
+        if ($conflict) send_json(409, array('ok' => false, 'error' => 'This booking is already saved.'));
+        send_json(200, array('ok' => true, 'booking' => booking_for($record, $staff)));
+    }
+
+    if ($path === 'sync') {
+        $found = array();
+        $missing = array();
+        foreach (isset($body['bookings']) && is_array($body['bookings']) ? array_slice($body['bookings'], 0, 50) : array() as $ask) {
+            if (!is_array($ask) || !$isRef(isset($ask['reference']) ? $ask['reference'] : null)) continue;
+            $file = booking_file($ask['reference'], $text($ask, 'email', 254));
+            $record = read_record($file);
+            if ($record === null) {
+                $missing[] = $ask['reference'];
+            } elseif (has_key($record, isset($ask['accessKey']) ? $ask['accessKey'] : '')) {
+                $found[$file] = $record;
+            }
+        }
+        if ($user !== null) {
+            foreach (all_bookings() as $file => $record) {
+                if ($staff) $record = forget_health_notes($file, $record);
+                if ($staff || owned_by($record['booking'], $user)) $found[$file] = $record;
+            }
+        }
+        $trips = array();
+        if ($staff) {
+            foreach (glob("$dir/trip_*.json") ?: array() as $file) $trips[] = read_record($file);
+        }
+        send_json(200, array('ok' => true, 'role' => $role, 'missing' => $missing, 'trips' => array_values(array_filter($trips)),
+            'bookings' => array_map(function ($record) use ($staff) { return booking_for($record, $staff); }, array_values($found))));
+    }
+
+    if ($path === 'lookup') {
+        $reference = $text($body, 'reference', 40);
+        $email = $text($body, 'email', 254);
+        if (!$isRef($reference) || !valid_email($email)) send_json(400, array('ok' => false, 'error' => 'Please enter your booking reference and email address.'));
+        $file = booking_file($reference, $email);
+        // Advisor bookings hold trade prices, so clients cannot open them here.
+        $known = read_record($file);
+        $known = $known !== null && empty($known['booking']['isAdvisorBooking']);
+        $code = preg_replace('/\D/', '', $text($body, 'code', 12));
+        if ($code === '') {
+            if ($known) {
+                $mail = mail_config();
+                if ($mail === null) send_json(503, array('ok' => false, 'error' => 'We could not send your code just now. Please try again later.'));
+                $code = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+                $record = change_record($file, function ($record) use ($code) {
+                    $record['code'] = array('hash' => password_hash($code, PASSWORD_DEFAULT), 'until' => time() + 900, 'tries' => 0);
+                    return $record;
+                });
+                list($plain, $html) = build_email('Your code to open your booking', array(
+                    'Booking Ref' => $record['booking']['reference'], 'Code' => $code,
+                ), 'The code works for 15 minutes. If you did not ask for it, you can ignore this email.');
+                smtp_send($mail, $record['booking']['leadEmail'], $mail['recipient'], "$code is your Atlas Global Tours code", $plain, $html);
+            }
+            // The same answer either way, so nobody can find out which bookings exist.
+            send_json(200, array('ok' => true, 'codeSent' => true));
+        }
+        $opened = false;
+        if ($known) {
+            $record = change_record($file, function ($record) use ($code, $key, &$opened) {
+                $sent = isset($record['code']) ? $record['code'] : null;
+                if ($sent === null || $sent['until'] < time() || $sent['tries'] >= 5) return null;
+                $opened = password_verify($code, $sent['hash']);
+                if ($opened) {
+                    unset($record['code']);
+                    return add_key($record, $key);
+                }
+                $record['code']['tries']++;
+                return $record;
+            });
+        }
+        if (!$opened) send_json(403, array('ok' => false, 'error' => 'This code is not right or has expired. Please check it, or ask for a new one.'));
+        send_json(200, array('ok' => true, 'booking' => booking_for($record, false)));
+    }
+
+    if ($path === 'trips') {
+        if (!$staff) send_json(403, array('ok' => false, 'error' => 'Please sign in with a staff account.'));
+        $slug = $text($body, 'tourSlug', 160);
+        $date = $text($body, 'departureDate', 10);
+        if (tour_title($slug) === '' || preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) !== 1) send_json(400, array('ok' => false, 'error' => 'Unknown tour or date.'));
+        $in = isset($body['details']) && is_array($body['details']) ? $body['details'] : array();
+        $trip = array('tourSlug' => $slug, 'departureDate' => $date, 'hotels' => array(), 'updatedAt' => gmdate('c'));
+        foreach (array('meetingPoint' => 300, 'meetingTime' => 60, 'guideName' => 120, 'guidePhone' => 60, 'notes' => 1000) as $name => $max) {
+            $trip[$name] = clean_text(isset($in[$name]) ? $in[$name] : '', $max);
+        }
+        foreach (isset($in['hotels']) && is_array($in['hotels']) ? array_slice($in['hotels'], 0, 20) : array() as $hotel) {
+            if (!is_array($hotel) || $text($hotel, 'name', 160) === '') continue;
+            $trip['hotels'][] = array('name' => $text($hotel, 'name', 160), 'city' => $text($hotel, 'city', 100), 'address' => $text($hotel, 'address', 240),
+                'phone' => $text($hotel, 'phone', 60), 'checkIn' => $text($hotel, 'checkIn', 10), 'checkOut' => $text($hotel, 'checkOut', 10));
+        }
+        change_record(trip_file($slug, $date), function () use ($trip) { return $trip; });
+        send_json(200, array('ok' => true, 'trip' => $trip));
+    }
+
+    // PATCH /api/db/bookings/<reference>
+    $email = $text($body, 'leadEmail', 254);
+    $file = $isRef($path) ? booking_file($path, $email) : '';
+    $record = $file !== '' ? read_record($file) : null;
+    $owner = $record !== null && (has_key($record, $key) || owned_by($record['booking'], $user));
+    if (!$owner && !$staff) send_json(403, array('ok' => false, 'error' => 'Please open your booking again to change it.'));
+    if ($record === null) send_json(404, array('ok' => false, 'error' => 'This booking could not be found.'));
+
+    $in = clean_tree($body);
+    $names = array('dietaryNotes', 'specialRequests', 'emergencyContactName', 'emergencyContactPhone', 'travellers', 'flightDetails');
+    if ($staff) array_push($names, 'assignedGuide', 'internalNotes');
+    $changes = array_intersect_key($in, array_flip($names));
+    if (isset($in['status']) && $in['status'] === 'cancelled') {
+        if ($role === 'operations' && !$owner && $record['booking']['paymentStatus'] === 'paid') send_json(403, array('ok' => false, 'error' => 'Only an admin can cancel a paid booking.'));
+        $changes['status'] = 'cancelled';
+    } elseif (isset($in['status']) && $staff && in_array($in['status'], array('confirmed', 'pending'), true)) {
+        $changes['status'] = $in['status'];
+    }
+    $payment = array();
+    if ($role === 'admin') {
+        foreach (array('paid', 'deposit_paid', 'pending', 'refunded') as $status) {
+            if (isset($in['paymentStatus']) && $in['paymentStatus'] === $status) $payment['paymentStatus'] = $status;
+        }
+        foreach (array('paidAmountCents', 'remainingBalanceCents') as $name) {
+            if (isset($in[$name]) && is_int($in[$name]) && $in[$name] >= 0) $payment[$name] = $in[$name];
+        }
+        // Payments by card count in Stripe too, so a payment link closes once its amount came another way.
+        $paidNow = array();
+        foreach (isset($in['installments']) && is_array($in['installments']) ? $in['installments'] : array() as $item) {
+            if (isset($item['installmentNumber'], $item['status'])) $paidNow[$item['installmentNumber']] = $item['status'] === 'paid';
+        }
+        if ($paidNow && !empty($record['booking']['stripePaymentIntentId'])) {
+            $pi = stripe_api($cfg, 'GET', 'payment_intents/' . $record['booking']['stripePaymentIntentId']);
+            $pi = mark_installments($cfg, $pi, $paidNow);
+            $payment = array_intersect_key(payment_fields($pi), array_flip(array('paymentStatus', 'paidAmountCents', 'remainingBalanceCents', 'installments')));
+        } elseif ($paidNow) {
+            $payment['installments'] = $record['booking']['installments'];
+            foreach ($payment['installments'] as $i => $item) {
+                if (isset($paidNow[$item['installmentNumber']])) $payment['installments'][$i]['status'] = $paidNow[$item['installmentNumber']] ? 'paid' : 'pending';
+            }
+        }
+    }
+    if (isset($in['advisorDetails']) && $staff && isset($record['booking']['advisorDetails'])) {
+        $finance = array_intersect_key($in['advisorDetails'], array_flip(array('financeNotified', 'financeNotifiedAt', 'financeNotificationNotes')));
+        $changes['advisorDetails'] = array_merge($record['booking']['advisorDetails'], $finance);
+    }
+    $before = $record['booking'];
+    $record = change_record($file, function ($record) use ($changes, $payment) {
+        $record['booking'] = array_merge($record['booking'], $changes, $payment, array('updatedAt' => gmdate('c')));
+        return $record;
+    });
+
+    // The team hears about what the traveller changed; the details are in the operations desk.
+    if (!$staff) {
+        $labels = array('dietaryNotes' => 'Dietary notes', 'specialRequests' => 'Requests', 'emergencyContactName' => 'Emergency contact', 'emergencyContactPhone' => 'Emergency contact',
+            'travellers' => 'Traveller details', 'flightDetails' => 'Flights', 'status' => 'Booking cancelled by the traveller');
+        $changed = array();
+        foreach ($changes as $name => $value) {
+            if ($value != (isset($before[$name]) ? $before[$name] : '')) $changed[] = $labels[$name];
+        }
+        if ($changed) {
+            $cancelled = isset($changes['status']);
+            try {
+                mail_team(($cancelled ? '[Cancelled] ' : '[Booking changed] ') . "[{$before['reference']}] " . $text($before, 'leadName', 120), $cancelled ? 'Booking cancelled' : 'Booking changed by the traveller', array(
+                    'Booking Ref' => $before['reference'], 'Tour' => $before['tourTitle'], 'Departure' => $before['departureDate'],
+                    'Name' => $text($before, 'leadName', 120), 'Email' => $before['leadEmail'], 'Changed' => implode(', ', array_unique($changed)),
+                    'Next' => 'Open the booking in the operations desk to see the new details.',
+                ), $before['leadEmail'], 'Sent automatically by the traveller portal.');
+            } catch (Exception $e) {
+                error_log('[bookings.php] Change email failed: ' . $e->getMessage());
+            }
+        }
+    }
+    send_json(200, array('ok' => true, 'booking' => booking_for($record, $staff)));
+} catch (Exception $e) {
+    error_log('[bookings.php] ' . $e->getMessage());
+    send_json(502, array('ok' => false, 'error' => 'This could not be saved just now. Please try again.'));
+}
