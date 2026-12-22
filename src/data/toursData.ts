@@ -5166,7 +5166,7 @@ const RAW_TOURS_DATA: RawTour[] = [
     "best_time": "October – May",
     "meals_breakfasts": 7,
     "meals_lunches": 6,
-    "meals_dinners": 5,
+    "meals_dinners": 7,
     "daysList": [
       {
         "id": "day-immersive-tunisia-1",
