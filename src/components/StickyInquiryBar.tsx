@@ -430,8 +430,8 @@ export const StickyInquiryBar: React.FC<StickyInquiryBarProps> = ({ onSuccess })
 
     setIsSubmitting(false);
 
-    if (delivery.configured && !delivery.delivered) {
-      setEmailError(delivery.error || 'Could not deliver inquiry email. Please try again.');
+    if (!delivery.delivered) {
+      setEmailError('We could not send your message, so our team has not received it. Please try again, or email info@atlasglobaltours.com.');
       return;
     }
 
