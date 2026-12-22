@@ -248,8 +248,8 @@ export const EGYPT_COMPARISON: DestinationComparison = {
   tours: [
     {
       slug: 'immersive-egypt',
-      landmarks: 'Pyramids of Giza, Sphinx, Grand Egyptian Museum, Abu Simbel, Karnak, Valley of the Kings',
-      lesserKnown: 'Philae, Kom Ombo and Edfu temples, Red Sea reefs near Hurghada',
+      landmarks: 'Pyramids of Giza, Sphinx, Grand Egyptian Museum, Abu Simbel, Karnak, Valley of the Kings, Hatshepsut’s temple',
+      lesserKnown: 'Historic Cairo, Philae, Kom Ombo and Edfu temples, the Colossi of Memnon, Red Sea reefs near Hurghada',
       experiences: 'Cooking class and meal with a Cairo family, four nights on a dahabia on the Nile, snorkeling trip',
     },
     {
@@ -291,15 +291,15 @@ export const EGYPT_COMPARISON: DestinationComparison = {
     {
       heading: 'A 9-day small group Egypt itinerary with local guides',
       intro:
-        'This is the outline of our Immersive Egypt Tour. The price includes a licensed tour guide, and the group has no more than 10 travelers.',
+        'This is the outline of our Immersive Egypt Tour. The price includes a licensed tour guide and the flights from Cairo to Aswan and from Hurghada back to Cairo. The group has no more than 10 travelers.',
       items: [
-        { name: 'Day 1, Cairo', text: 'Airport pickup, welcome meeting and a short orientation walk.' },
+        { name: 'Day 1, Cairo', text: 'Airport pickup, welcome meeting, a short orientation walk and a welcome dinner.' },
         { name: 'Day 2, Giza', text: 'The pyramids, the Sphinx and the Grand Egyptian Museum, then a cooking class and meal with a local family.' },
         { name: 'Day 3, Aswan', text: 'Morning flight from Cairo, check-in on the Nile boat and a visit to Philae Temple.' },
         { name: 'Day 4, Abu Simbel', text: 'A 4:30 am start for the temples of Ramses II and Nefertari, back on the boat at about 2 pm.' },
         { name: 'Day 5, the Nile', text: 'Sailing between the temples of Kom Ombo and Edfu.' },
         { name: 'Day 6, Luxor', text: 'The temple complex of Karnak.' },
-        { name: 'Day 7, Luxor to Hurghada', text: 'The Valley of the Kings, then a 4-hour drive to the Red Sea.' },
+        { name: 'Day 7, Luxor to Hurghada', text: 'The Valley of the Kings, Hatshepsut’s temple and the Colossi of Memnon, then a 4-hour drive to the Red Sea. A sunrise balloon flight is an optional extra.' },
         { name: 'Day 8, Hurghada', text: 'A full-day boat trip with snorkeling.' },
         { name: 'Day 9, Cairo', text: 'Morning flight back to Cairo airport, where the tour ends.' },
       ],
