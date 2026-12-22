@@ -124,3 +124,5 @@ For most first-time visitors, yes. A guide explains what you are looking at, and
 ## See our Egypt tours
 
 Our [Egypt tours page](/destinations/egypt) shows all three tours side by side, with a day-by-day outline of the 9-day trip. If you are not sure which one fits, [tell us your dates and interests](/contact).
+
+Still choosing a country? See [Egypt, Morocco and Tunisia compared](/north-africa-tours).

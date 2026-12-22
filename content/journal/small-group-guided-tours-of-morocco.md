@@ -62,6 +62,7 @@ When travelers choose small group guided tours of Morocco, they are usually choo
 
 ## Keep planning
 
+- [Small Group North Africa Tours: Egypt, Morocco and Tunisia compared](/north-africa-tours)
 - [How to Choose the Best Small Group Guided Tours](/blog/how-to-choose-the-best-small-group-guided-tours)
 - [Small Group Guided Tours Japan Travelers Want](/blog/small-group-guided-tours-japan)
 - [Why Small-Group Guided Vacations Feel Different](/blog/why-small-group-guided-vacations-feel-different)

@@ -57,7 +57,7 @@
   },
   "/sitemap": {
     "updated": "2026-12-22",
-    "hash": "23605db441aa6c55"
+    "hash": "d691a3da6be8b3fc"
   },
   "/tours/istanbul-small-group-city-and-secret-streets-tour-with-guide": {
     "updated": "2026-12-22",
@@ -180,12 +180,12 @@
     "hash": "121b44e3e368e173"
   },
   "/tours/immersive-tunisia": {
-    "updated": "2026-12-21",
-    "hash": "fbd6a5d15b5370df"
+    "updated": "2026-12-22",
+    "hash": "5fc19746584b22ae"
   },
   "/tours/immersive-morocco": {
-    "updated": "2026-12-21",
-    "hash": "70394b98a32da38c"
+    "updated": "2026-12-22",
+    "hash": "c1cbd02461669461"
   },
   "/tours/immersive-balkans": {
     "updated": "2026-12-22",
@@ -197,7 +197,7 @@
   },
   "/tours/immersive-egypt": {
     "updated": "2026-12-22",
-    "hash": "8c895ab2bcff8d3f"
+    "hash": "5b237a79e61a5aea"
   },
   "/tours/immersive-oman-emirates": {
     "updated": "2026-12-21",
@@ -277,15 +277,15 @@
   },
   "/destinations/egypt": {
     "updated": "2026-12-22",
-    "hash": "7b4984d15dd8425b"
+    "hash": "2e844bdf98fc9884"
   },
   "/destinations/morocco": {
-    "updated": "2026-12-21",
-    "hash": "527d46fdddd7a38c"
+    "updated": "2026-12-22",
+    "hash": "b584f8220d3500ef"
   },
   "/destinations/tunisia": {
-    "updated": "2026-12-21",
-    "hash": "f16d9c080b356cb5"
+    "updated": "2026-12-22",
+    "hash": "81c0e7259261d410"
   },
   "/destinations/kenya": {
     "updated": "2026-12-21",
@@ -306,5 +306,9 @@
   "/balkans-tours": {
     "updated": "2026-12-22",
     "hash": "342494b2830ded7b"
+  },
+  "/north-africa-tours": {
+    "updated": "2026-12-22",
+    "hash": "4a6b5377a5c2be02"
   }
 }
