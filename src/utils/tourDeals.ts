@@ -65,7 +65,7 @@ export function saleSummary(
   return {
     count: list.length,
     maxPercent,
-    label: `${off} ${list.length} ${where}small-group tours`,
+    label: `${off} ${where}small-group tours`,
     shortLabel: `${off} ${where}tours`,
   };
 }

@@ -37,7 +37,7 @@ export const DestinationDealsBanner: React.FC<{
         <div>
           <p className="eyebrow text-cta">{destination.name} {SALE_NAME}</p>
           <h2 className="mt-1 font-display text-xl font-bold text-ink sm:text-2xl">
-            {off} {deals.length} {destination.name} small-group tours
+            {off} {destination.name} small-group tours
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
             Early booking prices on every departure. Save up to {formatPrice(biggest.deal.savingsCents, biggest.tour.currency)} per
