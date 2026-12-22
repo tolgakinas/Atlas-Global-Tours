@@ -17,7 +17,7 @@ The seven Atlas Global Tours journeys below combine UNESCO World Heritage Sites 
 | [Immersive Morocco](/tours/immersive-morocco), 12 days | Rabat, the medina of Fes, Ait Benhaddou, the medina of Marrakech | Lunches with local families, cooking class in a riad |
 | [Immersive Tunisia](/tours/immersive-tunisia), 8 days | Carthage, the medina of Tunis, Dougga, El Jem, Kairouan | Artisan workshop, pastry making in Kairouan |
 | [Immersive Balkans](/tours/immersive-balkans), 10 days | Budapest, Pécs, the Sokolović Bridge, Mostar, Split, Dubrovnik, Kotor | Danube cruise in Budapest, hiking in Tara National Park |
-| [Georgia, Armenia & Azerbaijan](/tours/immersive-georgia-armenia-azerbaijan), 10 days | Echmiadzin and Zvartnots, Geghard, Haghpat and Sanahin, Mtskheta, the walled city of Baku | Dinner with two local families in Armenia |
+| [Georgia, Armenia & Azerbaijan](/tours/immersive-georgia-armenia-azerbaijan), 10 days | Echmiadzin and Zvartnots, Geghard, Haghpat and Sanahin, Mtskheta, the walled city of Baku | Dinners with two local families and a cooking class in Armenia |
 | [Immersive Oman & Emirates](/tours/immersive-oman-emirates), 10 days | Bahla Fort, Falaj Daris, Qalhat | Dinner with an Omani family, pottery demonstration in Nizwa |
 
 ## Why UNESCO heritage small group tours work so well

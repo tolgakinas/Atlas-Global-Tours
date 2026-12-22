@@ -379,7 +379,7 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
       {
         question: 'How should I choose an immersive trip to Armenia if local cultural experiences matter as much as sightseeing?',
         answer:
-          'Check the itinerary for named experiences with local people, such as a dinner in a family home, and not only a list of monasteries. Then compare group size, whether the guide is local, and how much is planned each day. Our tour has two family dinners during its three days in Armenia, a licensed local guide and a maximum of 10 travelers.',
+          'Check the itinerary for named experiences with local people, such as a dinner in a family home, and not only a list of monasteries. Then compare group size, whether the guide is local, and how much is planned each day. Our tour has two family dinners and a cooking class during its three days in Armenia, a licensed local guide and a maximum of 10 travelers.',
       },
       {
         question: 'How many days do you need in Armenia?',
