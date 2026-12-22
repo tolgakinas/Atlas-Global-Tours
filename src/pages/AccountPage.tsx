@@ -41,7 +41,7 @@ interface AccountPageProps {
 }
 
 export const AccountPage: React.FC<AccountPageProps> = ({ onNavigate, onSelectTour }) => {
-  const { user, bookings, updateBooking, cancelBooking, addMessage, logout } = useAuth();
+  const { user, bookings, updateBooking, cancelBooking, logout } = useAuth();
   const { formatPrice } = useCurrency();
   const { tours, releaseDepartureSeats } = useTours();
 
@@ -124,15 +124,6 @@ export const AccountPage: React.FC<AccountPageProps> = ({ onNavigate, onSelectTo
     if (!msgContent.trim() || !messageBooking) return;
     const senderName = user?.name || messageBooking.leadName;
     const senderEmail = user?.email || messageBooking.leadEmail;
-    addMessage({
-      name: senderName,
-      email: senderEmail,
-      phone: messageBooking.leadPhone,
-      destination: `${messageBooking.tourTitle} (${messageBooking.reference})`,
-      travelDate: messageBooking.departureDate,
-      guests: String(messageBooking.guests),
-      message: msgContent.trim(),
-    });
     void sendInquiryNotification({
       source: 'Traveller Portal — Guide / Manager Message',
       name: senderName,

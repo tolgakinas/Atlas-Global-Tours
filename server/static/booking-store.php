@@ -7,6 +7,7 @@
  * mail and Stripe settings and outside the web root, so the web server never
  * serves it and a deployment never touches it. Trip details (hotels, meeting
  * point, guide) are kept once per tour and date, for every booking on that trip.
+ * The operations desk keeps its enquiries, departures and guides there too.
  */
 
 /** The private folder, made on first use, or null when it cannot be written. */
@@ -28,6 +29,24 @@ function booking_file($reference, $email) {
 
 function trip_file($slug, $date) {
     return booking_dir() . '/trip_' . $slug . '_' . $date . '.json';
+}
+
+/** One enquiry, departure or guide of the operations desk. */
+function desk_file($kind, $id) {
+    return booking_dir() . "/{$kind}_{$id}.json";
+}
+
+function desk_records($kind) {
+    return array_values(array_filter(array_map('read_record', glob(booking_dir() . "/{$kind}_*.json") ?: array())));
+}
+
+/** Keeps a website enquiry for the operations desk. Sent twice on one day, it is kept once. */
+function save_inquiry($fields) {
+    if (booking_dir() === null) return;
+    $id = 'web-' . substr(hash('sha256', strtolower($fields['email']) . '|' . $fields['message'] . '|' . gmdate('Y-m-d')), 0, 20);
+    change_record(desk_file('inquiry', $id), function ($record) use ($id, $fields) {
+        return $record !== null ? null : array_merge(array('id' => $id, 'status' => 'new', 'createdAt' => gmdate('c')), $fields);
+    });
 }
 
 function read_record($file) {
@@ -62,7 +81,8 @@ function change_record($file, $change) {
 function all_bookings() {
     $found = array();
     foreach (glob(booking_dir() . '/*.json') ?: array() as $file) {
-        if (strpos(basename($file), 'trip_') === 0) continue;
+        // Bookings start with their code in capitals; the other records with their kind.
+        if (preg_match('/^[a-z]+_/', basename($file)) === 1) continue;
         $record = read_record($file);
         if ($record !== null && isset($record['booking'])) $found[$file] = $record;
     }
@@ -151,7 +171,7 @@ function http_json($url, $token, $post = null) {
 }
 
 /**
- * Who sent the request, from their Firebase sign-in: array('email', 'role'), or
+ * Who sent the request, from their Firebase sign-in: array('email', 'role', 'name'), or
  * null for a visitor. Google checks the token; the role is the one an admin gave
  * in the accounts list, which firestore.rules keeps users from changing.
  */
@@ -172,9 +192,10 @@ function signed_in_user($cfg) {
     if (!empty($user['disabled'])) return null;
     // Only a confirmed address opens the bookings made with it.
     if (empty($user['emailVerified'])) $email = '';
-    if ($email !== '' && $email === strtolower($fb['adminEmail'])) return array('email' => $email, 'role' => 'admin');
+    $name = clean_line(!empty($user['displayName']) ? $user['displayName'] : (isset($user['email']) ? $user['email'] : ''), 120);
+    if ($email !== '' && $email === strtolower($fb['adminEmail'])) return array('email' => $email, 'role' => 'admin', 'name' => $name);
     list($status, $doc) = http_json("$store/v1/projects/{$fb['projectId']}/databases/{$fb['databaseId']}/documents/users/" . rawurlencode($user['localId']), $token);
     $value = function ($key) use ($doc) { return isset($doc['fields'][$key]['stringValue']) ? $doc['fields'][$key]['stringValue'] : ''; };
     $role = $status === 200 && $value('approvalStatus') === 'approved' ? $value('role') : '';
-    return array('email' => $email, 'role' => in_array($role, array('admin', 'operations'), true) ? $role : 'traveller');
+    return array('email' => $email, 'role' => in_array($role, array('admin', 'operations'), true) ? $role : 'traveller', 'name' => $name);
 }

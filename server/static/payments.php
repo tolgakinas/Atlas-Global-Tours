@@ -673,6 +673,11 @@ if ($agency !== '') {
 }
 
 try {
+    // The operations desk can close a date: sold out elsewhere, or cancelled.
+    $desk = booking_dir() !== null ? read_record(desk_file('departure', $order['slug'] . '_' . $order['date'])) : null;
+    if ($desk !== null && in_array($desk['status'], array('sold_out', 'cancelled'), true)) {
+        send_json(409, array('ok' => false, 'error' => 'This date is no longer available. Please choose another date.'));
+    }
     $sold = 0;
     foreach (paid_payments($cfg, "metadata['tour_slug']:'{$order['slug']}' AND metadata['departure_date']:'{$order['date']}'") as $pi) {
         $sold += (int) $pi['metadata']['guests'];

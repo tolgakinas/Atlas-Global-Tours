@@ -22,7 +22,7 @@ export const TripDetailsModal: React.FC<TripDetailsModalProps> = ({
   suggestedGuide,
   onClose,
 }) => {
-  const { trips, saveTripDetails, bookings } = useAuth();
+  const { trips, saveTripDetails, bookings, desk } = useAuth();
   const [trip, setTrip] = useState<TripDetails>(() => {
     const saved = trips.find((t) => t.tourSlug === tourSlug && t.departureDate === departureDate);
     return (
@@ -98,7 +98,25 @@ export const TripDetailsModal: React.FC<TripDetailsModalProps> = ({
         <div className="grid gap-3 sm:grid-cols-2">
           {input('Meeting point', trip.meetingPoint, (meetingPoint) => setTrip((p) => ({ ...p, meetingPoint })))}
           {input('Meeting time', trip.meetingTime, (meetingTime) => setTrip((p) => ({ ...p, meetingTime })))}
-          {input('Guide', trip.guideName, (guideName) => setTrip((p) => ({ ...p, guideName })))}
+          <label className="block text-xs font-medium text-slate-600 dark:text-slate-300">
+            Guide
+            <input
+              list="team-guides"
+              value={trip.guideName}
+              onChange={(e) => {
+                const guideName = e.target.value;
+                // Choosing someone from the guide list fills in their phone number too.
+                const known = desk.guides.find((g) => g.name === guideName);
+                setTrip((p) => ({ ...p, guideName, guidePhone: known?.phone || p.guidePhone }));
+              }}
+              className={FIELD}
+            />
+          </label>
+          <datalist id="team-guides">
+            {desk.guides.map((g) => (
+              <option key={g.id} value={g.name} />
+            ))}
+          </datalist>
           {input('Guide phone', trip.guidePhone, (guidePhone) => setTrip((p) => ({ ...p, guidePhone })), 'tel')}
         </div>
 

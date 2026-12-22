@@ -10,8 +10,6 @@ import {
   Printer,
   FileText,
   Shield,
-  Phone,
-  Mail,
   Edit2,
   Trash2,
   X,
@@ -29,12 +27,17 @@ import {
   ShieldAlert,
   Download,
 } from 'lucide-react';
-import { useAuth, Booking, Departure, Inquiry, Guide } from '../context/AuthContext';
+import { useAuth, Booking, Departure } from '../context/AuthContext';
 import { useTours } from '../context/ToursContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { AdvisorClientVoucher } from '../components/AdvisorClientVoucher';
 import { BookingPaymentsModal } from '../components/BookingPaymentsModal';
 import { TripDetailsModal } from '../components/TripDetailsModal';
+import { DEPARTURE_STATUS, DepartureModal } from '../components/ops/DepartureModal';
+import { GuidesPanel } from '../components/ops/GuidesPanel';
+import { InquiriesPanel } from '../components/ops/InquiriesPanel';
+import { TodoPanel } from '../components/ops/TodoPanel';
+import { buildDepartures, buildTodo, localToday, type TodoItem } from '../utils/opsDesk';
 import { useBookingSync } from '../utils/useBookingSync';
 import { calculateDayTourPricing } from '../utils/dayTourPricing';
 import { resolveTourCode } from '../utils/bookingReference';
@@ -65,27 +68,21 @@ const SECTION_TITLES: Record<OpsSectionId, string> = {
   overview: 'Operations Overview',
   departures: 'Departures Schedule',
   bookings: 'Bookings & Manifests',
-  inquiries: 'Inquiries Pipeline',
-  guides: 'Guides & Dispatch',
+  inquiries: 'Enquiries',
+  guides: 'Guides',
 };
 
 const IDLE_LOCK_MS = 30 * 60 * 1000; // 30 minutes inactivity lock
 
 export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSelectTour }) => {
   const {
-    departures,
-    addDeparture,
-    updateDeparture,
-    deleteDeparture,
+    desk,
+    removeDeskItem,
+    trips,
+    refreshBookings,
     bookings,
     updateBooking,
     addBooking,
-    inquiries,
-    updateInquiry,
-    deleteInquiry,
-    addInquiry,
-    guides,
-    updateGuide,
     notifyFinanceForBooking,
     refreshFromDatabase,
     logout,
@@ -103,25 +100,24 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
   // Search & Filters
   const [depSearch, setDepSearch] = useState('');
   const [depStatusFilter, setDepStatusFilter] = useState('All');
+  const [depPeriod, setDepPeriod] = useState<'upcoming' | 'past'>('upcoming');
+  const [depError, setDepError] = useState('');
   const [bookingSearch, setBookingSearch] = useState('');
   const [bookingStatusFilter, setBookingStatusFilter] = useState('All');
   const [bookingChannelFilter, setBookingChannelFilter] = useState<'All' | 'advisor' | 'direct'>('All');
   const [inquirySearch, setInquirySearch] = useState('');
-  const [inquiryStatusFilter, setInquiryStatusFilter] = useState('All');
 
   // Inline delete confirmations (Admin supervisor only)
   const [confirmDeleteDepId, setConfirmDeleteDepId] = useState<string | null>(null);
-  const [confirmDeleteInqId, setConfirmDeleteInqId] = useState<string | null>(null);
 
   // Modals
   const [selectedManifestDep, setSelectedManifestDep] = useState<Departure | null>(null);
-  const [showAddDepModal, setShowAddDepModal] = useState(false);
+  /** The departure being edited, or 'new' for one being added. */
+  const [departureForm, setDepartureForm] = useState<Departure | 'new' | null>(null);
   const [showAddBookingModal, setShowAddBookingModal] = useState(false);
-  const [showAddInquiryModal, setShowAddInquiryModal] = useState(false);
   const [editingBooking, setEditingBooking] = useState<Booking | null>(null);
   const [editBkDietary, setEditBkDietary] = useState('');
   const [editBkSpecial, setEditBkSpecial] = useState('');
-  const [selectedInquiry, setSelectedInquiry] = useState<Inquiry | null>(null);
   const [financeModalBooking, setFinanceModalBooking] = useState<Booking | null>(null);
   const [financeNotes, setFinanceNotes] = useState('');
   const [manifestModalBooking, setManifestModalBooking] = useState<Booking | null>(null);
@@ -136,17 +132,6 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
   const [manifestFeedback, setManifestFeedback] = useState<string | null>(null);
   const [printingManifest, setPrintingManifest] = useState(false);
 
-  // Form states for Add Departure
-  const [newDepTourId, setNewDepTourId] = useState(tours[0]?.id || '');
-  const [newDepStartDate, setNewDepStartDate] = useState('');
-  const [newDepEndDate, setNewDepEndDate] = useState('');
-  const [newDepCapacity, setNewDepCapacity] = useState(12);
-  const [newDepPrice, setNewDepPrice] = useState(1800);
-  const [newDepStatus, setNewDepStatus] = useState<Departure['status']>('guaranteed');
-  const [newDepGuide, setNewDepGuide] = useState(guides[0]?.name || 'Serkan Yılmaz');
-  const [newDepVehicle, setNewDepVehicle] = useState('Mercedes Sprinter VIP');
-  const [newDepNotes, setNewDepNotes] = useState('');
-
   // Form states for Add Manual Booking
   const [newBkTourSlug, setNewBkTourSlug] = useState(tours[0]?.slug || '');
   const [newBkDate, setNewBkDate] = useState('');
@@ -157,12 +142,18 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
   const [newBkDietary, setNewBkDietary] = useState('');
   const [newBkSpecial, setNewBkSpecial] = useState('');
 
-  // Form states for Add Inquiry
-  const [newInqName, setNewInqName] = useState('');
-  const [newInqEmail, setNewInqEmail] = useState('');
-  const [newInqPhone, setNewInqPhone] = useState('');
-  const [newInqDest, setNewInqDest] = useState('Worldwide Expeditions');
-  const [newInqMsg, setNewInqMsg] = useState('');
+  const departures = useMemo(
+    () => buildDepartures(desk.departures, bookings, trips, tours),
+    [desk.departures, bookings, trips, tours]
+  );
+  const seesMoney = opsSession?.permissions.canModifyPayments;
+  const todo = useMemo(
+    () =>
+      buildTodo(bookings, departures, desk.inquiries, trips, (cents, currency) =>
+        seesMoney ? formatPrice(cents, currency) : ''
+      ),
+    [bookings, departures, desk.inquiries, trips, formatPrice, seesMoney]
+  );
 
   useBookingSync(opsSession !== null);
 
@@ -218,18 +209,16 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
 
   // Filtered Departures
   const filteredDepartures = useMemo(() => {
-    const q = depSearch.toLowerCase();
-    return departures.filter((d) => {
-      const code = (d.tourCode || resolveTourCode(d)).toLowerCase();
-      const matchSearch =
-        d.tourTitle.toLowerCase().includes(q) ||
-        code.includes(q) ||
-        d.startDate.includes(depSearch) ||
-        (d.assignedGuide && d.assignedGuide.toLowerCase().includes(q));
-      const matchStatus = depStatusFilter === 'All' || d.status === depStatusFilter;
-      return matchSearch && matchStatus;
-    });
-  }, [departures, depSearch, depStatusFilter]);
+    const q = depSearch.trim().toLowerCase();
+    const today = localToday();
+    const found = departures.filter(
+      (d) =>
+        (d.endDate < today) === (depPeriod === 'past') &&
+        (depStatusFilter === 'All' || d.status === depStatusFilter) &&
+        [d.tourTitle, d.tourCode, d.startDate, d.assignedGuide].some((v) => v?.toLowerCase().includes(q))
+    );
+    return depPeriod === 'past' ? found.reverse() : found;
+  }, [departures, depSearch, depStatusFilter, depPeriod]);
 
   // Filtered Bookings
   const filteredBookings = useMemo(() => {
@@ -253,29 +242,11 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
     });
   }, [bookings, bookingSearch, bookingStatusFilter, bookingChannelFilter]);
 
-  // Filtered Inquiries
-  const filteredInquiries = useMemo(() => {
-    const q = inquirySearch.toLowerCase();
-    return inquiries.filter((i) => {
-      const matchSearch =
-        i.name.toLowerCase().includes(q) ||
-        i.email.toLowerCase().includes(q) ||
-        (i.destination && i.destination.toLowerCase().includes(q)) ||
-        i.message.toLowerCase().includes(q);
-      const matchStatus = inquiryStatusFilter === 'All' || i.status === inquiryStatusFilter;
-      return matchSearch && matchStatus;
-    });
-  }, [inquiries, inquirySearch, inquiryStatusFilter]);
-
-  // Operational KPIs (strictly operational — no financial totals)
-  const guaranteedCount = departures.filter((d) => d.status === 'guaranteed').length;
-  const totalBookedTravelers = departures.reduce((sum, d) => sum + d.bookedSeats, 0);
+  const upcomingDepartures = departures.filter((d) => d.endDate >= localToday() && d.status !== 'cancelled');
+  const totalBookedTravelers = upcomingDepartures.reduce((sum, d) => sum + d.bookedSeats, 0);
   const confirmedBookingsCount = bookings.filter((b) => b.status === 'confirmed').length;
-  const openInquiriesCount = inquiries.filter((i) => i.status === 'new' || i.status === 'contacted').length;
-  const upcomingDepartures = useMemo(
-    () => [...departures].sort((a, b) => a.startDate.localeCompare(b.startDate)).slice(0, 6),
-    [departures]
-  );
+  const openInquiriesCount = desk.inquiries.filter((i) => i.status !== 'booked' && i.status !== 'archived').length;
+  const newInquiriesCount = desk.inquiries.filter((i) => i.status === 'new').length;
 
   // Travelers booked on selected manifest departure
   const manifestTravelers = useMemo(() => {
@@ -302,32 +273,26 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
   const perms = opsSession.permissions;
   const isAdminSupervisor = opsSession.role === 'admin';
 
-  const handleCreateDeparture = (e: React.FormEvent) => {
-    e.preventDefault();
-    const tour = tours.find((t) => t.id === newDepTourId) || tours[0];
-    const isDay = tour.tour_type === 'day' || tour.days === 1;
-    const basePriceCents = perms.canModifyPayments
-      ? newDepPrice * 100
-      : tour.price_cents;
-    const newDep: Departure = {
-      id: 'dep-' + Math.random().toString(36).substring(2, 9),
-      tourCode: resolveTourCode(tour),
-      tourId: tour.id,
-      tourTitle: tour.title,
-      tourSlug: tour.slug,
-      startDate: newDepStartDate,
-      endDate: isDay ? newDepStartDate : newDepEndDate,
-      capacity: newDepCapacity,
-      bookedSeats: 0,
-      priceCents: basePriceCents,
-      depositCents: Math.round(basePriceCents * 0.2),
-      status: newDepStatus,
-      assignedGuide: newDepGuide || null,
-      driverVehicle: newDepVehicle || null,
-      notes: newDepNotes,
-    };
-    addDeparture(newDep);
-    setShowAddDepModal(false);
+  const openTrip = (dep: Departure) =>
+    setTripModal({ tourSlug: dep.tourSlug, tourTitle: dep.tourTitle, departureDate: dep.startDate });
+
+  const openTodo = (item: TodoItem) => {
+    if (item.inquiry) {
+      setInquirySearch(item.inquiry.email || item.inquiry.name);
+      selectSection('inquiries');
+    } else if (item.departure) {
+      if (item.id.startsWith('trip-')) openTrip(item.departure);
+      else setDepartureForm(item.departure);
+    } else if (item.booking) {
+      if (item.kind === 'payment' && perms.canModifyPayments) {
+        setPaymentsBooking(item.booking);
+      } else {
+        setBookingSearch(item.booking.reference);
+        setBookingStatusFilter('All');
+        setBookingChannelFilter('All');
+        selectSection('bookings');
+      }
+    }
   };
 
   const handleCreateManualBooking = (e: React.FormEvent) => {
@@ -351,6 +316,7 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
       leadName: newBkName,
       leadEmail: newBkEmail,
       leadPhone: newBkPhone,
+      paymentStatus: 'pending',
       dietaryNotes: newBkDietary,
       specialRequests: isDayTour
         ? newBkSpecial
@@ -365,22 +331,6 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
     setNewBkPhone('');
     setNewBkDietary('');
     setNewBkSpecial('');
-  };
-
-  const handleCreateInquiry = (e: React.FormEvent) => {
-    e.preventDefault();
-    addInquiry({
-      name: newInqName,
-      email: newInqEmail,
-      phone: newInqPhone,
-      destination: newInqDest,
-      message: newInqMsg,
-    });
-    setShowAddInquiryModal(false);
-    setNewInqName('');
-    setNewInqEmail('');
-    setNewInqPhone('');
-    setNewInqMsg('');
   };
 
   const openEditBookingModal = (b: Booking) => {
@@ -423,10 +373,10 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
     {
       label: 'Field Operations',
       items: [
-        { id: 'departures', label: 'Departures Schedule', icon: <Calendar className="size-4" />, count: departures.length },
+        { id: 'departures', label: 'Departures Schedule', icon: <Calendar className="size-4" />, count: upcomingDepartures.length },
         { id: 'bookings', label: 'Bookings & Manifests', icon: <Users className="size-4" />, count: bookings.length },
-        { id: 'inquiries', label: 'Inquiries Pipeline', icon: <MessageSquare className="size-4" />, count: openInquiriesCount },
-        { id: 'guides', label: 'Guides & Dispatch', icon: <Compass className="size-4" />, count: guides.length },
+        { id: 'inquiries', label: 'Enquiries', icon: <MessageSquare className="size-4" />, count: openInquiriesCount },
+        { id: 'guides', label: 'Guides', icon: <Compass className="size-4" />, count: desk.guides.length },
       ],
     },
   ];
@@ -605,6 +555,23 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
 
         {/* Active Workspace Content */}
         <main className="flex-1 px-4 sm:px-8 py-8 max-w-7xl w-full mx-auto">
+          {(desk.status === 'denied' || desk.status === 'offline') && (
+            <div
+              role="alert"
+              className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 px-4 py-3 text-xs text-amber-900 dark:text-amber-200"
+            >
+              <p>
+                {desk.status === 'denied'
+                  ? 'The server does not see this sign-in as a staff account, so bookings and enquiries cannot be shown. Please lock the desk and sign in again.'
+                  : `The latest changes could not be loaded.${
+                      desk.updatedAt ? ` You are seeing the state from ${new Date(desk.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}.` : ''
+                    }`}
+              </p>
+              <button type="button" onClick={() => void refreshBookings()} className="cursor-pointer font-semibold underline">
+                Try again
+              </button>
+            </div>
+          )}
           {/* ============================================================== */}
           {/* TAB 0: OPERATIONS OVERVIEW                                     */}
           {/* ============================================================== */}
@@ -616,7 +583,7 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
                     Operations Overview
                   </h1>
                   <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    Live departure schedules, passenger counts, guide assignments, and custom itinerary dispatch.
+                    What needs doing now, and the next departures.
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -624,12 +591,12 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
                     type="button"
                     onClick={() => {
                       setActiveTab('departures');
-                      setShowAddDepModal(true);
+                      setDepartureForm('new');
                     }}
                     className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 dark:bg-white px-3.5 py-2 text-xs font-semibold text-white dark:text-slate-900 hover:opacity-90 transition-opacity cursor-pointer"
                   >
                     <Plus className="size-3.5" />
-                    Schedule Departure
+                    Add Departure
                   </button>
                   <button
                     type="button"
@@ -649,22 +616,22 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
               <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
                 <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
                   <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
-                    <span className="text-xs font-medium">Scheduled Departures</span>
+                    <span className="text-xs font-medium">Upcoming Departures</span>
                     <Calendar className="size-4 text-slate-400" />
                   </div>
                   <div className="flex items-baseline justify-between gap-2">
                     <span className="font-display text-3xl font-semibold tabular-nums text-slate-900 dark:text-white">
-                      {departures.length}
+                      {upcomingDepartures.length}
                     </span>
                     <span className="text-xs text-emerald-600 dark:text-emerald-400 font-medium tabular-nums">
-                      {guaranteedCount} guaranteed
+                      {upcomingDepartures.filter((d) => d.bookedSeats > 0).length} with bookings
                     </span>
                   </div>
                 </div>
 
                 <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
                   <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
-                    <span className="text-xs font-medium">Travelers In Field</span>
+                    <span className="text-xs font-medium">Travellers Booked</span>
                     <Users className="size-4 text-slate-400" />
                   </div>
                   <div className="flex items-baseline justify-between gap-2">
@@ -672,7 +639,7 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
                       {totalBookedTravelers}
                     </span>
                     <span className="text-xs text-slate-500 dark:text-slate-400">
-                      Across departures
+                      On upcoming trips
                     </span>
                   </div>
                 </div>
@@ -694,7 +661,7 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
 
                 <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
                   <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
-                    <span className="text-xs font-medium">Open Inquiries</span>
+                    <span className="text-xs font-medium">Open Enquiries</span>
                     <MessageSquare className="size-4 text-slate-400" />
                   </div>
                   <div className="flex items-baseline justify-between gap-2">
@@ -702,11 +669,13 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
                       {openInquiriesCount}
                     </span>
                     <span className="text-xs text-amber-600 dark:text-amber-400 font-medium">
-                      Pending follow-up
+                      {newInquiriesCount} new
                     </span>
                   </div>
                 </div>
               </div>
+
+              <TodoPanel items={todo} loading={desk.status === 'loading'} onOpen={openTodo} />
 
               {/* Dispatch Queue + Department Scope */}
               <div className="grid gap-6 lg:grid-cols-12">
@@ -714,10 +683,10 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
                   <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
                     <div>
                       <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white">
-                        Upcoming Departures Dispatch
+                        Next departures
                       </h2>
                       <p className="text-xs text-slate-500 dark:text-slate-400">
-                        Next scheduled departures requiring guide verification or passenger manifests.
+                        Places are counted from the bookings.
                       </p>
                     </div>
                     <button
@@ -742,7 +711,7 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                        {upcomingDepartures.map((dep) => (
+                        {upcomingDepartures.slice(0, 6).map((dep) => (
                           <tr key={dep.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
                             <td className="px-5 py-3 font-mono tabular-nums font-medium text-slate-900 dark:text-white whitespace-nowrap">
                               {dep.startDate}
@@ -752,7 +721,7 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
                                 {dep.tourTitle}
                               </span>
                               <span className="text-[0.68rem] text-slate-500 dark:text-slate-400 font-mono">
-                                {dep.tourCode || resolveTourCode(dep)} · {dep.status.replace('_', ' ')}
+                                {dep.tourCode} · {DEPARTURE_STATUS[dep.status]}
                               </span>
                             </td>
                             <td className="px-4 py-3 font-mono tabular-nums text-slate-700 dark:text-slate-300 whitespace-nowrap">
@@ -862,23 +831,33 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
                   />
                 </div>
 
-                <div className="flex items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-2.5">
                   <select
+                    value={depPeriod}
+                    onChange={(e) => setDepPeriod(e.target.value as 'upcoming' | 'past')}
+                    aria-label="Period"
+                    className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs font-medium text-foreground"
+                  >
+                    <option value="upcoming">Upcoming</option>
+                    <option value="past">Past</option>
+                  </select>
+                  <select
+                    aria-label="Status"
                     value={depStatusFilter}
                     onChange={(e) => setDepStatusFilter(e.target.value)}
                     className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs font-medium text-foreground"
                   >
-                    <option value="All">All Statuses</option>
-                    <option value="guaranteed">Guaranteed</option>
-                    <option value="filling_fast">Filling Fast</option>
-                    <option value="confirmed">Confirmed</option>
-                    <option value="sold_out">Sold Out</option>
-                    <option value="cancelled">Cancelled</option>
+                    <option value="All">All statuses</option>
+                    {Object.entries(DEPARTURE_STATUS).map(([value, label]) => (
+                      <option key={value} value={value}>
+                        {label}
+                      </option>
+                    ))}
                   </select>
 
                   <button
                     type="button"
-                    onClick={() => setShowAddDepModal(true)}
+                    onClick={() => setDepartureForm('new')}
                     className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 dark:bg-white px-3.5 py-2 text-xs font-semibold text-white dark:text-slate-900 hover:opacity-90 transition-opacity cursor-pointer"
                   >
                     <Plus className="size-3.5" />
@@ -886,6 +865,12 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
                   </button>
                 </div>
               </div>
+
+              {depError && (
+                <p role="alert" className="text-xs font-medium text-red-600">
+                  {depError}
+                </p>
+              )}
 
               {/* Departures Table */}
               <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
@@ -918,13 +903,13 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
                             <td className="px-4 py-3">
                               <div className="flex items-center gap-2">
                                 <span className="font-mono text-[0.68rem] font-semibold text-slate-600 dark:text-slate-300 shrink-0">
-                                  {dep.tourCode || resolveTourCode(dep)}
+                                  {dep.tourCode}
                                 </span>
                                 <span className="text-slate-300 dark:text-slate-700">·</span>
                                 <button
                                   type="button"
                                   onClick={() => onSelectTour(dep.tourSlug)}
-                                  className="font-semibold text-slate-900 dark:text-white hover:text-primary transition-colors cursor-pointer text-left line-clamp-1"
+                                  className="font-semibold text-slate-900 dark:text-white hover:text-primary transition-colors cursor-pointer text-left line-clamp-2"
                                 >
                                   {dep.tourTitle}
                                 </button>
@@ -967,7 +952,7 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
                                     : 'text-slate-700 dark:text-slate-300'
                                 }`}
                               >
-                                {dep.status.replace('_', ' ')}
+                                {DEPARTURE_STATUS[dep.status]}
                               </span>
                             </td>
                             <td className="px-4 py-3 whitespace-nowrap text-xs">
@@ -992,14 +977,7 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
 
                                 <button
                                   type="button"
-                                  onClick={() =>
-                                    setTripModal({
-                                      tourSlug: dep.tourSlug,
-                                      tourTitle: dep.tourTitle,
-                                      departureDate: dep.startDate,
-                                      suggestedGuide: dep.assignedGuide,
-                                    })
-                                  }
+                                  onClick={() => openTrip(dep)}
                                   className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1 text-[0.7rem] font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                                 >
                                   <MapPin className="size-3" />
@@ -1008,31 +986,23 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
 
                                 <button
                                   type="button"
-                                  onClick={() => {
-                                    const nextStatus: Record<Departure['status'], Departure['status']> = {
-                                      confirmed: 'guaranteed',
-                                      guaranteed: 'filling_fast',
-                                      filling_fast: 'sold_out',
-                                      sold_out: 'confirmed',
-                                      cancelled: 'confirmed',
-                                    };
-                                    updateDeparture(dep.id, { status: nextStatus[dep.status] });
-                                  }}
-                                  className="rounded-md bg-slate-100 dark:bg-slate-800 px-2.5 py-1 text-[0.7rem] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer"
-                                  title="Cycle Departure Status"
+                                  onClick={() => setDepartureForm(dep)}
+                                  className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1 text-[0.7rem] font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                                 >
-                                  Cycle Status
+                                  <Edit2 className="size-3" />
+                                  Edit
                                 </button>
 
-                                {/* Delete Departure — Master Admin Supervisor Only */}
-                                {perms.canDeleteDepartures && (
+                                {/* Admin only. A departure with bookings stays in the list, so it is cancelled instead. */}
+                                {perms.canDeleteDepartures && dep.bookedSeats === 0 && (
                                   confirmDeleteDepId === dep.id ? (
                                     <div className="inline-flex items-center gap-1">
                                       <button
                                         type="button"
                                         onClick={() => {
-                                          deleteDeparture(dep.id);
                                           setConfirmDeleteDepId(null);
+                                          setDepError('');
+                                          void removeDeskItem('departure', dep).then((x) => setDepError(x.error || ''));
                                         }}
                                         className="rounded-md bg-red-600 px-2 py-1 text-[0.68rem] font-semibold text-white hover:bg-red-700 cursor-pointer"
                                       >
@@ -1062,6 +1032,13 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
                           </tr>
                         );
                       })}
+                      {filteredDepartures.length === 0 && (
+                        <tr>
+                          <td colSpan={6} className="px-4 py-10 text-center text-slate-500">
+                            {desk.status === 'loading' ? 'Loading…' : 'No departures here. Those with a booking appear by themselves.'}
+                          </td>
+                        </tr>
+                      )}
                     </tbody>
                   </table>
                 </div>
@@ -1372,6 +1349,13 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
                           </tr>
                         );
                       })}
+                      {filteredBookings.length === 0 && (
+                        <tr>
+                          <td colSpan={8} className="px-4 py-10 text-center text-slate-500">
+                            {desk.status === 'loading' ? 'Loading…' : 'No bookings match.'}
+                          </td>
+                        </tr>
+                      )}
                     </tbody>
                   </table>
                 </div>
@@ -1379,251 +1363,16 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
             </div>
           )}
 
-          {/* ============================================================== */}
-          {/* TAB 3: INQUIRIES & CUSTOM REQUESTS PIPELINE                    */}
-          {/* ============================================================== */}
           {activeTab === 'inquiries' && (
-            <div className="space-y-6">
-              {/* Filter Bar */}
-              <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-                <div className="relative flex-1 max-w-md">
-                  <Search className="absolute left-3 top-2.5 size-4 text-slate-400" />
-                  <input
-                    type="text"
-                    value={inquirySearch}
-                    onChange={(e) => setInquirySearch(e.target.value)}
-                    placeholder="Filter inquiries by name, email, destination..."
-                    className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 pl-9 pr-3 py-2 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400"
-                  />
-                </div>
-
-                <div className="flex items-center gap-2.5">
-                  <select
-                    value={inquiryStatusFilter}
-                    onChange={(e) => setInquiryStatusFilter(e.target.value)}
-                    className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs font-medium text-foreground"
-                  >
-                    <option value="All">All Inquiries</option>
-                    <option value="new">New</option>
-                    <option value="contacted">Contacted</option>
-                    <option value="quoted">Quoted</option>
-                    <option value="booked">Booked</option>
-                    <option value="archived">Archived</option>
-                  </select>
-
-                  <button
-                    type="button"
-                    onClick={() => setShowAddInquiryModal(true)}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 dark:bg-white px-3.5 py-2 text-xs font-semibold text-white dark:text-slate-900 hover:opacity-90 transition-opacity cursor-pointer"
-                  >
-                    <Plus className="size-3.5" />
-                    New Request
-                  </button>
-                </div>
-              </div>
-
-              {/* Inquiries Grid */}
-              <div className="grid gap-4 md:grid-cols-2">
-                {filteredInquiries.map((inq) => (
-                  <div
-                    key={inq.id}
-                    className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex flex-col justify-between space-y-4"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-2 text-xs">
-                        <span
-                          className={`font-semibold capitalize ${
-                            inq.status === 'new'
-                              ? 'text-red-600 dark:text-red-400'
-                              : inq.status === 'quoted'
-                              ? 'text-amber-700 dark:text-amber-400'
-                              : inq.status === 'booked'
-                              ? 'text-emerald-700 dark:text-emerald-400'
-                              : 'text-slate-500'
-                          }`}
-                        >
-                          {inq.status}
-                        </span>
-                        <span className="text-[0.7rem] text-slate-400 tabular-nums">
-                          {new Date(inq.createdAt).toLocaleDateString()}
-                        </span>
-                      </div>
-
-                      <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
-                        {inq.name}
-                      </h3>
-                      <div className="text-xs text-slate-500 dark:text-slate-400 mb-2">
-                        <span>{inq.email}</span> · <span>{inq.phone || 'No phone'}</span>
-                      </div>
-
-                      {inq.destination && (
-                        <div className="text-xs font-medium text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-1.5">
-                          <MapPin className="size-3.5 text-slate-400" />
-                          <span>
-                            {inq.destination} {inq.travelDate ? `(${inq.travelDate})` : ''}
-                          </span>
-                        </div>
-                      )}
-
-                      <p className="text-xs text-slate-700 dark:text-slate-300 border-l-2 border-slate-200 dark:border-slate-700 pl-3 py-1 leading-relaxed">
-                        {inq.message}
-                      </p>
-
-                      {inq.internalNotes && (
-                        <p className="mt-3 text-[0.72rem] text-slate-500 dark:text-slate-400">
-                          <strong className="text-slate-700 dark:text-slate-200">Dispatch note:</strong>{' '}
-                          {inq.internalNotes}
-                        </p>
-                      )}
-                    </div>
-
-                    {/* Inquiry Status Actions */}
-                    <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <span className="text-[0.72rem] text-slate-500">
-                        Assigned:{' '}
-                        <strong className="text-slate-800 dark:text-slate-200">
-                          {inq.assignedStaff || 'Unassigned'}
-                        </strong>
-                      </span>
-
-                      <div className="flex items-center gap-1.5">
-                        <select
-                          value={inq.status}
-                          onChange={(e) =>
-                            updateInquiry(inq.id, { status: e.target.value as Inquiry['status'] })
-                          }
-                          className="rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2 py-1 text-[0.7rem] font-medium text-foreground"
-                        >
-                          <option value="new">New</option>
-                          <option value="contacted">Contacted</option>
-                          <option value="quoted">Quoted</option>
-                          <option value="booked">Booked</option>
-                          <option value="archived">Archived</option>
-                        </select>
-
-                        <button
-                          type="button"
-                          onClick={() => setSelectedInquiry(inq)}
-                          className="rounded-md border border-slate-200 dark:border-slate-700 px-2.5 py-1 text-[0.7rem] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-                        >
-                          Add Note
-                        </button>
-
-                        {/* Delete Inquiry — Master Admin Supervisor Only */}
-                        {perms.canDeleteInquiries && (
-                          confirmDeleteInqId === inq.id ? (
-                            <div className="inline-flex items-center gap-1">
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  deleteInquiry(inq.id);
-                                  setConfirmDeleteInqId(null);
-                                }}
-                                className="rounded-md bg-red-600 px-2 py-1 text-[0.68rem] font-semibold text-white hover:bg-red-700 cursor-pointer"
-                              >
-                                Delete
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => setConfirmDeleteInqId(null)}
-                                className="rounded-md border border-slate-300 dark:border-slate-700 px-2 py-1 text-[0.68rem] text-slate-600 dark:text-slate-300 cursor-pointer"
-                              >
-                                Cancel
-                              </button>
-                            </div>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={() => setConfirmDeleteInqId(inq.id)}
-                              className="p-1.5 rounded-md text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 cursor-pointer"
-                              title="Delete Inquiry (Admin only)"
-                            >
-                              <Trash2 className="size-3.5" />
-                            </button>
-                          )
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <InquiriesPanel
+              me={opsSession.displayName}
+              canDelete={perms.canDeleteInquiries}
+              search={inquirySearch}
+              onSearch={setInquirySearch}
+            />
           )}
 
-          {/* ============================================================== */}
-          {/* TAB 4: GUIDES & DISPATCH ROSTER                                */}
-          {/* ============================================================== */}
-          {activeTab === 'guides' && (
-            <div className="space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
-                <div>
-                  <h2 className="font-display text-xl font-semibold text-slate-900 dark:text-white">
-                    Licensed Guides Roster
-                  </h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Direct operator team certified by the Ministry of Culture & Tourism. Update field availability in real time.
-                  </p>
-                </div>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {guides.map((g) => (
-                  <div
-                    key={g.id}
-                    className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3 flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2 mb-1.5">
-                        <span className="font-mono text-[0.68rem] font-semibold text-slate-500">
-                          {g.licenseNo}
-                        </span>
-                        <select
-                          value={g.status}
-                          onChange={(e) =>
-                            updateGuide(g.id, { status: e.target.value as Guide['status'] })
-                          }
-                          aria-label={`Availability status for ${g.name}`}
-                          className={`rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2 py-0.5 text-[0.68rem] font-semibold cursor-pointer ${
-                            g.status === 'available'
-                              ? 'text-emerald-700 dark:text-emerald-400'
-                              : g.status === 'on_tour'
-                              ? 'text-sky-700 dark:text-sky-400'
-                              : 'text-slate-500'
-                          }`}
-                        >
-                          <option value="available">Available</option>
-                          <option value="on_tour">On Tour</option>
-                          <option value="unavailable">Unavailable</option>
-                        </select>
-                      </div>
-
-                      <h4 className="font-display text-base font-semibold text-slate-900 dark:text-white">
-                        {g.name}
-                      </h4>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mt-1">
-                        {g.speciality}
-                      </p>
-
-                      <p className="mt-2.5 text-[0.7rem] text-slate-600 dark:text-slate-400">
-                        {g.languages.join(' · ')}
-                      </p>
-                    </div>
-
-                    <div className="pt-3 border-t border-slate-200 dark:border-slate-800 text-[0.7rem] text-slate-500 space-y-1">
-                      <div className="flex items-center gap-1.5">
-                        <Phone className="size-3 text-slate-400" />
-                        <span className="font-mono tabular-nums">{g.phone}</span>
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        <Mail className="size-3 text-slate-400" />
-                        <span className="truncate">{g.email}</span>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
+          {activeTab === 'guides' && <GuidesPanel departures={departures} />}
         </main>
       </div>
 
@@ -1808,202 +1557,8 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
         </div>
       )}
 
-      {/* ============================================================== */}
-      {/* MODAL 2: ADD NEW DEPARTURE                                     */}
-      {/* ============================================================== */}
-      {showAddDepModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4 overflow-y-auto">
-          <div className="relative w-full max-w-lg rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-2xl my-8">
-            <button
-              type="button"
-              onClick={() => setShowAddDepModal(false)}
-              className="absolute right-4 top-4 rounded-md p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white cursor-pointer"
-            >
-              <X className="size-5" />
-            </button>
-
-            <h2 className="font-display text-xl font-semibold text-slate-900 dark:text-white mb-1">
-              Schedule New Tour Departure
-            </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mb-5">
-              Add a departure date to the live reservation calendar.
-            </p>
-
-            <form onSubmit={handleCreateDeparture} className="space-y-4 text-xs">
-              <div>
-                <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Select Tour</label>
-                <select
-                  required
-                  value={newDepTourId}
-                  onChange={(e) => {
-                    setNewDepTourId(e.target.value);
-                    const chosen = tours.find((t) => t.id === e.target.value);
-                    if (chosen) {
-                      setNewDepPrice(Math.round(chosen.price_cents / 100));
-                      if (chosen.tour_type === 'day' || chosen.days === 1) {
-                        setNewDepCapacity(Math.min(12, newDepCapacity));
-                      }
-                    }
-                  }}
-                  className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-2.5 text-foreground font-medium"
-                >
-                  {tours.map((t) => (
-                    <option key={t.id} value={t.id}>
-                      {t.title} ({t.tour_type === 'day' ? 'Day Tour' : `${t.days} Days`})
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              {(() => {
-                const chosen = tours.find((t) => t.id === newDepTourId);
-                const isDay = chosen?.tour_type === 'day' || chosen?.days === 1;
-                return (
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                        {isDay ? 'Excursion Date' : 'Start Date'}
-                      </label>
-                      <input
-                        type="date"
-                        required
-                        value={newDepStartDate}
-                        onChange={(e) => {
-                          setNewDepStartDate(e.target.value);
-                          if (isDay) setNewDepEndDate(e.target.value);
-                        }}
-                        className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-2 text-foreground font-mono"
-                      />
-                    </div>
-                    <div>
-                      <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                        {isDay ? 'End Date (Same Day)' : 'End Date'}
-                      </label>
-                      <input
-                        type="date"
-                        required
-                        disabled={isDay}
-                        value={isDay ? newDepStartDate : newDepEndDate}
-                        onChange={(e) => setNewDepEndDate(e.target.value)}
-                        className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-2 text-foreground font-mono disabled:opacity-60"
-                      />
-                    </div>
-                  </div>
-                );
-              })()}
-
-              <div className={`grid ${perms.canModifyPayments ? 'grid-cols-3' : 'grid-cols-2'} gap-3`}>
-                <div>
-                  <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    Max Capacity
-                  </label>
-                  <input
-                    type="number"
-                    min={1}
-                    max={(() => {
-                      const chosen = tours.find((t) => t.id === newDepTourId);
-                      return chosen?.tour_type === 'day' || chosen?.days === 1 ? 12 : 24;
-                    })()}
-                    value={newDepCapacity}
-                    onChange={(e) => setNewDepCapacity(Number(e.target.value))}
-                    className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-2 text-foreground tabular-nums"
-                  />
-                </div>
-                {perms.canModifyPayments && (
-                  <div>
-                    <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                      Price (€ / Pax)
-                    </label>
-                    <input
-                      type="number"
-                      min={10}
-                      value={newDepPrice}
-                      onChange={(e) => setNewDepPrice(Number(e.target.value))}
-                      className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-2 text-foreground font-mono tabular-nums"
-                    />
-                  </div>
-                )}
-                <div>
-                  <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Status</label>
-                  <select
-                    value={newDepStatus}
-                    onChange={(e) => setNewDepStatus(e.target.value as Departure['status'])}
-                    className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-2 text-foreground font-medium"
-                  >
-                    <option value="guaranteed">Guaranteed</option>
-                    <option value="confirmed">Confirmed</option>
-                    <option value="filling_fast">Filling Fast</option>
-                    <option value="sold_out">Sold Out</option>
-                  </select>
-                </div>
-              </div>
-
-              {!perms.canModifyPayments && (
-                <p className="text-[0.68rem] text-slate-500">
-                  Departure pricing automatically inherits the Master Admin catalog tariff.
-                </p>
-              )}
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Lead Guide</label>
-                  <select
-                    value={newDepGuide}
-                    onChange={(e) => setNewDepGuide(e.target.value)}
-                    className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-2 text-foreground"
-                  >
-                    {guides.map((g) => (
-                      <option key={g.id} value={g.name}>
-                        {g.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    Vehicle / Transport
-                  </label>
-                  <input
-                    type="text"
-                    value={newDepVehicle}
-                    onChange={(e) => setNewDepVehicle(e.target.value)}
-                    placeholder="e.g. Mercedes Sprinter VIP"
-                    className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-2 text-foreground"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Operations Notes
-                </label>
-                <input
-                  type="text"
-                  value={newDepNotes}
-                  onChange={(e) => setNewDepNotes(e.target.value)}
-                  placeholder="e.g. Audio headsets reserved, hotel block confirmed..."
-                  className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-2 text-foreground"
-                />
-              </div>
-
-              <div className="pt-3 flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setShowAddDepModal(false)}
-                  className="rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-2 font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="rounded-lg bg-slate-900 dark:bg-white px-5 py-2 font-semibold text-white dark:text-slate-900 hover:opacity-90 cursor-pointer"
-                >
-                  Schedule Departure
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
+      {departureForm && (
+        <DepartureModal departure={departureForm === 'new' ? null : departureForm} onClose={() => setDepartureForm(null)} />
       )}
 
       {/* ============================================================== */}
@@ -2232,184 +1787,6 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
                   className="rounded-lg bg-slate-900 dark:bg-white px-4 py-2 font-semibold text-white dark:text-slate-900 hover:opacity-90 cursor-pointer"
                 >
                   Save Notes
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* ============================================================== */}
-      {/* MODAL 4: INQUIRY NOTE / DISPATCH                               */}
-      {/* ============================================================== */}
-      {selectedInquiry && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4">
-          <div className="relative w-full max-w-md rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl">
-            <button
-              type="button"
-              onClick={() => setSelectedInquiry(null)}
-              className="absolute right-4 top-4 rounded-md p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-            >
-              <X className="size-5" />
-            </button>
-
-            <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white mb-1">
-              Add Dispatch Note to Inquiry
-            </h3>
-            <p className="text-xs text-slate-500 mb-4">
-              Inquiry from {selectedInquiry.name} ({selectedInquiry.email})
-            </p>
-
-            <div className="space-y-3 text-xs">
-              <div>
-                <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Assigned Staff
-                </label>
-                <input
-                  type="text"
-                  defaultValue={selectedInquiry.assignedStaff || 'Atlas Dispatch'}
-                  id="inq-staff-input"
-                  className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-2 text-foreground"
-                />
-              </div>
-
-              <div>
-                <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Internal Operations Note
-                </label>
-                <textarea
-                  rows={3}
-                  defaultValue={selectedInquiry.internalNotes || ''}
-                  id="inq-notes-input"
-                  placeholder="Notes on client requirements, quotation status, guide suggestions..."
-                  className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-2 text-foreground"
-                />
-              </div>
-
-              <div className="flex justify-end gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setSelectedInquiry(null)}
-                  className="rounded-lg border border-slate-200 dark:border-slate-700 px-3.5 py-1.5 font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const staff = (document.getElementById('inq-staff-input') as HTMLInputElement)?.value;
-                    const notes = (document.getElementById('inq-notes-input') as HTMLTextAreaElement)?.value;
-                    updateInquiry(selectedInquiry.id, {
-                      assignedStaff: staff,
-                      internalNotes: notes,
-                    });
-                    setSelectedInquiry(null);
-                  }}
-                  className="rounded-lg bg-slate-900 dark:bg-white px-4 py-1.5 font-semibold text-white dark:text-slate-900 hover:opacity-90 cursor-pointer"
-                >
-                  Save Note
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ============================================================== */}
-      {/* MODAL 5: ADD INQUIRY MANUAL                                    */}
-      {/* ============================================================== */}
-      {showAddInquiryModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4">
-          <div className="relative w-full max-w-md rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl">
-            <button
-              type="button"
-              onClick={() => setShowAddInquiryModal(false)}
-              className="absolute right-4 top-4 rounded-md p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-            >
-              <X className="size-5" />
-            </button>
-
-            <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white mb-1">
-              Record Custom Tour Inquiry
-            </h3>
-            <p className="text-xs text-slate-500 mb-4">
-              Enter inquiry details from phone call, email, or partner request.
-            </p>
-
-            <form onSubmit={handleCreateInquiry} className="space-y-3 text-xs">
-              <div>
-                <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Client Name
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={newInqName}
-                  onChange={(e) => setNewInqName(e.target.value)}
-                  className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-2 text-foreground"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-2">
-                <div>
-                  <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Email</label>
-                  <input
-                    type="email"
-                    required
-                    value={newInqEmail}
-                    onChange={(e) => setNewInqEmail(e.target.value)}
-                    className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-2 text-foreground"
-                  />
-                </div>
-                <div>
-                  <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Phone</label>
-                  <input
-                    type="text"
-                    value={newInqPhone}
-                    onChange={(e) => setNewInqPhone(e.target.value)}
-                    className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-2 text-foreground"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Requested Destination / Route
-                </label>
-                <input
-                  type="text"
-                  value={newInqDest}
-                  onChange={(e) => setNewInqDest(e.target.value)}
-                  className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-2 text-foreground"
-                />
-              </div>
-
-              <div>
-                <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Requirements / Inquiry
-                </label>
-                <textarea
-                  rows={3}
-                  required
-                  value={newInqMsg}
-                  onChange={(e) => setNewInqMsg(e.target.value)}
-                  className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-2 text-foreground"
-                />
-              </div>
-
-              <div className="flex justify-end gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setShowAddInquiryModal(false)}
-                  className="rounded-lg border border-slate-200 dark:border-slate-700 px-3.5 py-1.5 font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="rounded-lg bg-slate-900 dark:bg-white px-4 py-1.5 font-semibold text-white dark:text-slate-900 hover:opacity-90 cursor-pointer"
-                >
-                  Save Inquiry
                 </button>
               </div>
             </form>
