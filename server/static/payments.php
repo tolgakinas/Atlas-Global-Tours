@@ -1,0 +1,535 @@
+<?php
+/**
+ * Card payments through Stripe for the static Hostinger deployment, where the
+ * Express server (server.ts) does not run. .htaccess routes these here:
+ *
+ *   GET  /api/stripe/config                -> payments.php?action=config
+ *   POST /api/stripe/create-payment-intent -> payments.php?action=create
+ *   POST /api/stripe/finalize-payment      -> payments.php?action=finalize
+ *   POST /api/stripe/webhook               -> payments.php?action=webhook
+ *   POST /api/promo-codes/validate         -> payments.php?action=promo
+ *
+ * The keys are NOT in this repository. They are read from a PHP file one level
+ * above the web root, which the web server never serves:
+ *
+ *   <domain folder>/atlas-stripe-config.php   (next to atlas-mail-config.php)
+ *
+ *   <?php
+ *   return [
+ *       'secret_key' => 'sk_live_...',
+ *       'publishable_key' => 'pk_live_...',
+ *       'webhook_secret' => 'whsec_...',
+ *       // optional: advisors who may pay the net price by card (code => agency),
+ *       // each code at least 10 characters
+ *       'advisor_codes' => ['a-long-private-code' => 'Agency name'],
+ *   ];
+ *
+ * Card payment stays off until all three keys and the mail login are there. With
+ * test keys the pages offer it only after opening them with ?stripe_test=1.
+ *
+ * The browser never sends a price. It is worked out here from payment-data.php,
+ * written by the build, with the same rules as src/utils/paymentPlans.ts. Keep
+ * the two in step: scripts/check-payment-parity.ts compares them.
+ *
+ * There is no database. Stripe holds what was sold: each payment carries its
+ * tour, date and travellers, and the free places are counted from there.
+ */
+
+require_once __DIR__ . '/atlas-lib.php';
+
+define('STRIPE_VERSION', '2026-11-18.endive');
+
+/** The Stripe settings, with 'missing' listing what still has to be filled in. */
+function stripe_config() {
+    $cfg = load_config('atlas-stripe-config.php');
+    if (!is_array($cfg)) $cfg = array();
+    foreach (array('secret_key', 'publishable_key', 'webhook_secret') as $key) {
+        $cfg[$key] = isset($cfg[$key]) && is_string($cfg[$key]) ? trim($cfg[$key]) : '';
+    }
+    $missing = array();
+    $secretMode = preg_match('/^(?:sk|rk)_(live|test)_[A-Za-z0-9]+$/', $cfg['secret_key'], $m) ? $m[1] : '';
+    $publicMode = preg_match('/^pk_(live|test)_[A-Za-z0-9]+$/', $cfg['publishable_key'], $m) ? $m[1] : '';
+    if ($secretMode === '') $missing[] = 'secret_key';
+    if ($publicMode === '') $missing[] = 'publishable_key';
+    if (strpos($cfg['webhook_secret'], 'whsec_') !== 0) $missing[] = 'webhook_secret';
+    if ($secretMode !== '' && $publicMode !== '' && $secretMode !== $publicMode) $missing[] = 'matching live or test keys';
+    if (mail_config() === null) $missing[] = 'mail settings';
+    $cfg['mode'] = $secretMode === 'live' ? 'live' : 'test';
+    $cfg['missing'] = $missing;
+    $codes = array();
+    foreach (isset($cfg['advisor_codes']) && is_array($cfg['advisor_codes']) ? $cfg['advisor_codes'] : array() as $code => $agency) {
+        if (strlen((string) $code) >= 10) $codes[(string) $code] = (string) $agency;
+    }
+    $cfg['advisor_codes'] = $codes;
+    return $cfg;
+}
+
+class StripeError extends Exception {
+    public $status = 0;
+}
+
+/** Calls the Stripe API and returns the decoded answer; throws StripeError otherwise. */
+function stripe_api($cfg, $method, $path, $params = array(), $idempotencyKey = '') {
+    $base = isset($cfg['api_base']) ? $cfg['api_base'] : 'https://api.stripe.com';
+    $url = $base . '/v1/' . $path;
+    $headers = array('Authorization: Bearer ' . $cfg['secret_key'], 'Stripe-Version: ' . STRIPE_VERSION);
+    if ($idempotencyKey !== '') $headers[] = 'Idempotency-Key: ' . $idempotencyKey;
+    $query = http_build_query($params, '', '&');
+    $ch = curl_init();
+    if ($method === 'GET') {
+        if ($query !== '') $url .= '?' . $query;
+    } else {
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $query);
+    }
+    curl_setopt_array($ch, array(
+        CURLOPT_URL => $url,
+        CURLOPT_HTTPHEADER => $headers,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 10,
+        CURLOPT_TIMEOUT => 25,
+    ));
+    $raw = curl_exec($ch);
+    $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $data = is_string($raw) ? json_decode($raw, true) : null;
+    if ($status < 200 || $status >= 300 || !is_array($data)) {
+        $error = new StripeError(isset($data['error']['message']) ? $data['error']['message'] : 'No answer from Stripe.');
+        $error->status = $status;
+        throw $error;
+    }
+    return $data;
+}
+
+/** Math.round for positive numbers, so amounts match the browser to the cent. */
+function js_round($value) {
+    return (int) floor($value + 0.5);
+}
+
+function convert_cents($cents, $from, $to) {
+    if ($from === $to) return (int) $cents;
+    $rates = array('EUR' => 1.0, 'USD' => 1.085, 'GBP' => 0.855, 'AUD' => 1.672, 'CAD' => 1.494, 'NZD' => 1.823);
+    $fromRate = isset($rates[$from]) ? $rates[$from] : $rates['USD'];
+    $toRate = isset($rates[$to]) ? $rates[$to] : $rates['USD'];
+    return js_round($cents / $fromRate * $toRate);
+}
+
+/** calculatePaymentPlan() of src/utils/paymentPlans.ts, for a dated departure. */
+function payment_plan($gross, $currency, $isMultiDay, $plan, $terms, $date, $promo, $now) {
+    $day = 86400;
+    $today = intdiv($now, $day) * $day;
+    $departure = strtotime($date . 'T00:00:00Z');
+    $window = intdiv($departure - $today, $day) - 7;
+    $eligible = $window > 0;
+    $maxTerms = !$eligible ? 0 : ($window >= 60 ? 4 : ($window >= 30 ? 3 : ($window >= 14 ? 2 : 1)));
+
+    $promoCents = 0;
+    if ($promo !== null && $gross > 100) {
+        $off = $promo['discountType'] === 'percentage'
+            ? js_round($gross * (max(0, min(90, $promo['discountValue'])) / 100))
+            : convert_cents(max(0, $promo['discountValue']), $promo['currency'], $currency);
+        $promoCents = max(0, min($gross - 100, $off));
+    }
+    $subtotal = max(100, $gross - $promoCents);
+    $result = array(
+        'grossTotalCents' => $gross,
+        'promoCode' => $promoCents > 0 ? $promo['code'] : null,
+        'promoDiscountCents' => $promoCents,
+        'currency' => $currency,
+        'isMultiDay' => $isMultiDay,
+    );
+
+    if ($plan === 'full_pay' || !$eligible) {
+        $discounted = $isMultiDay && ($promoCents === 0 || $promo['stackableWithFullPayDiscount']);
+        $discount = $discounted ? js_round($subtotal * (5 / 100)) : 0;
+        $net = max(100, $subtotal - $discount);
+        return $result + array(
+            'paymentPlan' => 'full_pay', 'installmentTerms' => 1, 'fullPayDiscountPercent' => $discounted ? 5 : 0,
+            'fullPayDiscountCents' => $discount, 'netTotalCents' => $net, 'depositPercent' => 100,
+            'chargeNowCents' => $net, 'remainingBalanceCents' => 0, 'installmentSchedule' => array(),
+        );
+    }
+
+    $terms = is_int($terms) && $terms >= 1 && $terms <= $maxTerms ? $terms : $maxTerms;
+    $charge = max(50, js_round($subtotal * (10 / 100)));
+    $remaining = max(0, $subtotal - $charge);
+    $base = intdiv($remaining, $terms);
+    $schedule = array();
+    for ($i = 1; $i <= $terms; $i++) {
+        $last = $i === $terms;
+        $offset = $last ? $window : max($i, js_round(max($terms, $window) * $i / $terms));
+        $schedule[] = array(
+            'installmentNumber' => $i, 'totalInstallments' => $terms,
+            'amountCents' => $base + ($last ? $remaining - $base * $terms : 0),
+            'currency' => $currency, 'dueDate' => gmdate('Y-m-d', $today + $offset * $day), 'status' => 'pending',
+        );
+    }
+    return $result + array(
+        'paymentPlan' => 'deposit_installments', 'installmentTerms' => $terms, 'fullPayDiscountPercent' => 0,
+        'fullPayDiscountCents' => 0, 'netTotalCents' => $subtotal, 'depositPercent' => 10,
+        'chargeNowCents' => $charge, 'remainingBalanceCents' => $remaining, 'installmentSchedule' => $schedule,
+    );
+}
+
+/** The tour, date and full price of an order, or a message saying why it cannot be booked. */
+function resolve_order($data, $body, $now) {
+    $slug = clean_line(isset($body['tourSlug']) ? $body['tourSlug'] : '', 160);
+    $date = clean_line(isset($body['departureDate']) ? $body['departureDate'] : '', 20);
+    $guests = isset($body['guests']) && is_int($body['guests']) ? $body['guests'] : 0;
+    if ($guests < 1 || $guests > 50) return array('error' => 'Invalid guest count.');
+    if (!isset($data['tours'][$slug])) return array('error' => 'Selected tour could not be found.');
+    $tour = $data['tours'][$slug];
+    if (!isset($tour['departures'][$date])) return array('error' => 'This departure date is not available. Please choose another date.');
+    list($price, $left, $closesAt) = $tour['departures'][$date];
+    if ($now >= $closesAt) return array('error' => 'Online booking for this date has closed. Please choose a later date or send us an inquiry.');
+    if ($guests > $left) return array('error' => $left > 0 ? "Only $left places are left on this date." : 'This departure date is sold out.');
+
+    if ($tour['day']) {
+        $percent = 0;
+        foreach ($data['dayTiers'] as $tier) {
+            if ($guests >= $tier[0] && $guests <= $tier[1]) $percent = $tier[2];
+        }
+        $gross = js_round($price * (1 - $percent / 100)) * $guests;
+    } else {
+        $singles = isset($body['singleRoomsCount']) && is_int($body['singleRoomsCount']) ? max(0, min($guests, $body['singleRoomsCount'])) : 0;
+        $supplement = $tour['singleCents'] > 0 ? $tour['singleCents'] : js_round($price * ($tour['singlePercent'] / 100));
+        $gross = $price * $guests + $singles * $supplement;
+    }
+    return array(
+        'slug' => $slug, 'id' => $tour['id'], 'title' => $tour['title'], 'multiDay' => !$tour['day'], 'date' => $date,
+        'guests' => $guests, 'left' => $left, 'currency' => $tour['currency'], 'gross' => $gross,
+    );
+}
+
+/** Paid, not refunded payments that match a Stripe search query. */
+function paid_payments($cfg, $query) {
+    $found = array();
+    $page = '';
+    for ($i = 0; $i < 3; $i++) {
+        $params = array('query' => "status:'succeeded' AND $query", 'limit' => 100, 'expand' => array('data.latest_charge'));
+        if ($page !== '') $params['page'] = $page;
+        $answer = stripe_api($cfg, 'GET', 'payment_intents/search', $params);
+        foreach ($answer['data'] as $pi) {
+            if (empty($pi['latest_charge']['refunded'])) $found[] = $pi;
+        }
+        if (empty($answer['has_more']) || empty($answer['next_page'])) break;
+        $page = $answer['next_page'];
+    }
+    return $found;
+}
+
+/** Returns array('promo' => ...) or array('error' => ...). */
+function find_promo($cfg, $data, $rawCode, $order, $now) {
+    $code = substr(preg_replace('/[^A-Z0-9_-]/', '', strtoupper(is_string($rawCode) ? $rawCode : '')), 0, 32);
+    if ($code === '') return array('error' => 'Please enter a promo code.');
+    foreach ($data['promos'] as $promo) {
+        if ($promo['code'] !== $code) continue;
+        if (!$promo['active']) return array('error' => 'This promo code is currently paused or inactive.');
+        if ($promo['expiresAt'] && gmdate('Y-m-d', $now) > $promo['expiresAt']) return array('error' => 'This promo code has expired.');
+        if ($promo['appliesTo'] === 'multi_day' && !$order['multiDay']) return array('error' => 'This promo code is valid for multi-day tours only.');
+        if ($promo['appliesTo'] === 'day_tour' && $order['multiDay']) return array('error' => 'This promo code is valid for day tours only.');
+        if ($order['gross'] < $promo['minOrderCents']) return array('error' => 'This promo code needs a higher booking total.');
+        if ($promo['maxUses']) {
+            try {
+                $uses = count(paid_payments($cfg, "metadata['promo_code']:'$code'"));
+            } catch (StripeError $e) {
+                error_log('[payments.php] Promo count failed: ' . $e->getMessage());
+                return array('error' => 'We could not check this promo code right now. Please try again.');
+            }
+            if ($uses >= $promo['maxUses']) return array('error' => 'This promo code has reached its maximum redemption limit.');
+        }
+        return array('promo' => $promo);
+    }
+    return array('error' => 'Promo code not found. Please check the spelling and try again.');
+}
+
+function format_money($cents, $currency) {
+    return strtoupper($currency) . ' ' . number_format($cents / 100, 2, '.', ',');
+}
+
+/** Instalments kept in the payment's metadata as "amount|due date|link". */
+function stored_installments($meta, $currency) {
+    $items = array();
+    for ($i = 1; $i <= 4 && !empty($meta["installment_$i"]); $i++) {
+        $parts = explode('|', $meta["installment_$i"], 3);
+        if (count($parts) !== 3) break;
+        $items[] = array('installmentNumber' => $i, 'amountCents' => (int) $parts[0], 'currency' => $currency,
+            'dueDate' => $parts[1], 'status' => 'pending', 'paymentLinkUrl' => $parts[2] !== '' ? $parts[2] : null);
+    }
+    foreach ($items as $k => $item) $items[$k]['totalInstallments'] = count($items);
+    return $items;
+}
+
+/** A payment made on this site that has gone through, or null. Used by notify.php. */
+function verified_payment($cfg, $id, $reference) {
+    if (preg_match('/^pi_[A-Za-z0-9_]{5,100}$/', $id) !== 1) return null;
+    $pi = stripe_api($cfg, 'GET', "payment_intents/$id");
+    $meta = $pi['metadata'];
+    if ($pi['status'] !== 'succeeded' || empty($meta['tour_slug'])) return null;
+    if (!isset($meta['booking_reference']) || $meta['booking_reference'] !== $reference) return null;
+    return $pi;
+}
+
+/** Emails the team; Stripe repeats the webhook call when this fails. */
+function mail_team($subject, $title, $rows, $replyTo) {
+    $mail = mail_config();
+    if ($mail === null) throw new Exception('Mail settings are missing.');
+    list($text, $html) = build_email($title, $rows, 'Sent automatically after Stripe confirmed the payment.');
+    smtp_send($mail, $mail['recipient'], valid_email($replyTo) ? $replyTo : $mail['recipient'], $subject, $text, $html);
+}
+
+function handle_webhook($cfg) {
+    $payload = (string) file_get_contents('php://input', false, null, 0, 524288);
+    $header = isset($_SERVER['HTTP_STRIPE_SIGNATURE']) ? $_SERVER['HTTP_STRIPE_SIGNATURE'] : '';
+    $time = preg_match('/(?:^|,)t=(\d+)/', $header, $m) ? (int) $m[1] : 0;
+    preg_match_all('/(?:^|,)v1=([a-f0-9]{64})/', $header, $m);
+    $expected = hash_hmac('sha256', "$time.$payload", $cfg['webhook_secret']);
+    $valid = false;
+    foreach ($m[1] as $signature) $valid = $valid || hash_equals($expected, $signature);
+    if ($cfg['webhook_secret'] === '' || !$valid || abs(time() - $time) > 300) {
+        send_json(400, array('ok' => false, 'error' => 'Invalid signature.'));
+    }
+    $event = json_decode($payload, true);
+    $object = isset($event['data']['object']) ? $event['data']['object'] : array();
+    $meta = isset($object['metadata']) && is_array($object['metadata']) ? $object['metadata'] : array();
+    $test = empty($event['livemode']) ? '[TEST] ' : '';
+    $value = function ($key) use ($meta) { return isset($meta[$key]) ? (string) $meta[$key] : ''; };
+
+    try {
+        if ($event['type'] === 'payment_intent.succeeded' && $value('tour_slug') !== '') {
+            $paid = format_money($object['amount_received'], $object['currency']);
+            mail_team($test . "[Payment received] $paid — " . $value('lead_name') . ' — ' . $value('tour_title'), 'Card payment received', array(
+                'Amount' => $paid,
+                'Name' => $value('lead_name'),
+                'Email' => $value('lead_email'),
+                'Phone / WhatsApp' => $value('lead_phone'),
+                'Tour' => $value('tour_title'),
+                'Departure' => $value('departure_date'),
+                'Travellers' => $value('guests'),
+                'Rooms' => $value('room_summary'),
+                'Advisor' => $value('advisor_agency'),
+                'Total Price' => format_money((int) $value('net_total_cents'), $object['currency']),
+                'Still to pay' => format_money((int) $value('remaining_balance_cents'), $object['currency']),
+                'Stripe payment' => $object['id'],
+                'Next' => 'The booking email with the traveller details arrives separately. If it is not there within 15 minutes, the customer closed the page too early: contact them for the details. The payment is complete.',
+            ), $value('lead_email'));
+        } elseif ($event['type'] === 'checkout.session.completed' && $value('installment_number') !== ''
+            && isset($object['payment_status']) && $object['payment_status'] === 'paid') {
+            $paid = format_money($object['amount_total'], $object['currency']);
+            $part = $value('installment_number') . '/' . $value('total_installments');
+            mail_team($test . "[Installment paid] [" . $value('booking_reference') . "] $paid ($part)", 'Installment paid', array(
+                'Booking Ref' => $value('booking_reference'),
+                'Amount' => $paid,
+                'Installment' => $part,
+                'Due date' => $value('due_date'),
+                'Email' => $value('lead_email'),
+                'Tour' => $value('tour_title'),
+            ), $value('lead_email'));
+        }
+    } catch (Exception $e) {
+        error_log('[payments.php] Webhook email failed: ' . $e->getMessage());
+        send_json(500, array('ok' => false, 'error' => 'The notification could not be sent.'));
+    }
+    send_json(200, array('received' => true));
+}
+
+// notify.php only needs the functions above.
+if (defined('ATLAS_PAYMENTS_AS_LIBRARY')) return;
+
+$action = isset($_GET['action']) ? $_GET['action'] : '';
+$cfg = stripe_config();
+$ready = count($cfg['missing']) === 0;
+$now = time();
+
+if ($action === 'config') {
+    send_json(200, array(
+        'configured' => $ready,
+        'publishableKey' => $ready ? $cfg['publishable_key'] : null,
+        'mode' => $cfg['mode'],
+        'advisorCards' => $ready && count($cfg['advisor_codes']) > 0,
+        'missing' => $cfg['missing'],
+    ));
+}
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Allow: POST');
+    send_json(405, array('ok' => false, 'error' => 'Use POST.'));
+}
+if ($action === 'webhook') handle_webhook($cfg);
+if (!in_array($action, array('create', 'finalize', 'promo'), true)) {
+    send_json(404, array('ok' => false, 'error' => 'Unknown request.'));
+}
+if (!$ready) send_json(503, array('ok' => false, 'error' => 'Card payment is not available right now.'));
+if (rate_limited('pay', 40)) send_json(429, array('ok' => false, 'error' => 'Too many requests. Please try again in a few minutes.'));
+
+$body = json_decode((string) file_get_contents('php://input', false, null, 0, 65536), true);
+if (!is_array($body)) $body = array();
+$field = function ($key, $max) use ($body) { return clean_line(isset($body[$key]) ? $body[$key] : '', $max); };
+
+if ($action === 'finalize') {
+    $id = $field('paymentIntentId', 120);
+    $reference = $field('bookingReference', 40);
+    if (preg_match('/^pi_[A-Za-z0-9_]+$/', $id) !== 1 || preg_match('/^[A-Za-z0-9-]{4,40}$/', $reference) !== 1) {
+        send_json(400, array('ok' => false, 'error' => 'Invalid payment details.'));
+    }
+    try {
+        $pi = stripe_api($cfg, 'GET', "payment_intents/$id");
+        $meta = $pi['metadata'];
+        if (empty($meta['tour_slug'])) send_json(400, array('ok' => false, 'error' => 'Invalid payment details.'));
+        if ($pi['status'] !== 'succeeded') {
+            send_json(402, array('ok' => false, 'verified' => false, 'status' => $pi['status'], 'error' => $pi['status'] === 'processing'
+                ? 'Your payment is still being processed. Please do not pay again. We will email you as soon as it goes through.'
+                : 'The payment has not gone through. You have not been charged.'));
+        }
+        // The first reference stays, so repeating this call never makes a second booking.
+        if (!empty($meta['booking_reference'])) {
+            $reference = $meta['booking_reference'];
+        } else {
+            stripe_api($cfg, 'POST', "payment_intents/$id", array('metadata' => array('booking_reference' => $reference)), "ref-$id-$reference");
+        }
+        $currency = strtoupper($pi['currency']);
+        $installments = stored_installments($meta, $currency);
+        $links = array();
+        foreach ($installments as $k => $item) {
+            if ($item['paymentLinkUrl'] !== null) continue;
+            $n = $item['installmentNumber'];
+            $of = $item['totalInstallments'];
+            try {
+                $price = stripe_api($cfg, 'POST', 'prices', array(
+                    'currency' => $pi['currency'], 'unit_amount' => $item['amountCents'],
+                    'product_data' => array('name' => mb_substr($meta['tour_title'], 0, 110, 'UTF-8') . " — Installment $n/$of ($reference)"),
+                ), "price-$id-$n");
+                $link = stripe_api($cfg, 'POST', 'payment_links', array(
+                    'line_items' => array(array('price' => $price['id'], 'quantity' => 1)),
+                    'restrictions' => array('completed_sessions' => array('limit' => 1)),
+                    'metadata' => array(
+                        'booking_reference' => $reference, 'parent_payment_intent_id' => $id,
+                        'installment_number' => $n, 'total_installments' => $of, 'due_date' => $item['dueDate'],
+                        'lead_email' => $meta['lead_email'], 'tour_title' => $meta['tour_title'],
+                    ),
+                    'after_completion' => array('type' => 'hosted_confirmation', 'hosted_confirmation' => array(
+                        'custom_message' => "Thank you. We have received installment $n of $of for booking $reference.",
+                    )),
+                ), "link-$id-$n");
+                $installments[$k]['paymentLinkUrl'] = $link['url'];
+                $links["installment_$n"] = $item['amountCents'] . '|' . $item['dueDate'] . '|' . $link['url'];
+            } catch (StripeError $e) {
+                error_log("[payments.php] Payment link $n for $id failed: " . $e->getMessage());
+            }
+        }
+        if ($links) {
+            stripe_api($cfg, 'POST', "payment_intents/$id", array('metadata' => $links));
+        }
+        send_json(200, array(
+            'ok' => true, 'verified' => true, 'status' => 'succeeded', 'paymentIntentId' => $id, 'bookingReference' => $reference,
+            'amountPaidCents' => $pi['amount_received'], 'currency' => $currency,
+            'paymentPlan' => $meta['payment_plan'], 'installmentTerms' => (int) $meta['installment_terms'],
+            'grossTotalCents' => (int) $meta['gross_total_cents'],
+            'promoCode' => !empty($meta['promo_code']) ? $meta['promo_code'] : null,
+            'promoDiscountCents' => (int) $meta['promo_discount_cents'],
+            'fullPayDiscountCents' => (int) $meta['full_pay_discount_cents'],
+            'netTotalCents' => (int) $meta['net_total_cents'],
+            'remainingBalanceCents' => (int) $meta['remaining_balance_cents'],
+            'installments' => $installments,
+        ));
+    } catch (StripeError $e) {
+        error_log("[payments.php] Checking payment $id failed: " . $e->getMessage());
+        send_json(502, array('ok' => false, 'error' => 'We could not check your payment with Stripe just now.'));
+    }
+}
+
+$data = include __DIR__ . '/payment-data.php';
+if (!is_array($data)) send_json(500, array('ok' => false, 'error' => 'Card payment is not available right now.'));
+$order = resolve_order($data, $body, $now);
+if (isset($order['error'])) send_json(400, array('ok' => false, 'valid' => false, 'error' => $order['error']));
+
+$plan = isset($body['paymentPlan']) && $body['paymentPlan'] === 'full_pay' ? 'full_pay' : 'deposit_installments';
+$terms = isset($body['installmentTerms']) ? $body['installmentTerms'] : 2;
+
+if ($action === 'promo') {
+    $check = find_promo($cfg, $data, isset($body['code']) ? $body['code'] : '', $order, $now);
+    if (isset($check['error'])) send_json(200, array('ok' => true, 'valid' => false, 'error' => $check['error']));
+    $promo = $check['promo'];
+    unset($promo['maxUses'], $promo['expiresAt'], $promo['active']);
+    send_json(200, array(
+        'ok' => true, 'valid' => true, 'promo' => $promo,
+        'breakdown' => payment_plan($order['gross'], $order['currency'], $order['multiDay'], $plan, $terms, $order['date'], $promo, $now),
+    ));
+}
+
+$name = $field('leadName', 120);
+$email = $field('leadEmail', 254);
+if ($name === '' || !valid_email($email)) {
+    send_json(400, array('ok' => false, 'error' => 'Please fill in the lead traveller name and a valid email address.'));
+}
+$promo = null;
+if ($field('promoCode', 40) !== '') {
+    $check = find_promo($cfg, $data, $body['promoCode'], $order, $now);
+    if (isset($check['error'])) send_json(400, array('ok' => false, 'error' => $check['error']));
+    $promo = $check['promo'];
+}
+
+// Advisors pay the published price less 20%, in full, and need a code the site owner gave them.
+$agency = '';
+if (!empty($body['advisorCode'])) {
+    $code = $field('advisorCode', 80);
+    foreach ($cfg['advisor_codes'] as $known => $label) {
+        if (hash_equals((string) $known, $code)) $agency = $label !== '' ? $label : 'Advisor';
+    }
+    if ($agency === '') send_json(403, array('ok' => false, 'error' => 'This advisor payment code is not valid.'));
+    $plan = 'full_pay';
+}
+$quote = payment_plan($order['gross'], $order['currency'], $order['multiDay'], $plan, $terms, $order['date'], $promo, $now);
+if ($agency !== '') {
+    if (isset($body['applyFullPayDiscount']) && $body['applyFullPayDiscount'] === false) {
+        $quote['netTotalCents'] += $quote['fullPayDiscountCents'];
+        $quote['fullPayDiscountCents'] = 0;
+    }
+    $quote['chargeNowCents'] = $quote['netTotalCents'] - js_round($quote['netTotalCents'] * 0.2);
+    $quote['netTotalCents'] = $quote['chargeNowCents'];
+}
+
+try {
+    $sold = 0;
+    foreach (paid_payments($cfg, "metadata['tour_slug']:'{$order['slug']}' AND metadata['departure_date']:'{$order['date']}'") as $pi) {
+        $sold += (int) $pi['metadata']['guests'];
+    }
+    $free = max(0, $order['left'] - $sold);
+    if ($order['guests'] > $free) {
+        send_json(409, array('ok' => false, 'error' => $free > 0
+            ? "Only $free " . ($free === 1 ? 'place is' : 'places are') . ' left on this date. Please choose fewer travellers or another date.'
+            : 'This date has just sold out. Please choose another date.'));
+    }
+
+    $metadata = array(
+        'tour_slug' => $order['slug'], 'tour_title' => mb_substr($order['title'], 0, 200, 'UTF-8'),
+        'departure_date' => $order['date'], 'guests' => $order['guests'],
+        'payment_plan' => $quote['paymentPlan'], 'installment_terms' => $quote['installmentTerms'],
+        'gross_total_cents' => $quote['grossTotalCents'], 'promo_code' => (string) $quote['promoCode'],
+        'promo_discount_cents' => $quote['promoDiscountCents'], 'full_pay_discount_cents' => $quote['fullPayDiscountCents'],
+        'net_total_cents' => $quote['netTotalCents'], 'remaining_balance_cents' => $quote['remainingBalanceCents'],
+        'lead_name' => $name, 'lead_email' => $email, 'lead_phone' => $field('leadPhone', 60),
+        'room_summary' => $field('roomSummary', 200), 'advisor_agency' => $agency,
+    );
+    foreach ($quote['installmentSchedule'] as $item) {
+        $metadata['installment_' . $item['installmentNumber']] = $item['amountCents'] . '|' . $item['dueDate'] . '|';
+    }
+    $params = array(
+        'amount' => $quote['chargeNowCents'], 'currency' => strtolower($quote['currency']),
+        // Only methods that confirm at once: the page shows a confirmed booking right after paying.
+        'payment_method_types' => $agency === '' ? array('card', 'klarna') : array('card'),
+        'receipt_email' => $email, 'metadata' => $metadata,
+        'description' => "{$order['title']} — " . ($quote['paymentPlan'] === 'full_pay' ? 'full payment' : '10% deposit')
+            . " ({$order['guests']} travellers, {$order['date']})",
+    );
+    try {
+        $pi = stripe_api($cfg, 'POST', 'payment_intents', $params);
+    } catch (StripeError $e) {
+        // Klarna may be off in the account or not offered for this currency or amount.
+        if ($e->status !== 400 || count($params['payment_method_types']) === 1) throw $e;
+        $params['payment_method_types'] = array('card');
+        $pi = stripe_api($cfg, 'POST', 'payment_intents', $params);
+    }
+    send_json(200, array('ok' => true, 'clientSecret' => $pi['client_secret'], 'paymentIntentId' => $pi['id'], 'breakdown' => $quote));
+} catch (StripeError $e) {
+    error_log('[payments.php] Creating a payment failed: ' . $e->getMessage());
+    send_json(502, array('ok' => false, 'error' => 'Card payment could not be started. Please try again, or choose bank transfer.'));
+}

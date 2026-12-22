@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
+import { useCardPayment } from '../utils/cardPayment';
 import {
   Check,
   Calendar,
@@ -36,7 +37,7 @@ import { RoomingSelector } from '../components/RoomingSelector';
 import { DayTourCalendarPicker } from '../components/DayTourCalendarPicker';
 import { DayTourPricingSelector } from '../components/DayTourPricingSelector';
 import { AdvisorClientVoucher } from '../components/AdvisorClientVoucher';
-import { StripePaymentForm } from '../components/StripePaymentForm';
+import { finalizeCardPayment, StripePaymentForm } from '../components/StripePaymentForm';
 import { MultiDayTravellersForm } from '../components/MultiDayTravellersForm';
 import { calculateDayTourPricing } from '../utils/dayTourPricing';
 import { trackLead, trackPurchase } from '../utils/analytics';
@@ -210,24 +211,11 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
   const [confirmedEmailSent, setConfirmedEmailSent] = useState<boolean | null>(null);
   const [copiedLinkIndex, setCopiedLinkIndex] = useState<number | null>(null);
 
-  // Card payment and promo codes need the payment server, which static hosting
-  // does not have. Without it this page takes booking requests by email.
-  const [cardPaymentAvailable, setCardPaymentAvailable] = useState(false);
+  // Without card payment this page takes booking requests by email.
+  const { available: cardPaymentAvailable } = useCardPayment();
   useEffect(() => {
-    let active = true;
-    fetch('/api/stripe/config')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { configured?: boolean; publishableKey?: string | null } | null) => {
-        if (active && data?.configured && data.publishableKey) {
-          setCardPaymentAvailable(true);
-          setPaymentMethod('stripe');
-        }
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-    };
-  }, []);
+    if (cardPaymentAvailable) setPaymentMethod('stripe');
+  }, [cardPaymentAvailable]);
   const finalizedPiRef = useRef<Set<string>>(new Set());
 
   const isDayTour = tour.tour_type === 'day' || tour.days === 1;
@@ -682,22 +670,13 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
       const preGeneratedRef = generateBookingReference(activeTourCode, activeDepartureDate);
 
       try {
-        const res = await fetch('/api/stripe/finalize-payment', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            paymentIntentId,
-            bookingReference: preGeneratedRef,
-          }),
-        });
-
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.verified) {
+        const { ok, data } = await finalizeCardPayment(paymentIntentId, preGeneratedRef);
+        if (!ok || !data.verified) {
           finalizedPiRef.current.delete(paymentIntentId);
           setAvailabilityError(
-            typeof data.error === 'string'
+            typeof data.error === 'string' && data.verified === false
               ? data.error
-              : 'Could not verify Stripe payment status. Please contact support with your payment receipt.'
+              : `Your payment may have gone through, but we could not finish your booking. Please do not pay again. Email info@atlasglobaltours.com with this payment number: ${paymentIntentId}`
           );
           setIsSubmitting(false);
           setIsFinalizingReturn(false);
@@ -751,7 +730,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
 
         // 2. Save confirmed booking with Stripe payment details & installment Payment Links
         const newBooking = addBooking({
-          reference: preGeneratedRef,
+          reference: typeof data.bookingReference === 'string' ? data.bookingReference : preGeneratedRef,
           tourCode: activeTourCode,
           tourType: activeTourType,
           tourId: draftOverride?.tourId || tour.id,
@@ -889,9 +868,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
       } catch (err) {
         finalizedPiRef.current.delete(paymentIntentId);
         setAvailabilityError(
-          err instanceof Error
-            ? err.message
-            : 'Unable to finalize booking after payment. Please contact support.'
+          `Your payment may have gone through, but we could not finish your booking. Please do not pay again. Email info@atlasglobaltours.com with this payment number: ${paymentIntentId}`
         );
       } finally {
         setIsSubmitting(false);
@@ -1161,12 +1138,11 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                 </>
               ) : confirmedEmailSent === false ? (
                 <>
-                  Your reservation has been confirmed and saved to your Traveller Portal under{' '}
-                  <strong className="text-foreground">{confirmedBooking.leadEmail || leadEmail}</strong>. You can print or download your official voucher below.
+                  Your payment went through and your booking is confirmed. We could not email you a copy, so please note your booking code below.
                 </>
               ) : (
                 <>
-                  Your reservation has been confirmed. A confirmation receipt and detailed travel briefing has been sent to{' '}
+                  Your booking is confirmed. We have sent a confirmation to{' '}
                   <strong className="text-foreground">{confirmedBooking.leadEmail || leadEmail}</strong>.
                 </>
               )}
@@ -1631,7 +1607,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                             >
                               <Calendar className="size-3.5" />
                               <span>
-                                Switch to {formatShortUtcDate(nextInstantBookableDeparture.start_date)} (Book online)
+                                Switch to {formatShortUtcDate(nextInstantBookableDeparture.start_date)} {cardPaymentAvailable ? '(Instant Book)' : '(Book online)'}
                               </span>
                             </button>
                           )}
@@ -1665,7 +1641,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                               onClick={() => setSelectedDepartureId(nextInstantBookableDeparture.id)}
                               className="text-[0.7rem] font-semibold text-primary hover:underline cursor-pointer"
                             >
-                              Or pick {formatShortUtcDate(nextInstantBookableDeparture.start_date)} to book online &rarr;
+                              Or pick {formatShortUtcDate(nextInstantBookableDeparture.start_date)} {cardPaymentAvailable ? 'for instant booking' : 'to book online'} &rarr;
                             </button>
                           )}
                         </div>
@@ -2701,7 +2677,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                 <div className="rounded-lg bg-primary/5 border border-primary/15 p-3 space-y-1.5">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-semibold text-foreground">
-                      {activeBreakdown.paymentPlan === 'full_pay' ? 'First Payment (100%):' : 'First Payment (10% Deposit):'}
+                      {activeBreakdown.paymentPlan === 'full_pay' ? `${paymentMethod === 'stripe' ? 'Due Today' : 'First Payment'} (100%):` : `${paymentMethod === 'stripe' ? 'Due Today' : 'First Payment'} (10% Deposit):`}
                     </span>
                     <span className="font-mono text-sm font-bold text-primary">
                       {formatExactCurrency(activeBreakdown.chargeNowCents, tour.currency)}

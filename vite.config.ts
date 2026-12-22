@@ -2,6 +2,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import fs from 'fs';
+import { buildPaymentDataPhp } from './server/paymentData';
 import {defineConfig, Plugin} from 'vite';
 import {TOURS_DATA} from './src/data/toursData.ts';
 import {
@@ -160,8 +161,11 @@ function agentFilesPlugin(): Plugin {
       );
       write('mcp-data.json', JSON.stringify(buildStaticMcpBundle(TOURS_DATA)));
       fs.copyFileSync(path.resolve(__dirname, 'server/static/mcp.php'), path.join(outDir, 'mcp.php'));
-      // Form notifications (contact, inquiries, newsletter) emailed via Hostinger SMTP.
-      fs.copyFileSync(path.resolve(__dirname, 'server/static/notify.php'), path.join(outDir, 'notify.php'));
+      // Form notifications via Hostinger SMTP, and card payments via Stripe.
+      for (const file of ['atlas-lib.php', 'notify.php', 'payments.php']) {
+        fs.copyFileSync(path.resolve(__dirname, 'server/static', file), path.join(outDir, file));
+      }
+      write('payment-data.php', buildPaymentDataPhp(TOURS_DATA));
 
       // Last: every HTML page gets exactly one Google tag right after <head>
       // (new static pages included); the build fails if a page can't.

@@ -24,6 +24,27 @@ function getStripePromise(publishableKey: string): Promise<Stripe | null> {
   return stripePromiseCache.get(publishableKey)!;
 }
 
+/** Checks the payment with Stripe on the server; tries once more if the first call fails. */
+export async function finalizeCardPayment(
+  paymentIntentId: string,
+  bookingReference: string
+): Promise<{ ok: boolean; data: Record<string, any> }> {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      const res = await fetch('/api/stripe/finalize-payment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ paymentIntentId, bookingReference }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.status < 500 || attempt === 2) return { ok: res.ok, data };
+    } catch (err) {
+      if (attempt === 2) throw err;
+    }
+    await new Promise((resolve) => window.setTimeout(resolve, 1500));
+  }
+}
+
 export interface StripePaymentFormProps {
   tourId: string;
   tourSlug: string;
@@ -43,6 +64,8 @@ export interface StripePaymentFormProps {
   localBreakdown: PaymentPlanBreakdown;
   onBeforeRedirect: (paymentIntentId: string) => void;
   onPaymentSuccess: (paymentIntentId: string) => Promise<void>;
+  /** Set for an advisor booking: the server then charges the net price. */
+  advisor?: { code: string; applyFullPayDiscount: boolean };
 }
 
 interface InnerCheckoutFormProps {
@@ -211,6 +234,7 @@ export const StripePaymentForm: React.FC<StripePaymentFormProps> = ({
   localBreakdown,
   onBeforeRedirect,
   onPaymentSuccess,
+  advisor,
 }) => {
   const [publishableKey, setPublishableKey] = useState<string | null>(
     () => (import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY || '').trim() || null
@@ -242,7 +266,7 @@ export const StripePaymentForm: React.FC<StripePaymentFormProps> = ({
         }
         if (!data.configured) {
           setInitError(
-            'Stripe keys are not active on the server yet. Please verify STRIPE_SECRET_KEY and VITE_STRIPE_PUBLISHABLE_KEY in Settings -> Secrets.'
+            'Card payment is not available right now.'
           );
         }
       } catch {
@@ -292,6 +316,8 @@ export const StripePaymentForm: React.FC<StripePaymentFormProps> = ({
             leadName,
             leadEmail,
             leadPhone,
+            advisorCode: advisor?.code,
+            applyFullPayDiscount: advisor?.applyFullPayDiscount,
           }),
         });
 
@@ -347,6 +373,8 @@ export const StripePaymentForm: React.FC<StripePaymentFormProps> = ({
     leadName,
     leadEmail,
     leadPhone,
+    advisor?.code,
+    advisor?.applyFullPayDiscount,
     retryCounter,
   ]);
 
@@ -363,7 +391,7 @@ export const StripePaymentForm: React.FC<StripePaymentFormProps> = ({
         <div className="flex items-start gap-2.5 text-xs text-destructive">
           <AlertCircle className="size-4 shrink-0 mt-0.5" />
           <div>
-            <p className="font-semibold">Stripe Checkout Unavailable</p>
+            <p className="font-semibold">Card payment did not start</p>
             <p className="mt-1 opacity-90">{initError}</p>
           </div>
         </div>
@@ -372,7 +400,7 @@ export const StripePaymentForm: React.FC<StripePaymentFormProps> = ({
           onClick={() => setRetryCounter((c) => c + 1)}
           className="rounded-md border border-destructive/40 bg-background px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted transition-colors cursor-pointer"
         >
-          Retry Payment Setup
+          Try again
         </button>
       </div>
     );
@@ -383,7 +411,7 @@ export const StripePaymentForm: React.FC<StripePaymentFormProps> = ({
       <div className="rounded-xl border border-border bg-background p-6 flex flex-col items-center justify-center gap-2.5 text-center">
         <Loader2 className="size-5 animate-spin text-primary" />
         <p className="text-xs font-medium text-muted-foreground">
-          Preparing secure Stripe payment form (Cards, Apple Pay, Google Pay, Klarna)...
+          Preparing the secure payment form...
         </p>
       </div>
     );
