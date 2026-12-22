@@ -3,7 +3,6 @@ import {
   Briefcase,
   User,
   Shield,
-  CreditCard,
   Percent,
   Calendar,
   Users,
@@ -73,6 +72,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
     logout,
     bookings,
     createAdvisorBooking,
+    cancelBooking,
   } = useAuth();
 
   const { tours, siteContent, bookDepartureSeats } = useTours();
@@ -143,17 +143,14 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
     },
   ]);
 
-  // Agency Credit / Debit Card State
+  // Agency contact name
   const [cardholderName, setCardholderName] = useState('');
-  const [cardNumber, setCardNumber] = useState('4242 •••• •••• 4242');
-  const [cardExpiry, setCardExpiry] = useState('12/28');
-  const [cardCvc, setCardCvc] = useState('382');
-  const [cardType, setCardType] = useState<'credit_card' | 'debit_card'>('credit_card');
 
   // Newly Created Booking for Voucher Modal
   const [createdBooking, setCreatedBooking] = useState<Booking | null>(null);
   const [viewingVoucherBooking, setViewingVoucherBooking] = useState<Booking | null>(null);
   const [bookingSuccessMsg, setBookingSuccessMsg] = useState(false);
+  const [bookingError, setBookingError] = useState('');
 
   // Sync clients array when guestCount changes
   const handleGuestCountChange = (newCount: number) => {
@@ -444,8 +441,9 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
   };
 
   // Handle Booking Submission
-  const handleBookSubmit = (e: React.FormEvent) => {
+  const handleBookSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setBookingError('');
     if (!commissionAgreed) {
       return;
     }
@@ -459,7 +457,6 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
     if (isPastDepartureDate(departureDateStr)) {
       return;
     }
-    const cardLast4 = cardNumber.replace(/\D/g, '').slice(-4) || '4242';
 
     // Decrement live tour departure availability by number of passengers
     const seatUpdate = bookDepartureSeats(selectedTour.id, departureDateStr, guestCount);
@@ -477,8 +474,8 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
       currency: tourCurrency,
       commissionRatePercent: commissionPercent,
       clients,
-      paymentMethod: cardType,
-      cardLast4,
+      paymentMethod: 'credit_card',
+      cardLast4: '',
       cardholderName: cardholderName || currentAdvisor?.name || 'Authorized Advisor',
       specialRequests,
       promoCode: activePromoCode || undefined,
@@ -491,7 +488,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
     });
 
     // Notify admin email (bookings@atlasglobaltours.com)
-    void sendAdminBookingNotification({
+    const notifyResult = await sendAdminBookingNotification({
       reference: newBooking.reference,
       tourCode,
       tourTitle: selectedTour.title,
@@ -514,7 +511,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
       leadName: `${clients[0].firstName} ${clients[0].lastName}`.trim(),
       leadEmail: clients[0].email || currentAdvisor?.email || 'bookings@atlasglobaltours.com',
       leadPhone: clients[0].phone || currentAdvisor?.phone || '',
-      paymentMethod: cardType === 'debit_card' ? 'Debit Card' : 'Credit Card',
+      paymentMethod: 'Bank Transfer (Invoice Requested)',
       specialRequests,
       isAdvisorBooking: true,
       advisorName: currentAdvisor?.name || cardholderName,
@@ -522,8 +519,16 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
       commissionRatePercent: commissionPercent,
     });
 
+    if (!notifyResult.delivered) {
+      cancelBooking(newBooking.reference);
+      setBookingSuccessMsg(false);
+      setBookingError(
+        `We could not send booking ${newBooking.reference} to our team, so it is not reserved. Please email info@atlasglobaltours.com.`
+      );
+      return;
+    }
+
     setCreatedBooking(newBooking);
-    setViewingVoucherBooking(newBooking);
     setBookingSuccessMsg(true);
   };
 
@@ -842,6 +847,12 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
           </button>
         </div>
 
+        {bookingError && (
+          <p role="alert" className="rounded-xl border border-destructive/30 bg-destructive/10 p-4 text-sm font-medium text-destructive">
+            {bookingError}
+          </p>
+        )}
+
         {/* Success Alert if booking created */}
         {bookingSuccessMsg && createdBooking && (
           <div className="rounded-xl border border-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -849,10 +860,10 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
               <CheckCircle className="size-6 text-emerald-600 shrink-0" />
               <div>
                 <strong className="text-emerald-900 dark:text-emerald-200 text-sm block">
-                  Booking Confirmed! Ref: {createdBooking.reference}
+                  Booking request sent. Ref: {createdBooking.reference}
                 </strong>
                 <p className="text-xs text-emerald-700 dark:text-emerald-300">
-                  Payment processed via agency card. Client voucher generated without any financial amounts.
+                  No card has been charged. Our team will confirm the places and send you the payment details.
                 </p>
               </div>
             </div>
@@ -1560,7 +1571,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
               ))}
             </div>
 
-            {/* Step 4: AGENCY PAYMENT WITH OWN CREDIT/DEBIT CARD */}
+            {/* Step 4: AGENCY PAYMENT BY BANK TRANSFER */}
             <div className="rounded-2xl border border-border bg-card p-6 shadow-sm space-y-5">
               <div className="flex items-center justify-between border-b border-border pb-3">
                 <div className="flex items-center gap-2">
@@ -1568,93 +1579,19 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                     4
                   </span>
                   <h2 className="font-display text-lg font-bold text-foreground">
-                    Agency Card Payment (Net Remittance: {formatPrice(netOperatorPayableCents, tourCurrency)})
+                    Agency Payment by Bank Transfer (Net Remittance: {formatPrice(netOperatorPayableCents, tourCurrency)})
                   </h2>
                 </div>
-                <div className="flex items-center gap-2 text-xs">
-                  <CreditCard className="size-4 text-primary" />
-                  <span className="font-semibold text-muted-foreground">PCI Compliant B2B Gateway</span>
-                </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="sm:col-span-2">
-                  <label className="block text-xs font-bold text-foreground mb-1">
-                    Agency Cardholder Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={cardholderName}
-                    onChange={(e) => setCardholderName(e.target.value)}
-                    placeholder="e.g. Sarah Jenkins (Virtuoso Travel LLC)"
-                    className="w-full rounded-lg border border-input bg-background px-3.5 py-2 text-sm text-foreground"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-foreground mb-1">
-                    Card Type
-                  </label>
-                  <select
-                    value={cardType}
-                    onChange={(e) => setCardType(e.target.value as any)}
-                    className="w-full rounded-lg border border-input bg-background px-3.5 py-2 text-sm text-foreground"
-                  >
-                    <option value="credit_card">Agency Credit Card</option>
-                    <option value="debit_card">Agency Debit Card</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div>
-                  <label className="block text-xs font-bold text-foreground mb-1">
-                    Card Number *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={cardNumber}
-                    onChange={(e) => setCardNumber(e.target.value)}
-                    placeholder="4242 •••• •••• 4242"
-                    className="w-full rounded-lg border border-input bg-background px-3.5 py-2 text-sm font-mono text-foreground"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-foreground mb-1">
-                    Expiry Date (MM/YY) *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={cardExpiry}
-                    onChange={(e) => setCardExpiry(e.target.value)}
-                    placeholder="MM/YY"
-                    className="w-full rounded-lg border border-input bg-background px-3.5 py-2 text-sm font-mono text-foreground"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-foreground mb-1">
-                    Security Code (CVC) *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={cardCvc}
-                    onChange={(e) => setCardCvc(e.target.value)}
-                    placeholder="3-digit CVC"
-                    className="w-full rounded-lg border border-input bg-background px-3.5 py-2 text-sm font-mono text-foreground"
-                  />
-                </div>
-              </div>
+              <p className="text-sm text-muted-foreground">
+                No card is needed. We check the places first, then email you the bank transfer details within 24 hours. The booking is confirmed once we have received your payment.
+              </p>
 
               <div className="rounded-xl border border-border bg-muted/30 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <span className="text-xs text-muted-foreground block">
-                    Total Amount Being Charged to Agency Card:
+                    Amount to Pay by Bank Transfer:
                   </span>
                   <span className="font-display text-2xl font-bold text-foreground">
                     {formatPrice(netOperatorPayableCents, tourCurrency)}
@@ -1669,7 +1606,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                   className="rounded-xl bg-primary px-8 py-3.5 text-sm font-bold text-primary-foreground hover:bg-primary/90 transition-all cursor-pointer shadow-lg flex items-center justify-center gap-2 self-start sm:self-auto"
                 >
                   <CheckCircle className="size-4" />
-                  <span>Authorize Payment & Generate Price-Free Voucher</span>
+                  <span>Send Booking Request</span>
                 </button>
               </div>
             </div>
@@ -1807,7 +1744,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
               <div className="rounded-xl border border-border p-4 bg-muted/20 space-y-2">
                 <strong className="text-foreground text-sm block">3. Finance Auditing & Direct Remittance</strong>
                 <p>
-                  When you settle net operator amounts via agency credit or debit card, the Operations and Admin desks automatically audit the dispatch notice.
+                  When you settle net operator amounts by bank transfer, the Operations and Admin desks automatically audit the dispatch notice.
                 </p>
                 <p>
                   The finance department is formally notified with transaction receipts and client manifest verification.

@@ -76,8 +76,8 @@ export const ContactPage: React.FC = () => {
 
     setIsSubmitting(false);
 
-    if (result.configured && !result.delivered) {
-      setSubmitError(result.error || 'Could not deliver your message via email. Please try again.');
+    if (!result.delivered) {
+      setSubmitError('We could not send your message, so our team has not received it. Please try again, or email info@atlasglobaltours.com.');
       return;
     }
 

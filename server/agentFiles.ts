@@ -444,11 +444,12 @@ AddCharset utf-8 .md .txt .xml .json .html .csv
   RewriteRule ^mcp/?$ /mcp.php [L]
   RewriteRule ^mcp-data\\.json$ - [R=404,L]
 
-  # Form notifications (contact, inquiries, newsletter), answered by notify.php,
+  # Form notifications (contact, inquiries, newsletter, bookings), answered by notify.php,
   # which emails them through Hostinger SMTP. The forms post to the same paths
   # as on the Express server.
   RewriteRule ^api/inquiries/notify/?$ /notify.php?type=inquiry [L]
   RewriteRule ^api/newsletter/subscribe/?$ /notify.php?type=newsletter [L]
+  RewriteRule ^api/bookings/notify/?$ /notify.php?type=booking [L]
   RewriteRule ^notify\\.php$ - [L]
 
   # Workspace bootstrap: the static host has no database, so every visitor gets

@@ -968,7 +968,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                 </div>
                 <span className="text-xs font-semibold text-success inline-flex items-center gap-1">
                   <Check className="size-3.5" />
-                  <span>Instant Confirmation</span>
+                  <span>Reply within 24 hours</span>
                 </span>
               </div>
 
@@ -1126,7 +1126,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                   >
                     <span className="block text-xs font-bold text-foreground">10% + Installments</span>
                     <span className="block text-[0.68rem] text-muted-foreground mt-0.5">
-                      {formatExactCurrency(depositPreview.chargeNowCents, tour.currency)} today
+                      {formatExactCurrency(depositPreview.chargeNowCents, tour.currency)} first
                     </span>
                   </button>
 
@@ -1263,7 +1263,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
               {bookingCutoff.instantBookingAllowed && availableSeats > 0 && (
                 <div className="mt-2 flex items-center justify-between rounded-md bg-primary/5 px-2.5 py-1.5 text-xs">
                   <span className="font-medium text-foreground">
-                    {activePaymentBreakdown.paymentPlan === 'full_pay' ? 'Due Today (Full Pay):' : 'Due Today (10% Deposit):'}
+                    {activePaymentBreakdown.paymentPlan === 'full_pay' ? 'First Payment (Full Pay):' : 'First Payment (10% Deposit):'}
                   </span>
                   <span className="font-mono font-bold text-primary">
                     {formatExactCurrency(activePaymentBreakdown.chargeNowCents, tour.currency)}
@@ -1280,7 +1280,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                   <span>Within {bookingCutoff.cutoffLabel} · Inquiry Only</span>
                 </div>
                 <p className="text-[0.72rem] leading-relaxed text-amber-900/90 dark:text-amber-200/90">
-                  Instant online booking closes {bookingCutoff.cutoffWindowText}
+                  Online booking closes {bookingCutoff.cutoffWindowText}
                   {bookingCutoff.cutoffDate ? ` (${formatCutoffDeadline(bookingCutoff)})` : ''}.
                   Please send an inquiry so our operations desk can confirm last-minute availability.
                 </p>
@@ -1351,8 +1351,8 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                 <Check className="size-3.5 text-success shrink-0" />
                 <span>
                   {isDayTour
-                    ? 'Instant booking open until 48 hours before departure'
-                    : 'Instant booking open until 7 days before departure'}
+                    ? 'Online booking open until 48 hours before departure'
+                    : 'Online booking open until 7 days before departure'}
                 </span>
               </div>
             </div>

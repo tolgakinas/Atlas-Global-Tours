@@ -1,3 +1,5 @@
+import { trackLead } from './analytics';
+
 export interface BookingEmailNotificationRequest {
   reference: string;
   tourCode?: string;
@@ -116,6 +118,10 @@ export async function sendInquiryNotification(
     });
 
     const data = await response.json().catch(() => ({}));
+    // Count only what was delivered. Messages about an existing booking are not new enquiries.
+    if (data.delivered === true && !payload.bookingReference) {
+      trackLead(payload.source, payload.destination);
+    }
     return {
       ok: Boolean(data.ok),
       delivered: Boolean(data.delivered),

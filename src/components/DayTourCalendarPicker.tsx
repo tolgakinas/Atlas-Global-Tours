@@ -542,7 +542,7 @@ export const DayTourCalendarPicker: React.FC<DayTourCalendarPickerProps> = ({
             <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1">
               <span className="inline-flex items-center gap-1.5">
                 <span className="size-1.5 rounded-full bg-emerald-500" />
-                <span>Instant Book</span>
+                <span>Book online</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="size-1.5 rounded-full bg-amber-500" />

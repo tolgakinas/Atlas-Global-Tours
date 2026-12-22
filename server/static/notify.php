@@ -1,11 +1,12 @@
 <?php
 /**
  * Form notifications for the static Hostinger deployment, where the Express
- * server (server.ts) does not run. .htaccess routes the two public form
+ * server (server.ts) does not run. .htaccess routes the public form
  * endpoints here, so the React forms work unchanged:
  *
  *   POST /api/inquiries/notify     -> notify.php?type=inquiry
  *   POST /api/newsletter/subscribe -> notify.php?type=newsletter
+ *   POST /api/bookings/notify      -> notify.php?type=booking
  *
  * Mail goes out through Hostinger SMTP (smtp.hostinger.com:465, SSL). The
  * mailbox login is NOT in this repository: it is read from a PHP file one
@@ -23,7 +24,12 @@
  *
  * Responses keep the shape of the Express endpoints (ok, delivered,
  * configured, provider, recipient, error, hint), which the forms read.
- * Keep the validation in step with /api/inquiries/notify in server.ts.
+ * Keep the validation in step with the same endpoints in server.ts.
+ *
+ * A booking is a request: no payment is taken here. The team gets every detail;
+ * the traveller gets a short acknowledgement. That copy goes to an address typed
+ * into a public form, so it holds no free text from the form: the tour title
+ * comes from mcp-data.json and the rest must match strict formats.
  */
 
 header('Cache-Control: no-store');
@@ -177,6 +183,22 @@ function build_email($title, $rows, $footer) {
     return array($text, $html);
 }
 
+/** The published title of a tour, or '' when the slug is not one of ours. */
+function tour_title($slug) {
+    $data = json_decode((string) @file_get_contents(__DIR__ . '/mcp-data.json'), true);
+    if (!is_array($data) || empty($data['tours'])) return '';
+    foreach ($data['tours'] as $tour) {
+        if (isset($tour['summary']['slug']) && $tour['summary']['slug'] === $slug) return $tour['summary']['title'];
+    }
+    return '';
+}
+
+/** A price such as "USD 1,250.00", or '' for anything else. */
+function clean_price($value) {
+    $value = clean_line($value, 40);
+    return preg_match('/^-?[A-Z]{3}\s?[\d.,]+$/u', $value) === 1 ? $value : '';
+}
+
 // ---------------------------------------------------------------------------
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -185,7 +207,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 $type = isset($_GET['type']) ? $_GET['type'] : '';
-if ($type !== 'inquiry' && $type !== 'newsletter') {
+if ($type !== 'inquiry' && $type !== 'newsletter' && $type !== 'booking') {
     send_json(404, array('ok' => false, 'error' => 'Unknown form.'));
 }
 
@@ -226,6 +248,51 @@ if ($type === 'inquiry') {
     $subject = '[' . $source . ($ref !== '' ? " [$ref]" : '') . '] ' . $name . ($destination !== '' ? " — $destination" : '');
     list($text, $html) = build_email("New message from $name", $rows, "Reply directly to this email to respond to $email.");
     $replyTo = $email;
+} elseif ($type === 'booking') {
+    $field = function ($key, $max) use ($body) { return clean_line(isset($body[$key]) ? $body[$key] : '', $max); };
+    $block = function ($key, $max) use ($body) { return clean_text(isset($body[$key]) ? $body[$key] : '', $max); };
+    $reference = $field('reference', 40);
+    $title = tour_title($field('tourSlug', 160));
+    $departure = $field('departureDate', 20);
+    $name = $field('leadName', 120);
+    $email = $field('leadEmail', 254);
+    $guests = isset($body['guests']) && is_int($body['guests']) ? $body['guests'] : 0;
+    if (preg_match('/^[A-Za-z0-9-]{4,40}$/', $reference) !== 1 || $title === '' || $name === '' || !valid_email($email)
+        || preg_match('/^(\d{4}-\d{2}-\d{2}|Flexible)$/', $departure) !== 1) {
+        send_json(400, array('ok' => false, 'error' => 'Missing or invalid booking details.'));
+    }
+    if ($guests < 1 || $guests > 50) {
+        send_json(400, array('ok' => false, 'error' => 'Invalid passenger count.'));
+    }
+    $total = clean_price(isset($body['totalPriceFormatted']) ? $body['totalPriceFormatted'] : '');
+    $firstPayment = clean_price(isset($body['depositFormatted']) ? $body['depositFormatted'] : '');
+    $isAdvisor = !empty($body['isAdvisorBooking']);
+    $rows = array(
+        'Status' => 'Booking request. No payment has been taken and no invoice has been sent.',
+        'Booking Ref' => $reference,
+        'Tour' => $title,
+        'Tour Code' => $field('tourCode', 20),
+        'Departure' => $departure,
+        'Travellers' => (string) $guests,
+        'Name' => $name,
+        'Email' => $email,
+        'Phone / WhatsApp' => $field('leadPhone', 60),
+        'Nationality' => $field('leadNationality', 80),
+        'Total Price' => $total,
+        'First Payment' => $firstPayment,
+        'Payment Plan' => $field('paymentPlanLabel', 120),
+        'Discount' => $field('discountFormatted', 60),
+        'Promo Code' => trim($field('promoCode', 40) . ' ' . $field('promoDiscountFormatted', 60)),
+        'Payment Method' => $isAdvisor ? 'Advisor portal (no card was charged)' : $field('paymentMethod', 60),
+        'Rooms' => $field('roomSummary', 240),
+        'Requests' => $block('specialRequests', 1200),
+        'Traveller Details' => $block('travellerManifestSummary', 4000),
+        'Flights' => $block('flightSummary', 800),
+        'Advisor' => trim($field('advisorName', 120) . ' ' . $field('agencyName', 140)),
+    );
+    $subject = "[Booking Request] [$reference] $name — $title";
+    list($text, $html) = build_email('New booking request', $rows, "Reply directly to this email to respond to $email.");
+    $replyTo = $email;
 } else {
     $email = strtolower(clean_line(isset($body['email']) ? $body['email'] : '', 254));
     if (!valid_email($email)) {
@@ -261,6 +328,27 @@ try {
 }
 
 $result = array('ok' => true, 'delivered' => true, 'configured' => true, 'provider' => 'smtp', 'recipient' => $recipient);
+if ($type === 'booking') {
+    // The team has the request by now, so a failed copy must not fail the request.
+    $result['travelerDelivered'] = false;
+    if (!$isAdvisor) {
+        list($copyText, $copyHtml) = build_email('We have received your booking request', array(
+            'Booking Ref' => $reference,
+            'Tour' => $title,
+            'Departure' => $departure,
+            'Travellers' => (string) $guests,
+            'Total Price' => $total,
+            'First Payment' => $firstPayment,
+            'What happens next' => 'We will check your places and email you the bank transfer details within 24 hours. Your booking is confirmed once we have received your first payment. You have not been charged.',
+        ), 'Questions? Reply to this email. If you did not make this request, you can ignore it.');
+        try {
+            smtp_send($cfg, $email, $recipient, "Your booking request $reference: $title", $copyText, $copyHtml);
+            $result['travelerDelivered'] = true;
+        } catch (Exception $e) {
+            error_log('[notify.php] Traveller copy failed: ' . $e->getMessage());
+        }
+    }
+}
 if ($type === 'newsletter') {
     $result['adminDelivered'] = true;
     $result['voucherCode'] = 'ATLAS150';

@@ -39,6 +39,7 @@ import { AdvisorClientVoucher } from '../components/AdvisorClientVoucher';
 import { StripePaymentForm } from '../components/StripePaymentForm';
 import { MultiDayTravellersForm } from '../components/MultiDayTravellersForm';
 import { calculateDayTourPricing } from '../utils/dayTourPricing';
+import { trackLead, trackPurchase } from '../utils/analytics';
 import { sendAdminBookingNotification, sendInquiryNotification } from '../utils/bookingNotifications';
 import { generateBookingReference, resolveTourCode } from '../utils/bookingReference';
 import {
@@ -137,10 +138,8 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
     if (initialDepartureId && upcomingDepartures.some((d) => d.id === initialDepartureId)) {
       return initialDepartureId;
     }
-    const firstOpen = upcomingDepartures.find(
-      (d) => d.status !== 'sold_out' && d.capacity - d.seats_booked > 0
-    );
-    return firstOpen?.id || upcomingDepartures[0]?.id || '';
+    // Empty means the first departure that can still be booked online (see selectedDeparture).
+    return '';
   });
 
   const [roomSelections, setRoomSelections] = useState<RoomingSelection[]>(() => {
@@ -185,7 +184,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
   const [installmentTerms, setInstallmentTerms] = useState<InstallmentTerms>(
     initialInstallmentTerms || 2
   );
-  const [paymentMethod, setPaymentMethod] = useState<'stripe' | 'wire'>('stripe');
+  const [paymentMethod, setPaymentMethod] = useState<'stripe' | 'wire'>('wire');
   const [agreeTerms, setAgreeTerms] = useState(false);
 
   // Last-minute inquiry form state (for departures 1-7 days before departure)
@@ -211,6 +210,24 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
   const [confirmedEmailSent, setConfirmedEmailSent] = useState<boolean | null>(null);
   const [copiedLinkIndex, setCopiedLinkIndex] = useState<number | null>(null);
 
+  // Card payment and promo codes need the payment server, which static hosting
+  // does not have. Without it this page takes booking requests by email.
+  const [cardPaymentAvailable, setCardPaymentAvailable] = useState(false);
+  useEffect(() => {
+    let active = true;
+    fetch('/api/stripe/config')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { configured?: boolean; publishableKey?: string | null } | null) => {
+        if (active && data?.configured && data.publishableKey) {
+          setCardPaymentAvailable(true);
+          setPaymentMethod('stripe');
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
   const finalizedPiRef = useRef<Set<string>>(new Set());
 
   const isDayTour = tour.tour_type === 'day' || tour.days === 1;
@@ -403,7 +420,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
       : '';
 
     const formattedMessage = [
-      `[Within ${bookingCutoff.cutoffLabel} Inquiry — Instant Booking Closed]`,
+      `[Within ${bookingCutoff.cutoffLabel} Inquiry — Online Booking Closed]`,
       `Tour: ${tour.title}`,
       `Requested Departure: ${resolvedDepartureDate}${
         selectedDepartureTime ? ` at ${selectedDepartureTime}` : ''
@@ -426,7 +443,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
         message: formattedMessage,
       });
 
-      await sendInquiryNotification({
+      const result = await sendInquiryNotification({
         source: `Booking Page — Last-Minute Cutoff Inquiry (${isDayTour ? '<= 48 Hours' : '<= 7 Days'})`,
         name: leadName.trim(),
         email: leadEmail.trim(),
@@ -437,9 +454,10 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
         message: formattedMessage,
       });
 
+      if (!result.delivered) throw new Error('not delivered');
       setInquirySubmitted(true);
     } catch {
-      setInquiryError('We could not send your inquiry right now. Please try again or contact us directly.');
+      setInquiryError('We could not send your inquiry right now. Please try again, or email info@atlasglobaltours.com.');
     } finally {
       setInquirySubmitting(false);
     }
@@ -801,6 +819,14 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
             : 'Pending (traveller can complete later in Traveller Portal)'
           : undefined;
 
+        trackPurchase({
+          reference: newBooking.reference,
+          tourTitle: draftOverride?.tourTitle || tour.title,
+          tourSlug: draftOverride?.tourSlug || tour.slug,
+          amountPaidCents: verifiedAmountPaidCents,
+          currency: verifiedCurrency,
+        });
+
         // 3. Notify operations team & send traveler confirmation email
         const notifyResult = await sendAdminBookingNotification({
           reference: newBooking.reference,
@@ -954,14 +980,11 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
 
     const fullSpecialRequests = [
       `Room Configuration: ${roomSummaryString}`,
+      !cardPaymentAvailable && promoInput.trim() ? `Promo code to check: ${promoInput.trim()}` : '',
       specialRequests ? `Special Requests: ${specialRequests}` : '',
     ]
       .filter(Boolean)
       .join('\n');
-
-    const seatUpdate = selectedDeparture
-      ? bookDepartureSeats(tour.id, selectedDeparture.id || selectedDeparture.start_date, guests)
-      : null;
 
     const tourCode = resolveTourCode(tour);
     const activeTravellers = isMultiDay ? travellers : undefined;
@@ -973,7 +996,69 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
       .filter(Boolean)
       .join('; ');
 
+    const reference = generateBookingReference(tourCode, resolvedDepartureDate);
+
+    const manifestSummary =
+      isMultiDay && activeTravellers && activeTravellers.length > 0
+        ? formatTravellerManifestSummary(activeTravellers, activeFlightDetails)
+        : undefined;
+
+    const flightSummary = isMultiDay
+      ? hasFlightDetails(activeFlightDetails) || activeFlightDetails?.notes?.trim()
+        ? `Arrival: ${formatFlightLegText(activeFlightDetails?.arrival)}\nDeparture: ${formatFlightLegText(
+            activeFlightDetails?.departure
+          )}${activeFlightDetails?.notes?.trim() ? `\nNotes: ${activeFlightDetails.notes.trim()}` : ''}`
+        : 'Pending (traveller can complete later in Traveller Portal)'
+      : undefined;
+
+    const notifyResult = await sendAdminBookingNotification({
+      reference,
+      tourCode,
+      tourTitle: tour.title,
+      tourSlug: tour.slug,
+      departureDate: resolvedDepartureDate,
+      guests,
+      totalPriceFormatted: formatExactCurrency(activeBreakdown.netTotalCents, tour.currency),
+      depositFormatted: formatExactCurrency(activeBreakdown.chargeNowCents, tour.currency),
+      discountFormatted:
+        activeBreakdown.fullPayDiscountCents > 0
+          ? `-${formatExactCurrency(activeBreakdown.fullPayDiscountCents, tour.currency)}`
+          : undefined,
+      promoCode: activeBreakdown.promoCode || undefined,
+      promoDiscountFormatted:
+        activeBreakdown.promoCode && activeBreakdown.promoDiscountCents > 0
+          ? `-${formatExactCurrency(activeBreakdown.promoDiscountCents, tour.currency)}`
+          : undefined,
+      paymentPlanLabel:
+        activeBreakdown.paymentPlan === 'full_pay'
+          ? `Bank Wire — Full Payment${activeBreakdown.fullPayDiscountPercent > 0 ? ' (5% Multi-Day Discount)' : ''}`
+          : `Bank Wire — 10% Deposit + ${activeBreakdown.installmentTerms} Installment${activeBreakdown.installmentTerms > 1 ? 's' : ''}`,
+      currency: tour.currency,
+      leadName,
+      leadEmail,
+      leadPhone,
+      leadNationality,
+      paymentMethod: 'Bank Wire Transfer (Invoice Requested)',
+      roomSummary: roomSummaryString,
+      specialRequests: fullSpecialRequests,
+      travellerManifestSummary: manifestSummary,
+      flightSummary,
+    });
+    // Nothing is reserved unless the team has the request.
+    if (!notifyResult.delivered) {
+      setAvailabilityError(
+        'We could not send your booking request, so nothing has been reserved. Please try again, or email info@atlasglobaltours.com.'
+      );
+      setIsSubmitting(false);
+      return;
+    }
+
+    trackLead('Booking Page: bank transfer booking', tour.title);
+    if (selectedDeparture) {
+      bookDepartureSeats(tour.id, selectedDeparture.id || selectedDeparture.start_date, guests);
+    }
     const newBooking = addBooking({
+      reference,
       tourCode,
       tourType: isMultiDay ? 'multi_day' : 'day',
       tourId: tour.id,
@@ -1005,57 +1090,8 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
       installments: activeBreakdown.installmentSchedule,
     });
 
-    const manifestSummary =
-      isMultiDay && activeTravellers && activeTravellers.length > 0
-        ? formatTravellerManifestSummary(activeTravellers, activeFlightDetails)
-        : undefined;
-
-    const flightSummary = isMultiDay
-      ? hasFlightDetails(activeFlightDetails) || activeFlightDetails?.notes?.trim()
-        ? `Arrival: ${formatFlightLegText(activeFlightDetails?.arrival)}\nDeparture: ${formatFlightLegText(
-            activeFlightDetails?.departure
-          )}${activeFlightDetails?.notes?.trim() ? `\nNotes: ${activeFlightDetails.notes.trim()}` : ''}`
-        : 'Pending (traveller can complete later in Traveller Portal)'
-      : undefined;
-
-    const notifyResult = await sendAdminBookingNotification({
-      reference: newBooking.reference,
-      tourCode,
-      tourTitle: tour.title,
-      tourSlug: tour.slug,
-      departureDate: resolvedDepartureDate,
-      guests,
-      remainingSeats: seatUpdate?.remainingSeats,
-      capacity: seatUpdate?.capacity,
-      totalPriceFormatted: formatExactCurrency(activeBreakdown.netTotalCents, tour.currency),
-      depositFormatted: formatExactCurrency(activeBreakdown.chargeNowCents, tour.currency),
-      discountFormatted:
-        activeBreakdown.fullPayDiscountCents > 0
-          ? `-${formatExactCurrency(activeBreakdown.fullPayDiscountCents, tour.currency)}`
-          : undefined,
-      promoCode: activeBreakdown.promoCode || undefined,
-      promoDiscountFormatted:
-        activeBreakdown.promoCode && activeBreakdown.promoDiscountCents > 0
-          ? `-${formatExactCurrency(activeBreakdown.promoDiscountCents, tour.currency)}`
-          : undefined,
-      paymentPlanLabel:
-        activeBreakdown.paymentPlan === 'full_pay'
-          ? `Bank Wire — Full Payment${activeBreakdown.fullPayDiscountPercent > 0 ? ' (5% Multi-Day Discount)' : ''}`
-          : `Bank Wire — 10% Deposit + ${activeBreakdown.installmentTerms} Installment${activeBreakdown.installmentTerms > 1 ? 's' : ''}`,
-      currency: tour.currency,
-      leadName,
-      leadEmail,
-      leadPhone,
-      leadNationality,
-      paymentMethod: 'Bank Wire Transfer (Invoice Requested)',
-      roomSummary: roomSummaryString,
-      specialRequests: fullSpecialRequests,
-      travellerManifestSummary: manifestSummary,
-      flightSummary,
-    });
     setConfirmedEmailSent(notifyResult.travelerDelivered);
-
-    setConfirmedRemainingSeats(seatUpdate ? seatUpdate.remainingSeats : null);
+    setConfirmedRemainingSeats(null);
     setConfirmedBooking(newBooking);
     setConfirmedBookingRef(newBooking.reference);
     setIsSubmitting(false);
@@ -1091,7 +1127,9 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
     const confirmedCurrency = confirmedBooking.currency || tour.currency;
     const confirmedInstallments = confirmedBooking.installments || [];
     const showInstallments =
-      confirmedBooking.paymentPlan === 'deposit_installments' && confirmedInstallments.length > 0;
+      confirmedBooking.paymentPlan === 'deposit_installments' &&
+      confirmedBooking.paymentStatus !== 'pending' &&
+      confirmedInstallments.length > 0;
 
     return (
       <div className="min-h-screen py-16 bg-paper/40">
@@ -1103,16 +1141,25 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
 
             <span className="eyebrow text-primary">
               {confirmedBooking.paymentStatus === 'pending'
-                ? 'Reservation Held · Wire Invoice Sent'
+                ? 'Booking request received'
                 : confirmedBooking.paymentStatus === 'deposit_paid'
                 ? '10% Deposit Confirmed'
                 : 'Booking Paid & Confirmed'}
             </span>
             <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-foreground">
-              You're heading on your journey!
+              {confirmedBooking.paymentStatus === 'pending'
+                ? 'Thank you, we have your request'
+                : "You're heading on your journey!"}
             </h1>
             <p className="mt-3 text-sm text-muted-foreground max-w-md mx-auto">
-              {confirmedEmailSent === false ? (
+              {confirmedBooking.paymentStatus === 'pending' ? (
+                <>
+                  We will check your places and email the bank transfer details to{' '}
+                  <strong className="text-foreground">{confirmedBooking.leadEmail || leadEmail}</strong> within 24 hours. Your booking is confirmed once we have received your first payment. You have not been charged.
+                  {confirmedEmailSent === false &&
+                    ' We could not email you a copy of this request, so please note your booking code below.'}
+                </>
+              ) : confirmedEmailSent === false ? (
                 <>
                   Your reservation has been confirmed and saved to your Traveller Portal under{' '}
                   <strong className="text-foreground">{confirmedBooking.leadEmail || leadEmail}</strong>. You can print or download your official voucher below.
@@ -1128,7 +1175,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
             <div className="my-7 rounded-xl border border-primary/20 bg-primary/5 p-6 text-left space-y-3">
               <div className="flex items-center justify-between border-b border-border/80 pb-3">
                 <span className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">
-                  Booking / Voucher Code
+                  Booking Code
                 </span>
                 <span className="font-mono text-base font-bold text-primary">
                   {confirmedBookingRef}
@@ -1175,9 +1222,11 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                 <div className="flex items-center justify-between text-xs sm:text-sm">
                   <span className="text-muted-foreground">Credentials &amp; Flights:</span>
                   <span className="font-semibold text-foreground text-right">
-                    Passport, Insurance &amp; Next of Kin saved ·{' '}
+                    {confirmedBooking.paymentStatus === 'pending' ? 'Sent with your request' : 'Passport, Insurance & Next of Kin saved'} ·{' '}
                     {hasFlightDetails(confirmedBooking.flightDetails)
                       ? 'Flights recorded'
+                      : confirmedBooking.paymentStatus === 'pending'
+                      ? 'Flights can follow later'
                       : 'Flights editable in Traveller Portal'}
                   </span>
                 </div>
@@ -1230,7 +1279,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
 
               <div className="flex items-center justify-between text-xs sm:text-sm">
                 <span className="text-muted-foreground">
-                  {confirmedBooking.paymentStatus === 'pending' ? 'Amount Due via Wire:' : 'Paid Today via Stripe:'}
+                  {confirmedBooking.paymentStatus === 'pending' ? 'First Payment by Bank Transfer:' : 'Paid Today via Stripe:'}
                 </span>
                 <span className="font-display text-base font-bold text-primary">
                   {confirmedBooking.paymentStatus === 'pending'
@@ -1321,19 +1370,30 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
             )}
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <button
-                onClick={() => onNavigate('/account')}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-2.5 text-xs font-semibold text-primary-foreground shadow hover:bg-primary/90 transition-colors cursor-pointer"
-              >
-                View in Traveller Portal
-              </button>
-              <button
-                onClick={() => setShowVoucherModal(true)}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-md border border-input bg-background px-6 py-2.5 text-xs font-semibold text-foreground hover:bg-muted transition-colors cursor-pointer"
-              >
-                <Download className="size-3.5" />
-                View & Print Voucher
-              </button>
+              {confirmedBooking.paymentStatus === 'pending' ? (
+                <button
+                  onClick={() => onSelectTour(tour.slug)}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-2.5 text-xs font-semibold text-primary-foreground shadow hover:bg-primary/90 transition-colors cursor-pointer"
+                >
+                  Back to the tour
+                </button>
+              ) : (
+                <>
+                  <button
+                    onClick={() => onNavigate('/account')}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-2.5 text-xs font-semibold text-primary-foreground shadow hover:bg-primary/90 transition-colors cursor-pointer"
+                  >
+                    View in Traveller Portal
+                  </button>
+                  <button
+                    onClick={() => setShowVoucherModal(true)}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-md border border-input bg-background px-6 py-2.5 text-xs font-semibold text-foreground hover:bg-muted transition-colors cursor-pointer"
+                  >
+                    <Download className="size-3.5" />
+                    View & Print Voucher
+                  </button>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -1401,7 +1461,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
               3
             </span>
             <span className={`text-xs font-semibold ${step >= 3 ? 'text-foreground' : 'text-muted-foreground'}`}>
-              Payment & Checkout
+              {cardPaymentAvailable ? 'Payment & Checkout' : 'Payment Plan & Request'}
             </span>
           </div>
         </div>
@@ -1571,7 +1631,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                             >
                               <Calendar className="size-3.5" />
                               <span>
-                                Switch to {formatShortUtcDate(nextInstantBookableDeparture.start_date)} (Instant Book)
+                                Switch to {formatShortUtcDate(nextInstantBookableDeparture.start_date)} (Book online)
                               </span>
                             </button>
                           )}
@@ -1596,7 +1656,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                               <span>Direct Inquiry Contact Form</span>
                             </h4>
                             <p className="text-[0.7rem] text-muted-foreground mt-0.5">
-                              Instant checkout is disabled within {isDayTour ? '48 hours' : '7 days'} of departure. Send your request directly to our team.
+                              Online booking is closed within {isDayTour ? '48 hours' : '7 days'} of departure. Send your request directly to our team.
                             </p>
                           </div>
                           {nextInstantBookableDeparture && (
@@ -1605,7 +1665,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                               onClick={() => setSelectedDepartureId(nextInstantBookableDeparture.id)}
                               className="text-[0.7rem] font-semibold text-primary hover:underline cursor-pointer"
                             >
-                              Or pick {formatShortUtcDate(nextInstantBookableDeparture.start_date)} for instant booking &rarr;
+                              Or pick {formatShortUtcDate(nextInstantBookableDeparture.start_date)} to book online &rarr;
                             </button>
                           )}
                         </div>
@@ -1763,7 +1823,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                               <strong className="text-foreground">
                                 {formatExactCurrency(depositPreview.chargeNowCents, tour.currency)}
                               </strong>{' '}
-                              today, then split the remaining 90% into 1–{installmentEligibility.maxAllowedTerms}{' '}
+                              first, then split the remaining 90% into 1–{installmentEligibility.maxAllowedTerms}{' '}
                               scheduled payments
                               {installmentEligibility.finalDueDate
                                 ? ` (final cutoff ${formatShortUtcDate(installmentEligibility.finalDueDate)}, 7 days before departure).`
@@ -1796,7 +1856,6 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                                   <strong className="text-foreground">
                                     {formatExactCurrency(fullPayPreview.netTotalCents, tour.currency)}
                                   </strong>{' '}
-                                  today{' '}
                                   <span className="text-emerald-700 dark:text-emerald-400 font-semibold">
                                     (Save {formatExactCurrency(fullPayPreview.fullPayDiscountCents, tour.currency)})
                                   </span>
@@ -1807,7 +1866,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                                   <strong className="text-foreground">
                                     {formatExactCurrency(fullPayPreview.netTotalCents, tour.currency)}
                                   </strong>{' '}
-                                  in one seamless payment today.
+                                  in one payment.
                                 </>
                               )}
                             </p>
@@ -2053,7 +2112,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                     }}
                     className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-2.5 text-xs font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-40 transition-colors cursor-pointer"
                   >
-                    <span>Next: Payment & Checkout</span>
+                    <span>{cardPaymentAvailable ? 'Next: Payment & Checkout' : 'Next: Payment Plan & Request'}</span>
                     <ArrowRight className="size-3.5" />
                   </button>
                 </div>
@@ -2064,18 +2123,18 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
               <div className="rounded-xl border border-border bg-card p-6 shadow-sm space-y-6">
                 <div>
                   <h2 className="font-display text-xl font-bold text-foreground">
-                    3. Choose Payment Plan & Complete Checkout
+                    {cardPaymentAvailable ? '3. Choose Payment Plan & Complete Checkout' : '3. Choose Payment Plan & Send Your Request'}
                   </h2>
                   <p className="mt-1 text-xs text-muted-foreground">
                     Reserve your seats with a 10% deposit and flexible installments, or pay in full
-                    {isMultiDay ? ' to unlock an automatic 5% multi-day discount.' : '.'} Free cancellation up to 30 days before departure.
+                    {isMultiDay ? ' to unlock an automatic 5% multi-day discount.' : '.'} {!cardPaymentAvailable && 'You pay by bank transfer, after we have checked your places. No card is needed.'}
                   </p>
                 </div>
 
                 {/* Payment Plan Selector */}
                 <div className="space-y-3">
                   <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    1. Select Payment Plan
+                    Select Payment Plan
                   </label>
 
                   <div className="grid gap-3 sm:grid-cols-2">
@@ -2118,8 +2177,8 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                             <strong className="text-foreground">
                               {formatExactCurrency(depositPreview.chargeNowCents, tour.currency)}
                             </strong>{' '}
-                            today, then split the remaining 90% into up to {installmentEligibility.maxAllowedTerms}{' '}
-                            Stripe payment {installmentEligibility.maxAllowedTerms === 1 ? 'link' : 'links'}
+                            first, then split the remaining 90% into up to {installmentEligibility.maxAllowedTerms}{' '}
+                            {installmentEligibility.maxAllowedTerms === 1 ? 'payment' : 'payments'}
                             {installmentEligibility.finalDueDate
                               ? ` (final cutoff ${formatShortUtcDate(installmentEligibility.finalDueDate)}, 7 days before departure).`
                               : ' (final cutoff 7 days before departure).'}
@@ -2156,7 +2215,6 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                             <strong className="text-foreground">
                               {formatExactCurrency(fullPayPreview.netTotalCents, tour.currency)}
                             </strong>{' '}
-                            today{' '}
                             <span className="line-through opacity-70">
                               {formatExactCurrency(
                                 grossTotalCents - fullPayPreview.promoDiscountCents,
@@ -2173,7 +2231,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                             <strong className="text-foreground">
                               {formatExactCurrency(fullPayPreview.netTotalCents, tour.currency)}
                             </strong>{' '}
-                            in one seamless payment today.
+                            in one payment.
                           </>
                         )}
                       </div>
@@ -2318,14 +2376,14 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                           onKeyDown={(e) => {
                             if (e.key === 'Enter') {
                               e.preventDefault();
-                              handleApplyPromoCode();
+                              if (cardPaymentAvailable) handleApplyPromoCode();
                             }
                           }}
-                          placeholder="Enter promo code (e.g. ATLAS10)"
+                          placeholder="Enter promo code"
                           className="w-full rounded-lg border border-input bg-background pl-9 pr-3 py-2 text-xs font-mono uppercase text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                         />
                       </div>
-                      <button
+                      {cardPaymentAvailable && <button
                         type="button"
                         onClick={handleApplyPromoCode}
                         disabled={promoLoading || !promoInput.trim()}
@@ -2336,8 +2394,14 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                         ) : (
                           <span>Apply Code</span>
                         )}
-                      </button>
+                      </button>}
                     </div>
+                  )}
+
+                  {!cardPaymentAvailable && (
+                    <p className="text-[0.7rem] text-muted-foreground">
+                      We will check your code and take any discount off your invoice. The total shown here does not include it.
+                    </p>
                   )}
 
                   {promoError && (
@@ -2348,58 +2412,60 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                   )}
                 </div>
 
-                {/* Payment Method Selector */}
-                <div className="space-y-3 pt-2 border-t border-border">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    2. Payment Method
-                  </label>
+                {/* Payment Method Selector (only when card payment is available) */}
+                {cardPaymentAvailable && (
+                  <div className="space-y-3 pt-2 border-t border-border">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      Payment Method
+                    </label>
 
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <button
-                      type="button"
-                      onClick={() => setPaymentMethod('stripe')}
-                      className={`p-3.5 rounded-xl border flex items-center justify-between text-left cursor-pointer transition-all ${
-                        paymentMethod === 'stripe'
-                          ? 'border-primary bg-primary/5 ring-1 ring-primary'
-                          : 'border-border bg-background hover:bg-muted/50'
-                      }`}
-                    >
-                      <div className="flex items-center gap-3">
-                        <CreditCard className="size-5 text-primary shrink-0" />
-                        <div>
-                          <span className="font-semibold text-sm block text-foreground">
-                            Stripe Instant Pay
-                          </span>
-                          <span className="text-[0.7rem] text-muted-foreground">
-                            Cards, Apple Pay, Google Pay, Klarna
-                          </span>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <button
+                        type="button"
+                        onClick={() => setPaymentMethod('stripe')}
+                        className={`p-3.5 rounded-xl border flex items-center justify-between text-left cursor-pointer transition-all ${
+                          paymentMethod === 'stripe'
+                            ? 'border-primary bg-primary/5 ring-1 ring-primary'
+                            : 'border-border bg-background hover:bg-muted/50'
+                        }`}
+                      >
+                        <div className="flex items-center gap-3">
+                          <CreditCard className="size-5 text-primary shrink-0" />
+                          <div>
+                            <span className="font-semibold text-sm block text-foreground">
+                              Stripe Instant Pay
+                            </span>
+                            <span className="text-[0.7rem] text-muted-foreground">
+                              Cards, Apple Pay, Google Pay, Klarna
+                            </span>
+                          </div>
                         </div>
-                      </div>
-                    </button>
+                      </button>
 
-                    <button
-                      type="button"
-                      onClick={() => setPaymentMethod('wire')}
-                      className={`p-3.5 rounded-xl border flex items-center justify-between text-left cursor-pointer transition-all ${
-                        paymentMethod === 'wire'
-                          ? 'border-primary bg-primary/5 ring-1 ring-primary'
-                          : 'border-border bg-background hover:bg-muted/50'
-                      }`}
-                    >
-                      <div className="flex items-center gap-3">
-                        <Building className="size-5 text-primary shrink-0" />
-                        <div>
-                          <span className="font-semibold text-sm block text-foreground">
-                            Bank Wire Transfer
-                          </span>
-                          <span className="text-[0.7rem] text-muted-foreground">
-                            US / EU invoice within 24h
-                          </span>
+                      <button
+                        type="button"
+                        onClick={() => setPaymentMethod('wire')}
+                        className={`p-3.5 rounded-xl border flex items-center justify-between text-left cursor-pointer transition-all ${
+                          paymentMethod === 'wire'
+                            ? 'border-primary bg-primary/5 ring-1 ring-primary'
+                            : 'border-border bg-background hover:bg-muted/50'
+                        }`}
+                      >
+                        <div className="flex items-center gap-3">
+                          <Building className="size-5 text-primary shrink-0" />
+                          <div>
+                            <span className="font-semibold text-sm block text-foreground">
+                              Bank Wire Transfer
+                            </span>
+                            <span className="text-[0.7rem] text-muted-foreground">
+                              US / EU invoice within 24h
+                            </span>
+                          </div>
                         </div>
-                      </div>
-                    </button>
+                      </button>
+                    </div>
                   </div>
-                </div>
+                )}
 
                 {/* Terms Agreement Checkbox */}
                 <div className="rounded-lg bg-paper p-4 text-xs space-y-2">
@@ -2466,13 +2532,13 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                 ) : (
                   <form onSubmit={handleWireTransferBooking} className="space-y-4">
                     <div className="rounded-lg border border-border bg-background p-4 text-xs text-muted-foreground space-y-1">
-                      <p className="font-semibold text-foreground">Bank Wire Reservation</p>
+                      <p className="font-semibold text-foreground">Booking request by bank transfer</p>
                       <p>
-                        Your seats will be reserved immediately and our finance desk will email official US/EU wire instructions for{' '}
+                        Send us your request and we will check your places, then email the bank transfer details for your first payment of{' '}
                         <strong className="text-foreground">
                           {formatExactCurrency(activeBreakdown.chargeNowCents, tour.currency)}
                         </strong>{' '}
-                        within 24 hours.
+                        within 24 hours. Your booking is confirmed once we have received it.
                       </p>
                     </div>
 
@@ -2493,12 +2559,12 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                         {isSubmitting ? (
                           <>
                             <Loader2 className="size-3.5 animate-spin" />
-                            <span>Reserving Seats...</span>
+                            <span>Sending your request...</span>
                           </>
                         ) : (
                           <>
                             <Lock className="size-3.5" />
-                            <span>Confirm Wire Reservation</span>
+                            <span>Send Booking Request</span>
                           </>
                         )}
                       </button>
@@ -2624,7 +2690,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                     </span>
                   </div>
                   <p className="text-[0.68rem] text-amber-900/90 dark:text-amber-200/90 leading-relaxed">
-                    Instant online checkout closed on{' '}
+                    Online booking closed on{' '}
                     {bookingCutoff.cutoffDate
                       ? formatCutoffDeadline(bookingCutoff)
                       : `the ${bookingCutoff.cutoffLabel.toLowerCase()}`}.
@@ -2635,7 +2701,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                 <div className="rounded-lg bg-primary/5 border border-primary/15 p-3 space-y-1.5">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-semibold text-foreground">
-                      {activeBreakdown.paymentPlan === 'full_pay' ? 'Due Today (100%):' : 'Due Today (10% Deposit):'}
+                      {activeBreakdown.paymentPlan === 'full_pay' ? 'First Payment (100%):' : 'First Payment (10% Deposit):'}
                     </span>
                     <span className="font-mono text-sm font-bold text-primary">
                       {formatExactCurrency(activeBreakdown.chargeNowCents, tour.currency)}
@@ -2663,7 +2729,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
 
                   {displayCurrency !== tour.currency.toUpperCase() && (
                     <p className="text-[0.65rem] text-muted-foreground pt-1 border-t border-primary/10">
-                      Approx. {formatPrice(activeBreakdown.chargeNowCents, tour.currency)} in {displayCurrency} · Settled in {tour.currency.toUpperCase()} via Stripe.
+                      Approx. {formatPrice(activeBreakdown.chargeNowCents, tour.currency)} in {displayCurrency} · Paid in {tour.currency.toUpperCase()}.
                     </p>
                   )}
                 </div>
