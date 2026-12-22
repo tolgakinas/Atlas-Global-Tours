@@ -56,8 +56,9 @@ export type TodoKind = 'inquiry' | 'payment' | 'passport' | 'flight' | 'trip';
 export interface TodoItem {
   id: string;
   kind: TodoKind;
+  done: boolean;
   urgent: boolean;
-  /** The day it is due, or the departure it is for. */
+  /** The day it is due, was done, or the departure it is for. */
   date: string;
   title: string;
   detail: string;
@@ -73,8 +74,10 @@ const HOTEL_DAYS = 60;
 const FLIGHT_DAYS = 30;
 const MEETING_DAYS = 14;
 const URGENT_DAYS = 7;
+/** How long finished trips stay in the list of done jobs. */
+const DONE_DAYS = 30;
 
-/** What the team still has to do, most urgent first. */
+/** The team's jobs: open ones with the most urgent first, then the done ones with the newest first. */
 export function buildTodo(
   bookings: Booking[],
   departures: Departure[],
@@ -85,117 +88,106 @@ export function buildTodo(
 ): TodoItem[] {
   const items: TodoItem[] = [];
   const within = (date: string, days: number) => date <= addDays(today, days);
+  const join = (...parts: Array<string | false | undefined>) => parts.filter(Boolean).join(' · ');
 
   for (const i of inquiries) {
-    if (i.status !== 'new') continue;
+    const done = i.status !== 'new';
     const waiting = Math.floor((Date.now() - Date.parse(i.createdAt)) / DAY_MS);
     items.push({
       id: `inquiry-${i.id}`,
       kind: 'inquiry',
-      urgent: waiting >= 1,
-      date: i.createdAt.slice(0, 10),
-      title: `Reply to ${i.name}`,
-      detail: [i.destination, waiting >= 1 ? `waiting ${waiting} ${waiting === 1 ? 'day' : 'days'}` : 'new today']
-        .filter(Boolean)
-        .join(' · '),
+      done,
+      urgent: !done && waiting >= 1,
+      date: ((done && i.updatedAt) || i.createdAt).slice(0, 10),
+      title: done ? `Enquiry from ${i.name}: ${i.status}` : `Reply to ${i.name}`,
+      detail: done
+        ? join(i.destination, i.assignedStaff && `handled by ${i.assignedStaff}`)
+        : join(i.destination, waiting >= 1 ? `waiting ${waiting} ${waiting === 1 ? 'day' : 'days'}` : 'new today'),
       inquiry: i,
     });
   }
 
   for (const b of bookings) {
-    if (b.status === 'cancelled' || b.paymentStatus === 'refunded' || b.departureDate < today) continue;
+    if (b.status === 'cancelled' || b.paymentStatus === 'refunded' || b.departureDate < addDays(today, -DONE_DAYS)) continue;
     const departure = departures.find((d) => d.tourSlug === b.tourSlug && d.startDate === b.departureDate);
     if (departure?.status === 'cancelled') continue;
+    const upcoming = b.departureDate >= today;
     const who = `${b.leadName} · ${b.reference}`;
-    const urgent = b.departureDate <= addDays(today, URGENT_DAYS);
+    const urgent = upcoming && within(b.departureDate, URGENT_DAYS);
+    const add = (id: string, kind: TodoKind, done: boolean, date: string, title: string, detail: string, late = false) =>
+      items.push({ id: `${id}-${b.id}`, kind, done, urgent: !done && (urgent || late), date, title, detail, booking: b });
 
-    const open = bookingPaymentRows(b).filter((r) => !r.paid);
+    const rows = bookingPaymentRows(b);
+    for (const r of rows.filter((row) => row.paid)) {
+      const paidAt = b.installments?.find((x) => x.installmentNumber === r.number)?.paidAt;
+      add(`paid${r.number}`, 'payment', true, (paidAt || r.dueDate || b.createdAt).slice(0, 10), 'Payment received', join(who, r.label, money(r.amountCents, r.currency)));
+    }
+    const open = rows.filter((r) => !r.paid);
     const next = open.find((r) => !r.dueDate) || open[0];
+    // An open payment stays open after the trip has started.
     if (next && (!next.dueDate || within(next.dueDate, PAYMENT_DAYS))) {
-      const late = Boolean(next.dueDate && next.dueDate < today);
-      items.push({
-        id: `payment-${b.id}`,
-        kind: 'payment',
-        urgent: late || urgent,
-        date: next.dueDate || b.createdAt.slice(0, 10),
-        title: late ? 'Payment is late' : next.dueDate ? 'Payment due soon' : 'First payment not received',
-        detail: [who, money(next.amountCents, next.currency)].filter(Boolean).join(' · '),
-        booking: b,
-      });
+      const late = Boolean(next.dueDate && next.dueDate < today) || !upcoming;
+      add(
+        'payment',
+        'payment',
+        false,
+        next.dueDate || b.createdAt.slice(0, 10),
+        late ? 'Payment is late' : next.dueDate ? 'Payment due soon' : 'First payment not received',
+        join(who, money(next.amountCents, next.currency)),
+        late
+      );
     }
 
     // Passports and flights are only needed on multi-day tours.
     if (!departure || departure.isDayTour) continue;
     const people = b.isAdvisorBooking ? b.advisorDetails?.clients || [] : b.travellers || [];
     const missing = Math.max(0, b.guests - people.filter((p) => p.passportNumber?.trim()).length);
-    if (missing > 0 && within(b.departureDate, PASSPORT_DAYS)) {
-      items.push({
-        id: `passport-${b.id}`,
-        kind: 'passport',
-        urgent,
-        date: b.departureDate,
-        title: `${missing} of ${b.guests} ${b.guests === 1 ? 'passport' : 'passports'} missing`,
-        detail: `${who} · ${b.tourTitle}`,
-        booking: b,
-      });
+    if (missing === 0) {
+      add('passport', 'passport', true, b.departureDate, 'Passport details added', join(who, b.tourTitle));
+    } else if (upcoming && within(b.departureDate, PASSPORT_DAYS)) {
+      const title = `${missing} of ${b.guests} ${b.guests === 1 ? 'passport' : 'passports'} missing`;
+      add('passport', 'passport', false, b.departureDate, title, join(who, b.tourTitle));
     }
-    const hasFlight =
+    const hasFlight = Boolean(
       b.flightDetails?.arrival?.airlineFlightNumber?.trim() ||
-      b.travellers?.some((t) => t.flightDetails?.arrival?.airlineFlightNumber?.trim());
-    if (!hasFlight && within(b.departureDate, FLIGHT_DAYS)) {
-      items.push({
-        id: `flight-${b.id}`,
-        kind: 'flight',
-        urgent,
-        date: b.departureDate,
-        title: 'Arrival flight missing',
-        detail: `${who} · ${b.tourTitle}`,
-        booking: b,
-      });
+        b.travellers?.some((t) => t.flightDetails?.arrival?.airlineFlightNumber?.trim())
+    );
+    if (hasFlight || (upcoming && within(b.departureDate, FLIGHT_DAYS))) {
+      add('flight', 'flight', hasFlight, b.departureDate, hasFlight ? 'Arrival flight added' : 'Arrival flight missing', join(who, b.tourTitle));
     }
   }
 
   for (const d of departures) {
-    if (d.startDate < today || d.bookedSeats === 0) continue;
-    const add = (id: string, urgent: boolean, title: string, detail: string) =>
-      items.push({ id: `${id}-${d.id}`, kind: 'trip', urgent, date: d.startDate, title, detail, departure: d });
+    if (d.startDate < addDays(today, -DONE_DAYS) || d.bookedSeats === 0) continue;
+    const upcoming = d.startDate >= today;
+    const add = (id: string, done: boolean, urgent: boolean, title: string, detail: string) =>
+      items.push({ id: `${id}-${d.id}`, kind: 'trip', done, urgent, date: d.startDate, title, detail, departure: d });
+    const booked = `${d.tourTitle} · ${d.bookedSeats} booked`;
     if (d.status === 'cancelled') {
-      add('cancelled', true, 'Cancelled departure still has bookings', `${d.tourTitle} · ${d.bookedSeats} booked`);
+      if (upcoming) add('cancelled', false, true, 'Cancelled departure still has bookings', booked);
       continue;
     }
-    if (d.bookedSeats > d.capacity) {
-      add('full', true, 'More travellers than places', `${d.tourTitle} · ${d.bookedSeats} booked, ${d.capacity} places`);
+    if (upcoming && d.bookedSeats > d.capacity) {
+      add('full', false, true, 'More travellers than places', `${booked}, ${d.capacity} places`);
     }
     const trip = trips.find((t) => t.tourSlug === d.tourSlug && t.departureDate === d.startDate);
-    const missing = [
-      !d.isDayTour && within(d.startDate, HOTEL_DAYS) && !trip?.hotels.length && 'hotels',
-      within(d.startDate, MEETING_DAYS) && !trip?.guideName && 'guide',
-      within(d.startDate, MEETING_DAYS) && !(trip?.meetingPoint && trip.meetingTime) && 'meeting point and time',
-    ].filter(Boolean);
-    if (missing.length > 0) {
-      add('trip', d.startDate <= addDays(today, URGENT_DAYS), `Add ${missing.join(', ')}`, `${d.tourTitle} · ${d.bookedSeats} booked`);
+    const parts: Array<[string, boolean, boolean]> = [
+      ['hotels', d.isDayTour || Boolean(trip?.hotels.length), within(d.startDate, HOTEL_DAYS)],
+      ['guide', Boolean(trip?.guideName), within(d.startDate, MEETING_DAYS)],
+      ['meeting point and time', Boolean(trip?.meetingPoint && trip.meetingTime), within(d.startDate, MEETING_DAYS)],
+    ];
+    const missing = parts.filter(([, given, due]) => !given && due).map(([label]) => label);
+    if (parts.every(([, given]) => given)) {
+      add('trip', true, false, 'Trip details complete', booked);
+    } else if (upcoming && missing.length > 0) {
+      add('trip', false, within(d.startDate, URGENT_DAYS), `Add ${missing.join(', ')}`, booked);
     }
   }
 
-  return items.sort((a, b) => Number(b.urgent) - Number(a.urgent) || a.date.localeCompare(b.date));
-}
-
-const REMINDERS: Partial<Record<TodoKind, string>> = {
-  payment:
-    'A payment for your booking is open. You can see the amount and the date on your travel voucher in your account.',
-  passport: 'Please add the passport details of every traveller to your booking. We need them for your hotels and tickets.',
-  flight: 'Please add your arrival flight to your booking, so that we can plan your airport transfer.',
-};
-
-/** A ready-written reminder to the traveller, or to the advisor who made the booking. */
-export function reminderLink(item: TodoItem): string | null {
-  const b = item.booking;
-  const text = REMINDERS[item.kind];
-  if (!b || !text) return null;
-  const to = b.isAdvisorBooking ? b.advisorDetails?.advisorEmail : b.leadEmail;
-  if (!to) return null;
-  const name = (b.isAdvisorBooking ? b.advisorDetails?.advisorName : b.leadName) || '';
-  const page = b.isAdvisorBooking ? 'https://atlasglobaltours.com/advisor' : 'https://atlasglobaltours.com/login';
-  const body = `Dear ${name},\n\n${text}\n\nBooking: ${b.reference}\nTour: ${b.tourTitle}\nDeparture: ${b.departureDate}\n\nOpen your booking: ${page}\n\nKind regards,\nAtlas Global Tours`;
-  return `mailto:${to}?subject=${encodeURIComponent(`Your booking ${b.reference}`)}&body=${encodeURIComponent(body)}`;
+  return items.sort(
+    (a, b) =>
+      Number(a.done) - Number(b.done) ||
+      Number(b.urgent) - Number(a.urgent) ||
+      (a.done ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date))
+  );
 }

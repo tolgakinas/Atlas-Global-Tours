@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
-import { Mail, Phone, Plus, Search } from 'lucide-react';
+import { FileText, Mail, Phone, Plus, Search } from 'lucide-react';
 import { useAuth, type Inquiry } from '../../context/AuthContext';
+import { MessageLog, MessageModal } from './MessageModal';
+import { TemplatesModal } from './TemplatesModal';
 import { CARD, DeleteButton, Empty, FIELD, FormModal, LABEL, PRIMARY, SECONDARY } from './OpsUi';
 
 const STATUS: Record<Inquiry['status'], { label: string; tone: string }> = {
@@ -10,6 +12,8 @@ const STATUS: Record<Inquiry['status'], { label: string; tone: string }> = {
   booked: { label: 'Booked', tone: 'text-emerald-700 dark:text-emerald-400' },
   archived: { label: 'Archived', tone: 'text-slate-500' },
 };
+/** Nothing more to do for these. */
+const DONE: Array<Inquiry['status']> = ['booked', 'archived'];
 const BLANK = { name: '', email: '', phone: '', destination: '', travelDate: '', guests: '', message: '' };
 const NEW_FIELDS: Array<[keyof typeof BLANK, string, string]> = [
   ['name', 'Name', 'text'],
@@ -23,7 +27,12 @@ const NEW_FIELDS: Array<[keyof typeof BLANK, string, string]> = [
 const when = (iso: string) =>
   new Date(iso).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
-const InquiryCard: React.FC<{ inquiry: Inquiry; me: string; canDelete: boolean }> = ({ inquiry: i, me, canDelete }) => {
+const InquiryCard: React.FC<{ inquiry: Inquiry; me: string; canDelete: boolean; onReply: () => void }> = ({
+  inquiry: i,
+  me,
+  canDelete,
+  onReply,
+}) => {
   const { saveDeskItem, removeDeskItem } = useAuth();
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
@@ -62,12 +71,9 @@ const InquiryCard: React.FC<{ inquiry: Inquiry; me: string; canDelete: boolean }
 
       <div className="flex flex-wrap items-center gap-2">
         {i.email && (
-          <a
-            href={`mailto:${i.email}?subject=${encodeURIComponent(`Your enquiry${i.destination ? `: ${i.destination}` : ''}`)}`}
-            className={SECONDARY}
-          >
+          <button type="button" onClick={onReply} className={PRIMARY}>
             <Mail className="size-3" /> Reply
-          </a>
+          </button>
         )}
         {i.phone && (
           <a href={`tel:${i.phone.replace(/[^\d+]/g, '')}`} className={SECONDARY}>
@@ -106,14 +112,7 @@ const InquiryCard: React.FC<{ inquiry: Inquiry; me: string; canDelete: boolean }
       </div>
 
       <div className="space-y-2 border-t border-slate-200 dark:border-slate-800 pt-3">
-        {(i.noteLog || []).map((n) => (
-          <p key={n.at + n.text} className="whitespace-pre-line break-words text-slate-700 dark:text-slate-300">
-            {n.text}{' '}
-            <span className="text-slate-500">
-              · {n.by}, {when(n.at)}
-            </span>
-          </p>
-        ))}
+        <MessageLog entries={i.noteLog || []} />
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -156,7 +155,9 @@ interface InquiriesPanelProps {
 /** Every enquiry sent through the website, plus those the team adds from calls and emails. */
 export const InquiriesPanel: React.FC<InquiriesPanelProps> = ({ me, canDelete, search, onSearch }) => {
   const { desk, saveDeskItem } = useAuth();
-  const [status, setStatus] = useState<'open' | 'all' | Inquiry['status']>('open');
+  const [status, setStatus] = useState<'open' | 'done' | 'all' | Inquiry['status']>('open');
+  const [replyTo, setReplyTo] = useState<Inquiry | null>(null);
+  const [showTemplates, setShowTemplates] = useState(false);
   const [draft, setDraft] = useState<typeof BLANK | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -169,7 +170,8 @@ export const InquiriesPanel: React.FC<InquiriesPanelProps> = ({ me, canDelete, s
         ? [i.name, i.email, i.phone, i.destination, i.message, i.assignedStaff, i.bookingReference].some((v) =>
             v?.toLowerCase().includes(q)
           )
-        : status === 'all' || (status === 'open' ? !['booked', 'archived'].includes(i.status) : i.status === status)
+        : status === 'all' ||
+          (status === 'open' ? !DONE.includes(i.status) : status === 'done' ? DONE.includes(i.status) : i.status === status)
     )
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 
@@ -201,7 +203,7 @@ export const InquiriesPanel: React.FC<InquiriesPanelProps> = ({ me, canDelete, s
             className={`${FIELD} mt-0 pl-9`}
           />
         </div>
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5">
           <select
             value={status}
             onChange={(e) => setStatus(e.target.value as typeof status)}
@@ -209,6 +211,7 @@ export const InquiriesPanel: React.FC<InquiriesPanelProps> = ({ me, canDelete, s
             className={`${FIELD} mt-0 w-auto`}
           >
             <option value="open">Open</option>
+            <option value="done">Done</option>
             {Object.entries(STATUS).map(([value, { label }]) => (
               <option key={value} value={value}>
                 {label}
@@ -216,6 +219,9 @@ export const InquiriesPanel: React.FC<InquiriesPanelProps> = ({ me, canDelete, s
             ))}
             <option value="all">All</option>
           </select>
+          <button type="button" onClick={() => setShowTemplates(true)} className={SECONDARY}>
+            <FileText className="size-3" /> Templates
+          </button>
           <button
             type="button"
             onClick={() => {
@@ -236,10 +242,13 @@ export const InquiriesPanel: React.FC<InquiriesPanelProps> = ({ me, canDelete, s
       ) : (
         <ul className="grid items-start gap-4 md:grid-cols-2">
           {shown.map((i) => (
-            <InquiryCard key={i.id} inquiry={i} me={me} canDelete={canDelete} />
+            <InquiryCard key={i.id} inquiry={i} me={me} canDelete={canDelete} onReply={() => setReplyTo(i)} />
           ))}
         </ul>
       )}
+
+      {replyTo && <MessageModal to={{ inquiry: replyTo }} staff={me} onClose={() => setReplyTo(null)} />}
+      {showTemplates && <TemplatesModal onClose={() => setShowTemplates(false)} />}
 
       {draft && (
         <FormModal

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { BedDouble, CreditCard, IdCard, Mail, MessageSquare, Plane } from 'lucide-react';
-import { reminderLink, type TodoItem, type TodoKind } from '../../utils/opsDesk';
+import { BedDouble, Check, CreditCard, IdCard, Mail, MessageSquare, Plane } from 'lucide-react';
+import { TODO_TEMPLATE } from '../../utils/emailTemplates';
+import type { TodoItem, TodoKind } from '../../utils/opsDesk';
 import { CARD, SECONDARY } from './OpsUi';
 
 const KINDS: Array<{ kind: TodoKind; label: string; Icon: typeof Mail }> = [
@@ -12,14 +13,19 @@ const KINDS: Array<{ kind: TodoKind; label: string; Icon: typeof Mail }> = [
 ];
 const FIRST = 8;
 
-/** Everything the team still has to do, with the button that does it. */
-export const TodoPanel: React.FC<{ items: TodoItem[]; loading: boolean; onOpen: (item: TodoItem) => void }> = ({
-  items,
-  loading,
-  onOpen,
-}) => {
+interface TodoPanelProps {
+  items: TodoItem[];
+  loading: boolean;
+  onOpen: (item: TodoItem) => void;
+  onRemind: (item: TodoItem) => void;
+}
+
+/** The team's open jobs with the button that does each one, and the jobs already done. */
+export const TodoPanel: React.FC<TodoPanelProps> = ({ items: jobs, loading, onOpen, onRemind }) => {
+  const [done, setDone] = useState(false);
   const [filter, setFilter] = useState<TodoKind | null>(null);
   const [all, setAll] = useState(false);
+  const items = jobs.filter((i) => i.done === done);
   const shown = items.filter((i) => !filter || i.kind === filter);
   const urgent = items.filter((i) => i.urgent).length;
 
@@ -28,10 +34,31 @@ export const TodoPanel: React.FC<{ items: TodoItem[]; loading: boolean; onOpen: 
       <div className="space-y-3 border-b border-slate-200 dark:border-slate-800 px-5 py-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white">To do</h2>
+          <div className="flex rounded-lg border border-slate-200 dark:border-slate-700 p-0.5 text-xs font-semibold">
+            {[false, true].map((value) => (
+              <button
+                key={String(value)}
+                type="button"
+                aria-pressed={done === value}
+                onClick={() => {
+                  setDone(value);
+                  setFilter(null);
+                  setAll(false);
+                }}
+                className={`cursor-pointer rounded-md px-3 py-1 tabular-nums ${
+                  done === value ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'text-slate-600 dark:text-slate-300'
+                }`}
+              >
+                {value ? 'Done' : 'Open'} {jobs.filter((i) => i.done === value).length}
+              </button>
+            ))}
+          </div>
+        </div>
+        {!done && (
           <p className="text-xs tabular-nums text-slate-500">
             {items.length} open{urgent > 0 && <span className="font-semibold text-red-600 dark:text-red-400"> · {urgent} urgent</span>}
           </p>
-        </div>
+        )}
         {items.length > 0 && (
           <div className="flex flex-wrap gap-1.5">
             {[{ kind: null, label: 'All' }, ...KINDS].map(({ kind, label }) => {
@@ -59,18 +86,17 @@ export const TodoPanel: React.FC<{ items: TodoItem[]; loading: boolean; onOpen: 
 
       {shown.length === 0 ? (
         <p className="px-5 py-8 text-center text-xs text-slate-500">
-          {loading ? 'Loading…' : 'Nothing to do right now.'}
+          {loading ? 'Loading…' : done ? 'No finished jobs yet.' : 'Nothing to do right now.'}
         </p>
       ) : (
         <ul className="divide-y divide-slate-200 dark:divide-slate-800">
           {(all ? shown : shown.slice(0, FIRST)).map((item) => {
-            const Icon = KINDS.find((k) => k.kind === item.kind)!.Icon;
-            const reminder = reminderLink(item);
+            const Icon = done ? Check : KINDS.find((k) => k.kind === item.kind)!.Icon;
             return (
               <li key={item.id} className="flex flex-col gap-2 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex min-w-0 items-start gap-3">
-                  <Icon className={`mt-0.5 size-4 shrink-0 ${item.urgent ? 'text-red-600 dark:text-red-400' : 'text-slate-400'}`} />
-                  <div className="min-w-0 text-xs">
+                  <Icon className={`mt-0.5 size-4 shrink-0 ${done ? 'text-emerald-600 dark:text-emerald-400' : item.urgent ? 'text-red-600 dark:text-red-400' : 'text-slate-400'}`} />
+                  <div className="min-w-0 break-words text-xs">
                     <p className="font-semibold text-slate-900 dark:text-white">
                       {item.title}
                       {item.urgent && <span className="ml-2 font-medium text-red-600 dark:text-red-400">Urgent</span>}
@@ -81,10 +107,10 @@ export const TodoPanel: React.FC<{ items: TodoItem[]; loading: boolean; onOpen: 
                   </div>
                 </div>
                 <div className="flex shrink-0 gap-1.5 pl-7 sm:pl-0">
-                  {reminder && (
-                    <a href={reminder} className={SECONDARY}>
+                  {!done && TODO_TEMPLATE[item.kind] && (
+                    <button type="button" onClick={() => onRemind(item)} className={SECONDARY}>
                       <Mail className="size-3" /> Remind
-                    </a>
+                    </button>
                   )}
                   <button type="button" onClick={() => onOpen(item)} className={SECONDARY}>
                     Open

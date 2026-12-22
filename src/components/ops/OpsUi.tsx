@@ -22,12 +22,14 @@ interface FormModalProps {
   saveLabel: string;
   onClose: () => void;
   onSubmit: () => void;
+  /** For forms with long text. */
+  wide?: boolean;
   /** Shown left of the buttons, such as a delete button. */
   extra?: React.ReactNode;
   children: React.ReactNode;
 }
 
-export const FormModal: React.FC<FormModalProps> = ({ title, intro, error, saving, saveLabel, onClose, onSubmit, extra, children }) => {
+export const FormModal: React.FC<FormModalProps> = ({ title, intro, error, saving, saveLabel, onClose, onSubmit, wide, extra, children }) => {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
@@ -43,7 +45,7 @@ export const FormModal: React.FC<FormModalProps> = ({ title, intro, error, savin
           e.preventDefault();
           onSubmit();
         }}
-        className="mx-auto my-4 w-full max-w-lg space-y-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-2xl sm:p-7"
+        className={`mx-auto my-4 w-full ${wide ? 'max-w-2xl' : 'max-w-lg'} space-y-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-2xl sm:p-7`}
       >
         <div className="flex items-start justify-between gap-3">
           <div>
@@ -77,7 +79,12 @@ export const FormModal: React.FC<FormModalProps> = ({ title, intro, error, savin
 };
 
 /** Asks once more before it deletes. */
-export const DeleteButton: React.FC<{ label: string; disabled?: boolean; onDelete: () => void }> = ({ label, disabled, onDelete }) => {
+export const DeleteButton: React.FC<{
+  label: string;
+  confirm?: string;
+  disabled?: boolean;
+  onDelete: () => void;
+}> = ({ label, confirm = 'Yes, delete', disabled, onDelete }) => {
   const [asking, setAsking] = React.useState(false);
   return (
     <button
@@ -89,7 +96,7 @@ export const DeleteButton: React.FC<{ label: string; disabled?: boolean; onDelet
         asking ? 'bg-red-600 text-white hover:bg-red-700' : 'text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40'
       }`}
     >
-      {asking ? 'Yes, delete' : label}
+      {asking ? confirm : label}
     </button>
   );
 };

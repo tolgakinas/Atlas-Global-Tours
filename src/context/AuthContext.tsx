@@ -114,6 +114,13 @@ export interface AdvisorBookingDetails {
   clients: ClientPassengerInfo[];
 }
 
+export interface StaffMessage {
+  subject?: string;
+  text: string;
+  by: string;
+  at: string;
+}
+
 export interface Booking {
   id: string;
   reference: string;
@@ -150,6 +157,8 @@ export interface Booking {
   status: 'confirmed' | 'pending' | 'cancelled';
   assignedGuide?: string;
   internalNotes?: string;
+  /** Emails the team sent from the operations desk. Only staff receive these. */
+  staffMessages?: StaffMessage[];
   createdAt: string;
   isAdvisorBooking?: boolean;
   advisorDetails?: AdvisorBookingDetails;
@@ -222,8 +231,10 @@ export interface Inquiry {
   message: string;
   status: 'new' | 'contacted' | 'quoted' | 'booked' | 'archived';
   assignedStaff?: string;
-  noteLog?: Array<{ text: string; by: string; at: string }>;
+  /** Notes for the team; those with a subject are emails that were sent. */
+  noteLog?: StaffMessage[];
   createdAt: string;
+  updatedAt?: string;
 }
 
 export interface Guide {
@@ -237,6 +248,15 @@ export interface Guide {
   status: 'available' | 'on_tour' | 'unavailable';
 }
 
+/** A ready-made email; {name} and other words in curly brackets are filled in. */
+export interface EmailTemplate {
+  id: string;
+  name: string;
+  use: 'inquiry' | 'booking';
+  subject: string;
+  body: string;
+}
+
 /** The operations team's shared records, loaded for signed-in staff and never kept on this device. */
 export interface OpsDesk {
   status: 'loading' | 'ready' | 'denied' | 'offline';
@@ -244,9 +264,10 @@ export interface OpsDesk {
   inquiries: Inquiry[];
   departures: DepartureRecord[];
   guides: Guide[];
+  templates: EmailTemplate[];
 }
 
-export type DeskKind = 'inquiry' | 'departure' | 'guide';
+export type DeskKind = 'inquiry' | 'departure' | 'guide' | 'template';
 
 export interface RegisteredAdvisor {
   id: string;
@@ -307,6 +328,12 @@ interface AuthContextType {
   /** Saves an enquiry, departure or guide for the whole team; only the fields given change. */
   saveDeskItem: (kind: DeskKind, item: object, note?: string) => Promise<{ ok: boolean; error?: string }>;
   removeDeskItem: (kind: DeskKind, item: object) => Promise<{ ok: boolean; error?: string }>;
+  /** Emails the person of an enquiry or booking, and keeps the email with it. */
+  sendStaffMessage: (
+    to: { inquiry?: Inquiry; booking?: Booking },
+    subject: string,
+    message: string
+  ) => Promise<{ ok: boolean; error?: string }>;
 
   // Travel Advisor Portal Capabilities
   currentAdvisor: RegisteredAdvisor | null;
@@ -407,11 +434,11 @@ interface SyncAnswer {
   missing?: string[];
   trips?: TripDetails[];
   /** For staff only. */
-  desk?: Pick<OpsDesk, 'inquiries' | 'departures' | 'guides'> | null;
+  desk?: Pick<OpsDesk, 'inquiries' | 'departures' | 'guides' | 'templates'> | null;
 }
 
-const EMPTY_DESK: OpsDesk = { status: 'loading', inquiries: [], departures: [], guides: [] };
-const DESK_LISTS = { inquiry: 'inquiries', departure: 'departures', guide: 'guides' } as const;
+const EMPTY_DESK: OpsDesk = { status: 'loading', inquiries: [], departures: [], guides: [], templates: [] };
+const DESK_LISTS = { inquiry: 'inquiries', departure: 'departures', guide: 'guides', template: 'templates' } as const;
 
 /** Departures, guides and enquiries that this browser kept before the server did, without the old samples. */
 function oldDeskItems(): Array<{ key: string; kind: DeskKind; items: Array<Record<string, unknown>> }> {
@@ -1127,6 +1154,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  const sendStaffMessage: AuthContextType['sendStaffMessage'] = async ({ inquiry, booking }, subject, message) => {
+    try {
+      const res = await apiFetchJson<{ item?: Inquiry; booking?: Booking; error?: string }>('/api/db/message', {
+        method: 'POST',
+        body: { inquiryId: inquiry?.id, reference: booking?.reference, leadEmail: booking?.leadEmail, subject, message },
+      });
+      if (!res.ok) return { ok: false, error: res.data.error || 'The email could not be sent. Please try again.' };
+      const { item, booking: saved } = res.data;
+      if (item) setDesk((prev) => ({ ...prev, inquiries: prev.inquiries.map((i) => (i.id === item.id ? item : i)) }));
+      if (saved) setBookings((prev) => mergeBookings(prev, [saved]));
+      return { ok: true };
+    } catch {
+      // It may still have gone out, so do not invite a second one.
+      return { ok: false, error: 'No answer from the server. Please check whether the email is listed below before you send it again.' };
+    }
+  };
+
   const cancelBooking = (reference: string) => {
     updateBooking(reference, { status: 'cancelled' });
   };
@@ -1157,6 +1201,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         desk,
         saveDeskItem,
         removeDeskItem,
+        sendStaffMessage,
         currentAdvisor,
         registeredAdvisors,
         advisorLogin,

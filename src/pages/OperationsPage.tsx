@@ -8,16 +8,9 @@ import {
   Plus,
   CheckCircle2,
   Printer,
-  FileText,
   Shield,
-  Edit2,
-  Trash2,
   X,
   ArrowRight,
-  MapPin,
-  Check,
-  Briefcase,
-  Building2,
   Bell,
   Send,
   LayoutDashboard,
@@ -33,6 +26,10 @@ import { useCurrency } from '../context/CurrencyContext';
 import { AdvisorClientVoucher } from '../components/AdvisorClientVoucher';
 import { BookingPaymentsModal } from '../components/BookingPaymentsModal';
 import { TripDetailsModal } from '../components/TripDetailsModal';
+import { BookingsList, type BookingAction } from '../components/ops/BookingsList';
+import { DeparturesList } from '../components/ops/DeparturesList';
+import { MessageModal } from '../components/ops/MessageModal';
+import { TODO_TEMPLATE } from '../utils/emailTemplates';
 import { DEPARTURE_STATUS, DepartureModal } from '../components/ops/DepartureModal';
 import { GuidesPanel } from '../components/ops/GuidesPanel';
 import { InquiriesPanel } from '../components/ops/InquiriesPanel';
@@ -107,8 +104,6 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
   const [bookingChannelFilter, setBookingChannelFilter] = useState<'All' | 'advisor' | 'direct'>('All');
   const [inquirySearch, setInquirySearch] = useState('');
 
-  // Inline delete confirmations (Admin supervisor only)
-  const [confirmDeleteDepId, setConfirmDeleteDepId] = useState<string | null>(null);
 
   // Modals
   const [selectedManifestDep, setSelectedManifestDep] = useState<Departure | null>(null);
@@ -122,6 +117,7 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
   const [financeNotes, setFinanceNotes] = useState('');
   const [manifestModalBooking, setManifestModalBooking] = useState<Booking | null>(null);
   const [voucherModalBooking, setVoucherModalBooking] = useState<Booking | null>(null);
+  const [emailTo, setEmailTo] = useState<{ booking: Booking; templateId?: string } | null>(null);
   const [paymentsBooking, setPaymentsBooking] = useState<Booking | null>(null);
   const [tripModal, setTripModal] = useState<{
     tourSlug: string;
@@ -220,6 +216,15 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
     return depPeriod === 'past' ? found.reverse() : found;
   }, [departures, depSearch, depStatusFilter, depPeriod]);
 
+  /** The trip is over: a done job. */
+  const isFinished = useCallback(
+    (b: Booking) => {
+      const departure = departures.find((d) => d.tourSlug === b.tourSlug && d.startDate === b.departureDate);
+      return b.status !== 'cancelled' && (departure?.endDate || b.departureDate) < localToday();
+    },
+    [departures]
+  );
+
   // Filtered Bookings
   const filteredBookings = useMemo(() => {
     const q = bookingSearch.toLowerCase();
@@ -233,14 +238,17 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
         b.tourTitle.toLowerCase().includes(q) ||
         (b.advisorDetails?.agencyName && b.advisorDetails.agencyName.toLowerCase().includes(q)) ||
         (b.advisorDetails?.advisorName && b.advisorDetails.advisorName.toLowerCase().includes(q));
-      const matchStatus = bookingStatusFilter === 'All' || b.status === bookingStatusFilter;
+      const finished = isFinished(b);
+      const matchStatus =
+        bookingStatusFilter === 'All' ||
+        (bookingStatusFilter === 'finished' ? finished : b.status === bookingStatusFilter && !finished);
       const matchChannel =
         bookingChannelFilter === 'All' ||
         (bookingChannelFilter === 'advisor' && b.isAdvisorBooking) ||
         (bookingChannelFilter === 'direct' && !b.isAdvisorBooking);
       return matchSearch && matchStatus && matchChannel;
     });
-  }, [bookings, bookingSearch, bookingStatusFilter, bookingChannelFilter]);
+  }, [bookings, isFinished, bookingSearch, bookingStatusFilter, bookingChannelFilter]);
 
   const upcomingDepartures = departures.filter((d) => d.endDate >= localToday() && d.status !== 'cancelled');
   const totalBookedTravelers = upcomingDepartures.reduce((sum, d) => sum + d.bookedSeats, 0);
@@ -347,6 +355,35 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
       specialRequests: editBkSpecial.trim(),
     });
     setEditingBooking(null);
+  };
+
+  const handleBookingAction = (action: BookingAction, b: Booking) => {
+    if (action === 'manifest') {
+      setManifestFeedback(null);
+      setManifestModalBooking(b);
+    } else if (action === 'trip') {
+      setTripModal({
+        tourSlug: b.tourSlug,
+        tourTitle: b.tourTitle,
+        departureDate: b.departureDate,
+        suggestedGuide: b.assignedGuide,
+      });
+    } else if (action === 'voucher') {
+      setVoucherModalBooking(b);
+    } else if (action === 'email') {
+      setEmailTo({ booking: b });
+    } else if (action === 'payments') {
+      setPaymentsBooking(b);
+    } else if (action === 'notes') {
+      openEditBookingModal(b);
+    } else if (action === 'finance') {
+      setFinanceModalBooking(b);
+      setFinanceNotes('');
+    } else if (b.status !== 'confirmed') {
+      updateBooking(b.reference, { status: 'confirmed' });
+    } else if (window.confirm(`Cancel booking ${b.reference} for ${b.leadName}?`)) {
+      updateBooking(b.reference, { status: 'cancelled' });
+    }
   };
 
   const selectSection = (id: OpsSectionId) => {
@@ -675,7 +712,12 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
                 </div>
               </div>
 
-              <TodoPanel items={todo} loading={desk.status === 'loading'} onOpen={openTodo} />
+              <TodoPanel
+                items={todo}
+                loading={desk.status === 'loading'}
+                onOpen={openTodo}
+                onRemind={(item) => item.booking && setEmailTo({ booking: item.booking, templateId: TODO_TEMPLATE[item.kind] })}
+              />
 
               {/* Dispatch Queue + Department Scope */}
               <div className="grid gap-6 lg:grid-cols-12">
@@ -699,59 +741,15 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
                     </button>
                   </div>
 
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs">
-                      <thead className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 text-slate-500 dark:text-slate-400 font-medium">
-                        <tr>
-                          <th className="px-5 py-3">Date</th>
-                          <th className="px-4 py-3">Expedition</th>
-                          <th className="px-4 py-3">Load</th>
-                          <th className="px-4 py-3">Lead Guide</th>
-                          <th className="px-5 py-3 text-right">Dispatch</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                        {upcomingDepartures.slice(0, 6).map((dep) => (
-                          <tr key={dep.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
-                            <td className="px-5 py-3 font-mono tabular-nums font-medium text-slate-900 dark:text-white whitespace-nowrap">
-                              {dep.startDate}
-                            </td>
-                            <td className="px-4 py-3">
-                              <span className="font-medium text-slate-900 dark:text-white line-clamp-1">
-                                {dep.tourTitle}
-                              </span>
-                              <span className="text-[0.68rem] text-slate-500 dark:text-slate-400 font-mono">
-                                {dep.tourCode} · {DEPARTURE_STATUS[dep.status]}
-                              </span>
-                            </td>
-                            <td className="px-4 py-3 font-mono tabular-nums text-slate-700 dark:text-slate-300 whitespace-nowrap">
-                              {dep.bookedSeats}/{dep.capacity} pax
-                            </td>
-                            <td className="px-4 py-3 text-slate-700 dark:text-slate-300 whitespace-nowrap">
-                              {dep.assignedGuide || 'Unassigned'}
-                            </td>
-                            <td className="px-5 py-3 text-right whitespace-nowrap">
-                              <button
-                                type="button"
-                                onClick={() => setSelectedManifestDep(dep)}
-                                className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 px-2.5 py-1 text-[0.7rem] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-                              >
-                                <FileText className="size-3" />
-                                Manifest
-                              </button>
-                            </td>
-                          </tr>
-                        ))}
-                        {upcomingDepartures.length === 0 && (
-                          <tr>
-                            <td colSpan={5} className="px-5 py-8 text-center text-xs text-slate-500">
-                              No departures scheduled yet.
-                            </td>
-                          </tr>
-                        )}
-                      </tbody>
-                    </table>
-                  </div>
+                  <DeparturesList
+                    short
+                    departures={upcomingDepartures.slice(0, 6)}
+                    empty="No departures scheduled yet."
+                    canDelete={false}
+                    onManifest={setSelectedManifestDep}
+                    onTrip={openTrip}
+                    onOpenTour={onSelectTour}
+                  />
                 </div>
 
                 {/* Department Access Scope Card */}
@@ -872,177 +870,19 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
                 </p>
               )}
 
-              {/* Departures Table */}
-              <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
-                    <thead className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 font-medium text-slate-500 dark:text-slate-400">
-                      <tr>
-                        <th className="px-4 py-3">Dates</th>
-                        <th className="px-4 py-3">Tour Expedition</th>
-                        <th className="px-4 py-3">Seats & Capacity</th>
-                        <th className="px-4 py-3">Status</th>
-                        <th className="px-4 py-3">Guide & Driver</th>
-                        <th className="px-4 py-3 text-right">Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-200 dark:divide-slate-800 font-medium">
-                      {filteredDepartures.map((dep) => {
-                        const fillPct = dep.capacity > 0 ? Math.round((dep.bookedSeats / dep.capacity) * 100) : 0;
-
-                        return (
-                          <tr key={dep.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/30 transition-colors">
-                            <td className="px-4 py-3 whitespace-nowrap">
-                              <span className="font-mono tabular-nums font-semibold text-slate-900 dark:text-white block">
-                                {dep.startDate}
-                              </span>
-                              <span className="text-[0.68rem] font-mono tabular-nums text-slate-500">
-                                until {dep.endDate}
-                              </span>
-                            </td>
-                            <td className="px-4 py-3">
-                              <div className="flex items-center gap-2">
-                                <span className="font-mono text-[0.68rem] font-semibold text-slate-600 dark:text-slate-300 shrink-0">
-                                  {dep.tourCode}
-                                </span>
-                                <span className="text-slate-300 dark:text-slate-700">·</span>
-                                <button
-                                  type="button"
-                                  onClick={() => onSelectTour(dep.tourSlug)}
-                                  className="font-semibold text-slate-900 dark:text-white hover:text-primary transition-colors cursor-pointer text-left line-clamp-2"
-                                >
-                                  {dep.tourTitle}
-                                </button>
-                              </div>
-                              {dep.notes && (
-                                <span className="text-[0.68rem] text-slate-500 block line-clamp-1 mt-0.5">
-                                  {dep.notes}
-                                </span>
-                              )}
-                            </td>
-                            <td className="px-4 py-3 min-w-[140px]">
-                              <div className="flex items-center justify-between text-[0.7rem] mb-1 tabular-nums">
-                                <span className="font-semibold text-slate-900 dark:text-white">
-                                  {dep.bookedSeats} / {dep.capacity} seats
-                                </span>
-                                <span className="text-slate-500">{fillPct}%</span>
-                              </div>
-                              <div className="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                                <div
-                                  className={`h-full rounded-full ${
-                                    fillPct >= 100
-                                      ? 'bg-red-500'
-                                      : fillPct >= 75
-                                      ? 'bg-amber-500'
-                                      : 'bg-slate-900 dark:bg-slate-300'
-                                  }`}
-                                  style={{ width: `${Math.min(100, fillPct)}%` }}
-                                />
-                              </div>
-                            </td>
-                            <td className="px-4 py-3 whitespace-nowrap">
-                              <span
-                                className={`text-xs font-semibold capitalize ${
-                                  dep.status === 'guaranteed'
-                                    ? 'text-emerald-700 dark:text-emerald-400'
-                                    : dep.status === 'filling_fast'
-                                    ? 'text-amber-700 dark:text-amber-400'
-                                    : dep.status === 'sold_out' || dep.status === 'cancelled'
-                                    ? 'text-red-600 dark:text-red-400'
-                                    : 'text-slate-700 dark:text-slate-300'
-                                }`}
-                              >
-                                {DEPARTURE_STATUS[dep.status]}
-                              </span>
-                            </td>
-                            <td className="px-4 py-3 whitespace-nowrap text-xs">
-                              <span className="font-semibold text-slate-900 dark:text-white block">
-                                {dep.assignedGuide || 'Unassigned'}
-                              </span>
-                              <span className="text-slate-500 text-[0.68rem]">
-                                {dep.driverVehicle || 'No vehicle'}
-                              </span>
-                            </td>
-                            <td className="px-4 py-3 text-right whitespace-nowrap">
-                              <div className="flex items-center justify-end gap-1.5">
-                                <button
-                                  type="button"
-                                  onClick={() => setSelectedManifestDep(dep)}
-                                  className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1 text-[0.7rem] font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
-                                  title="View Passenger Manifest"
-                                >
-                                  <FileText className="size-3" />
-                                  Manifest
-                                </button>
-
-                                <button
-                                  type="button"
-                                  onClick={() => openTrip(dep)}
-                                  className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1 text-[0.7rem] font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
-                                >
-                                  <MapPin className="size-3" />
-                                  Trip details
-                                </button>
-
-                                <button
-                                  type="button"
-                                  onClick={() => setDepartureForm(dep)}
-                                  className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1 text-[0.7rem] font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
-                                >
-                                  <Edit2 className="size-3" />
-                                  Edit
-                                </button>
-
-                                {/* Admin only. A departure with bookings stays in the list, so it is cancelled instead. */}
-                                {perms.canDeleteDepartures && dep.bookedSeats === 0 && (
-                                  confirmDeleteDepId === dep.id ? (
-                                    <div className="inline-flex items-center gap-1">
-                                      <button
-                                        type="button"
-                                        onClick={() => {
-                                          setConfirmDeleteDepId(null);
-                                          setDepError('');
-                                          void removeDeskItem('departure', dep).then((x) => setDepError(x.error || ''));
-                                        }}
-                                        className="rounded-md bg-red-600 px-2 py-1 text-[0.68rem] font-semibold text-white hover:bg-red-700 cursor-pointer"
-                                      >
-                                        Confirm
-                                      </button>
-                                      <button
-                                        type="button"
-                                        onClick={() => setConfirmDeleteDepId(null)}
-                                        className="rounded-md border border-slate-300 dark:border-slate-700 px-2 py-1 text-[0.68rem] font-medium text-slate-600 dark:text-slate-300 cursor-pointer"
-                                      >
-                                        Cancel
-                                      </button>
-                                    </div>
-                                  ) : (
-                                    <button
-                                      type="button"
-                                      onClick={() => setConfirmDeleteDepId(dep.id)}
-                                      className="p-1.5 rounded-md text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 cursor-pointer"
-                                      title="Delete Departure (Admin only)"
-                                    >
-                                      <Trash2 className="size-3.5" />
-                                    </button>
-                                  )
-                                )}
-                              </div>
-                            </td>
-                          </tr>
-                        );
-                      })}
-                      {filteredDepartures.length === 0 && (
-                        <tr>
-                          <td colSpan={6} className="px-4 py-10 text-center text-slate-500">
-                            {desk.status === 'loading' ? 'Loading…' : 'No departures here. Those with a booking appear by themselves.'}
-                          </td>
-                        </tr>
-                      )}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
+              <DeparturesList
+                departures={filteredDepartures}
+                empty={desk.status === 'loading' ? 'Loading…' : 'No departures here. Those with a booking appear by themselves.'}
+                canDelete={perms.canDeleteDepartures}
+                onManifest={setSelectedManifestDep}
+                onTrip={openTrip}
+                onEdit={setDepartureForm}
+                onDelete={(dep) => {
+                  setDepError('');
+                  void removeDeskItem('departure', dep).then((x) => setDepError(x.error || ''));
+                }}
+                onOpenTour={onSelectTour}
+              />
             </div>
           )}
 
@@ -1083,6 +923,7 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
                     <option value="All">All Statuses</option>
                     <option value="confirmed">Confirmed</option>
                     <option value="pending">Pending</option>
+                    <option value="finished">Finished</option>
                     <option value="cancelled">Cancelled</option>
                   </select>
 
@@ -1097,269 +938,13 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
                 </div>
               </div>
 
-              {/* Bookings Table */}
-              <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
-                    <thead className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 font-medium text-slate-500 dark:text-slate-400">
-                      <tr>
-                        <th className="px-4 py-3">Reference & Channel</th>
-                        <th className="px-4 py-3">Client & Agency</th>
-                        <th className="px-4 py-3">Tour Expedition</th>
-                        <th className="px-4 py-3">Departure</th>
-                        <th className="px-4 py-3">
-                          {perms.canDispatchFinance ? 'Guests & Financials' : 'Guests & Rooming'}
-                        </th>
-                        <th className="px-4 py-3">Payment</th>
-                        <th className="px-4 py-3">Status</th>
-                        <th className="px-4 py-3 text-right">Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-200 dark:divide-slate-800 font-medium">
-                      {filteredBookings.map((b) => {
-                        const isPaidOrDeposit =
-                          b.paymentStatus === 'paid' || b.paymentStatus === 'deposit_paid';
-                        const canToggleStatus =
-                          b.status !== 'confirmed' || !isPaidOrDeposit || perms.canCancelPaidBookings;
-
-                        return (
-                          <tr key={b.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/30 transition-colors">
-                            <td className="px-4 py-3 whitespace-nowrap">
-                              <span className="font-mono font-semibold text-slate-900 dark:text-white block">
-                                {b.reference}
-                              </span>
-                              <span className="text-[0.68rem] text-slate-500 font-mono">
-                                {b.tourCode || resolveTourCode(b)}
-                                {b.isAdvisorBooking ? ' · Advisor B2B' : ' · Direct'}
-                              </span>
-                              <span className="text-[0.65rem] text-slate-400 block tabular-nums">
-                                {new Date(b.createdAt).toLocaleDateString()}
-                              </span>
-                            </td>
-                            <td className="px-4 py-3">
-                              <span className="font-semibold text-slate-900 dark:text-white block">
-                                {b.leadName}
-                              </span>
-                              {b.isAdvisorBooking ? (
-                                <div className="mt-0.5 space-y-0.5">
-                                  <span className="text-[0.68rem] text-slate-700 dark:text-slate-300 font-medium flex items-center gap-1">
-                                    <Building2 className="size-3 text-slate-400" />
-                                    {b.advisorDetails?.agencyName}
-                                  </span>
-                                  <span className="text-[0.65rem] text-slate-500 block">
-                                    Advisor: {b.advisorDetails?.advisorName}
-                                  </span>
-                                </div>
-                              ) : (
-                                <span className="text-[0.68rem] text-slate-500 block">
-                                  {b.leadEmail} · {b.leadPhone}
-                                </span>
-                              )}
-                              {b.dietaryNotes && (
-                                <span className="text-[0.68rem] text-amber-700 dark:text-amber-400 block mt-0.5">
-                                  Dietary: {b.dietaryNotes}
-                                </span>
-                              )}
-                              {b.specialRequests && (
-                                <span className="text-[0.68rem] text-slate-500 block mt-0.5 line-clamp-1">
-                                  Note: {b.specialRequests}
-                                </span>
-                              )}
-                            </td>
-                            <td className="px-4 py-3">
-                              <span className="font-semibold text-slate-900 dark:text-white line-clamp-1">
-                                {b.tourTitle}
-                              </span>
-                            </td>
-                            <td className="px-4 py-3 whitespace-nowrap font-mono tabular-nums font-semibold text-slate-900 dark:text-white">
-                              {b.departureDate}
-                            </td>
-                            <td className="px-4 py-3 whitespace-nowrap">
-                              <span className="block font-semibold tabular-nums text-slate-900 dark:text-white">
-                                {b.guests} pax
-                              </span>
-                              {(() => {
-                                const isDay =
-                                  tours.find((t) => t.slug === b.tourSlug || t.id === b.tourId)?.tour_type === 'day' ||
-                                  b.tourTitle.toLowerCase().includes('day') ||
-                                  b.tourSlug.includes('day');
-                                return isDay ? (
-                                  <span className="block text-[0.65rem] text-emerald-700 dark:text-emerald-400">
-                                    Day Excursion (No Rooming)
-                                  </span>
-                                ) : null;
-                              })()}
-                              {perms.canDispatchFinance ? (
-                                <>
-                                  <span className="text-[0.68rem] text-slate-500 tabular-nums block">
-                                    Gross: {formatPrice(b.totalPriceCents, b.currency)}
-                                  </span>
-                                  {b.isAdvisorBooking && (
-                                    <div className="text-[0.65rem] tabular-nums">
-                                      <span className="text-slate-700 dark:text-slate-300 font-medium block">
-                                        {b.advisorDetails?.commissionRatePercent}% Comm:{' '}
-                                        {formatPrice(b.advisorDetails?.commissionAmountCents || 0, b.currency)}
-                                      </span>
-                                      <span className="text-slate-500 font-mono block">
-                                        Net: {formatPrice(b.advisorDetails?.netOperatorAmountCents || 0, b.currency)}
-                                      </span>
-                                    </div>
-                                  )}
-                                </>
-                              ) : (
-                                <span className="text-[0.65rem] text-slate-400 block">
-                                  Financials · Admin only
-                                </span>
-                              )}
-                            </td>
-                            <td className="px-4 py-3 whitespace-nowrap">
-                              <span
-                                className={`text-xs font-semibold capitalize block ${
-                                  b.paymentStatus === 'paid'
-                                    ? 'text-emerald-700 dark:text-emerald-400'
-                                    : b.paymentStatus === 'deposit_paid'
-                                    ? 'text-amber-700 dark:text-amber-400'
-                                    : 'text-slate-500'
-                                }`}
-                              >
-                                {b.paymentStatus.replace('_', ' ')}
-                              </span>
-
-                              {b.isAdvisorBooking && perms.canDispatchFinance && (
-                                <div className="mt-1.5">
-                                  {b.advisorDetails?.financeNotified ? (
-                                    <span className="text-[0.65rem] font-medium text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1">
-                                      <Check className="size-3" /> Finance Audited
-                                    </span>
-                                  ) : (
-                                    <button
-                                      type="button"
-                                      onClick={() => {
-                                        setFinanceModalBooking(b);
-                                        setFinanceNotes('');
-                                      }}
-                                      className="inline-flex items-center gap-1 rounded-md bg-amber-600 hover:bg-amber-700 text-white px-2 py-1 text-[0.65rem] font-semibold transition-colors cursor-pointer"
-                                      title="Dispatch notification to finance department"
-                                    >
-                                      <Bell className="size-2.5" /> Notify Finance
-                                    </button>
-                                  )}
-                                </div>
-                              )}
-                            </td>
-                            <td className="px-4 py-3 whitespace-nowrap">
-                              <span
-                                className={`text-xs font-semibold capitalize ${
-                                  b.status === 'confirmed'
-                                    ? 'text-emerald-700 dark:text-emerald-400'
-                                    : b.status === 'cancelled'
-                                    ? 'text-red-600 dark:text-red-400'
-                                    : 'text-amber-700 dark:text-amber-400'
-                                }`}
-                              >
-                                {b.status}
-                              </span>
-                            </td>
-                            <td className="px-4 py-3 text-right whitespace-nowrap">
-                              <div className="flex items-center justify-end gap-1.5">
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    setManifestFeedback(null);
-                                    setManifestModalBooking(b);
-                                  }}
-                                  className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 px-2 py-1 text-[0.68rem] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-                                  title="View & Print Passenger Manifest"
-                                >
-                                  <Users className="size-3" />
-                                  <span>Manifest</span>
-                                </button>
-
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    setTripModal({
-                                      tourSlug: b.tourSlug,
-                                      tourTitle: b.tourTitle,
-                                      departureDate: b.departureDate,
-                                      suggestedGuide: b.assignedGuide,
-                                    })
-                                  }
-                                  className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 px-2 py-1 text-[0.68rem] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-                                  title="Hotels, meeting point and guide"
-                                >
-                                  <MapPin className="size-3" />
-                                  <span>Trip details</span>
-                                </button>
-
-                                <button
-                                  type="button"
-                                  onClick={() => setVoucherModalBooking(b)}
-                                  className="inline-flex items-center gap-1 rounded-md bg-slate-900 dark:bg-slate-700 text-white px-2 py-1 text-[0.68rem] font-semibold hover:opacity-90 cursor-pointer"
-                                  title={b.isAdvisorBooking ? 'Voucher without prices' : 'Voucher with payments'}
-                                >
-                                  <Printer className="size-3" />
-                                  <span>Voucher</span>
-                                </button>
-
-                                {/* Confirm / Cancel (Paid cancellations locked to Master Admin) */}
-                                {canToggleStatus ? (
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      const newStatus = b.status === 'confirmed' ? 'cancelled' : 'confirmed';
-                                      updateBooking(b.reference, { status: newStatus });
-                                    }}
-                                    className="rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-1 text-[0.68rem] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer"
-                                  >
-                                    {b.status === 'confirmed' ? 'Cancel' : 'Confirm'}
-                                  </button>
-                                ) : (
-                                  <span
-                                    title="Cancelling paid bookings requires Master Admin approval"
-                                    className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-800 px-2 py-1 text-[0.65rem] text-slate-400"
-                                  >
-                                    <Lock className="size-2.5" />
-                                    Paid
-                                  </span>
-                                )}
-
-                                {/* Payment Override — Master Admin Supervisor Only */}
-                                {perms.canModifyPayments && (
-                                  <button
-                                    type="button"
-                                    onClick={() => setPaymentsBooking(b)}
-                                    className="rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-1 text-[0.68rem] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer"
-                                  >
-                                    Payments
-                                  </button>
-                                )}
-
-                                {/* Operational Notes Editor (Always available to Ops) */}
-                                <button
-                                  type="button"
-                                  onClick={() => openEditBookingModal(b)}
-                                  className="p-1.5 rounded-md text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-                                  title="Edit Dietary & Operational Notes"
-                                >
-                                  <Edit2 className="size-3.5" />
-                                </button>
-                              </div>
-                            </td>
-                          </tr>
-                        );
-                      })}
-                      {filteredBookings.length === 0 && (
-                        <tr>
-                          <td colSpan={8} className="px-4 py-10 text-center text-slate-500">
-                            {desk.status === 'loading' ? 'Loading…' : 'No bookings match.'}
-                          </td>
-                        </tr>
-                      )}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
+              <BookingsList
+                bookings={filteredBookings}
+                departures={departures}
+                perms={perms}
+                loading={desk.status === 'loading'}
+                onAction={handleBookingAction}
+              />
             </div>
           )}
 
@@ -1379,6 +964,14 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
       {/* ============================================================== */}
       {/* MODAL 1: DEPARTURE PASSENGER MANIFEST                          */}
       {/* ============================================================== */}
+      {emailTo && (
+        <MessageModal
+          to={{ booking: emailTo.booking }}
+          templateId={emailTo.templateId}
+          staff={opsSession.displayName}
+          onClose={() => setEmailTo(null)}
+        />
+      )}
       {selectedManifestDep && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4 overflow-y-auto">
           <div className="relative w-full max-w-3xl rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-2xl my-8">
@@ -1429,7 +1022,7 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
 
               {manifestTravelers.length > 0 ? (
                 <div className="overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800">
-                  <table className="w-full text-left text-xs">
+                  <table className="w-full text-left text-xs max-sm:block max-sm:[&_tbody]:block max-sm:[&_td]:block max-sm:[&_td]:break-words max-sm:[&_thead]:hidden max-sm:[&_tr]:block max-sm:[&_tr]:py-2">
                     <thead className="bg-slate-50 dark:bg-slate-950 font-medium text-slate-500 border-b border-slate-200 dark:border-slate-800">
                       <tr>
                         <th className="px-3 py-2">Ref</th>
@@ -1930,7 +1523,7 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
             {manifestModalBooking.advisorDetails?.clients &&
             manifestModalBooking.advisorDetails.clients.length > 0 ? (
               <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
-                <table className="w-full text-left text-xs">
+                <table className="w-full text-left text-xs max-sm:block max-sm:[&_tbody]:block max-sm:[&_td]:block max-sm:[&_td]:break-words max-sm:[&_thead]:hidden max-sm:[&_tr]:block max-sm:[&_tr]:py-2">
                   <thead className="bg-slate-50 dark:bg-slate-950 font-medium text-slate-500 border-b border-slate-200 dark:border-slate-800">
                     <tr>
                       <th className="px-3.5 py-2.5">Passenger Name</th>
