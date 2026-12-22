@@ -6,6 +6,20 @@ Some [UNESCO sites](/blog/how-to-visit-unesco-sites) are so famous that traveler
 
 For culturally curious travelers, the difference is not minor. A UNESCO-listed [medina](/blog/morocco-medina-guide-confident-travelers), temple complex, desert city, or historic quarter can either feel like a box checked or a place genuinely understood. Small-group travel shifts that balance in your favor.
 
+## Which small group tours include authentic local experiences and major UNESCO sites?
+
+The seven Atlas Global Tours journeys below combine UNESCO World Heritage Sites with experiences beyond sightseeing, such as family meals and cooking classes. Each has a maximum of 10 guests.
+
+| Tour | UNESCO World Heritage Sites | Local experience |
+| --- | --- | --- |
+| [Immersive Egypt](/tours/immersive-egypt), 9 days | The pyramids of Giza, Historic Cairo, Abu Simbel and Philae, ancient Thebes at Luxor | Cooking class with a local family |
+| [Immersive Jordan](/tours/immersive-jordan), 7 days | Petra, Wadi Rum | Cooking class in Amman, night at a desert camp |
+| [Immersive Morocco](/tours/immersive-morocco), 12 days | Rabat, the medina of Fes, Ait Benhaddou, the medina of Marrakech | Lunches with local families, cooking class in a riad |
+| [Immersive Tunisia](/tours/immersive-tunisia), 8 days | Carthage, the medina of Tunis, Dougga, El Jem, Kairouan | Artisan workshop, pastry making in Kairouan |
+| [Immersive Balkans](/tours/immersive-balkans), 10 days | Budapest, Pécs, the Sokolović Bridge, Mostar, Split, Dubrovnik, Kotor | Danube cruise in Budapest, hiking in Tara National Park |
+| [Georgia, Armenia & Azerbaijan](/tours/immersive-georgia-armenia-azerbaijan), 10 days | Echmiadzin and Zvartnots, Geghard, Haghpat and Sanahin, Mtskheta, the walled city of Baku | Dinner with two local families in Armenia |
+| [Immersive Oman & Emirates](/tours/immersive-oman-emirates), 10 days | Bahla Fort, Falaj Daris, Qalhat | Dinner with an Omani family, pottery demonstration in Nizwa |
+
 ## Why UNESCO heritage small group tours work so well
 
 UNESCO recognition carries weight for a reason. These places represent exceptional cultural or natural value, and many travelers build entire itineraries around them. But iconic status also brings challenges. Popular sites can be busy, tightly timed, and presented in a way that reduces living history to a short script.
@@ -54,7 +68,7 @@ UNESCO-centered small-group journeys work especially well in regions layered wit
 
 The same is true across parts of Europe and Asia, where a single trip can connect castles, monasteries, markets, old towns, and pilgrimage sites with modern food culture and local daily life. The strongest itineraries understand that travelers do not just want to stand in front of heritage. They want to feel oriented within it.
 
-That is why companies built around intimate, [culturally rich touring](/blog/cultural-immersion-travel-experiences-that-matter) tend to perform so well in this space. Atlas Global Tours, for example, focuses on small groups and local cultural insight in destinations where UNESCO sites are often best understood as part of a broader human landscape, not isolated monuments.
+That is why companies built around intimate, [culturally rich touring](/blog/cultural-immersion-travel-experiences-that-matter) tend to perform so well in this space. Atlas Global Tours, for example, limits every group to 10 guests and focuses on local cultural insight in destinations where UNESCO sites are often best understood as part of a broader human landscape, not isolated monuments.
 
 ## Who benefits most from this approach
 
@@ -71,4 +85,4 @@ The best UNESCO journeys are not only about seeing what the world has agreed to 
 - [7 Small Group Travel Trends Shaping Trips](/blog/small-group-travel-trends)
 - [Why Small Group Oman Tours Work Better](/blog/why-small-group-oman-tours-work-better)
 - [UNESCO Heritage Itineraries That Go Deeper](/blog/unesco-heritage-itineraries)
-- Browse our [small-group tours in Oman](/destinations/oman)
+- Browse all our [small-group tours](/tours)
