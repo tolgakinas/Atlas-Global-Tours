@@ -1,6 +1,7 @@
 /**
  * Topic landing pages (/gobekli-tepe-tours, /turkey-train-tours,
- * /seven-churches-tours, /balkans-tours): one page per search topic, listing the tours that
+ * /seven-churches-tours, /balkans-tours,
+ * /north-africa-tours): one page per search topic, listing the tours that
  * cover it with a practical guide and FAQ.
  *
  * Rendered by src/pages/LandingPage.tsx, in the no-JS HTML by
@@ -427,6 +428,118 @@ export const LANDING_PAGES: LandingPage[] = [
       { label: 'Hidden Balkan culinary traditions', href: '/blog/hidden-balkan-culinary-traditions' },
       { label: 'Jordan tours', href: '/destinations/jordan' },
       { label: 'Oman tours', href: '/destinations/oman' },
+      { label: 'All multi-day tours', href: '/tours' },
+    ],
+  },
+  {
+    slug: 'north-africa-tours',
+    destination: 'egypt',
+    alsoIn: ['morocco', 'tunisia'],
+    eyebrow: 'Egypt, Morocco and Tunisia',
+    heading: 'Small Group North Africa Tours Compared',
+    seoTitle: 'North Africa Tours: Egypt, Morocco or Tunisia?',
+    description:
+      'Compare small group North Africa tours: Egypt in 9 days, Morocco in 12 or Tunisia in 8. Routes, guides and quieter stops, max 10 guests.',
+    intro: [
+      'We run three small group North Africa tours, each with a maximum of 10 travelers: Egypt in 9 days, Morocco in 12 and Tunisia in 8. Choose Egypt for ancient monuments and the Nile, Morocco for old cities, mountains and food, and Tunisia for Roman ruins and the Sahara in a shorter trip.',
+      'Each tour stays in one country, so you do not lose days to flights between them. All three combine famous sights with places fewer visitors reach, and all three include time with a local family.',
+    ],
+    tourSlugs: ['immersive-egypt', 'immersive-morocco', 'immersive-tunisia'],
+    toursHeading: 'Our North Africa tours',
+    compare: {
+      heading: 'Egypt, Morocco and Tunisia side by side',
+      intro: 'The group limit is the same on all three. The differences are length, landscape, transport and what the price includes. The current price is on each tour above.',
+      tours: [
+        {
+          slug: 'immersive-egypt',
+          startEnd: 'Starts and ends in Cairo',
+          route: 'Cairo, Giza, Aswan, Abu Simbel, Kom Ombo, Edfu, Luxor, Hurghada',
+          transport: 'Two domestic flights, a dahabia on the Nile and a private minibus',
+          included: 'Hotels and boat, all breakfasts, some lunches and dinners, licensed guide, entrance fees, domestic flights',
+        },
+        {
+          slug: 'immersive-morocco',
+          startEnd: 'Starts in Casablanca; ends in Marrakech',
+          route: 'Casablanca, Rabat, Chefchaouen, Fes, Midelt, Merzouga, Todra Gorge, Dades Valley, Ait Benhaddou, Marrakech',
+          transport: 'Private air-conditioned vehicle and a camel ride in the Sahara',
+          included: 'Hotels with breakfast, a desert camp with dinner, local guide, entrance fees',
+        },
+        {
+          slug: 'immersive-tunisia',
+          startEnd: 'Starts and ends at Tunis airport',
+          route: 'Hammamet, Carthage, Sidi Bou Said, Tunis, Dougga, Matmata, Ksar Ghilane, Tozeur, Kairouan, El Jem, Sousse',
+          transport: 'Private transport, with a half-day 4×4 trip to the mountain oases',
+          included: 'Hotels, all breakfasts, many dinners, English-speaking guide for 6 days, entrance fees to the main sites',
+        },
+      ],
+    },
+    sections: [
+      {
+        heading: 'Which country should you choose?',
+        items: [
+          { name: 'Egypt, for ancient history', text: 'The pyramids, Abu Simbel, Karnak and the Valley of the Kings in one trip, with four nights on a boat on the Nile and a day on the Red Sea.' },
+          { name: 'Morocco, for variety', text: 'Medinas, mountains, gorges and desert. It is the longest of the three tours and has the most time in towns, markets and kitchens.' },
+          { name: 'Tunisia, for a shorter trip', text: 'Roman cities, Islamic heritage, the Sahara and the Mediterranean in 8 days. It is also the lowest priced of our three tours.' },
+        ],
+      },
+      {
+        heading: 'Well-known sights and quieter stops',
+        items: [
+          { name: 'Egypt', text: 'Well known: Giza, the Grand Egyptian Museum, Abu Simbel, the Valley of the Kings. Quieter: Philae, Kom Ombo and the reefs near Hurghada.' },
+          { name: 'Morocco', text: 'Well known: Marrakech, Fes, Chefchaouen and the dunes of Merzouga. Quieter: Midelt in the Middle Atlas, the palm groves of Tinghir and the villages of the Dades Valley.' },
+          { name: 'Tunisia', text: 'Well known: Carthage, Sidi Bou Said and El Jem. Quieter: Dougga, the underground homes of Matmata, and the oases of Chebika and Tamerza.' },
+        ],
+      },
+      {
+        heading: 'Time with local people',
+        items: [
+          { name: 'Egypt', text: 'A cooking class and homemade meal with a family in Cairo.' },
+          { name: 'Morocco', text: 'Lunch and mint tea with a family in Rabat, a cooking class in Fes, dinner with Amazigh hosts in Midelt, and a night in a Sahara camp.' },
+          { name: 'Tunisia', text: 'Lunch with a Tunisian family, tea and pastries in a country village, and visits to a brick craftsman in Tozeur and a makroudh pastry workshop in Kairouan.' },
+        ],
+      },
+      {
+        heading: 'How to compare guides',
+        paragraphs: [
+          'Guides explain far more in these countries than signs do, so ask any company three questions before you book. Is the guide licensed or local? Is the guide with you every day, or only at the main sites? How many people share that guide?',
+          'On our tours, the Egypt price includes a licensed guide, Morocco has a professional English-speaking local guide, and Tunisia has an English-speaking guide for 6 of the 8 days. No more than 10 travelers share the guide on any of them.',
+        ],
+      },
+      {
+        heading: 'When to go',
+        paragraphs: [
+          'Egypt is best from October to April, Morocco from September to May and Tunisia from October to May. Spring and autumn suit all three. Summers are very hot inland and in the desert, and winter nights in the Sahara and the Atlas Mountains are cold.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How should I compare North Africa small-group tours for itinerary variety and guide expertise?',
+        answer:
+          'For variety, count the different kinds of places on the route: old cities, ancient sites, mountains, desert and coast, and check for lesser-known stops as well as famous ones. For guides, check whether they are licensed or local, how many days they are with you, and how many travelers share them. Our Egypt, Morocco and Tunisia tours have a maximum of 10.',
+      },
+      {
+        question: 'Is Egypt, Morocco or Tunisia best for a first trip to North Africa?',
+        answer:
+          'Choose Egypt if you most want to see the pyramids and the Nile temples. Choose Morocco for old cities, food, mountains and desert. Choose Tunisia if you have about a week and enjoy Roman history.',
+      },
+      {
+        question: 'Can I visit two North African countries in one trip?',
+        answer:
+          'Yes, but plan on about three weeks to see two of them well, because you will need a flight between them. In two weeks or less, one country is more relaxed. Our 15-day tour pairs Egypt with Jordan, which is a short flight from Cairo.',
+      },
+      {
+        question: 'Which North Africa tour includes a night in the Sahara?',
+        answer:
+          'Morocco and Tunisia both do. In Morocco you ride camels to a camp in the dunes near Merzouga. In Tunisia you stay at a camp in the oasis of Ksar Ghilane.',
+      },
+    ],
+    related: [
+      { label: 'North Africa travel planning guide for first trips', href: '/blog/north-africa-travel-planning-guide-first-trips' },
+      { label: 'How to compare guided Egypt tours', href: '/blog/how-to-compare-guided-egypt-tours' },
+      { label: 'Morocco: a 10-day hidden gems itinerary', href: '/blog/morocco-hidden-gems-itinerary-10-days' },
+      { label: 'Tunisia’s best Roman archaeology sites', href: '/blog/top-tunisia-roman-archaeology-sites' },
+      { label: 'Immersive Egypt & Jordan tour', href: '/tours/immersive-egypt-jordan' },
       { label: 'All multi-day tours', href: '/tours' },
     ],
   },

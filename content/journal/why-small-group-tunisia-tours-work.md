@@ -68,6 +68,7 @@ Tunisia leaves a lasting impression when you have the time, context, and comfort
 
 ## Keep planning
 
+- [Small Group North Africa Tours: Egypt, Morocco and Tunisia compared](/north-africa-tours)
 - [How Small Group Tours Work for Meaningful Travel](/blog/how-small-group-tours-work)
 - [Why Balkan Small Group Tours Work So Well](/blog/why-balkan-small-group-tours-work-so-well)
 - [Why Small Group Armenia Tours Work Better](/blog/why-small-group-armenia-tours-work-better)
