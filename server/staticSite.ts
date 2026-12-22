@@ -292,8 +292,8 @@ function tourKeyFacts(tour: Tour): string {
   if (tour.themes?.length) rows.push(['Themes', tour.themes.join(', ')]);
   const meals = [
     tour.meals_breakfasts ? `${tour.meals_breakfasts} breakfasts` : '',
-    tour.meals_lunches ? `${tour.meals_lunches} lunches` : '',
-    tour.meals_dinners ? `${tour.meals_dinners} dinners` : '',
+    tour.meals_lunches ? `${tour.meals_lunches} ${tour.meals_lunches === 1 ? 'lunch' : 'lunches'}` : '',
+    tour.meals_dinners ? `${tour.meals_dinners} ${tour.meals_dinners === 1 ? 'dinner' : 'dinners'}` : '',
   ].filter(Boolean);
   if (meals.length) rows.push(['Meals included', meals.join(', ')]);
   if (tour.best_time) rows.push(['Best time to go', plain(tour.best_time, 200)]);

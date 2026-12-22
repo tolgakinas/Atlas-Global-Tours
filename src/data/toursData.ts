@@ -5165,7 +5165,7 @@ const RAW_TOURS_DATA: RawTour[] = [
     "travel_style": "Small Group Cultural Immersion",
     "best_time": "October – May",
     "meals_breakfasts": 7,
-    "meals_lunches": 6,
+    "meals_lunches": 1,
     "meals_dinners": 7,
     "daysList": [
       {
