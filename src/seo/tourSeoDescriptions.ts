@@ -65,7 +65,7 @@ export const TOUR_SEO_DESCRIPTIONS: Record<string, string> = {
   'immersive-sri-lanka-tour':
     "10-day Sri Lanka tour: ancient cities of the Cultural Triangle, Kandy, the train through tea country to Ella, a wildlife safari and the south coast.",
   'immersive-jordan':
-    '6-day Jordan tour from Amman to Jerash, Wadi Rum and Petra, with a night in a Bedouin desert camp and a float in the Dead Sea. Small group, max 10.',
+    '7-day Jordan tour from Amman to Jerash, Wadi Rum and Petra, with a night in a Bedouin desert camp and a float in the Dead Sea. Small group, max 10.',
   'immersive-egypt-jordan':
     '15-day Egypt and Jordan tour: Cairo and the pyramids, a Nile cruise to Abu Simbel and Karnak, the Red Sea, Wadi Rum, Petra and the Dead Sea. Max 10.',
   'immersive-transylvania':

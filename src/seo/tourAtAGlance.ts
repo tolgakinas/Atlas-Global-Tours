@@ -74,7 +74,7 @@ export const TOUR_AT_A_GLANCE: Record<string, string> = {
   'immersive-sri-lanka-tour':
     "A 10-day tour of Sri Lanka for 2 to 10 people. It covers the ancient cities of the Cultural Triangle and Polonnaruwa, Kandy, the scenic train to Ella and the Nine Arches Bridge, a wildlife safari, then the south coast at Mirissa, Galle's Dutch fort and Bentota. A chauffeur guide, breakfasts and airport transfers are included.",
   'immersive-jordan':
-    'A 6-day small-group tour of Jordan for 2 to 10 people. It runs from Amman to Roman Jerash and Ajloun Castle, with a cooking class, then a night in a Bedouin camp in Wadi Rum, a full day in Petra, Shobak Castle and a float in the Dead Sea. Hotels, transport, a licensed local guide and entry fees are included.',
+    'A 7-day small-group tour of Jordan for 2 to 10 people. It runs from Amman to Roman Jerash and Ajloun Castle, with a cooking class, then a night in a Bedouin camp in Wadi Rum, a full day in Petra, Shobak Castle, a float in the Dead Sea and a free day in Amman. Hotels, transport, a licensed local guide and entry fees are included.',
   'immersive-egypt-jordan':
     "A 15-day tour of Egypt and Jordan for 2 to 10 people. In Egypt: Cairo and the Grand Egyptian Museum, a Nile cruise with Abu Simbel, Edfu and Karnak, the Valley of the Kings and a Red Sea boat day. In Jordan: Amman, Jerash, Wadi Rum, Petra and the Dead Sea. Hotels, the cruise and domestic flights are included.",
   'immersive-transylvania':

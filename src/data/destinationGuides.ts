@@ -263,19 +263,19 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
     heading: 'Small group Jordan tours',
     intro: [
       'Our small group Jordan tours take up to 10 travelers to Petra, Wadi Rum, Jerash and the Dead Sea. Along the way you learn to cook Jordanian dishes in Amman and spend a night at a desert camp.',
-      'Choose a 6-day tour of Jordan, or a 15-day journey through Egypt and Jordan. We also run a separate tour of Oman and the Emirates.',
+      'Choose a 7-day tour of Jordan, or a 15-day journey through Egypt and Jordan. We also run a separate tour of Oman and the Emirates.',
     ],
     comparison: JORDAN_COMPARISON,
     faqs: [
       {
         question: 'What tour operators offer small-group guided trips through Jordan and Oman?',
         answer:
-          'Atlas Global Tours offers both, as separate trips with a maximum of 10 travelers. Immersive Jordan is a 6-day tour of Amman, Jerash, Wadi Rum, Petra and the Dead Sea with a licensed local guide. Our Oman and Emirates tour takes 10 days and visits Muscat, Nizwa, the Wahiba Sands, Dubai and Abu Dhabi.',
+          'Atlas Global Tours offers both, as separate trips with a maximum of 10 travelers. Immersive Jordan is a 7-day tour of Amman, Jerash, Wadi Rum, Petra and the Dead Sea with a licensed local guide. Our Oman and Emirates tour takes 10 days and visits Muscat, Nizwa, the Wahiba Sands, Dubai and Abu Dhabi.',
       },
       {
         question: 'How many days do you need in Jordan?',
         answer:
-          'Six days is enough for Amman, Jerash, Wadi Rum, a full day in Petra and the Dead Sea. Add two or three days if you want a second day in Petra or time in Aqaba on the Red Sea.',
+          'A week is enough for Amman, Jerash, Wadi Rum, a full day in Petra and the Dead Sea, with some free time. Our Jordan tour takes 7 days. Add two or three days if you want a second day in Petra or time in Aqaba on the Red Sea.',
       },
       {
         question: 'How much walking is there in Petra?',

@@ -386,7 +386,7 @@ export const JORDAN_COMPARISON: DestinationComparison = {
     },
     {
       slug: 'immersive-egypt-jordan',
-      landmarks: 'Everything on the 6-day Jordan route, plus the pyramids of Giza, Abu Simbel and the Valley of the Kings',
+      landmarks: 'The same main sights in Jordan, plus the pyramids of Giza, Abu Simbel and the Valley of the Kings',
       lesserKnown: 'Ajloun and Shobak castles in Jordan; Philae, Kom Ombo and Edfu in Egypt',
       experiences: 'Cooking classes in Cairo and Amman, four nights on a dahabia on the Nile, a night in a desert camp',
     },
@@ -398,7 +398,7 @@ export const JORDAN_COMPARISON: DestinationComparison = {
       {
         slug: 'immersive-jordan',
         label: 'Immersive Jordan',
-        text: 'For travelers with about a week. All of the main sights in Jordan in 6 days, starting and ending in Amman.',
+        text: 'For travelers with about a week. The main sights in Jordan in 7 days, with a free day in Amman, starting and ending in Amman.',
       },
       {
         slug: 'immersive-egypt-jordan',
@@ -409,7 +409,7 @@ export const JORDAN_COMPARISON: DestinationComparison = {
   },
   sections: [
     {
-      heading: 'A 6-day small group Jordan itinerary',
+      heading: 'A 7-day small group Jordan itinerary',
       intro: 'This is the outline of our Immersive Jordan tour, for up to 10 travelers with an officially licensed local guide.',
       items: [
         { name: 'Day 1, Amman', text: 'Welcome meeting at 2 pm, the Citadel, the Roman Theater and a street food evening.' },
@@ -417,7 +417,8 @@ export const JORDAN_COMPARISON: DestinationComparison = {
         { name: 'Day 3, Wadi Rum', text: 'A drive of about 4 hours south, a jeep trip through the desert, sunset, then dinner and music at a desert camp.' },
         { name: 'Day 4, Petra', text: 'A full day in the Nabataean city: the Siq, the Treasury, the royal tombs and an optional climb to the Monastery.' },
         { name: 'Day 5, Shobak and the Dead Sea', text: 'A hilltop Crusader castle, then floating in the Dead Sea and lunch by the shore.' },
-        { name: 'Day 6, Amman', text: 'The tour ends in Amman, with an airport transfer.' },
+        { name: 'Day 6, Amman', text: 'A free day to explore the city at your own pace.' },
+        { name: 'Day 7, Amman', text: 'The tour ends in Amman, with an airport transfer.' },
       ],
     },
     {
@@ -425,7 +426,7 @@ export const JORDAN_COMPARISON: DestinationComparison = {
       intro:
         'We run small group tours in both countries. They are separate trips, so this is how they differ.',
       items: [
-        { name: 'Jordan', text: '6 days. Best for ancient history: Petra, Roman Jerash and medieval castles, with one night in the desert. Distances are short.' },
+        { name: 'Jordan', text: '7 days. Best for ancient history: Petra, Roman Jerash and medieval castles, with one night in the desert. Distances are short.' },
         { name: 'Oman and the Emirates', text: '10 days. Best for landscapes: mountains, wadis, dunes and coast in Oman, followed by the modern cities of Dubai and Abu Dhabi.' },
       ],
       link: { label: 'See our Oman tour', href: '/destinations/oman' },

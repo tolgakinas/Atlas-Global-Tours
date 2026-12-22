@@ -4559,8 +4559,8 @@ const RAW_TOURS_DATA: RawTour[] = [
     "slug": "immersive-jordan",
     "title": "Immersive Jordan: Petra to Wadi Rum",
     "code": "IJT",
-    "summary": "Discover the natural wonders and ancient ruins of Jordan on a 6-day small-group journey from Amman to Petra and Wadi Rum. Explore Jerash and Ajloun Castle, spend a full day in Petra, and sleep under the stars in a Bedouin camp in Wadi Rum.",
-    "description": "Discover the natural wonders and ancient ruins of Jordan on a 6-day small-group journey from Amman to Petra and Wadi Rum. Begin with an orientation walk in Amman. Explore the Roman ruins of Jerash and the hilltop Ajloun Castle, then cook a Jordanian meal at a cooking class. Experience the breathtaking landscapes of Wadi Rum with a jeep tour and a night under the stars in a Bedouin camp. Spend a full day in Petra, marveling at its rock-carved architecture, then float in the Dead Sea and visit Shobak Castle before your departure from Amman.\n\nDay 1 -  Amman City ( Orientation walk )\n\nDay 2 - Amman City ( jerash Amman visit, Ajloun Castle, Cooking Class )\n\nDay 3 - Amman Wadi Rum ( Lawrence's Spring, Seven Pillars of Wisdom, Dramatic Sand Dunes, Ancient Rock petroglyphs ) UNESCO\n\nDay 4 - Amman City ( Petra & Paraoh's Castle, triumphal Arch, Amphitheatre ) UNESCO\n\nDay 5 - Amman City ( Dead Sea, Swimming Stop, Shobakcastle )\n\nDay 6 - Departure Day",
+    "summary": "Discover the natural wonders and ancient ruins of Jordan on a 7-day small-group journey from Amman to Petra and Wadi Rum. Explore Jerash and Ajloun Castle, spend a full day in Petra, and sleep under the stars in a Bedouin camp in Wadi Rum.",
+    "description": "Discover the natural wonders and ancient ruins of Jordan on a 7-day small-group journey from Amman to Petra and Wadi Rum. Begin with an orientation walk in Amman. Explore the Roman ruins of Jerash and the hilltop Ajloun Castle, then cook a Jordanian meal at a cooking class. Experience the breathtaking landscapes of Wadi Rum with a jeep tour and a night under the stars in a Bedouin camp. Spend a full day in Petra, marveling at its rock-carved architecture, then float in the Dead Sea and visit Shobak Castle before your departure from Amman.\n\nDay 1 -  Amman City ( Orientation walk )\n\nDay 2 - Amman City ( jerash Amman visit, Ajloun Castle, Cooking Class )\n\nDay 3 - Amman Wadi Rum ( Lawrence's Spring, Seven Pillars of Wisdom, Dramatic Sand Dunes, Ancient Rock petroglyphs ) UNESCO\n\nDay 4 - Amman City ( Petra & Paraoh's Castle, triumphal Arch, Amphitheatre ) UNESCO\n\nDay 5 - Amman City ( Dead Sea, Swimming Stop, Shobakcastle )\n\nDay 6 - Departure Day",
     "hero_image": "https://oldsite.atlasglobaltours.com/wp-content/uploads/2025/01/pexels-spencer-4388167-scaled.jpg",
     "gallery": [
       "https://oldsite.atlasglobaltours.com/wp-content/uploads/2025/01/pexels-spencer-4388167-scaled.jpg",
@@ -4576,8 +4576,8 @@ const RAW_TOURS_DATA: RawTour[] = [
       "https://oldsite.atlasglobaltours.com/wp-content/uploads/2025/01/pexels-alexazabache-3214958-scaled.jpg",
       "https://oldsite.atlasglobaltours.com/wp-content/uploads/2025/01/pexels-vincent-pelletier-113252-720254-scaled.jpg"
     ],
-    "days": 6,
-    "nights": 5,
+    "days": 7,
+    "nights": 6,
     "price_cents": 300000,
     "deposit_cents": 60000,
     "currency": "USD",
@@ -4629,7 +4629,7 @@ const RAW_TOURS_DATA: RawTour[] = [
     "activity_level": "Moderate",
     "travel_style": "Small Group Cultural Immersion",
     "best_time": "March – May & September – November",
-    "meals_breakfasts": 5,
+    "meals_breakfasts": 6,
     "meals_lunches": 3,
     "meals_dinners": 3,
     "daysList": [
@@ -4672,6 +4672,13 @@ const RAW_TOURS_DATA: RawTour[] = [
         "id": "day-immersive-jordan-6",
         "tour_id": "immersive-jordan",
         "day_number": 6,
+        "title": "Free Day in Amman",
+        "body": "After breakfast, the day is yours to enjoy Amman at your own pace. Return to a favorite café or market, look for spices and handicrafts in the old town, or simply rest before your journey home.\n\n\n\nOvernight in Amman."
+      },
+      {
+        "id": "day-immersive-jordan-7",
+        "tour_id": "immersive-jordan",
+        "day_number": 7,
         "title": "Farewell from Jordan – Until We Meet Again",
         "body": "The Tour Ends where it starts in Amman. \n\n\n\nAs you embark on your journey home, may the memories you've gathered during our trip stay with you like treasures in your heart. \n\n\n\nSafe travels and may your path ahead be as enriching and joyful as your time here. Until we meet again, cherish the moments and carry a piece of JORDAN'S spirit with you wherever you go.\n\n\n\nFarewell and best wishes for your future adventures!\n\n\n\nWarm regards\n\n\n\nAGT GROUP LLC TEAM"
       }
@@ -4682,7 +4689,7 @@ const RAW_TOURS_DATA: RawTour[] = [
           "first": "2026-11-27",
           "count": 110,
           "everyDays": 7,
-          "lengthDays": 5,
+          "lengthDays": 6,
           "idPrefix": "dep-ijt-"
         },
         "tour_id": "tour-immersive-jordan",
