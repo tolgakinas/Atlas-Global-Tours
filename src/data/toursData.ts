@@ -5301,7 +5301,7 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Compimentary Arrival transfer",
       "Daily Breakfast at Hotels",
       "Private transportation in an air-conditioned vehicle",
-      "Professional English-speaking local guide",
+      "Officially licensed, English-speaking local guide",
       "Airport transfers on arrival (Casablanca)",
       "All Entrance fees",
       "Camel trek into the Sahara Desert (sunset ride)",

@@ -528,7 +528,7 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
     seoTitle: 'Small Group Morocco Tours: Up to 10 Guests',
     heading: 'Small group Morocco tours',
     intro: [
-      'Our small group Morocco tour takes up to 10 travelers from Casablanca to Marrakech in 12 days with a local guide. It pairs well-known places such as Fes, Chefchaouen and the Sahara with quieter ones: the mountain town of Midelt, the oasis of Tinghir and the villages of the Dades Valley.',
+      'Our small group Morocco tour takes up to 10 travelers from Casablanca to Marrakech in 12 days with a licensed local guide. It pairs well-known places such as Fes, Chefchaouen and the Sahara with quieter ones: the mountain town of Midelt, the oasis of Tinghir and the villages of the Dades Valley.',
       'You also spend time with local people: lunch with a family in Rabat, a cooking class in a riad in Fes and dinner with Amazigh hosts in the Middle Atlas.',
     ],
     comparison: MOROCCO_COMPARISON,
@@ -551,7 +551,7 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
       {
         question: 'What is included in the Morocco tour?',
         answer:
-          'Hotels with daily breakfast, a night in a desert camp, private transport, a professional English-speaking local guide, entrance fees and an airport transfer on arrival in Casablanca. International flights, travel insurance, visa fees and tips are not included.',
+          'Hotels with daily breakfast, a night in a desert camp, private transport, an officially licensed, English-speaking local guide, entrance fees and an airport transfer on arrival in Casablanca. International flights, travel insurance, visa fees and tips are not included.',
       },
     ],
     overview: [

@@ -185,7 +185,7 @@
   },
   "/tours/immersive-morocco": {
     "updated": "2026-12-22",
-    "hash": "c1cbd02461669461"
+    "hash": "69a1f8f8b2f05543"
   },
   "/tours/immersive-balkans": {
     "updated": "2026-12-22",
@@ -281,7 +281,7 @@
   },
   "/destinations/morocco": {
     "updated": "2026-12-22",
-    "hash": "68f50fbb0b46d11d"
+    "hash": "481118f2383e57ed"
   },
   "/destinations/tunisia": {
     "updated": "2026-12-22",
@@ -309,6 +309,6 @@
   },
   "/north-africa-tours": {
     "updated": "2026-12-22",
-    "hash": "12e03a331f50b233"
+    "hash": "a126370f6ecd5d08"
   }
 }

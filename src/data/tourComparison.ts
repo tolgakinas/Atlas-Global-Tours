@@ -327,7 +327,7 @@ export const EGYPT_COMPARISON: DestinationComparison = {
 export const MOROCCO_COMPARISON: DestinationComparison = {
   heading: 'Our Morocco tour at a glance',
   intro:
-    'We run one Morocco tour, with a maximum of 10 travelers and a local guide. It is long enough to join the famous cities with mountain and valley stops that are hard to fit into a shorter trip. The price is per person.',
+    'We run one Morocco tour, with a maximum of 10 travelers and an officially licensed local guide. It is long enough to join the famous cities with mountain and valley stops that are hard to fit into a shorter trip. The price is per person.',
   tours: [
     {
       slug: 'immersive-morocco',
