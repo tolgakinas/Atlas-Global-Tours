@@ -76,6 +76,7 @@ A well-chosen journey here can stay with you long after you return home. Make sp
 
 ## Keep planning
 
+- [Balkans or Middle East: how to compare guided tours](/blog/compare-balkans-and-middle-east-guided-tours)
 - [How to Choose a Middle East Guided Tour Guide](/blog/middle-east-guided-tour-guide)
 - [Adult Cultural Travel Packages Worth Taking](/blog/adult-cultural-travel-packages)
 - [Authentic Cultural Itineraries That Feel Personal](/blog/authentic-cultural-itineraries)

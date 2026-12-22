@@ -38,6 +38,8 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CONTENT_DIR = path.resolve(__dirname, '..', 'content', 'journal');
 const COVERS_FILE = path.resolve(__dirname, '..', 'content', 'journal-covers.json');
+/** Optional hand-picked tags per article; they come before the ones inferred from the title and summary. */
+const TAGS_FILE = path.resolve(__dirname, '..', 'content', 'journal-tags.json');
 const DATES_FILE = path.resolve(__dirname, '..', 'content', 'journal-dates.json');
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -53,6 +55,23 @@ function loadCovers(): Record<string, string> {
   } catch (err) {
     if ((err as NodeJS.ErrnoException)?.code !== 'ENOENT') {
       console.warn('[Journal] Failed to read journal-covers.json:', err instanceof Error ? err.message : err);
+    }
+    return {};
+  }
+}
+
+function loadTags(): Record<string, string[]> {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(TAGS_FILE, 'utf8')) as Record<string, unknown>;
+    const out: Record<string, string[]> = {};
+    for (const [slug, value] of Object.entries(parsed)) {
+      if (Array.isArray(value) && value.every((t) => typeof t === 'string')) out[slug] = value as string[];
+      else console.warn(`[Journal] Ignoring invalid tags for ${slug}`);
+    }
+    return out;
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException)?.code !== 'ENOENT') {
+      console.warn('[Journal] Failed to read journal-tags.json:', err instanceof Error ? err.message : err);
     }
     return {};
   }
@@ -110,7 +129,8 @@ function parseArticle(
   slug: string,
   raw: string,
   cover: string | null,
-  dates: ArticleDates | undefined
+  dates: ArticleDates | undefined,
+  tags: string[] = []
 ): BundledArticle | null {
   const lines = raw.replace(/\r\n/g, '\n').split('\n');
   const titleIdx = lines.findIndex((l) => /^#\s+/.test(l));
@@ -144,7 +164,7 @@ function parseArticle(
     excerpt,
     body: html,
     cover_image: cover,
-    tags: inferJournalTags(title, excerpt, []),
+    tags: inferJournalTags(title, excerpt, tags),
     category: 'Travel Journal',
     metaDescription: excerpt,
     focusKeyword: focusMatch ? focusMatch[1].trim() : undefined,
@@ -159,7 +179,7 @@ function parseArticle(
   };
   const version = crypto
     .createHash('sha256')
-    .update(`${post.title}\n${excerpt}\n${cover ?? ''}\n${post.published_at}\n${post.updated_at}\n${html}`)
+    .update(`${post.title}\n${excerpt}\n${cover ?? ''}\n${post.published_at}\n${post.updated_at}\n${tags.length ? `${tags.join(',')}\n` : ''}${html}`)
     .digest('hex')
     .slice(0, 12);
   return { post, version, hasExplicitDates: Boolean(dates) };
@@ -173,6 +193,7 @@ export function getBundledArticles(): BundledArticle[] {
   const out: BundledArticle[] = [];
   const covers = loadCovers();
   const dates = loadDates();
+  const tags = loadTags();
   if (fs.existsSync(CONTENT_DIR)) {
     for (const file of fs.readdirSync(CONTENT_DIR).sort()) {
       if (!file.endsWith('.md')) continue;
@@ -183,7 +204,7 @@ export function getBundledArticles(): BundledArticle[] {
       }
       try {
         const raw = fs.readFileSync(path.join(CONTENT_DIR, file), 'utf8');
-        const parsed = parseArticle(slug, raw, covers[slug] ?? null, dates[slug]);
+        const parsed = parseArticle(slug, raw, covers[slug] ?? null, dates[slug], tags[slug]);
         if (parsed) out.push(parsed);
         else console.warn(`[Journal] Skipping bundled article without title/body: ${file}`);
       } catch (err) {

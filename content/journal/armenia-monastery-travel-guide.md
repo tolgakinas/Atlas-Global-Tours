@@ -74,5 +74,6 @@ Come to Armenia with curiosity, good shoes, and room in your schedule for surpri
 
 ## Keep planning
 
+- [A Georgia itinerary with landmarks and lesser-known places](/blog/georgia-cultural-itinerary-landmarks-hidden-places)
 - [Why Small Group Armenia Tours Work Better](/blog/why-small-group-armenia-tours-work-better)
 - Browse our [small-group tours in Armenia](/destinations/armenia)
