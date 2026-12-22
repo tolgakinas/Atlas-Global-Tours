@@ -8,6 +8,8 @@
  * exchange rates here: they change and differ by nationality.
  */
 
+import { TURKIYE_COMPARISON, type DestinationComparison } from './tourComparison.ts';
+
 export interface DestinationTourLink {
   slug: string;
   /** The tour's title, as shown on its page. */
@@ -32,6 +34,10 @@ export interface DestinationGuide {
   intro?: string[];
   /** What a small-group tour here includes, as a short list under its own heading. */
   offer?: { heading: string; points: string[] };
+  /** Tours side by side, with suggestions, between the tour list and the travel guide. */
+  comparison?: DestinationComparison;
+  /** Questions about choosing a tour here, before the travel questions every destination has. */
+  faqs?: DestinationFaq[];
   /** 2 to 3 short paragraphs. */
   overview: string[];
   capital: string;
@@ -64,6 +70,24 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
         'Themes from food and culture to hiking, sea kayaking, rail journeys and Christian heritage.',
       ],
     },
+    comparison: TURKIYE_COMPARISON,
+    faqs: [
+      {
+        question: 'Which Turkey tours have a maximum group size of 10 or fewer?',
+        answer:
+          'All of our multi-day Turkey tours do. Every departure is capped at 10 travelers, with an average of 6 to 8, from the 3-day Istanbul Short Break to the 18-day tour of the whole country.',
+      },
+      {
+        question: 'Which small group tours visit Istanbul, Cappadocia and Ephesus?',
+        answer:
+          'Five of our tours visit all three: Immersive Western Türkiye, Western Türkiye by Rail and The Premium Journey Across Türkiye (10 days each), Immersive Western & Eastern Türkiye (14 days) and Immersive All Türkiye (18 days). Each is led by licensed local guides, with no more than 10 travelers.',
+      },
+      {
+        question: 'What should I consider when choosing a guided tour of Türkiye?',
+        answer:
+          'Start with the route and the number of days, because distances between regions are long. Then compare the maximum group size, the guide, how much time is spent on the road, which meals and entrance fees are included, and what you will do besides sightseeing, such as cooking classes or meals with local families.',
+      },
+    ],
     overview: [
       'Türkiye sits where Europe meets Asia, and almost every great civilization of the ancient world left something behind here: Neolithic temples at Göbekli Tepe, Hittite capitals, Greek and Roman cities like Ephesus, Byzantine churches and Ottoman mosques and palaces.',
       'It is also a country of big landscapes. You can watch hot air balloons rise over the rock valleys of Cappadocia, walk the Lycian Way above the Mediterranean, soak in the white travertine terraces of Pamukkale and cruise the Bosphorus in Istanbul, all in one trip.',
@@ -554,6 +578,7 @@ export interface DestinationFaq {
 /** Short FAQ built from the guide; the same text is on the page and in FAQPage schema. */
 export function destinationFaqs(name: string, guide: DestinationGuide): DestinationFaq[] {
   return [
+    ...(guide.faqs || []),
     {
       question: `How big are the groups on your ${name} tours?`,
       answer: `Every ${name} tour is capped at 10 travelers, with an average of 6 to 8. Each tour is led by licensed local guides, and the inclusions list on every tour page shows how guiding works day by day.`,

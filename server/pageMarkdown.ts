@@ -26,13 +26,19 @@ import {
 import { CONTACT_EMAIL, CONTACT_PHONE, POSTAL_ADDRESS, SITE_NAME, absoluteUrl } from '../src/seo/siteConfig.ts';
 import { SITE_SUMMARY } from './agentFiles.ts';
 import { LANDING_COMPARE_COLUMNS, findLandingPage, landingCompareRows, landingTours } from '../src/data/landingPages.ts';
-import { destinationArticles } from '../src/data/destinationGuides.ts';
+import { destinationArticles, destinationGuide } from '../src/data/destinationGuides.ts';
 import { formatCentsWithCode } from '../src/utils/currencyFormat.ts';
 import { journalPostsForTour } from '../src/utils/tourJournal.ts';
 import { tourAtAGlance } from '../src/seo/tourAtAGlance.ts';
 import { sultanahmetMarkdown, isSultanahmetTour } from '../src/data/sultanahmetTours.ts';
 import { DAY_TOUR_GUIDES, DAY_TOUR_GUIDE_SECTIONS, guideSegments } from '../src/data/dayTourGuides.ts';
 import { DESTINATIONS_HUB_COPY, groupByRegion, tourCountLabel } from '../src/data/destinationsHubCopy.ts';
+import {
+  DESTINATION_COMPARE_COLUMNS,
+  destinationCompareRows,
+  publishedPicks,
+  type TourCompareRow,
+} from '../src/data/tourComparison.ts';
 import { TOURS_HUB_COPY } from '../src/data/toursHubCopy.ts';
 
 /** The journal-post fields used here (bundled Post and stored JournalPost both fit). */
@@ -155,7 +161,15 @@ function tourListDoc(path: '/tours' | '/day-tours', input: PageMarkdownInput): s
   const route = STATIC_ROUTES[path];
   const title = day ? 'Day tours & shore excursions' : TOURS_HUB_COPY.heading;
   const intro = day ? [] : [mdEscape(TOURS_HUB_COPY.intro), ''];
-  return finish(path, title, route.description, [...intro, `${tours.length} tours.`, '', ...tours.map((t) => tourListItem(t, !day))]);
+  // The list below already gives each tour's length, price and group limit.
+  const compare = day ? [] : ['', `## ${TOURS_HUB_COPY.compare.heading}`, '', mdEscape(TOURS_HUB_COPY.compare.answer)];
+  return finish(path, title, route.description, [
+    ...intro,
+    `${tours.length} tours.`,
+    '',
+    ...tours.map((t) => tourListItem(t, !day)),
+    ...compare,
+  ]);
 }
 
 function destinationsListDoc(input: PageMarkdownInput): string {
@@ -241,6 +255,14 @@ function postDoc(post: MarkdownPost): string {
   return finish(path, post.title, summary, [meta.join(' · '), '', htmlToMarkdown(post.body || '', 0)]);
 }
 
+function mdCompareTable(columns: string[], rows: TourCompareRow[]): string[] {
+  return [
+    `| ${['Tour', ...columns].join(' | ')} |`,
+    `|${' --- |'.repeat(columns.length + 1)}`,
+    ...rows.map((r) => `| ${[mdLink(r.title, `/tours/${r.slug}`), ...r.cells.map(mdEscape)].join(' | ')} |`),
+  ];
+}
+
 function destinationDoc(id: string, input: PageMarkdownInput): string | null {
   const tours = publishedTours(input);
   const country = findDestinationCountry(tours, id);
@@ -256,6 +278,33 @@ function destinationDoc(id: string, input: PageMarkdownInput): string | null {
     ...(matching.length
       ? matching.map((t) => tourListItem(t))
       : [`${country.name} tours are coming soon. ${mdLink('Contact us', '/contact')} to hear first when dates open.`]),
+    ...(() => {
+      const comparison = destinationGuide(country.id)?.comparison;
+      const rows = comparison ? destinationCompareRows(comparison, tours, formatPrice) : [];
+      if (!comparison || !rows.length) return [];
+      return [
+        '',
+        `## ${comparison.heading}`,
+        '',
+        mdEscape(comparison.intro),
+        '',
+        ...mdCompareTable(DESTINATION_COMPARE_COLUMNS, rows),
+        '',
+        `## ${comparison.picks.heading}`,
+        '',
+        mdEscape(comparison.picks.intro),
+        '',
+        ...publishedPicks(comparison, tours).map((p) => `- ${mdLink(p.label, `/tours/${p.slug}`)}: ${mdEscape(p.text)}`),
+        ...(comparison.guide ? ['', `Still deciding? Read ${mdLink(comparison.guide.label, comparison.guide.href)}.`] : []),
+      ];
+    })(),
+    ...(destinationGuide(country.id)?.faqs || []).flatMap((f, i) => [
+      '',
+      ...(i === 0 ? ['## Frequently asked questions', ''] : []),
+      `### ${mdEscape(f.question)}`,
+      '',
+      mdEscape(f.answer),
+    ]),
     ...(() => {
       const articles = destinationArticles(country.id, country.name, input.posts).slice(0, 12);
       return articles.length

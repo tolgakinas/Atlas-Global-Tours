@@ -62,6 +62,7 @@ Turkey rewards travelers who arrive curious, not hurried. Choose a journey that 
 
 ## Keep planning
 
+- [How to Compare Guided Turkey Tours](/blog/how-to-compare-guided-turkey-tours)
 - [Turkey Cultural Tours for Adults That Go Deeper](/blog/turkey-cultural-tours-for-adults)
 - [Why Small Group Turkey Tours Work Better](/blog/why-small-group-turkey-tours-work-better)
 - [Five Unforgettable Turkiye Cultural Experiences](/blog/five-unforgettable-turkiye-cultural-experiences)
