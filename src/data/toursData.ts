@@ -5995,7 +5995,7 @@ const RAW_TOURS_DATA: RawTour[] = [
     "includes": [
       "Complimentary Pick-up service from Airport (in our own vehicle)",
       "Accomodations : Unique Boutique Hotels or Brand Hotels",
-      "Meals : All Breakfast & 1 Lunch & 3 Dinner",
+      "Meals : All Breakfasts & 1 Lunch & 3 Dinners",
       "Transportation : Private Mini Bus with A/C.",
       "Officially licensed local guide with 5+ years of experience",
       "Local Activities : Camel Ride or 4x4 Drive - Omani Family Dinner",
@@ -6020,8 +6020,8 @@ const RAW_TOURS_DATA: RawTour[] = [
     "travel_style": "Small Group Cultural Immersion",
     "best_time": "October – April",
     "meals_breakfasts": 9,
-    "meals_lunches": 6,
-    "meals_dinners": 5,
+    "meals_lunches": 1,
+    "meals_dinners": 3,
     "daysList": [
       {
         "id": "day-immersive-oman-emirates-1",
