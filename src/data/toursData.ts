@@ -5733,7 +5733,7 @@ const RAW_TOURS_DATA: RawTour[] = [
         "tour_id": "tour-immersive-georgia-armenia-azarbaijan",
         "day_number": 7,
         "title": "KAZBEGI - High Peaks of the Caucasus",
-        "body": "Today leave Tbilisi for Kazbegi, following the Georgian Military Road north into the high Caucasus. The road climbs through mountain valleys and over the pass at Gudauri before reaching Kazbegi, beneath the snow-capped peak of Mount Kazbek.\n\nSpend the rest of the day among some of the highest peaks of the Caucasus Mountain Range, and stay overnight in the Kazbegi region.\n\nHotel\n\nHotel in the Kazbegi region\n\nMeals\n\nBreakfast ( included )\n\nDriving Time\n\n3 hours\n\ninclusions\n\nKazbegi and the high Caucasus"
+        "body": "Today leave Tbilisi for Kazbegi, following the Georgian Military Road north into the high Caucasus. The road climbs through mountain valleys and over the pass at Gudauri before reaching Kazbegi, beneath the snow-capped peak of Mount Kazbek.\n\nVisit Gergeti Trinity Church, a 14th-century church on a hilltop high above the town, with views of Mount Kazbek on a clear day.\n\nSpend the rest of the day among some of the highest peaks of the Caucasus Mountain Range, and stay overnight in the Kazbegi region.\n\nHotel\n\nHotel in the Kazbegi region\n\nMeals\n\nBreakfast ( included )\n\nDriving Time\n\n3 hours\n\ninclusions\n\nGergeti Trinity Church - visit\n\nKazbegi and the high Caucasus"
       },
       {
         "id": "day-immersive-georgia-armenia-azarbaijan-8",
