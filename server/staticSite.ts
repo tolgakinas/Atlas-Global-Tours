@@ -20,6 +20,8 @@ import { tourGalleryAlt, tourHeroAlt } from '../src/utils/imageAlt.ts';
 import { articleDestinationIds, destinationArticles, destinationFaqs, destinationGuide } from '../src/data/destinationGuides.ts';
 import { DESTINATIONS_HUB_COPY, groupByRegion, tourCountLabel } from '../src/data/destinationsHubCopy.ts';
 import { TOURS_HUB_COPY } from '../src/data/toursHubCopy.ts';
+import { DESTINATIONS_HUB_FAQS, HUB_FAQ_HEADING, TOURS_HUB_FAQS, type HubFaq } from '../src/data/hubFaqs.ts';
+import { tourQuestions } from '../src/data/tourQuestions.ts';
 import { LANDING_COMPARE_COLUMNS, LANDING_PAGES, findLandingPage, landingCompareRows, landingPagesForDestination, landingPagesForTour, landingTours, type LandingPage } from '../src/data/landingPages.ts';
 import {
   DESTINATION_COMPARE_COLUMNS,
@@ -399,6 +401,15 @@ function dayTourGuideSection(tour: Tour): string {
   );
 }
 
+function faqSection(faqs: HubFaq[]): string {
+  if (!faqs.length) return '';
+  return (
+    `<section><h2>${esc(HUB_FAQ_HEADING)}</h2><dl>` +
+    faqs.map((f) => `<dt><strong>${esc(f.question)}</strong></dt><dd>${esc(f.answer)}</dd>`).join('') +
+    '</dl></section>'
+  );
+}
+
 function sultanahmetSection(tour: Tour): string {
   if (!isSultanahmetTour(tour.slug)) return '';
   const head = SULTANAHMET_COLUMNS.map((c) => `<th scope="col">${esc(c.label)}</th>`).join('');
@@ -447,6 +458,7 @@ function tourDetailBody(tour: Tour, tours: Tour[], posts: Post[]): string {
       : '') +
     dayTourGuideSection(tour) +
     sultanahmetSection(tour) +
+    faqSection(tourQuestions(tour.slug)) +
     departuresSection(tour) +
     gallerySection(tour) +
     journalSection(tour, posts) +
@@ -812,7 +824,8 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
       content: `<p>${esc(TOURS_HUB_COPY.intro)}</p>` + 
         tourList(tours.filter((t) => t.tour_type !== 'day'), { groupSize: true }) +
         `<section><h2>${esc(TOURS_HUB_COPY.compare.heading)}</h2><p>${esc(TOURS_HUB_COPY.compare.answer)} ${esc(TOURS_HUB_COPY.compare.tableNote)}</p>` +
-        `${compareTable(HUB_COMPARE_COLUMNS, hubCompareRows(tours, formatCentsWithCode))}</section>`,
+        `${compareTable(HUB_COMPARE_COLUMNS, hubCompareRows(tours, formatCentsWithCode))}</section>` +
+        faqSection(TOURS_HUB_FAQS),
     };
   if (path === '/day-tours') return { heading: titleHeading, content: intro + tourList(tours.filter((t) => t.tour_type === 'day')) };
   if (path === '/destinations') {
@@ -824,7 +837,7 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
         });
       return `<h2>${esc(group.name)}</h2><ul>${items.join('')}</ul>`;
     }).join('');
-    return { heading: DESTINATIONS_HUB_COPY.heading, content: `<p>${esc(DESTINATIONS_HUB_COPY.eyebrow)}</p><p>${esc(DESTINATIONS_HUB_COPY.intro)}</p>${lists}` };
+    return { heading: DESTINATIONS_HUB_COPY.heading, content: `<p>${esc(DESTINATIONS_HUB_COPY.eyebrow)}</p><p>${esc(DESTINATIONS_HUB_COPY.intro)}</p>${lists}${faqSection(DESTINATIONS_HUB_FAQS)}` };
   }
   if (path === '/sitemap') return { heading: titleHeading, content: intro + sitemapBody(input) };
   if (path === '/deals') {

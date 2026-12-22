@@ -13,6 +13,7 @@ import { NEWS_SOURCES } from '../data/news.ts';
 import { getTourDeal, saleSummary, toursOnSale } from '../utils/tourDeals.ts';
 import { tourGalleryAlt, tourHeroAlt } from '../utils/imageAlt.ts';
 import { buildTourFaq } from '../utils/tourFaq.ts';
+import { DESTINATIONS_HUB_FAQS, TOURS_HUB_FAQS, type HubFaq } from '../data/hubFaqs.ts';
 import { TOUR_SEO_DESCRIPTIONS } from './tourSeoDescriptions.ts';
 import {
   CONTACT_EMAIL,
@@ -618,6 +619,19 @@ function pageShareImage(src: string | null | undefined, alt: string): RouteMeta[
  * the page falls back to an admin-editable default that is unknown at build time,
  * so that one question is left out rather than guessed.
  */
+function hubFaqJsonLd(path: string, faqs: HubFaq[]): object {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${absoluteUrl(path)}#faq`,
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+    })),
+  };
+}
+
 function tourFaqJsonLd(tour: Tour): object | null {
   const ownPercent = tour.single_supplement_percent;
   const ownCents =
@@ -991,6 +1005,7 @@ export function resolveRouteMeta(pathname: string, ctx: ResolveContext): RouteMe
         { name: 'Home', path: '/' },
         { name: isDay ? 'Day Tours' : 'Multi-Day Tours', path },
       ]),
+      ...(isDay ? [] : [hubFaqJsonLd(path, TOURS_HUB_FAQS)]),
     ];
   } else if (path === '/destinations') {
     const countries = destinationCountriesWithTours(ctx.tours);
@@ -1012,6 +1027,7 @@ export function resolveRouteMeta(pathname: string, ctx: ResolveContext): RouteMe
         { name: 'Home', path: '/' },
         { name: 'Destinations', path },
       ]),
+      hubFaqJsonLd(path, DESTINATIONS_HUB_FAQS),
     ];
   } else if (path === '/deals') {
     const onSale = toursOnSale(ctx.tours).map((x) => x.tour);

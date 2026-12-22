@@ -7,6 +7,8 @@ import { TourCard } from '../components/TourCard';
 import { DestinationGuide } from '../components/DestinationGuide';
 import { destinationGuide } from '../data/destinationGuides';
 import { TOURS_HUB_COPY } from '../data/toursHubCopy';
+import { HUB_FAQ_HEADING, TOURS_HUB_FAQS } from '../data/hubFaqs';
+import { FAQAccordion } from '../components/FAQAccordion';
 import { DestinationComparisonSection, ToursHubComparison } from '../components/TourComparisonSections';
 import { DestinationDealsBanner } from '../components/DestinationDealsBanner';
 
@@ -676,7 +678,18 @@ export const ToursPage: React.FC<ToursPageProps> = ({
             <DestinationGuide destination={destination} />
           </>
         ) : (
-          <ToursHubComparison tours={tours} />
+          <>
+            <ToursHubComparison tours={tours} />
+            <div className="mt-16">
+              <FAQAccordion
+                items={TOURS_HUB_FAQS.map((f) => ({ ...f, category: 'General' as const }))}
+                title={HUB_FAQ_HEADING}
+                subtitle="Short answers to help you choose a small-group cultural tour."
+                badge="Choosing a tour"
+                showContactCTA={false}
+              />
+            </div>
+          </>
         )}
       </div>
     </div>

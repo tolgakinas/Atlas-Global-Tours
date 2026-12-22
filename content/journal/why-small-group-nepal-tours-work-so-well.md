@@ -68,6 +68,12 @@ For travelers who want Nepal to feel vivid rather than generic, that distinction
 
 If Nepal is on your list, choose a journey that gives you room to connect with it properly. The country has a way of meeting travelers generously when they arrive with time, curiosity, and the right company beside them.
 
+## Frequently asked questions
+
+### Where can I find a Nepal itinerary that combines major attractions with lesser-known places and cultural experiences?
+
+Look for a route that adds towns such as Bhaktapur, Bandipur or Tansen to Kathmandu, Pokhara and Chitwan, with a home meal or a village stay named in the plan. Atlas Global Tours does not have a Nepal tour on sale at the moment, so use this as a checklist when you compare other companies.
+
 ## Keep planning
 
 - [Why Balkan Small Group Tours Work So Well](/blog/why-balkan-small-group-tours-work-so-well)

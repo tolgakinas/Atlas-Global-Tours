@@ -1,5 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { useTours } from '../context/ToursContext';
+import { FAQAccordion } from '../components/FAQAccordion';
+import { DESTINATIONS_HUB_FAQS, HUB_FAQ_HEADING } from '../data/hubFaqs';
 import { DestinationCard } from '../components/DestinationCard';
 import { tourMatchesCountry } from '../data/toursData';
 import { DESTINATIONS_HUB_COPY, groupByLetter, groupByRegion } from '../data/destinationsHubCopy';
@@ -169,6 +171,16 @@ export const DestinationsPage: React.FC<DestinationsPageProps> = ({ onNavigate }
         <p className="mt-10 max-w-3xl border-t border-border pt-8 text-sm leading-relaxed text-muted-foreground sm:text-base">
           {DESTINATIONS_HUB_COPY.intro}
         </p>
+
+        <div className="mt-14">
+          <FAQAccordion
+            items={DESTINATIONS_HUB_FAQS.map((f) => ({ ...f, category: 'General' as const }))}
+            title={HUB_FAQ_HEADING}
+            subtitle="Short answers to help you choose a small-group cultural tour."
+            badge="Choosing a tour"
+            showContactCTA={false}
+          />
+        </div>
       </div>
     </div>
   );
