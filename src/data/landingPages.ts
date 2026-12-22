@@ -469,7 +469,7 @@ export const LANDING_PAGES: LandingPage[] = [
           startEnd: 'Starts and ends at Tunis airport',
           route: 'Hammamet, Carthage, Sidi Bou Said, Tunis, Dougga, Matmata, Ksar Ghilane, Tozeur, Kairouan, El Jem, Sousse',
           transport: 'Private transport, with a half-day 4×4 trip to the mountain oases',
-          included: 'Hotels, all breakfasts, many dinners, English-speaking guide for 6 days, entrance fees to the main sites',
+          included: 'Hotels, all breakfasts, 1 lunch and 7 dinners, licensed local guide for 6 days, entrance fees to the main sites',
         },
       ],
     },
@@ -502,7 +502,7 @@ export const LANDING_PAGES: LandingPage[] = [
         heading: 'How to compare guides',
         paragraphs: [
           'Guides explain far more in these countries than signs do, so ask any company three questions before you book. Is the guide licensed or local? Is the guide with you every day, or only at the main sites? How many people share that guide?',
-          'On our tours, the Egypt price includes a licensed guide, Morocco has a professional English-speaking local guide, and Tunisia has an English-speaking guide for 6 of the 8 days. No more than 10 travelers share the guide on any of them.',
+          'On our tours, the Egypt price includes a licensed guide, Morocco has a professional English-speaking local guide, and Tunisia has a licensed, English-speaking local guide for 6 of the 8 days. No more than 10 travelers share the guide on any of them.',
         ],
       },
       {

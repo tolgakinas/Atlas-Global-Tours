@@ -4757,7 +4757,7 @@ const RAW_TOURS_DATA: RawTour[] = [
     "includes": [
       "Accomodation - Unique Boutique Hotels or Brand Hotels",
       "Transportations - Private Mini Bus with A/C. & Nile River Cruise Ship & Domestic Flight",
-      "Meals - All Breakfasts & 2 Lunches & 6 Dinners",
+      "Meals - All Breakfasts & 9 Lunches & 7 Dinners",
       "Entrance Fees",
       "Complimentary Arrival Transfer",
       "Tour Leader / Tour Guide Escorts during the tour",
@@ -5141,12 +5141,12 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Tunisia"
     ],
     "includes": [
-      "Accommodation: 7 nights: 5 nights on half board (breakfast and dinner) and 2 nights on bed and breakfast.",
-      "Guiding: English-speaking guide for 6 days.",
+      "Accommodation: 7 nights, all with breakfast and dinner.",
+      "Guiding: Licensed, English-speaking local guide for 6 days.",
       "Transportation: Transportation for 8 days, including arrival and departure airport transfers.",
       "Entrance fees: Carthage, Bardo National Museum, Dougga, Kairouan, Sbeitla and El Jem Amphitheatre.",
       "Mountain oasis excursion: Half-day 4×4 tour to Chebika and Tamerza, combining rocky landscapes and oasis scenery.",
-      "All Breakfasts, 1 lunch & 7 Dinners"
+      "All Breakfasts, 1 Lunch & 7 Dinners"
     ],
     "excludes": [
       "Travel Insurances",

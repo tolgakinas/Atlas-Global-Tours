@@ -173,7 +173,7 @@
   },
   "/tours/immersive-egypt-jordan": {
     "updated": "2026-12-22",
-    "hash": "0e33ad14822465bf"
+    "hash": "9c0dc490d82dd93d"
   },
   "/tours/immersive-transylvania": {
     "updated": "2026-12-22",
@@ -181,7 +181,7 @@
   },
   "/tours/immersive-tunisia": {
     "updated": "2026-12-22",
-    "hash": "5fc19746584b22ae"
+    "hash": "4b89964426af63a6"
   },
   "/tours/immersive-morocco": {
     "updated": "2026-12-22",
@@ -309,6 +309,6 @@
   },
   "/north-africa-tours": {
     "updated": "2026-12-22",
-    "hash": "4a6b5377a5c2be02"
+    "hash": "12e03a331f50b233"
   }
 }
