@@ -1,7 +1,7 @@
 {
   "/": {
     "updated": "2026-12-22",
-    "hash": "d7d5403cac198394"
+    "hash": "4799deaad1d7ac45"
   },
   "/tours": {
     "updated": "2026-12-22",
@@ -20,8 +20,8 @@
     "hash": "e8916b846c1125f6"
   },
   "/deals": {
-    "updated": "2026-12-21",
-    "hash": "800796a6303b341b"
+    "updated": "2026-12-22",
+    "hash": "b90f61e667b9080d"
   },
   "/about": {
     "updated": "2026-12-14",
@@ -213,7 +213,7 @@
   },
   "/destinations/turkiye": {
     "updated": "2026-12-22",
-    "hash": "69b8520483676aeb"
+    "hash": "df7d0a3bcc39f14a"
   },
   "/destinations/hungary": {
     "updated": "2026-12-22",

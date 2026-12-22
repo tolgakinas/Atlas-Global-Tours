@@ -48,8 +48,13 @@ export function toursOnSale(tours: Tour[]): Array<{ tour: Tour; deal: TourDeal }
     );
 }
 
-/** The headline for the current sale, built from the tours on sale. */
-export function saleSummary(tours: Tour[]): { count: number; maxPercent: number; label: string } | null {
+/** The name of the current sale, used wherever the site announces it. */
+export const SALE_NAME = 'Early Booking Sale';
+
+/** The headline for the current sale, built from the tours on sale. `shortLabel` is for narrow screens. */
+export function saleSummary(
+  tours: Tour[]
+): { count: number; maxPercent: number; label: string; shortLabel: string } | null {
   const list = toursOnSale(tours);
   if (list.length === 0) return null;
   const maxPercent = Math.max(...list.map((x) => x.deal.percentOff));
@@ -61,6 +66,7 @@ export function saleSummary(tours: Tour[]): { count: number; maxPercent: number;
     count: list.length,
     maxPercent,
     label: `${off} ${list.length} ${where}small-group tours`,
+    shortLabel: `${off} ${where}tours`,
   };
 }
 
