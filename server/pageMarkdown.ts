@@ -40,6 +40,8 @@ import {
   type TourCompareRow,
 } from '../src/data/tourComparison.ts';
 import { TOURS_HUB_COPY } from '../src/data/toursHubCopy.ts';
+import { DESTINATIONS_HUB_FAQS, HUB_FAQ_HEADING, TOURS_HUB_FAQS, type HubFaq } from '../src/data/hubFaqs.ts';
+import { tourQuestions } from '../src/data/tourQuestions.ts';
 
 /** The journal-post fields used here (bundled Post and stored JournalPost both fit). */
 export interface MarkdownPost {
@@ -155,6 +157,11 @@ function finish(path: string, h1: string, summary: string, body: string[]): stri
   return [`# ${h1}`, '', `> ${mdEscape(summary)}`, '', ...body, '', '---', '', `Canonical page: ${absoluteUrl(path)}`, ''].join('\n');
 }
 
+function faqMarkdown(faqs: HubFaq[]): string[] {
+  if (!faqs.length) return [];
+  return ['', `## ${HUB_FAQ_HEADING}`, '', ...faqs.flatMap((f) => [`### ${mdEscape(f.question)}`, '', mdEscape(f.answer), ''])];
+}
+
 function tourListDoc(path: '/tours' | '/day-tours', input: PageMarkdownInput): string {
   const day = path === '/day-tours';
   const tours = publishedTours(input).filter((t) => (day ? isDayTour(t) : !isDayTour(t)));
@@ -169,6 +176,7 @@ function tourListDoc(path: '/tours' | '/day-tours', input: PageMarkdownInput): s
     '',
     ...tours.map((t) => tourListItem(t, !day)),
     ...compare,
+    ...(day ? [] : faqMarkdown(TOURS_HUB_FAQS)),
   ]);
 }
 
@@ -186,7 +194,7 @@ function destinationsListDoc(input: PageMarkdownInput): string {
       '',
     ];
   });
-  return finish('/destinations', DESTINATIONS_HUB_COPY.eyebrow, DESTINATIONS_HUB_COPY.intro, body);
+  return finish('/destinations', DESTINATIONS_HUB_COPY.eyebrow, DESTINATIONS_HUB_COPY.intro, [...body, ...faqMarkdown(DESTINATIONS_HUB_FAQS)]);
 }
 
 function blogListDoc(input: PageMarkdownInput): string {
@@ -236,6 +244,7 @@ function tourDoc(tour: Tour, posts: MarkdownPost[]): string {
     }
   }
   if (isSultanahmetTour(tour.slug)) body.push(...sultanahmetMarkdown(tour.slug, mdLink));
+  body.push(...faqMarkdown(tourQuestions(tour.slug)));
   const journal = journalPostsForTour(tour, posts);
   if (journal.length) {
     body.push('## Read before you go', '', ...journal.map((l) => `- ${mdLink(l.title, `/blog/${l.slug}`)}`), '');

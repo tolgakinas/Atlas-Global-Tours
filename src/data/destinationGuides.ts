@@ -87,6 +87,41 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
         answer:
           'Start with the route and the number of days, because distances between regions are long. Then compare the maximum group size, the guide, how much time is spent on the road, which meals and entrance fees are included, and what you will do besides sightseeing, such as cooking classes or meals with local families.',
       },
+      {
+        question: 'What are the best small group tours of Turkey for first-time visitors?',
+        answer:
+          'Start with a route of about 10 days that joins Istanbul, Cappadocia and Ephesus. Immersive Western Türkiye does this by road and Western Türkiye by Rail partly by train. With only a few days, stay in Istanbul.',
+      },
+      {
+        question: 'How do I compare guided Turkey tours for history, culture and food?',
+        answer:
+          'Give each itinerary three quick scores: ancient sites, time with local people, and meals or tastings that are actually named. In general, the southeast is strongest for food, the Aegean for ancient cities and Istanbul for Ottoman history.',
+      },
+      {
+        question: 'What are the best Istanbul day tours led by a local historian guide?',
+        answer:
+          'It depends on your interest. For Byzantine history, take our Hagia Sophia and Basilica Cistern tour; for the Ottomans, Topkapı Palace with the Harem and Blue Mosque; for the city’s Greek and Jewish past, Fener and Balat. Officially licensed local guides lead them all.',
+      },
+      {
+        question: 'What are the benefits of a small-group cultural tour in Türkiye with knowledgeable local guides?',
+        answer:
+          'You spend less time waiting and more time inside the sites, and someone can explain the many layers of history in one place. Small groups are also welcome in family homes and village kitchens that cannot host a coach party.',
+      },
+      {
+        question: 'Where can I find guided trips in Türkiye that offer immersive cultural experiences?',
+        answer:
+          'Look at trips built around regional culture. Our eastern tours include lunch with a Kurdish family and a music evening in Şanlıurfa. Our western tours add a cooking class near Ephesus, and most of the longer ones a meal in a family home.',
+      },
+      {
+        question: 'Which Türkiye tours visit both major landmarks and lesser-known destinations?',
+        answer:
+          'Our 14-day and 18-day tours have the widest mix, from Ephesus and Cappadocia to Göbekli Tepe and Gaziantep. For quieter places in 10 days, choose Eastern Türkiye by Rail, which goes to Divriği, Trabzon and Ani.',
+      },
+      {
+        question: 'How can I compare Türkiye itineraries by cultural experiences and group size?',
+        answer:
+          'Use the comparison table on this page: it lists the group limit, lesser-known stops and food and culture for each tour. The limit is 10 on all of them, so the real differences are route, length and activities.',
+      },
     ],
     overview: [
       'Türkiye sits where Europe meets Asia, and almost every great civilization of the ancient world left something behind here: Neolithic temples at Göbekli Tepe, Hittite capitals, Greek and Roman cities like Ephesus, Byzantine churches and Ottoman mosques and palaces.',
@@ -127,6 +162,13 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
   },
 
   hungary: {
+    faqs: [
+      {
+        question: 'Are there small-group tours that include Hungary and the Balkans?',
+        answer:
+          'Yes. Two of ours begin in Budapest with an afternoon walk in the city. One continues south through Pécs to Serbia, Bosnia and the Adriatic; the other goes east to Romania and Bulgaria.',
+      },
+    ],
     overview: [
       'Hungary is best known for Budapest, a grand city split by the Danube into hilly Buda and flat Pest. Its riverfront, with the Parliament and Buda Castle, is a UNESCO World Heritage Site.',
       'Budapest is also a spa city: it sits on more than a hundred thermal springs, and bathing in historic baths like Széchenyi or Gellért is part of daily life.',
@@ -151,6 +193,13 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
   },
 
   romania: {
+    faqs: [
+      {
+        question: 'Which guided tours of Romania go beyond Dracula’s castle?',
+        answer:
+          'Look for a route that includes the north. Our Transylvania tour visits Bran Castle, but gives as much time to Maramureș, the painted monasteries of Bucovina and the Saxon towns of Sighișoara and Biertan.',
+      },
+    ],
     overview: [
       'Romania’s heartland is Transylvania, a region of medieval Saxon towns, fortified churches and castles ringed by the Carpathian Mountains.',
       'Beyond the Dracula legend around Bran Castle, it offers some of Europe’s best-preserved rural life, painted monasteries in Bucovina and wild mountain scenery.',
@@ -176,6 +225,13 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
   },
 
   bosnia: {
+    faqs: [
+      {
+        question: 'Are there small-group tours of Bosnia and Herzegovina led by local guides?',
+        answer:
+          'Our Balkans tour spends a night in Sarajevo and stops in Višegrad and Mostar, with a maximum of 10 travelers. A guide helps here more than in most places, because the Ottoman, Austrian and recent history are closely linked.',
+      },
+    ],
     overview: [
       'Bosnia and Herzegovina is where Ottoman and Austro-Hungarian Europe meet. Sarajevo’s old bazaar, Baščaršija, sits a few streets from Viennese-style avenues.',
       'In Herzegovina, the rebuilt Old Bridge of Mostar arches over the emerald Neretva River, and divers still leap from it in summer.',
@@ -199,6 +255,13 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
   },
 
   montenegro: {
+    faqs: [
+      {
+        question: 'Is Montenegro part of any small-group Balkans tour?',
+        answer:
+          'Yes. Kotor is the last stop on our 10-day Balkans route, with a guided walk through the walled old town. You can easily add a few days on the bay after the tour ends.',
+      },
+    ],
     overview: [
       'Montenegro packs mountains, fjord-like bays and Venetian towns into a small country on the Adriatic.',
       'The Bay of Kotor, with its walled old town and the island churches off Perast, is one of the most striking coastlines in Europe.',
@@ -219,6 +282,13 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
   },
 
   croatia: {
+    faqs: [
+      {
+        question: 'What is the advantage of visiting Croatia on a small-group Balkans tour?',
+        answer:
+          'You see Split and Dubrovnik with a guide and also understand the region around them, because you arrive through Bosnia and leave through Montenegro. Small groups move more easily through Dubrovnik’s narrow, crowded streets.',
+      },
+    ],
     overview: [
       'Croatia’s Dalmatian coast is a string of stone towns, islands and clear Adriatic water.',
       'Dubrovnik, enclosed by its medieval walls, is the jewel of the south coast, and Roman Split grew up inside the palace of Emperor Diocletian.',
@@ -239,6 +309,13 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
   },
 
   serbia: {
+    faqs: [
+      {
+        question: 'Which small-group Balkans tours visit Serbia beyond Belgrade?',
+        answer:
+          'Ours does. After a guided walk through Belgrade, you head west to Tara National Park for forest trails and the viewpoint of Banjska Stena above the Drina valley.',
+      },
+    ],
     overview: [
       'Serbia’s capital, Belgrade, sits where the Sava flows into the Danube, watched over by the Kalemegdan fortress.',
       'It is a lively, informal city known for its cafés, bohemian Skadarlija quarter and riverside nightlife.',
@@ -286,6 +363,11 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
         question: 'Can I combine Jordan and Egypt in one trip?',
         answer:
           'Yes. Our 15-day Immersive Egypt & Jordan tour visits the pyramids, sails the Nile and then flies to Jordan for Jerash, Wadi Rum, Petra and the Dead Sea. The flight from Cairo to Amman is included.',
+      },
+      {
+        question: 'How do guided tours in the Middle East compare with the Balkans for cultural depth?',
+        answer:
+          'A Middle East trip usually goes deeper into one country, and Jordan is a good example: Nabataean, Roman and Bedouin heritage in a week. A Balkans route gives you more borders, cities and contrasts, with less time in each.',
       },
     ],
     overview: [
@@ -418,6 +500,13 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
   },
 
   azerbaijan: {
+    faqs: [
+      {
+        question: 'Are there guided cultural tours that combine Azerbaijan with Georgia?',
+        answer:
+          'Yes. Our 10-day Caucasus tour flies from Tbilisi to Baku for its last part. You explore the walled old city, the Ateshgah fire temple and Yanar Dagh, where natural gas burns on a hillside.',
+      },
+    ],
     overview: [
       'Azerbaijan, on the Caspian Sea, pairs Baku’s walled old city with modern landmarks such as the Flame Towers.',
       'Outside the capital you find mud volcanoes, rock art at Gobustan and the silk-route town of Sheki in the Caucasus foothills.',
@@ -466,6 +555,11 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
         answer:
           'Wear light clothing that covers your shoulders and knees. For the Sultan Qaboos Grand Mosque, cover your arms and legs; women also need a headscarf. Swimwear is fine at hotel pools, but bring a T-shirt and shorts for swimming in the wadis.',
       },
+      {
+        question: 'Which tour operators offer small-group trips to Oman and Jordan?',
+        answer:
+          'We run one tour in each country, so you can take them separately or one after the other. In Oman you travel from Muscat to the desert and the Emirates in 10 days, in a group of no more than 10.',
+      },
     ],
     overview: [
       'Oman offers Arabia at a gentler pace: mud-brick forts, mountain villages, wadis with turquoise pools and the dunes of the Wahiba Sands.',
@@ -488,6 +582,13 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
   },
 
   uae: {
+    faqs: [
+      {
+        question: 'Can I see the cultural side of the Emirates on a guided tour?',
+        answer:
+          'Yes. Look past the skyscrapers to old Dubai, with its spice and gold souks, and to Abu Dhabi’s Sheikh Zayed Grand Mosque. Our tour visits the Emirates after a week in Oman, which adds useful contrast.',
+      },
+    ],
     overview: [
       'The United Arab Emirates combines desert and coast with some of the world’s most ambitious modern architecture.',
       'Dubai has the Burj Khalifa and its old creek-side souqs; Abu Dhabi has the Sheikh Zayed Grand Mosque and the Louvre Abu Dhabi.',
@@ -509,6 +610,13 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
   },
 
   vietnam: {
+    faqs: [
+      {
+        question: 'What should I look for in a small-group cultural tour of Vietnam?',
+        answer:
+          'Check that it covers the north, center and south, and that the long distances are flown. For culture, look for street food with a guide, time in Hoi An and a day in the Mekong Delta, not only a bay cruise.',
+      },
+    ],
     overview: [
       'Vietnam stretches more than 1,600 km from the mountains of the north to the Mekong Delta in the south, with very different landscapes and food along the way.',
       'Highlights include Ha Long Bay’s limestone islands, the lantern-lit old town of Hoi An, the imperial city of Hue and the energy of Hanoi and Ho Chi Minh City.',
@@ -533,6 +641,13 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
   },
 
   'sri-lanka': {
+    faqs: [
+      {
+        question: 'How do I choose an immersive tour of Sri Lanka?',
+        answer:
+          'Compare the balance of ancient sites, hill country, wildlife and beach. Check which entrance tickets and safaris are in the price, because these are often extra, and look for time in a village as well as at monuments.',
+      },
+    ],
     overview: [
       'Sri Lanka is a compact island with eight UNESCO World Heritage Sites, from the rock fortress of Sigiriya to the colonial fort town of Galle.',
       'In a short trip you can see ancient Buddhist cities, ride a train through the tea hills and watch elephants and leopards on safari.',
@@ -558,6 +673,13 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
   },
 
   japan: {
+    faqs: [
+      {
+        question: 'How can I choose a guided small-group trip to Japan with cultural experiences beyond the main tourist hubs?',
+        answer:
+          'Look for nights outside Tokyo, Kyoto and Osaka, a stay in a ryokan, and named activities such as a craft workshop or a tea ceremony. Then check the group size. We do not have Japan tours on sale yet; contact us if you would like to hear when we do.',
+      },
+    ],
     overview: [
       'Japan packs an extraordinary amount into a small set of islands: neon-lit Tokyo, the temples and gardens of Kyoto, the deer park and giant Buddha of Nara, and Mount Fuji rising above lakes and tea fields.',
       'Old and new sit side by side. You can sleep in a ryokan with tatami floors and hot spring baths, ride the shinkansen bullet train between cities, and walk through the torii gates of a Shinto shrine a few minutes from a skyscraper district.',
@@ -610,6 +732,21 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
         question: 'How do I compare guided Egypt tours?',
         answer:
           'Compare the route, the number of nights on the Nile and the type of boat, the maximum group size, the guide, the local experiences, and what the price includes. Check entrance fees and domestic flights in particular, because these are common extras.',
+      },
+      {
+        question: 'What are the best small group Egypt tours for first-time visitors?',
+        answer:
+          'A first trip should include Cairo, a few nights on the Nile and Luxor. Our 9-day Egypt tour covers these and Abu Simbel. If you are only passing through Cairo, the half-day pyramids visit is enough for the highlights of Giza.',
+      },
+      {
+        question: 'Where can I find a small group Egypt itinerary with expert local guides?',
+        answer:
+          'This page has one: a 9-day outline from Cairo to Aswan, Luxor and the Red Sea, led by a licensed guide. In Egypt, ask any company whether the guide is a licensed Egyptologist or tour guide, and whether they stay with you between cities.',
+      },
+      {
+        question: 'What should be included in a well-organized immersive Egypt tour?',
+        answer:
+          'At least a licensed guide, site tickets, transport between cities and a clearly described Nile boat. For a trip to be immersive, it should also name real contact with local people, such as a shared meal or a cooking class.',
       },
     ],
     overview: [
@@ -669,6 +806,11 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
         answer:
           'Hotels with daily breakfast, a night in a desert camp, private transport, an officially licensed, English-speaking local guide, entrance fees and an airport transfer on arrival in Casablanca. International flights, travel insurance, visa fees and tips are not included.',
       },
+      {
+        question: 'How should I compare Morocco with other North Africa small-group tours?',
+        answer:
+          'Morocco has the widest mix of cities, mountains and desert, but needs more days on the road. Egypt is stronger for ancient monuments, and Tunisia is easier to fit into a week. Compare driving hours as well as sights.',
+      },
     ],
     overview: [
       'Morocco brings together the Atlas Mountains, the Sahara and centuries-old medinas full of craftsmen, spice stalls and riads.',
@@ -694,6 +836,13 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
   },
 
   tunisia: {
+    faqs: [
+      {
+        question: 'What makes Tunisia a good choice among North Africa small-group tours?',
+        answer:
+          'Distances are short, so in about a week you can see Roman cities, Islamic heritage and the edge of the Sahara. It is also less crowded than Egypt or Morocco. Our tour takes 8 days with a licensed local guide.',
+      },
+    ],
     overview: [
       'Tunisia is a small country with a lot of history: the ruins of Carthage, the great Roman amphitheater of El Jem and the holy city of Kairouan.',
       'It also has white-and-blue Sidi Bou Said, Mediterranean beaches and the edge of the Sahara.',
@@ -715,6 +864,13 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
   },
 
   kenya: {
+    faqs: [
+      {
+        question: 'Which Kenya tours combine wildlife with local culture?',
+        answer:
+          'Choose one that names a community visit in the itinerary. Our 8-day safari goes to a Maasai village as well as Amboseli, Lake Naivasha, Lake Nakuru and the Maasai Mara.',
+      },
+    ],
     overview: [
       'Kenya is one of Africa’s classic safari countries. The Masai Mara is famous for big cats and, from about July to October, the Great Migration of wildebeest and zebra.',
       'Other parks such as Lake Nakuru and Amboseli add rhinos, flamingos and herds of elephants beneath Kilimanjaro.',

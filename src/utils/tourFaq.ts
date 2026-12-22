@@ -1,4 +1,5 @@
 import type { Tour } from '../data/toursData';
+import { tourQuestions } from '../data/tourQuestions.ts';
 
 /**
  * Questions and answers for a tour page's FAQ section and its FAQPage schema.
@@ -95,6 +96,7 @@ export function buildTourFaq(tour: Tour, options: TourFaqOptions): TourFaqEntry[
   };
 
   return [
+    ...tourQuestions(tour.slug).map((q): TourFaqEntry => ({ ...q, category: 'General' })),
     rooming,
     {
       question: 'What is the maximum group size and what is the pace like?',
