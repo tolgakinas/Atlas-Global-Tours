@@ -9,6 +9,7 @@
  *   POST  /api/db/bookings/lookup       open a booking elsewhere, with an emailed code
  *   PATCH /api/db/bookings/<reference>  change a booking
  *   POST  /api/db/trips                 hotels, meeting point and guide of a departure (staff)
+ *   POST  /api/db/desk                  save or remove an enquiry, departure or guide (staff)
  *
  * A booking opens for: a browser holding its key, a signed-in user with its email
  * address, and staff. What was paid comes from Stripe or an admin, not the browser.
@@ -65,7 +66,7 @@ if ($method !== 'POST' && $method !== 'PATCH') {
     header('Allow: POST, PATCH');
     send_json(405, array('ok' => false, 'error' => 'Use POST.'));
 }
-$limits = array('' => 20, 'sync' => 150, 'lookup' => 12, 'trips' => 60);
+$limits = array('' => 20, 'sync' => 150, 'lookup' => 12, 'trips' => 60, 'desk' => 200);
 if (rate_limited('book-' . ($path === '' ? 'new' : (isset($limits[$path]) ? $path : 'edit')), isset($limits[$path]) ? $limits[$path] : 60)) {
     send_json(429, array('ok' => false, 'error' => 'Too many requests. Please try again in a few minutes.'));
 }
@@ -148,11 +149,8 @@ try {
                 if ($staff || owned_by($record['booking'], $user)) $found[$file] = $record;
             }
         }
-        $trips = array();
-        if ($staff) {
-            foreach (glob("$dir/trip_*.json") ?: array() as $file) $trips[] = read_record($file);
-        }
-        send_json(200, array('ok' => true, 'role' => $role, 'missing' => $missing, 'trips' => array_values(array_filter($trips)),
+        $desk = $staff ? array('inquiries' => desk_records('inquiry'), 'departures' => desk_records('departure'), 'guides' => desk_records('guide')) : null;
+        send_json(200, array('ok' => true, 'role' => $role, 'missing' => $missing, 'trips' => $staff ? desk_records('trip') : array(), 'desk' => $desk,
             'bookings' => array_map(function ($record) use ($staff) { return booking_for($record, $staff); }, array_values($found))));
     }
 
@@ -217,6 +215,68 @@ try {
         }
         change_record(trip_file($slug, $date), function () use ($trip) { return $trip; });
         send_json(200, array('ok' => true, 'trip' => $trip));
+    }
+
+    if ($path === 'desk') {
+        if (!$staff) send_json(403, array('ok' => false, 'error' => 'Please sign in with a staff account.'));
+        $kind = $text($body, 'kind', 20);
+        $in = isset($body['item']) && is_array($body['item']) ? $body['item'] : array();
+        $fields = array(
+            'inquiry' => array('name' => 120, 'email' => 254, 'phone' => 60, 'destination' => 160, 'travelDate' => 80, 'guests' => 40, 'message' => 2500, 'status' => 20, 'assignedStaff' => 120),
+            'departure' => array('endDate' => 10, 'status' => 20, 'driverVehicle' => 160, 'notes' => 1000),
+            'guide' => array('name' => 120, 'licenseNo' => 60, 'speciality' => 240, 'phone' => 60, 'email' => 254, 'status' => 20),
+        );
+        $statuses = array(
+            'inquiry' => array('new', 'contacted', 'quoted', 'booked', 'archived'),
+            'departure' => array('guaranteed', 'confirmed', 'filling_fast', 'sold_out', 'cancelled'),
+            'guide' => array('available', 'on_tour', 'unavailable'),
+        );
+        if (!isset($fields[$kind])) send_json(400, array('ok' => false, 'error' => 'Unknown record.'));
+        $new = array();
+        if ($kind === 'departure') {
+            // One record per tour and date, like the trip details.
+            $new = array('tourSlug' => $text($in, 'tourSlug', 160), 'startDate' => $text($in, 'startDate', 10));
+            if (tour_title($new['tourSlug']) === '' || preg_match('/^\d{4}-\d{2}-\d{2}$/', $new['startDate']) !== 1) send_json(400, array('ok' => false, 'error' => 'Unknown tour or date.'));
+            $id = $new['tourSlug'] . '_' . $new['startDate'];
+        } else {
+            $id = $text($in, 'id', 60);
+            if (preg_match('/^[a-z0-9-]{3,60}$/', $id) !== 1) send_json(400, array('ok' => false, 'error' => 'Unknown record.'));
+        }
+        $file = desk_file($kind, $id);
+        if (!empty($body['remove'])) {
+            if ($role !== 'admin' && $kind !== 'guide') send_json(403, array('ok' => false, 'error' => 'Only an admin can delete this.'));
+            if (is_file($file) && !@unlink($file)) throw new Exception('The record could not be deleted.');
+            send_json(200, array('ok' => true));
+        }
+        $changes = $new;
+        foreach ($fields[$kind] as $name => $max) {
+            if (isset($in[$name])) $changes[$name] = clean_text($in[$name], $max);
+        }
+        if (isset($changes['status']) && !in_array($changes['status'], $statuses[$kind], true)) unset($changes['status']);
+        if (isset($changes['email']) && $changes['email'] !== '' && !valid_email($changes['email'])) send_json(400, array('ok' => false, 'error' => 'Please check the email address.'));
+        if (isset($changes['endDate']) && (preg_match('/^\d{4}-\d{2}-\d{2}$/', $changes['endDate']) !== 1 || $changes['endDate'] < $new['startDate'])) {
+            send_json(400, array('ok' => false, 'error' => 'The end date must be on or after the start date.'));
+        }
+        if (isset($in['capacity']) && is_int($in['capacity'])) $changes['capacity'] = min(100, max(1, $in['capacity']));
+        if ($kind === 'guide' && isset($in['languages']) && is_array($in['languages'])) {
+            $changes['languages'] = array_values(array_filter(array_map(function ($l) { return clean_line($l, 40); }, array_slice($in['languages'], 0, 12))));
+        }
+        $note = $kind === 'inquiry' ? clean_text(isset($body['note']) ? $body['note'] : '', 1000) : '';
+        $by = $user['name'];
+        $record = change_record($file, function ($record) use ($id, $kind, $changes, $note, $by) {
+            if ($record === null) {
+                // A change to a record that someone else has just deleted must not bring half of it back.
+                if ($kind !== 'departure' && empty($changes['name'])) return null;
+                $record = array('id' => $id, 'status' => $kind === 'inquiry' ? 'new' : ($kind === 'guide' ? 'available' : 'guaranteed'), 'createdAt' => gmdate('c'));
+            }
+            $record = array_merge($record, $changes, array('updatedAt' => gmdate('c')));
+            if ($note !== '') {
+                $record['noteLog'] = array_slice(array_merge(isset($record['noteLog']) ? $record['noteLog'] : array(), array(array('text' => $note, 'by' => $by, 'at' => gmdate('c')))), -100);
+            }
+            return $record;
+        });
+        if ($record === null) send_json(404, array('ok' => false, 'error' => 'This was deleted by someone else.'));
+        send_json(200, array('ok' => true, 'item' => $record));
     }
 
     // PATCH /api/db/bookings/<reference>

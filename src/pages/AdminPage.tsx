@@ -138,7 +138,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
   const { formatPrice } = useCurrency();
   const {
     bookings,
-    inquiries,
+    desk,
     registeredAdvisors,
     notifyFinanceForBooking,
     advisorRegister,
@@ -512,7 +512,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
     const activeBookings = bookings.filter((b) => b.status !== 'cancelled');
     const grossRevenueCents = activeBookings.reduce((sum, b) => sum + (b.totalPriceCents || 0), 0);
     const publishedTours = tours.filter((t) => t.is_published).length;
-    const openInquiries = inquiries.filter(
+    const openInquiries = desk.inquiries.filter(
       (i) => i.status === 'new' || i.status === 'contacted' || i.status === 'quoted'
     ).length;
     return {
@@ -521,7 +521,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
       publishedTours,
       openInquiries,
     };
-  }, [bookings, tours, inquiries]);
+  }, [bookings, tours, desk.inquiries]);
 
   // Separate High-Security Gate: never render admin workspace until server-verified
   if (!cockpitSession) {

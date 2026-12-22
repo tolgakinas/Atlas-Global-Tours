@@ -146,7 +146,7 @@ function formatTripDurationLabel(tour: Tour): string {
 }
 
 export const StickyInquiryBar: React.FC<StickyInquiryBarProps> = ({ onSuccess }) => {
-  const { user, addMessage } = useAuth();
+  const { user } = useAuth();
   const toursCtx = useOptionalTours();
   const allTours = toursCtx?.tours ?? TOURS_DATA;
 
@@ -385,38 +385,6 @@ export const StickyInquiryBar: React.FC<StickyInquiryBarProps> = ({ onSuccess })
     const destinationLabel = selectedTrip ? `${destination} — ${selectedTrip.title}` : destination;
     const inquiryBody = `Quick Bar Inquiry [${ref}] | Destination: ${destination} | Trip: ${tripSummary} | Preferred Dates: ${dates} | Duration: ${duration} | Travelers: ${pax}.`;
     const senderName = user?.name || email.trim().split('@')[0];
-
-    try {
-      addMessage({
-        name: senderName,
-        email: email.trim(),
-        destination: destinationLabel,
-        travelDate: dates,
-        guests: pax,
-        message: inquiryBody,
-      });
-    } catch (err) {
-      console.error('Failed to save inquiry locally', err);
-    }
-
-    try {
-      const stored = localStorage.getItem('atlas_general_inquiries');
-      const list = stored ? JSON.parse(stored) : [];
-      list.push({
-        id: ref,
-        email: email.trim(),
-        destination,
-        tripSlug: selectedTrip?.slug || null,
-        tripTitle: selectedTrip?.title || 'Any / Custom Trip',
-        dates,
-        duration,
-        pax,
-        createdAt: new Date().toISOString(),
-      });
-      localStorage.setItem('atlas_general_inquiries', JSON.stringify(list));
-    } catch (err) {
-      console.error('Failed to store inquiry', err);
-    }
 
     const delivery = await sendInquiryNotification({
       source: 'Sticky Route Planner Bar',

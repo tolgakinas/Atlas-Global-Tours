@@ -84,6 +84,13 @@ if ($type === 'inquiry') {
         'Travellers' => clean_line(isset($body['guests']) ? $body['guests'] : '', 40),
         'Message' => $message,
     );
+    // Saved before the email goes out, so an enquiry is not lost when the mail server fails.
+    try {
+        save_inquiry(array('source' => $source, 'bookingReference' => $ref, 'name' => $name, 'email' => $email, 'phone' => $rows['Phone / WhatsApp'],
+            'destination' => $destination, 'travelDate' => $rows['Travel Dates'], 'guests' => $rows['Travellers'], 'message' => $message));
+    } catch (Exception $e) {
+        error_log('[notify.php] Saving the enquiry failed: ' . $e->getMessage());
+    }
     $subject = '[' . $source . ($ref !== '' ? " [$ref]" : '') . '] ' . $name . ($destination !== '' ? " — $destination" : '');
     list($text, $html) = build_email("New message from $name", $rows, "Reply directly to this email to respond to $email.");
     $replyTo = $email;

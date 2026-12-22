@@ -24,7 +24,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
   cutoffNotice,
   cutoffLabel,
 }) => {
-  const { addMessage, user } = useAuth();
+  const { user } = useAuth();
   const [name, setName] = useState(user?.name || '');
   const [email, setEmail] = useState(user?.email || '');
   const [phone, setPhone] = useState('');
@@ -60,15 +60,6 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
     const cutoffShort = tour?.tour_type === 'day' ? '<= 48 Hours' : '<= 7 Days';
     const fullMessage = cutoffNotice ? `[Within ${effectiveCutoffLabel} Inquiry]\n${message}` : message;
 
-    addMessage({
-      name,
-      email,
-      phone,
-      destination: destinationLabel,
-      travelDate,
-      guests,
-      message: fullMessage,
-    });
 
     const result = await sendInquiryNotification({
       source: cutoffNotice

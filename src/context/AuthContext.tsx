@@ -186,26 +186,33 @@ export interface TripDetails {
   updatedAt?: string;
 }
 
-export interface Departure {
+/** What the operations desk keeps about a departure; its seats are counted from the bookings. */
+export interface DepartureRecord {
   id: string;
-  tourCode?: string;
-  tourId: string;
-  tourTitle: string;
   tourSlug: string;
   startDate: string;
+  endDate?: string;
+  capacity?: number;
+  status: 'guaranteed' | 'confirmed' | 'filling_fast' | 'sold_out' | 'cancelled';
+  driverVehicle?: string;
+  notes?: string;
+}
+
+export interface Departure extends DepartureRecord {
+  tourCode: string;
+  tourTitle: string;
+  isDayTour: boolean;
   endDate: string;
   capacity: number;
   bookedSeats: number;
-  priceCents: number;
-  depositCents: number;
-  status: 'guaranteed' | 'confirmed' | 'filling_fast' | 'sold_out' | 'cancelled';
   assignedGuide: string | null;
-  driverVehicle: string | null;
-  notes?: string;
 }
 
 export interface Inquiry {
   id: string;
+  /** The website form it came from, or "Added by staff". */
+  source?: string;
+  bookingReference?: string;
   name: string;
   email: string;
   phone?: string;
@@ -215,20 +222,31 @@ export interface Inquiry {
   message: string;
   status: 'new' | 'contacted' | 'quoted' | 'booked' | 'archived';
   assignedStaff?: string;
-  internalNotes?: string;
+  noteLog?: Array<{ text: string; by: string; at: string }>;
   createdAt: string;
 }
 
 export interface Guide {
   id: string;
   name: string;
-  licenseNo: string;
-  languages: string[];
-  speciality: string;
-  phone: string;
-  email: string;
-  status: 'available' | 'on_tour' | 'standby';
+  licenseNo?: string;
+  languages?: string[];
+  speciality?: string;
+  phone?: string;
+  email?: string;
+  status: 'available' | 'on_tour' | 'unavailable';
 }
+
+/** The operations team's shared records, loaded for signed-in staff and never kept on this device. */
+export interface OpsDesk {
+  status: 'loading' | 'ready' | 'denied' | 'offline';
+  updatedAt?: number;
+  inquiries: Inquiry[];
+  departures: DepartureRecord[];
+  guides: Guide[];
+}
+
+export type DeskKind = 'inquiry' | 'departure' | 'guide';
 
 export interface RegisteredAdvisor {
   id: string;
@@ -285,18 +303,10 @@ interface AuthContextType {
   /** Resolves to true once the server has the change. */
   updateBooking: (reference: string, updated: Partial<Booking>) => Promise<boolean>;
   cancelBooking: (reference: string) => void;
-  departures: Departure[];
-  addDeparture: (dep: Departure) => void;
-  updateDeparture: (id: string, updated: Partial<Departure>) => void;
-  deleteDeparture: (id: string) => void;
-  inquiries: Inquiry[];
-  addInquiry: (inquiry: Omit<Inquiry, 'id' | 'createdAt' | 'status'>) => void;
-  addMessage: (inquiry: Omit<Inquiry, 'id' | 'createdAt' | 'status'>) => void;
-  updateInquiry: (id: string, updated: Partial<Inquiry>) => void;
-  deleteInquiry: (id: string) => void;
-  guides: Guide[];
-  addGuide: (guide: Guide) => void;
-  updateGuide: (id: string, updated: Partial<Guide>) => void;
+  desk: OpsDesk;
+  /** Saves an enquiry, departure or guide for the whole team; only the fields given change. */
+  saveDeskItem: (kind: DeskKind, item: object, note?: string) => Promise<{ ok: boolean; error?: string }>;
+  removeDeskItem: (kind: DeskKind, item: object) => Promise<{ ok: boolean; error?: string }>;
 
   // Travel Advisor Portal Capabilities
   currentAdvisor: RegisteredAdvisor | null;
@@ -371,322 +381,8 @@ export const INITIAL_ADVISORS: RegisteredAdvisor[] = [
   },
 ];
 
-// Initial Guides Roster
-const INITIAL_GUIDES: Guide[] = [
-  {
-    id: 'g-1',
-    name: 'Serkan Yılmaz',
-    licenseNo: 'TR-MIN-28491',
-    languages: ['English', 'Turkish', 'Italian'],
-    speciality: 'Göbeklitepe & Southeastern Mesopotamia, Byzantine Old Town',
-    phone: '+90 (533) 482 19 02',
-    email: 'serkan@atlasglobaltours.com',
-    status: 'on_tour',
-  },
-  {
-    id: 'g-2',
-    name: 'Elif Demir',
-    licenseNo: 'TR-MIN-31940',
-    languages: ['English', 'German', 'Turkish'],
-    speciality: 'Cappadocia Valleys, Anatolian Hittite Heritage, Geology',
-    phone: '+90 (532) 901 84 55',
-    email: 'elif@atlasglobaltours.com',
-    status: 'available',
-  },
-  {
-    id: 'g-3',
-    name: 'Mehmet Ali Kara',
-    licenseNo: 'TR-MIN-19842',
-    languages: ['English', 'French', 'Turkish'],
-    speciality: 'Lycian Way Hiking, Kaş Sea Kayaking, Ephesus Archaeology',
-    phone: '+90 (544) 620 33 11',
-    email: 'mehmet@atlasglobaltours.com',
-    status: 'available',
-  },
-  {
-    id: 'g-4',
-    name: 'Canan Özdemir',
-    licenseNo: 'TR-MIN-44102',
-    languages: ['English', 'Spanish', 'Turkish'],
-    speciality: 'Istanbul Secret Passages, Galata & Ottoman Palace Architecture',
-    phone: '+90 (530) 712 55 40',
-    email: 'canan@atlasglobaltours.com',
-    status: 'standby',
-  },
-];
-
-// Initial Departures synthesized from authentic tour dates
-const INITIAL_DEPARTURES: Departure[] = [
-  {
-    id: 'dep-1',
-    tourCode: 'ISET',
-    tourId: 'cac84395-f80e-4bd0-a2e8-108f3748f752',
-    tourTitle: 'Immersive South Eastern Turkiye : Culinary & Cultural tour',
-    tourSlug: 'shortbreak-eastern-turkiye',
-    startDate: '2026-11-30',
-    endDate: '2026-12-05',
-    capacity: 10,
-    bookedSeats: 4,
-    priceCents: 210000,
-    depositCents: 42000,
-    status: 'guaranteed',
-    assignedGuide: 'Serkan Yılmaz',
-    driverVehicle: 'Mercedes Sprinter VIP (34 AGT 082)',
-    notes: 'Baklava tasting in Gaziantep confirmed. Private Urfa sıra gecesi booked.',
-  },
-  {
-    id: 'dep-2',
-    tourCode: 'CAT',
-    tourId: '10cf2e26-f782-411a-85d7-fca835069b82',
-    tourTitle: 'Cappadocia 7-Day Hiking Adventure',
-    tourSlug: 'cappadocia-hiking-adventure',
-    startDate: '2026-11-29',
-    endDate: '2026-12-05',
-    capacity: 10,
-    bookedSeats: 2,
-    priceCents: 185000,
-    depositCents: 37000,
-    status: 'guaranteed',
-    assignedGuide: 'Elif Demir',
-    driverVehicle: 'VW Crafter Trekking (50 CPO 412)',
-    notes: 'Dawn balloon flight slot reserved for Day 3. Cave hotel rooms locked.',
-  },
-  {
-    id: 'dep-3',
-    tourCode: 'DTR',
-    tourId: 'turkiye-by-rail',
-    tourTitle: 'Eastern Turkiye By Rail',
-    tourSlug: 'turkiye-by-rail',
-    startDate: '2026-12-16',
-    endDate: '2026-12-25',
-    capacity: 10,
-    bookedSeats: 6,
-    priceCents: 300000,
-    depositCents: 60000,
-    status: 'guaranteed',
-    assignedGuide: 'Serkan Yılmaz',
-    driverVehicle: 'Rail Sleeper Car + Local Sprinter',
-    notes: 'Sleeper cabins 1 to 6 booked on Eastern Express to Kars.',
-  },
-  {
-    id: 'dep-4',
-    tourCode: 'KAS',
-    tourId: 'ae9b341d-cb39-4458-941c-b26a64016a2d',
-    tourTitle: 'Kaş : Hike, Bike, Kayak & Dive',
-    tourSlug: 'hike-bike-kayak-in-kas-turkey',
-    startDate: '2026-11-29',
-    endDate: '2026-12-05',
-    capacity: 10,
-    bookedSeats: 4,
-    priceCents: 165000,
-    depositCents: 33000,
-    status: 'confirmed',
-    assignedGuide: 'Mehmet Ali Kara',
-    driverVehicle: 'Private Gulet Boat "Lycian Blue"',
-    notes: 'Sea kayaks serviced. Kekova sunken city marine permit received.',
-  },
-  {
-    id: 'dep-5',
-    tourCode: 'IJT',
-    tourId: 'immersive-jordan',
-    tourTitle: 'IMMERSIVE JORDAN : Petra to Wadi Rum',
-    tourSlug: 'immersive-jordan',
-    startDate: '2026-11-27',
-    endDate: '2026-12-02',
-    capacity: 10,
-    bookedSeats: 5,
-    priceCents: 245000,
-    depositCents: 49000,
-    status: 'guaranteed',
-    assignedGuide: 'Tariq Al-Hashemi',
-    driverVehicle: 'Toyota Coaster Luxury',
-    notes: 'Wadi Rum luxury bubble tent camp confirmed.',
-  },
-  {
-    id: 'dep-6',
-    tourCode: 'IEG',
-    tourId: 'immersive-egypt',
-    tourTitle: 'Immersive Egypt Tour: A Luxury Journey Through Ancient Wonders',
-    tourSlug: 'immersive-egypt',
-    startDate: '2026-11-25',
-    endDate: '2026-12-03',
-    capacity: 10,
-    bookedSeats: 3,
-    priceCents: 290000,
-    depositCents: 58000,
-    status: 'confirmed',
-    assignedGuide: 'Dr. Zahi Mostafa',
-    driverVehicle: 'Private Dahabiya Nile Yacht',
-    notes: 'Private Egyptologist guide permit confirmed for Valley of the Kings.',
-  },
-];
-
-// Initial Bookings (including seed travel consultant booking)
-const INITIAL_BOOKINGS: Booking[] = [
-  {
-    id: 'b-seed-adv-1',
-    reference: 'ISET261130-774',
-    tourCode: 'ISET',
-    tourId: 'cac84395-f80e-4bd0-a2e8-108f3748f752',
-    tourSlug: 'shortbreak-eastern-turkiye',
-    tourTitle: 'Immersive South Eastern Turkiye : Culinary & Cultural tour',
-    tourImage: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=800&q=80',
-    departureDate: '2026-11-30',
-    guests: 2,
-    totalPriceCents: 420000,
-    currency: 'USD',
-    leadName: 'Lord Alistair & Beatrice Harrington',
-    leadEmail: 'harrington.estate@london-trust.co.uk',
-    leadPhone: '+44 20 7946 0883',
-    specialRequests: 'Ground floor suites preferred. Private airport chauffeur requested.',
-    emergencyContactName: 'Evelyn Harrington',
-    emergencyContactPhone: '+44 7700 900321',
-    dietaryNotes: '1x Pescatarian, 1x Strict Shellfish allergy',
-    paymentStatus: 'paid',
-    status: 'confirmed',
-    assignedGuide: 'Serkan Yılmaz',
-    internalNotes: 'B2B Advisor booking via Virtuoso NYC. 15% advisor commission agreed.',
-    createdAt: new Date(Date.now() - 86400000 * 2).toISOString(),
-    isAdvisorBooking: true,
-    advisorDetails: {
-      advisorId: 'adv-1',
-      advisorName: 'Sarah Jenkins',
-      advisorEmail: 'advisor@atlasglobaltours.com',
-      agencyName: 'Virtuoso Travel Specialists NYC',
-      iataCliaNumber: 'IATA-0928419',
-      commissionRatePercent: 15,
-      grossAmountCents: 420000,
-      commissionAmountCents: 63000,
-      netOperatorAmountCents: 357000,
-      paymentMethod: 'credit_card',
-      cardLast4: '4242',
-      cardholderName: 'Sarah Jenkins (Virtuoso Agency Card)',
-      financeNotified: false,
-      clients: [
-        {
-          id: 'pax-seed-1',
-          firstName: 'Alistair',
-          middleName: 'James',
-          lastName: 'Harrington',
-          gender: 'Male',
-          dob: '1968-04-12',
-          passportNumber: 'GB94820194',
-          passportExpiry: '2030-08-20',
-          passportCountry: 'United Kingdom',
-          phone: '+44 20 7946 0883',
-          email: 'harrington.estate@london-trust.co.uk',
-          dietaryRequirements: 'Pescatarian',
-          medicalConditions: 'Mild asthma (carries rescue inhaler)',
-          emergencyContactName: 'Evelyn Harrington',
-          emergencyContactPhone: '+44 7700 900321',
-          roomPreference: 'Double',
-        },
-        {
-          id: 'pax-seed-2',
-          firstName: 'Beatrice',
-          middleName: 'Claire',
-          lastName: 'Harrington',
-          gender: 'Female',
-          dob: '1972-09-25',
-          passportNumber: 'GB94820195',
-          passportExpiry: '2031-01-14',
-          passportCountry: 'United Kingdom',
-          phone: '+44 20 7946 0884',
-          email: 'beatrice.h@london-trust.co.uk',
-          dietaryRequirements: 'Strict Shellfish allergy',
-          medicalConditions: 'None',
-          emergencyContactName: 'Evelyn Harrington',
-          emergencyContactPhone: '+44 7700 900321',
-          roomPreference: 'Double',
-        },
-      ],
-    },
-  },
-  {
-    id: 'b-seed-1',
-    reference: 'ISET261130-849',
-    tourCode: 'ISET',
-    tourId: 'cac84395-f80e-4bd0-a2e8-108f3748f752',
-    tourSlug: 'shortbreak-eastern-turkiye',
-    tourTitle: 'Immersive South Eastern Turkiye : Culinary & Cultural tour',
-    tourImage: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=800&q=80',
-    departureDate: '2026-11-30',
-    guests: 2,
-    totalPriceCents: 420000,
-    currency: 'EUR',
-    leadName: 'Jane Cooper',
-    leadEmail: 'jane.cooper@example.com',
-    leadPhone: '+1 (555) 234-5678',
-    specialRequests: 'Vegetarian meals for one guest. Airport pickup requested.',
-    emergencyContactName: 'Robert Cooper',
-    emergencyContactPhone: '+1 (555) 987-6543',
-    dietaryNotes: '1x Strict Vegetarian (no meat/fish), 1x No restrictions',
-    paymentStatus: 'paid',
-    status: 'confirmed',
-    assignedGuide: 'Serkan Yılmaz',
-    internalNotes: 'VIP return clients from 2024 Aegean tour.',
-    createdAt: new Date(Date.now() - 86400000 * 5).toISOString(),
-  },
-  {
-    id: 'b-seed-2',
-    reference: 'CAT261129-391',
-    tourCode: 'CAT',
-    tourId: '10cf2e26-f782-411a-85d7-fca835069b82',
-    tourSlug: 'cappadocia-hiking-adventure',
-    tourTitle: 'Cappadocia 7-Day Hiking Adventure',
-    tourImage: 'https://images.unsplash.com/photo-1641128324972-af3212f0f6bd?auto=format&fit=crop&w=800&q=80',
-    departureDate: '2026-11-29',
-    guests: 2,
-    totalPriceCents: 370000,
-    currency: 'USD',
-    leadName: 'David & Laura Miller',
-    leadEmail: 'david.miller@example.com',
-    leadPhone: '+1 (415) 890-1234',
-    specialRequests: 'Upper cave suite preference with valley view.',
-    emergencyContactName: 'Sarah Miller',
-    emergencyContactPhone: '+1 (415) 321-4321',
-    dietaryNotes: 'No seafood allergies',
-    paymentStatus: 'deposit_paid',
-    status: 'confirmed',
-    assignedGuide: 'Elif Demir',
-    internalNotes: 'Balance due 14 days before departure.',
-    createdAt: new Date(Date.now() - 86400000 * 8).toISOString(),
-  },
-];
-
-// Initial Inquiries
-const INITIAL_INQUIRIES: Inquiry[] = [
-  {
-    id: 'inq-1',
-    name: 'Emily Watson',
-    email: 'emily.w@company.com',
-    phone: '+44 7911 123456',
-    destination: 'Eastern Türkiye & Mesopotamia',
-    travelDate: 'May 2027',
-    guests: '6 adults (Private Family Group)',
-    message: 'We are interested in a private 8-day tour covering Göbeklitepe, Mount Nemrut, and Mardin with a focus on photography and local cooking workshops.',
-    status: 'new',
-    assignedStaff: 'Atlas Dispatch',
-    internalNotes: 'High priority private group request. Serkan would be great guide.',
-    createdAt: new Date(Date.now() - 3600000 * 4).toISOString(),
-  },
-  {
-    id: 'inq-2',
-    name: 'Thomas Laurent',
-    email: 't.laurent@paris.fr',
-    phone: '+33 6 12 34 56 78',
-    destination: 'Rail & Train Journeys',
-    travelDate: 'October 2026',
-    guests: '2 adults',
-    message: 'Can we add 2 extra days in Istanbul before boarding the Eastern Express train to Kars? Looking for boutique hotel recommendations in Sultanahmet.',
-    status: 'quoted',
-    assignedStaff: 'Tours Team',
-    internalNotes: 'Sent custom quote with 2-night pre-tour stay at Hotel Ibrahim Pasha.',
-    createdAt: new Date(Date.now() - 86400000 * 2).toISOString(),
-  },
-];
-
-const DEMO_REFERENCES = new Set(INITIAL_BOOKINGS.map((b) => b.reference));
+// Sample bookings that earlier versions of the site kept in every browser.
+const DEMO_REFERENCES = new Set(['ISET261130-774', 'ISET261130-849', 'CAT261129-391']);
 
 function newAccessKey(): string {
   return Array.from(crypto.getRandomValues(new Uint8Array(32)), (b) => b.toString(16).padStart(2, '0')).join('');
@@ -710,6 +406,38 @@ interface SyncAnswer {
   bookings?: Booking[];
   missing?: string[];
   trips?: TripDetails[];
+  /** For staff only. */
+  desk?: Pick<OpsDesk, 'inquiries' | 'departures' | 'guides'> | null;
+}
+
+const EMPTY_DESK: OpsDesk = { status: 'loading', inquiries: [], departures: [], guides: [] };
+const DESK_LISTS = { inquiry: 'inquiries', departure: 'departures', guide: 'guides' } as const;
+
+/** Departures, guides and enquiries that this browser kept before the server did, without the old samples. */
+function oldDeskItems(): Array<{ key: string; kind: DeskKind; items: Array<Record<string, unknown>> }> {
+  const read = (key: string): Array<Record<string, any>> => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) || '[]');
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  };
+  return [
+    {
+      key: 'agt_departures_v3',
+      kind: 'departure',
+      items: read('agt_departures_v3')
+        .filter((d) => !/^dep-[1-6]$/.test(d.id))
+        .map((d) => ({ ...d, notes: [d.assignedGuide && `Guide: ${d.assignedGuide}`, d.notes].filter(Boolean).join('. ') })),
+    },
+    { key: 'agt_guides_v2', kind: 'guide', items: read('agt_guides_v2').filter((g) => !/^g-[1-4]$/.test(g.id)) },
+    {
+      key: 'agt_inquiries_v2',
+      kind: 'inquiry',
+      items: read('agt_inquiries_v2').filter((i) => !/^inq-[12]$/.test(i.id)),
+    },
+  ];
 }
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -740,44 +468,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   // Bookings
   const [bookings, setBookings] = useState<Booking[]>(() => {
     try {
-      const saved = localStorage.getItem('agt_bookings_v3');
-      if (saved) return JSON.parse(saved);
-      return INITIAL_BOOKINGS;
+      const saved: Booking[] = JSON.parse(localStorage.getItem('agt_bookings_v3') || '[]');
+      return saved.filter((b) => !DEMO_REFERENCES.has(b.reference));
     } catch {
-      return INITIAL_BOOKINGS;
+      return [];
     }
   });
 
-  // Departures
-  const [departures, setDepartures] = useState<Departure[]>(() => {
-    try {
-      const saved = localStorage.getItem('agt_departures_v3');
-      if (saved) return JSON.parse(saved);
-      return INITIAL_DEPARTURES;
-    } catch {
-      return INITIAL_DEPARTURES;
-    }
-  });
-
-  // Inquiries
-  const [inquiries, setInquiries] = useState<Inquiry[]>(() => {
-    try {
-      const saved = localStorage.getItem('agt_inquiries_v2');
-      return saved ? JSON.parse(saved) : INITIAL_INQUIRIES;
-    } catch {
-      return INITIAL_INQUIRIES;
-    }
-  });
-
-  // Guides Roster
-  const [guides, setGuides] = useState<Guide[]>(() => {
-    try {
-      const saved = localStorage.getItem('agt_guides_v2');
-      return saved ? JSON.parse(saved) : INITIAL_GUIDES;
-    } catch {
-      return INITIAL_GUIDES;
-    }
-  });
+  const [desk, setDesk] = useState<OpsDesk>(EMPTY_DESK);
 
   const refreshFromDatabase = useCallback(async () => {
     try {
@@ -792,9 +490,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           role: UserRole;
         } | null;
         bookings?: Booking[];
-        departures?: Departure[];
-        inquiries?: Inquiry[];
-        guides?: Guide[];
         advisors?: RegisteredAdvisor[];
       }>('/api/db/bootstrap');
 
@@ -824,15 +519,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         });
       }
 
-      if (Array.isArray(res.data.departures) && res.data.departures.length > 0) {
-        setDepartures(res.data.departures);
-      }
-      if (Array.isArray(res.data.inquiries) && res.data.inquiries.length > 0) {
-        setInquiries(res.data.inquiries);
-      }
-      if (Array.isArray(res.data.guides) && res.data.guides.length > 0) {
-        setGuides(res.data.guides);
-      }
       if (Array.isArray(res.data.advisors) && res.data.advisors.length > 0) {
         setRegisteredAdvisors((prev) => {
           const byEmail = new Map<string, RegisteredAdvisor>();
@@ -853,6 +539,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const bookingsRef = useRef(bookings);
   bookingsRef.current = bookings;
   const refreshing = useRef<Promise<void> | null>(null);
+  const oldDeskMoved = useRef(false);
 
   const sendBooking = useCallback(async (booking: Booking) => {
     try {
@@ -894,23 +581,73 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, []);
 
+  const saveDeskItem = useCallback(async (kind: DeskKind, item: object, note?: string) => {
+    const problem = 'This could not be saved. Please check your connection and try again.';
+    try {
+      const res = await apiFetchJson<{ item?: { id: string }; error?: string }>('/api/db/desk', {
+        method: 'POST',
+        body: { kind, item, note },
+      });
+      const saved = res.data.item;
+      if (!res.ok || !saved) return { ok: false, error: res.data.error || problem };
+      const list = DESK_LISTS[kind];
+      setDesk((prev) => ({ ...prev, [list]: [saved, ...prev[list].filter((x) => x.id !== saved.id)] }));
+      return { ok: true };
+    } catch {
+      return { ok: false, error: problem };
+    }
+  }, []);
+
+  const removeDeskItem = useCallback(async (kind: DeskKind, item: object) => {
+    const problem = 'This could not be deleted. Please check your connection and try again.';
+    try {
+      const res = await apiFetchJson<{ error?: string }>('/api/db/desk', { method: 'POST', body: { kind, item, remove: true } });
+      if (!res.ok) return { ok: false, error: res.data.error || problem };
+      const list = DESK_LISTS[kind];
+      setDesk((prev) => ({ ...prev, [list]: prev[list].filter((x) => x.id !== (item as { id: string }).id) }));
+      return { ok: true };
+    } catch {
+      return { ok: false, error: problem };
+    }
+  }, []);
+
   const refreshBookings = useCallback((): Promise<void> => {
     if (refreshing.current) return refreshing.current;
     const run = async () => {
       try {
         for (const b of bookingsRef.current) {
-          if (b.unsynced && !DEMO_REFERENCES.has(b.reference)) await sendChanges(b);
+          if (b.unsynced) await sendChanges(b);
         }
-        const mine = bookingsRef.current.filter((b) => !b.remoteOnly && !DEMO_REFERENCES.has(b.reference));
-        if (mine.length === 0 && !(await getActiveBearerToken())) return;
+        const mine = bookingsRef.current.filter((b) => !b.remoteOnly);
+        if (mine.length === 0 && !(await getActiveBearerToken())) {
+          setDesk({ ...EMPTY_DESK, status: 'denied' });
+          return;
+        }
         const res = await apiFetchJson<SyncAnswer>('/api/db/bookings/sync', {
           method: 'POST',
           body: { bookings: mine.map((b) => ({ reference: b.reference, email: b.leadEmail, accessKey: b.accessKey })) },
         });
-        if (!res.ok || !res.data.bookings) return;
+        if (!res.ok || !res.data.bookings) {
+          setDesk((prev) => ({ ...prev, status: 'offline' }));
+          return;
+        }
         const remote = res.data.bookings;
         setBookings((prev) => mergeBookings(prev, remote));
         if (res.data.trips) setTrips(res.data.trips);
+        const shared = res.data.desk;
+        setDesk(shared ? { ...shared, status: 'ready', updatedAt: Date.now() } : { ...EMPTY_DESK, status: 'denied' });
+        if (shared && !oldDeskMoved.current) {
+          oldDeskMoved.current = true;
+          for (const { key, kind, items } of oldDeskItems()) {
+            const left: object[] = [];
+            for (const item of items) {
+              if (!(await saveDeskItem(kind, item)).ok) left.push(item);
+            }
+            // What the server refused stays here, and is tried again on the next visit only.
+            if (left.length > 0) localStorage.setItem(key, JSON.stringify(left));
+            else localStorage.removeItem(key);
+          }
+        }
         // Bookings made before the server kept them, or while it could not be reached.
         const today = new Date().toISOString().slice(0, 10);
         for (const b of mine) {
@@ -921,17 +658,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
       } catch {
         // Offline: the bookings on this device stay as they are.
+        setDesk((prev) => ({ ...prev, status: 'offline' }));
       }
     };
     refreshing.current = run().finally(() => {
       refreshing.current = null;
     });
     return refreshing.current;
-  }, [sendBooking, sendChanges]);
+  }, [saveDeskItem, sendBooking, sendChanges]);
 
   const clearRemoteBookings = useCallback(() => {
     setBookings((prev) => prev.filter((b) => !b.remoteOnly));
     setTrips([]);
+    setDesk(EMPTY_DESK);
   }, []);
 
   // Listen to Firebase Auth state changes (never stores auth tokens in localStorage)
@@ -1000,18 +739,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   useEffect(() => {
     localStorage.setItem('agt_bookings_v3', JSON.stringify(bookings.filter((b) => !b.remoteOnly)));
   }, [bookings]);
-
-  useEffect(() => {
-    localStorage.setItem('agt_departures_v3', JSON.stringify(departures));
-  }, [departures]);
-
-  useEffect(() => {
-    localStorage.setItem('agt_inquiries_v2', JSON.stringify(inquiries));
-  }, [inquiries]);
-
-  useEffect(() => {
-    localStorage.setItem('agt_guides_v2', JSON.stringify(guides));
-  }, [guides]);
 
   // Firebase Google Sign-In; profile and role come from Firestore users/{uid}.
   const signInWithGoogle = async (): Promise<User | null> => {
@@ -1254,21 +981,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setBookings((prev) => [newBooking, ...prev]);
     void sendBooking(newBooking);
 
-    // Update departure seats
-    setDepartures((prev) =>
-      prev.map((d) => {
-        if (d.tourId === params.tourId && d.startDate === params.departureDate) {
-          const booked = d.bookedSeats + params.guests;
-          return {
-            ...d,
-            bookedSeats: booked,
-            status: booked >= d.capacity ? 'sold_out' : booked >= d.capacity - 2 ? 'filling_fast' : d.status,
-          };
-        }
-        return d;
-      })
-    );
-
     return newBooking;
   };
 
@@ -1365,21 +1077,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setBookings((prev) => [newBooking, ...prev]);
     void sendBooking(newBooking);
 
-    // Automatically update departure booked seats if matched
-    setDepartures((prev) =>
-      prev.map((d) => {
-        if (d.tourId === bookingData.tourId && d.startDate === bookingData.departureDate) {
-          const newBooked = d.bookedSeats + bookingData.guests;
-          return {
-            ...d,
-            bookedSeats: newBooked,
-            status: newBooked >= d.capacity ? 'sold_out' : newBooked >= d.capacity - 2 ? 'filling_fast' : d.status,
-          };
-        }
-        return d;
-      })
-    );
-
     return newBooking;
   };
 
@@ -1431,91 +1128,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const cancelBooking = (reference: string) => {
-    const target = bookings.find((b) => b.reference === reference);
-    if (target && target.status !== 'cancelled') {
-      setDepartures((prev) =>
-        prev.map((d) => {
-          if (d.tourId === target.tourId && d.startDate === target.departureDate) {
-            const nextBooked = Math.max(0, d.bookedSeats - target.guests);
-            return {
-              ...d,
-              bookedSeats: nextBooked,
-              status: nextBooked >= d.capacity ? 'sold_out' : nextBooked >= d.capacity - 2 ? 'filling_fast' : 'guaranteed',
-            };
-          }
-          return d;
-        })
-      );
-    }
     updateBooking(reference, { status: 'cancelled' });
-  };
-
-  // Departure Actions
-  const addDeparture = (dep: Departure) => {
-    setDepartures((prev) => [dep, ...prev]);
-    void apiFetchJson('/api/db/departures', { method: 'POST', body: dep }).catch(() => {});
-  };
-
-  const updateDeparture = (id: string, updated: Partial<Departure>) => {
-    setDepartures((prev) =>
-      prev.map((d) => {
-        if (d.id !== id) return d;
-        const merged = { ...d, ...updated };
-        void apiFetchJson('/api/db/departures', { method: 'POST', body: merged }).catch(() => {});
-        return merged;
-      })
-    );
-  };
-
-  const deleteDeparture = (id: string) => {
-    setDepartures((prev) => prev.filter((d) => d.id !== id));
-    void apiFetchJson(`/api/db/departures/${encodeURIComponent(id)}`, { method: 'DELETE' }).catch(() => {});
-  };
-
-  // Inquiry Actions
-  const addInquiry = (inquiryData: Omit<Inquiry, 'id' | 'createdAt' | 'status'>) => {
-    const newInquiry: Inquiry = {
-      ...inquiryData,
-      id: 'inq-' + Math.random().toString(36).substring(2, 9),
-      status: 'new',
-      createdAt: new Date().toISOString(),
-    };
-    setInquiries((prev) => [newInquiry, ...prev]);
-    void apiFetchJson('/api/db/inquiries', { method: 'POST', body: newInquiry }).catch(() => {});
-  };
-
-  const addMessage = addInquiry;
-
-  const updateInquiry = (id: string, updated: Partial<Inquiry>) => {
-    setInquiries((prev) =>
-      prev.map((i) => (i.id === id ? { ...i, ...updated } : i))
-    );
-    void apiFetchJson(`/api/db/inquiries/${encodeURIComponent(id)}`, {
-      method: 'PATCH',
-      body: updated,
-    }).catch(() => {});
-  };
-
-  const deleteInquiry = (id: string) => {
-    setInquiries((prev) => prev.filter((i) => i.id !== id));
-    void apiFetchJson(`/api/db/inquiries/${encodeURIComponent(id)}`, { method: 'DELETE' }).catch(() => {});
-  };
-
-  // Guide Actions
-  const addGuide = (guide: Guide) => {
-    setGuides((prev) => [guide, ...prev]);
-    void apiFetchJson('/api/db/guides', { method: 'POST', body: guide }).catch(() => {});
-  };
-
-  const updateGuide = (id: string, updated: Partial<Guide>) => {
-    setGuides((prev) =>
-      prev.map((g) => {
-        if (g.id !== id) return g;
-        const merged = { ...g, ...updated };
-        void apiFetchJson('/api/db/guides', { method: 'POST', body: merged }).catch(() => {});
-        return merged;
-      })
-    );
   };
 
   return (
@@ -1541,18 +1154,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         addBooking,
         updateBooking,
         cancelBooking,
-        departures,
-        addDeparture,
-        updateDeparture,
-        deleteDeparture,
-        inquiries,
-        addInquiry,
-        addMessage,
-        updateInquiry,
-        deleteInquiry,
-        guides,
-        addGuide,
-        updateGuide,
+        desk,
+        saveDeskItem,
+        removeDeskItem,
         currentAdvisor,
         registeredAdvisors,
         advisorLogin,

@@ -38,7 +38,7 @@ import {
 } from '../data/contactContent';
 
 export const ContactPage: React.FC = () => {
-  const { addMessage, user } = useAuth();
+  const { user } = useAuth();
   const { siteContent } = useTours();
   const [name, setName] = useState(user?.name || '');
   const [email, setEmail] = useState(user?.email || '');
@@ -55,14 +55,6 @@ export const ContactPage: React.FC = () => {
     setSubmitError(null);
     setIsSubmitting(true);
 
-    addMessage({
-      name,
-      email,
-      phone,
-      destination,
-      travelDate,
-      message,
-    });
 
     const result = await sendInquiryNotification({
       source: 'Contact Page',

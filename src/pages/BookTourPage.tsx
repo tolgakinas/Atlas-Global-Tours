@@ -122,7 +122,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
 }) => {
   const { tours, siteContent, bookDepartureSeats } = useTours();
   const { currency: displayCurrency, formatPrice } = useCurrency();
-  const { user, addBooking, addMessage } = useAuth();
+  const { user, addBooking } = useAuth();
 
   const tour = useMemo(() => {
     return tours.find((t) => t.slug === slug) || TOURS_DATA.find((t) => t.slug === slug) || TOURS_DATA[0];
@@ -421,15 +421,6 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
       .join('\n');
 
     try {
-      addMessage({
-        name: leadName.trim(),
-        email: leadEmail.trim(),
-        phone: leadPhone.trim(),
-        destination: tour.title,
-        travelDate: resolvedDepartureDate,
-        guests: String(guests),
-        message: formattedMessage,
-      });
 
       const result = await sendInquiryNotification({
         source: `Booking Page — Last-Minute Cutoff Inquiry (${isDayTour ? '<= 48 Hours' : '<= 7 Days'})`,
