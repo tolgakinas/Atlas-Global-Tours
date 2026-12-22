@@ -306,6 +306,7 @@ function destinationDoc(id: string, input: PageMarkdownInput): string | null {
           mdEscape(s.intro),
           '',
           ...s.items.map((i) => `- **${mdEscape(i.name)}**: ${mdEscape(i.text)}`),
+          ...(s.link ? ['', mdLink(s.link.label, s.link.href)] : []),
         ]),
         ...(comparison.guide ? ['', `Still deciding? Read ${mdLink(comparison.guide.label, comparison.guide.href)}.`] : []),
       ];

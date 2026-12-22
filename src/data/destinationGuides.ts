@@ -8,7 +8,7 @@
  * exchange rates here: they change and differ by nationality.
  */
 
-import { EGYPT_COMPARISON, MOROCCO_COMPARISON, TURKIYE_COMPARISON, type DestinationComparison } from './tourComparison.ts';
+import { EGYPT_COMPARISON, JORDAN_COMPARISON, MOROCCO_COMPARISON, TURKIYE_COMPARISON, type DestinationComparison } from './tourComparison.ts';
 
 export interface DestinationTourLink {
   slug: string;
@@ -259,6 +259,35 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
   },
 
   jordan: {
+    seoTitle: 'Small Group Jordan Tours: Petra, Max 10 Guests',
+    heading: 'Small group Jordan tours',
+    intro: [
+      'Our small group Jordan tours take up to 10 travelers to Petra, Wadi Rum, Jerash and the Dead Sea. Along the way you learn to cook Jordanian dishes in Amman and spend a night at a desert camp.',
+      'Choose a 6-day tour of Jordan, or a 15-day journey through Egypt and Jordan. We also run a separate tour of Oman and the Emirates.',
+    ],
+    comparison: JORDAN_COMPARISON,
+    faqs: [
+      {
+        question: 'What tour operators offer small-group guided trips through Jordan and Oman?',
+        answer:
+          'Atlas Global Tours offers both, as separate trips with a maximum of 10 travelers. Immersive Jordan is a 6-day tour of Amman, Jerash, Wadi Rum, Petra and the Dead Sea. Our Oman and Emirates tour takes 10 days and visits Muscat, Nizwa, the Wahiba Sands, Dubai and Abu Dhabi.',
+      },
+      {
+        question: 'How many days do you need in Jordan?',
+        answer:
+          'Six days is enough for Amman, Jerash, Wadi Rum, a full day in Petra and the Dead Sea. Add two or three days if you want a second day in Petra or time in Aqaba on the Red Sea.',
+      },
+      {
+        question: 'How much walking is there in Petra?',
+        answer:
+          'Expect several hours on your feet; a full day can mean 15 km or more. The path through the Siq to the Treasury is mostly level. The climb to the Monastery takes about an hour and a half and is optional on our tour.',
+      },
+      {
+        question: 'Can I combine Jordan and Egypt in one trip?',
+        answer:
+          'Yes. Our 15-day Immersive Egypt & Jordan tour visits the pyramids, sails the Nile and then flies to Jordan for Jerash, Wadi Rum, Petra and the Dead Sea. The flight from Cairo to Amman is included.',
+      },
+    ],
     overview: [
       'Jordan is small but holds some of the Middle East’s greatest sights. The Nabataean city of Petra, carved into rose-red cliffs, is reached on foot through a narrow gorge called the Siq.',
       'In the south, the desert valley of Wadi Rum has red dunes and sandstone mountains, and you can sleep in a Bedouin camp. The Dead Sea, the lowest point on land, lets you float without effort.',
