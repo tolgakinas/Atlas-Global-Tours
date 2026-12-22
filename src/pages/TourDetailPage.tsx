@@ -107,8 +107,8 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
   ]);
   const cardPayment = useCardPayment();
   const paymentLabel = cardPayment.available ? 'Due Today' : 'First Payment';
-  const [paymentPlan, setPaymentPlan] = useState<PaymentPlanType>('deposit_installments');
-  const [installmentTerms, setInstallmentTerms] = useState<InstallmentTerms>(2);
+  const [chosenPlan, setPaymentPlan] = useState<PaymentPlanType>('deposit_installments');
+  const [chosenTerms, setInstallmentTerms] = useState<InstallmentTerms>(2);
 
   const { tours, siteContent } = useTours();
   const { getTourRatingStats } = useReviews();
@@ -356,18 +356,9 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
     [selectedDepartureDate, isDayTour]
   );
 
-  useEffect(() => {
-    if (!installmentEligibility.eligible) {
-      if (paymentPlan !== 'full_pay') setPaymentPlan('full_pay');
-      return;
-    }
-    if (
-      installmentEligibility.maxAllowedTerms > 0 &&
-      installmentTerms > installmentEligibility.maxAllowedTerms
-    ) {
-      setInstallmentTerms(installmentEligibility.maxAllowedTerms as InstallmentTerms);
-    }
-  }, [installmentEligibility.eligible, installmentEligibility.maxAllowedTerms, paymentPlan, installmentTerms]);
+  // The customer's choice is kept, and only limited while the chosen date is too close for it.
+  const paymentPlan: PaymentPlanType = installmentEligibility.eligible ? chosenPlan : 'full_pay';
+  const installmentTerms = Math.min(chosenTerms, installmentEligibility.maxAllowedTerms || chosenTerms) as InstallmentTerms;
 
   const activePaymentBreakdown = useMemo(
     () =>
@@ -1313,8 +1304,8 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                         selectedDeparture?.id,
                         Math.min(passengers, availableSeats),
                         isDayTour ? [] : roomSelections.slice(0, Math.min(passengers, availableSeats)),
-                        activePaymentBreakdown.paymentPlan,
-                        activePaymentBreakdown.installmentTerms
+                        chosenPlan,
+                        chosenTerms
                       );
                     }}
                     className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-cta py-3.5 text-sm font-bold text-cta-foreground shadow-sm hover:bg-cta/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
