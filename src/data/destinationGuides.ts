@@ -8,7 +8,7 @@
  * exchange rates here: they change and differ by nationality.
  */
 
-import { EGYPT_COMPARISON, GEORGIA_COMPARISON, JORDAN_COMPARISON, MOROCCO_COMPARISON, OMAN_COMPARISON, TURKIYE_COMPARISON, type DestinationComparison } from './tourComparison.ts';
+import { ARMENIA_COMPARISON, EGYPT_COMPARISON, GEORGIA_COMPARISON, JORDAN_COMPARISON, MOROCCO_COMPARISON, OMAN_COMPARISON, TURKIYE_COMPARISON, type DestinationComparison } from './tourComparison.ts';
 
 export interface DestinationTourLink {
   slug: string;
@@ -368,6 +368,35 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
   },
 
   armenia: {
+    seoTitle: 'Small Group Armenia Tours: Culture & Monasteries',
+    heading: 'Small group Armenia tours',
+    intro: [
+      'Our small group Armenia tour takes up to 10 travelers and a licensed local guide to Yerevan, Geghard Monastery, Lake Sevan and the UNESCO-listed monasteries of the north. It is the first part of a 10-day journey through Armenia, Georgia and Azerbaijan.',
+      'Local life matters as much as the sights: on two of the three evenings in Armenia, you have dinner with a local family.',
+    ],
+    comparison: ARMENIA_COMPARISON,
+    faqs: [
+      {
+        question: 'How should I choose an immersive trip to Armenia if local cultural experiences matter as much as sightseeing?',
+        answer:
+          'Check the itinerary for named experiences with local people, such as a dinner in a family home, and not only a list of monasteries. Then compare group size, whether the guide is local, and how much is planned each day. Our tour has two family dinners during its three days in Armenia, a licensed local guide and a maximum of 10 travelers.',
+      },
+      {
+        question: 'How many days do you need in Armenia?',
+        answer:
+          'Three days cover Yerevan, Echmiadzin, Garni, Geghard, Lake Sevan and the northern monasteries, which is what our tour does. Allow a week if you also want to see the south, including Tatev Monastery.',
+      },
+      {
+        question: 'Can you combine Armenia with Georgia?',
+        answer:
+          'Yes. The two countries share an open land border, and Tbilisi is about five to six hours by road from Yerevan. Our tour crosses from northern Armenia into Georgia on day 4 and continues to Azerbaijan by air from Tbilisi.',
+      },
+      {
+        question: 'Can you see Mount Ararat from Armenia?',
+        answer:
+          'Yes. On clear days it is visible from Yerevan, although the mountain itself is in Türkiye. The best-known view is from Khor Virap Monastery, which is not on our itinerary.',
+      },
+    ],
     overview: [
       'Armenia was the first country to adopt Christianity as its state religion, in the early 4th century, and its landscape is dotted with ancient stone monasteries.',
       'Khor Virap monastery faces Mount Ararat across the border, and Yerevan, the capital, is a city of pink tufa stone, cafés and museums.',
