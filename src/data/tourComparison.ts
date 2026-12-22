@@ -519,7 +519,7 @@ export const GEORGIA_COMPARISON: DestinationComparison = {
     },
     {
       heading: 'A 10-day guided Georgia, Armenia and Azerbaijan itinerary',
-      intro: 'This is the outline of our tour, for up to 10 travelers. It starts in Yerevan and ends in Baku.',
+      intro: 'This is the outline of our tour, for up to 10 travelers with an officially licensed local guide. It starts in Yerevan and ends in Baku.',
       items: [
         { name: 'Day 1, Yerevan', text: 'Welcome meeting at 1 pm, the Armenian Genocide Memorial, the History Museum and a visit to the brandy factory.' },
         { name: 'Day 2, around Yerevan', text: 'Echmiadzin Cathedral, Zvartnots, the temple of Garni and Geghard Monastery, then dinner with a local family.' },

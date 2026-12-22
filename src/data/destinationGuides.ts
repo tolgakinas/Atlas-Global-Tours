@@ -318,7 +318,7 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
     seoTitle: 'Small Group Georgia Tours: Tbilisi & Wine Country',
     heading: 'Small group Georgia tours',
     intro: [
-      'Our small group Georgia tour takes up to 10 travelers to Tbilisi, the old capital of Mtskheta and the wine region of Kakheti, as part of a 10-day journey through Georgia, Armenia and Azerbaijan.',
+      'Our small group Georgia tour takes up to 10 travelers and a licensed local guide to Tbilisi, the old capital of Mtskheta and the wine region of Kakheti, as part of a 10-day journey through Georgia, Armenia and Azerbaijan.',
       'It joins famous landmarks with places fewer visitors reach, such as the hill town of Sighnaghi and the cave town of Uplistsikhe. In Armenia, before you reach Georgia, you have dinner in two family homes.',
     ],
     comparison: GEORGIA_COMPARISON,
