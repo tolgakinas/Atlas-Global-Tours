@@ -76,6 +76,7 @@ The most meaningful Egypt journey is not the one that collects the most photogra
 
 ## Keep planning
 
+- [How to Compare Guided Egypt Tours](/blog/how-to-compare-guided-egypt-tours)
 - [Egypt Tour Review for Small-Group Travelers](/blog/egypt-tour-review-small-group-travelers)
 - [What Should Egypt Travelers Wear? Smart Packing](/blog/what-should-egypt-travelers-wear)
 - [Why Small Group Egypt Tours Work Better](/blog/why-small-group-egypt-tours-work-better)

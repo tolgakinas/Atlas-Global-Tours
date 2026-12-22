@@ -63,6 +63,21 @@ export const DestinationComparisonSection: React.FC<{ destination: DestinationCo
         </>
       )}
 
+      {(comparison.sections || []).map((section) => (
+        <React.Fragment key={section.heading}>
+          <h2 className="mt-14 text-3xl font-display font-bold text-foreground">{section.heading}</h2>
+          <p className="mt-4 max-w-3xl text-sm sm:text-base leading-relaxed text-foreground/85">{section.intro}</p>
+          <dl className="mt-6 max-w-4xl divide-y divide-border rounded-xl border border-border bg-card px-5">
+            {section.items.map((item) => (
+              <div key={item.name} className="grid gap-1 py-4 text-sm sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-6">
+                <dt className="font-semibold text-foreground">{item.name}</dt>
+                <dd className="leading-relaxed text-foreground/85">{item.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </React.Fragment>
+      ))}
+
       {comparison.guide && (
         <p className="mt-6 text-sm sm:text-base text-foreground/85">
           Still deciding? Read{' '}

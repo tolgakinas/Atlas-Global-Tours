@@ -484,6 +484,14 @@ function destinationComparisonBody(country: DestinationCountry, tours: Tour[]): 
           .map((p) => `<li><a href="/tours/${esc(p.slug)}">${esc(p.label)}</a>: ${esc(p.text)}</li>`)
           .join('')}</ul>`
       : '') +
+    (comparison.sections || [])
+      .map(
+        (s) =>
+          `<h2>${esc(s.heading)}</h2><p>${esc(s.intro)}</p><ul>${s.items
+            .map((i) => `<li><strong>${esc(i.name)}</strong>: ${esc(i.text)}</li>`)
+            .join('')}</ul>`
+      )
+      .join('') +
     (comparison.guide
       ? `<p>Still deciding? Read <a href="${esc(comparison.guide.href)}">${esc(comparison.guide.label)}</a>.</p>`
       : '') +
