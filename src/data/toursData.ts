@@ -5480,6 +5480,7 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Accommodations :  Unique Boutique Hotels or Brand Hotels",
       "Meals : All Breakfasts",
       "Transportations : Private Mini Bus with A/C.",
+      "Danube River Cruise in Budapest",
       "Tour Leader / Tour Guide : 5+ More Years Experience",
       "Entrance Fees : Sites Stated Above"
     ],
