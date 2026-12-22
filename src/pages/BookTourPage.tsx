@@ -179,10 +179,10 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
   const [showStep2Errors, setShowStep2Errors] = useState(false);
 
   // Payment plan & method state
-  const [paymentPlan, setPaymentPlan] = useState<PaymentPlanType>(
+  const [chosenPlan, setPaymentPlan] = useState<PaymentPlanType>(
     initialPaymentPlan || 'deposit_installments'
   );
-  const [installmentTerms, setInstallmentTerms] = useState<InstallmentTerms>(
+  const [chosenTerms, setInstallmentTerms] = useState<InstallmentTerms>(
     initialInstallmentTerms || 2
   );
   const [paymentMethod, setPaymentMethod] = useState<'stripe' | 'wire'>('wire');
@@ -377,18 +377,9 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
     [resolvedDepartureDate, isDayTour]
   );
 
-  // Automatically enforce departure-date installment rules when departure changes
-  useEffect(() => {
-    if (!installmentEligibility.eligible) {
-      if (paymentPlan !== 'full_pay') {
-        setPaymentPlan('full_pay');
-      }
-      return;
-    }
-    if (installmentEligibility.maxAllowedTerms > 0 && installmentTerms > installmentEligibility.maxAllowedTerms) {
-      setInstallmentTerms(installmentEligibility.maxAllowedTerms as InstallmentTerms);
-    }
-  }, [installmentEligibility.eligible, installmentEligibility.maxAllowedTerms, paymentPlan, installmentTerms]);
+  // The customer's choice is kept, and only limited while the chosen date is too close for it.
+  const paymentPlan: PaymentPlanType = installmentEligibility.eligible ? chosenPlan : 'full_pay';
+  const installmentTerms = Math.min(chosenTerms, installmentEligibility.maxAllowedTerms || chosenTerms) as InstallmentTerms;
 
   const handleCutoffInquirySubmit = async (e: React.FormEvent) => {
     e.preventDefault();

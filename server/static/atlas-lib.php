@@ -155,6 +155,21 @@ function build_email($title, $rows, $footer) {
     return array($text, $html);
 }
 
+/** An email written by a person: paragraphs, links, and the message it answers. */
+function build_letter($message, $quoted = '') {
+    $html = function ($s) {
+        $s = htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
+        return nl2br(preg_replace('~https://[^\s<>"]*[^\s<>".,;:!?)]~', '<a href="$0" style="color:#1e6b52;">$0</a>', $s));
+    };
+    $quote = $quoted === '' ? '' : '<div style="margin:24px 0 0;padding:12px 16px;border-left:3px solid #e5e7eb;color:#6b7280;font-size:13px;">Your message:<br>' . $html($quoted) . '</div>';
+    return array(
+        $message . ($quoted === '' ? '' : "\n\n--- Your message ---\n" . $quoted) . "\n",
+        '<div style="font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif;max-width:620px;margin:0 auto;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;">'
+        . '<div style="background:#1e6b52;padding:16px 24px;color:#ffffff;font-size:16px;font-weight:600;">Atlas Global Tours</div>'
+        . '<div style="padding:24px;font-size:15px;line-height:1.6;color:#111827;">' . $html($message) . $quote . '</div></div>',
+    );
+}
+
 /** The published title of a tour, or '' when the slug is not one of ours. */
 function tour_title($slug) {
     $data = json_decode((string) @file_get_contents(__DIR__ . '/mcp-data.json'), true);
