@@ -39,7 +39,7 @@ export const DestinationComparisonSection: React.FC<{ destination: DestinationCo
         minWidth="min-w-[68rem]"
       />
 
-      {picks.length > 0 && (
+      {comparison.picks && picks.length > 0 && (
         <>
           <h2 className="mt-14 text-3xl font-display font-bold text-foreground">{comparison.picks.heading}</h2>
           <p className="mt-4 max-w-3xl text-sm sm:text-base leading-relaxed text-foreground/85">{comparison.picks.intro}</p>
