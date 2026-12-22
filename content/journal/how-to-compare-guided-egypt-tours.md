@@ -104,7 +104,7 @@ A low headline price often leaves out several of these. See [why small tours cos
 
 | Tour | Days | Main sights | Local experiences | Maximum group |
 | --- | --- | --- | --- | --- |
-| [Immersive Egypt Tour](/tours/immersive-egypt) | 9 | Giza, Grand Egyptian Museum, Philae, Abu Simbel, Kom Ombo, Edfu, Karnak, Valley of the Kings | Cooking and eating with a Cairo family, dahabia on the Nile | 10 |
+| [Immersive Egypt Tour](/tours/immersive-egypt) | 9 | Giza, Grand Egyptian Museum, Philae, Abu Simbel, Kom Ombo, Edfu, Karnak, Valley of the Kings, Hatshepsut’s temple | Cooking and eating with a Cairo family, dahabia on the Nile | 10 |
 | [Immersive Egypt & Jordan](/tours/immersive-egypt-jordan) | 15 | The same Egypt route, then Jerash, Wadi Rum, Petra and the Dead Sea | Cooking classes in Cairo and Amman, a night in a desert camp | 10 |
 
 ## Frequently asked questions
