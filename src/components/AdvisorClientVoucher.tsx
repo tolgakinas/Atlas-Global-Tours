@@ -1,9 +1,12 @@
 import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Check, CheckCircle, Clock, Mail, Phone, Printer, X, XCircle } from 'lucide-react';
-import type { Booking } from '../context/AuthContext';
+import { useAuth, type Booking } from '../context/AuthContext';
 import { TOURS_DATA } from '../data/toursData';
 import { resolveTourCode } from '../utils/bookingReference';
+import { bookingPaymentRows, bookingPaymentTotals } from '../utils/bookingPayments';
+import { formatExactCurrency } from '../utils/paymentPlans';
+import { useBookingSync } from '../utils/useBookingSync';
 import { hasFlightDetails, type FlightLeg } from '../utils/travellerDetails';
 
 interface AdvisorClientVoucherProps {
@@ -113,8 +116,15 @@ const SectionTitle: React.FC<{ children: React.ReactNode }> = ({ children }) => 
   <h2 className="font-sans! text-xs font-bold text-[#005596]">{children}</h2>
 );
 
-/** Travel voucher for travellers and advisors. It never shows a price. */
-export const AdvisorClientVoucher: React.FC<AdvisorClientVoucherProps> = ({ booking, onClose }) => {
+/**
+ * Travel voucher for travellers and advisors, always showing the booking as it is
+ * now. Travellers see their payments; advisor vouchers never show a price.
+ */
+export const AdvisorClientVoucher: React.FC<AdvisorClientVoucherProps> = ({ booking: opened, onClose }) => {
+  const { bookings } = useAuth();
+  useBookingSync();
+  const booking =
+    bookings.find((b) => b.reference === opened.reference && b.leadEmail === opened.leadEmail) || opened;
   const tour = TOURS_DATA.find((t) => t.id === booking.tourId || t.slug === booking.tourSlug);
   const tourCode = resolveTourCode({
     tourCode: booking.tourCode,
@@ -149,9 +159,22 @@ export const AdvisorClientVoucher: React.FC<AdvisorClientVoucherProps> = ({ book
         .filter(([, text]) => text)
     : [];
 
+  const trip = booking.tripDetails;
+  const guide = trip?.guideName || booking.assignedGuide || '';
+  const updatedAt = [booking.updatedAt, trip?.updatedAt].filter(Boolean).sort().pop();
+
+  const showPayments = !booking.isAdvisorBooking && booking.totalPriceCents > 0;
+  const payments = showPayments ? bookingPaymentRows(booking) : [];
+  const totals = bookingPaymentTotals(booking);
+  const discountCents = (booking.promoDiscountCents || 0) + (booking.fullPayDiscountCents || 0);
+  const planName = booking.installments?.length
+    ? `Deposit and ${booking.installments.length} payment${booking.installments.length === 1 ? '' : 's'}`
+    : 'One full payment';
+  const today = new Date().toISOString().slice(0, 10);
+
   // Tours without a fixed meeting place carry a general line instead of an address.
-  const place = /central meeting point/i.test(tour?.meeting_point || '') ? '' : tour?.meeting_point || '';
-  const startTime = isDayTour ? departure?.departure_time || tour?.departure_time || '' : '';
+  const place = trip?.meetingPoint ? trip.meetingPoint.replace(/\.\s*$/, '') : /central meeting point/i.test(tour?.meeting_point || '') ? '' : tour?.meeting_point || '';
+  const startTime = trip?.meetingTime ? trip.meetingTime : isDayTour ? departure?.departure_time || tour?.departure_time || '' : '';
 
   const status =
     booking.status === 'cancelled' || booking.paymentStatus === 'refunded'
@@ -225,7 +248,9 @@ export const AdvisorClientVoucher: React.FC<AdvisorClientVoucherProps> = ({ book
                 <status.Icon className="size-3.5" /> {status.label}
               </span>
               <p className="mt-1.5 text-lg font-bold tracking-wide text-zinc-900">{booking.reference}</p>
-              <p className="text-zinc-500">Issued {formatDate(booking.createdAt)}</p>
+              <p className="text-zinc-500">
+                {updatedAt ? `Updated ${formatDate(updatedAt)}` : `Issued ${formatDate(booking.createdAt)}`}
+              </p>
             </div>
           </header>
 
@@ -260,7 +285,39 @@ export const AdvisorClientVoucher: React.FC<AdvisorClientVoucherProps> = ({ book
                 ? 'Our team will confirm your start time by email.'
                 : ''}
             </p>
+            {guide && (
+              <p className="mt-1">
+                <span className="text-zinc-500">Guide:</span> {guide}
+                {trip?.guidePhone && ` · ${trip.guidePhone}`}
+              </p>
+            )}
+            {trip?.notes && <p className="mt-1 whitespace-pre-line [overflow-wrap:anywhere]">{trip.notes}</p>}
           </section>
+
+          {trip && trip.hotels.length > 0 && (
+            <section>
+              <SectionTitle>Hotels</SectionTitle>
+              {trip.hotels.map((hotel, i) => (
+                <div
+                  key={i}
+                  className="flex break-inside-avoid flex-wrap justify-between gap-x-6 border-b border-zinc-200 py-1.5"
+                >
+                  <div className="min-w-0">
+                    <span className="font-semibold text-zinc-900">{hotel.name}</span>
+                    {hotel.city && <span>, {hotel.city}</span>}
+                    {(hotel.address || hotel.phone) && (
+                      <span className="block text-zinc-500">
+                        {[hotel.address, hotel.phone].filter(Boolean).join(' · ')}
+                      </span>
+                    )}
+                  </div>
+                  <span>
+                    {[formatDate(hotel.checkIn), formatDate(hotel.checkOut)].filter(Boolean).join(' to ')}
+                  </span>
+                </div>
+              ))}
+            </section>
+          )}
 
           <section>
             <SectionTitle>Travellers</SectionTitle>
@@ -323,6 +380,65 @@ export const AdvisorClientVoucher: React.FC<AdvisorClientVoucherProps> = ({ book
                   <span className="text-zinc-500">{label}:</span> {text}
                 </p>
               ))}
+            </section>
+          )}
+
+          {showPayments && (
+            <section className="break-inside-avoid">
+              <SectionTitle>Payments</SectionTitle>
+              <dl className="mt-1.5 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4 print:grid-cols-4">
+                <Fact label="Total price">{formatExactCurrency(totals.totalCents, booking.currency)}</Fact>
+                <Fact label="Paid">{formatExactCurrency(totals.paidCents, booking.currency)}</Fact>
+                <Fact label="Still to pay">{formatExactCurrency(totals.dueCents, booking.currency)}</Fact>
+                <Fact label="Payment plan">{planName}</Fact>
+              </dl>
+              {discountCents > 0 && (
+                <p className="mt-1.5 text-zinc-500">
+                  The total includes your discount of {formatExactCurrency(discountCents, booking.currency)}
+                  {booking.promoCode ? ` (${booking.promoCode})` : ''}.
+                </p>
+              )}
+              <table className="mt-2 w-full text-left">
+                <thead className="border-b border-zinc-300 text-[0.68rem] text-zinc-500">
+                  <tr>
+                    <th className="py-1 pr-3 font-medium">Payment</th>
+                    <th className="py-1 pr-3 font-medium">Due</th>
+                    <th className="py-1 pr-3 font-medium">Amount</th>
+                    <th className="py-1 font-medium">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {payments.map((row) => (
+                    <tr key={row.number} className="break-inside-avoid border-b border-zinc-200 align-top">
+                      <td className="py-1.5 pr-3 font-semibold text-zinc-900">
+                        {row.label}
+                        {!row.paid && row.payUrl && (
+                          <a
+                            href={row.payUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block font-normal text-[#005596] underline [overflow-wrap:anywhere]"
+                          >
+                            <span className="print:hidden">Pay online</span>
+                            <span className="hidden print:inline">{row.payUrl.replace('https://', '')}</span>
+                          </a>
+                        )}
+                      </td>
+                      <td className="whitespace-nowrap py-1.5 pr-3">
+                        {row.dueDate ? formatDate(row.dueDate) : 'With booking'}
+                      </td>
+                      <td className="whitespace-nowrap py-1.5 pr-3">{formatExactCurrency(row.amountCents, row.currency)}</td>
+                      <td
+                        className={`py-1.5 font-semibold ${
+                          row.paid ? 'text-emerald-800' : row.dueDate && row.dueDate < today ? 'text-red-700' : 'text-amber-800'
+                        }`}
+                      >
+                        {row.paid ? 'Paid' : row.dueDate && row.dueDate < today ? 'Overdue' : 'Due'}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </section>
           )}
 

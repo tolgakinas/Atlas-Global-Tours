@@ -64,6 +64,7 @@ import {
 import { AdminEmailDiagnosticsCard } from '../components/AdminEmailDiagnosticsCard';
 import { useReviews } from '../context/ReviewsContext';
 import { Review } from '../data/reviewsData';
+import { useBookingSync } from '../utils/useBookingSync';
 import { AdvisorClientVoucher } from '../components/AdvisorClientVoucher';
 import { StarRating } from '../components/StarRating';
 import { AdminPromoCodesTab } from '../components/AdminPromoCodesTab';
@@ -154,6 +155,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
 
   // Admin Workspace Section
   const [activeTab, setActiveTab] = useState<AdminSectionId>('overview');
+
+  useBookingSync(cockpitSession !== null);
 
   const handleCockpitAuthorized = useCallback(
     (session: VerifiedAdminSession) => {

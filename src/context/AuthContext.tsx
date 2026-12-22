@@ -1,9 +1,10 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import type { AccountRecord } from '../services/accounts';
 import { loadAccounts, loadFirebaseAuth, whenPageIdle } from '../services/firebaseLoader';
 import { apiFetchJson } from '../utils/apiClient';
 import {
   clearUserSessionToken,
+  getActiveBearerToken,
   getUserSessionToken,
   setUserSessionToken,
 } from '../utils/adminSession';
@@ -152,6 +153,37 @@ export interface Booking {
   createdAt: string;
   isAdvisorBooking?: boolean;
   advisorDetails?: AdvisorBookingDetails;
+  /** When the server last saved a change. */
+  updatedAt?: string;
+  /** Hotels, meeting point and guide, filled in by the operations team for the whole departure. */
+  tripDetails?: TripDetails;
+  /** Lets this browser open and change the booking on the server without signing in. */
+  accessKey?: string;
+  /** Changes made here that the server has not confirmed yet. */
+  unsynced?: Partial<Booking>;
+  /** Loaded for a signed-in user: never kept on this device. */
+  remoteOnly?: boolean;
+}
+
+export interface TripHotel {
+  name: string;
+  city: string;
+  address: string;
+  phone: string;
+  checkIn: string;
+  checkOut: string;
+}
+
+export interface TripDetails {
+  tourSlug: string;
+  departureDate: string;
+  hotels: TripHotel[];
+  meetingPoint: string;
+  meetingTime: string;
+  guideName: string;
+  guidePhone: string;
+  notes: string;
+  updatedAt?: string;
 }
 
 export interface Departure {
@@ -229,7 +261,19 @@ interface AuthContextType {
   login: (email: string, name?: string, role?: UserRole) => void;
   logout: () => void;
   lookupBooking: (reference: string, email: string) => Booking | null;
-  lookupBookingRemote: (reference: string, email: string) => Promise<Booking | null>;
+  /** Opens a booking on this device; the server first emails a code to the lead traveller. */
+  lookupBookingRemote: (
+    reference: string,
+    email: string,
+    code?: string
+  ) => Promise<{ booking?: Booking; codeSent?: boolean; error?: string }>;
+  /** Loads the current state of the bookings this visitor or user may see. */
+  refreshBookings: () => Promise<void>;
+  /** Forgets bookings loaded for a signed-in user. */
+  clearRemoteBookings: () => void;
+  changePaymentPlan: (reference: string, terms: number) => Promise<{ ok: boolean; error?: string }>;
+  trips: TripDetails[];
+  saveTripDetails: (trip: TripDetails) => Promise<{ ok: boolean; error?: string }>;
   refreshFromDatabase: () => Promise<void>;
   bookings: Booking[];
   addBooking: (
@@ -238,7 +282,8 @@ interface AuthContextType {
       reference?: string;
     }
   ) => Booking;
-  updateBooking: (reference: string, updated: Partial<Booking>) => void;
+  /** Resolves to true once the server has the change. */
+  updateBooking: (reference: string, updated: Partial<Booking>) => Promise<boolean>;
   cancelBooking: (reference: string) => void;
   departures: Departure[];
   addDeparture: (dep: Departure) => void;
@@ -641,6 +686,32 @@ const INITIAL_INQUIRIES: Inquiry[] = [
   },
 ];
 
+const DEMO_REFERENCES = new Set(INITIAL_BOOKINGS.map((b) => b.reference));
+
+function newAccessKey(): string {
+  return Array.from(crypto.getRandomValues(new Uint8Array(32)), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+const sameBooking = (a: Booking, b: Booking) =>
+  a.reference.toUpperCase() === b.reference.toUpperCase() && a.leadEmail.toLowerCase() === b.leadEmail.toLowerCase();
+
+/** Puts the server's bookings over the local ones, keeping what only this browser knows. */
+function mergeBookings(local: Booking[], remote: Booking[]): Booking[] {
+  const merged = local.map((b) => {
+    const update = remote.find((r) => sameBooking(r, b));
+    return update ? { ...b, ...update, ...b.unsynced, accessKey: b.accessKey, unsynced: b.unsynced } : b;
+  });
+  const added = remote.filter((r) => !local.some((b) => sameBooking(r, b))).map((r) => ({ ...r, remoteOnly: true }));
+  return [...added, ...merged];
+}
+
+interface SyncAnswer {
+  ok?: boolean;
+  bookings?: Booking[];
+  missing?: string[];
+  trips?: TripDetails[];
+}
+
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   // User Session (synced from Firebase Auth + PostgreSQL users table)
   const [user, setUser] = useState<User | null>(null);
@@ -777,6 +848,92 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, []);
 
+  // Booking records on the server, shared with the operations team.
+  const [trips, setTrips] = useState<TripDetails[]>([]);
+  const bookingsRef = useRef(bookings);
+  bookingsRef.current = bookings;
+  const refreshing = useRef<Promise<void> | null>(null);
+
+  const sendBooking = useCallback(async (booking: Booking) => {
+    try {
+      const res = await apiFetchJson<{ booking?: Booking }>('/api/db/bookings', { method: 'POST', body: booking });
+      const saved = res.data.booking;
+      if (res.ok && saved) setBookings((prev) => mergeBookings(prev, [saved]));
+    } catch {
+      // Sent again by the next refreshBookings().
+    }
+  }, []);
+
+  const sendChanges = useCallback(async (booking: Booking): Promise<boolean> => {
+    const sent = booking.unsynced;
+    try {
+      const res = await apiFetchJson<{ ok?: boolean; booking?: Booking; error?: string }>(
+        `/api/db/bookings/${encodeURIComponent(booking.reference)}`,
+        {
+          method: 'PATCH',
+          body: { ...sent, leadEmail: booking.leadEmail, accessKey: booking.accessKey },
+        }
+      );
+      const answered = res.ok || Boolean(res.data.error && res.status < 500 && res.status !== 429 && res.status !== 404);
+      if (answered) {
+        setBookings((prev) => {
+          const done = prev.map((b) => {
+            if (!sameBooking(b, booking) || !b.unsynced) return b;
+            // Keep what was changed again while this was on its way.
+            const rest = Object.fromEntries(
+              Object.entries(b.unsynced).filter(([name, value]) => sent?.[name as keyof Booking] !== value)
+            );
+            return { ...b, unsynced: Object.keys(rest).length > 0 ? rest : undefined };
+          });
+          return res.data.booking ? mergeBookings(done, [res.data.booking]) : done;
+        });
+      }
+      return res.ok;
+    } catch {
+      return false;
+    }
+  }, []);
+
+  const refreshBookings = useCallback((): Promise<void> => {
+    if (refreshing.current) return refreshing.current;
+    const run = async () => {
+      try {
+        for (const b of bookingsRef.current) {
+          if (b.unsynced && !DEMO_REFERENCES.has(b.reference)) await sendChanges(b);
+        }
+        const mine = bookingsRef.current.filter((b) => !b.remoteOnly && !DEMO_REFERENCES.has(b.reference));
+        if (mine.length === 0 && !(await getActiveBearerToken())) return;
+        const res = await apiFetchJson<SyncAnswer>('/api/db/bookings/sync', {
+          method: 'POST',
+          body: { bookings: mine.map((b) => ({ reference: b.reference, email: b.leadEmail, accessKey: b.accessKey })) },
+        });
+        if (!res.ok || !res.data.bookings) return;
+        const remote = res.data.bookings;
+        setBookings((prev) => mergeBookings(prev, remote));
+        if (res.data.trips) setTrips(res.data.trips);
+        // Bookings made before the server kept them, or while it could not be reached.
+        const today = new Date().toISOString().slice(0, 10);
+        for (const b of mine) {
+          if (!res.data.missing?.includes(b.reference) || b.status === 'cancelled' || b.departureDate < today) continue;
+          const keyed = b.accessKey ? b : { ...b, accessKey: newAccessKey() };
+          if (keyed !== b) setBookings((prev) => prev.map((x) => (sameBooking(x, b) ? { ...x, accessKey: keyed.accessKey } : x)));
+          await sendBooking(keyed);
+        }
+      } catch {
+        // Offline: the bookings on this device stay as they are.
+      }
+    };
+    refreshing.current = run().finally(() => {
+      refreshing.current = null;
+    });
+    return refreshing.current;
+  }, [sendBooking, sendChanges]);
+
+  const clearRemoteBookings = useCallback(() => {
+    setBookings((prev) => prev.filter((b) => !b.remoteOnly));
+    setTrips([]);
+  }, []);
+
   // Listen to Firebase Auth state changes (never stores auth tokens in localStorage)
   // Firebase is large, so it loads after the page has rendered (right away on
   // pages that need sign-in).
@@ -841,7 +998,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [registeredAdvisors]);
 
   useEffect(() => {
-    localStorage.setItem('agt_bookings_v3', JSON.stringify(bookings));
+    localStorage.setItem('agt_bookings_v3', JSON.stringify(bookings.filter((b) => !b.remoteOnly)));
   }, [bookings]);
 
   useEffect(() => {
@@ -945,6 +1102,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       .then(({ auth, signOut }) => signOut(auth))
       .catch(() => {});
     setUser(null);
+    clearRemoteBookings();
   };
 
   // Travel Advisor Portal Actions
@@ -1090,10 +1248,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         financeNotified: false,
         clients: params.clients,
       },
+      accessKey: newAccessKey(),
     };
 
     setBookings((prev) => [newBooking, ...prev]);
-    void apiFetchJson('/api/db/bookings', { method: 'POST', body: newBooking }).catch(() => {});
+    void sendBooking(newBooking);
 
     // Update departure seats
     setDepartures((prev) =>
@@ -1153,33 +1312,29 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return found || null;
   };
 
-  const lookupBookingRemote = async (reference: string, email: string): Promise<Booking | null> => {
+  const lookupBookingRemote: AuthContextType['lookupBookingRemote'] = async (reference, email, code) => {
+    const open = (found: Booking) => {
+      if (!user) login(found.leadEmail, found.leadName, 'traveller');
+      return { booking: found };
+    };
+    const local = lookupBooking(reference, email);
+    if (local) return open(local);
+    const accessKey = newAccessKey();
     try {
-      const res = await apiFetchJson<{ ok?: boolean; booking?: Booking }>('/api/db/bookings/lookup', {
-        method: 'POST',
-        body: { reference, email },
-      });
-      if (res.ok && res.data.ok && res.data.booking) {
-        const remote = res.data.booking;
-        setBookings((prev) => {
-          const exists = prev.some((b) => b.reference.toUpperCase() === remote.reference.toUpperCase());
-          return exists
-            ? prev.map((b) => (b.reference.toUpperCase() === remote.reference.toUpperCase() ? remote : b))
-            : [remote, ...prev];
-        });
-        if (!user) {
-          login(remote.leadEmail, remote.leadName, 'traveller');
-        }
-        return remote;
+      const res = await apiFetchJson<{ ok?: boolean; booking?: Booking; codeSent?: boolean; error?: string }>(
+        '/api/db/bookings/lookup',
+        { method: 'POST', body: { reference: reference.trim(), email: email.trim(), code, accessKey } }
+      );
+      if (res.ok && res.data.booking) {
+        const found = { ...res.data.booking, accessKey };
+        setBookings((prev) => [found, ...prev.filter((b) => !sameBooking(b, found))]);
+        return open(found);
       }
+      if (res.ok && res.data.codeSent) return { codeSent: true };
+      return { error: res.data.error };
     } catch {
-      // Fallback to local lookup if offline
+      return {};
     }
-    const localFound = lookupBooking(reference, email);
-    if (localFound && !user) {
-      login(localFound.leadEmail, localFound.leadName, 'traveller');
-    }
-    return localFound;
   };
 
   const addBooking = (
@@ -1204,10 +1359,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       status: 'confirmed',
       paymentStatus: bookingData.paymentStatus ?? 'paid',
       createdAt: new Date().toISOString(),
+      accessKey: newAccessKey(),
     };
 
     setBookings((prev) => [newBooking, ...prev]);
-    void apiFetchJson('/api/db/bookings', { method: 'POST', body: newBooking }).catch(() => {});
+    void sendBooking(newBooking);
 
     // Automatically update departure booked seats if matched
     setDepartures((prev) =>
@@ -1227,18 +1383,51 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return newBooking;
   };
 
-  const updateBooking = (reference: string, updated: Partial<Booking>) => {
-    const existing = bookings.find((b) => b.reference === reference);
+  const updateBooking = async (reference: string, updated: Partial<Booking>): Promise<boolean> => {
+    const existing = bookingsRef.current.find((b) => b.reference === reference);
     setBookings((prev) =>
-      prev.map((b) => (b.reference === reference ? { ...b, ...updated } : b))
+      prev.map((b) =>
+        b.reference === reference ? { ...b, ...updated, unsynced: { ...b.unsynced, ...updated } } : b
+      )
     );
-    void apiFetchJson(`/api/db/bookings/${encodeURIComponent(reference)}`, {
-      method: 'PATCH',
-      body: {
-        ...updated,
-        verifyEmail: user?.email || existing?.leadEmail,
-      },
-    }).catch(() => {});
+    return existing ? sendChanges({ ...existing, unsynced: { ...existing.unsynced, ...updated } }) : false;
+  };
+
+  const changePaymentPlan = async (reference: string, terms: number) => {
+    const booking = bookingsRef.current.find((b) => b.reference === reference);
+    const problem = 'The payment plan could not be changed just now. Please try again in a few minutes.';
+    if (!booking) return { ok: false, error: problem };
+    try {
+      const res = await apiFetchJson<{ ok?: boolean; booking?: Booking; error?: string }>('/api/stripe/change-plan', {
+        method: 'POST',
+        body: { reference, email: booking.leadEmail, accessKey: booking.accessKey, terms },
+      });
+      if (!res.ok || !res.data.booking) return { ok: false, error: res.data.error || problem };
+      const changed = res.data.booking;
+      setBookings((prev) => mergeBookings(prev, [changed]));
+      return { ok: true };
+    } catch {
+      return { ok: false, error: problem };
+    }
+  };
+
+  const saveTripDetails = async (trip: TripDetails) => {
+    const problem = 'The trip details could not be saved. Please try again.';
+    try {
+      const res = await apiFetchJson<{ ok?: boolean; trip?: TripDetails; error?: string }>('/api/db/trips', {
+        method: 'POST',
+        body: { tourSlug: trip.tourSlug, departureDate: trip.departureDate, details: trip },
+      });
+      if (!res.ok || !res.data.trip) return { ok: false, error: res.data.error || problem };
+      const saved = res.data.trip;
+      const isTrip = (x: { tourSlug: string; departureDate: string }) =>
+        x.tourSlug === saved.tourSlug && x.departureDate === saved.departureDate;
+      setTrips((prev) => [saved, ...prev.filter((t) => !isTrip(t))]);
+      setBookings((prev) => prev.map((b) => (isTrip(b) ? { ...b, tripDetails: saved } : b)));
+      return { ok: true };
+    } catch {
+      return { ok: false, error: problem };
+    }
   };
 
   const cancelBooking = (reference: string) => {
@@ -1342,6 +1531,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         logout,
         lookupBooking,
         lookupBookingRemote,
+        refreshBookings,
+        clearRemoteBookings,
+        changePaymentPlan,
+        trips,
+        saveTripDetails,
         refreshFromDatabase,
         bookings,
         addBooking,

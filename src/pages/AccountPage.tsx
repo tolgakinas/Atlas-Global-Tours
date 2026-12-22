@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   Calendar,
   Users,
@@ -27,6 +27,9 @@ import { useTours } from '../context/ToursContext';
 import { AdvisorClientVoucher } from '../components/AdvisorClientVoucher';
 import { resolveTourCode } from '../utils/bookingReference';
 import { formatExactCurrency, formatShortUtcDate } from '../utils/paymentPlans';
+import { bookingPaymentTotals } from '../utils/bookingPayments';
+import { useBookingSync } from '../utils/useBookingSync';
+import { ChangePaymentPlan } from '../components/ChangePaymentPlan';
 import { TOURS_DATA } from '../data/toursData';
 import { TravellerFlightModal } from '../components/TravellerFlightModal';
 import { formatFlightLegText, hasFlightDetails } from '../utils/travellerDetails';
@@ -58,73 +61,8 @@ export const AccountPage: React.FC<AccountPageProps> = ({ onNavigate, onSelectTo
   // Message form state
   const [msgContent, setMsgContent] = useState('');
   const [msgSent, setMsgSent] = useState(false);
-  const [installmentPaidNotice, setInstallmentPaidNotice] = useState<string | null>(null);
 
-  // Detect return from a Stripe Installment Payment Link and verify session server-side
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const ref = params.get('installment_paid');
-    const termStr = params.get('term');
-    const sessionId = params.get('session_id');
-    if (!ref || !termStr || !sessionId) return;
-
-    const termNum = Number(termStr);
-    window.history.replaceState({}, '', window.location.pathname);
-
-    if (!Number.isInteger(termNum) || termNum < 1 || termNum > 4) return;
-    const targetBooking = bookings.find((b) => b.reference === ref);
-    if (!targetBooking || !targetBooking.installments) return;
-
-    let cancelled = false;
-    const verifyInstallment = async () => {
-      try {
-        const res = await fetch('/api/stripe/verify-installment-session', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            sessionId,
-            bookingReference: ref,
-            installmentNumber: termNum,
-          }),
-        });
-        const data = await res.json().catch(() => ({}));
-        if (cancelled || !res.ok || !data.verified) return;
-
-        const updatedInstallments = targetBooking.installments!.map((inst) =>
-          inst.installmentNumber === termNum
-            ? { ...inst, status: 'paid' as const, paidAt: new Date().toISOString() }
-            : inst
-        );
-
-        const remainingUnpaidCents = updatedInstallments
-          .filter((inst) => inst.status !== 'paid')
-          .reduce((sum, inst) => sum + inst.amountCents, 0);
-
-        const allPaid = remainingUnpaidCents === 0;
-        const paidAmountCents = Math.max(0, targetBooking.totalPriceCents - remainingUnpaidCents);
-
-        updateBooking(ref, {
-          installments: updatedInstallments,
-          paidAmountCents,
-          remainingBalanceCents: remainingUnpaidCents,
-          paymentStatus: allPaid ? 'paid' : 'deposit_paid',
-        });
-
-        setInstallmentPaidNotice(
-          `Installment #${termNum} for booking ${ref} was verified with Stripe and marked paid.${
-            allPaid ? ' Your full balance is now settled!' : ''
-          }`
-        );
-      } catch {
-        // Ignore transient network errors
-      }
-    };
-
-    verifyInstallment();
-    return () => {
-      cancelled = true;
-    };
-  }, [bookings, updateBooking]);
+  useBookingSync();
 
   if (!user) {
     return (
@@ -251,23 +189,6 @@ export const AccountPage: React.FC<AccountPageProps> = ({ onNavigate, onSelectTo
 
         {/* Bookings Section */}
         <div className="mt-10">
-          {installmentPaidNotice && (
-            <div className="mb-5 flex items-center justify-between gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs font-medium text-emerald-800 dark:text-emerald-300">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="size-4 shrink-0" />
-                <span>{installmentPaidNotice}</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setInstallmentPaidNotice(null)}
-                className="text-current opacity-70 hover:opacity-100 cursor-pointer"
-                aria-label="Dismiss notice"
-              >
-                <X className="size-4" />
-              </button>
-            </div>
-          )}
-
           <div className="flex items-center justify-between mb-4">
             <div>
               <h2 className="font-display text-xl font-bold text-foreground">
@@ -348,7 +269,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({ onNavigate, onSelectTo
                           </span>
                           <span className="flex items-center gap-1.5">
                             <Shield className="size-3.5 text-primary" />
-                            Guide: <strong className="text-foreground">{booking.assignedGuide || 'Serkan Yılmaz (Licensed)'}</strong>
+                            Guide: <strong className="text-foreground">{booking.tripDetails?.guideName || booking.assignedGuide || 'To be confirmed'}</strong>
                           </span>
                         </div>
 
@@ -421,19 +342,17 @@ export const AccountPage: React.FC<AccountPageProps> = ({ onNavigate, onSelectTo
                                 <CalendarClock className="size-3.5 text-primary" />
                                 Installment Plan ({booking.installments.length} Terms)
                               </span>
-                              {typeof booking.remainingBalanceCents === 'number' && (
-                                <span className="text-[0.7rem] text-muted-foreground">
+                              <span className="text-[0.7rem] text-muted-foreground">
                                   Remaining:{' '}
                                   <strong className="text-foreground">
-                                    {formatExactCurrency(booking.remainingBalanceCents, booking.currency)}
+                                    {formatExactCurrency(bookingPaymentTotals(booking).dueCents, booking.currency)}
                                   </strong>
                                 </span>
-                              )}
                             </div>
 
                             <div className="space-y-1.5">
                               {booking.installments.map((inst) => {
-                                const isTermPaid = inst.status === 'paid';
+                                const isTermPaid = inst.status === 'paid' || booking.paymentStatus === 'paid';
                                 return (
                                   <div
                                     key={inst.installmentNumber}
@@ -473,6 +392,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({ onNavigate, onSelectTo
                                 );
                               })}
                             </div>
+                            <ChangePaymentPlan booking={booking} />
                           </div>
                         )}
                       </div>

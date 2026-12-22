@@ -7,6 +7,8 @@ export async function getAuthHeaders(): Promise<Record<string, string>> {
   const token = await getActiveBearerToken();
   if (token) {
     headers.Authorization = `Bearer ${token}`;
+    // Shared hosting can drop the Authorization header before PHP sees it.
+    headers['X-Atlas-Auth'] = token;
   }
   return headers;
 }

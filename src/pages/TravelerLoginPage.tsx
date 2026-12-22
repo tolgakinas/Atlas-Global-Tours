@@ -44,6 +44,8 @@ export const TravelerLoginPage: React.FC<TravelerLoginPageProps> = ({ onNavigate
   // Booking Lookup state
   const [lookupRef, setLookupRef] = useState('');
   const [lookupEmail, setLookupEmail] = useState('');
+  const [lookupCode, setLookupCode] = useState('');
+  const [codeSent, setCodeSent] = useState(false);
   const [lookupLoading, setLookupLoading] = useState(false);
   const [lookupError, setLookupError] = useState('');
 
@@ -114,12 +116,16 @@ export const TravelerLoginPage: React.FC<TravelerLoginPageProps> = ({ onNavigate
 
     setLookupLoading(true);
     try {
-      const found = await lookupBookingRemote(lookupRef, lookupEmail);
-      if (found) {
+      const result = await lookupBookingRemote(lookupRef, lookupEmail, codeSent ? lookupCode : undefined);
+      if (result.booking) {
         onNavigate('/account');
+      } else if (result.codeSent) {
+        setLookupCode('');
+        setCodeSent(true);
       } else {
         setLookupError(
-          'No reservation found matching this reference and email. Please check your confirmation email or contact operations.'
+          result.error ||
+            'No reservation found matching this reference and email. Please check your confirmation email or contact operations.'
         );
       }
     } finally {
@@ -450,7 +456,10 @@ export const TravelerLoginPage: React.FC<TravelerLoginPageProps> = ({ onNavigate
                     type="text"
                     required
                     value={lookupRef}
-                    onChange={(e) => setLookupRef(e.target.value.toUpperCase())}
+                    onChange={(e) => {
+                      setLookupRef(e.target.value.toUpperCase());
+                      setCodeSent(false);
+                    }}
                     placeholder="e.g. ISET261130-849"
                     className="w-full font-mono uppercase rounded-md border border-input bg-background pl-9 pr-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                   />
@@ -470,12 +479,44 @@ export const TravelerLoginPage: React.FC<TravelerLoginPageProps> = ({ onNavigate
                     type="email"
                     required
                     value={lookupEmail}
-                    onChange={(e) => setLookupEmail(e.target.value)}
+                    onChange={(e) => {
+                      setLookupEmail(e.target.value);
+                      setCodeSent(false);
+                    }}
                     placeholder="traveler@example.com"
                     className="w-full rounded-md border border-input bg-background pl-9 pr-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                   />
                 </div>
               </div>
+
+              {codeSent && (
+                <div role="status">
+                  <p className="mb-3 rounded-lg border border-border bg-muted/50 p-3 text-xs leading-relaxed text-foreground">
+                    If this booking exists, we have just emailed a 6-digit code to {lookupEmail.trim()}. Please enter
+                    it here. It works for 15 minutes.
+                  </p>
+                  <label className="block text-xs font-semibold text-muted-foreground">
+                    Code from the email
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      autoComplete="one-time-code"
+                      required
+                      autoFocus
+                      value={lookupCode}
+                      onChange={(e) => setLookupCode(e.target.value)}
+                      className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 font-mono text-sm tracking-widest text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => setCodeSent(false)}
+                    className="mt-2 text-xs font-semibold text-primary hover:underline cursor-pointer"
+                  >
+                    Ask for a new code
+                  </button>
+                </div>
+              )}
 
               <button
                 type="submit"
@@ -489,7 +530,7 @@ export const TravelerLoginPage: React.FC<TravelerLoginPageProps> = ({ onNavigate
                   </>
                 ) : (
                   <>
-                    <span>Find &amp; Manage Reservation</span>
+                    <span>{codeSent ? 'Open my booking' : 'Find & Manage Reservation'}</span>
                     <ArrowRight className="size-4" />
                   </>
                 )}

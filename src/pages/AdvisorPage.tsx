@@ -34,6 +34,7 @@ import {
 import { useAuth, RegisteredAdvisor, ClientPassengerInfo, Booking } from '../context/AuthContext';
 import { useTours } from '../context/ToursContext';
 import { useCurrency } from '../context/CurrencyContext';
+import { useBookingSync } from '../utils/useBookingSync';
 import { AdvisorClientVoucher } from '../components/AdvisorClientVoucher';
 import { AccountRegistrationForm } from '../components/AccountRegistrationForm';
 import { DepartureDropdown } from '../components/DepartureDropdown';
@@ -382,6 +383,8 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
     setPromoInput('');
     setPromoError(null);
   };
+
+  useBookingSync(currentAdvisor !== null && activeTab === 'bookings');
 
   // Filter bookings created by current advisor
   const advisorBookings = useMemo(() => {
