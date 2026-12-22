@@ -327,7 +327,7 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Türkiye"
     ],
     "includes": [
-      "English Speaking Professional Guide",
+      "Professional, officially licensed English-speaking tour guide",
       "Small-group or private tour (depending on option chosen)"
     ],
     "excludes": [
@@ -500,7 +500,7 @@ const RAW_TOURS_DATA: RawTour[] = [
     ],
     "includes": [
       "Small Group",
-      "English Speaking Tour Guide",
+      "Professional, officially licensed English-speaking tour guide",
       "Topkapi Palace and Harem entry tickets (*if all-inclusive option selected)"
     ],
     "excludes": [
@@ -607,7 +607,7 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Türkiye"
     ],
     "includes": [
-      "Friendly local guide with insider tips",
+      "Friendly, officially licensed local guide with insider tips",
       "Walking orientation with live Q&A",
       "Overview of historical and modern Istanbul",
       "End-of-tour local advice over tea (optional)",
@@ -708,7 +708,7 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Türkiye"
     ],
     "includes": [
-      "Professional guide",
+      "Professional, officially licensed tour guide",
       "Small Group"
     ],
     "excludes": [
@@ -826,6 +826,7 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Türkiye"
     ],
     "includes": [
+      "Professional, officially licensed tour guide",
       "Galata Tower entry ticket (*if all-inclusive option selected)",
       "Donations",
       "Transport by Ferry, Tram, Bus",
@@ -1001,7 +1002,7 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Türkiye"
     ],
     "includes": [
-      "Professional guide",
+      "Professional, officially licensed tour guide",
       "Small Group",
       "Basilica Cistern entrance ticket (*if all-inclusive option selected)"
     ],
@@ -1124,7 +1125,7 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Türkiye"
     ],
     "includes": [
-      "Professional Guide",
+      "Professional, officially licensed tour guide",
       "Small Group"
     ],
     "excludes": [
@@ -1325,7 +1326,7 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Türkiye"
     ],
     "includes": [
-      "Guided tour with a professional English-speaking guide",
+      "Guided tour with a professional, officially licensed English-speaking guide",
       "Small group experience (maximum 10 guests)",
       "Easy ticket purchase assistance at the start of the tour"
     ],
@@ -3927,7 +3928,7 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Türkiye"
     ],
     "includes": [
-      "Local Tour Guide",
+      "Professional, officially licensed local tour guide",
       "Transportation",
       "Traditional Breakfast"
     ],
