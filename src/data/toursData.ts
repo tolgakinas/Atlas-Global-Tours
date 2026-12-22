@@ -377,7 +377,7 @@ const RAW_TOURS_DATA: RawTour[] = [
         "tour_id": "077e0f0b-dc14-4b41-818a-16c39669bf40",
         "day_number": 4,
         "title": "Hagia Sophia Mosque (seen from outside)",
-        "body": "Began its life as a church in 532 AD, converted into a mosque after the Turkish conquest of Constantinople in 1453 and now a museum since 1935. By general consensus, it is the most important Byzantine structure and one of the world’s great monuments built under the direction of the Byzantine emperor Justinian I. Part of the UNESCO World Heritage site in Istanbul and famous for its lofty interior, stunning surviving mosaics and the massive dome..."
+        "body": "Began its life as a church in 532 AD, converted into a mosque after the Ottoman conquest of Constantinople in 1453, a museum from 1935 and a mosque again since 2020. By general consensus, it is the most important Byzantine structure and one of the world’s great monuments built under the direction of the Byzantine emperor Justinian I. Part of the UNESCO World Heritage site in Istanbul and famous for its lofty interior, stunning surviving mosaics and the massive dome..."
       },
       {
         "id": "07b3a272-3137-47bc-ba0f-0c5571824aaa",
@@ -1054,7 +1054,7 @@ const RAW_TOURS_DATA: RawTour[] = [
         "tour_id": "4980f6f8-b5dd-4874-aa7b-f63c535b9615",
         "day_number": 4,
         "title": "Hagia Sophia Mosque (Pass by)",
-        "body": "Began its life as a church in 532 AD, converted into a mosque after the Turkish conquest of Constantinople in 1453 and now a museum since 1935. By general consensus, it is the most important Byzantine structure and one of the world’s great monuments built under the direction of the Byzantine emperor Justinian I. Part of the UNESCO World Heritage site in Istanbul and famous for its lofty interior, stunning surviving mosaics and the massive dome..."
+        "body": "Began its life as a church in 532 AD, converted into a mosque after the Ottoman conquest of Constantinople in 1453, a museum from 1935 and a mosque again since 2020. By general consensus, it is the most important Byzantine structure and one of the world’s great monuments built under the direction of the Byzantine emperor Justinian I. Part of the UNESCO World Heritage site in Istanbul and famous for its lofty interior, stunning surviving mosaics and the massive dome..."
       },
       {
         "id": "d500b189-5d30-45f3-bff9-10c5a0686e9b",
@@ -1443,9 +1443,10 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Private transportation in air-conditioned vehicles",
       "All entrance fees",
       "2 Domestic Flights",
-      "Local Traditional Meals & Lunch with local Family"
+      "Meals: 9 breakfasts, 1 lunch and 6 dinners, including lunch with a local family"
     ],
     "excludes": [
+      "Lunches and dinners not named in the itinerary",
       "International flights to/from Turkey",
       "Travel insurance (mandatory for participation)",
       "Tips and gratuities for guides, drivers, and service staff",
@@ -1465,8 +1466,8 @@ const RAW_TOURS_DATA: RawTour[] = [
     "travel_style": "Spotlight",
     "best_time": "Apr–Jun & Sep–Oct",
     "meals_breakfasts": 9,
-    "meals_lunches": 10,
-    "meals_dinners": 9,
+    "meals_lunches": 1,
+    "meals_dinners": 6,
     "daysList": [
       {
         "id": "1e1d31ca-bdfc-4601-aafd-eb02e02ab52d",
@@ -1784,13 +1785,14 @@ const RAW_TOURS_DATA: RawTour[] = [
     ],
     "includes": [
       "Unique Boutique Hotels or Brand Hotels",
-      "All Local Meals",
+      "Meals: 6 breakfasts, 1 lunch and 4 dinners",
       "Private Mini Bus with A/C.",
       "All Entrance fees",
       "Tour Leader / Tour Guide, 5+ More Years Experience",
       "Cooking Class"
     ],
     "excludes": [
+      "Lunches and dinners not named in the itinerary",
       "International Airfare",
       "Your travel and medical insurance",
       "Tip & Gestures",
@@ -1810,8 +1812,8 @@ const RAW_TOURS_DATA: RawTour[] = [
     "travel_style": "Spotlight",
     "best_time": "Apr–Jun & Sep–Oct",
     "meals_breakfasts": 6,
-    "meals_lunches": 7,
-    "meals_dinners": 6,
+    "meals_lunches": 1,
+    "meals_dinners": 4,
     "daysList": [
       {
         "id": "0eb2bf45-9657-446b-985f-389c73c86729",
@@ -2099,7 +2101,7 @@ const RAW_TOURS_DATA: RawTour[] = [
     ],
     "includes": [
       "Unique Boutique Hotels or Brand Hotels",
-      "Local Meals",
+      "Meals: 5 breakfasts, 1 lunch and 4 dinners",
       "Private Mini Bus with A/C. & Domestic Flights",
       "All Entrance Fees",
       "Tour Leader / Tour Guide : 5+ More Years Experience",
@@ -2107,6 +2109,7 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Domestic flights"
     ],
     "excludes": [
+      "Lunches and dinners not named in the itinerary",
       "Personal expenses",
       "Tips & Gestures",
       "Travel insurance"
@@ -2125,8 +2128,8 @@ const RAW_TOURS_DATA: RawTour[] = [
     "travel_style": "Spotlight",
     "best_time": "Apr–Jun & Sep–Oct",
     "meals_breakfasts": 5,
-    "meals_lunches": 6,
-    "meals_dinners": 5,
+    "meals_lunches": 1,
+    "meals_dinners": 4,
     "daysList": [
       {
         "id": "dbe6f9dc-ae0b-46e6-bbfe-dd68551f8c48",
@@ -2437,12 +2440,12 @@ const RAW_TOURS_DATA: RawTour[] = [
       "All entrance fees",
       "All ground transportation in a comfortable, air-conditioned vehicle",
       "Domestic flight ( Şanlıurfa → Istanbul)",
-      "Included Local meals"
+      "Meals: 13 breakfasts, 2 lunches and 10 dinners"
     ],
     "excludes": [
       "International flights to/from Turkey",
       "Travel insurance (mandatory and must cover domestic flights and activities)",
-      "Meals not listed in the itinerary (most lunches and dinners)",
+      "Lunches and dinners not named in the itinerary",
       "Optional activities (e.g., hot air balloon ride in Cappadocia)",
       "Personal expenses (souvenirs, snacks, drinks, etc.)",
       "Tips and gratuities for guides, drivers, and hotel staff",
@@ -2463,8 +2466,8 @@ const RAW_TOURS_DATA: RawTour[] = [
     "travel_style": "Spotlight",
     "best_time": "Apr–Jun & Sep–Oct",
     "meals_breakfasts": 13,
-    "meals_lunches": 14,
-    "meals_dinners": 13,
+    "meals_lunches": 2,
+    "meals_dinners": 10,
     "daysList": [
       {
         "id": "f3630691-1e36-4b1c-a319-b939430d330f",
@@ -3209,9 +3212,10 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Private transportation in air-conditioned vehicles",
       "All entrance fees",
       "1 Domestic Flight",
-      "Local Traditional Meals & Lunch with local Family"
+      "Meals: 17 breakfasts, 2 lunches and 12 dinners, including lunch with a local family"
     ],
     "excludes": [
+      "Lunches and dinners not named in the itinerary",
       "International flights to/from Turkey",
       "Travel insurance (mandatory for participation)",
       "Tips and gratuities for guides, drivers, and service staff",
@@ -3231,8 +3235,8 @@ const RAW_TOURS_DATA: RawTour[] = [
     "travel_style": "Spotlight",
     "best_time": "Apr–Jun & Sep–Oct",
     "meals_breakfasts": 17,
-    "meals_lunches": 18,
-    "meals_dinners": 17,
+    "meals_lunches": 2,
+    "meals_dinners": 12,
     "daysList": [
       {
         "id": "7cf8f883-5981-4338-af45-9c81019dd4aa",
@@ -3438,13 +3442,14 @@ const RAW_TOURS_DATA: RawTour[] = [
     ],
     "includes": [
       "Unique Boutique Hotels or Brand Hotels",
-      "All Local Meals",
+      "Meals: 9 breakfasts, 1 lunch and 7 dinners",
       "Private Mini Bus with A/C.",
       "All Entrance fees",
       "Tour Leader / Tour Guide, 5+ More Years Experience",
       "Cooking Class"
     ],
     "excludes": [
+      "Lunches and dinners not named in the itinerary",
       "International Airfare",
       "Your travel and medical insurance",
       "Tip & Gestures",
@@ -3464,8 +3469,8 @@ const RAW_TOURS_DATA: RawTour[] = [
     "travel_style": "Spotlight",
     "best_time": "Apr–Jun & Sep–Oct",
     "meals_breakfasts": 9,
-    "meals_lunches": 10,
-    "meals_dinners": 9,
+    "meals_lunches": 1,
+    "meals_dinners": 7,
     "daysList": [
       {
         "id": "8ccbbc87-f17a-4b40-a89f-b0bf861adfb6",
@@ -4465,7 +4470,7 @@ const RAW_TOURS_DATA: RawTour[] = [
         "tour_id": "immersive-sri-lanka-tour",
         "day_number": 1,
         "title": "WELCOME TO SRI LANKA: ISLAND BEGINNINGS",
-        "body": "Upon arrival at Colombo Bandaranaike International Airport, you will be warmly welcomed by your Atlas Global Tour representative and transferred to your hotel in Negombo.\n\n\n\nAt 1:00 PM, meet your Tour Leader and fellow travelers for a Welcome Meeting and tour briefing. After some time to relax, enjoy a guided tour of Negombo, visiting the historic Dutch Canal, lively Fish Market, and colonial-era churches.\n\n\n\nIn the evening, join a complimentary Welcome Dinner hosted by Panoramic Tour, featuring authentic Sri Lankan cuisine and a chance to get to know your travel companions as your island adventure begins.\n\n\n\nMeal : Complimentary Dinner\n\n\n\nAccommodation : Jetwing Sea (4 -5 Star) Or Similar\n\n\n\nACTIVITIES: Negombo City Tour, Fish Market, Dutch Canel\n\n\n\nPHYSICAL RATING: Low (light walking if city tour is done)"
+        "body": "Upon arrival at Colombo Bandaranaike International Airport, you will be warmly welcomed by your Atlas Global Tour representative and transferred to your hotel in Negombo.\n\n\n\nAt 1:00 PM, meet your Tour Leader and fellow travelers for a Welcome Meeting and tour briefing. After some time to relax, enjoy a guided tour of Negombo, visiting the historic Dutch Canal, lively Fish Market, and colonial-era churches.\n\n\n\nIn the evening, join a complimentary Welcome Dinner featuring authentic Sri Lankan cuisine and a chance to get to know your travel companions as your island adventure begins.\n\n\n\nMeal : Complimentary Dinner\n\n\n\nAccommodation : Jetwing Sea (4 -5 Star) Or Similar\n\n\n\nACTIVITIES: Negombo City Tour, Fish Market, Dutch Canel\n\n\n\nPHYSICAL RATING: Low (light walking if city tour is done)"
       },
       {
         "id": "day-immersive-sri-lanka-tour-2",
