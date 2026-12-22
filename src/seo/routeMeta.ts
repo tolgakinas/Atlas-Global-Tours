@@ -86,9 +86,9 @@ export const STATIC_ROUTES: Record<string, StaticRoute> = {
     sitemap: true,
   },
   '/deals': {
-    title: "Tour Deals: Türkiye Small-Group Tours | Atlas Global Tours",
+    title: "Early Booking Sale: 25% Off Türkiye Tours | Atlas Global Tours",
     description:
-      "Save 25% on small-group Türkiye tours: culinary and cultural journeys, Cappadocia and Lycian Way hikes and Türkiye by rail, led by licensed local guides.",
+      "Early Booking Sale: 25% off small-group Türkiye tours. Culinary and cultural journeys, Cappadocia and Lycian Way hikes, and rail trips with licensed guides.",
     sitemap: true,
   },
   '/news': {

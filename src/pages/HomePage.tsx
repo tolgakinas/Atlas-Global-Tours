@@ -22,7 +22,7 @@ import {
 } from '../data/toursData';
 import { useTours } from '../context/ToursContext';
 import { destinationCountriesWithTours } from '../seo/routeMeta';
-import { mixedDeals, toursOnSale } from '../utils/tourDeals';
+import { SALE_NAME, mixedDeals, toursOnSale } from '../utils/tourDeals';
 
 interface HomePageProps {
   onNavigate: (path: string) => void;
@@ -350,14 +350,14 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div className="max-w-2xl">
                 <p className="eyebrow text-cta inline-flex items-center gap-1.5">
                   <BadgePercent className="size-4" aria-hidden="true" />
-                  Türkiye Sale
+                  Türkiye {SALE_NAME}
                 </p>
                 <h2 id="home-deals-heading" className="mt-2 text-3xl sm:text-4xl font-display font-bold text-ink">
                   {turkiyeDealsPercent}% off {turkiyeDeals.length} Türkiye small-group tours
                 </h2>
                 <p className="mt-2.5 text-sm sm:text-base text-muted-foreground leading-relaxed">
                   Culinary and cultural journeys, Cappadocia and Lycian Way hikes, Kaş adventures and Türkiye by rail, led by
-                  licensed local guides. The sale price applies to every departure.
+                  licensed local guides. The early booking price applies to every departure.
                 </p>
               </div>
               <a

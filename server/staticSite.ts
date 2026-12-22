@@ -66,7 +66,7 @@ import {
 } from '../src/data/contactContent.ts';
 import { NEWS_ITEMS, NEWS_SOURCES, NEWS_UPDATED_AT, newsCredit, newsDate, newsKeywordCounts } from '../src/data/news.ts';
 import { newsLinks } from '../src/data/newsLinks.ts';
-import { getTourDeal, mixedDeals, toursOnSale } from '../src/utils/tourDeals.ts';
+import { SALE_NAME, getTourDeal, mixedDeals, toursOnSale } from '../src/utils/tourDeals.ts';
 import { journalPostsForTour } from '../src/utils/tourJournal.ts';
 import { tourAtAGlance } from '../src/seo/tourAtAGlance.ts';
 import {
@@ -790,7 +790,7 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
       : '';
     const deals = toursOnSale(tours).filter(({ tour }) => (tour.countries || []).some((c) => /^t(ü|u)rk/i.test(c)));
     const dealsHtml = deals.length
-      ? `<h2>Türkiye Sale: ${Math.max(...deals.map((d) => d.deal.percentOff))}% off ${deals.length} small-group tours</h2>` +
+      ? `<h2>Türkiye ${SALE_NAME}: ${Math.max(...deals.map((d) => d.deal.percentOff))}% off ${deals.length} small-group tours</h2>` +
         tourList(mixedDeals(deals, 3).map((d) => d.tour)) +
         `<p><a href="/deals">See all ${deals.length} Türkiye deals</a></p>`
       : '';
@@ -883,8 +883,8 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
       const pcts = sale.map((d) => d.deal.percentOff);
       const off = sale.length && Math.min(...pcts) !== Math.max(...pcts) ? `Up to ${Math.max(...pcts)}% off` : `${Math.max(0, ...pcts)}% off`;
       const saleHtml = sale.length
-        ? `<p><strong>${esc(country.name)} Sale: ${off} ${sale.length} ${esc(country.name)} small-group tours.</strong> ` +
-          `Sale prices on every departure. <a href="/deals">See the ${esc(country.name)} deals</a>.</p>`
+        ? `<p><strong>${esc(country.name)} ${SALE_NAME}: ${off} ${sale.length} ${esc(country.name)} small-group tours.</strong> ` +
+          `Early booking prices on every departure. <a href="/deals">See the ${esc(country.name)} deals</a>.</p>`
         : '';
       const toursHtml = matching.length
         ? saleHtml + tourList(matching)

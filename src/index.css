@@ -141,6 +141,17 @@ h1, h2 {
 }
 
 /* Reduced motion accessibility */
+/* The sale bar flashes three times when the page opens: one flash a second,
+   well under the three-a-second limit for people sensitive to flashing. */
+@keyframes sale-flash {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.15; }
+}
+.sale-flash { animation: sale-flash 1s ease-in-out 0.4s 3; }
+@media (prefers-reduced-motion: reduce) {
+  .sale-flash { animation: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

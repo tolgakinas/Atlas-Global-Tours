@@ -3,7 +3,7 @@ import { ArrowRight, BadgePercent } from 'lucide-react';
 import { DestinationCountry, tourMatchesCountry } from '../data/toursData';
 import { useTours } from '../context/ToursContext';
 import { useCurrency } from '../context/CurrencyContext';
-import { toursOnSale } from '../utils/tourDeals';
+import { SALE_NAME, toursOnSale } from '../utils/tourDeals';
 
 /**
  * Sale callout on a destination page: shown only when tours in that country are
@@ -27,7 +27,7 @@ export const DestinationDealsBanner: React.FC<{
 
   return (
     <aside
-      aria-label={`${destination.name} sale`}
+      aria-label={`${destination.name} ${SALE_NAME}`}
       className="mb-8 flex flex-col gap-4 rounded-xl border border-cta/30 bg-cta/5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
     >
       <div className="flex items-start gap-3.5">
@@ -35,12 +35,12 @@ export const DestinationDealsBanner: React.FC<{
           <BadgePercent className="size-6" aria-hidden="true" />
         </span>
         <div>
-          <p className="eyebrow text-cta">{destination.name} Sale</p>
+          <p className="eyebrow text-cta">{destination.name} {SALE_NAME}</p>
           <h2 className="mt-1 font-display text-xl font-bold text-ink sm:text-2xl">
             {off} {deals.length} {destination.name} small-group tours
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Sale prices on every departure. Save up to {formatPrice(biggest.deal.savingsCents, biggest.tour.currency)} per
+            Early booking prices on every departure. Save up to {formatPrice(biggest.deal.savingsCents, biggest.tour.currency)} per
             person. Look for the {maxPercent}% off tag on the tours below.
           </p>
         </div>

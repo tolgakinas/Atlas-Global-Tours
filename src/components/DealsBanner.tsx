@@ -1,14 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, BadgePercent, X } from 'lucide-react';
 import { useTours } from '../context/ToursContext';
-import { saleSummary } from '../utils/tourDeals';
+import { SALE_NAME, saleSummary } from '../utils/tourDeals';
 
 const DISMISS_KEY = 'agt-deals-banner-dismissed';
 
 /**
  * Site-wide strip above the header announcing the current sale. Built from the
  * tours on sale, so it disappears by itself when no tour is discounted.
- * Dismissing it hides it until the sale changes.
+ * Dismissing it hides it until the sale changes. It flashes three times when
+ * the page opens (see `.sale-flash` in index.css).
  */
 export const DealsBanner: React.FC<{ currentPath: string; onNavigate: (path: string) => void }> = ({
   currentPath,
@@ -26,19 +27,20 @@ export const DealsBanner: React.FC<{ currentPath: string; onNavigate: (path: str
     }
   }, []);
 
-  if (!summary || dismissed === summary.label || currentPath.replace(/\/$/, '') === '/deals') return null;
+  const saleKey = summary ? `${SALE_NAME}: ${summary.label}` : '';
+  if (!summary || dismissed === saleKey || currentPath.replace(/\/$/, '') === '/deals') return null;
 
   const dismiss = () => {
-    setDismissed(summary.label);
+    setDismissed(saleKey);
     try {
-      window.localStorage.setItem(DISMISS_KEY, summary.label);
+      window.localStorage.setItem(DISMISS_KEY, saleKey);
     } catch {
       /* storage unavailable */
     }
   };
 
   return (
-    <div className="bg-cta text-cta-foreground">
+    <div className="sale-flash bg-cta text-cta-foreground">
       <div className="container-page flex items-center justify-center gap-3 py-2 text-xs sm:text-sm">
         <a
           href="/deals"
@@ -49,10 +51,11 @@ export const DealsBanner: React.FC<{ currentPath: string; onNavigate: (path: str
           className="inline-flex min-w-0 items-center gap-2 font-semibold hover:underline underline-offset-2"
         >
           <BadgePercent className="size-4 shrink-0" aria-hidden="true" />
-          <span className="truncate">
-            <span className="font-bold uppercase tracking-wider">Sale</span>
+          <span className="min-w-0">
+            <span className="font-bold uppercase sm:tracking-wider">{SALE_NAME}</span>
             <span aria-hidden="true"> · </span>
-            {summary.label}
+            <span className="sm:hidden">{summary.shortLabel}</span>
+            <span className="hidden sm:inline">{summary.label}</span>
           </span>
           <span className="hidden sm:inline-flex items-center gap-1 whitespace-nowrap font-bold">
             See the deals <ArrowRight className="size-3.5" aria-hidden="true" />
