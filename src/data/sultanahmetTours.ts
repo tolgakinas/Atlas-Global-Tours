@@ -15,7 +15,7 @@ export interface SultanahmetTourRow {
 export const SULTANAHMET_HEADING = 'Which Sultanahmet tour is right for me?';
 
 export const SULTANAHMET_INTRO =
-  'Seven of our Istanbul day tours cover the old city around Sultanahmet. They differ in length, in which sights you go inside, and in who they suit. Groups are small on all of them, with no more than 10 people.';
+  'Seven of our Istanbul day tours cover the old city around Sultanahmet. They differ in length, in which sights you go inside, and in who they suit. Groups are small on all of them, with no more than 10 people, and every guide is a professional, officially licensed tour guide.';
 
 export const SULTANAHMET_TOURS: SultanahmetTourRow[] = [
   {

@@ -327,7 +327,7 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Türkiye"
     ],
     "includes": [
-      "English Speaking Professional Guide",
+      "Professional, officially licensed English-speaking tour guide",
       "Small-group or private tour (depending on option chosen)"
     ],
     "excludes": [
@@ -500,7 +500,7 @@ const RAW_TOURS_DATA: RawTour[] = [
     ],
     "includes": [
       "Small Group",
-      "English Speaking Tour Guide",
+      "Professional, officially licensed English-speaking tour guide",
       "Topkapi Palace and Harem entry tickets (*if all-inclusive option selected)"
     ],
     "excludes": [
@@ -607,7 +607,7 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Türkiye"
     ],
     "includes": [
-      "Friendly local guide with insider tips",
+      "Friendly, officially licensed local guide with insider tips",
       "Walking orientation with live Q&A",
       "Overview of historical and modern Istanbul",
       "End-of-tour local advice over tea (optional)",
@@ -708,7 +708,7 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Türkiye"
     ],
     "includes": [
-      "Professional guide",
+      "Professional, officially licensed tour guide",
       "Small Group"
     ],
     "excludes": [
@@ -826,6 +826,7 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Türkiye"
     ],
     "includes": [
+      "Professional, officially licensed tour guide",
       "Galata Tower entry ticket (*if all-inclusive option selected)",
       "Donations",
       "Transport by Ferry, Tram, Bus",
@@ -1001,7 +1002,7 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Türkiye"
     ],
     "includes": [
-      "Professional guide",
+      "Professional, officially licensed tour guide",
       "Small Group",
       "Basilica Cistern entrance ticket (*if all-inclusive option selected)"
     ],
@@ -1124,7 +1125,7 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Türkiye"
     ],
     "includes": [
-      "Professional Guide",
+      "Professional, officially licensed tour guide",
       "Small Group"
     ],
     "excludes": [
@@ -1325,7 +1326,7 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Türkiye"
     ],
     "includes": [
-      "Guided tour with a professional English-speaking guide",
+      "Guided tour with a professional, officially licensed English-speaking guide",
       "Small group experience (maximum 10 guests)",
       "Easy ticket purchase assistance at the start of the tour"
     ],
@@ -3927,7 +3928,7 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Türkiye"
     ],
     "includes": [
-      "Local Tour Guide",
+      "Professional, officially licensed local tour guide",
       "Transportation",
       "Traditional Breakfast"
     ],
@@ -5480,6 +5481,7 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Accommodations :  Unique Boutique Hotels or Brand Hotels",
       "Meals : All Breakfasts",
       "Transportations : Private Mini Bus with A/C.",
+      "Danube River Cruise in Budapest",
       "Tour Leader / Tour Guide : 5+ More Years Experience",
       "Entrance Fees : Sites Stated Above"
     ],
@@ -5538,7 +5540,7 @@ const RAW_TOURS_DATA: RawTour[] = [
         "tour_id": "immersive-balkans",
         "day_number": 5,
         "title": "SARAJEVO CITY - Visit Sokulu Bridge ( UNESCO )",
-        "body": "Today, journey to Sarajevo, a city where history and culture converge in remarkable harmony. As you stroll through the cobblestone streets of the Old Town (Baščaršija), feel the city’s vibrant spirit and timeless charm.\n\n\n\nVisit the Latin Bridge, the historic site that marked the beginning of World War I, and take a moment to reflect on the events that shaped the 20th century. Continue exploring Sarajevo’s unique architectural blend—mosques, synagogues, and churches standing side by side—symbolizing centuries of coexistence and resilience.\n\n\n\nEnjoy free time to savor Bosnian coffee or taste local delicacies like ćevapi before gathering for a cozy evening in this unforgettable city."
+        "body": "Today, journey to Sarajevo, a city where history and culture converge in remarkable harmony. On the way, stop in Višegrad to see the Sokulu (Mehmed Paša Sokolović) Bridge, a 16th-century Ottoman bridge over the Drina and a UNESCO World Heritage Site. In Sarajevo, as you stroll through the cobblestone streets of the Old Town (Baščaršija), feel the city’s vibrant spirit and timeless charm.\n\n\n\nVisit the Latin Bridge, the historic site that marked the beginning of World War I, and take a moment to reflect on the events that shaped the 20th century. Continue exploring Sarajevo’s unique architectural blend—mosques, synagogues, and churches standing side by side—symbolizing centuries of coexistence and resilience.\n\n\n\nEnjoy free time to savor Bosnian coffee or taste local delicacies like ćevapi before gathering for a cozy evening in this unforgettable city."
       },
       {
         "id": "day-immersive-balkans-6",
