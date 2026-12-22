@@ -25,6 +25,8 @@ export interface VerifiedAdminSession {
   email: string | null;
   displayName: string;
   expiresAt: number | null;
+  /** The Node server answers, with its media library, journal and email settings. */
+  fullServer?: boolean;
 }
 
 interface AdminCockpitGateProps {
@@ -116,6 +118,7 @@ export const AdminCockpitGate: React.FC<AdminCockpitGateProps> = ({
           email: sessionData.email ?? null,
           displayName: sessionData.displayName || sessionData.email || 'Master Administrator',
           expiresAt: typeof sessionData.expiresAt === 'number' ? sessionData.expiresAt : null,
+          fullServer: true,
         });
         return;
       }
@@ -211,6 +214,7 @@ export const AdminCockpitGate: React.FC<AdminCockpitGateProps> = ({
         email: user?.email || null,
         displayName: 'Master Administrator',
         expiresAt: Number(data.expiresAt) || null,
+        fullServer: true,
       });
     } catch {
       setError('Network error while contacting authentication server.');
@@ -315,37 +319,39 @@ export const AdminCockpitGate: React.FC<AdminCockpitGateProps> = ({
               </div>
             )}
 
-            {/* Auth Method Switcher */}
-            <div className="mt-6 grid grid-cols-2 gap-1 rounded-lg bg-slate-100 dark:bg-slate-800 p-1">
-              <button
-                type="button"
-                onClick={() => {
-                  setAuthTab('google');
-                  setError(null);
-                }}
-                className={`rounded-md px-3 py-2 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                  authTab === 'google'
-                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                }`}
-              >
-                Google Admin SSO
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setAuthTab('passcode');
-                  setError(null);
-                }}
-                className={`rounded-md px-3 py-2 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                  authTab === 'passcode'
-                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                }`}
-              >
-                Master Passcode
-              </button>
-            </div>
+            {/* The passcode needs the Node server; static hosting has Google sign-in only. */}
+            {passcodeStatus && (
+              <div className="mt-6 grid grid-cols-2 gap-1 rounded-lg bg-slate-100 dark:bg-slate-800 p-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAuthTab('google');
+                    setError(null);
+                  }}
+                  className={`rounded-md px-3 py-2 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                    authTab === 'google'
+                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  Google Admin SSO
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAuthTab('passcode');
+                    setError(null);
+                  }}
+                  className={`rounded-md px-3 py-2 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                    authTab === 'passcode'
+                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  Master Passcode
+                </button>
+              </div>
+            )}
 
             {error && (
               <div className="mt-5 flex items-start gap-2.5 rounded-lg border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/40 px-3.5 py-3 text-xs text-red-700 dark:text-red-300">

@@ -439,7 +439,7 @@ export const AdminMediaLibraryCard: React.FC<AdminMediaLibraryCardProps> = ({ on
 
       {/* Filter & Search Toolbar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-1 overflow-x-auto rounded-lg bg-slate-100 dark:bg-slate-900 p-1 border border-slate-200 dark:border-slate-800">
+        <div className="flex flex-wrap items-center gap-1 rounded-lg bg-slate-100 dark:bg-slate-900 p-1 border border-slate-200 dark:border-slate-800">
           {CATEGORIES.map((cat) => (
             <button
               key={cat.id}

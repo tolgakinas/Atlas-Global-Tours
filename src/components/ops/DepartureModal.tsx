@@ -94,7 +94,7 @@ export const DepartureModal: React.FC<{ departure: Departure | null; onClose: ()
       </div>
       {(status === 'sold_out' || status === 'cancelled') && (
         <p className="rounded-lg bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-xs text-amber-900 dark:text-amber-200">
-          Card payments for this date stop on the website. The date itself still shows on the tour page.
+          The website shows this date as sold out and takes no more bookings for it.
           {status === 'cancelled' && ' Existing bookings stay as they are, so please contact those travellers.'}
         </p>
       )}

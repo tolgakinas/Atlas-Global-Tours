@@ -87,25 +87,6 @@ function agentFilesPlugin(): Plugin {
       // keyed by tour slug; the tour page reads it (fetchTourJournalLinks).
       write('journal-data/tour-posts.json', JSON.stringify(journalPostsByTour(input.tours, posts)));
 
-      // GET /api/db/bootstrap (rewritten here by .htaccess): what the Express
-      // route returns to an anonymous visitor with nothing stored, since the
-      // static host has no database.
-      write(
-        'api-data/bootstrap.json',
-        JSON.stringify({
-          ok: true,
-          user: null,
-          siteContent: null,
-          tourOverrides: [],
-          departures: [],
-          reviews: [],
-          bookings: [],
-          inquiries: [],
-          guides: [],
-          advisors: [],
-        })
-      );
-
       // Markdown version of every page (the homepage's is index.md, below).
       for (const route of staticRoutePaths(input)) {
         const markdown = buildPageMarkdown(route, input);
@@ -162,7 +143,7 @@ function agentFilesPlugin(): Plugin {
       write('mcp-data.json', JSON.stringify(buildStaticMcpBundle(TOURS_DATA)));
       fs.copyFileSync(path.resolve(__dirname, 'server/static/mcp.php'), path.join(outDir, 'mcp.php'));
       // Form notifications via Hostinger SMTP, and card payments via Stripe.
-      for (const file of ['atlas-lib.php', 'notify.php', 'payments.php', 'booking-store.php', 'bookings.php']) {
+      for (const file of ['atlas-lib.php', 'notify.php', 'payments.php', 'booking-store.php', 'bookings.php', 'site.php']) {
         fs.copyFileSync(path.resolve(__dirname, 'server/static', file), path.join(outDir, file));
       }
       write('payment-data.php', buildPaymentDataPhp(TOURS_DATA));

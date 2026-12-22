@@ -22,7 +22,7 @@ export interface NewsletterSignupProps {
 }
 
 const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-const VOUCHER_CODE = 'ATLAS150';
+export const VOUCHER_CODE = 'ATLAS150';
 
 export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
   variant = 'footer',

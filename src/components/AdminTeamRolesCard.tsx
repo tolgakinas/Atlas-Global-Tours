@@ -544,7 +544,7 @@ export const AdminTeamRolesCard: React.FC<AdminTeamRolesCardProps> = ({
 
       {/* Filter & Search Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-1 overflow-x-auto rounded-lg bg-slate-100 dark:bg-slate-900 p-1 border border-slate-200 dark:border-slate-800">
+        <div className="flex flex-wrap items-center gap-1 rounded-lg bg-slate-100 dark:bg-slate-900 p-1 border border-slate-200 dark:border-slate-800">
           {filterTabs.map((f) => (
             <button
               key={f.id}
@@ -603,9 +603,9 @@ export const AdminTeamRolesCard: React.FC<AdminTeamRolesCardProps> = ({
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 text-slate-500 dark:text-slate-400">
+          <div>
+            <table className="block xl:table w-full text-left text-xs">
+              <thead className="hidden xl:table-header-group border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 text-slate-500 dark:text-slate-400">
                 <tr>
                   <th className="px-5 py-3 font-semibold">Member &amp; Contact</th>
                   <th className="px-5 py-3 font-semibold">Email Address</th>
@@ -614,7 +614,7 @@ export const AdminTeamRolesCard: React.FC<AdminTeamRolesCardProps> = ({
                   <th className="px-5 py-3 font-semibold text-right">Assigned Role</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="block xl:table-row-group divide-y divide-slate-100 dark:divide-slate-800">
                 {filteredUsers.map((acct) => {
                   const isSelf = Boolean(currentOperatorUid && acct.uid === currentOperatorUid);
                   const isUpdating = updatingUid === acct.uid;
@@ -629,9 +629,9 @@ export const AdminTeamRolesCard: React.FC<AdminTeamRolesCardProps> = ({
                   return (
                     <tr
                       key={acct.uid}
-                      className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors"
+                      className="block py-2 xl:table-row xl:py-0 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors"
                     >
-                      <td className="px-5 py-3">
+                      <td className="block xl:table-cell px-5 py-1 xl:py-3">
                         <div className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white">
                           <span>{acct.displayName || 'Registered User'}</span>
                           {isSelf && (
@@ -646,10 +646,10 @@ export const AdminTeamRolesCard: React.FC<AdminTeamRolesCardProps> = ({
                           </p>
                         )}
                       </td>
-                      <td className="px-5 py-3 font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                      <td className="block xl:table-cell px-5 py-1 xl:py-3 font-mono text-slate-600 dark:text-slate-300 break-all">
                         {acct.email}
                       </td>
-                      <td className="px-5 py-3 whitespace-nowrap">
+                      <td className="block xl:table-cell px-5 py-1 xl:py-3 whitespace-nowrap">
                         <div className="flex items-center gap-2">
                           {acct.approvalStatus === 'approved' ? (
                             <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-semibold">
@@ -711,10 +711,10 @@ export const AdminTeamRolesCard: React.FC<AdminTeamRolesCardProps> = ({
                           </p>
                         )}
                       </td>
-                      <td className="px-5 py-3 text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap">
+                      <td className="block xl:table-cell px-5 py-1 xl:py-3 text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap">
                         {formatJoinedDate(acct.createdAt)}
                       </td>
-                      <td className="px-5 py-3 text-right whitespace-nowrap">
+                      <td className="block xl:table-cell px-5 py-1 xl:py-3 xl:text-right whitespace-nowrap">
                         <div className="inline-flex items-center gap-2">
                           {isUpdating && <Loader2 className="size-3.5 animate-spin text-slate-400" />}
                           <select

@@ -37,6 +37,14 @@ export const PRESET_SEASON_LABELS: string[] = [
   'Early Bird Saver',
 ];
 
+/** Dates that had the old "from" price follow the new one; dates with their own price keep it. */
+export function followBasePrice(departures: TourDeparture[], oldCents: number, newCents: number): TourDeparture[] {
+  if (oldCents === newCents) return departures;
+  return departures.map((d) =>
+    d.price_cents === oldCents ? { ...d, price_cents: newCents, deposit_cents: Math.round(newCents * 0.1) } : d
+  );
+}
+
 /**
  * Applies persisted per-departure price/season overrides, custom holiday departures,
  * and removed departure IDs onto a tour's base departuresList.

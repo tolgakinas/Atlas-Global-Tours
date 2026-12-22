@@ -18,7 +18,8 @@ export interface Review {
   id: string;
   tourSlug: string;
   authorName: string;
-  authorEmail: string;
+  /** Only staff see it, and only for reviews sent through the site. */
+  authorEmail?: string;
   authorLocation: string;
   rating: number; // 1 to 5
   categoryRatings: CategoryRatings;
@@ -39,7 +40,6 @@ export const INITIAL_REVIEWS: Review[] = [
     id: 'rev-ist-1',
     tourSlug: 'istanbul-small-group-city-and-secret-streets-tour-with-guide',
     authorName: 'Eleanor Vance',
-    authorEmail: 'eleanor.vance@example.co.uk',
     authorLocation: 'London, United Kingdom',
     rating: 5,
     categoryRatings: {
@@ -69,7 +69,6 @@ export const INITIAL_REVIEWS: Review[] = [
     id: 'rev-ist-2',
     tourSlug: 'istanbul-small-group-city-and-secret-streets-tour-with-guide',
     authorName: 'David & Marcus Chen',
-    authorEmail: 'dchen@baytravel.org',
     authorLocation: 'San Francisco, USA',
     rating: 5,
     categoryRatings: {
@@ -92,7 +91,6 @@ export const INITIAL_REVIEWS: Review[] = [
     id: 'rev-ist-3',
     tourSlug: 'istanbul-small-group-city-and-secret-streets-tour-with-guide',
     authorName: 'Sophie Larsson',
-    authorEmail: 'sophie.larsson@nordic.se',
     authorLocation: 'Stockholm, Sweden',
     rating: 4,
     categoryRatings: {
@@ -117,7 +115,6 @@ export const INITIAL_REVIEWS: Review[] = [
     id: 'rev-cap-1',
     tourSlug: 'cappadocia-hiking-adventure',
     authorName: 'Dr. Julian Foster',
-    authorEmail: 'julian.foster@sydney.edu.au',
     authorLocation: 'Sydney, Australia',
     rating: 5,
     categoryRatings: {
@@ -147,7 +144,6 @@ export const INITIAL_REVIEWS: Review[] = [
     id: 'rev-cap-2',
     tourSlug: 'cappadocia-hiking-adventure',
     authorName: 'Hannah & Liam Becker',
-    authorEmail: 'becker.hannah@muenchen.de',
     authorLocation: 'Munich, Germany',
     rating: 5,
     categoryRatings: {
@@ -170,7 +166,6 @@ export const INITIAL_REVIEWS: Review[] = [
     id: 'rev-cap-3',
     tourSlug: 'cappadocia-hiking-adventure',
     authorName: 'Camilla Rossi',
-    authorEmail: 'camilla.rossi@milano.it',
     authorLocation: 'Milan, Italy',
     rating: 5,
     categoryRatings: {
@@ -195,7 +190,6 @@ export const INITIAL_REVIEWS: Review[] = [
     id: 'rev-lyc-1',
     tourSlug: 'lycian-way-hike-in-turkey',
     authorName: 'Mark & Sarah Gallagher',
-    authorEmail: 'gallagher.mark@dublin.ie',
     authorLocation: 'Dublin, Ireland',
     rating: 5,
     categoryRatings: {
@@ -225,7 +219,6 @@ export const INITIAL_REVIEWS: Review[] = [
     id: 'rev-lyc-2',
     tourSlug: 'lycian-way-hike-in-turkey',
     authorName: 'Antoine Dubois',
-    authorEmail: 'antoine.dubois@lyon.fr',
     authorLocation: 'Lyon, France',
     rating: 5,
     categoryRatings: {
@@ -250,7 +243,6 @@ export const INITIAL_REVIEWS: Review[] = [
     id: 'rev-kas-1',
     tourSlug: 'hike-bike-kayak-in-kas-turkey',
     authorName: 'Jessica & Tom Martinez',
-    authorEmail: 'jess.martinez@austin.tx.us',
     authorLocation: 'Austin, Texas, USA',
     rating: 5,
     categoryRatings: {
@@ -273,7 +265,6 @@ export const INITIAL_REVIEWS: Review[] = [
     id: 'rev-kas-2',
     tourSlug: 'hike-bike-kayak-in-kas-turkey',
     authorName: 'The Sterling Family (Liam, Chloe & Teens)',
-    authorEmail: 'sterling.family@vancouver.ca',
     authorLocation: 'Vancouver, Canada',
     rating: 5,
     categoryRatings: {
@@ -298,7 +289,6 @@ export const INITIAL_REVIEWS: Review[] = [
     id: 'rev-east-1',
     tourSlug: 'immersive-eastern-turkiye',
     authorName: 'Prof. Arthur Pendelton',
-    authorEmail: 'arthur.pendelton@oxford.ac.uk',
     authorLocation: 'Oxford, United Kingdom',
     rating: 5,
     categoryRatings: {
@@ -328,7 +318,6 @@ export const INITIAL_REVIEWS: Review[] = [
     id: 'rev-east-2',
     tourSlug: 'immersive-eastern-turkiye',
     authorName: 'Elena & George Papadopoulos',
-    authorEmail: 'elena.papado@athens.gr',
     authorLocation: 'Athens, Greece',
     rating: 5,
     categoryRatings: {
@@ -353,7 +342,6 @@ export const INITIAL_REVIEWS: Review[] = [
     id: 'rev-ist-classics-1',
     tourSlug: 'best-of-istanbul-basilica-cistern-blue-mosque-grand-bazaar',
     authorName: 'Rachel & Noah Klein',
-    authorEmail: 'rachel.klein@nytravelers.org',
     authorLocation: 'New York, USA',
     rating: 5,
     categoryRatings: {
@@ -378,7 +366,6 @@ export const INITIAL_REVIEWS: Review[] = [
     id: 'rev-aeg-1',
     tourSlug: 'immersive-aegean-turkiye-culinary-cultural-tour',
     authorName: 'Chef Matthew Rogers',
-    authorEmail: 'mrogers@chefcollective.com',
     authorLocation: 'Melbourne, Australia',
     rating: 5,
     categoryRatings: {
@@ -401,7 +388,6 @@ export const INITIAL_REVIEWS: Review[] = [
     id: 'rev-aeg-2',
     tourSlug: 'immersive-aegean-turkiye-culinary-cultural-tour',
     authorName: 'Clara Jenkins',
-    authorEmail: 'clara.j@bristol.uk',
     authorLocation: 'Bristol, United Kingdom',
     rating: 5,
     categoryRatings: {

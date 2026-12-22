@@ -1,13 +1,8 @@
 import React, { createContext, useContext, useState, useEffect, useMemo, useCallback } from 'react';
-import { Review, INITIAL_REVIEWS, CategoryRatings } from '../data/reviewsData';
+import { Review, INITIAL_REVIEWS } from '../data/reviewsData';
 
-/**
- * Reviews the site used to generate for tours without any (ids `gen-<slug>-<n>`).
- * They may still sit in a visitor's localStorage or in the reviews table, so they
- * are dropped wherever reviews are loaded.
- */
-const isGeneratedReview = (r: Pick<Review, 'id'>): boolean => /^gen-/.test(r.id);
 import { apiFetchJson } from '../utils/apiClient';
+import { loadSiteData, sendReview, type AdminSiteData, type ReviewChange, type SaveResult } from '../utils/siteData';
 
 interface RatingStats {
   averageRating: number;
@@ -26,37 +21,35 @@ interface ReviewsContextType {
   reviews: Review[];
   getReviewsForTour: (slug: string, tourTitle?: string) => Review[];
   getTourRatingStats: (slug: string, tourTitle?: string) => RatingStats;
-  addReview: (reviewData: Omit<Review, 'id' | 'createdAt' | 'helpfulCount'>) => Review;
+  /** Sends a review to the team; it shows once they publish it. */
+  submitReview: (review: Omit<Review, 'id' | 'createdAt' | 'helpfulCount' | 'isVerified'>) => Promise<SaveResult>;
   voteHelpful: (reviewId: string) => void;
   hasVotedHelpful: (reviewId: string) => boolean;
-  deleteReview: (reviewId: string) => void;
-  addHostReply: (reviewId: string, reply: { author: string; role: string; comment: string }) => void;
+  /** Shows the state an admin has just loaded or changed. */
+  showAdminReviews: (records: AdminSiteData['reviews']) => void;
 }
 
-const STORAGE_KEY = 'agt_tour_reviews_v1';
 const VOTED_KEY = 'agt_reviews_voted_helpful';
+
+/** The reviews that come with the site and those the team published. */
+function withChanges(changes: ReviewChange[]): Review[] {
+  const own = new Map(changes.flatMap((c) => (c.builtIn ? [[c.id, c] as const] : [])));
+  return [
+    ...changes.flatMap((c) => (c.builtIn ? [] : [c])),
+    ...INITIAL_REVIEWS.flatMap((r) => {
+      const change = own.get(r.id);
+      if (!change) return [r];
+      if (change.hidden) return [];
+      const hostReply = change.hostReply === false ? undefined : change.hostReply || r.hostReply;
+      return [{ ...r, hostReply }];
+    }),
+  ].map((r) => ({ ...r, hostReply: r.hostReply || undefined }));
+}
 
 const ReviewsContext = createContext<ReviewsContextType | undefined>(undefined);
 
 export const ReviewsProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [reviews, setReviews] = useState<Review[]>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          // Merge with INITIAL_REVIEWS to ensure initial high-quality reviews are present
-          const cached = (parsed as Review[]).filter((r) => !isGeneratedReview(r));
-          const existingIds = new Set(cached.map((r) => r.id));
-          const missingInitial = INITIAL_REVIEWS.filter((r) => !existingIds.has(r.id));
-          return [...cached, ...missingInitial];
-        }
-      }
-    } catch (e) {
-      console.warn('Failed to parse saved reviews:', e);
-    }
-    return INITIAL_REVIEWS;
-  });
+  const [reviews, setReviews] = useState<Review[]>(INITIAL_REVIEWS);
 
   const [votedIds, setVotedIds] = useState<Set<string>>(() => {
     try {
@@ -68,37 +61,16 @@ export const ReviewsProvider: React.FC<{ children: React.ReactNode }> = ({ child
     return new Set<string>();
   });
 
-  // Hydrate persisted reviews from server database
+  // The reviews the team published, answered or hid since the site was published.
   useEffect(() => {
     let active = true;
-    void apiFetchJson<{ ok?: boolean; reviews?: Review[] }>('/api/db/bootstrap').then((res) => {
-      if (!active || !res.ok || !Array.isArray(res.data.reviews) || res.data.reviews.length === 0) {
-        return;
-      }
-      setReviews((prev) => {
-        const byId = new Map<string, Review>();
-        res.data.reviews!.forEach((r) => {
-          if (!isGeneratedReview(r)) byId.set(r.id, r);
-        });
-        prev.forEach((r) => {
-          if (!byId.has(r.id)) byId.set(r.id, r);
-        });
-        return Array.from(byId.values());
-      });
-    }).catch(() => {});
+    void loadSiteData().then((data) => {
+      if (active && data?.reviews?.length) setReviews(withChanges(data.reviews));
+    });
     return () => {
       active = false;
     };
   }, []);
-
-  // Persist reviews to localStorage cache
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(reviews));
-    } catch (e) {
-      console.warn('Failed to save reviews:', e);
-    }
-  }, [reviews]);
 
   // Persist voted helpful to localStorage
   useEffect(() => {
@@ -173,55 +145,24 @@ export const ReviewsProvider: React.FC<{ children: React.ReactNode }> = ({ child
     [getReviewsForTour]
   );
 
-  const addReview = useCallback(
-    (reviewData: Omit<Review, 'id' | 'createdAt' | 'helpfulCount'>): Review => {
-      const newReview: Review = {
-        ...reviewData,
-        id: `rev-user-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
-        helpfulCount: 0,
-        createdAt: new Date().toISOString(),
-      };
+  const submitReview = useCallback((review: object) => sendReview(review), []);
 
-      setReviews((prev) => [newReview, ...prev]);
-
-      void apiFetchJson('/api/db/reviews', { method: 'POST', body: newReview }).catch(() => {});
-      return newReview;
+  const voteHelpful = useCallback(
+    (reviewId: string) => {
+      const undo = votedIds.has(reviewId);
+      setVotedIds((prev) => {
+        const next = new Set(prev);
+        if (undo) next.delete(reviewId);
+        else next.add(reviewId);
+        return next;
+      });
+      setReviews((list) =>
+        list.map((r) => (r.id === reviewId ? { ...r, helpfulCount: Math.max(0, r.helpfulCount + (undo ? -1 : 1)) } : r))
+      );
+      void apiFetchJson('/api/db/helpful', { method: 'POST', body: { id: reviewId, undo } }).catch(() => {});
     },
-    []
+    [votedIds]
   );
-
-  const voteHelpful = useCallback((reviewId: string) => {
-    setVotedIds((prev) => {
-      const next = new Set(prev);
-      const isAlreadyVoted = next.has(reviewId);
-
-      if (isAlreadyVoted) {
-        next.delete(reviewId);
-        setReviews((revList) =>
-          revList.map((r) =>
-            r.id === reviewId ? { ...r, helpfulCount: Math.max(0, r.helpfulCount - 1) } : r
-          )
-        );
-        void apiFetchJson(`/api/db/reviews/${encodeURIComponent(reviewId)}/helpful`, {
-          method: 'POST',
-          body: { delta: -1 },
-        }).catch(() => {});
-      } else {
-        next.add(reviewId);
-        setReviews((revList) =>
-          revList.map((r) =>
-            r.id === reviewId ? { ...r, helpfulCount: r.helpfulCount + 1 } : r
-          )
-        );
-        void apiFetchJson(`/api/db/reviews/${encodeURIComponent(reviewId)}/helpful`, {
-          method: 'POST',
-          body: { delta: 1 },
-        }).catch(() => {});
-      }
-
-      return next;
-    });
-  }, []);
 
   const hasVotedHelpful = useCallback(
     (reviewId: string) => {
@@ -230,56 +171,35 @@ export const ReviewsProvider: React.FC<{ children: React.ReactNode }> = ({ child
     [votedIds]
   );
 
-  const deleteReview = useCallback((reviewId: string) => {
-    setReviews((prev) => prev.filter((r) => r.id !== reviewId));
-    void apiFetchJson(`/api/db/reviews/${encodeURIComponent(reviewId)}`, { method: 'DELETE' }).catch(() => {});
+  const showAdminReviews = useCallback((records: AdminSiteData['reviews']) => {
+    setReviews(
+      withChanges(
+        records.flatMap((r): ReviewChange[] => {
+          if (r.builtIn) return [{ id: r.id, builtIn: true, hidden: r.status === 'hidden', hostReply: r.hostReply }];
+          return r.status === 'published' ? [r as Review] : [];
+        })
+      )
+    );
   }, []);
-
-  const addHostReply = useCallback(
-    (reviewId: string, reply: { author: string; role: string; comment: string }) => {
-      setReviews((prev) =>
-        prev.map((r) =>
-          r.id === reviewId
-            ? {
-                ...r,
-                hostReply: {
-                  author: reply.author,
-                  role: reply.role,
-                  date: new Date().toISOString(),
-                  comment: reply.comment,
-                },
-              }
-            : r
-        )
-      );
-      void apiFetchJson(`/api/db/reviews/${encodeURIComponent(reviewId)}/reply`, {
-        method: 'PATCH',
-        body: reply,
-      }).catch(() => {});
-    },
-    []
-  );
 
   const value = useMemo(
     () => ({
       reviews,
       getReviewsForTour,
       getTourRatingStats,
-      addReview,
+      submitReview,
       voteHelpful,
       hasVotedHelpful,
-      deleteReview,
-      addHostReply,
+      showAdminReviews,
     }),
     [
       reviews,
       getReviewsForTour,
       getTourRatingStats,
-      addReview,
+      submitReview,
       voteHelpful,
       hasVotedHelpful,
-      deleteReview,
-      addHostReply,
+      showAdminReviews,
     ]
   );
 
