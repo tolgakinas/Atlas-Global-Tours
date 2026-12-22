@@ -543,33 +543,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <a
-                  href="/blog"
-                  onClick={(e) => { e.preventDefault(); onNavigate('/blog'); }}
-                  className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
-                >
-                  Journal & Field Guides
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/news"
-                  onClick={(e) => { e.preventDefault(); onNavigate('/news'); }}
-                  className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
-                >
-                  Travel News
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/about"
-                  onClick={(e) => { e.preventDefault(); onNavigate('/about'); }}
-                  className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
-                >
-                  About Our Mission
-                </a>
-              </li>
-              <li>
-                <a
                   href="/contact"
                   onClick={(e) => { e.preventDefault(); onNavigate('/contact'); }}
                   className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
@@ -631,6 +604,33 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   Safety & Standards
                 </a>
               </li>
+              <li>
+                <a
+                  href="/news"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/news'); }}
+                  className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
+                >
+                  Travel News
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/blog"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/blog'); }}
+                  className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
+                >
+                  Journal & Field Guides
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/about"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/about'); }}
+                  className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
+                >
+                  About Our Mission
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -664,7 +664,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   onClick={(e) => { e.preventDefault(); onNavigate('/advisor'); }}
                   className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary whitespace-nowrap"
                 >
-                  Advisor Portal (20% Comm)
+                  Advisor Portal
                 </a>
               </li>
               <li>
