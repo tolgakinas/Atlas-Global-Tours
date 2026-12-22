@@ -501,7 +501,7 @@ export const GEORGIA_COMPARISON: DestinationComparison = {
   tours: [
     {
       slug: 'immersive-georgia-armenia-azerbaijan',
-      landmarks: 'Old Tbilisi, Narikala Fortress, Mtskheta, Geghard and Garni in Armenia, Baku’s walled city',
+      landmarks: 'Old Tbilisi, Mtskheta, Kazbegi, Geghard and Garni in Armenia, Baku’s walled city',
       lesserKnown: 'Sighnaghi, Telavi, the cave town of Uplistsikhe, Haghpat and Sanahin monasteries',
       experiences: 'Dinner with an Armenian family, dinner with a Molokan family, winery visit and tasting in Kakheti',
     },
@@ -513,22 +513,23 @@ export const GEORGIA_COMPARISON: DestinationComparison = {
       items: [
         { name: 'Tbilisi', text: 'Well known. The old town’s carved balconies, the sulfur baths and a cable car up to Narikala Fortress.' },
         { name: 'Mtskheta', text: 'Well known. The old capital, a UNESCO World Heritage Site, with Svetitskhoveli Cathedral and the hilltop Jvari Monastery.' },
+        { name: 'Kazbegi', text: 'Well known. The high Caucasus beneath Mount Kazbek, reached by the Georgian Military Road.' },
         { name: 'Telavi and Sighnaghi', text: 'Lesser known. Two towns in the Kakheti wine region, with a market, cobbled streets and views over the Alazani Valley.' },
         { name: 'Uplistsikhe', text: 'Lesser known. A town cut into the rock near Gori, dating back to the 1st millennium BC.' },
       ],
     },
     {
       heading: 'A 10-day guided Georgia, Armenia and Azerbaijan itinerary',
-      intro: 'This is the outline of our tour, for up to 10 travelers. It starts in Yerevan and ends in Baku.',
+      intro: 'This is the outline of our tour, for up to 10 travelers with an officially licensed local guide. It starts in Yerevan and ends in Baku.',
       items: [
         { name: 'Day 1, Yerevan', text: 'Welcome meeting at 1 pm, the Armenian Genocide Memorial, the History Museum and a visit to the brandy factory.' },
         { name: 'Day 2, around Yerevan', text: 'Echmiadzin Cathedral, Zvartnots, the temple of Garni and Geghard Monastery, then dinner with a local family.' },
         { name: 'Day 3, Lake Sevan and Haghpat', text: 'The lake, the forest around Dilijan, the UNESCO-listed monasteries of Haghpat and Sanahin, and dinner with a Molokan family.' },
         { name: 'Day 4, Kakheti', text: 'Across the border to Georgia’s wine region, with a vineyard and winery tour that explains wine made in clay qvevri.' },
         { name: 'Day 5, Sighnaghi', text: 'A hill town above the Alazani Valley and a tasting of organic wines.' },
-        { name: 'Day 6, Tbilisi', text: 'A walk through the old town with a local guide, the cable car, Narikala Fortress and the sulfur baths.' },
-        { name: 'Day 7, Mtskheta', text: 'Jvari Monastery and Svetitskhoveli Cathedral, a short drive from Tbilisi.' },
-        { name: 'Day 8, Gori and Uplistsikhe', text: 'The Stalin Museum and the cave town, then a one-hour evening flight to Baku.' },
+        { name: 'Day 6, Tbilisi and Mtskheta', text: 'The old town with a local guide, the cable car, Narikala Fortress and the sulfur baths, plus Jvari Monastery and Svetitskhoveli Cathedral in Mtskheta.' },
+        { name: 'Day 7, Kazbegi', text: 'North along the Georgian Military Road to the high peaks of the Caucasus, with a night in the Kazbegi region.' },
+        { name: 'Day 8, Gori and Uplistsikhe', text: 'The Stalin Museum and the cave town, then a one-hour evening flight to Baku, included in the price.' },
         { name: 'Day 9, Baku', text: 'The walled city, the Maiden Tower, the Shirvanshahs’ Palace, the Ateshgah fire temple, Yanar Dag and a farewell dinner.' },
         { name: 'Day 10, Baku', text: 'Departure day.' },
       ],
