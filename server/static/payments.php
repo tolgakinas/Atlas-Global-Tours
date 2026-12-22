@@ -70,6 +70,8 @@ function stripe_config() {
 
 class StripeError extends Exception {
     public $status = 0;
+    /** Stripe's error code and the setting it is about, for example "parameter_unknown: amount". */
+    public $reason = '';
 }
 
 /** Calls the Stripe API and returns the decoded answer; throws StripeError otherwise. */
@@ -99,6 +101,9 @@ function stripe_api($cfg, $method, $path, $params = array(), $idempotencyKey = '
     if ($status < 200 || $status >= 300 || !is_array($data)) {
         $error = new StripeError(isset($data['error']['message']) ? $data['error']['message'] : 'No answer from Stripe.');
         $error->status = $status;
+        $detail = isset($data['error']) && is_array($data['error']) ? $data['error'] : array();
+        $reason = array_filter(array(isset($detail['code']) ? $detail['code'] : (isset($detail['type']) ? $detail['type'] : ''), isset($detail['param']) ? $detail['param'] : ''));
+        $error->reason = $status . ' ' . implode(': ', $reason);
         throw $error;
     }
     return $data;
@@ -519,7 +524,7 @@ try {
     $params = array(
         'amount' => $quote['chargeNowCents'], 'currency' => strtolower($quote['currency']),
         // Only methods that confirm at once: the page shows a confirmed booking right after paying.
-        'payment_method_types' => $agency === '' ? array('card', 'klarna') : array('card'),
+        'allowed_payment_method_types' => $agency === '' ? array('card', 'klarna') : array('card'),
         'receipt_email' => $email, 'metadata' => $metadata,
         'description' => "{$order['title']} — " . ($quote['paymentPlan'] === 'full_pay' ? 'full payment' : '10% deposit')
             . " ({$order['guests']} travellers, {$order['date']})",
@@ -528,12 +533,14 @@ try {
         $pi = stripe_api($cfg, 'POST', 'payment_intents', $params);
     } catch (StripeError $e) {
         // Klarna may be off in the account or not offered for this currency or amount.
-        if ($e->status !== 400 || count($params['payment_method_types']) === 1) throw $e;
-        $params['payment_method_types'] = array('card');
+        if ($e->status !== 400 || count($params['allowed_payment_method_types']) === 1) throw $e;
+        $params['allowed_payment_method_types'] = array('card');
         $pi = stripe_api($cfg, 'POST', 'payment_intents', $params);
     }
     send_json(200, array('ok' => true, 'clientSecret' => $pi['client_secret'], 'paymentIntentId' => $pi['id'], 'breakdown' => $quote));
 } catch (StripeError $e) {
     error_log('[payments.php] Creating a payment failed: ' . $e->getMessage());
-    send_json(502, array('ok' => false, 'error' => 'Card payment could not be started. Please try again, or choose bank transfer.'));
+    $answer = array('ok' => false, 'error' => 'Card payment could not be started. Please try again, or choose bank transfer.');
+    if ($cfg['mode'] === 'test') $answer['stripeReason'] = $e->reason;
+    send_json(502, $answer);
 }
