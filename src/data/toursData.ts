@@ -5656,8 +5656,9 @@ const RAW_TOURS_DATA: RawTour[] = [
     "includes": [
       "Pick-up Complimentary service from Airport to Hotel (in our own vehicle)",
       "Accommodations : Unique Boutique Hotels or Brand Hotels",
-      "Meals : All Breakfasts & 3 Dinner",
+      "Meals : All Breakfasts & 3 Dinners",
       "Transportations : Private Mini Bus With A/C.",
+      "Flight from Tbilisi to Baku",
       "Officially licensed local guide with 5+ years of experience",
       "Cooking Class",
       "Entrance Fees : Sites Stated Above"
@@ -5668,7 +5669,7 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Travel insurance",
       "Personal Expenses such as shopping, bar bills, hot shower, telephone, laundry, titbits etc",
       "Tips & Gestures",
-      "Flights not Stated above :"
+      "Flights not stated above"
     ],
     "adventure_level": 3,
     "culture_level": 5,
@@ -5682,8 +5683,8 @@ const RAW_TOURS_DATA: RawTour[] = [
     "travel_style": "Small Group Cultural Immersion",
     "best_time": "May – June & September – October",
     "meals_breakfasts": 9,
-    "meals_lunches": 6,
-    "meals_dinners": 5,
+    "meals_lunches": 0,
+    "meals_dinners": 3,
     "daysList": [
       {
         "id": "day-immersive-georgia-armenia-azarbaijan-1",
@@ -5739,7 +5740,7 @@ const RAW_TOURS_DATA: RawTour[] = [
         "tour_id": "tour-immersive-georgia-armenia-azarbaijan",
         "day_number": 8,
         "title": "BAKU CITY - Gori & Birthplace of Stalin & Uplistsikhe",
-        "body": "Today we have early departure from the Kazbegi region to Gori. Visit the Stalin Museum and Uplistsikhe, an unusual cave town dating back to 1st millennium BC.\n\nWe have a late 1 hour flight to BAKU today. We check-in to our hotel and having rest and get ready for an amazing day in Capital city of Azerbaijan tomorrow.\n\nHotel\n\nSheraton Baku Intourist or Similar\n\nMeal\n\nBreakfast ( included )\n\ninclusions\n\nGori - Stalin Museum visit\n\nCave Town Visit\n\nTransportation\n\n1 hour Flight"
+        "body": "Today we have early departure from the Kazbegi region to Gori. Visit the Stalin Museum and Uplistsikhe, an unusual cave town dating back to 1st millennium BC.\n\nWe have a late 1 hour flight to BAKU today. We check-in to our hotel and having rest and get ready for an amazing day in Capital city of Azerbaijan tomorrow.\n\nHotel\n\nSheraton Baku Intourist or Similar\n\nMeal\n\nBreakfast ( included )\n\ninclusions\n\nGori - Stalin Museum visit\n\nCave Town Visit\n\nTransportation\n\n1 hour Flight ( included )"
       },
       {
         "id": "day-immersive-georgia-armenia-azarbaijan-9",

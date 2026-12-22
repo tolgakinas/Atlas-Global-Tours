@@ -529,7 +529,7 @@ export const GEORGIA_COMPARISON: DestinationComparison = {
         { name: 'Day 5, Sighnaghi', text: 'A hill town above the Alazani Valley and a tasting of organic wines.' },
         { name: 'Day 6, Tbilisi and Mtskheta', text: 'The old town with a local guide, the cable car, Narikala Fortress and the sulfur baths, plus Jvari Monastery and Svetitskhoveli Cathedral in Mtskheta.' },
         { name: 'Day 7, Kazbegi', text: 'North along the Georgian Military Road to the high peaks of the Caucasus, with a night in the Kazbegi region.' },
-        { name: 'Day 8, Gori and Uplistsikhe', text: 'The Stalin Museum and the cave town, then a one-hour evening flight to Baku.' },
+        { name: 'Day 8, Gori and Uplistsikhe', text: 'The Stalin Museum and the cave town, then a one-hour evening flight to Baku, included in the price.' },
         { name: 'Day 9, Baku', text: 'The walled city, the Maiden Tower, the Shirvanshahs’ Palace, the Ateshgah fire temple, Yanar Dag and a farewell dinner.' },
         { name: 'Day 10, Baku', text: 'Departure day.' },
       ],

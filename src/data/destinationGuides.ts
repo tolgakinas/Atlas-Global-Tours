@@ -336,7 +336,7 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
       {
         question: 'Can you visit Georgia, Armenia and Azerbaijan in one trip?',
         answer:
-          'Yes, but the land border between Armenia and Azerbaijan is closed, so routes pass through Georgia. Our tour goes from Armenia to Georgia by road and then flies from Tbilisi to Baku.',
+          'Yes, but the land border between Armenia and Azerbaijan is closed, so routes pass through Georgia. Our tour goes from Armenia to Georgia by road and then flies from Tbilisi to Baku. That flight is included in the price.',
       },
       {
         question: 'When is the best time to visit Georgia?',
