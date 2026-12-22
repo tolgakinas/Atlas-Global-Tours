@@ -318,7 +318,7 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
     seoTitle: 'Small Group Georgia Tours: Tbilisi & Wine Country',
     heading: 'Small group Georgia tours',
     intro: [
-      'Our small group Georgia tour takes up to 10 travelers and a licensed local guide to Tbilisi, the old capital of Mtskheta and the wine region of Kakheti, as part of a 10-day journey through Georgia, Armenia and Azerbaijan.',
+      'Our small group Georgia tour takes up to 10 travelers and a licensed local guide to Tbilisi, the wine region of Kakheti and the high mountains of Kazbegi, as part of a 10-day journey through Georgia, Armenia and Azerbaijan.',
       'It joins famous landmarks with places fewer visitors reach, such as the hill town of Sighnaghi and the cave town of Uplistsikhe. In Armenia, before you reach Georgia, you have dinner in two family homes.',
     ],
     comparison: GEORGIA_COMPARISON,
@@ -326,12 +326,12 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
       {
         question: 'Are there guided cultural itineraries in Georgia that include both well-known landmarks and lesser-known destinations?',
         answer:
-          'Yes. Our 10-day tour of Georgia, Armenia and Azerbaijan spends five days in Georgia, with a maximum of 10 travelers. It visits well-known places such as old Tbilisi and Mtskheta, and lesser-known ones such as Telavi, Sighnaghi and the cave town of Uplistsikhe.',
+          'Yes. Our 10-day tour of Georgia, Armenia and Azerbaijan spends five days in Georgia, with a maximum of 10 travelers. It visits well-known places such as old Tbilisi, Mtskheta and Kazbegi, and lesser-known ones such as Telavi, Sighnaghi and the cave town of Uplistsikhe.',
       },
       {
         question: 'How many days do you need in Georgia?',
         answer:
-          'Four or five days cover Tbilisi, Mtskheta and the Kakheti wine region. Allow a week or more if you also want to see the high Caucasus around Kazbegi or Svaneti.',
+          'Five days cover Tbilisi, Mtskheta, the Kakheti wine region and Kazbegi, which is what our tour does. Allow a week or more if you also want to see Svaneti in the northwest.',
       },
       {
         question: 'Can you visit Georgia, Armenia and Azerbaijan in one trip?',
