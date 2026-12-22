@@ -4762,11 +4762,13 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Complimentary Arrival Transfer",
       "Tour Leader / Tour Guide Escorts during the tour",
       "Cooking Class",
-      "Some domestic flight Cairo to Abu Simbel",
-      "international flight Cairo to amman"
+      "Welcome Dinner in Cairo",
+      "Domestic Flights: Cairo to Aswan and Hurghada to Cairo",
+      "International Flight: Cairo to Amman"
     ],
     "excludes": [
       "Travel insurance",
+      "Hot air balloon ride in Luxor (optional, at extra cost)",
       "Tips & Gestures",
       "Personal Expenses"
     ],
@@ -4790,14 +4792,14 @@ const RAW_TOURS_DATA: RawTour[] = [
         "tour_id": "immersive-egypt-jordan",
         "day_number": 1,
         "title": "Ahlan Wa Sahlan – Welcome to Egypt!",
-        "body": "Ahlan wa Sahlan! Welcome to Cairo, the vibrant capital of Egypt. Upon arrival at Cairo International Airport, please look for our Atlas Global Tours sign — our representative will greet you and provide your complimentary transfer to the hotel.\n\n\n\nAt 6:00 PM, join your Tour Leader and fellow travelers for a welcome meeting, where you’ll receive important information about your upcoming journey.\n\n\n\nThis afternoon, your Tour Leader will introduce you to the city with a short orientation walk. If you’re not too tired after your travels, you’re invited to join an optional group dinner at a traditional Egyptian restaurant — a perfect opportunity to enjoy local flavors and get to know your travel companions.\n\n\n\nMeal : Welcome Dinner Included\n\n\n\nOvernight : Ramses Hilton hotel Cairo or Similar"
+        "body": "Ahlan wa Sahlan! Welcome to Cairo, the vibrant capital of Egypt. Upon arrival at Cairo International Airport, please look for our Atlas Global Tours sign — our representative will greet you and provide your complimentary transfer to the hotel.\n\n\n\nAt 6:00 PM, join your Tour Leader and fellow travelers for a welcome meeting, where you’ll receive important information about your upcoming journey.\n\n\n\nThis afternoon, your Tour Leader will introduce you to the city with a short orientation walk. Afterwards, join the group for a welcome dinner at a traditional Egyptian restaurant — a perfect opportunity to enjoy local flavors and get to know your travel companions.\n\n\n\nMeal : Welcome Dinner Included\n\n\n\nOvernight : Ramses Hilton hotel Cairo or Similar"
       },
       {
         "id": "day-immersive-egypt-jordan-2",
         "tour_id": "immersive-egypt-jordan",
         "day_number": 2,
         "title": "Grand Egyptian Museum & Cooking Class",
-        "body": "Good morning, Great Adventurer ! After a delicious breakfast, begin your day with a visit to one of the world’s most iconic sites the Great Pyramids of Cheops, Chephren, and Mykerinus one of the Seven Wonders of the Ancient World, and the mysterious Sphinx and Valley Temple of King Khafre.\n\n\n\nContinue your journey through Egypt’s fascinating past at the Grand Egyptian Museum, home to an unparalleled collection of ancient artifacts. Discover the treasures of Tutankhamun, including his legendary golden mask, and gain a deeper appreciation for the artistry and achievements of ancient Egyptian civilization.\n\n\n\nToday, you will discover the rich flavors of Egyptian cuisine with a local family. Enjoy a hands-on and authentic culinary experience, learn traditional recipes, and share a delicious homemade meal together. It will be an unforgettable cultural experience and a wonderful opportunity to connect with local life. \n\n\n\nMeal : Breakfast & Cooking Class\n\n\n\nOvernight : Ramses Hilton Hotel Cairo or Similar"
+        "body": "Good morning, Great Adventurer ! After a delicious breakfast, begin your day with a visit to one of the world’s most iconic sites the Great Pyramids of Cheops, Chephren, and Mykerinus one of the Seven Wonders of the Ancient World, and the mysterious Sphinx and Valley Temple of King Khafre.\n\n\n\nContinue your journey through Egypt’s fascinating past at the Grand Egyptian Museum, home to an unparalleled collection of ancient artifacts. Discover the treasures of Tutankhamun, including his legendary golden mask, and gain a deeper appreciation for the artistry and achievements of ancient Egyptian civilization.\n\n\n\nHistoric Cairo is also part of your time in the city. Your Tour Leader will choose the best moment for it during your stay.\n\n\n\nToday, you will discover the rich flavors of Egyptian cuisine with a local family. Enjoy a hands-on and authentic culinary experience, learn traditional recipes, and share a delicious homemade meal together. It will be an unforgettable cultural experience and a wonderful opportunity to connect with local life. \n\n\n\nMeal : Breakfast & Cooking Class\n\n\n\nOvernight : Ramses Hilton Hotel Cairo or Similar"
       },
       {
         "id": "day-immersive-egypt-jordan-3",
@@ -4832,7 +4834,7 @@ const RAW_TOURS_DATA: RawTour[] = [
         "tour_id": "immersive-egypt-jordan",
         "day_number": 7,
         "title": "Hurghada - Valley The King",
-        "body": "Start your day with an unforgettable hot air balloon ride over the West Bank of Luxor, drifting above the Nile and the ancient monuments as the desert landscape glows in the early morning light.\n\n\n\nVisit the famous Valley of the Kings, the royal burial ground where more than 60 pharaohs of ancient Egypt were laid to rest in tombs carved deep into the desert cliffs.\n\n\n\nToday we have 4 hours drive to Hurghada.\n\n\n\nAccommodation : Hurghada Marriott Beach Resort or Similar"
+        "body": "Early risers can add an optional hot air balloon ride over the West Bank of Luxor (not included in the tour price), drifting above the Nile and the ancient monuments as the desert landscape glows in the early morning light.\n\n\n\nVisit the famous Valley of the Kings, the royal burial ground where more than 60 pharaohs of ancient Egypt were laid to rest in tombs carved deep into the desert cliffs. On the West Bank, also see the Temple of Queen Hatshepsut and the Colossi of Memnon.\n\n\n\nToday we have 4 hours drive to Hurghada.\n\n\n\nAccommodation : Hurghada Marriott Beach Resort or Similar"
       },
       {
         "id": "day-immersive-egypt-jordan-8",
@@ -5865,7 +5867,7 @@ const RAW_TOURS_DATA: RawTour[] = [
         "tour_id": "immersive-egypt",
         "day_number": 2,
         "title": "Grand Egyptian Museum & Cooking Class",
-        "body": "Good morning, Great Adventurer ! After a delicious breakfast, begin your day with a visit to one of the world’s most iconic sites — the Great Pyramids of Cheops, Chephren, and Mykerinus one of the Seven Wonders of the Ancient World, and the mysterious Sphinx and Valley Temple of King Khafre. \n\n\n\nContinue your journey through Egypt’s fascinating past at the Grand Egyptian Museum, home to an unparalleled collection of ancient artifacts. Discover the treasures of Tutankhamun, including his legendary golden mask, and gain a deeper appreciation for the artistry and achievements of ancient Egyptian civilization.\n\n\n\nToday, you will discover the rich flavors of Egyptian cuisine with a local family. Enjoy a hands-on and authentic culinary experience, learn traditional recipes, and share a delicious homemade meal together. It will be an unforgettable cultural experience and a wonderful opportunity to connect with local life.\n\n\n\nMeal : Breakfast & Cooking Class\n\n\n\nOvernight : Ramses Hilton Hotel Cairo or Similar"
+        "body": "Good morning, Great Adventurer ! After a delicious breakfast, begin your day with a visit to one of the world’s most iconic sites — the Great Pyramids of Cheops, Chephren, and Mykerinus one of the Seven Wonders of the Ancient World, and the mysterious Sphinx and Valley Temple of King Khafre. \n\n\n\nContinue your journey through Egypt’s fascinating past at the Grand Egyptian Museum, home to an unparalleled collection of ancient artifacts. Discover the treasures of Tutankhamun, including his legendary golden mask, and gain a deeper appreciation for the artistry and achievements of ancient Egyptian civilization.\n\n\n\nHistoric Cairo is also part of your time in the city. Your Tour Leader will choose the best moment for it during your stay.\n\n\n\nToday, you will discover the rich flavors of Egyptian cuisine with a local family. Enjoy a hands-on and authentic culinary experience, learn traditional recipes, and share a delicious homemade meal together. It will be an unforgettable cultural experience and a wonderful opportunity to connect with local life.\n\n\n\nMeal : Breakfast & Cooking Class\n\n\n\nOvernight : Ramses Hilton Hotel Cairo or Similar"
       },
       {
         "id": "day-immersive-egypt-3",
