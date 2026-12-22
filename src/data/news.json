@@ -1,6 +1,89 @@
 {
-  "updatedAt": "2026-12-21T13:17:37Z",
+  "updatedAt": "2026-12-22T12:50:53Z",
   "items": [
+    {
+      "id": "79c5d247f382fcfe",
+      "sourceId": "google-news-turkiye",
+      "title": "How 52 Million Visitors Are Changing Group Travel in Turkey",
+      "url": "https://techfinancials.co.za/2026/12/22/how-52-million-visitors-are-changing-group-travel-in-turkey/",
+      "summary": "Official figures show that the planning behind group travel in Turkey has become a bigger job than it was a few years ago",
+      "publisher": "TechFinancials",
+      "publisherUrl": "https://techfinancials.co.za",
+      "via": "CBMiogFBVV95cUxObG5wdjVQQTNrMFNSUk9qZWxINmFtSzJJQ181OW8tS3p2b09DLXJ0SjV1M09hQXJSM2xvcVY2dTBMemVjNm5DN0N4aWJkM3VaZ1hlbW12TWsxQ29uN0JCY0Y5NEZucHJwVjJhQXVlaEJRc3l6WWVZQVVwYlhIV3RmRVNVaXNfY2VqZk9acjNsOG5XeTdwa1F5cktJUFpqZEFqS0HSAaoBQVVfeXFMTVhob1dNTHF2M1FoQ2lmMG5QNFNzcmwzcFlObmlEa0dIUlNla0tvYlE2M0M1YUlIanZwajFwVmdMLWFSLWF6NFR5OG9td2dsczBfakhlcjZZMUVPd2JNQ3NZRktWd3BRejdTQXlUUGVRRFhER2diYWh0akhiWmJhNWZZbUdSRU1tMUwwZGlJMi11Zk9SOU5lYUlmdjJaNDBoZzdiSi1GNFpocUE",
+      "publishedAt": "2026-12-22T09:26:40.000Z",
+      "image": "https://techfinancials.co.za/wp-content/uploads/2026/12/Group-Travel-in-Turkey.jpg",
+      "loadedAt": "2026-12-22T12:50:53Z",
+      "keywords": [
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
+    {
+      "id": "7ee7c0a3b2dffbc1",
+      "sourceId": "cntraveler",
+      "title": "Why a Nile River Cruise Should Be on Every Birder’s Bucket List",
+      "url": "https://www.cntraveler.com/story/why-a-nile-river-cruise-should-be-on-every-birders-bucket-list",
+      "summary": "Writer Nicholas DeRenzo follows the lead of the ancient Egyptians to appreciate the Nile River's abundant birdlife.",
+      "author": "Nicholas DeRenzo",
+      "publishedAt": "2026-12-21T19:17:56.000Z",
+      "image": "https://media.cntraveler.com/photos/6b295e48b1c0e85bf4d592b1/16:9/w_1280,c_limit/Osiris-Nile-River-Sun-Glare-Egypt.jpg",
+      "loadedAt": "2026-12-22T12:50:53Z",
+      "keywords": [
+        "Cruise",
+        "History",
+        "Cruises"
+      ],
+      "destinations": [
+        "egypt"
+      ],
+      "places": [
+        "Nile"
+      ]
+    },
+    {
+      "id": "9a3ae2e65de39608",
+      "sourceId": "google-news-turkiye",
+      "title": "Beyond Istanbul: Why Konya Should Be on Your Türkiye Travel Bucket List",
+      "url": "https://propakistani.pk/2026/12/21/beyond-istanbul-why-konya-should-be-on-your-turkiye-travel-bucket-list/",
+      "summary": "",
+      "publisher": "ProPakistani",
+      "publisherUrl": "https://propakistani.pk",
+      "via": "CBMiqgFBVV95cUxNeTlvUW16WGxNdTAwMUlyc0JKZ3N6bWozWWlJLWdRZ05Eek92OUQtWnJGOHF0NWE4ekZfTHN0V0pVV2RqMzFtbHZKYktiSmJYWEhrSlQ4aG41LTZZRXBjdTB6V3lpWUxwV05NTDUwOG8zRnVrUGYzMUU3djdzdlNfSG5QdTltdWU1NDBhZWtCcUlOd0FGeWdEMnRpTFVCbmkyZVh3Qjd1RXNaQdIBrwFBVV95cUxPZmNXUGlYVWQwQ2pRczIwZWZGeW1NeDVxWWFtLVhoNnFYeUdBWE1qWTl2UlVTMlNTdnE5V0RVZlZpUU5VVUxMUklxZ0xBU2ZTUFBmaEZ6YzJmd3FoVUMzbTBoZ3lPVWdTZVhhNFQ5TU9YSmtja0xORmIzR0pvOEdSZXZ3NkNfbXFTQ3MtN3lGR25BU3lJNmpDWVdKMDZFM2gyUm14OFVqWHIzZ09lU1FB",
+      "publishedAt": "2026-12-21T14:04:53.000Z",
+      "loadedAt": "2026-12-22T12:50:53Z",
+      "keywords": [
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Istanbul"
+      ]
+    },
+    {
+      "id": "05e9e69556e6a675",
+      "sourceId": "google-news-turkiye",
+      "title": "Turkey issues coronavirus travel advisory for public",
+      "url": "https://en.yenisafak.com/turkiye/turkey-issues-coronavirus-travel-advisory-for-public-3513803",
+      "summary": "Health minister asks citizens to cancel or postpone international travel plans",
+      "publisher": "Yeni Safak English",
+      "publisherUrl": "https://en.yenisafak.com",
+      "via": "CBMimAFBVV95cUxPUXRXR0JNS2xTR3R3QnFaNGZlc3pHbXhuOWVkeTExbWFNakoxUlJRVUpOeGFOUWNSUVJXbTY1THpaNjJMRXpwcUE1alY3SkVfdlBWRDl3T1dPMWg5ME9qbXJ0VmpDMW1EY3RtMkxVS0x1N2FVZWtFVWJnYl9ET2RHaG9taDZib3R1MWpxRE1CS1N2aTc2WHpFTQ",
+      "publishedAt": "2026-12-21T09:32:01.000Z",
+      "image": "https://img.piri.net/resim/imagecrop/2020/03/12/11/04/resized_52248-1824_eng_picture_20200311_20969215_20969210.jpg",
+      "loadedAt": "2026-12-22T12:50:53Z",
+      "keywords": [
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
     {
       "id": "a4d72f0841d53ac2",
       "sourceId": "google-news-turkiye",
@@ -39,6 +122,26 @@
       ],
       "destinations": [
         "japan"
+      ],
+      "places": []
+    },
+    {
+      "id": "5ce69e13f4c057a3",
+      "sourceId": "google-news-turkiye",
+      "title": "Turkey foresees to host nearly 52M tourists in 2019",
+      "url": "https://en.yenisafak.com/life/turkey-foresees-to-host-nearly-52m-tourists-in-2019-3504722",
+      "summary": "Turkish parliament speaker Mustafa Şentop says Turkey's tourist number target is 75M in 2023",
+      "publisher": "Yeni Safak English",
+      "publisherUrl": "https://en.yenisafak.com",
+      "via": "CBMikwFBVV95cUxQZmF1dFNEaVlqbDNNVnVFYkMtNkpTOUw2M2Z3WnpacUo2VFpvbUxfaTd1cEJRa1hnUUZGamI1QVpES1I1VnItMWhtYjFQVE1wRGU3VnRNTlNfWXlQRG1ST1NvQ2JHNmd1eWpqTU9CZGxobjBMNjhKM1pjb3R0QmJnYWw5dlJXUlo2NGFnb05hb2tkcXM",
+      "publishedAt": "2026-12-20T01:03:02.000Z",
+      "image": "https://img.piri.net/resim/imagecrop/2019/11/08/11/31/resized_f0860-561bd35a56gd6f5g5dfg.jpg",
+      "loadedAt": "2026-12-22T12:50:53Z",
+      "keywords": [
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
       ],
       "places": []
     },
@@ -118,6 +221,27 @@
       "loadedAt": "2026-12-18T11:28:34Z",
       "keywords": [
         "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
+    {
+      "id": "329275407cd07a4e",
+      "sourceId": "google-news-turkiye",
+      "title": "Turkey Develops Four Marinas in Datça, Aydıncık, Tekirdağ, and Haliç to Boost Coastal Tourism",
+      "url": "https://www.travelandtourworld.com/news/article/turkey-builds-four-marinas-in-datca-aydincik-tekirdag-and-halic-for-year-round-yachting/",
+      "summary": "Turkey is adding 943 new yacht berths across Datça, Aydıncık, Tekirdağ, and Haliç. Discover nearby coastal attractions, visiting hours, and entry fees for travelers.",
+      "publisher": "Travel And Tour World",
+      "publisherUrl": "https://www.travelandtourworld.com",
+      "via": "CBMi0gFBVV95cUxOek1XdEZkSjNWTXF5Wkl5aE9BZnVXWE9rQnFoX18tZUpXVWcxLW02QVhWb1R0dHljTU5mbG5qQmY1U3FHNDBmNmJVZ2tCS3JxcHdaelFDVXQtQWlwZWJFTDRiNW5RX0ZrZzRCR3h1TXdRU0tIRk5hbjJxeHdVMklYUGF3VmJmaGIwOUZQTGJ2RWxWeVczTnEyOEg4d0QybW9jVzBVMUt1Y1JkdTVJLXJ1eWdhcXhrV1ZwSHlqbUdTbVExRFkya013ZXVfM3k4U0xxZEE",
+      "publishedAt": "2026-12-15T23:50:20.000Z",
+      "image": "https://www.travelandtourworld.com/wp-content/uploads/2026/12/Turkey.jpg",
+      "loadedAt": "2026-12-22T12:50:53Z",
+      "keywords": [
+        "Türkiye",
+        "Beaches & Islands"
       ],
       "destinations": [
         "turkiye"
@@ -764,116 +888,6 @@
         "montenegro"
       ],
       "places": []
-    },
-    {
-      "id": "47e33e7bb2e21fb2",
-      "sourceId": "google-news-turkiye",
-      "title": "Türkiye, Montenegro scrap 18-year visa-free travel agreement",
-      "url": "https://www.hurriyetdailynews.com/turkiye-montenegro-scrap-18-year-visa-free-travel-agreement-229909",
-      "summary": "Türkiye has imposed a visa requirement on Montenegrin citizens, following Podgorica’s move to introduce visa requirements for Turkish nationals, effectively ending an 18-year mutual visa-exemption agreement between the two countries.",
-      "publisher": "Hürriyet Daily News",
-      "publisherUrl": "https://www.hurriyetdailynews.com",
-      "via": "CBMiogFBVV95cUxOVmVoQllPLVduT2xHZnhta2FFZGlodFhDcG5TZ084QzlmQmJNTDh5M0JVOUQ3TE4wdXgyMDU2UUsxWmRvM1I0NkwzRzRRdTFOQVZYcEJqTWx1YVMtNmNZdF96dmt3S2ktUXl6eXZTc3JxVDZCdXNtUG1pVVVfNHhJdEFHS1dYbTlRdlFHcVF3ak1hOVNKSU5rUVRfUUg2RDNhd2c",
-      "publishedAt": "2026-11-27T08:00:00.000Z",
-      "image": "https://image.hurimg.com/i/hurriyet/75/200x200/6b09405df90143abc1140584.jpg",
-      "loadedAt": "2026-12-15T08:28:53Z",
-      "updatedAt": "2026-12-17T11:47:57Z",
-      "keywords": [
-        "Montenegro",
-        "Türkiye"
-      ],
-      "destinations": [
-        "turkiye",
-        "montenegro"
-      ],
-      "places": []
-    },
-    {
-      "id": "ab6f00e094c234f3",
-      "sourceId": "google-news-turkiye",
-      "title": "Turkey suspends visa-free travel for Montenegrin citizens",
-      "url": "https://www.turkishminute.com/2026/11/27/turkey-suspends-visa-free-travel-for-montenegrin-citizens/",
-      "summary": "Turkey suspended visa-free entry for Montenegrin citizens possessing ordinary passports on Friday, following Montenegro’s decision to require visas for Turkish nationals from November 1. The decision, signed by President Recep Tayyip Erdoğan and published in Turkey’s Official Gazette on November…",
-      "publisher": "Turkish Minute",
-      "publisherUrl": "https://www.turkishminute.com",
-      "via": "CBMioAFBVV95cUxPN2VzSTZ6T21kMkpvTi1xVTRYTkwyVzE3ZHhLRi1hTFdGYk5IeXJ1aXY5Rkwyb1ZUdi1ZcHk1c3VXcVpCa0paZk14bDNYZWwyeUlpRXNDZ1RXWGZjMmlzSU5pMFVBZ1Q5UktFNW9HcWw5eVFYSjliNEVmeVh6RkV2aEtXdEFmS0VEa2pVYVRzVjlRS0VfUjV0SWtxN0RKVWN20gGmAUFVX3lxTFBMMmkwSEdTMnRHWnFpeHVKemdOekFYU0xuNGstbUFmVjUyWV9TQWMtY3J2eGp3UGlFeC12X0U1N2hIall2Qjg2bXdfQ3dCelZ1RVkxSGhSVWhEa2Q4anBOYmZJWU9IcG43TVFVcXBEa0RSUHE1eW1ncjNockhSaFBEZDhzTFVNb2pBaVhZWlh3MkdmTEgzZGd4YnJKNWRlcm1FcmxVaVE",
-      "publishedAt": "2026-11-27T08:00:00.000Z",
-      "image": "https://www.turkishminute.com/wp-content/uploads/2026/06/AFP__20091219__Par2957769__v2003__MidRes__SerbiaEuVisa.jpg",
-      "loadedAt": "2026-12-18T11:28:34Z",
-      "keywords": [
-        "Montenegro",
-        "Türkiye"
-      ],
-      "destinations": [
-        "turkiye",
-        "montenegro"
-      ],
-      "places": []
-    },
-    {
-      "id": "b5bddd7274c0f62c",
-      "sourceId": "google-news-turkiye",
-      "title": "Antalya targets year-round tourism with EXPO plan",
-      "url": "https://www.hurriyetdailynews.com/antalya-targets-year-round-tourism-with-expo-plan-229875",
-      "summary": "Culture and Tourism Minister Mehmet Nuri Ersoy has announced the Mediterranean province of Antalya’s EXPO grounds will host international congresses and fairs in winter and spring to boost visitor numbers.",
-      "publisher": "Hürriyet Daily News",
-      "publisherUrl": "https://www.hurriyetdailynews.com",
-      "via": "CBMilAFBVV95cUxOTXg5MWFUOWJfYmNVaVBnbENNTGozdl9Xb0NwbUNxMDF0cXVIcGFNc3dyLXBqWUtubkJWeE1TVjRwczA4LWZSSlVGUzRoNnA2SkRiQ2dLcG92ZmJMb2p3bW8wV2V4TVlicktHemZNRVE3djl4N2UyX0F2SW8zYzZtMVlFVWk1dF93ZGFoQjhINEtPTEVD",
-      "publishedAt": "2026-11-26T08:04:13.000Z",
-      "image": "https://image.hurimg.com/i/hurriyet/75/200x200/6b081211bb1c24f618126d60.jpg",
-      "loadedAt": "2026-12-20T10:56:48Z",
-      "keywords": [
-        "Culture",
-        "Winter Travel"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": [
-        "Antalya"
-      ]
-    },
-    {
-      "id": "2bdf3c3d80ea8c68",
-      "sourceId": "google-news-turkiye",
-      "title": "Turkish Tourism Ends October and First Ten Months of 2026 in Negative Territory | Revenue Target Revised Downward",
-      "url": "https://money-tourism.gr/en/turkish-tourism-ends-october-and-first-ten-months-of-2026-in-negative-territory-revenue-target-revised-downward/",
-      "summary": "",
-      "publisher": "money-tourism.gr",
-      "publisherUrl": "https://money-tourism.gr",
-      "via": "CBMi1wFBVV95cUxOT3pDWXNHc25sUW1YeUdKTDBYVGNnZzh1alV4R0lHT1B0Z0pObnBWWEoyUzFlOUlyNGZFRzM5dVF1MXNaZU9ZS3licFVjUy10azFOWWlZb3hjWGdRaHZMUGxKc05wd3pTWGFlSzJ2MUlYWTFXRFNJMU1aWktsdEhUdEdMTW9zMmt4dlN5bVlnVmlSczZMTnc2X1dwaTNETjl4a1Rjelo3QmVRWDB3N2ZCMFhEdG9kc3J0c2QtSnF2UTFjR0hpRlNSOGpVbkFQTzBnZlc4ME9QTQ",
-      "publishedAt": "2026-11-25T08:00:00.000Z",
-      "loadedAt": "2026-12-16T01:23:40Z",
-      "keywords": [
-        "Türkiye"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": []
-    },
-    {
-      "id": "4794ae159f303788",
-      "sourceId": "google-news-turkiye",
-      "title": "The ancient mysteries of Göbekli Tepe",
-      "url": "https://canadiangeographic.ca/articles/the-ancient-mysteries-of-gobekli-tepe/",
-      "summary": "More than 11,000 years after its construction, an archaeological site in southeastern Türkiye continues to reshape our understanding of early human civilization\n",
-      "publisher": "Canadian Geographic",
-      "publisherUrl": "https://canadiangeographic.ca",
-      "via": "CBMigwFBVV95cUxNTWhIRndQNUJDOEN3WUxFdVJLbHkyS01ZSmRwVW9ITGVPR2tmaDl0THVPWmdwUjhMOV9pZUR6YlJDUld6ZTA3bG9DZVBDVGJqOU9ldWJRN2taY1M5bW1USi11ZUIwVWVTcWd3NGZXblA5T0VNcnU2Qi1UZnJDZVBlNU93TQ",
-      "publishedAt": "2026-11-24T08:00:00.000Z",
-      "image": "https://canadiangeographic.ca/wp-content/uploads/2026/11/IMG_7467-1200x900.jpeg",
-      "loadedAt": "2026-12-15T08:28:53Z",
-      "keywords": [
-        "Türkiye",
-        "History"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": [
-        "Göbekli Tepe"
-      ]
     }
   ]
 }
