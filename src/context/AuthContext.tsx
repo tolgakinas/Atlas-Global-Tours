@@ -260,6 +260,7 @@ interface AuthContextType {
   advisorRegister: (data: Omit<RegisteredAdvisor, 'id' | 'joinedDate'>) => RegisteredAdvisor;
   advisorLogout: () => void;
   createAdvisorBooking: (params: {
+    reference?: string;
     tourCode?: string;
     tourId: string;
     tourSlug: string;
@@ -978,6 +979,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   // Create Consultant Booking with client passenger manifest and adjusted commission
   const createAdvisorBooking = (params: {
+    reference?: string;
     tourCode?: string;
     tourId: string;
     tourSlug: string;
@@ -1006,7 +1008,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       tourId: params.tourId,
       tourSlug: params.tourSlug,
     });
-    const reference = generateBookingReference(resolvedTourCode, params.departureDate);
+    const reference = params.reference || generateBookingReference(resolvedTourCode, params.departureDate);
 
     const advisor = currentAdvisor || {
       id: 'adv-guest',

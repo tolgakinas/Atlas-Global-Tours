@@ -1,4 +1,6 @@
 import React, { useState, useMemo } from 'react';
+import { finalizeCardPayment, StripePaymentForm } from '../components/StripePaymentForm';
+import { useCardPayment } from '../utils/cardPayment';
 import {
   Briefcase,
   User,
@@ -40,9 +42,11 @@ import {
   computePromoDiscountCents,
   formatExactCurrency,
   MULTI_DAY_FULL_PAY_DISCOUNT_PERCENT,
+  type AppliedPromoInput,
+  calculatePaymentPlan,
+  evaluateBookingCutoff,
   resolveDayTourDepartureTime,
   resolveTourTimezoneOffsetMinutes,
-  type AppliedPromoInput,
 } from '../utils/paymentPlans';
 import {
   formatPromoBenefitLabel,
@@ -50,7 +54,7 @@ import {
   type PublicPromoSummary,
 } from '../utils/promoCodes';
 import { sendAdminBookingNotification } from '../utils/bookingNotifications';
-import { resolveTourCode } from '../utils/bookingReference';
+import { generateBookingReference, resolveTourCode } from '../utils/bookingReference';
 import {
   filterUpcomingDepartures,
   getTodayIsoDate,
@@ -152,6 +156,13 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
   const [bookingSuccessMsg, setBookingSuccessMsg] = useState(false);
   const [bookingError, setBookingError] = useState('');
 
+  // Card payment, once it is set up and advisor payment codes exist
+  const cardPayment = useCardPayment();
+  const [payByCard, setPayByCard] = useState(true);
+  const [advisorCode, setAdvisorCode] = useState('');
+  const [cardCheckoutKey, setCardCheckoutKey] = useState<string | null>(null);
+  const [createdPaid, setCreatedPaid] = useState(false);
+
   // Sync clients array when guestCount changes
   const handleGuestCountChange = (newCount: number) => {
     setGuestCount(newCount);
@@ -194,7 +205,17 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
   // Set default date when tour changes (never a past date)
   React.useEffect(() => {
     if (availableDepartures.length > 0) {
-      setSelectedDate(availableDepartures[0].start_date);
+      const timezoneOffsetMinutes = resolveTourTimezoneOffsetMinutes(selectedTour);
+      const isDay = selectedTour.tour_type === 'day' || selectedTour.days === 1;
+      const firstOpen = availableDepartures.find(
+        (d) =>
+          evaluateBookingCutoff(d.start_date, new Date(), {
+            isDayTour: isDay,
+            departureTime: isDay ? resolveDayTourDepartureTime(selectedTour, d) : null,
+            timezoneOffsetMinutes,
+          }).instantBookingAllowed
+      );
+      setSelectedDate((firstOpen || availableDepartures[0]).start_date);
     } else {
       setSelectedDate(getTodayIsoDate());
     }
@@ -440,14 +461,39 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
     }
   };
 
+  // The card form stays open only while the booking it was opened for is unchanged
+  const checkoutKey = JSON.stringify([selectedTour?.id, selectedDate, guestCount, clients, activePromoCode, applyFullPayDiscount, commissionRate, advisorCode, specialRequests]);
+  const cardCheckoutOpen = cardPayment.advisors && payByCard && cardCheckoutKey === checkoutKey;
+
   // Handle Booking Submission
-  const handleBookSubmit = async (e: React.FormEvent) => {
+  const handleBookSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setBookingError('');
-    if (!commissionAgreed) {
+    if (!commissionAgreed || !clients[0]?.firstName || !clients[0]?.lastName) return;
+    if (cardPayment.advisors && payByCard) {
+      setCardCheckoutKey(checkoutKey);
       return;
     }
+    void submitBooking();
+  };
 
+  // Paid by card first: the server has already charged the net price.
+  const finishCardBooking = async (paymentIntentId: string) => {
+    const problem = `Your payment may have gone through, but we could not finish the booking. Please do not pay again. Email info@atlasglobaltours.com with this payment number: ${paymentIntentId}`;
+    try {
+      const wanted = generateBookingReference(resolveTourCode(selectedTour), selectedDate || getTodayIsoDate());
+      const { ok, data } = await finalizeCardPayment(paymentIntentId, wanted);
+      if (!ok || !data.verified) {
+        setBookingError(data.verified === false && typeof data.error === 'string' ? data.error : problem);
+        return;
+      }
+      await submitBooking({ paymentIntentId, reference: String(data.bookingReference || wanted) });
+    } catch {
+      setBookingError(problem);
+    }
+  };
+
+  const submitBooking = async (paid?: { paymentIntentId: string; reference: string }) => {
     // Validate that passenger 1 has a name
     if (!clients[0]?.firstName || !clients[0]?.lastName) {
       return;
@@ -463,6 +509,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
 
     const tourCode = resolveTourCode(selectedTour);
     const newBooking = createAdvisorBooking({
+      reference: paid?.reference,
       tourCode,
       tourId: selectedTour.id,
       tourSlug: selectedTour.slug,
@@ -511,7 +558,8 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
       leadName: `${clients[0].firstName} ${clients[0].lastName}`.trim(),
       leadEmail: clients[0].email || currentAdvisor?.email || 'bookings@atlasglobaltours.com',
       leadPhone: clients[0].phone || currentAdvisor?.phone || '',
-      paymentMethod: 'Bank Transfer (Invoice Requested)',
+      paymentMethod: paid ? 'Card (Stripe)' : 'Bank Transfer (Invoice Requested)',
+      stripePaymentIntentId: paid?.paymentIntentId,
       specialRequests,
       isAdvisorBooking: true,
       advisorName: currentAdvisor?.name || cardholderName,
@@ -519,7 +567,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
       commissionRatePercent: commissionPercent,
     });
 
-    if (!notifyResult.delivered) {
+    if (!notifyResult.delivered && !paid) {
       cancelBooking(newBooking.reference);
       setBookingSuccessMsg(false);
       setBookingError(
@@ -529,6 +577,9 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
     }
 
     setCreatedBooking(newBooking);
+    setCreatedPaid(Boolean(paid));
+    setCardCheckoutKey(null);
+    if (paid) setViewingVoucherBooking(newBooking);
     setBookingSuccessMsg(true);
   };
 
@@ -860,10 +911,12 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
               <CheckCircle className="size-6 text-emerald-600 shrink-0" />
               <div>
                 <strong className="text-emerald-900 dark:text-emerald-200 text-sm block">
-                  Booking request sent. Ref: {createdBooking.reference}
+                  {createdPaid ? 'Booking paid and confirmed.' : 'Booking request sent.'} Ref: {createdBooking.reference}
                 </strong>
                 <p className="text-xs text-emerald-700 dark:text-emerald-300">
-                  No card has been charged. Our team will confirm the places and send you the payment details.
+                  {createdPaid
+                    ? 'The net price was charged to your card. The client voucher shows no prices.'
+                    : 'No card has been charged. Our team will confirm the places and send you the payment details.'}
                 </p>
               </div>
             </div>
@@ -1579,19 +1632,63 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                     4
                   </span>
                   <h2 className="font-display text-lg font-bold text-foreground">
-                    Agency Payment by Bank Transfer (Net Remittance: {formatPrice(netOperatorPayableCents, tourCurrency)})
+                    {cardPayment.advisors && payByCard ? 'Agency Card Payment' : 'Agency Payment by Bank Transfer'} (Net Remittance: {formatPrice(netOperatorPayableCents, tourCurrency)})
                   </h2>
                 </div>
               </div>
 
+              {cardPayment.advisors && (
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {[
+                    { card: true, label: 'Pay by card', note: 'Booking confirmed at once' },
+                    { card: false, label: 'Bank transfer', note: 'Payment details within 24 hours' },
+                  ].map((option) => (
+                    <button
+                      key={option.label}
+                      type="button"
+                      aria-pressed={payByCard === option.card}
+                      onClick={() => setPayByCard(option.card)}
+                      className={`rounded-xl border p-3.5 text-left cursor-pointer transition-all ${
+                        payByCard === option.card
+                          ? 'border-primary bg-primary/5 ring-1 ring-primary'
+                          : 'border-border bg-background hover:bg-muted/50'
+                      }`}
+                    >
+                      <span className="block text-sm font-semibold text-foreground">{option.label}</span>
+                      <span className="text-[0.7rem] text-muted-foreground">{option.note}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {cardPayment.advisors && payByCard ? (
+                <div>
+                  <label htmlFor="advisor-payment-code" className="block text-xs font-bold text-foreground mb-1">
+                    Advisor payment code *
+                  </label>
+                  <input
+                    id="advisor-payment-code"
+                    type="password"
+                    autoComplete="off"
+                    required
+                    value={advisorCode}
+                    onChange={(e) => setAdvisorCode(e.target.value.trim())}
+                    className="w-full max-w-sm rounded-lg border border-input bg-background px-3.5 py-2 text-sm text-foreground"
+                  />
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Our team gives this code to approved advisors. It lets you pay the net price by card.
+                  </p>
+                </div>
+              ) : (
               <p className="text-sm text-muted-foreground">
                 No card is needed. We check the places first, then email you the bank transfer details within 24 hours. The booking is confirmed once we have received your payment.
               </p>
+              )}
 
               <div className="rounded-xl border border-border bg-muted/30 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <span className="text-xs text-muted-foreground block">
-                    Amount to Pay by Bank Transfer:
+                    {cardPayment.advisors && payByCard ? 'Amount to Pay by Card:' : 'Amount to Pay by Bank Transfer:'}
                   </span>
                   <span className="font-display text-2xl font-bold text-foreground">
                     {formatPrice(netOperatorPayableCents, tourCurrency)}
@@ -1601,14 +1698,42 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                   </span>
                 </div>
 
-                <button
+                {!cardCheckoutOpen && <button
                   type="submit"
                   className="rounded-xl bg-primary px-8 py-3.5 text-sm font-bold text-primary-foreground hover:bg-primary/90 transition-all cursor-pointer shadow-lg flex items-center justify-center gap-2 self-start sm:self-auto"
                 >
                   <CheckCircle className="size-4" />
-                  <span>Send Booking Request</span>
-                </button>
+                  <span>{cardPayment.advisors && payByCard ? 'Continue to Card Payment' : 'Send Booking Request'}</span>
+                </button>}
               </div>
+
+              {cardCheckoutOpen && (
+                <StripePaymentForm
+                  tourId={selectedTour.id}
+                  tourSlug={selectedTour.slug}
+                  departureId={selectedDeparture?.id}
+                  departureDate={selectedDate}
+                  guests={guestCount}
+                  singleRoomsCount={singlePaxCount}
+                  roomSummary={isDayTour ? '' : `${singlePaxCount} single, ${guestCount - singlePaxCount} sharing`}
+                  paymentPlan="full_pay"
+                  installmentTerms={1}
+                  promoCode={activePromoCode}
+                  leadName={`${clients[0].firstName} ${clients[0].lastName}`.trim()}
+                  leadEmail={currentAdvisor?.email || ''}
+                  leadPhone={currentAdvisor?.phone || clients[0].phone || ''}
+                  agreeTerms={commissionAgreed}
+                  localBreakdown={calculatePaymentPlan({
+                    grossTotalCents: netOperatorPayableCents,
+                    currency: tourCurrency,
+                    isMultiDay: false,
+                    paymentPlan: 'full_pay',
+                  })}
+                  onBeforeRedirect={() => {}}
+                  onPaymentSuccess={finishCardBooking}
+                  advisor={{ code: advisorCode, applyFullPayDiscount }}
+                />
+              )}
             </div>
           </form>
         )}

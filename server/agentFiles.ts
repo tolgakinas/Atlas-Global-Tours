@@ -452,6 +452,16 @@ AddCharset utf-8 .md .txt .xml .json .html .csv
   RewriteRule ^api/bookings/notify/?$ /notify.php?type=booking [L]
   RewriteRule ^notify\\.php$ - [L]
 
+  # Card payments (Stripe) and promo codes, answered by payments.php. The other
+  # two files are only read by these scripts.
+  RewriteRule ^api/stripe/config/?$ /payments.php?action=config [L]
+  RewriteRule ^api/stripe/create-payment-intent/?$ /payments.php?action=create [L]
+  RewriteRule ^api/stripe/finalize-payment/?$ /payments.php?action=finalize [L]
+  RewriteRule ^api/stripe/webhook/?$ /payments.php?action=webhook [L]
+  RewriteRule ^api/promo-codes/validate/?$ /payments.php?action=promo [L]
+  RewriteRule ^payments\\.php$ - [L]
+  RewriteRule ^(atlas-lib|payment-data)\\.php$ - [R=404,L]
+
   # Workspace bootstrap: the static host has no database, so every visitor gets
   # the anonymous, empty answer written at build time (the client then keeps its
   # bundled tours, content and reviews), instead of a 404 on every page load.

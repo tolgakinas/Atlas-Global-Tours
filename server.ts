@@ -1,3 +1,4 @@
+import { DEFAULT_PROMO_CODES } from './server/promoDefaults';
 import 'dotenv/config';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import crypto from 'crypto';
@@ -438,41 +439,6 @@ async function requireAdminAuth(req: Request, res: Response, next: NextFunction)
   }
   res.status(401).json({ ok: false, error: 'Master Admin authorization required.' });
 }
-
-const DEFAULT_PROMO_CODES: PromoCode[] = [
-  {
-    id: 'promo-atlas10',
-    code: 'ATLAS10',
-    description: 'Welcome 10% savings on any Atlas Global Tours journey',
-    discountType: 'percentage',
-    discountValue: 10,
-    currency: 'USD',
-    appliesTo: 'all',
-    minOrderCents: 0,
-    maxUses: null,
-    usedCount: 0,
-    expiresAt: null,
-    active: true,
-    stackableWithFullPayDiscount: true,
-    createdAt: '2026-01-01T00:00:00.000Z',
-  },
-  {
-    id: 'promo-earlybird150',
-    code: 'EARLYBIRD150',
-    description: '$150 off multi-day small-group expeditions',
-    discountType: 'fixed',
-    discountValue: 15000,
-    currency: 'USD',
-    appliesTo: 'multi_day',
-    minOrderCents: 100000,
-    maxUses: 100,
-    usedCount: 0,
-    expiresAt: null,
-    active: true,
-    stackableWithFullPayDiscount: true,
-    createdAt: '2026-01-01T00:00:00.000Z',
-  },
-];
 
 function loadPromoCodes(): PromoCode[] {
   try {

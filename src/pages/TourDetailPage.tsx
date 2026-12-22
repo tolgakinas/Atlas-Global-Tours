@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { useCardPayment } from '../utils/cardPayment';
 import { useStickyHeaderOffset } from '../hooks/useStickyHeaderOffset';
 import { getTourDeal } from '../utils/tourDeals';
 import {
@@ -104,6 +105,8 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
     { travelerIndex: 0, roomType: 'double' },
     { travelerIndex: 1, roomType: 'double' },
   ]);
+  const cardPayment = useCardPayment();
+  const paymentLabel = cardPayment.available ? 'Due Today' : 'First Payment';
   const [paymentPlan, setPaymentPlan] = useState<PaymentPlanType>('deposit_installments');
   const [installmentTerms, setInstallmentTerms] = useState<InstallmentTerms>(2);
 
@@ -968,7 +971,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                 </div>
                 <span className="text-xs font-semibold text-success inline-flex items-center gap-1">
                   <Check className="size-3.5" />
-                  <span>Reply within 24 hours</span>
+                  <span>{cardPayment.available ? 'Instant Confirmation' : 'Reply within 24 hours'}</span>
                 </span>
               </div>
 
@@ -1126,7 +1129,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                   >
                     <span className="block text-xs font-bold text-foreground">10% + Installments</span>
                     <span className="block text-[0.68rem] text-muted-foreground mt-0.5">
-                      {formatExactCurrency(depositPreview.chargeNowCents, tour.currency)} first
+                      {formatExactCurrency(depositPreview.chargeNowCents, tour.currency)} {cardPayment.available ? 'today' : 'first'}
                     </span>
                   </button>
 
@@ -1263,7 +1266,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
               {bookingCutoff.instantBookingAllowed && availableSeats > 0 && (
                 <div className="mt-2 flex items-center justify-between rounded-md bg-primary/5 px-2.5 py-1.5 text-xs">
                   <span className="font-medium text-foreground">
-                    {activePaymentBreakdown.paymentPlan === 'full_pay' ? 'First Payment (Full Pay):' : 'First Payment (10% Deposit):'}
+                    {activePaymentBreakdown.paymentPlan === 'full_pay' ? `${paymentLabel} (Full Pay):` : `${paymentLabel} (10% Deposit):`}
                   </span>
                   <span className="font-mono font-bold text-primary">
                     {formatExactCurrency(activePaymentBreakdown.chargeNowCents, tour.currency)}
@@ -1351,8 +1354,8 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                 <Check className="size-3.5 text-success shrink-0" />
                 <span>
                   {isDayTour
-                    ? 'Online booking open until 48 hours before departure'
-                    : 'Online booking open until 7 days before departure'}
+                    ? `${cardPayment.available ? 'Instant' : 'Online'} booking open until 48 hours before departure`
+                    : `${cardPayment.available ? 'Instant' : 'Online'} booking open until 7 days before departure`}
                 </span>
               </div>
             </div>
