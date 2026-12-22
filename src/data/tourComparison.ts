@@ -437,3 +437,59 @@ export const JORDAN_COMPARISON: DestinationComparison = {
     href: '/blog/why-small-group-jordan-tours-work-better',
   },
 };
+
+export const OMAN_COMPARISON: DestinationComparison = {
+  heading: 'Our Oman tour at a glance',
+  intro:
+    'We run one Oman tour, with a maximum of 10 travelers. It spends seven days in Oman before crossing into the United Arab Emirates for Dubai and Abu Dhabi. The price is per person.',
+  tours: [
+    {
+      slug: 'immersive-oman-emirates',
+      landmarks: 'Sultan Qaboos Grand Mosque, Nizwa Fort, Wahiba Sands, Wadi Bani Khalid, Burj Khalifa, Sheikh Zayed Grand Mosque',
+      lesserKnown: 'Jebel Akhdar villages, Falaj Daris, Bahla Fort, the ruins of Qalhat, Sur, Sohar',
+      experiences: 'Dinner with an Omani family, pottery demonstration in Nizwa, night at a desert camp, Emirati lunch in Dubai',
+    },
+  ],
+  sections: [
+    {
+      heading: 'Where you meet local culture in Oman',
+      intro: 'These are the parts of the tour with the most contact with Omani life.',
+      items: [
+        { name: 'Mutrah Souq, Muscat', text: 'An evening walk through one of the oldest markets in the Arab world, with frankincense, spices and crafts.' },
+        { name: 'Jebel Akhdar', text: 'A guided walk through terraced orchards and mountain villages where farming is still done the traditional way.' },
+        { name: 'Nizwa', text: 'The fort, the souq, a pottery demonstration and a home dinner with an Omani family, with dishes such as slow-cooked shuwa.' },
+        { name: 'Wahiba Sands', text: 'A camel ride or 4×4 drive in the dunes, then dinner and a night at a desert camp.' },
+        { name: 'Sur', text: 'The shipyard where wooden dhows are built by hand.' },
+      ],
+    },
+    {
+      heading: 'A 10-day Oman and Emirates itinerary',
+      intro: 'This is the outline of our Immersive Oman & Emirates tour, for up to 10 travelers with an officially licensed local guide. It starts in Muscat and ends in Abu Dhabi.',
+      items: [
+        { name: 'Day 1, Muscat', text: 'Welcome meeting at 1 pm, the Sultan Qaboos Grand Mosque, the Royal Opera House, Mutrah Souq and a welcome dinner.' },
+        { name: 'Day 2, Jebel Akhdar', text: 'A mountain drive to the “Green Mountain” and a guided walk through its villages.' },
+        { name: 'Day 3, Nizwa', text: 'Nizwa Fort and souq, then two UNESCO World Heritage Sites: Falaj Daris and Bahla Fort. Dinner with a local family.' },
+        { name: 'Day 4, Wahiba Sands', text: 'A drive of about 4.5 hours to the dunes, and a night at a desert camp.' },
+        { name: 'Day 5, Wadi Bani Khalid and Sur', text: 'A swim in turquoise pools, the dhow shipyard at Sur, and an optional night visit to see turtles at Ras al Jinz.' },
+        { name: 'Day 6, Qalhat and Muscat', text: 'The UNESCO-listed ancient port of Qalhat and the Bimmah Sinkhole, then back to Muscat.' },
+        { name: 'Day 7, Sohar', text: 'The restored fort on the northern coast and nearby villages.' },
+        { name: 'Day 8, Dubai', text: 'A 2-hour drive, the spice and gold souks, an Emirati lunch with cultural hosts and the Burj Khalifa.' },
+        { name: 'Day 9, Abu Dhabi', text: 'The falcon hospital, the Sheikh Zayed Grand Mosque and the Louvre Abu Dhabi.' },
+        { name: 'Day 10, Abu Dhabi', text: 'The tour ends in Abu Dhabi.' },
+      ],
+    },
+    {
+      heading: 'Oman or Jordan?',
+      intro: 'We run small group tours in both countries, as separate trips.',
+      items: [
+        { name: 'Oman and the Emirates', text: '10 days. Best for landscapes and everyday Omani life: mountains, wadis, dunes and coast, then two modern cities.' },
+        { name: 'Jordan', text: '7 days. Best for ancient history: Petra, Roman Jerash and medieval castles, with one night in the desert.' },
+      ],
+      link: { label: 'See our Jordan tours', href: '/destinations/jordan' },
+    },
+  ],
+  guide: {
+    label: 'our Oman cultural travel guide',
+    href: '/blog/oman-cultural-travel-guide',
+  },
+};

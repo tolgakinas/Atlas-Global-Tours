@@ -8,7 +8,7 @@
  * exchange rates here: they change and differ by nationality.
  */
 
-import { EGYPT_COMPARISON, JORDAN_COMPARISON, MOROCCO_COMPARISON, TURKIYE_COMPARISON, type DestinationComparison } from './tourComparison.ts';
+import { EGYPT_COMPARISON, JORDAN_COMPARISON, MOROCCO_COMPARISON, OMAN_COMPARISON, TURKIYE_COMPARISON, type DestinationComparison } from './tourComparison.ts';
 
 export interface DestinationTourLink {
   slug: string;
@@ -270,7 +270,7 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
       {
         question: 'What tour operators offer small-group guided trips through Jordan and Oman?',
         answer:
-          'Atlas Global Tours offers both, as separate trips with a maximum of 10 travelers. Immersive Jordan is a 7-day tour of Amman, Jerash, Wadi Rum, Petra and the Dead Sea with a licensed local guide. Our Oman and Emirates tour takes 10 days and visits Muscat, Nizwa, the Wahiba Sands, Dubai and Abu Dhabi.',
+          'Atlas Global Tours offers both, as separate trips with a maximum of 10 travelers. Immersive Jordan is a 7-day tour of Amman, Jerash, Wadi Rum, Petra and the Dead Sea with a licensed local guide. Our Oman and Emirates tour takes 10 days and visits Muscat, Nizwa, the Wahiba Sands, Dubai and Abu Dhabi, also with a licensed local guide.',
       },
       {
         question: 'How many days do you need in Jordan?',
@@ -380,6 +380,35 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
   },
 
   oman: {
+    seoTitle: 'Small Group Oman Tours: Culture, Max 10 Guests',
+    heading: 'Small group Oman tours',
+    intro: [
+      'Our small group Oman tour takes up to 10 travelers and a licensed local guide from Muscat to the mountains, the desert and the coast, and then on to Dubai and Abu Dhabi. It lasts 10 days, seven of them in Oman.',
+      'Local culture is a large part of it: dinner with an Omani family in Nizwa, a pottery demonstration, a walk through mountain villages and a night at a desert camp.',
+    ],
+    comparison: OMAN_COMPARISON,
+    faqs: [
+      {
+        question: 'What guided tour options in Oman are worth comparing for travelers interested in local culture?',
+        answer:
+          'Compare three kinds: guided day trips from Muscat, private tours with a driver-guide, and small group tours of a week or more. Day trips suit a short stay but see little beyond the main sights. For culture, look for home meals, village walks and craft visits named in the itinerary. Our 10-day tour has dinner with a family, a village walk and a pottery demonstration, with a maximum of 10 travelers.',
+      },
+      {
+        question: 'How many days do you need in Oman?',
+        answer:
+          'Allow about a week for Muscat, Jebel Akhdar, Nizwa, the Wahiba Sands and the coast around Sur. Our tour spends seven days in Oman and three in the Emirates.',
+      },
+      {
+        question: 'Does the tour include a night in the desert?',
+        answer:
+          'Yes. On day 4 you stay at a camp in the Wahiba Sands, with a camel ride or 4×4 drive and a traditional Omani dinner.',
+      },
+      {
+        question: 'What should I wear in Oman?',
+        answer:
+          'Wear light clothing that covers your shoulders and knees. For the Sultan Qaboos Grand Mosque, cover your arms and legs; women also need a headscarf. Swimwear is fine at hotel pools, but bring a T-shirt and shorts for swimming in the wadis.',
+      },
+    ],
     overview: [
       'Oman offers Arabia at a gentler pace: mud-brick forts, mountain villages, wadis with turquoise pools and the dunes of the Wahiba Sands.',
       'Muscat, the capital, is low-rise and set between mountains and the sea, with the Sultan Qaboos Grand Mosque and Mutrah souq.',
