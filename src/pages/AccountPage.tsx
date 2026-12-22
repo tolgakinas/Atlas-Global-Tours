@@ -8,15 +8,14 @@ import {
   ArrowRight,
   CheckCircle2,
   Printer,
+  Shield,
   X,
   Send,
   MessageSquare,
-  Shield,
   Phone,
   Mail,
   Utensils,
   Clock,
-  QrCode,
   ExternalLink,
   CalendarClock,
   PlaneLanding,
@@ -25,6 +24,7 @@ import {
 import { useAuth, Booking } from '../context/AuthContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { useTours } from '../context/ToursContext';
+import { AdvisorClientVoucher } from '../components/AdvisorClientVoucher';
 import { resolveTourCode } from '../utils/bookingReference';
 import { formatExactCurrency, formatShortUtcDate } from '../utils/paymentPlans';
 import { TOURS_DATA } from '../data/toursData';
@@ -212,10 +212,6 @@ export const AccountPage: React.FC<AccountPageProps> = ({ onNavigate, onSelectTo
       setMessageBooking(null);
       setMsgContent('');
     }, 1800);
-  };
-
-  const handlePrint = () => {
-    window.print();
   };
 
   return (
@@ -592,150 +588,9 @@ export const AccountPage: React.FC<AccountPageProps> = ({ onNavigate, onSelectTo
         </div>
       </div>
 
-      {/* 1. Official Printable Travel Voucher Modal */}
+      {/* 1. Printable travel voucher */}
       {selectedVoucher && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/70 backdrop-blur-xs p-4 overflow-y-auto">
-          <div className="relative w-full max-w-2xl rounded-2xl bg-card border border-border p-6 sm:p-8 shadow-2xl my-8">
-            <button
-              onClick={() => setSelectedVoucher(null)}
-              className="absolute right-4 top-4 rounded-full p-1 text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
-            >
-              <X className="size-5" />
-            </button>
-
-            {/* Printable Voucher Sheet */}
-            <div id="printable-voucher" className="border-2 border-primary/30 rounded-xl p-6 bg-paper/30 space-y-6">
-              {/* Header */}
-              <div className="flex items-start justify-between border-b-2 border-primary/20 pb-4">
-                <div>
-                  <img src="/atlas-logo.png" alt="Atlas Tours" className="h-7 w-auto mb-1.5" />
-                  <span className="text-[0.65rem] uppercase font-bold tracking-widest text-primary block">
-                    Official Travel Voucher & Confirmed Ticket
-                  </span>
-                </div>
-                <div className="text-right">
-                  <span className="font-mono text-sm font-bold text-primary block bg-primary/10 px-2.5 py-1 rounded border border-primary/20">
-                    {selectedVoucher.reference}
-                  </span>
-                  <span className="font-mono text-[0.7rem] font-bold text-foreground mt-1 block">
-                    Tour Code: {selectedVoucher.tourCode || resolveTourCode(selectedVoucher)}
-                  </span>
-                  <span className="text-[0.65rem] text-muted-foreground mt-0.5 block">
-                    Issued: {new Date(selectedVoucher.createdAt).toLocaleDateString()}
-                  </span>
-                </div>
-              </div>
-
-              {/* Tour and Departure Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs">
-                <div>
-                  <span className="text-[0.65rem] uppercase font-semibold text-muted-foreground block">
-                    Expedition
-                  </span>
-                  <span className="font-display font-bold text-foreground block text-sm">
-                    {selectedVoucher.tourTitle}
-                  </span>
-                </div>
-
-                <div>
-                  <span className="text-[0.65rem] uppercase font-semibold text-muted-foreground block">
-                    Confirmed Departure
-                  </span>
-                  <span className="font-bold text-primary block text-sm">
-                    {selectedVoucher.departureDate}
-                  </span>
-                </div>
-
-                <div>
-                  <span className="text-[0.65rem] uppercase font-semibold text-muted-foreground block">
-                    Passengers
-                  </span>
-                  <span className="font-bold text-foreground block text-sm">
-                    {selectedVoucher.guests} Person(s)
-                  </span>
-                </div>
-
-                <div>
-                  <span className="text-[0.65rem] uppercase font-semibold text-muted-foreground block">
-                    Lead Traveler
-                  </span>
-                  <span className="font-bold text-foreground block">
-                    {selectedVoucher.leadName}
-                  </span>
-                </div>
-
-                <div>
-                  <span className="text-[0.65rem] uppercase font-semibold text-muted-foreground block">
-                    Lead Contact Phone
-                  </span>
-                  <span className="font-mono text-foreground block">
-                    {selectedVoucher.leadPhone}
-                  </span>
-                </div>
-
-                <div>
-                  <span className="text-[0.65rem] uppercase font-semibold text-muted-foreground block">
-                    Payment Status
-                  </span>
-                  <span className="font-bold text-success capitalize block">
-                    {selectedVoucher.paymentStatus.replace('_', ' ')}
-                  </span>
-                </div>
-              </div>
-
-              {/* Guide and Meeting Instructions */}
-              <div className="bg-card rounded-lg border border-border p-4 text-xs space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-primary flex items-center gap-1.5">
-                    <Shield className="size-3.5" /> Licensed Guide & Driver
-                  </span>
-                  <span className="font-semibold text-foreground">
-                    {selectedVoucher.assignedGuide || 'Serkan Yılmaz'}
-                  </span>
-                </div>
-                <p className="text-muted-foreground text-[0.75rem] leading-relaxed">
-                  Meeting Point: Hotel lobby at 09:00 AM on departure date, or designated Atlas meeting terminal. Present this voucher (printed or on smartphone) to your lead guide.
-                </p>
-                {selectedVoucher.dietaryNotes && (
-                  <div className="pt-2 border-t border-border/60 text-[0.7rem] text-foreground">
-                    <strong>Confirmed Dietary/Requests:</strong> {selectedVoucher.dietaryNotes}
-                  </div>
-                )}
-              </div>
-
-              {/* QR Code and Emergency Contact Footer */}
-              <div className="flex items-center justify-between border-t border-border pt-4 text-[0.7rem] text-muted-foreground">
-                <div className="space-y-0.5">
-                  <span className="block font-semibold text-foreground">24/7 Operations Hotline:</span>
-                  <span className="font-mono text-primary font-bold">+1(505) 581 6707</span>
-                  <span className="block text-[0.65rem]">TÜRSAB Licensed Operator No: 9482</span>
-                </div>
-                <div className="size-16 bg-card border border-border rounded flex flex-col items-center justify-center text-[0.6rem] font-mono text-muted-foreground">
-                  <QrCode className="size-10 text-foreground" />
-                </div>
-              </div>
-            </div>
-
-            {/* Modal Actions */}
-            <div className="mt-6 flex items-center justify-end gap-3">
-              <button
-                type="button"
-                onClick={() => setSelectedVoucher(null)}
-                className="rounded-md border border-input px-4 py-2 text-xs font-semibold text-foreground hover:bg-muted cursor-pointer"
-              >
-                Close
-              </button>
-              <button
-                type="button"
-                onClick={handlePrint}
-                className="rounded-md bg-primary px-5 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 cursor-pointer flex items-center gap-1.5 shadow-sm"
-              >
-                <Printer className="size-4" />
-                Print Voucher / Save as PDF
-              </button>
-            </div>
-          </div>
-        </div>
+        <AdvisorClientVoucher booking={selectedVoucher} onClose={() => setSelectedVoucher(null)} />
       )}
 
       {/* 2. Edit Preferences & Dietary Modal */}

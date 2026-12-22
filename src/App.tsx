@@ -178,17 +178,22 @@ const AppLayout: React.FC<{
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
-      {!isBookingFlow && <DealsBanner currentPath={currentPath} onNavigate={navigate} />}
-      <Navbar currentPath={currentPath} onNavigate={navigate} />
-      {!isBookingFlow && <StickyInquiryBar />}
+      {/* Printouts show the page itself, not the site's menus and footer */}
+      <div className="contents print:hidden">
+        {!isBookingFlow && <DealsBanner currentPath={currentPath} onNavigate={navigate} />}
+        <Navbar currentPath={currentPath} onNavigate={navigate} />
+        {!isBookingFlow && <StickyInquiryBar />}
+      </div>
       <main className="flex-1">
         <Suspense fallback={<PageFallback />}>{renderCurrentPage()}</Suspense>
       </main>
-      <Footer onNavigate={navigate} />
-      <ScrollUpDown />
+      <div className="contents print:hidden">
+        <Footer onNavigate={navigate} />
+        <ScrollUpDown />
 
-      {/* Floating Bottom Comparison Tray */}
-      <TourComparisonBar onNavigateCompare={() => navigate('/compare')} />
+        {/* Floating Bottom Comparison Tray */}
+        <TourComparisonBar onNavigateCompare={() => navigate('/compare')} />
+      </div>
 
       {/* Side-by-Side Comparison Modal */}
       <TourComparisonModal

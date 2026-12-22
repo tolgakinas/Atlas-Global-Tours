@@ -1109,10 +1109,11 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
       confirmedInstallments.length > 0;
 
     return (
-      <div className="min-h-screen py-16 bg-paper/40">
-        <div className="container-page max-w-2xl">
-          <div className="rounded-2xl border border-border bg-card p-8 sm:p-10 shadow-xl text-center">
-            <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-success/20 text-success mb-6">
+      <div className="min-h-screen py-16 bg-paper/40 print:min-h-0 print:py-0 print:bg-transparent">
+        <div className="container-page max-w-2xl print:max-w-none print:px-0">
+          <div className="rounded-2xl border border-border bg-card p-8 sm:p-10 shadow-xl text-center print:border-0 print:p-0 print:shadow-none">
+            <img src="/atlas-logo.png" alt="Atlas Global Tours" className="hidden h-8 w-auto print:mx-auto print:mb-4 print:block" />
+            <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-success/20 text-success mb-6 print:hidden">
               <CheckCircle2 className="size-10" />
             </div>
 
@@ -1282,7 +1283,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                   <div className="flex items-center gap-2">
                     <CalendarClock className="size-4 text-primary" />
                     <h3 className="text-sm font-bold text-foreground">
-                      Saved Installment Schedule ({confirmedInstallments.length} Terms)
+                      {confirmedInstallments.length === 1 ? 'Remaining payment' : `${confirmedInstallments.length} remaining payments`}
                     </h3>
                   </div>
                   <span className="text-[0.68rem] font-medium text-muted-foreground">
@@ -1290,7 +1291,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                   </span>
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  Use the secure Stripe payment link next to any scheduled installment whenever you are ready to pay it.
+                  Use the secure Stripe payment link next to each installment whenever you are ready to pay it.
                 </p>
 
                 <div className="divide-y divide-border rounded-lg border border-border overflow-hidden">
@@ -1313,11 +1314,12 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                         </span>
                         {inst.paymentLinkUrl ? (
                           <>
+                            <span className="hidden print:inline">{inst.paymentLinkUrl}</span>
                             <a
                               href={inst.paymentLinkUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 rounded-md bg-primary px-2.5 py-1 text-[0.7rem] font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
+                              className="inline-flex items-center gap-1 rounded-md bg-primary px-2.5 py-1 text-[0.7rem] font-semibold text-primary-foreground hover:bg-primary/90 transition-colors print:hidden"
                             >
                               <span>Pay Link</span>
                               <ExternalLink className="size-3" />
@@ -1325,7 +1327,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                             <button
                               type="button"
                               onClick={() => handleCopyPaymentLink(inst.paymentLinkUrl!, idx)}
-                              className="inline-flex items-center gap-1 rounded-md border border-input bg-background px-2 py-1 text-[0.7rem] font-medium text-muted-foreground hover:text-foreground cursor-pointer"
+                              className="inline-flex items-center gap-1 rounded-md border border-input bg-background px-2 py-1 text-[0.7rem] font-medium text-muted-foreground hover:text-foreground cursor-pointer print:hidden"
                               title="Copy Stripe Payment Link"
                             >
                               {copiedLinkIndex === idx ? (
@@ -1345,7 +1347,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
               </div>
             )}
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 print:hidden">
               {confirmedBooking.paymentStatus === 'pending' ? (
                 <button
                   onClick={() => onSelectTour(tour.slug)}
