@@ -489,7 +489,8 @@ function destinationComparisonBody(country: DestinationCountry, tours: Tour[]): 
         (s) =>
           `<h2>${esc(s.heading)}</h2><p>${esc(s.intro)}</p><ul>${s.items
             .map((i) => `<li><strong>${esc(i.name)}</strong>: ${esc(i.text)}</li>`)
-            .join('')}</ul>`
+            .join('')}</ul>` +
+          (s.link ? `<p><a href="${esc(s.link.href)}">${esc(s.link.label)}</a></p>` : '')
       )
       .join('') +
     (comparison.guide

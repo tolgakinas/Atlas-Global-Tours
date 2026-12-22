@@ -41,7 +41,7 @@ export const TOUR_SEO_TITLES: Record<string, string> = {
   'immersive-classic-vietnam': '10-Day Vietnam Tour: Hanoi to the Mekong',
   'immersive-kenya-safari': '8-Day Kenya Safari: Masai Mara & Nakuru',
   'immersive-sri-lanka-tour': '10-Day Sri Lanka Culture & Wildlife Tour',
-  'immersive-jordan': '6-Day Jordan Tour: Petra & Wadi Rum',
+  'immersive-jordan': '7-Day Jordan Tour: Petra & Wadi Rum',
   'immersive-egypt-jordan': '15-Day Egypt & Jordan Tour: Nile & Petra',
   'immersive-transylvania': 'Transylvania Tour: Castles & Carpathians',
   'immersive-tunisia': '8-Day Tunisia Tour: Carthage to Sahara',

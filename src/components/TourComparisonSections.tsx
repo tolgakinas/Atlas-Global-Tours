@@ -75,6 +75,17 @@ export const DestinationComparisonSection: React.FC<{ destination: DestinationCo
               </div>
             ))}
           </dl>
+          {section.link && (
+            <p className="mt-4 text-sm sm:text-base">
+              <a
+                href={section.link.href}
+                onClick={(e) => followLink(e, section.link!.href)}
+                className="font-medium text-primary underline underline-offset-2"
+              >
+                {section.link.label}
+              </a>
+            </p>
+          )}
         </React.Fragment>
       ))}
 

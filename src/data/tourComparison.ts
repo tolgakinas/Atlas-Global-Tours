@@ -26,6 +26,8 @@ export interface ComparisonSection {
   heading: string;
   intro: string;
   items: Array<{ name: string; text: string }>;
+  /** Related page, linked under the list. */
+  link?: { label: string; href: string };
 }
 
 export interface DestinationComparison {
@@ -368,5 +370,70 @@ export const MOROCCO_COMPARISON: DestinationComparison = {
   guide: {
     label: 'Egypt, Morocco and Tunisia compared',
     href: '/north-africa-tours',
+  },
+};
+
+export const JORDAN_COMPARISON: DestinationComparison = {
+  heading: 'Compare our Jordan tours',
+  intro:
+    'We run two tours that visit Jordan, both with a maximum of 10 travelers. They follow the same route in Jordan; the longer one begins with our Egypt route. Prices are per person.',
+  tours: [
+    {
+      slug: 'immersive-jordan',
+      landmarks: 'Petra, Wadi Rum, the Dead Sea, Jerash',
+      lesserKnown: 'Ajloun and Shobak castles, desert rock carvings in Wadi Rum',
+      experiences: 'Street food in Amman, Jordanian cooking class, dinner and a night in a desert camp',
+    },
+    {
+      slug: 'immersive-egypt-jordan',
+      landmarks: 'The same main sights in Jordan, plus the pyramids of Giza, Abu Simbel and the Valley of the Kings',
+      lesserKnown: 'Ajloun and Shobak castles in Jordan; Philae, Kom Ombo and Edfu in Egypt',
+      experiences: 'Cooking classes in Cairo and Amman, four nights on a dahabia on the Nile, a night in a desert camp',
+    },
+  ],
+  picks: {
+    heading: 'Which Jordan tour should you choose?',
+    intro: 'The choice depends mostly on how much time you have.',
+    items: [
+      {
+        slug: 'immersive-jordan',
+        label: 'Immersive Jordan',
+        text: 'For travelers with about a week. The main sights in Jordan in 7 days, with a free day in Amman, starting and ending in Amman.',
+      },
+      {
+        slug: 'immersive-egypt-jordan',
+        label: 'Immersive Egypt & Jordan',
+        text: 'For travelers with 15 days who want the pyramids, the Nile and Petra in one trip. The flight between the two countries is included.',
+      },
+    ],
+  },
+  sections: [
+    {
+      heading: 'A 7-day small group Jordan itinerary',
+      intro: 'This is the outline of our Immersive Jordan tour, for up to 10 travelers with an officially licensed local guide.',
+      items: [
+        { name: 'Day 1, Amman', text: 'Welcome meeting at 2 pm, the Citadel, the Roman Theater and a street food evening.' },
+        { name: 'Day 2, Jerash and Ajloun', text: 'The Roman city of Jerash, lunch nearby, the 12th-century castle at Ajloun and a cooking class in Amman.' },
+        { name: 'Day 3, Wadi Rum', text: 'A drive of about 4 hours south, a jeep trip through the desert, sunset, then dinner and music at a desert camp.' },
+        { name: 'Day 4, Petra', text: 'A full day in the Nabataean city: the Siq, the Treasury, the royal tombs and an optional climb to the Monastery.' },
+        { name: 'Day 5, Shobak and the Dead Sea', text: 'A hilltop Crusader castle, then floating in the Dead Sea and lunch by the shore.' },
+        { name: 'Day 6, Amman', text: 'A free day to explore the city at your own pace.' },
+        { name: 'Day 7, Amman', text: 'The tour ends in Amman, with an airport transfer.' },
+      ],
+    },
+    {
+      heading: 'Jordan or Oman?',
+      intro:
+        'We run small group tours in both countries. They are separate trips, so this is how they differ.',
+      items: [
+        { name: 'Jordan', text: '7 days. Best for ancient history: Petra, Roman Jerash and medieval castles, with one night in the desert. Distances are short.' },
+        { name: 'Oman and the Emirates', text: '10 days. Best for landscapes: mountains, wadis, dunes and coast in Oman, followed by the modern cities of Dubai and Abu Dhabi.' },
+      ],
+      link: { label: 'See our Oman tour', href: '/destinations/oman' },
+    },
+  ],
+  guide: {
+    label: 'Why small-group Jordan tours work better',
+    href: '/blog/why-small-group-jordan-tours-work-better',
   },
 };
