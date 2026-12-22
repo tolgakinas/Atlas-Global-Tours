@@ -270,7 +270,7 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
       {
         question: 'What tour operators offer small-group guided trips through Jordan and Oman?',
         answer:
-          'Atlas Global Tours offers both, as separate trips with a maximum of 10 travelers. Immersive Jordan is a 6-day tour of Amman, Jerash, Wadi Rum, Petra and the Dead Sea. Our Oman and Emirates tour takes 10 days and visits Muscat, Nizwa, the Wahiba Sands, Dubai and Abu Dhabi.',
+          'Atlas Global Tours offers both, as separate trips with a maximum of 10 travelers. Immersive Jordan is a 6-day tour of Amman, Jerash, Wadi Rum, Petra and the Dead Sea with a licensed local guide. Our Oman and Emirates tour takes 10 days and visits Muscat, Nizwa, the Wahiba Sands, Dubai and Abu Dhabi.',
       },
       {
         question: 'How many days do you need in Jordan?',

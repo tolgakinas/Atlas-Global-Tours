@@ -410,7 +410,7 @@ export const JORDAN_COMPARISON: DestinationComparison = {
   sections: [
     {
       heading: 'A 6-day small group Jordan itinerary',
-      intro: 'This is the outline of our Immersive Jordan tour, for up to 10 travelers.',
+      intro: 'This is the outline of our Immersive Jordan tour, for up to 10 travelers with an officially licensed local guide.',
       items: [
         { name: 'Day 1, Amman', text: 'Welcome meeting at 2 pm, the Citadel, the Roman Theater and a street food evening.' },
         { name: 'Day 2, Jerash and Ajloun', text: 'The Roman city of Jerash, lunch nearby, the 12th-century castle at Ajloun and a cooking class in Amman.' },

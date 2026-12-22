@@ -4600,7 +4600,7 @@ const RAW_TOURS_DATA: RawTour[] = [
       "5 nights’ accommodation in carefully selected hotels and 1 night in a Wadi Rum desert camp",
       "Daily breakfast and selected dinners as per itinerary",
       "Private transportation with air-conditioned vehicle",
-      "Professional English-speaking tour guide",
+      "Officially licensed, English-speaking local guide",
       "All entrance fees to mentioned sites (Jerash, Ajloun Castle, Wadi Rum, Petra, Shobak Castle, Dead Sea access)",
       "Guided orientation walk in Amman",
       "Jordanian cooking class experience",
