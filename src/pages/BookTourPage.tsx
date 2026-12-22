@@ -39,6 +39,7 @@ import { AdvisorClientVoucher } from '../components/AdvisorClientVoucher';
 import { StripePaymentForm } from '../components/StripePaymentForm';
 import { MultiDayTravellersForm } from '../components/MultiDayTravellersForm';
 import { calculateDayTourPricing } from '../utils/dayTourPricing';
+import { trackLead, trackPurchase } from '../utils/analytics';
 import { sendAdminBookingNotification, sendInquiryNotification } from '../utils/bookingNotifications';
 import { generateBookingReference, resolveTourCode } from '../utils/bookingReference';
 import {
@@ -801,6 +802,14 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
             : 'Pending (traveller can complete later in Traveller Portal)'
           : undefined;
 
+        trackPurchase({
+          reference: newBooking.reference,
+          tourTitle: draftOverride?.tourTitle || tour.title,
+          tourSlug: draftOverride?.tourSlug || tour.slug,
+          amountPaidCents: verifiedAmountPaidCents,
+          currency: verifiedCurrency,
+        });
+
         // 3. Notify operations team & send traveler confirmation email
         const notifyResult = await sendAdminBookingNotification({
           reference: newBooking.reference,
@@ -1053,6 +1062,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
       travellerManifestSummary: manifestSummary,
       flightSummary,
     });
+    if (notifyResult.delivered) trackLead('Booking Page: bank transfer booking', tour.title);
     setConfirmedEmailSent(notifyResult.travelerDelivered);
 
     setConfirmedRemainingSeats(seatUpdate ? seatUpdate.remainingSeats : null);
