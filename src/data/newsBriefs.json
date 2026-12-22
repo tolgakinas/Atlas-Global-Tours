@@ -1,6 +1,32 @@
 {
-  "updatedAt": "2026-12-21T05:30:00Z",
+  "updatedAt": "2026-12-22T05:30:00Z",
   "items": [
+    {
+      "id": "brief-2026-12-21-cambasi-ski-season-opens",
+      "title": "Black Sea ski season opens at Cambaşı plateau",
+      "summary": "The Cambaşı Ski Center, on a high plateau in Ordu's Kabadüz district on the Black Sea coast, has opened for winter. Its 65 hectares of slopes draw skiers, snowboarders and sledders, busiest at weekends with day tours from nearby provinces. Plateau hotels report rising occupancy, and the mayor is aiming for one million visitors this season.",
+      "sourceTitle": "Cambasi ski season begins on Black Sea plateau",
+      "publisher": "Türkiye Today",
+      "publisherUrl": "https://www.turkiyetoday.com",
+      "url": "https://www.turkiyetoday.com/lifestyle/cambasi-ski-season-begins-on-black-sea-plateau-3234919",
+      "publishedAt": "2026-12-21T01:09:51Z",
+      "addedAt": "2026-12-22T05:30:00Z",
+      "image": "/images/tours/turkiye-by-rail/lake-uzungol-and-its-mosque-below-misty-mountains-in-turkiyes-black-sea.webp",
+      "imageAlt": "Lake Uzungöl and its mosque below misty mountains in Türkiye's Black Sea region",
+      "keywords": [
+        "Türkiye",
+        "Black Sea",
+        "Skiing",
+        "Winter travel"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Ordu",
+        "Black Sea"
+      ]
+    },
     {
       "id": "brief-2026-12-20-cappadocia-new-year-occupancy",
       "title": "Cappadocia hotels near full for New Year",
