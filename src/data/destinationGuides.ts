@@ -8,7 +8,7 @@
  * exchange rates here: they change and differ by nationality.
  */
 
-import { EGYPT_COMPARISON, JORDAN_COMPARISON, MOROCCO_COMPARISON, OMAN_COMPARISON, TURKIYE_COMPARISON, type DestinationComparison } from './tourComparison.ts';
+import { EGYPT_COMPARISON, GEORGIA_COMPARISON, JORDAN_COMPARISON, MOROCCO_COMPARISON, OMAN_COMPARISON, TURKIYE_COMPARISON, type DestinationComparison } from './tourComparison.ts';
 
 export interface DestinationTourLink {
   slug: string;
@@ -315,6 +315,35 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
   },
 
   georgia: {
+    seoTitle: 'Small Group Georgia Tours: Tbilisi & Wine Country',
+    heading: 'Small group Georgia tours',
+    intro: [
+      'Our small group Georgia tour takes up to 10 travelers to Tbilisi, the old capital of Mtskheta and the wine region of Kakheti, as part of a 10-day journey through Georgia, Armenia and Azerbaijan.',
+      'It joins famous landmarks with places fewer visitors reach, such as the hill town of Sighnaghi and the cave town of Uplistsikhe. In Armenia, before you reach Georgia, you have dinner in two family homes.',
+    ],
+    comparison: GEORGIA_COMPARISON,
+    faqs: [
+      {
+        question: 'Are there guided cultural itineraries in Georgia that include both well-known landmarks and lesser-known destinations?',
+        answer:
+          'Yes. Our 10-day tour of Georgia, Armenia and Azerbaijan spends five days in Georgia, with a maximum of 10 travelers. It visits well-known places such as old Tbilisi and Mtskheta, and lesser-known ones such as Telavi, Sighnaghi and the cave town of Uplistsikhe.',
+      },
+      {
+        question: 'How many days do you need in Georgia?',
+        answer:
+          'Four or five days cover Tbilisi, Mtskheta and the Kakheti wine region. Allow a week or more if you also want to see the high Caucasus around Kazbegi or Svaneti.',
+      },
+      {
+        question: 'Can you visit Georgia, Armenia and Azerbaijan in one trip?',
+        answer:
+          'Yes, but the land border between Armenia and Azerbaijan is closed, so routes pass through Georgia. Our tour goes from Armenia to Georgia by road and then flies from Tbilisi to Baku.',
+      },
+      {
+        question: 'When is the best time to visit Georgia?',
+        answer:
+          'May, June, September and October have mild weather. The wine harvest in Kakheti is in September and October. July and August are hot in Tbilisi.',
+      },
+    ],
     overview: [
       'Georgia, between the Black Sea and the Caucasus Mountains, has one of the oldest wine traditions in the world, with wine still fermented in clay qvevri buried in the ground.',
       'Tbilisi’s old town of carved wooden balconies and sulfur baths leads to mountain roads, where Gergeti Trinity Church stands beneath Mount Kazbek.',
