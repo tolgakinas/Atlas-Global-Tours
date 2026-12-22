@@ -5,15 +5,7 @@ import { destinationArticles, destinationFaqs, destinationGuide } from '../data/
 import { useJournalPostSummaries } from '../utils/useJournalPostSummaries';
 import { FAQAccordion } from './FAQAccordion';
 import { landingPagesForDestination } from '../data/landingPages';
-
-/** In-app navigation for a plain link (same history update the app's navigate() makes). */
-function followLink(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
-  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-  e.preventDefault();
-  window.history.pushState({}, '', href);
-  window.dispatchEvent(new PopStateEvent('popstate'));
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+import { followLink } from '../utils/followLink';
 
 /** Travel guide for a destination page: overview, key facts, places, food, tips and FAQ. */
 export const DestinationGuide: React.FC<{ destination: DestinationCountry }> = ({ destination }) => {

@@ -21,6 +21,14 @@ import { articleDestinationIds, destinationArticles, destinationFaqs, destinatio
 import { DESTINATIONS_HUB_COPY, groupByRegion, tourCountLabel } from '../src/data/destinationsHubCopy.ts';
 import { TOURS_HUB_COPY } from '../src/data/toursHubCopy.ts';
 import { LANDING_COMPARE_COLUMNS, LANDING_PAGES, findLandingPage, landingCompareRows, landingPagesForDestination, landingPagesForTour, landingTours, type LandingPage } from '../src/data/landingPages.ts';
+import {
+  DESTINATION_COMPARE_COLUMNS,
+  HUB_COMPARE_COLUMNS,
+  destinationCompareRows,
+  hubCompareRows,
+  publishedPicks,
+  type TourCompareRow,
+} from '../src/data/tourComparison.ts';
 import { formatDay, pageUpdatedDay, tourUpdatedDay } from '../src/seo/pageDates.ts';
 import type { DestinationCountry } from '../src/data/toursData.ts';
 import type { Post } from '../src/data/postsData.ts';
@@ -446,6 +454,43 @@ function tourDetailBody(tour: Tour, tours: Tour[], posts: Post[]): string {
   );
 }
 
+/** Tours side by side: the prerendered form of src/components/TourCompareTable.tsx. */
+function compareTable(columns: string[], rows: TourCompareRow[]): string {
+  return (
+    `<table><thead><tr>${['Tour', ...columns].map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>` +
+    rows
+      .map(
+        (r) =>
+          `<tr><th scope="row"><a href="/tours/${esc(r.slug)}">${esc(r.title)}</a></th>` +
+          `${r.cells.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`
+      )
+      .join('') +
+    '</tbody></table>'
+  );
+}
+
+/** Comparison table and suggested tours on a destination page. */
+function destinationComparisonBody(country: DestinationCountry, tours: Tour[]): string {
+  const comparison = destinationGuide(country.id)?.comparison;
+  if (!comparison) return '';
+  const rows = destinationCompareRows(comparison, tours, formatCentsWithCode);
+  if (!rows.length) return '';
+  const picks = publishedPicks(comparison, tours);
+  return (
+    `<section><h2>${esc(comparison.heading)}</h2><p>${esc(comparison.intro)}</p>` +
+    compareTable(DESTINATION_COMPARE_COLUMNS, rows) +
+    (picks.length
+      ? `<h2>${esc(comparison.picks.heading)}</h2><p>${esc(comparison.picks.intro)}</p><ul>${picks
+          .map((p) => `<li><a href="/tours/${esc(p.slug)}">${esc(p.label)}</a>: ${esc(p.text)}</li>`)
+          .join('')}</ul>`
+      : '') +
+    (comparison.guide
+      ? `<p>Still deciding? Read <a href="${esc(comparison.guide.href)}">${esc(comparison.guide.label)}</a>.</p>`
+      : '') +
+    '</section>'
+  );
+}
+
 function destinationGuideBody(country: DestinationCountry, posts: Post[]): string {
   const guide = destinationGuide(country.id);
   if (!guide) return '';
@@ -755,7 +800,10 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
   if (path === '/tours')
     return {
       heading: TOURS_HUB_COPY.heading,
-      content: `<p>${esc(TOURS_HUB_COPY.intro)}</p>` + tourList(tours.filter((t) => t.tour_type !== 'day'), { groupSize: true }),
+      content: `<p>${esc(TOURS_HUB_COPY.intro)}</p>` + 
+        tourList(tours.filter((t) => t.tour_type !== 'day'), { groupSize: true }) +
+        `<section><h2>${esc(TOURS_HUB_COPY.compare.heading)}</h2><p>${esc(TOURS_HUB_COPY.compare.answer)} ${esc(TOURS_HUB_COPY.compare.tableNote)}</p>` +
+        `${compareTable(HUB_COMPARE_COLUMNS, hubCompareRows(tours, formatCentsWithCode))}</section>`,
     };
   if (path === '/day-tours') return { heading: titleHeading, content: intro + tourList(tours.filter((t) => t.tour_type === 'day')) };
   if (path === '/destinations') {
@@ -821,7 +869,7 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
         : `<p><strong>${esc(country.name)} tours are coming soon.</strong> We are preparing small group itineraries in ${esc(country.name)}. <a href="/contact">Contact us</a> to hear first when dates open.</p>`;
       const guide = destinationGuide(country.id);
       const opening = guide?.intro ? guide.intro.map((p) => `<p>${esc(p)}</p>`).join('') : intro;
-      return { heading: guide?.heading || titleHeading, content: opening + toursHtml + destinationGuideBody(country, input.posts) };
+      return { heading: guide?.heading || titleHeading, content: opening + toursHtml + destinationComparisonBody(country, tours) + destinationGuideBody(country, input.posts) };
     }
   }
   if (segments.length === 1) {

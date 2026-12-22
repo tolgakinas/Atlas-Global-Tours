@@ -7,6 +7,7 @@ import { TourCard } from '../components/TourCard';
 import { DestinationGuide } from '../components/DestinationGuide';
 import { destinationGuide } from '../data/destinationGuides';
 import { TOURS_HUB_COPY } from '../data/toursHubCopy';
+import { DestinationComparisonSection, ToursHubComparison } from '../components/TourComparisonSections';
 import { DestinationDealsBanner } from '../components/DestinationDealsBanner';
 
 interface ToursPageProps {
@@ -628,7 +629,7 @@ export const ToursPage: React.FC<ToursPageProps> = ({
                               return (
                                 <div
                                   key={`${countryDef.id}-${tour.id}`}
-                                  className="relative flex h-full flex-col"
+                                  className="relative flex h-full min-w-0 flex-col"
                                 >
                                   {hasAnyMultiCountry && (
                                     <div
@@ -669,7 +670,14 @@ export const ToursPage: React.FC<ToursPageProps> = ({
           </div>
         )}
 
-        {destination && <DestinationGuide destination={destination} />}
+        {destination ? (
+          <>
+            <DestinationComparisonSection destination={destination} tours={tours} />
+            <DestinationGuide destination={destination} />
+          </>
+        ) : (
+          <ToursHubComparison tours={tours} />
+        )}
       </div>
     </div>
   );
