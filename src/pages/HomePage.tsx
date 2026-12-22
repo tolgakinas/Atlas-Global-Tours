@@ -353,7 +353,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   Türkiye {SALE_NAME}
                 </p>
                 <h2 id="home-deals-heading" className="mt-2 text-3xl sm:text-4xl font-display font-bold text-ink">
-                  {turkiyeDealsPercent}% off {turkiyeDeals.length} Türkiye small-group tours
+                  {turkiyeDealsPercent}% off Türkiye small-group tours
                 </h2>
                 <p className="mt-2.5 text-sm sm:text-base text-muted-foreground leading-relaxed">
                   Culinary and cultural journeys, Cappadocia and Lycian Way hikes, Kaş adventures and Türkiye by rail, led by
@@ -368,7 +368,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 }}
                 className="inline-flex items-center gap-1.5 rounded-lg bg-cta px-4 py-2.5 text-sm font-bold text-cta-foreground hover:bg-cta/90 transition-colors self-start md:self-auto whitespace-nowrap shadow-sm"
               >
-                <span>See all {turkiyeDeals.length} Türkiye deals</span>
+                <span>See all Türkiye deals</span>
                 <ArrowRight className="size-4" aria-hidden="true" />
               </a>
             </div>
