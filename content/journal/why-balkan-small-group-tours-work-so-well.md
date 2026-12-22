@@ -68,6 +68,7 @@ The Balkans tend to stay with people. Not because they are easy to summarize, bu
 
 ## Keep planning
 
+- [Small Group Balkans Tours: routes and prices](/balkans-tours)
 - [Why Small Group Nepal Tours Work So Well](/blog/why-small-group-nepal-tours-work-so-well)
 - [Why Balkans Small Group Journeys Feel Different](/blog/balkans-small-group-journeys)
 - [Balkans Tour Review: Is Small-Group Travel Worth It?](/blog/balkans-tour-review-small-group-travel)

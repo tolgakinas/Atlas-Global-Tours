@@ -1,6 +1,6 @@
 /**
  * Topic landing pages (/gobekli-tepe-tours, /turkey-train-tours,
- * /seven-churches-tours): one page per search topic, listing the tours that
+ * /seven-churches-tours, /balkans-tours): one page per search topic, listing the tours that
  * cover it with a practical guide and FAQ.
  *
  * Rendered by src/pages/LandingPage.tsx, in the no-JS HTML by
@@ -38,6 +38,8 @@ export interface LandingPage {
   slug: string;
   /** Destination page (/destinations/<id>) that links to this page. */
   destination: string;
+  /** Other destination pages that link here, for a page covering several countries. */
+  alsoIn?: string[];
   eyebrow: string;
   heading: string;
   /** <title> without the site name; withSiteName() adds it when it fits. */
@@ -319,6 +321,115 @@ export const LANDING_PAGES: LandingPage[] = [
       { label: 'All multi-day tours', href: '/tours' },
     ],
   },
+  {
+    slug: 'balkans-tours',
+    destination: 'bosnia',
+    alsoIn: ['serbia', 'croatia', 'montenegro', 'hungary', 'romania'],
+    eyebrow: 'Southeastern Europe',
+    heading: 'Small Group Balkans Tours',
+    seoTitle: 'Small Group Balkans Tours: Max 10 Guests',
+    description:
+      'Small group Balkans tours with local guides and no more than 10 guests: Belgrade, Sarajevo, Mostar, Dubrovnik and Kotor in 10 days, or Romania and Bulgaria.',
+    intro: [
+      'Our small group Balkans tours take up to 10 travelers across southeastern Europe with local guides. The main route runs 10 days from Budapest to Kotor, through Serbia, Bosnia and Herzegovina, Croatia and Montenegro.',
+      'The countries here are close together, but they differ in language, religion, food and history. You can drink coffee in an Ottoman bazaar in Sarajevo and, two days later, walk through a Roman emperor’s palace in Split. A second 10-day route crosses Romania and ends in Bulgaria, for travelers who prefer castles, painted monasteries and mountain towns.',
+    ],
+    tourSlugs: ['immersive-balkans', 'immersive-transylvania'],
+    toursHeading: 'Our Balkans tours',
+    compare: {
+      heading: 'Compare our Balkans tours',
+      intro: 'Both tours start in Budapest, last 10 days and have a maximum of 10 travelers. They go to different parts of the region.',
+      tours: [
+        {
+          slug: 'immersive-balkans',
+          startEnd: 'Starts in Budapest, Hungary; ends in Kotor, Montenegro',
+          route: 'Budapest, Pécs, Belgrade, Tara National Park, Sarajevo, Mostar, Split, Dubrovnik, Kotor',
+          transport: 'Private air-conditioned minibus',
+          included: 'Hotels, all breakfasts, guide, entrance fees to the sites listed',
+        },
+        {
+          slug: 'immersive-transylvania',
+          startEnd: 'Starts in Budapest, Hungary; ends in Sofia, Bulgaria',
+          route: 'Budapest, Maramureș, Bucovina, Târgu Mureș, Sighișoara, Brașov, Bran and Peleș castles, Bucharest, Veliko Tarnovo, Sofia',
+          transport: 'Private air-conditioned vehicle',
+          included: 'Hotels, 9 breakfasts, 6 lunches and 5 dinners, English-speaking guide, entrance fees to the sites in the itinerary',
+        },
+      ],
+    },
+    sections: [
+      {
+        heading: 'Budapest to Kotor in 10 days',
+        items: [
+          { name: 'Day 1, Budapest', text: 'Welcome meeting at 1 pm and a first look at the city on the Danube.' },
+          { name: 'Day 2, Pécs', text: 'The cathedral and the early Christian necropolis, a UNESCO World Heritage Site.' },
+          { name: 'Day 3, Belgrade', text: 'A guided walk through the old city to Kalemegdan and the fortress above the Danube and Sava.' },
+          { name: 'Day 4, Tara National Park', text: 'Forest walking and the Banjska Stena viewpoint over the Drina, with a night in a mountain lodge.' },
+          { name: 'Day 5, Sarajevo', text: 'The Baščaršija bazaar, the Latin Bridge and time for Bosnian coffee.' },
+          { name: 'Day 6, Mostar', text: 'The Old Bridge and the market streets, on the way to the Adriatic coast.' },
+          { name: 'Day 7, Split', text: 'A guided tour of Diocletian’s Palace, then free time by the sea.' },
+          { name: 'Day 8, Dubrovnik', text: 'A guided walk through the old town and along its walls.' },
+          { name: 'Day 9, Kotor', text: 'A guided walk through the walled old town on its bay.' },
+          { name: 'Day 10', text: 'Departure from Kotor.' },
+        ],
+      },
+      {
+        heading: 'Famous places and quieter ones',
+        paragraphs: [
+          'Dubrovnik, Mostar and Kotor are among the best-known sights in the region, and in summer they are busy. The Budapest to Kotor route balances them with places that far fewer visitors reach: Pécs, with its Roman and Ottoman past, and the forests of Tara National Park in western Serbia.',
+        ],
+      },
+      {
+        heading: 'Why a small group with local guides works here',
+        items: [
+          { name: 'Several borders', text: 'The main route crosses four borders. Ten passports take less time to check than forty.' },
+          { name: 'Complicated history', text: 'Ottoman, Austro-Hungarian and Yugoslav rule, and the wars of the 1990s, are remembered differently from one country to the next. A local guide gives you context and answers questions.' },
+          { name: 'Old towns', text: 'Mostar, Dubrovnik and Kotor have narrow stone streets where a large group soon becomes a queue.' },
+          { name: 'Food', text: 'Ćevapi and Bosnian coffee inland, seafood on the coast. A table for ten is easier to find in a small local restaurant.' },
+        ],
+      },
+      {
+        heading: 'Planning your trip',
+        paragraphs: [
+          'May, June, September and October are the best months: warm enough for the coast, with fewer people in Dubrovnik and Kotor than in July and August.',
+          'The main tour starts in Budapest and ends in Kotor, so book flights into one city and home from another. The nearest airports to Kotor are Tivat and Dubrovnik. Croatia and Montenegro use the euro, while Hungary, Serbia and Bosnia and Herzegovina have their own currencies. Entry rules differ by country and nationality, so check each government’s website before you book.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Which small group Balkans tours are led by local guides?',
+        answer:
+          'Both of our Balkans tours have local guides and a maximum of 10 travelers. Immersive Balkans goes from Budapest to Kotor in 10 days, with guided walks in Belgrade, Split, Dubrovnik and Kotor. Immersive Transylvania crosses Romania and Bulgaria in 10 days.',
+      },
+      {
+        question: 'Which countries does a Balkans tour visit?',
+        answer:
+          'Our main tour visits Hungary, Serbia, Bosnia and Herzegovina, Croatia and Montenegro. Hungary is in Central Europe, but Budapest is a convenient starting point. Our Transylvania tour visits Hungary, Romania and Bulgaria.',
+      },
+      {
+        question: 'How many days do you need for the Balkans?',
+        answer:
+          'Ten days is enough for one route through four or five countries, such as Budapest to Kotor. With a week, stay in one area, for example Dubrovnik, Mostar and Kotor.',
+      },
+      {
+        question: 'What is the best time to visit the Balkans?',
+        answer: 'May, June, September and October. July and August are hot inland and crowded on the Adriatic coast.',
+      },
+      {
+        question: 'Should I choose a guided tour of the Balkans or the Middle East?',
+        answer:
+          'Choose the Balkans for several countries in one trip, short distances, old towns and the Adriatic coast, ideally from late spring to early autumn. Choose the Middle East for ancient sites such as Petra, desert landscapes and Arab culture, ideally from autumn to spring. We run small group tours of up to 10 travelers in both, including Jordan, Oman and the Emirates.',
+      },
+    ],
+    related: [
+      { label: 'Why Balkan small group tours work so well', href: '/blog/why-balkan-small-group-tours-work-so-well' },
+      { label: 'Balkans tour review: is small-group travel worth it?', href: '/blog/balkans-tour-review-small-group-travel' },
+      { label: 'Hidden Balkan culinary traditions', href: '/blog/hidden-balkan-culinary-traditions' },
+      { label: 'Jordan tours', href: '/destinations/jordan' },
+      { label: 'Oman tours', href: '/destinations/oman' },
+      { label: 'All multi-day tours', href: '/tours' },
+    ],
+  },
 ];
 
 export function findLandingPage(slug: string): LandingPage | undefined {
@@ -371,5 +482,5 @@ export function landingPagesForTour(slug: string): LandingPage[] {
 
 /** Landing pages linked from a destination page. */
 export function landingPagesForDestination(id: string): LandingPage[] {
-  return LANDING_PAGES.filter((p) => p.destination === id);
+  return LANDING_PAGES.filter((p) => p.destination === id || p.alsoIn?.includes(id));
 }

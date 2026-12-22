@@ -60,6 +60,7 @@ The best Balkans trip does not ask you to rush from one postcard view to the nex
 
 ## Keep planning
 
+- [Small Group Balkans Tours: routes and prices](/balkans-tours)
 - [Why Balkans Small Group Journeys Feel Different](/blog/balkans-small-group-journeys)
 - [Why Balkan Small Group Tours Work So Well](/blog/why-balkan-small-group-tours-work-so-well)
 - [Egypt Tour Review for Small-Group Travelers](/blog/egypt-tour-review-small-group-travelers)
