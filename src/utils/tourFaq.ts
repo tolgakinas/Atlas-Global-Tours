@@ -47,8 +47,8 @@ export function buildTourFaq(tour: Tour, options: TourFaqOptions): TourFaqEntry[
 
   const mealParts: string[] = [];
   if (tour.meals_breakfasts) mealParts.push(`${tour.meals_breakfasts} breakfasts`);
-  if (tour.meals_lunches) mealParts.push(`${tour.meals_lunches} lunches`);
-  if (tour.meals_dinners) mealParts.push(`${tour.meals_dinners} dinners`);
+  if (tour.meals_lunches) mealParts.push(`${tour.meals_lunches} ${tour.meals_lunches === 1 ? 'lunch' : 'lunches'}`);
+  if (tour.meals_dinners) mealParts.push(`${tour.meals_dinners} ${tour.meals_dinners === 1 ? 'dinner' : 'dinners'}`);
   const mealSentence = mealParts.length
     ? `This tour includes ${mealParts.join(', ')}.`
     : 'Meals included on this tour are listed in the itinerary and the inclusions.';

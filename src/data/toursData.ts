@@ -5165,7 +5165,7 @@ const RAW_TOURS_DATA: RawTour[] = [
     "travel_style": "Small Group Cultural Immersion",
     "best_time": "October – May",
     "meals_breakfasts": 7,
-    "meals_lunches": 6,
+    "meals_lunches": 1,
     "meals_dinners": 7,
     "daysList": [
       {
@@ -5301,7 +5301,7 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Compimentary Arrival transfer",
       "Daily Breakfast at Hotels",
       "Private transportation in an air-conditioned vehicle",
-      "Professional English-speaking local guide",
+      "Officially licensed, English-speaking local guide",
       "Airport transfers on arrival (Casablanca)",
       "All Entrance fees",
       "Camel trek into the Sahara Desert (sunset ride)",

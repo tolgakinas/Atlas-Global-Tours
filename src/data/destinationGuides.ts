@@ -8,7 +8,7 @@
  * exchange rates here: they change and differ by nationality.
  */
 
-import { EGYPT_COMPARISON, TURKIYE_COMPARISON, type DestinationComparison } from './tourComparison.ts';
+import { EGYPT_COMPARISON, MOROCCO_COMPARISON, TURKIYE_COMPARISON, type DestinationComparison } from './tourComparison.ts';
 
 export interface DestinationTourLink {
   slug: string;
@@ -525,6 +525,35 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
   },
 
   morocco: {
+    seoTitle: 'Small Group Morocco Tours: Up to 10 Guests',
+    heading: 'Small group Morocco tours',
+    intro: [
+      'Our small group Morocco tour takes up to 10 travelers from Casablanca to Marrakech in 12 days with a licensed local guide. It pairs well-known places such as Fes, Chefchaouen and the Sahara with quieter ones: the mountain town of Midelt, the oasis of Tinghir and the villages of the Dades Valley.',
+      'You also spend time with local people: lunch with a family in Rabat, a cooking class in a riad in Fes and dinner with Amazigh hosts in the Middle Atlas.',
+    ],
+    comparison: MOROCCO_COMPARISON,
+    faqs: [
+      {
+        question: 'Which small-group tours in Morocco pair well-known sights with visits to less-traveled destinations?',
+        answer:
+          'Our 12-day Immersive Morocco Tour does, with a maximum of 10 travelers. It visits Casablanca, Chefchaouen, Fes, the Sahara at Merzouga, Ait Benhaddou and Marrakech, and also stops in less-traveled places such as Midelt, Tinghir and the Dades Valley.',
+      },
+      {
+        question: 'How many days do you need in Morocco?',
+        answer:
+          'Allow 10 to 12 days to see the northern cities, the Sahara and Marrakech without rushing, because the drives across the Atlas Mountains are long. With a week, choose either the north or Marrakech and the south.',
+      },
+      {
+        question: 'Does the Morocco tour include a night in the Sahara?',
+        answer:
+          'Yes. On day 7 you ride camels at sunset to a camp in the dunes near Merzouga, with dinner and live music. The camel ride, the camp and dinner are included in the price.',
+      },
+      {
+        question: 'What is included in the Morocco tour?',
+        answer:
+          'Hotels with daily breakfast, a night in a desert camp, private transport, an officially licensed, English-speaking local guide, entrance fees and an airport transfer on arrival in Casablanca. International flights, travel insurance, visa fees and tips are not included.',
+      },
+    ],
     overview: [
       'Morocco brings together the Atlas Mountains, the Sahara and centuries-old medinas full of craftsmen, spice stalls and riads.',
       'Marrakech, Fes and Chefchaouen each have a distinct character, and a night in a Saharan camp is a highlight of many trips.',

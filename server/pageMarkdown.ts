@@ -290,11 +290,15 @@ function destinationDoc(id: string, input: PageMarkdownInput): string | null {
         '',
         ...mdCompareTable(DESTINATION_COMPARE_COLUMNS, rows),
         '',
-        `## ${comparison.picks.heading}`,
-        '',
-        mdEscape(comparison.picks.intro),
-        '',
-        ...publishedPicks(comparison, tours).map((p) => `- ${mdLink(p.label, `/tours/${p.slug}`)}: ${mdEscape(p.text)}`),
+        ...(comparison.picks
+          ? [
+              `## ${comparison.picks.heading}`,
+              '',
+              mdEscape(comparison.picks.intro),
+              '',
+              ...publishedPicks(comparison, tours).map((p) => `- ${mdLink(p.label, `/tours/${p.slug}`)}: ${mdEscape(p.text)}`),
+            ]
+          : []),
         ...(comparison.sections || []).flatMap((s) => [
           '',
           `## ${s.heading}`,

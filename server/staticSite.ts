@@ -292,8 +292,8 @@ function tourKeyFacts(tour: Tour): string {
   if (tour.themes?.length) rows.push(['Themes', tour.themes.join(', ')]);
   const meals = [
     tour.meals_breakfasts ? `${tour.meals_breakfasts} breakfasts` : '',
-    tour.meals_lunches ? `${tour.meals_lunches} lunches` : '',
-    tour.meals_dinners ? `${tour.meals_dinners} dinners` : '',
+    tour.meals_lunches ? `${tour.meals_lunches} ${tour.meals_lunches === 1 ? 'lunch' : 'lunches'}` : '',
+    tour.meals_dinners ? `${tour.meals_dinners} ${tour.meals_dinners === 1 ? 'dinner' : 'dinners'}` : '',
   ].filter(Boolean);
   if (meals.length) rows.push(['Meals included', meals.join(', ')]);
   if (tour.best_time) rows.push(['Best time to go', plain(tour.best_time, 200)]);
@@ -479,7 +479,7 @@ function destinationComparisonBody(country: DestinationCountry, tours: Tour[]): 
   return (
     `<section><h2>${esc(comparison.heading)}</h2><p>${esc(comparison.intro)}</p>` +
     compareTable(DESTINATION_COMPARE_COLUMNS, rows) +
-    (picks.length
+    (comparison.picks && picks.length
       ? `<h2>${esc(comparison.picks.heading)}</h2><p>${esc(comparison.picks.intro)}</p><ul>${picks
           .map((p) => `<li><a href="/tours/${esc(p.slug)}">${esc(p.label)}</a>: ${esc(p.text)}</li>`)
           .join('')}</ul>`

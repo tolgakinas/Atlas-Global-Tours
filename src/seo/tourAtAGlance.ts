@@ -82,7 +82,7 @@ export const TOUR_AT_A_GLANCE: Record<string, string> = {
   'immersive-tunisia':
     "An 8-day tour of Tunisia for 2 to 10 people. It takes in Carthage, Sidi Bou Said and the Bardo Museum, the Roman cities of Dougga and Bulla Regia, Matmata, a Sahara night at Ksar Ghilane, Douz and the Tozeur oases, then Kairouan, Sbeitla and El Jem's amphitheatre. Hotels, transport, a guide and entrance fees are included.",
   'immersive-morocco':
-    "A 12-day tour of Morocco for 2 to 10 people. It runs from Casablanca and Rabat to blue Chefchaouen and two days in Fes, over the Atlas to a Sahara camel ride and desert camp at Merzouga, then Todra Gorge, the Dades Valley, Ait Benhaddou and Marrakech. Hotels with breakfast, private transport and a local guide are included.",
+    "A 12-day tour of Morocco for 2 to 10 people. It runs from Casablanca and Rabat to blue Chefchaouen and two days in Fes, over the Atlas to a Sahara camel ride and desert camp at Merzouga, then Todra Gorge, the Dades Valley, Ait Benhaddou and Marrakech. Hotels with breakfast, private transport and a licensed local guide are included.",
   'immersive-balkans':
     'A 10-day tour through five Balkan countries for 2 to 10 people. It starts in Budapest and Pécs, then Belgrade, a hiking day in Tara National Park, Sarajevo and Mostar, and the Adriatic coast at Split, Dubrovnik and Kotor. Boutique hotels, all breakfasts, a private minibus, an experienced guide and listed entrance fees are included.',
   'immersive-georgia-armenia-azerbaijan':

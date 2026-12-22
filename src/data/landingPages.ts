@@ -462,7 +462,7 @@ export const LANDING_PAGES: LandingPage[] = [
           startEnd: 'Starts in Casablanca; ends in Marrakech',
           route: 'Casablanca, Rabat, Chefchaouen, Fes, Midelt, Merzouga, Todra Gorge, Dades Valley, Ait Benhaddou, Marrakech',
           transport: 'Private air-conditioned vehicle and a camel ride in the Sahara',
-          included: 'Hotels with breakfast, a desert camp with dinner, local guide, entrance fees',
+          included: 'Hotels with breakfast, a desert camp with dinner, licensed local guide, entrance fees',
         },
         {
           slug: 'immersive-tunisia',
@@ -502,7 +502,7 @@ export const LANDING_PAGES: LandingPage[] = [
         heading: 'How to compare guides',
         paragraphs: [
           'Guides explain far more in these countries than signs do, so ask any company three questions before you book. Is the guide licensed or local? Is the guide with you every day, or only at the main sites? How many people share that guide?',
-          'On our tours, the Egypt price includes a licensed guide, Morocco has a professional English-speaking local guide, and Tunisia has a licensed, English-speaking local guide for 6 of the 8 days. No more than 10 travelers share the guide on any of them.',
+          'On our tours, the Egypt price includes a licensed guide, Morocco has an officially licensed, English-speaking local guide, and Tunisia has a licensed, English-speaking local guide for 6 of the 8 days. No more than 10 travelers share the guide on any of them.',
         ],
       },
       {

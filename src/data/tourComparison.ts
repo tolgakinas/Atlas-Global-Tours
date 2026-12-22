@@ -33,7 +33,7 @@ export interface DestinationComparison {
   intro: string;
   tours: TourCompareDetail[];
   /** Named suggestions, such as tours for first-time visitors. */
-  picks: { heading: string; intro: string; items: TourPick[] };
+  picks?: { heading: string; intro: string; items: TourPick[] };
   /** Further sections, such as an itinerary outline or a checklist of what a tour should include. */
   sections?: ComparisonSection[];
   /** Longer guide to choosing between the tours. */
@@ -101,7 +101,7 @@ export function publishedPicks(
   comparison: DestinationComparison,
   tours: Array<{ slug: string; is_published?: boolean }>,
 ): TourPick[] {
-  return comparison.picks.items.filter((p) => tours.some((t) => t.slug === p.slug && t.is_published !== false));
+  return (comparison.picks?.items || []).filter((p) => tours.some((t) => t.slug === p.slug && t.is_published !== false));
 }
 
 /** Rows for the hub's table: every published multi-day tour, by destination and then length. */
@@ -321,5 +321,52 @@ export const EGYPT_COMPARISON: DestinationComparison = {
   guide: {
     label: 'How to compare guided Egypt tours',
     href: '/blog/how-to-compare-guided-egypt-tours',
+  },
+};
+
+export const MOROCCO_COMPARISON: DestinationComparison = {
+  heading: 'Our Morocco tour at a glance',
+  intro:
+    'We run one Morocco tour, with a maximum of 10 travelers and an officially licensed local guide. It is long enough to join the famous cities with mountain and valley stops that are hard to fit into a shorter trip. The price is per person.',
+  tours: [
+    {
+      slug: 'immersive-morocco',
+      landmarks: 'Hassan II Mosque, Chefchaouen, Fes medina, Sahara dunes at Merzouga, Ait Benhaddou, Marrakech',
+      lesserKnown: 'Rabat’s Kasbah of the Udayas, Midelt, the palm groves of Tinghir, Dades Valley villages',
+      experiences: 'Family lunch in Rabat, cooking class in Fes, dinner with Amazigh hosts, night in a desert camp, Marrakech food tour',
+    },
+  ],
+  sections: [
+    {
+      heading: 'Well-known sights and less-traveled stops',
+      intro: 'The route alternates between places you have probably heard of and quieter ones that get fewer visitors.',
+      items: [
+        { name: 'Fes, then Midelt', text: 'After two days in the busy medina of Fes, you cross the cedar forests of the Middle Atlas to Midelt, a small mountain town, for a farm-to-table dinner with Amazigh hosts.' },
+        { name: 'Merzouga, then Tinghir', text: 'After a night in the Sahara dunes, you walk through the palm groves and mud-brick villages of Tinghir, below the walls of Todra Gorge.' },
+        { name: 'Ait Benhaddou and the Dades Valley', text: 'Before the famous earthen village, you spend a day among the rose-growing villages, women’s cooperatives and red cliffs of the Dades Valley.' },
+        { name: 'Casablanca and Rabat', text: 'Between the Hassan II Mosque and the Rif Mountains, the route stops in the capital for the Kasbah of the Udayas, the Hassan Tower and lunch with a local family.' },
+      ],
+    },
+    {
+      heading: 'A 12-day Morocco itinerary with a local guide',
+      intro: 'This is the outline of our Immersive Morocco Tour. It starts in Casablanca and ends in Marrakech, so you do not have to travel back across the country.',
+      items: [
+        { name: 'Day 1, Casablanca', text: 'Welcome meeting at 1 pm, the Hassan II Mosque and a seafood dinner by the Atlantic.' },
+        { name: 'Day 2, Rabat', text: 'The Kasbah of the Udayas and the Hassan Tower, then lunch and mint tea with a local family.' },
+        { name: 'Day 3, Chefchaouen', text: 'The blue-washed town in the Rif Mountains, with sunset from the Spanish Mosque hill.' },
+        { name: 'Days 4 and 5, Fes', text: 'Guided walks in the UNESCO-listed medina, the tanneries, a pottery and mosaic workshop, a cooking class in a riad and an evening of Andalusian music.' },
+        { name: 'Day 6, Midelt', text: 'Cedar forests, wild Barbary macaques and dinner with Amazigh hosts.' },
+        { name: 'Day 7, Merzouga', text: 'A sunset camel ride to a camp in the Sahara, with dinner, Gnawa drums and storytelling.' },
+        { name: 'Day 8, Todra Gorge', text: 'A guided oasis walk at Tinghir, canyon walls up to 300 meters high and lunch with an Amazigh family.' },
+        { name: 'Day 9, Dades Valley', text: 'Kasbahs, a short hike through the “Monkey Fingers” rocks and tea at a nomadic settlement.' },
+        { name: 'Day 10, Ait Benhaddou', text: 'The UNESCO-listed earthen village on the old caravan road.' },
+        { name: 'Day 11, Marrakech', text: 'Bahia Palace, the Majorelle Garden, the souks and an evening food tour through Jemaa el-Fnaa.' },
+        { name: 'Day 12', text: 'Departure from Marrakech.' },
+      ],
+    },
+  ],
+  guide: {
+    label: 'Egypt, Morocco and Tunisia compared',
+    href: '/north-africa-tours',
   },
 };
