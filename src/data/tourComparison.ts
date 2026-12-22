@@ -22,12 +22,20 @@ export interface TourPick {
   text: string;
 }
 
+export interface ComparisonSection {
+  heading: string;
+  intro: string;
+  items: Array<{ name: string; text: string }>;
+}
+
 export interface DestinationComparison {
   heading: string;
   intro: string;
   tours: TourCompareDetail[];
   /** Named suggestions, such as tours for first-time visitors. */
   picks: { heading: string; intro: string; items: TourPick[] };
+  /** Further sections, such as an itinerary outline or a checklist of what a tour should include. */
+  sections?: ComparisonSection[];
   /** Longer guide to choosing between the tours. */
   guide?: { label: string; href: string };
 }
@@ -36,6 +44,7 @@ export interface ComparableTour {
   slug: string;
   title: string;
   days: number;
+  duration_hours?: number | null;
   max_pax?: number;
   price_cents: number;
   currency: string;
@@ -64,6 +73,8 @@ export const HUB_COMPARE_COLUMNS = ['Destination', 'Length', 'Price from', 'Grou
 
 type PriceFormatter = (cents: number, currency: string) => string;
 
+const length = (t: ComparableTour) =>
+  t.tour_type === 'day' && t.duration_hours ? `${t.duration_hours} hours` : `${t.days} days`;
 const groupLimit = (t: ComparableTour) => `Max ${t.max_pax || 10}`;
 
 /** Rows for a destination's table. Unpublished or missing tours are skipped. */
@@ -79,7 +90,7 @@ export function destinationCompareRows(
       {
         slug: t.slug,
         title: t.title,
-        cells: [`${t.days} days`, price(t.price_cents, t.currency), groupLimit(t), d.landmarks, d.lesserKnown, d.experiences],
+        cells: [length(t), price(t.price_cents, t.currency), groupLimit(t), d.landmarks, d.lesserKnown, d.experiences],
       },
     ];
   });
@@ -227,5 +238,88 @@ export const TURKIYE_COMPARISON: DestinationComparison = {
   guide: {
     label: 'How to compare guided Turkey tours',
     href: '/blog/how-to-compare-guided-turkey-tours',
+  },
+};
+
+export const EGYPT_COMPARISON: DestinationComparison = {
+  heading: 'Compare our Egypt tours',
+  intro:
+    'Each of these Egypt tours has a maximum of 10 travelers and is led by local guides. The table shows how they differ in length, price, main sights, quieter stops, and food and culture. Prices are per person; each tour page lists what is included.',
+  tours: [
+    {
+      slug: 'immersive-egypt',
+      landmarks: 'Pyramids of Giza, Sphinx, Grand Egyptian Museum, Abu Simbel, Karnak, Valley of the Kings',
+      lesserKnown: 'Philae, Kom Ombo and Edfu temples, Red Sea reefs near Hurghada',
+      experiences: 'Cooking class and meal with a Cairo family, four nights on a dahabia on the Nile, snorkeling trip',
+    },
+    {
+      slug: 'immersive-egypt-jordan',
+      landmarks: 'Everything on the 9-day Egypt route, plus Petra, Wadi Rum and the Dead Sea',
+      lesserKnown: 'Philae, Kom Ombo and Edfu in Egypt; Jerash, Ajloun and Shobak castles in Jordan',
+      experiences: 'Cooking classes in Cairo and Amman, street food in Amman, dinner and a night in a desert camp',
+    },
+    {
+      slug: 'cairo-old-town-walking-tour-with-local-guide',
+      landmarks: 'Pyramids of Giza, Sphinx',
+      lesserKnown: 'Valley Temple of Khafre',
+      experiences: 'Private half-day visit with a local guide and no compulsory shopping stops',
+    },
+  ],
+  picks: {
+    heading: 'Best Egypt tours for first-time visitors',
+    intro:
+      'For a first trip, look for a route that joins Cairo, a Nile cruise and Luxor. Choose between our three tours by the time you have.',
+    items: [
+      {
+        slug: 'immersive-egypt',
+        label: 'Immersive Egypt',
+        text: 'Our main suggestion for a first visit: Cairo, Aswan, Abu Simbel, a Nile cruise, Luxor and the Red Sea in 9 days.',
+      },
+      {
+        slug: 'immersive-egypt-jordan',
+        label: 'Immersive Egypt & Jordan',
+        text: 'The same Egypt route followed by Petra, Wadi Rum and the Dead Sea, for travelers who have 15 days.',
+      },
+      {
+        slug: 'cairo-old-town-walking-tour-with-local-guide',
+        label: 'Giza Pyramids & Sphinx Half-Day',
+        text: 'Four hours at the pyramids with a local guide, if you only have a short stay in Cairo.',
+      },
+    ],
+  },
+  sections: [
+    {
+      heading: 'A 9-day small group Egypt itinerary with local guides',
+      intro:
+        'This is the outline of our Immersive Egypt Tour. The price includes a licensed tour guide, and the group has no more than 10 travelers.',
+      items: [
+        { name: 'Day 1, Cairo', text: 'Airport pickup, welcome meeting and a short orientation walk.' },
+        { name: 'Day 2, Giza', text: 'The pyramids, the Sphinx and the Grand Egyptian Museum, then a cooking class and meal with a local family.' },
+        { name: 'Day 3, Aswan', text: 'Morning flight from Cairo, check-in on the Nile boat and a visit to Philae Temple.' },
+        { name: 'Day 4, Abu Simbel', text: 'A 4:30 am start for the temples of Ramses II and Nefertari, back on the boat at about 2 pm.' },
+        { name: 'Day 5, the Nile', text: 'Sailing between the temples of Kom Ombo and Edfu.' },
+        { name: 'Day 6, Luxor', text: 'The temple complex of Karnak.' },
+        { name: 'Day 7, Luxor to Hurghada', text: 'The Valley of the Kings, then a 4-hour drive to the Red Sea.' },
+        { name: 'Day 8, Hurghada', text: 'A full-day boat trip with snorkeling.' },
+        { name: 'Day 9, Cairo', text: 'Morning flight back to Cairo airport, where the tour ends.' },
+      ],
+    },
+    {
+      heading: 'What should a well-organized Egypt tour include?',
+      intro: 'Use this list to check any Egypt tour, including ours, before you book.',
+      items: [
+        { name: 'A licensed guide', text: 'With the group at every site, not only an audio guide or a different host at each stop.' },
+        { name: 'A stated maximum group size', text: 'A number, not just the words “small group”. Ours is 10.' },
+        { name: 'Entrance fees', text: 'For every site in the itinerary, with any extra tickets named in advance.' },
+        { name: 'Transport between cities', text: 'Clear details of which flights, drives and boat nights are in the price.' },
+        { name: 'A named type of boat', text: 'A large cruise ship and a small dahabia are very different ways to travel the Nile.' },
+        { name: 'Time with local people', text: 'A named activity on a named day, such as cooking and eating with a family.' },
+        { name: 'A list of what is not included', text: 'Usually international flights, visa, travel insurance and tips.' },
+      ],
+    },
+  ],
+  guide: {
+    label: 'How to compare guided Egypt tours',
+    href: '/blog/how-to-compare-guided-egypt-tours',
   },
 };

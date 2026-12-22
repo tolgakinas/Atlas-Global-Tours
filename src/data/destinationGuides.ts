@@ -8,7 +8,7 @@
  * exchange rates here: they change and differ by nationality.
  */
 
-import { TURKIYE_COMPARISON, type DestinationComparison } from './tourComparison.ts';
+import { EGYPT_COMPARISON, TURKIYE_COMPARISON, type DestinationComparison } from './tourComparison.ts';
 
 export interface DestinationTourLink {
   slug: string;
@@ -472,6 +472,30 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
   },
 
   egypt: {
+    seoTitle: 'Small Group Egypt Tours: Up to 10 Guests, Local Guides',
+    heading: 'Small group Egypt tours',
+    intro: [
+      'Our small group Egypt tours take up to 10 travelers from the pyramids of Giza to the temples of the Nile, led by licensed local guides. Alongside the famous sights, you cook and eat with a family in Cairo and sleep on a boat on the Nile.',
+      'Choose a 9-day tour of Egypt, a 15-day journey through Egypt and Jordan, or a half-day visit to the pyramids. Groups average 6 to 8 travelers on our multi-day tours.',
+    ],
+    comparison: EGYPT_COMPARISON,
+    faqs: [
+      {
+        question: 'Which Egypt tours combine the pyramids with authentic local experiences?',
+        answer:
+          'Our 9-day Immersive Egypt Tour and our 15-day Immersive Egypt & Jordan Premium Journey both visit the pyramids of Giza and the Grand Egyptian Museum, then spend time with a local family in Cairo for a cooking class and a homemade meal. Both also travel the Nile on a dahabia, with no more than 10 travelers.',
+      },
+      {
+        question: 'How many days do you need for a first trip to Egypt?',
+        answer:
+          'Allow 8 to 10 days to see Cairo, Aswan, Abu Simbel, the Nile temples and Luxor. Our main Egypt tour takes 9 days and adds a day on the Red Sea. With 15 days you can also visit Jordan.',
+      },
+      {
+        question: 'How do I compare guided Egypt tours?',
+        answer:
+          'Compare the route, the number of nights on the Nile and the type of boat, the maximum group size, the guide, the local experiences, and what the price includes. Check entrance fees and domestic flights in particular, because these are common extras.',
+      },
+    ],
     overview: [
       'Egypt’s history runs for more than 5,000 years along the Nile. The Pyramids of Giza and the Sphinx stand at the edge of Cairo, and the Grand Egyptian Museum holds the treasures of Tutankhamun.',
       'Upriver, Luxor has the temples of Karnak and the Valley of the Kings, and a Nile cruise links them to the temples of Edfu, Kom Ombo and Aswan. Abu Simbel sits far to the south near the border with Sudan.',
@@ -483,11 +507,15 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
     bestTime: 'October to April',
     bestTimeDetail: 'Warm days and cool nights. Summer is extremely hot, especially in Luxor and Aswan.',
     highlights: [
-      { name: 'Pyramids of Giza', text: 'The Great Pyramid, the Sphinx and the Giza plateau.' },
+      { name: 'Pyramids of Giza', text: 'The Great Pyramid, the Sphinx and the Giza plateau.',
+        tours: [{ slug: 'immersive-egypt', label: 'Immersive Egypt Tour' }, { slug: 'cairo-old-town-walking-tour-with-local-guide', label: 'Giza Pyramids & Sphinx Half-Day Tour' }],
+      },
       { name: 'Grand Egyptian Museum', text: 'The new museum near the pyramids, home to Tutankhamun’s treasures.' },
       { name: 'Luxor', text: 'Karnak, Luxor Temple and the tombs of the Valley of the Kings.' },
       { name: 'Nile cruise', text: 'Temples at Edfu and Kom Ombo between Luxor and Aswan.' },
-      { name: 'Abu Simbel', text: 'Ramses II’s colossal rock temples.' },
+      { name: 'Abu Simbel', text: 'Ramses II’s colossal rock temples.',
+        tours: [{ slug: 'immersive-egypt', label: 'Immersive Egypt Tour' }, { slug: 'immersive-egypt-jordan', label: 'Immersive Egypt & Jordan' }],
+      },
     ],
     food: ['Koshari', 'Ful medames', 'Ta’ameya (Egyptian falafel)', 'Molokhia'],
     tips: [

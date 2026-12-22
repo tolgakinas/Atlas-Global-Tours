@@ -295,6 +295,14 @@ function destinationDoc(id: string, input: PageMarkdownInput): string | null {
         mdEscape(comparison.picks.intro),
         '',
         ...publishedPicks(comparison, tours).map((p) => `- ${mdLink(p.label, `/tours/${p.slug}`)}: ${mdEscape(p.text)}`),
+        ...(comparison.sections || []).flatMap((s) => [
+          '',
+          `## ${s.heading}`,
+          '',
+          mdEscape(s.intro),
+          '',
+          ...s.items.map((i) => `- **${mdEscape(i.name)}**: ${mdEscape(i.text)}`),
+        ]),
         ...(comparison.guide ? ['', `Still deciding? Read ${mdLink(comparison.guide.label, comparison.guide.href)}.`] : []),
       ];
     })(),
