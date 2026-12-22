@@ -66,6 +66,7 @@ Look for hidden gems guided itineraries that treat local experiences as more tha
 
 ## Keep planning
 
+- [A Georgia itinerary with landmarks and lesser-known places](/blog/georgia-cultural-itinerary-landmarks-hidden-places)
 - [Authentic Cultural Itineraries That Feel Personal](/blog/authentic-cultural-itineraries)
 - [How Local Guides Add Value to Every Journey](/blog/how-local-guides-add-value)
 - [Morocco Hidden Gems Itinerary for 10 Thoughtful Days](/blog/morocco-hidden-gems-itinerary-10-days)

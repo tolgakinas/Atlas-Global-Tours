@@ -127,7 +127,7 @@ It depends on what you want. A coach tour usually costs less per person. A small
 
 ### How many days do you need to see Türkiye?
 
-Ten days is enough for Istanbul, the Aegean and Cappadocia. Allow 14 days to add the southeast, and 18 days to cross the whole country.
+Ten days is enough for Istanbul, the Aegean and Cappadocia. Allow 14 days to add the southeast, and 18 days to cross the whole country. If you have only a day or two in the city, compare our [Istanbul day tours](/blog/best-istanbul-day-tours-with-a-local-guide) instead.
 
 ## Compare every tour side by side
 

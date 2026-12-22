@@ -187,6 +187,15 @@ Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal
 | `public/journal/international-cultural-tours-with-local-guides-archaeologist.webp` | sementsova321 | https://app.envato.com/photos/3f276b1d-0bc4-4d60-be43-a03220b7f449 (licence 1212852f-4b90-48a3-b3a8-0c074771b02a) |
 | `public/journal/international-cultural-tours-with-local-guides-flatbread.webp` | Nastyaofly | https://app.envato.com/photos/26ffd2b2-bfff-483b-8710-a3d28ca58731 (licence cb1d9900-ae06-455d-908c-b96bb54ab1c2) |
 | `public/journal/international-cultural-tours-with-local-guides-potter.webp` | homydesign | https://app.envato.com/photos/40704043-2fdf-4d91-b612-ef26a4516e9e (licence 75f47505-6a1e-4010-b9be-d836d47f4ffe) |
+| `public/journal/best-istanbul-day-tours-with-a-local-guide.webp` | tatiana_bralnina | https://app.envato.com/photos/14a38d2f-a394-4586-b1cd-809f51c54653 (licence 2f62d46e-361b-4f66-be1a-f9eb1398f6a7) |
+| `public/journal/best-istanbul-day-tours-with-a-local-guide-hagia-sophia-gallery.webp` | borsattomarcos | https://app.envato.com/photos/4915a3cc-92d2-4b20-8953-f452ab4fd40f (licence e15fff2b-f9c4-4684-a54d-b13c2dc9ea20) |
+| `public/journal/best-istanbul-day-tours-with-a-local-guide-topkapi-palace.webp` | Neirfy007 | https://app.envato.com/photos/1c657568-2968-4923-8429-e2b9b0d54a6c (licence cb735bcb-1d48-4b25-bb82-850d7699b5ea) |
+| `public/journal/georgia-cultural-itinerary-landmarks-hidden-places.webp` | Great_bru | https://app.envato.com/photos/d0e1a0fc-0162-4d60-8a6e-8b5430ce67c3 (licence f4beb294-d5a8-425e-aa65-acd73f85efd8) |
+| `public/journal/georgia-cultural-itinerary-landmarks-hidden-places-uplistsikhe.webp` | a_medvedkov | https://app.envato.com/photos/cd2fce86-505d-4883-a8bc-0816b6c55681 (licence d248c90c-36a8-42b0-a6f5-056662b86774) |
+| `public/journal/georgia-cultural-itinerary-landmarks-hidden-places-sighnaghi.webp` | a_medvedkov | https://app.envato.com/photos/880e9307-544a-4b31-87b9-3d1471f9108b (licence ade92064-4cc2-4d51-8854-72bf93aeee9b) |
+| `public/journal/compare-balkans-and-middle-east-guided-tours.webp` | wirestock | https://app.envato.com/photos/3bbfbc1e-16eb-4f3c-a297-974b6d57bd8f (licence 78a4df5e-1da5-4673-9f8c-9b95ea552611) |
+| `public/journal/compare-balkans-and-middle-east-guided-tours-sarajevo.webp` | SeanPavone | https://app.envato.com/photos/b0334ec3-4a57-4c46-87db-586bd7ff61dd (licence 13e3af49-577a-4790-b0c7-f973964cb81b) |
+| `public/journal/compare-balkans-and-middle-east-guided-tours-wadi-rum.webp` | antonpetrus | https://app.envato.com/photos/a3b23bc0-2c5a-4c72-afd1-2b4002c90f93 (licence 8e8663ab-a473-4961-9320-c5b7d6b8a81d) |
 
 ## World map (destinations page)
 

@@ -66,8 +66,8 @@ A great local guide will help you see more than the destination's highlights. Th
 
 ## Keep planning
 
+- [Best Istanbul day tours with a local history guide](/blog/best-istanbul-day-tours-with-a-local-guide)
 - [How to Read Local Guide Reviews Before You Book](/blog/how-to-read-local-guide-reviews)
 - [What Do Tour Guides Handle on a Trip?](/blog/what-do-tour-guides-handle)
 - [How to Travel With Local Guides Well](/blog/how-to-travel-with-local-guides-well)
-- [A Guide to Moroccan Riads for Thoughtful Travelers](/blog/guide-to-moroccan-riads)
-- See the itinerary: [Immersive Morocco](/tours/immersive-morocco)
+- Browse all [small-group tours](/tours)
