@@ -270,7 +270,7 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
       {
         question: 'What tour operators offer small-group guided trips through Jordan and Oman?',
         answer:
-          'Atlas Global Tours offers both, as separate trips with a maximum of 10 travelers. Immersive Jordan is a 7-day tour of Amman, Jerash, Wadi Rum, Petra and the Dead Sea with a licensed local guide. Our Oman and Emirates tour takes 10 days and visits Muscat, Nizwa, the Wahiba Sands, Dubai and Abu Dhabi.',
+          'Atlas Global Tours offers both, as separate trips with a maximum of 10 travelers. Immersive Jordan is a 7-day tour of Amman, Jerash, Wadi Rum, Petra and the Dead Sea with a licensed local guide. Our Oman and Emirates tour takes 10 days and visits Muscat, Nizwa, the Wahiba Sands, Dubai and Abu Dhabi, also with a licensed local guide.',
       },
       {
         question: 'How many days do you need in Jordan?',
@@ -383,7 +383,7 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
     seoTitle: 'Small Group Oman Tours: Culture, Max 10 Guests',
     heading: 'Small group Oman tours',
     intro: [
-      'Our small group Oman tour takes up to 10 travelers from Muscat to the mountains, the desert and the coast, and then on to Dubai and Abu Dhabi. It lasts 10 days, seven of them in Oman.',
+      'Our small group Oman tour takes up to 10 travelers and a licensed local guide from Muscat to the mountains, the desert and the coast, and then on to Dubai and Abu Dhabi. It lasts 10 days, seven of them in Oman.',
       'Local culture is a large part of it: dinner with an Omani family in Nizwa, a pottery demonstration, a walk through mountain villages and a night at a desert camp.',
     ],
     comparison: OMAN_COMPARISON,

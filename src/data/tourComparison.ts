@@ -464,7 +464,7 @@ export const OMAN_COMPARISON: DestinationComparison = {
     },
     {
       heading: 'A 10-day Oman and Emirates itinerary',
-      intro: 'This is the outline of our Immersive Oman & Emirates tour, for up to 10 travelers.',
+      intro: 'This is the outline of our Immersive Oman & Emirates tour, for up to 10 travelers with an officially licensed local guide. It starts in Muscat and ends in Abu Dhabi.',
       items: [
         { name: 'Day 1, Muscat', text: 'Welcome meeting at 1 pm, the Sultan Qaboos Grand Mosque, the Royal Opera House, Mutrah Souq and a welcome dinner.' },
         { name: 'Day 2, Jebel Akhdar', text: 'A mountain drive to the “Green Mountain” and a guided walk through its villages.' },
@@ -475,7 +475,7 @@ export const OMAN_COMPARISON: DestinationComparison = {
         { name: 'Day 7, Sohar', text: 'The restored fort on the northern coast and nearby villages.' },
         { name: 'Day 8, Dubai', text: 'A 2-hour drive, the spice and gold souks, an Emirati lunch with cultural hosts and the Burj Khalifa.' },
         { name: 'Day 9, Abu Dhabi', text: 'The falcon hospital, the Sheikh Zayed Grand Mosque and the Louvre Abu Dhabi.' },
-        { name: 'Day 10', text: 'Departure day.' },
+        { name: 'Day 10, Abu Dhabi', text: 'The tour ends in Abu Dhabi.' },
       ],
     },
     {
