@@ -31,6 +31,7 @@ export const PAGE_SOURCE_FILES: Record<string, string[]> = {
   '/sustainable-tourism': ['src/pages/PoliciesPage.tsx'],
   '/responsible-travel': ['src/pages/PoliciesPage.tsx'],
   '/atlas-cares': ['src/pages/PoliciesPage.tsx'],
+  '/balkans-tours': ['src/pages/LandingPage.tsx'],
   '/gobekli-tepe-tours': ['src/pages/LandingPage.tsx'],
   '/turkey-train-tours': ['src/pages/LandingPage.tsx'],
   '/seven-churches-tours': ['src/pages/LandingPage.tsx'],

@@ -57,7 +57,7 @@
   },
   "/sitemap": {
     "updated": "2026-12-22",
-    "hash": "1beb456369dcc50b"
+    "hash": "23605db441aa6c55"
   },
   "/tours/istanbul-small-group-city-and-secret-streets-tour-with-guide": {
     "updated": "2026-12-22",
@@ -176,8 +176,8 @@
     "hash": "d5c4b701a8b585f5"
   },
   "/tours/immersive-transylvania": {
-    "updated": "2026-12-21",
-    "hash": "597ba01005f96e83"
+    "updated": "2026-12-22",
+    "hash": "121b44e3e368e173"
   },
   "/tours/immersive-tunisia": {
     "updated": "2026-12-21",
@@ -188,8 +188,8 @@
     "hash": "70394b98a32da38c"
   },
   "/tours/immersive-balkans": {
-    "updated": "2026-12-21",
-    "hash": "9ea9cc9674989ebf"
+    "updated": "2026-12-22",
+    "hash": "9aacebd0331ede42"
   },
   "/tours/immersive-georgia-armenia-azerbaijan": {
     "updated": "2026-12-21",
@@ -216,28 +216,28 @@
     "hash": "710e1914bd1e3b05"
   },
   "/destinations/hungary": {
-    "updated": "2026-12-21",
-    "hash": "889c8789fef55bda"
+    "updated": "2026-12-22",
+    "hash": "e3bb2c21d56ecde7"
   },
   "/destinations/romania": {
-    "updated": "2026-12-21",
-    "hash": "ce254aa79f10435d"
+    "updated": "2026-12-22",
+    "hash": "7f3f7da00f0c4850"
   },
   "/destinations/bosnia": {
-    "updated": "2026-12-21",
-    "hash": "0804c054aa0523fa"
+    "updated": "2026-12-22",
+    "hash": "7e2b0afdc2865c1d"
   },
   "/destinations/montenegro": {
-    "updated": "2026-12-21",
-    "hash": "2aba0d658b3ee1bb"
+    "updated": "2026-12-22",
+    "hash": "945f512e1fe02548"
   },
   "/destinations/croatia": {
-    "updated": "2026-12-21",
-    "hash": "01fdc66ab9736036"
+    "updated": "2026-12-22",
+    "hash": "83ba59c0e7678b7e"
   },
   "/destinations/serbia": {
-    "updated": "2026-12-21",
-    "hash": "08a5ac49f9abe53f"
+    "updated": "2026-12-22",
+    "hash": "c0c5935507ecedfa"
   },
   "/destinations/jordan": {
     "updated": "2026-12-21",
@@ -302,5 +302,9 @@
   "/seven-churches-tours": {
     "updated": "2026-12-21",
     "hash": "b82d8d7f8b075083"
+  },
+  "/balkans-tours": {
+    "updated": "2026-12-22",
+    "hash": "efa9a0433244da94"
   }
 }

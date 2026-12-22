@@ -60,6 +60,7 @@ The best Balkan journeys leave room for the moments no itinerary can fully promi
 
 ## Keep planning
 
+- [Small Group Balkans Tours: routes and prices](/balkans-tours)
 - [Balkans Tour Review: Is Small-Group Travel Worth It?](/blog/balkans-tour-review-small-group-travel)
 - [Why Balkan Small Group Tours Work So Well](/blog/why-balkan-small-group-tours-work-so-well)
 - [Why Small-Group Guided Vacations Feel Different](/blog/why-small-group-guided-vacations-feel-different)
