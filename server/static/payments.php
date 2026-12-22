@@ -51,7 +51,11 @@ function stripe_config() {
     $publicMode = preg_match('/^pk_(live|test)_[A-Za-z0-9]+$/', $cfg['publishable_key'], $m) ? $m[1] : '';
     if ($secretMode === '') $missing[] = 'secret_key';
     if ($publicMode === '') $missing[] = 'publishable_key';
-    if (strpos($cfg['webhook_secret'], 'whsec_') !== 0) $missing[] = 'webhook_secret';
+    if (preg_match('/^whsec_[A-Za-z0-9+\/=]{16,}$/', $cfg['webhook_secret']) !== 1) {
+        // Not the real secret (the example text, for instance): accept no webhook with it.
+        $cfg['webhook_secret'] = '';
+        $missing[] = 'webhook_secret';
+    }
     if ($secretMode !== '' && $publicMode !== '' && $secretMode !== $publicMode) $missing[] = 'matching live or test keys';
     if (mail_config() === null) $missing[] = 'mail settings';
     $cfg['mode'] = $secretMode === 'live' ? 'live' : 'test';
