@@ -343,7 +343,7 @@ export const LANDING_PAGES: LandingPage[] = [
         {
           slug: 'immersive-balkans',
           startEnd: 'Starts in Budapest, Hungary; ends in Kotor, Montenegro',
-          route: 'Budapest, Pécs, Belgrade, Tara National Park, Sarajevo, Mostar, Split, Dubrovnik, Kotor',
+          route: 'Budapest, Pécs, Belgrade, Tara National Park, Višegrad, Sarajevo, Mostar, Split, Dubrovnik, Kotor',
           transport: 'Private air-conditioned minibus',
           included: 'Hotels, all breakfasts, guide, Danube cruise in Budapest, entrance fees to the sites listed',
         },
@@ -364,7 +364,7 @@ export const LANDING_PAGES: LandingPage[] = [
           { name: 'Day 2, Pécs', text: 'The cathedral and the early Christian necropolis, a UNESCO World Heritage Site.' },
           { name: 'Day 3, Belgrade', text: 'A guided walk through the old city to Kalemegdan and the fortress above the Danube and Sava.' },
           { name: 'Day 4, Tara National Park', text: 'Forest walking and the Banjska Stena viewpoint over the Drina, with a night in a mountain lodge.' },
-          { name: 'Day 5, Sarajevo', text: 'The Baščaršija bazaar, the Latin Bridge and time for Bosnian coffee.' },
+          { name: 'Day 5, Višegrad and Sarajevo', text: 'The Ottoman-era Sokulu (Mehmed Paša Sokolović) Bridge in Višegrad, a UNESCO World Heritage Site. Then Sarajevo: the Baščaršija bazaar, the Latin Bridge and time for Bosnian coffee.' },
           { name: 'Day 6, Mostar', text: 'The Old Bridge and the market streets, on the way to the Adriatic coast.' },
           { name: 'Day 7, Split', text: 'A guided tour of Diocletian’s Palace, then free time by the sea.' },
           { name: 'Day 8, Dubrovnik', text: 'A guided walk through the old town and along its walls.' },
