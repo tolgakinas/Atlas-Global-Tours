@@ -855,6 +855,13 @@ async function main() {
     process.exit(1);
   }
 
+  // Reads already stored from a publisher added to excludePublishers later are removed too.
+  for (const source of sources) {
+    for (const i of stored.items || []) {
+      if (i.sourceId === source.id && source.excludePublishers?.some((p) => (i.publisherUrl || '').includes(p))) blocked.add(i.id);
+    }
+  }
+
   const maxAgeDays = Object.fromEntries(sources.filter((s) => s.maxAgeDays).map((s) => [s.id, s.maxAgeDays]));
   const { news, added, updated, removed, changed } = mergeNews(stored, fresh, now, blocked, maxAgeDays);
   if (!changed && fs.existsSync(NEWS_FILE)) {
