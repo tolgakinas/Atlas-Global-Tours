@@ -40,7 +40,8 @@ function findLocalPost(slug: string): JournalPost | null {
   const preloaded = preloadedJournalPost<JournalPostResponse>(slug)?.post;
   if (preloaded) return preloaded;
   const match = POSTS_DATA.find((p) => p.slug === slug);
-  if (!match) return null;
+  // The website build leaves the texts out of its main download; they are fetched.
+  if (!match?.body) return null;
   return {
     ...match,
     source: 'local',

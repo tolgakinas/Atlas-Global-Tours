@@ -39,7 +39,7 @@ const LOCAL_FALLBACK_SUMMARIES: JournalPostSummary[] = POSTS_DATA.map((p) => ({
   published_at: p.published_at,
   updated_at: p.updated_at,
   source: 'local',
-  readingTimeMinutes: estimateReadingTimeMinutes(p.body),
+  readingTimeMinutes: p.readingTimeMinutes ?? estimateReadingTimeMinutes(p.body),
   authorName: p.authorName || 'Atlas Global Tours Editorial',
 }));
 

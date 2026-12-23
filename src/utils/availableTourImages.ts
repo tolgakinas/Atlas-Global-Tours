@@ -54,6 +54,12 @@ interface EnvatoPhotoSet {
 
 const ENVATO_PHOTOS = envatoTourPhotos as Record<string, EnvatoPhotoSet>;
 
+/** Adds the gallery photos the website's main download leaves out (src/data/tourDetails.ts). */
+export function addTourPhotoGalleries(photos: Record<string, string[]>, envatoPhotos: Record<string, string[]>): void {
+  for (const [slug, gallery] of Object.entries(photos)) if (TOUR_PHOTOS[slug]) TOUR_PHOTOS[slug].gallery = gallery;
+  for (const [slug, gallery] of Object.entries(envatoPhotos)) if (ENVATO_PHOTOS[slug]) ENVATO_PHOTOS[slug].gallery = gallery;
+}
+
 /** Generic destination photos used when a tour has none of its own. */
 function isPlaceholderImage(url: string): boolean {
   return /^\/(countries|journal)\//.test(url);

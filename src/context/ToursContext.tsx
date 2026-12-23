@@ -1,10 +1,11 @@
-import React, { createContext, useContext, useState, useEffect, useMemo, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useMemo, useCallback, useSyncExternalStore } from 'react';
 import { HERO_POSTER_URL } from '../data/heroMedia';
 import {
   Tour,
   TOURS_DATA,
   isPastDepartureDate,
 } from '../data/toursData';
+import { loadTourDetails, onTourDetails, tourDetailsVersion } from '../data/tourDetails';
 import { mergeTourCatalogue } from '../utils/tourCatalogue';
 import { extractDepartureDeltas, followBasePrice } from '../utils/departurePricing';
 import { paymentChanges } from '../utils/paymentEntry';
@@ -169,7 +170,9 @@ function ownTour(tour: Tour): Tour {
 }
 
 export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const publishedById = useMemo(() => new Map(mergeTourCatalogue(TOURS_DATA, [], []).map((t) => [t.id, t])), []);
+  // TOURS_DATA gains the tours' details when they load; everything built from it follows.
+  const details = useSyncExternalStore(onTourDetails, tourDetailsVersion);
+  const publishedById = useMemo(() => new Map(mergeTourCatalogue(TOURS_DATA, [], []).map((t) => [t.id, t])), [details]);
 
   const [tourChanges, setTourChanges] = useState<TourChange[]>([]);
   const [closedDates, setClosedDates] = useState<NonNullable<SiteData['closedDates']>>([]);
@@ -207,7 +210,7 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     };
   }, []);
 
-  const editableTours = useMemo(() => mergeTourCatalogue(TOURS_DATA, tourChanges, []), [tourChanges]);
+  const editableTours = useMemo(() => mergeTourCatalogue(TOURS_DATA, tourChanges, []), [tourChanges, details]);
 
   const tours = useMemo(() => {
     const byId = new Map(tourChanges.map((c) => [c.tourId, c]));
@@ -332,6 +335,12 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [selectedDestinationFilter, setSelectedDestinationFilter] = useState<string>('All');
   const [selectedActivityFilter, setSelectedActivityFilter] = useState<string>('All');
   const [filterMode, setFilterMode] = useState<FilterCategory>('all');
+
+  // The search also looks in the long descriptions.
+  const searching = searchQuery.trim() !== '';
+  useEffect(() => {
+    if (searching) loadTourDetails().catch(() => {});
+  }, [searching]);
 
   const clearFilters = () => {
     setSearchQuery('');

@@ -291,7 +291,7 @@ export function expandDepartureRuns(entries: DepartureEntry[]): TourDeparture[] 
 
 type RawTour = Omit<Tour, 'departuresList'> & { departuresList?: TourDeparture[]; departureRuns?: DepartureEntry[] };
 
-const RAW_TOURS_DATA: RawTour[] = [
+export const RAW_TOURS_DATA: RawTour[] = [
   {
     "id": "077e0f0b-dc14-4b41-818a-16c39669bf40",
     "slug": "istanbul-small-group-city-and-secret-streets-tour-with-guide",
