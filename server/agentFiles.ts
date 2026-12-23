@@ -461,7 +461,7 @@ AddCharset utf-8 .md .txt .xml .json .html .csv
   RewriteRule ^api/promo-codes/validate/?$ /payments.php?action=promo [L]
   RewriteRule ^api/stripe/change-plan/?$ /payments.php?action=plan [L]
   RewriteRule ^payments\\.php$ - [L]
-  RewriteRule ^(atlas-lib|payment-data|booking-store|mailbox|reminders)\\.php$ - [R=404,L]
+  RewriteRule ^(atlas-lib|payment-data|booking-store|mailbox|reminders|conversions)\\.php$ - [R=404,L]
 
   # Booking records shared by travellers and staff, answered by bookings.php.
   RewriteRule ^api/db/bookings/?$ /bookings.php [L]

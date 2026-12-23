@@ -25,6 +25,7 @@ define('ATLAS_PAYMENTS_AS_LIBRARY', true);
 require_once __DIR__ . '/payments.php';
 require_once __DIR__ . '/mailbox.php';
 require_once __DIR__ . '/reminders.php';
+require_once __DIR__ . '/conversions.php';
 
 /** User data limited to plain text, numbers and small lists. */
 function clean_tree($value, $depth = 5) {
@@ -175,13 +176,17 @@ try {
             if ($net === null) $booking['remainingBalanceCents'] = $booking['advisorDetails']['netOperatorAmountCents'];
         }
         $conflict = false;
-        $record = change_record(booking_file($reference, $booking['leadEmail']), function ($record) use ($booking, $key, $staff, $user, &$conflict) {
-            if ($record === null) return add_key(array('keys' => array(), 'booking' => $booking), $key);
+        $new = false;
+        $record = change_record(booking_file($reference, $booking['leadEmail']), function ($record) use ($booking, $key, $staff, $user, &$conflict, &$new) {
+            $new = $record === null;
+            if ($new) return add_key(array('keys' => array(), 'booking' => $booking), $key);
             // Sending it again changes nothing; only its own browser gets an answer.
             $conflict = !$staff && !has_key($record, $key) && !($user !== null && owned_by($record['booking'], $user));
             return null;
         });
         if ($conflict) send_json(409, array('ok' => false, 'error' => 'This booking is already saved.'));
+        if ($new) queue_booking($record['booking'], true, $cfg['mode']);
+        conversions_after_answer();
         send_json(200, array('ok' => true, 'booking' => booking_for($record, $staff)));
     }
 
@@ -667,6 +672,11 @@ try {
         $record['booking'] = array_merge($record['booking'], $changes, $payment, array('updatedAt' => gmdate('c')));
         return $record;
     });
+    // The first payment of a booking makes it a sale.
+    if ($payment) {
+        queue_booking($record['booking'], false, $cfg['mode']);
+        conversions_after_answer();
+    }
 
     // The team hears about what the traveller changed; the details are in the operations desk.
     if (!$staff) {
