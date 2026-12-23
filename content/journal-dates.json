@@ -269,7 +269,7 @@
   },
   "signature-turkey-tours": {
     "publishedAt": "2026-10-09T09:00:00.000Z",
-    "updatedAt": "2026-12-23T08:00:00.000Z"
+    "updatedAt": "2026-12-23T17:00:00.000Z"
   },
   "can-solo-travelers-join-tours": {
     "publishedAt": "2026-10-08T09:00:00.000Z",
@@ -309,7 +309,7 @@
   },
   "five-unforgettable-turkiye-cultural-experiences": {
     "publishedAt": "2026-09-29T09:00:00.000Z",
-    "updatedAt": "2026-12-23T08:00:00.000Z"
+    "updatedAt": "2026-12-23T17:00:00.000Z"
   },
   "india-festival-travel-guide": {
     "publishedAt": "2026-09-28T09:00:00.000Z",
@@ -709,7 +709,7 @@
   },
   "turkiye-tours-landmarks-and-lesser-known-places": {
     "publishedAt": "2026-12-23T08:00:00.000Z",
-    "updatedAt": "2026-12-23T08:00:00.000Z"
+    "updatedAt": "2026-12-23T17:00:00.000Z"
   },
   "egypt-tours-pyramids-and-local-experiences": {
     "publishedAt": "2026-12-23T08:10:00.000Z",
@@ -718,5 +718,9 @@
   "how-to-choose-an-immersive-armenia-trip": {
     "publishedAt": "2026-12-23T08:20:00.000Z",
     "updatedAt": "2026-12-23T08:20:00.000Z"
+  },
+  "sefertepe-oldest-staircase-turkiye": {
+    "publishedAt": "2026-12-23T17:00:00.000Z",
+    "updatedAt": "2026-12-23T17:00:00.000Z"
   }
 }

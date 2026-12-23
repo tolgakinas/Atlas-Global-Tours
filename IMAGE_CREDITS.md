@@ -202,6 +202,9 @@ Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal
 | `public/journal/egypt-tours-pyramids-and-local-experiences-cairo-market.webp` | borsattomarcos | https://app.envato.com/photos/0a64133f-de8a-4932-9d13-826edfe72021 (licence 6bae241a-9933-4370-928d-e0f9b8bb0d9c) |
 | `public/journal/how-to-choose-an-immersive-armenia-trip.webp` | a_medvedkov | https://app.envato.com/photos/5da78589-e010-47c8-a137-212aadf9f58b (licence 748d1bd6-bb13-424c-b50e-3d4a10b710f6) |
 | `public/journal/how-to-choose-an-immersive-armenia-trip-sevanavank.webp` | vvoennyy | https://app.envato.com/photos/9fbaf9f6-59a8-4af3-b9d9-7d2f818d1576 (licence 4d36e5d2-d829-40da-af6e-e68dfef4c855) |
+| `public/journal/sefertepe-oldest-staircase-turkiye.webp` | emirkoo | https://app.envato.com/photos/36aa437a-ccdb-40cf-8803-1275236a6ff2 (licence 349009a0-b91c-452c-a1dc-bbe48f31e400) |
+| `public/journal/sefertepe-oldest-staircase-turkiye-fox-pillar.webp` | emirkoo | https://app.envato.com/photos/cecdc06b-fc4f-42d4-b99d-6d820c8c558e (licence 5f8c93fa-56eb-4728-ae1e-2a5f2730c111) |
+| `public/journal/sefertepe-oldest-staircase-turkiye-excavation.webp` | Frantisek Trampota | https://commons.wikimedia.org/wiki/File:Sefer_Tepe.jpg (Public Domain Mark, 6 November 2024) |
 
 ## World map (destinations page)
 
