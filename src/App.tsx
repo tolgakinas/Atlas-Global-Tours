@@ -37,6 +37,7 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import { applyRouteMeta } from './seo/applyMeta';
 import { findDestinationCountry, findTourBySlug, resolveRouteMeta } from './seo/routeMeta';
 import { updateWebMcpBridge } from './utils/webMcp';
+import { preloadJournalPost } from './utils/journalData';
 
 // Pages most visitors never open load on demand, keeping the first download
 // small. main.tsx preloads the chunk for the page the visitor lands on, so the
@@ -83,6 +84,14 @@ export function preloadRoute(path: string): Promise<unknown> {
   if (/^\/sitemap(\/|\.html)?$/.test(p)) return SitemapPage.preload();
   if (/^\/compare\/?$/.test(p)) return ComparePage.preload();
   if (POLICY_PATHS.test(p)) return PoliciesPage.preload();
+  const article = path.match(/^\/blog\/([^/]+)\/?$/);
+  if (article) {
+    // The prerendered article stays up meanwhile; don't hold the app back for long.
+    return Promise.race([
+      preloadJournalPost(decodeURIComponent(article[1])),
+      new Promise((resolve) => setTimeout(resolve, 2500)),
+    ]);
+  }
   return Promise.resolve();
 }
 

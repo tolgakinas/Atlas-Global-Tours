@@ -913,12 +913,18 @@ export function routeContentHtml(path: string, input: StaticSiteInput): string {
   return `<h1>${esc(heading)}</h1>${content}`;
 }
 
+/** Photos below the first one wait until they are near the screen, so they don't compete with the app's code. */
+function lazyImages(html: string): string {
+  return html.replace(/<img\b(?![^>]*\b(?:loading|fetchpriority)=)/g, '<img loading="lazy" decoding="async"');
+}
+
+/** The page visitors see until the app starts. Its look is under [data-prerendered] in src/index.css. */
 function shellBody(heading: string, content: string): string {
   const address = `${POSTAL_ADDRESS.streetAddress}, ${POSTAL_ADDRESS.addressLocality}, ${POSTAL_ADDRESS.addressRegion} ${POSTAL_ADDRESS.postalCode}, USA`;
   return (
-    '<div data-prerendered style="max-width:72rem;margin:0 auto;padding:1.5rem 1rem;font-family:system-ui,sans-serif;line-height:1.6">' +
-    `<header><a href="/"><strong>${esc(SITE_NAME)}</strong></a> ${navList(MAIN_NAV, 'Main')}</header>` +
-    `<main><h1>${esc(heading)}</h1>${content}</main>` +
+    '<div data-prerendered>' +
+    `<header><a href="/"><img src="/atlas-logo.png" alt="${esc(SITE_NAME)}" height="37" decoding="async"></a> ${navList(MAIN_NAV, 'Main')}</header>` +
+    `<main><h1>${esc(heading)}</h1>${lazyImages(content)}</main>` +
     `<footer>${navList(LEGAL_NAV, 'Company and legal')}` +
     `<p>AGT Group LLC · ${esc(address)} · <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> · <a href="tel:${CONTACT_PHONE.replace(/[^+\d]/g, '')}">${CONTACT_PHONE}</a></p>` +
     '</footer></div>'
@@ -954,10 +960,16 @@ export function renderPageWithMeta(
 }
 
 /**
- * The homepage's largest image (the hero poster) is added by the app's
- * JavaScript, so the browser would only find it late. Announce it in <head>.
+ * What the app asks for as soon as it starts, announced in <head> so the
+ * browser fetches it early: the homepage's hero poster, and on an article the
+ * JSON that src/utils/journalData.ts reads.
  */
 function withRoutePreloads(html: string, path: string): string {
+  const article = path.match(/^\/blog\/([^/]+)$/);
+  if (article) {
+    const href = `/journal-data/posts/${encodeURIComponent(article[1])}.json`;
+    return html.replace('</head>', `    <link rel="preload" as="fetch" href="${esc(href)}" crossorigin="anonymous" />\n  </head>`);
+  }
   if (path !== '/') return html;
   const srcset = heroSrcSet(HERO_POSTER_URL);
   const link =
