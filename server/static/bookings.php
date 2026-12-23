@@ -12,6 +12,8 @@
  *   POST  /api/db/desk                  save or remove an enquiry, departure, guide, email template (staff) or advisor (admin)
  *   POST  /api/db/message               email the person of an enquiry or booking (staff)
  *   POST  /api/db/accounts             email an agency: application received (itself), or approved with a password (admin)
+ *   POST  /api/db/files                 documents of a booking: add or remove (staff), open (also the traveller)
+ *   POST  /api/db/reminders             automatic reminder emails: see (staff), change or test (admin)
  *   POST  /api/db/mail                  bring in new answers from the mailbox (staff)
  *
  * A booking opens for: a browser holding its key, a signed-in user with its email
@@ -22,6 +24,7 @@
 define('ATLAS_PAYMENTS_AS_LIBRARY', true);
 require_once __DIR__ . '/payments.php';
 require_once __DIR__ . '/mailbox.php';
+require_once __DIR__ . '/reminders.php';
 
 /** User data limited to plain text, numbers and small lists. */
 function clean_tree($value, $depth = 5) {
@@ -100,7 +103,7 @@ if ($method !== 'POST' && $method !== 'PATCH') {
     header('Allow: POST, PATCH');
     send_json(405, array('ok' => false, 'error' => 'Use POST.'));
 }
-$limits = array('' => 20, 'sync' => 150, 'lookup' => 12, 'trips' => 60, 'desk' => 200, 'message' => 60, 'mail' => 150, 'accounts' => 40, 'files' => 60);
+$limits = array('' => 20, 'sync' => 150, 'lookup' => 12, 'trips' => 60, 'desk' => 200, 'message' => 60, 'mail' => 150, 'accounts' => 40, 'files' => 60, 'reminders' => 60);
 if (rate_limited('book-' . ($path === '' ? 'new' : (isset($limits[$path]) ? $path : 'edit')), isset($limits[$path]) ? $limits[$path] : 60)) {
     send_json(429, array('ok' => false, 'error' => 'Too many requests. Please try again in a few minutes.'));
 }
@@ -183,6 +186,7 @@ try {
     }
 
     if ($path === 'sync') {
+        reminders_after_answer();
         $found = array();
         $missing = array();
         foreach (isset($body['bookings']) && is_array($body['bookings']) ? array_slice($body['bookings'], 0, 50) : array() as $ask) {
@@ -411,6 +415,56 @@ try {
         }
         if ($approve && is_file($file)) change_record($file, function ($record) { return array('secrets' => array(), 'approvedAt' => gmdate('c')) + $record; });
         send_json(200, array('ok' => true, 'password' => $password !== ''));
+    }
+
+    if ($path === 'reminders') {
+        if (!$staff) send_json(403, array('ok' => false, 'error' => 'Please sign in with a staff account.'));
+        $kinds = reminder_kinds();
+        $test = $text($body, 'test', 30);
+        $save = isset($body['save']) && is_array($body['save']) ? $body['save'] : null;
+        if (($test !== '' || $save !== null) && $role !== 'admin') send_json(403, array('ok' => false, 'error' => 'Only an admin can change the reminders.'));
+        $settings = read_record(reminder_file()) ?: array();
+        if ($save !== null) {
+            $texts = array();
+            foreach (isset($save['texts']) && is_array($save['texts']) ? $save['texts'] : array() as $kind => $t) {
+                if (!isset($kinds[$kind])) continue;
+                $subject = $text(is_array($t) ? $t : array(), 'subject', 200);
+                $letter = clean_text(is_array($t) && isset($t['body']) ? $t['body'] : '', 6000);
+                if ($t !== null && ($subject === '' || $letter === '')) send_json(400, array('ok' => false, 'error' => 'Please write a subject and a text.'));
+                $texts[$kind] = $t === null ? null : array('subject' => $subject, 'body' => $letter);
+            }
+            $settings = change_record(reminder_file(), function ($settings) use ($save, $texts, $user) {
+                $settings = $settings ?: array('on' => false, 'texts' => array());
+                foreach ($texts as $kind => $t) {
+                    if ($t === null) unset($settings['texts'][$kind]);
+                    else $settings['texts'][$kind] = $t;
+                }
+                if (isset($save['on'])) $settings['on'] = $save['on'] === true;
+                $settings['changedBy'] = $user['name'];
+                $settings['changedAt'] = gmdate('c');
+                return $settings;
+            });
+        }
+        if ($test !== '') {
+            if (!isset($kinds[$test])) send_json(400, array('ok' => false, 'error' => 'Unknown email.'));
+            $mail = mail_config();
+            if ($mail === null) send_json(503, array('ok' => false, 'error' => 'Email is not set up on the server.'));
+            $to = $user['email'] !== '' ? $user['email'] : $mail['recipient'];
+            $sample = array('name' => 'Test Traveller', 'reference' => 'TEST-000', 'tour' => 'Example tour', 'departure' => reminder_date(gmdate('Y-m-d', time() + 14 * 86400)), 'link' => 'https://atlasglobaltours.com/login',
+                'amount' => 'USD 500.00', 'due' => reminder_date(gmdate('Y-m-d', time() + 7 * 86400)), 'missing' => "- the full name and passport details of every traveller\n- your arrival flight (flight number and date)");
+            $t = reminder_text($settings, $test);
+            list($plain, $html) = build_letter(reminder_fill($t['body'], $sample));
+            try {
+                smtp_send($mail, $to, $mail['recipient'], '[Test] ' . clean_line(reminder_fill($t['subject'], $sample), 190), $plain, $html);
+            } catch (Exception $e) {
+                error_log('[bookings.php] Reminder test failed: ' . $e->getMessage());
+                send_json(502, array('ok' => false, 'error' => 'The test email could not be sent. Please try again.'));
+            }
+            send_json(200, array('ok' => true, 'sentTo' => $to));
+        }
+        $list = array();
+        foreach ($kinds as $kind => $k) $list[] = array('id' => $kind, 'name' => $k['name'], 'when' => $k['when'], 'changed' => isset($settings['texts'][$kind])) + reminder_text($settings, $kind);
+        send_json(200, array('ok' => true, 'on' => !empty($settings['on']), 'canSend' => mail_config() !== null, 'emails' => $list) + reminder_overview($settings));
     }
 
     if ($path === 'files') {

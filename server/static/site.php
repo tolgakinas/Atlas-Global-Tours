@@ -14,6 +14,7 @@
 
 define('ATLAS_PAYMENTS_AS_LIBRARY', true);
 require_once __DIR__ . '/payments.php';
+require_once __DIR__ . '/reminders.php';
 
 /** Content written by an admin: long texts and lists, but nothing else. */
 function clean_content($value, $depth = 7) {
@@ -91,6 +92,7 @@ $ready = booking_dir() !== null;
 if ($path === '') {
     $list = function ($kind, $view) use ($ready) { return $ready ? array_values(array_filter(array_map($view, desk_records($kind)))) : array(); };
     $content = $ready ? read_record(desk_file('content', 'site')) : null;
+    if ($ready) reminders_after_answer();
     send_json(200, array(
         'ok' => true, 'user' => null, 'bookings' => array(), 'advisors' => array(), 'departures' => array(),
         'siteContent' => $content !== null && $content['data'] ? $content['data'] : null,

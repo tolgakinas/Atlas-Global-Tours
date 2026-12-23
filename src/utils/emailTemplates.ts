@@ -96,7 +96,7 @@ export function recipientOf({ inquiry, booking }: Recipient): { name: string; em
 
 /** The traveller's email that still waits for a reply, if there is one. */
 export function openAnswer({ inquiry, booking }: Recipient): StaffMessage | undefined {
-  const emails = (inquiry?.noteLog || booking?.staffMessages || []).filter((m) => m.subject);
+  const emails = (inquiry?.noteLog || booking?.staffMessages || []).filter((m) => m.subject && !m.auto);
   const last = emails[emails.length - 1];
   const handledAt = inquiry?.mailHandledAt || booking?.mailHandledAt;
   return last?.in && !last.closed && !(handledAt && Date.parse(handledAt) >= Date.parse(last.at)) ? last : undefined;

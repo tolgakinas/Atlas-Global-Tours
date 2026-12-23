@@ -121,6 +121,8 @@ export interface StaffMessage {
   /** An email from the traveller, read from the team's mailbox. */
   in?: boolean;
   from?: string;
+  /** A reminder the site sent by itself. */
+  auto?: boolean;
   /** An automatic reply, or already answered from the mailbox. */
   closed?: boolean;
   /** Found in the spam folder. */
