@@ -196,6 +196,12 @@ Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal
 | `public/journal/compare-balkans-and-middle-east-guided-tours.webp` | wirestock | https://app.envato.com/photos/3bbfbc1e-16eb-4f3c-a297-974b6d57bd8f (licence 78a4df5e-1da5-4673-9f8c-9b95ea552611) |
 | `public/journal/compare-balkans-and-middle-east-guided-tours-sarajevo.webp` | SeanPavone | https://app.envato.com/photos/b0334ec3-4a57-4c46-87db-586bd7ff61dd (licence 13e3af49-577a-4790-b0c7-f973964cb81b) |
 | `public/journal/compare-balkans-and-middle-east-guided-tours-wadi-rum.webp` | antonpetrus | https://app.envato.com/photos/a3b23bc0-2c5a-4c72-afd1-2b4002c90f93 (licence 8e8663ab-a473-4961-9320-c5b7d6b8a81d) |
+| `public/journal/turkiye-tours-landmarks-and-lesser-known-places.webp` | emirkoo | https://app.envato.com/photos/caa996b1-1442-4234-b418-0cbd730f7a95 (licence 7a0ee0c9-a8ec-425d-bb84-a71432d3479e) |
+| `public/journal/turkiye-tours-landmarks-and-lesser-known-places-nemrut.webp` | safakc1 | https://app.envato.com/photos/17b422d2-a56a-4c60-af91-28e2632eb9db (licence e7a448ff-bcac-4c8c-98c5-2c6eb7c15d00) |
+| `public/journal/egypt-tours-pyramids-and-local-experiences.webp` | Unai82 | https://app.envato.com/photos/598c8cc5-50b3-4b88-91eb-59d551b66c1c (licence 4f680396-d69b-4929-ae97-bd690b5f60ef) |
+| `public/journal/egypt-tours-pyramids-and-local-experiences-cairo-market.webp` | borsattomarcos | https://app.envato.com/photos/0a64133f-de8a-4932-9d13-826edfe72021 (licence 6bae241a-9933-4370-928d-e0f9b8bb0d9c) |
+| `public/journal/how-to-choose-an-immersive-armenia-trip.webp` | a_medvedkov | https://app.envato.com/photos/5da78589-e010-47c8-a137-212aadf9f58b (licence 748d1bd6-bb13-424c-b50e-3d4a10b710f6) |
+| `public/journal/how-to-choose-an-immersive-armenia-trip-sevanavank.webp` | vvoennyy | https://app.envato.com/photos/9fbaf9f6-59a8-4af3-b9d9-7d2f818d1576 (licence 4d36e5d2-d829-40da-af6e-e68dfef4c855) |
 
 ## World map (destinations page)
 

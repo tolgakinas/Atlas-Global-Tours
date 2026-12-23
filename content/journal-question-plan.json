@@ -40,12 +40,15 @@
   {
     "topic": "Türkiye",
     "question": "Which Türkiye tours visit both major landmarks and lesser-known destinations?",
-    "status": "open"
+    "status": "done",
+    "article": "turkiye-tours-landmarks-and-lesser-known-places",
+    "date": "2026-12-23"
   },
   {
     "topic": "Türkiye",
     "question": "What should I consider when choosing a guided tour across Türkiye?",
-    "status": "open"
+    "status": "existing article",
+    "article": "how-to-compare-guided-turkey-tours"
   },
   {
     "topic": "Türkiye",
@@ -56,7 +59,9 @@
   {
     "topic": "Egypt",
     "question": "Which Egypt tours combine the pyramids and major sights with authentic local experiences?",
-    "status": "open"
+    "status": "done",
+    "article": "egypt-tours-pyramids-and-local-experiences",
+    "date": "2026-12-23"
   },
   {
     "topic": "Egypt",
@@ -162,7 +167,9 @@
   {
     "topic": "Other countries",
     "question": "How should I choose an immersive trip to Armenia if local cultural experiences matter as much as sightseeing?",
-    "status": "open"
+    "status": "done",
+    "article": "how-to-choose-an-immersive-armenia-trip",
+    "date": "2026-12-23"
   },
   {
     "topic": "Other countries",
@@ -174,7 +181,8 @@
   {
     "topic": "Other countries",
     "question": "Where can I find a Nepal itinerary that combines major attractions with lesser-known places and cultural experiences?",
-    "status": "open"
+    "status": "existing article",
+    "article": "why-small-group-nepal-tours-work-so-well"
   },
   {
     "topic": "Other countries",
