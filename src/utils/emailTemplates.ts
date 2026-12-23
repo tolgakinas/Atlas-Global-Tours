@@ -1,4 +1,4 @@
-import type { Booking, EmailTemplate, Inquiry } from '../context/AuthContext';
+import type { Booking, EmailTemplate, Inquiry, StaffMessage } from '../context/AuthContext';
 import type { TodoKind } from './opsDesk';
 
 const SIGN = '\n\nKind regards,\n{staff}\nAtlas Global Tours\nhttps://atlasglobaltours.com';
@@ -92,6 +92,20 @@ export function recipientOf({ inquiry, booking }: Recipient): { name: string; em
     return { name: booking.advisorDetails?.advisorName || '', email: booking.advisorDetails?.advisorEmail || '' };
   }
   return { name: booking?.leadName || '', email: booking?.leadEmail || '' };
+}
+
+/** The traveller's email that still waits for a reply, if there is one. */
+export function openAnswer({ inquiry, booking }: Recipient): StaffMessage | undefined {
+  const emails = (inquiry?.noteLog || booking?.staffMessages || []).filter((m) => m.subject);
+  const last = emails[emails.length - 1];
+  const handledAt = inquiry?.mailHandledAt || booking?.mailHandledAt;
+  return last?.in && !last.closed && !(handledAt && Date.parse(handledAt) >= Date.parse(last.at)) ? last : undefined;
+}
+
+/** An empty reply to the traveller's last email. */
+export function replyTemplate(answer: StaffMessage, use: EmailTemplate['use']): EmailTemplate {
+  const subject = answer.subject || '';
+  return { id: '', name: '', use, subject: /^re:/i.test(subject) ? subject : `Re: ${subject}`, body: `Dear {name},\n\n${SIGN}` };
 }
 
 export function fillTemplate(template: EmailTemplate, to: Recipient, staff: string): { subject: string; body: string } {

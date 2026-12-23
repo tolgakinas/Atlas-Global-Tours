@@ -11,6 +11,7 @@
  *   POST  /api/db/trips                 hotels, meeting point and guide of a departure (staff)
  *   POST  /api/db/desk                  save or remove an enquiry, departure, guide or email template (staff)
  *   POST  /api/db/message               email the person of an enquiry or booking (staff)
+ *   POST  /api/db/mail                  bring in new answers from the mailbox (staff)
  *
  * A booking opens for: a browser holding its key, a signed-in user with its email
  * address, and staff. What was paid comes from Stripe or an admin, not the browser.
@@ -18,6 +19,7 @@
 
 define('ATLAS_PAYMENTS_AS_LIBRARY', true);
 require_once __DIR__ . '/payments.php';
+require_once __DIR__ . '/mailbox.php';
 
 /** User data limited to plain text, numbers and small lists. */
 function clean_tree($value, $depth = 5) {
@@ -34,7 +36,7 @@ function clean_tree($value, $depth = 5) {
 /** The booking as this reader may see it, with the details of its trip. */
 function booking_for($record, $staff) {
     $booking = $record['booking'];
-    if (!$staff) unset($booking['internalNotes'], $booking['staffMessages']);
+    if (!$staff) unset($booking['internalNotes'], $booking['staffMessages'], $booking['mailHandledAt']);
     $trip = read_record(trip_file($booking['tourSlug'], $booking['departureDate']));
     if ($trip !== null) $booking['tripDetails'] = $trip;
     return $booking;
@@ -46,6 +48,10 @@ function forget_health_notes($file, $record) {
     if (!empty($record['healthNotesRemoved']) || strtotime($booking['departureDate'] . 'T00:00:00Z') > time() - 60 * 86400) return $record;
     return change_record($file, function ($record) {
         unset($record['booking']['dietaryNotes']);
+        // Travellers write about their health in emails too; those stay in the mailbox only.
+        if (isset($record['booking']['staffMessages'])) {
+            $record['booking']['staffMessages'] = array_values(array_filter($record['booking']['staffMessages'], function ($m) { return empty($m['in']); }));
+        }
         foreach (isset($record['booking']['travellers']) ? $record['booking']['travellers'] : array() as $i => $t) {
             $record['booking']['travellers'][$i]['dietaryNotes'] = '';
         }
@@ -67,7 +73,7 @@ if ($method !== 'POST' && $method !== 'PATCH') {
     header('Allow: POST, PATCH');
     send_json(405, array('ok' => false, 'error' => 'Use POST.'));
 }
-$limits = array('' => 20, 'sync' => 150, 'lookup' => 12, 'trips' => 60, 'desk' => 200, 'message' => 60);
+$limits = array('' => 20, 'sync' => 150, 'lookup' => 12, 'trips' => 60, 'desk' => 200, 'message' => 60, 'mail' => 150);
 if (rate_limited('book-' . ($path === '' ? 'new' : (isset($limits[$path]) ? $path : 'edit')), isset($limits[$path]) ? $limits[$path] : 60)) {
     send_json(429, array('ok' => false, 'error' => 'Too many requests. Please try again in a few minutes.'));
 }
@@ -150,7 +156,7 @@ try {
                 if ($staff || owned_by($record['booking'], $user)) $found[$file] = $record;
             }
         }
-        $desk = $staff ? array('inquiries' => desk_records('inquiry'), 'departures' => desk_records('departure'), 'guides' => desk_records('guide'), 'templates' => desk_records('template')) : null;
+        $desk = $staff ? array('inquiries' => array_map(function ($i) { return array_merge($i, array('status' => !empty($i['status']) ? $i['status'] : 'new')); }, desk_records('inquiry')), 'departures' => desk_records('departure'), 'guides' => desk_records('guide'), 'templates' => desk_records('template')) : null;
         send_json(200, array('ok' => true, 'role' => $role, 'missing' => $missing, 'trips' => $staff ? desk_records('trip') : array(), 'desk' => $desk,
             'bookings' => array_map(function ($record) use ($staff) { return booking_for($record, $staff); }, array_values($found))));
     }
@@ -266,7 +272,7 @@ try {
         }
         $note = $kind === 'inquiry' ? clean_text(isset($body['note']) ? $body['note'] : '', 1000) : '';
         $by = $user['name'];
-        $record = change_record($file, function ($record) use ($id, $kind, $changes, $note, $by) {
+        $record = change_record($file, function ($record) use ($id, $kind, $changes, $note, $by, $statuses) {
             if ($record === null) {
                 // A change to a record that someone else has just deleted must not bring half of it back.
                 if ($kind !== 'departure' && empty($changes['name'])) return null;
@@ -282,11 +288,26 @@ try {
         send_json(200, array('ok' => true, 'item' => $record));
     }
 
+    if ($path === 'mail') {
+        if (!$staff) send_json(403, array('ok' => false, 'error' => 'Please sign in with a staff account.'));
+        $mail = mail_config();
+        if ($mail === null) send_json(200, array('ok' => true, 'mailbox' => array('address' => '', 'checkedAt' => null, 'problem' => 'setup'), 'inquiries' => array(), 'bookings' => array()));
+        $found = check_mailbox($mail);
+        $inquiries = array();
+        $bookings = array();
+        foreach ($found['records'] as $record) {
+            if (isset($record['booking'])) $bookings[] = booking_for($record, true);
+            else $inquiries[] = $record;
+        }
+        send_json(200, array('ok' => true, 'mailbox' => $found['mailbox'], 'inquiries' => $inquiries, 'bookings' => $bookings));
+    }
+
     if ($path === 'message') {
         if (!$staff) send_json(403, array('ok' => false, 'error' => 'Please sign in with a staff account.'));
         $subject = $text($body, 'subject', 200);
         $message = clean_text(isset($body['message']) ? $body['message'] : '', 6000);
-        if ($subject === '' || $message === '') send_json(400, array('ok' => false, 'error' => 'Please write a subject and a message.'));
+        $handled = !empty($body['handled']);
+        if (!$handled && ($subject === '' || $message === '')) send_json(400, array('ok' => false, 'error' => 'Please write a subject and a message.'));
         // The address comes from the record, never from the request.
         $inquiryId = $text($body, 'inquiryId', 60);
         if ($inquiryId !== '') {
@@ -300,17 +321,33 @@ try {
                 : (isset($record['booking']['advisorDetails']['advisorEmail']) ? (string) $record['booking']['advisorDetails']['advisorEmail'] : ''));
         }
         if ($record === null) send_json(404, array('ok' => false, 'error' => 'This was not found. It may have been deleted.'));
+        $log = $inquiryId !== '' ? (isset($record['noteLog']) ? $record['noteLog'] : array()) : (isset($record['booking']['staffMessages']) ? $record['booking']['staffMessages'] : array());
+        if ($handled) {
+            // The traveller's last email needs no answer.
+            $next = change_record($file, function ($record) use ($inquiryId) {
+                if ($record === null) return null;
+                if ($inquiryId !== '') $record['mailHandledAt'] = gmdate('c');
+                else $record['booking']['mailHandledAt'] = gmdate('c');
+                return $record;
+            });
+            if ($next === null) send_json(404, array('ok' => false, 'error' => 'This was not found. It may have been deleted.'));
+            send_json(200, $inquiryId !== '' ? array('ok' => true, 'item' => $next) : array('ok' => true, 'booking' => booking_for($next, true)));
+        }
+        $answered = null;
+        foreach ($log as $item) if (!empty($item['in'])) $answered = $item;
         if (!valid_email($to)) send_json(400, array('ok' => false, 'error' => 'There is no email address to send this to.'));
         $mail = mail_config();
         if ($mail === null) send_json(503, array('ok' => false, 'error' => 'Email is not set up on the server.'));
-        list($plain, $html) = build_letter($message, $inquiryId !== '' ? clean_text(isset($record['message']) ? $record['message'] : '', 2500) : '');
+        list($plain, $html) = build_letter($message, $answered !== null ? clean_text($answered['text'], 2500) : ($inquiryId !== '' ? clean_text(isset($record['message']) ? $record['message'] : '', 2500) : ''));
         try {
-            smtp_send($mail, $to, $mail['recipient'], $subject, $plain, $html);
+            // Also to the mailbox the desk reads, when the team's address is another one.
+            $replyTo = array_unique(array(strtolower($mail['recipient']), strtolower(isset($mail['imap_user']) ? $mail['imap_user'] : $mail['smtp_user'])));
+            $mid = smtp_send($mail, $to, $replyTo, $subject, $plain, $html, $answered !== null ? $answered['mid'] : '');
         } catch (Exception $e) {
             error_log('[bookings.php] Staff message failed: ' . $e->getMessage());
             send_json(502, array('ok' => false, 'error' => 'The email could not be sent. Please try again.'));
         }
-        $sent = array('subject' => $subject, 'text' => $message, 'by' => $user['name'], 'at' => gmdate('c'));
+        $sent = array('subject' => $subject, 'text' => $message, 'by' => $user['name'], 'at' => gmdate('c'), 'mid' => $mid);
         $next = change_record($file, function ($record) use ($sent, $inquiryId) {
             if ($record === null) return null;
             if ($inquiryId !== '') {
@@ -319,7 +356,7 @@ try {
                 if (empty($record['assignedStaff'])) $record['assignedStaff'] = $sent['by'];
                 $record['updatedAt'] = $sent['at'];
             } else {
-                $record['booking']['staffMessages'] = array_slice(array_merge(isset($record['booking']['staffMessages']) ? $record['booking']['staffMessages'] : array(), array($sent)), -50);
+                $record['booking']['staffMessages'] = array_slice(array_merge(isset($record['booking']['staffMessages']) ? $record['booking']['staffMessages'] : array(), array($sent)), -100);
             }
             return $record;
         });

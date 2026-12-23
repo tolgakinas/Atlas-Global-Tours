@@ -86,8 +86,12 @@ function smtp_cmd($fp, $cmd, $expect) {
     return $text;
 }
 
-/** Sends one multipart (text + HTML) message over SMTP with SSL and AUTH LOGIN. */
-function smtp_send($cfg, $to, $replyTo, $subject, $text, $html) {
+/**
+ * Sends one multipart (text + HTML) message over SMTP with SSL and AUTH LOGIN.
+ * $replyTo is one address or several; $answers is the Message-ID this one answers.
+ * Returns the Message-ID, which the answer to it will name.
+ */
+function smtp_send($cfg, $to, $replyTo, $subject, $text, $html, $answers = '') {
     $host = isset($cfg['smtp_host']) ? $cfg['smtp_host'] : 'smtp.hostinger.com';
     $port = isset($cfg['smtp_port']) ? (int) $cfg['smtp_port'] : 465;
     $scheme = isset($cfg['smtp_scheme']) ? $cfg['smtp_scheme'] : 'ssl';
@@ -111,16 +115,18 @@ function smtp_send($cfg, $to, $replyTo, $subject, $text, $html) {
 
         $boundary = 'atlas-' . bin2hex(random_bytes(12));
         $domain = substr(strrchr($user, '@'), 1);
+        $id = '<' . bin2hex(random_bytes(16)) . "@$domain>";
         $headers = array(
             'Date: ' . date('r'),
             'From: ' . encode_header('Atlas Global Tours') . " <$user>",
             "To: <$to>",
-            "Reply-To: <$replyTo>",
+            'Reply-To: <' . implode('>, <', (array) $replyTo) . '>',
             'Subject: ' . encode_header($subject),
-            'Message-ID: <' . bin2hex(random_bytes(16)) . "@$domain>",
+            "Message-ID: $id",
             'MIME-Version: 1.0',
             "Content-Type: multipart/alternative; boundary=\"$boundary\"",
         );
+        if (preg_match('/^<[^<>\s]+>$/', $answers) === 1) array_push($headers, "In-Reply-To: $answers", "References: $answers");
         $body = "--$boundary\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
             . chunk_split(base64_encode($text))
             . "--$boundary\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
@@ -130,6 +136,7 @@ function smtp_send($cfg, $to, $replyTo, $subject, $text, $html) {
         fwrite($fp, implode("\r\n", $headers) . "\r\n\r\n" . $body . ".\r\n");
         smtp_cmd($fp, null, 250);
         @fwrite($fp, "QUIT\r\n");
+        return $id;
     } finally {
         fclose($fp);
     }

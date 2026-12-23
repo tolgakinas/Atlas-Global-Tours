@@ -20,6 +20,8 @@
  *       'smtp_pass' => 'the mailbox password',
  *       'recipient' => 'info@atlasglobaltours.com',
  *       // optional: 'smtp_host' => 'smtp.hostinger.com', 'smtp_port' => 465,
+ *       // The operations desk reads the answers in this mailbox (mailbox.php). Only if they
+ *       // arrive in another one: 'imap_user' => '...', 'imap_pass' => '...',
  *   ];
  *
  * Responses keep the shape of the Express endpoints (ok, delivered,
