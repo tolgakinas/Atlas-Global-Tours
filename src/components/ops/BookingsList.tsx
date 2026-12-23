@@ -1,5 +1,5 @@
 import React from 'react';
-import { Edit2, Lock, Mail, MapPin, Printer, Users } from 'lucide-react';
+import { Edit2, FileText, Lock, Mail, MapPin, Printer, Users } from 'lucide-react';
 import type { Booking, Departure } from '../../context/AuthContext';
 import { useCurrency } from '../../context/CurrencyContext';
 import { localToday } from '../../utils/opsDesk';
@@ -7,7 +7,7 @@ import { openAnswer } from '../../utils/emailTemplates';
 import type { OpsPermissions } from '../OperationsCockpitGate';
 import { CARD, Empty, SECONDARY } from './OpsUi';
 
-export type BookingAction = 'manifest' | 'trip' | 'voucher' | 'email' | 'payments' | 'notes' | 'toggle';
+export type BookingAction = 'manifest' | 'trip' | 'voucher' | 'email' | 'files' | 'payments' | 'notes' | 'toggle';
 
 const PAYMENT: Record<Booking['paymentStatus'], [string, string]> = {
   paid: ['Paid', 'text-emerald-700 dark:text-emerald-400'],
@@ -110,6 +110,9 @@ export const BookingsList: React.FC<BookingsListProps> = ({ bookings, departures
               </button>
               <button type="button" onClick={act('email')} className={SECONDARY}>
                 <Mail className="size-3" /> Email
+              </button>
+              <button type="button" onClick={act('files')} className={SECONDARY}>
+                <FileText className="size-3" /> Documents{b.files?.length ? ` (${b.files.length})` : ''}
               </button>
               {perms.canModifyPayments && (
                 <button type="button" onClick={act('payments')} className={SECONDARY}>

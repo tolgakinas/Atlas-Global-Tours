@@ -36,9 +36,34 @@ function clean_tree($value, $depth = 5) {
 }
 
 /** The booking as this reader may see it, with the details of its trip. */
+/** Who the team writes to about a booking: the traveller, or the advisor who made it. */
+function contact_email($booking) {
+    if (empty($booking['isAdvisorBooking'])) return (string) $booking['leadEmail'];
+    return isset($booking['advisorDetails']['advisorEmail']) ? (string) $booking['advisorDetails']['advisorEmail'] : '';
+}
+
+/** The conversation as the traveller may see it: what the team sent them and what came from their own address. */
+function own_messages($booking) {
+    $own = array();
+    foreach (isset($booking['staffMessages']) ? $booking['staffMessages'] : array() as $m) {
+        if (empty($m['subject'])) continue;
+        if (!empty($m['in'])) {
+            if (!empty($m['spam']) || strtolower(isset($m['from']) ? $m['from'] : '') !== strtolower(contact_email($booking))) continue;
+            $own[] = array_intersect_key($m, array_flip(array('in', 'subject', 'text', 'by', 'at', 'files')));
+        } else {
+            $own[] = array('subject' => $m['subject'], 'text' => $m['text'], 'by' => 'Atlas Global Tours', 'at' => $m['at']);
+        }
+    }
+    return $own;
+}
+
 function booking_for($record, $staff) {
     $booking = $record['booking'];
-    if (!$staff) unset($booking['internalNotes'], $booking['staffMessages'], $booking['mailHandledAt']);
+    $booking['files'] = array_map(function ($f) use ($staff) { return array_diff_key($f, $staff ? array() : array('by' => 1)); }, isset($record['files']) ? $record['files'] : array());
+    if (!$staff) {
+        $booking['messages'] = own_messages($booking);
+        unset($booking['internalNotes'], $booking['staffMessages'], $booking['mailHandledAt']);
+    }
     $trip = read_record(trip_file($booking['tourSlug'], $booking['departureDate']));
     if ($trip !== null) $booking['tripDetails'] = $trip;
     return $booking;
@@ -75,11 +100,11 @@ if ($method !== 'POST' && $method !== 'PATCH') {
     header('Allow: POST, PATCH');
     send_json(405, array('ok' => false, 'error' => 'Use POST.'));
 }
-$limits = array('' => 20, 'sync' => 150, 'lookup' => 12, 'trips' => 60, 'desk' => 200, 'message' => 60, 'mail' => 150, 'accounts' => 40);
+$limits = array('' => 20, 'sync' => 150, 'lookup' => 12, 'trips' => 60, 'desk' => 200, 'message' => 60, 'mail' => 150, 'accounts' => 40, 'files' => 60);
 if (rate_limited('book-' . ($path === '' ? 'new' : (isset($limits[$path]) ? $path : 'edit')), isset($limits[$path]) ? $limits[$path] : 60)) {
     send_json(429, array('ok' => false, 'error' => 'Too many requests. Please try again in a few minutes.'));
 }
-$body = json_decode((string) file_get_contents('php://input', false, null, 0, 524288), true);
+$body = json_decode((string) file_get_contents('php://input', false, null, 0, $path === 'files' ? 6291456 : 524288), true);
 if (!is_array($body)) $body = array();
 $cfg = stripe_config();
 $user = signed_in_user($cfg);
@@ -388,6 +413,88 @@ try {
         send_json(200, array('ok' => true, 'password' => $password !== ''));
     }
 
+    if ($path === 'files') {
+        // Documents for one trip, such as tickets. They stay outside the public folder.
+        $file = $isRef($text($body, 'reference', 40)) ? booking_file($text($body, 'reference', 40), $text($body, 'leadEmail', 254)) : '';
+        $record = $file !== '' ? read_record($file) : null;
+        $owner = $record !== null && (has_key($record, $key) || owned_by($record['booking'], $user));
+        if (!$staff && !$owner) send_json(403, array('ok' => false, 'error' => 'Please open your booking again to see its documents.'));
+        if ($record === null) send_json(404, array('ok' => false, 'error' => 'This booking could not be found.'));
+        $folder = booking_dir() . '/files';
+        $id = $text($body, 'id', 40);
+        $known = null;
+        foreach (isset($record['files']) ? $record['files'] : array() as $f) if ($f['id'] === $id) $known = $f;
+        if ($action = $text($body, 'action', 10)) {
+            if (!$staff) send_json(403, array('ok' => false, 'error' => 'Please sign in with a staff account.'));
+        }
+        if ($action === 'add') {
+            $data = base64_decode(isset($body['data']) && is_string($body['data']) ? $body['data'] : '', true);
+            $type = !is_string($data) ? '' : (strncmp($data, '%PDF-', 5) === 0 ? 'application/pdf' : (strncmp($data, "\xFF\xD8\xFF", 3) === 0 ? 'image/jpeg' : (strncmp($data, "\x89PNG\r\n\x1A\n", 8) === 0 ? 'image/png' : '')));
+            if ($type === '') send_json(400, array('ok' => false, 'error' => 'Please choose a PDF, JPG or PNG file.'));
+            if (strlen($data) > 4194304) send_json(400, array('ok' => false, 'error' => 'This file is larger than 4 MB. Please choose a smaller one.'));
+            if (isset($record['files']) && count($record['files']) >= 20) send_json(400, array('ok' => false, 'error' => 'A booking can have 20 documents. Please remove one first.'));
+            $endings = array('application/pdf' => '.pdf', 'image/jpeg' => '.jpg', 'image/png' => '.png');
+            $name = trim(preg_replace('/\.(pdf|jpe?g|png)$/i', '', preg_replace('/[\\\\\/:*?"<>|]+/', ' ', $text($body, 'name', 120))), ' .');
+            $new = array('id' => bin2hex(random_bytes(16)), 'name' => ($name !== '' ? $name : 'Document') . $endings[$type], 'type' => $type, 'size' => strlen($data), 'by' => $user['name'], 'at' => gmdate('c'));
+            if ((!is_dir($folder) && !@mkdir($folder, 0700) && !is_dir($folder)) || @file_put_contents($folder . '/' . $new['id'], $data) !== strlen($data)) {
+                @unlink($folder . '/' . $new['id']);
+                send_json(502, array('ok' => false, 'error' => 'The document could not be saved. Please try again.'));
+            }
+            @chmod($folder . '/' . $new['id'], 0600);
+            $record = change_record($file, function ($record) use ($new) {
+                if ($record === null) return null;
+                $record['files'] = array_merge(isset($record['files']) ? $record['files'] : array(), array($new));
+                return $record;
+            });
+        } elseif ($known === null) {
+            send_json(404, array('ok' => false, 'error' => 'This document is no longer there.'));
+        } elseif ($action === 'remove') {
+            $record = change_record($file, function ($record) use ($id) {
+                if ($record === null) return null;
+                $record['files'] = array_values(array_filter($record['files'], function ($f) use ($id) { return $f['id'] !== $id; }));
+                return $record;
+            });
+            @unlink($folder . '/' . $id);
+        } else {
+            $data = @file_get_contents($folder . '/' . $known['id']);
+            if ($data === false) send_json(404, array('ok' => false, 'error' => 'This document is no longer there.'));
+            send_json(200, array('ok' => true, 'name' => $known['name'], 'type' => $known['type'], 'data' => base64_encode($data)));
+        }
+        send_json(200, array('ok' => true, 'booking' => booking_for($record, $staff)));
+    }
+
+    if ($path === 'message' && !empty($body['own'])) {
+        // A traveller writes to the team from their bookings page.
+        $file = $isRef($text($body, 'reference', 40)) ? booking_file($text($body, 'reference', 40), $text($body, 'leadEmail', 254)) : '';
+        $record = $file !== '' ? read_record($file) : null;
+        if ($record === null || (!has_key($record, $key) && !owned_by($record['booking'], $user))) send_json(403, array('ok' => false, 'error' => 'Please open your booking again to write to us.'));
+        $message = clean_text(isset($body['message']) ? $body['message'] : '', 4000);
+        if ($message === '') send_json(400, array('ok' => false, 'error' => 'Please write a message.'));
+        $b = $record['booking'];
+        $from = contact_email($b);
+        $name = $text($b, 'leadName', 120);
+        $sent = array('in' => true, 'subject' => 'Message about ' . $b['reference'], 'text' => $message, 'by' => $name !== '' ? $name : $from, 'from' => $from, 'at' => gmdate('c'), 'mid' => 'page-' . bin2hex(random_bytes(8)));
+        $isNew = false;
+        $record = change_record($file, function ($record) use ($sent, &$isNew) {
+            if ($record === null) return null;
+            $log = isset($record['booking']['staffMessages']) ? $record['booking']['staffMessages'] : array();
+            $last = end($log);
+            // Pressing the button twice sends it once.
+            if ($last && !empty($last['in']) && $last['text'] === $sent['text'] && strtotime($last['at']) > time() - 120) return null;
+            $isNew = true;
+            $record['booking']['staffMessages'] = array_slice(array_merge($log, array($sent)), -100);
+            return $record;
+        });
+        // It is on the operations desk now; the email only tells the team sooner.
+        if ($isNew) try {
+            mail_team("[Message] [{$b['reference']}] $name", 'Message from a traveller', array('Booking Ref' => $b['reference'], 'Tour' => $b['tourTitle'], 'Departure' => $b['departureDate'],
+                'Name' => $name, 'Email' => $from, 'Message' => $message, 'Next' => 'Please answer from the operations desk, so that the traveller also sees it on the bookings page.'), $from, 'Sent automatically by the traveller portal.');
+        } catch (Exception $e) {
+            error_log('[bookings.php] Message notice failed: ' . $e->getMessage());
+        }
+        send_json(200, array('ok' => true, 'booking' => booking_for($record, $staff)));
+    }
+
     if ($path === 'message') {
         if (!$staff) send_json(403, array('ok' => false, 'error' => 'Please sign in with a staff account.'));
         $subject = $text($body, 'subject', 200);
@@ -428,7 +535,7 @@ try {
         try {
             // Also to the mailbox the desk reads, when the team's address is another one.
             $replyTo = array_unique(array(strtolower($mail['recipient']), strtolower(isset($mail['imap_user']) ? $mail['imap_user'] : $mail['smtp_user'])));
-            $mid = smtp_send($mail, $to, $replyTo, $subject, $plain, $html, $answered !== null ? $answered['mid'] : '');
+            $mid = smtp_send($mail, $to, $replyTo, $subject, $plain, $html, $answered !== null && $answered['mid'][0] === '<' ? $answered['mid'] : '');
         } catch (Exception $e) {
             error_log('[bookings.php] Staff message failed: ' . $e->getMessage());
             send_json(502, array('ok' => false, 'error' => 'The email could not be sent. Please try again.'));

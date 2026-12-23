@@ -1,69 +1,44 @@
-import React, { useState } from 'react';
-import { PanelNav } from '../components/PanelNav';
-import {
-  Calendar,
-  Users,
-  MapPin,
-  Download,
-  AlertCircle,
-  ArrowRight,
-  CheckCircle2,
-  Printer,
-  Shield,
-  X,
-  Send,
-  MessageSquare,
-  Phone,
-  Mail,
-  Utensils,
-  Clock,
-  ExternalLink,
-  CalendarClock,
-  PlaneLanding,
-  FileCheck2,
-} from 'lucide-react';
-import { useAuth, Booking } from '../context/AuthContext';
-import { useCurrency } from '../context/CurrencyContext';
-import { useTours } from '../context/ToursContext';
+import React, { useEffect, useState } from 'react';
+import { AlertCircle, ArrowRight, Calendar, Shield } from 'lucide-react';
+import { PanelNav, usePanelSections } from '../components/PanelNav';
 import { AdvisorClientVoucher } from '../components/AdvisorClientVoucher';
-import { resolveTourCode } from '../utils/bookingReference';
-import { formatExactCurrency, formatShortUtcDate } from '../utils/paymentPlans';
-import { bookingPaymentTotals } from '../utils/bookingPayments';
-import { useBookingSync } from '../utils/useBookingSync';
-import { ChangePaymentPlan } from '../components/ChangePaymentPlan';
-import { TOURS_DATA } from '../data/toursData';
 import { TravellerFlightModal } from '../components/TravellerFlightModal';
-import { formatFlightLegText, hasFlightDetails } from '../utils/travellerDetails';
-import { sendInquiryNotification } from '../utils/bookingNotifications';
+import { DocumentsPanel } from '../components/traveller/DocumentsPanel';
+import { MessagesPanel } from '../components/traveller/MessagesPanel';
+import { PreferencesModal } from '../components/traveller/PreferencesModal';
+import { newMessages } from '../components/traveller/TravellerUi';
+import { TripCard, type TripAction } from '../components/traveller/TripCard';
+import { useAuth, Booking } from '../context/AuthContext';
+import { useTours } from '../context/ToursContext';
+import { TOURS_DATA } from '../data/toursData';
+import { localToday } from '../utils/opsDesk';
+import { tripEnd } from '../utils/tripChecklist';
+import { useBookingSync } from '../utils/useBookingSync';
 
 interface AccountPageProps {
   onNavigate: (path: string) => void;
   onSelectTour: (slug: string) => void;
 }
 
+type Section = 'trips' | 'messages' | 'documents';
+
 export const AccountPage: React.FC<AccountPageProps> = ({ onNavigate, onSelectTour }) => {
-  const { user, bookings, updateBooking, cancelBooking, logout } = useAuth();
-  const { formatPrice } = useCurrency();
+  const { user: signedIn, bookings, updateBooking, cancelBooking, openedReferences, logout } = useAuth();
+  // A booking opened with a code stays open in this tab, also after a reload.
+  const opened = signedIn ? undefined : bookings.find((b) => b.reference === openedReferences.at(-1));
+  const user = signedIn || (opened && { name: opened.leadName, email: opened.leadEmail });
   const { tours, releaseDepartureSeats } = useTours();
-
-  // Active modal state
-  const [selectedVoucher, setSelectedVoucher] = useState<Booking | null>(null);
-  const [editingBooking, setEditingBooking] = useState<Booking | null>(null);
-  const [travellerModalBooking, setTravellerModalBooking] = useState<Booking | null>(null);
-  const [messageBooking, setMessageBooking] = useState<Booking | null>(null);
-  
-  // Edit form state
-  const [editDietary, setEditDietary] = useState('');
-  const [editSpecial, setEditSpecial] = useState('');
-  const [editEmergName, setEditEmergName] = useState('');
-  const [editEmergPhone, setEditEmergPhone] = useState('');
-  const [editSuccessMsg, setEditSuccessMsg] = useState('');
-
-  // Message form state
-  const [msgContent, setMsgContent] = useState('');
-  const [msgSent, setMsgSent] = useState(false);
+  const [section, openSection, steps] = usePanelSections<Section>('trips');
+  const [voucher, setVoucher] = useState<Booking | null>(null);
+  const [preferences, setPreferences] = useState<Booking | null>(null);
+  const [details, setDetails] = useState<Booking | null>(null);
+  const [messageRef, setMessageRef] = useState('');
+  const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null);
+  const [, setSeen] = useState(0);
 
   useBookingSync();
+  // The number of new messages goes down once they have been on the screen.
+  useEffect(() => setSeen((n) => n + 1), [section, messageRef, bookings]);
 
   if (!user) {
     return (
@@ -85,397 +60,144 @@ export const AccountPage: React.FC<AccountPageProps> = ({ onNavigate, onSelectTo
     );
   }
 
-  // Filter bookings for current logged in user (or show all if demo user)
-  const userBookings = bookings.filter(
-    (b) =>
-      b.leadEmail.toLowerCase() === user.email.toLowerCase() ||
-      user.role === 'admin' ||
-      user.email === 'jane.cooper@example.com'
+  const tourOf = (b: Booking) =>
+    tours.find((t) => t.id === b.tourId || t.slug === b.tourSlug) || TOURS_DATA.find((t) => t.id === b.tourId || t.slug === b.tourSlug);
+  // Their own bookings, and those opened with a code in this tab.
+  const mine = bookings.filter(
+    (b) => !b.isAdvisorBooking && (b.leadEmail.toLowerCase() === user.email.toLowerCase() || openedReferences.includes(b.reference))
+  );
+  const isUpcoming = (b: Booking) => b.status !== 'cancelled' && tripEnd(b, tourOf(b)) >= localToday();
+  const upcoming = mine.filter(isUpcoming).sort((a, b) => a.departureDate.localeCompare(b.departureDate));
+  const past = mine.filter((b) => !isUpcoming(b)).sort((a, b) => b.departureDate.localeCompare(a.departureDate));
+  const sorted = [...upcoming, ...past];
+  const unread = mine.reduce((sum, b) => sum + newMessages(b), 0);
+
+  const handleAction = async (action: TripAction, b: Booking) => {
+    setNotice(null);
+    if (action === 'voucher') setVoucher(b);
+    else if (action === 'details') setDetails(b);
+    else if (action === 'contact') setPreferences(b);
+    else if (action === 'tour') onSelectTour(b.tourSlug);
+    else if (action === 'message') {
+      setMessageRef(b.reference);
+      openSection('messages');
+    } else if (window.confirm(`Cancel "${b.tourTitle}" on ${b.departureDate}? The cancellation terms in our Terms & Conditions apply.`)) {
+      const saved = await cancelBooking(b.reference);
+      if (saved) releaseDepartureSeats(b.tourId, b.departureDate, b.guests);
+      setNotice(
+        saved
+          ? { ok: true, text: `Booking ${b.reference} is cancelled, and our team has been told.` }
+          : { ok: false, text: `The cancellation of ${b.reference} has not reached our team yet. Please check your connection and reload this page, or call +1 (505) 581 6707.` }
+      );
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const TABS: Array<[Section, string]> = [
+    ['trips', 'Trips'],
+    ['messages', unread > 0 ? `Messages (${unread})` : 'Messages'],
+    ['documents', 'Documents'],
+  ];
+  const cards = (list: Booking[]) => (
+    <ul className="space-y-5">
+      {list.map((b) => (
+        <TripCard key={b.id} booking={b} tour={tourOf(b)} onAction={handleAction} />
+      ))}
+    </ul>
   );
 
-  const openEditModal = (b: Booking) => {
-    setEditingBooking(b);
-    setEditDietary(b.dietaryNotes || '');
-    setEditSpecial(b.specialRequests || '');
-    setEditEmergName(b.emergencyContactName || '');
-    setEditEmergPhone(b.emergencyContactPhone || '');
-    setEditSuccessMsg('');
-  };
-
-  const handleSavePreferences = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!editingBooking) return;
-
-    updateBooking(editingBooking.reference, {
-      dietaryNotes: editDietary,
-      specialRequests: editSpecial,
-      emergencyContactName: editEmergName,
-      emergencyContactPhone: editEmergPhone,
-    });
-
-    setEditSuccessMsg('Your journey preferences and emergency details were updated successfully!');
-    setTimeout(() => {
-      setEditingBooking(null);
-      setEditSuccessMsg('');
-    }, 1500);
-  };
-
-  const handleSendMessage = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!msgContent.trim() || !messageBooking) return;
-    const senderName = user?.name || messageBooking.leadName;
-    const senderEmail = user?.email || messageBooking.leadEmail;
-    void sendInquiryNotification({
-      source: 'Traveller Portal — Guide / Manager Message',
-      name: senderName,
-      email: senderEmail,
-      phone: messageBooking.leadPhone,
-      destination: messageBooking.tourTitle,
-      travelDate: messageBooking.departureDate,
-      guests: String(messageBooking.guests),
-      bookingReference: messageBooking.reference,
-      message: msgContent.trim(),
-    });
-    setMsgSent(true);
-    setTimeout(() => {
-      setMsgSent(false);
-      setMessageBooking(null);
-      setMsgContent('');
-    }, 1800);
-  };
-
   return (
-    <div className="min-h-screen py-12 lg:py-16 bg-background">
+    <div className="min-h-screen py-8 lg:py-12 bg-background">
       <div className="container-page max-w-5xl">
         <div className="mb-5">
-          <PanelNav onNavigate={onNavigate} />
+          <PanelNav onNavigate={onNavigate} steps={steps} />
         </div>
-        {/* User Header */}
-        <div className="rounded-xl border border-border bg-card p-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <span className="eyebrow text-primary">Traveler Journey Portal</span>
-            <h1 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-foreground">
-              Welcome back, {user.name}
-            </h1>
-            <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
-              <span>{user.email}</span>
-              <span>·</span>
-              <span className="capitalize text-primary font-semibold font-mono">
-                {userBookings.length} Active Reservation{userBookings.length !== 1 ? 's' : ''}
-              </span>
-            </div>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="min-w-0">
+            <h1 className="break-words font-display text-2xl font-bold text-foreground sm:text-3xl">Welcome, {user.name}</h1>
+            <p className="mt-1 break-words text-xs text-muted-foreground">
+              {user.email} · {upcoming.length} upcoming {upcoming.length === 1 ? 'trip' : 'trips'}
+            </p>
           </div>
-
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap gap-2">
             <button
               onClick={() => onNavigate('/tours')}
               className="rounded-md bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer"
             >
-              Browse More Tours
+              Browse tours
             </button>
             <button
               onClick={logout}
-              className="rounded-md border border-input bg-background px-4 py-2 text-xs font-semibold text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors cursor-pointer"
+              className="rounded-md border border-input bg-background px-4 py-2 text-xs font-semibold text-muted-foreground hover:text-destructive transition-colors cursor-pointer"
             >
               Sign out
             </button>
           </div>
         </div>
 
-        {/* Bookings Section */}
-        <div className="mt-10">
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <h2 className="font-display text-xl font-bold text-foreground">
-                My Bookings & Expeditions
-              </h2>
-              <p className="text-xs text-muted-foreground mt-0.5">
-                Manage your confirmed departures, print travel vouchers, and update dietary preferences.
-              </p>
-            </div>
-          </div>
+        <nav aria-label="My bookings" className="mt-6 flex gap-5 border-b border-border">
+          {TABS.map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              aria-current={section === id ? 'page' : undefined}
+              onClick={() => openSection(id)}
+              className={`-mb-px cursor-pointer whitespace-nowrap border-b-2 pb-2.5 text-sm font-semibold ${
+                section === id ? 'border-primary text-primary' : 'border-transparent text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </nav>
 
-          {userBookings.length > 0 ? (
-            <div className="space-y-6">
-              {userBookings.map((booking) => {
-                const isConfirmed = booking.status === 'confirmed';
-                const isCancelled = booking.status === 'cancelled';
-                const matchedTour =
-                  tours.find((t) => t.id === booking.tourId || t.slug === booking.tourSlug) ||
-                  TOURS_DATA.find((t) => t.id === booking.tourId || t.slug === booking.tourSlug);
-                const isDayTourBooking =
-                  booking.tourType === 'day' ||
-                  matchedTour?.tour_type === 'day' ||
-                  matchedTour?.days === 1 ||
-                  booking.specialRequests?.includes('Day Excursion');
-                const isMultiDayBooking = !isDayTourBooking;
-                const flightsAdded = hasFlightDetails(booking.flightDetails);
-                const travellersRecorded = booking.travellers?.length || 0;
+        {notice && (
+          <p
+            role={notice.ok ? 'status' : 'alert'}
+            className={`mt-5 rounded-lg border p-3 text-sm ${
+              notice.ok ? 'border-success-border bg-success-soft text-success' : 'border-destructive/30 bg-destructive/10 text-destructive'
+            }`}
+          >
+            {notice.text}
+          </p>
+        )}
 
-                return (
-                  <div
-                    key={booking.id}
-                    className="rounded-xl border border-border bg-card p-6 shadow-sm flex flex-col lg:flex-row gap-6 items-start justify-between"
-                  >
-                    {/* Image and Basic Info */}
-                    <div className="flex flex-col sm:flex-row gap-5 items-start">
-                      <img
-                        src={booking.tourImage}
-                        alt={booking.tourTitle}
-                        className="size-24 rounded-lg object-cover shrink-0 border border-border"
-                      />
-                      <div className="space-y-1.5">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono text-xs font-bold text-primary bg-primary/10 px-2.5 py-0.5 rounded border border-primary/20">
-                            {booking.reference}
-                          </span>
-                          <span className="font-mono text-[0.7rem] font-bold text-foreground bg-muted px-2 py-0.5 rounded border border-border">
-                            Code: {booking.tourCode || resolveTourCode(booking)}
-                          </span>
-                          <span
-                            className={`rounded-full px-2.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider ${
-                              isConfirmed
-                                ? 'bg-success-soft text-success border border-success-border'
-                                : 'bg-destructive/10 text-destructive border border-destructive/20'
-                            }`}
-                          >
-                            {booking.status}
-                          </span>
-                          <span className="rounded-full bg-muted px-2 py-0.5 text-[0.65rem] font-medium text-foreground">
-                            Payment: {booking.paymentStatus.replace('_', ' ').toUpperCase()}
-                          </span>
-                        </div>
-
-                        <h3
-                          onClick={() => onSelectTour(booking.tourSlug)}
-                          className="font-display text-lg font-bold text-foreground hover:text-primary transition-colors cursor-pointer"
-                        >
-                          {booking.tourTitle}
-                        </h3>
-
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-y-1 gap-x-4 text-xs text-muted-foreground pt-1">
-                          <span className="flex items-center gap-1.5">
-                            <Calendar className="size-3.5 text-primary" />
-                            Departure: <strong className="text-foreground">{booking.departureDate}</strong>
-                          </span>
-                          <span className="flex items-center gap-1.5">
-                            <Users className="size-3.5 text-primary" />
-                            Guests: <strong className="text-foreground">{booking.guests} Traveller{booking.guests > 1 ? 's' : ''}</strong>
-                          </span>
-                          <span className="flex items-center gap-1.5">
-                            <Shield className="size-3.5 text-primary" />
-                            Guide: <strong className="text-foreground">{booking.tripDetails?.guideName || booking.assignedGuide || 'To be confirmed'}</strong>
-                          </span>
-                        </div>
-
-                        {/* Special Requests & Dietary preview */}
-                        {(booking.dietaryNotes || booking.specialRequests) && (
-                          <div className="mt-2 text-xs bg-muted/50 p-2.5 rounded-lg border border-border/70 space-y-1">
-                            {booking.dietaryNotes && (
-                              <div className="flex items-center gap-1.5 text-foreground/90">
-                                <Utensils className="size-3 text-primary" />
-                                <span>Dietary: {booking.dietaryNotes}</span>
-                              </div>
-                            )}
-                            {booking.specialRequests && (
-                              <div className="text-muted-foreground text-[0.7rem]">
-                                Requests: {booking.specialRequests}
-                              </div>
-                            )}
-                          </div>
-                        )}
-
-                        {/* Multi-Day Traveller Manifest & Arrival/Departure Flight Status */}
-                        {isMultiDayBooking && !isCancelled && (
-                          <div className="mt-2 rounded-lg border border-border/80 bg-background p-3 space-y-1.5 text-xs">
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                              <span className="font-semibold text-foreground inline-flex items-center gap-1.5">
-                                <FileCheck2 className="size-3.5 text-primary" />
-                                Traveller Credentials ({travellersRecorded > 0 ? `${travellersRecorded}/${booking.guests} saved` : 'Pending'})
-                              </span>
-                              {flightsAdded ? (
-                                <span className="rounded bg-emerald-500/15 px-2 py-0.5 text-[0.65rem] font-bold text-emerald-700 dark:text-emerald-300 inline-flex items-center gap-1">
-                                  <PlaneLanding className="size-3" />
-                                  Flights Recorded
-                                </span>
-                              ) : (
-                                <button
-                                  type="button"
-                                  onClick={() => setTravellerModalBooking(booking)}
-                                  className="rounded bg-amber-500/15 px-2 py-0.5 text-[0.65rem] font-bold text-amber-800 dark:text-amber-300 hover:bg-amber-500/25 transition-colors cursor-pointer inline-flex items-center gap-1"
-                                >
-                                  <PlaneLanding className="size-3" />
-                                  Add Arrival / Departure Flights
-                                </button>
-                              )}
-                            </div>
-
-                            {flightsAdded ? (
-                              <div className="text-[0.7rem] text-muted-foreground grid sm:grid-cols-2 gap-1.5 pt-1">
-                                <div>
-                                  <strong className="text-foreground">Arrival:</strong>{' '}
-                                  {formatFlightLegText(booking.flightDetails?.arrival)}
-                                </div>
-                                <div>
-                                  <strong className="text-foreground">Departure:</strong>{' '}
-                                  {formatFlightLegText(booking.flightDetails?.departure)}
-                                </div>
-                              </div>
-                            ) : (
-                              <p className="text-[0.7rem] text-muted-foreground">
-                                Complete or update your arrival/departure flight details, passport info, insurance, and next of kin anytime before departure.
-                              </p>
-                            )}
-                          </div>
-                        )}
-
-                        {/* Saved Stripe Installment Schedule & Payment Links */}
-                        {booking.installments && booking.installments.length > 0 && !isCancelled && (
-                          <div className="mt-3 rounded-lg border border-primary/20 bg-primary/5 p-3 space-y-2">
-                            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                              <span className="font-semibold text-foreground inline-flex items-center gap-1.5">
-                                <CalendarClock className="size-3.5 text-primary" />
-                                Installment Plan ({booking.installments.length} Terms)
-                              </span>
-                              <span className="text-[0.7rem] text-muted-foreground">
-                                  Remaining:{' '}
-                                  <strong className="text-foreground">
-                                    {formatExactCurrency(bookingPaymentTotals(booking).dueCents, booking.currency)}
-                                  </strong>
-                                </span>
-                            </div>
-
-                            <div className="space-y-1.5">
-                              {booking.installments.map((inst) => {
-                                const isTermPaid = inst.status === 'paid' || booking.paymentStatus === 'paid';
-                                return (
-                                  <div
-                                    key={inst.installmentNumber}
-                                    className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border/70 bg-background px-2.5 py-1.5 text-[0.72rem]"
-                                  >
-                                    <div className="flex items-center gap-2">
-                                      <span className="font-semibold text-foreground">
-                                        #{inst.installmentNumber}/{inst.totalInstallments}
-                                      </span>
-                                      <span className="text-muted-foreground">
-                                        Due {formatShortUtcDate(inst.dueDate)}
-                                      </span>
-                                    </div>
-                                    <div className="flex items-center gap-2">
-                                      <span className="font-mono font-bold text-foreground">
-                                        {formatExactCurrency(inst.amountCents, inst.currency)}
-                                      </span>
-                                      {isTermPaid ? (
-                                        <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[0.65rem] font-bold text-emerald-700 dark:text-emerald-300">
-                                          PAID
-                                        </span>
-                                      ) : inst.paymentLinkUrl ? (
-                                        <a
-                                          href={inst.paymentLinkUrl}
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                          className="inline-flex items-center gap-1 rounded bg-primary px-2 py-0.5 text-[0.68rem] font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
-                                        >
-                                          <span>Pay via Stripe</span>
-                                          <ExternalLink className="size-2.5" />
-                                        </a>
-                                      ) : (
-                                        <span className="text-[0.65rem] text-muted-foreground">Scheduled</span>
-                                      )}
-                                    </div>
-                                  </div>
-                                );
-                              })}
-                            </div>
-                            <ChangePaymentPlan booking={booking} />
-                          </div>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Actions Panel */}
-                    <div className="flex flex-col sm:flex-row lg:flex-col gap-2 w-full lg:w-48 shrink-0 pt-4 lg:pt-0 border-t lg:border-t-0 border-border">
-                      <div className="mb-1 text-right lg:text-right hidden sm:block lg:block">
-                        <span className="text-[0.65rem] uppercase tracking-wider text-muted-foreground block">
-                          Total Amount
-                        </span>
-                        <span className="font-display text-lg font-bold text-primary">
-                          {formatPrice(booking.totalPriceCents, booking.currency)}
-                        </span>
-                      </div>
-
-                      {/* Print Voucher Action */}
-                      <button
-                        onClick={() => setSelectedVoucher(booking)}
-                        className="inline-flex items-center justify-center gap-1.5 rounded-md bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer shadow-xs"
-                      >
-                        <Printer className="size-3.5" />
-                        Travel Voucher & Ticket
-                      </button>
-
-                      {/* Multi-Day Traveller & Flight Details */}
-                      {isMultiDayBooking && (
-                        <button
-                          onClick={() => setTravellerModalBooking(booking)}
-                          className="inline-flex items-center justify-center gap-1.5 rounded-md border border-primary/40 bg-primary/5 px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary/10 transition-colors cursor-pointer"
-                        >
-                          <PlaneLanding className="size-3.5" />
-                          Traveller &amp; Flight Details
-                        </button>
-                      )}
-
-                      {/* Edit Preferences */}
-                      <button
-                        onClick={() => openEditModal(booking)}
-                        className="inline-flex items-center justify-center gap-1.5 rounded-md border border-input bg-card px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition-colors cursor-pointer"
-                      >
-                        <Utensils className="size-3.5 text-primary" />
-                        Dietary &amp; Requests
-                      </button>
-
-                      {/* Message Tour Manager */}
-                      <button
-                        onClick={() => setMessageBooking(booking)}
-                        className="inline-flex items-center justify-center gap-1.5 rounded-md border border-input bg-card px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition-colors cursor-pointer"
-                      >
-                        <MessageSquare className="size-3.5 text-primary" />
-                        Message Guide / Manager
-                      </button>
-
-                      {/* Cancel Booking Action */}
-                      {!isCancelled && (
-                        <button
-                          onClick={() => {
-                            if (window.confirm(`Are you sure you want to cancel booking ${booking.reference}? Operations will be notified.`)) {
-                              cancelBooking(booking.reference);
-                              releaseDepartureSeats(booking.tourId, booking.departureDate, booking.guests);
-                            }
-                          }}
-                          className="text-[0.7rem] text-muted-foreground hover:text-destructive transition-colors text-center py-1 cursor-pointer"
-                        >
-                          Cancel Reservation
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="rounded-xl border border-dashed border-border bg-card p-12 text-center">
+        <div className="mt-6">
+          {mine.length === 0 ? (
+            <div className="rounded-xl border border-dashed border-border bg-card px-5 py-12 text-center">
               <Calendar className="size-12 text-muted-foreground/60 mx-auto mb-3" />
-              <h3 className="font-display text-lg font-bold text-foreground">
-                No reservations found
-              </h3>
-              <p className="mt-1 text-xs text-muted-foreground max-w-sm mx-auto">
-                You do not have any active bookings under {user.email}. Book a tour online or look up your reservation reference.
+              <h2 className="font-display text-lg font-bold text-foreground">No bookings found</h2>
+              <p className="mt-1 text-sm text-muted-foreground max-w-sm mx-auto break-words">
+                There are no bookings for {user.email}. If you booked with another email address, open the booking with its reference.
               </p>
-              <button
-                onClick={() => onNavigate('/tours')}
-                className="mt-5 inline-flex items-center gap-1.5 rounded-md bg-primary px-5 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer"
-              >
-                Explore Destinations <ArrowRight className="size-3.5" />
-              </button>
+              <div className="mt-5 flex flex-wrap justify-center gap-2">
+                <button
+                  onClick={() => onNavigate('/login')}
+                  className="rounded-md border border-input bg-card px-5 py-2 text-xs font-semibold text-foreground hover:bg-muted cursor-pointer"
+                >
+                  Open with a reference
+                </button>
+                <button
+                  onClick={() => onNavigate('/tours')}
+                  className="inline-flex items-center gap-1.5 rounded-md bg-primary px-5 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 cursor-pointer"
+                >
+                  Browse tours <ArrowRight className="size-3.5" />
+                </button>
+              </div>
+            </div>
+          ) : section === 'messages' ? (
+            <MessagesPanel bookings={sorted} selected={messageRef} onSelect={setMessageRef} />
+          ) : section === 'documents' ? (
+            <DocumentsPanel bookings={sorted} onVoucher={setVoucher} onItinerary={(b) => onSelectTour(b.tourSlug)} />
+          ) : (
+            <div className="space-y-8">
+              {upcoming.length > 0 ? cards(upcoming) : <p className="text-sm text-muted-foreground">You have no upcoming trips.</p>}
+              {past.length > 0 && (
+                <section>
+                  <h2 className="mb-3 font-display text-lg font-bold text-foreground">Finished and cancelled</h2>
+                  {cards(past)}
+                </section>
+              )}
             </div>
           )}
         </div>
@@ -503,181 +225,11 @@ export const AccountPage: React.FC<AccountPageProps> = ({ onNavigate, onSelectTo
         </div>
       </div>
 
-      {/* 1. Printable travel voucher */}
-      {selectedVoucher && (
-        <AdvisorClientVoucher booking={selectedVoucher} onClose={() => setSelectedVoucher(null)} />
+      {voucher && <AdvisorClientVoucher booking={mine.find((b) => b.id === voucher.id) || voucher} onClose={() => setVoucher(null)} />}
+      {preferences && (
+        <PreferencesModal booking={preferences} onSave={(changes) => updateBooking(preferences.reference, changes)} onClose={() => setPreferences(null)} />
       )}
-
-      {/* 2. Edit Preferences & Dietary Modal */}
-      {editingBooking && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/70 backdrop-blur-xs p-4">
-          <div className="relative w-full max-w-md rounded-2xl bg-card border border-border p-6 shadow-2xl">
-            <button
-              onClick={() => setEditingBooking(null)}
-              className="absolute right-4 top-4 rounded-full p-1 text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
-            >
-              <X className="size-5" />
-            </button>
-
-            <h3 className="font-display text-lg font-bold text-foreground mb-1">
-              Dietary & Journey Preferences
-            </h3>
-            <p className="text-xs text-muted-foreground mb-4">
-              Updating reservation <strong className="font-mono text-primary">{editingBooking.reference}</strong>
-            </p>
-
-            {editSuccessMsg && (
-              <div className="mb-4 rounded-lg border border-success-border bg-success-soft p-3 text-xs text-success flex items-center gap-2">
-                <CheckCircle2 className="size-4 shrink-0" />
-                <span>{editSuccessMsg}</span>
-              </div>
-            )}
-
-            <form onSubmit={handleSavePreferences} className="space-y-4">
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
-                  Dietary Restrictions / Food Allergies
-                </label>
-                <input
-                  type="text"
-                  value={editDietary}
-                  onChange={(e) => setEditDietary(e.target.value)}
-                  placeholder="e.g. Vegetarian, Nut allergy, Halal, Gluten-free"
-                  className="w-full rounded-md border border-input bg-background px-3 py-2 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
-                  Special Accommodation / Walking Requests
-                </label>
-                <textarea
-                  rows={3}
-                  value={editSpecial}
-                  onChange={(e) => setEditSpecial(e.target.value)}
-                  placeholder="e.g. Twin beds requested, extra walking stick needed, anniversary celebration"
-                  className="w-full rounded-md border border-input bg-background px-3 py-2 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
-                />
-              </div>
-
-              <div className="pt-2 border-t border-border">
-                <span className="text-[0.65rem] uppercase font-bold text-muted-foreground block mb-2">
-                  Emergency Contact on Tour
-                </span>
-                <div className="grid grid-cols-2 gap-2">
-                  <div>
-                    <label className="block text-[0.65rem] text-muted-foreground mb-0.5">Contact Name</label>
-                    <input
-                      type="text"
-                      value={editEmergName}
-                      onChange={(e) => setEditEmergName(e.target.value)}
-                      placeholder="Full Name"
-                      className="w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[0.65rem] text-muted-foreground mb-0.5">Phone Number</label>
-                    <input
-                      type="text"
-                      value={editEmergPhone}
-                      onChange={(e) => setEditEmergPhone(e.target.value)}
-                      placeholder="+1 (555) 000-0000"
-                      className="w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-3 flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setEditingBooking(null)}
-                  className="rounded-md border border-input px-3.5 py-1.5 text-xs font-semibold text-foreground hover:bg-muted cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="rounded-md bg-primary px-4 py-1.5 text-xs font-bold text-primary-foreground hover:bg-primary/90 cursor-pointer shadow-xs"
-                >
-                  Save Preferences
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* 3. Message Guide / Manager Modal */}
-      {messageBooking && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/70 backdrop-blur-xs p-4">
-          <div className="relative w-full max-w-md rounded-2xl bg-card border border-border p-6 shadow-2xl">
-            <button
-              onClick={() => setMessageBooking(null)}
-              className="absolute right-4 top-4 rounded-full p-1 text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
-            >
-              <X className="size-5" />
-            </button>
-
-            <h3 className="font-display text-lg font-bold text-foreground mb-1">
-              Message Tour Manager
-            </h3>
-            <p className="text-xs text-muted-foreground mb-4">
-              Your inquiry will be directly routed to the lead guide for <strong className="text-foreground">{messageBooking.tourTitle}</strong> ({messageBooking.reference}).
-            </p>
-
-            {msgSent ? (
-              <div className="rounded-lg border border-success-border bg-success-soft p-4 text-xs text-success flex items-center gap-2">
-                <CheckCircle2 className="size-5 shrink-0" />
-                <span>Message dispatched to Atlas Operations team! We will reply via email/WhatsApp shortly.</span>
-              </div>
-            ) : (
-              <form onSubmit={handleSendMessage} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
-                    Your Message
-                  </label>
-                  <textarea
-                    rows={4}
-                    required
-                    value={msgContent}
-                    onChange={(e) => setMsgContent(e.target.value)}
-                    placeholder="Ask about meeting location, weather, recommended footwear, or flight arrival changes..."
-                    className="w-full rounded-md border border-input bg-background p-3 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
-                  />
-                </div>
-
-                <div className="flex justify-end gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setMessageBooking(null)}
-                    className="rounded-md border border-input px-3.5 py-1.5 text-xs font-semibold text-foreground hover:bg-muted cursor-pointer"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className="rounded-md bg-primary px-4 py-1.5 text-xs font-bold text-primary-foreground hover:bg-primary/90 cursor-pointer shadow-xs flex items-center gap-1.5"
-                  >
-                    <Send className="size-3.5" />
-                    Send Message
-                  </button>
-                </div>
-              </form>
-            )}
-          </div>
-        </div>
-      )}
-      {/* 4. Multi-Day Traveller Credentials & Flight Details Modal */}
-      {travellerModalBooking && (
-        <TravellerFlightModal
-          booking={travellerModalBooking}
-          onClose={() => setTravellerModalBooking(null)}
-          onSave={(reference, payload) => {
-            updateBooking(reference, payload);
-          }}
-        />
-      )}
+      {details && <TravellerFlightModal booking={details} onClose={() => setDetails(null)} onSave={updateBooking} />}
     </div>
   );
 };

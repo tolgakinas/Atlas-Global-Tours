@@ -30,7 +30,7 @@ interface TravellerFlightModalProps {
       emergencyContactPhone: string;
       dietaryNotes: string;
     }
-  ) => void;
+  ) => Promise<boolean>;
 }
 
 export const TravellerFlightModal: React.FC<TravellerFlightModalProps> = ({
@@ -59,6 +59,8 @@ export const TravellerFlightModal: React.FC<TravellerFlightModalProps> = ({
   );
 
   const [savedSuccess, setSavedSuccess] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const updateTraveller = (idx: number, patch: Partial<BookingTraveller>) => {
     setTravellers((prev) => prev.map((t, i) => (i === idx ? { ...t, ...patch } : t)));
@@ -96,7 +98,7 @@ export const TravellerFlightModal: React.FC<TravellerFlightModalProps> = ({
     });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const lead = travellers[0];
     const combinedDietary = travellers
@@ -108,7 +110,9 @@ export const TravellerFlightModal: React.FC<TravellerFlightModalProps> = ({
       .filter(Boolean)
       .join('; ');
 
-    onSave(booking.reference, {
+    setSaving(true);
+    setFailed(false);
+    const saved = await onSave(booking.reference, {
       travellers,
       flightDetails,
       emergencyContactName: lead?.nextOfKinName || booking.emergencyContactName || '',
@@ -116,6 +120,11 @@ export const TravellerFlightModal: React.FC<TravellerFlightModalProps> = ({
       dietaryNotes: combinedDietary || booking.dietaryNotes || '',
     });
 
+    setSaving(false);
+    if (!saved) {
+      setFailed(true);
+      return;
+    }
     setSavedSuccess(true);
     window.setTimeout(() => {
       setSavedSuccess(false);
@@ -165,7 +174,7 @@ export const TravellerFlightModal: React.FC<TravellerFlightModalProps> = ({
                   <span>Arrival &amp; Departure Flight Details</span>
                 </h4>
                 <p className="text-[0.72rem] text-muted-foreground mt-0.5">
-                  Add or update your flights anytime before departure so our driver &amp; guide can coordinate airport pickups.
+                  Our driver and guide need these for the airport transfer. You can save what you have now and add the rest later.
                 </p>
               </div>
             </div>
@@ -279,7 +288,6 @@ export const TravellerFlightModal: React.FC<TravellerFlightModalProps> = ({
                     </label>
                     <input
                       type="text"
-                      required
                       value={t.fullName}
                       onChange={(e) => updateTraveller(idx, { fullName: e.target.value })}
                       className="w-full rounded-md border border-input bg-card px-2.5 py-1.5 text-xs text-foreground"
@@ -291,7 +299,6 @@ export const TravellerFlightModal: React.FC<TravellerFlightModalProps> = ({
                     </label>
                     <input
                       type="text"
-                      required
                       value={t.nationality}
                       onChange={(e) => updateTraveller(idx, { nationality: e.target.value })}
                       className="w-full rounded-md border border-input bg-card px-2.5 py-1.5 text-xs text-foreground"
@@ -307,7 +314,6 @@ export const TravellerFlightModal: React.FC<TravellerFlightModalProps> = ({
                     </label>
                     <input
                       type="text"
-                      required
                       value={t.passportNumber}
                       onChange={(e) => updateTraveller(idx, { passportNumber: e.target.value.toUpperCase() })}
                       placeholder="Passport No."
@@ -320,7 +326,6 @@ export const TravellerFlightModal: React.FC<TravellerFlightModalProps> = ({
                     </label>
                     <input
                       type="date"
-                      required
                       value={t.passportExpiry}
                       onChange={(e) => updateTraveller(idx, { passportExpiry: e.target.value })}
                       className="w-full rounded-md border border-input bg-card px-2.5 py-1.5 text-xs text-foreground"
@@ -336,7 +341,6 @@ export const TravellerFlightModal: React.FC<TravellerFlightModalProps> = ({
                     </label>
                     <input
                       type="text"
-                      required
                       value={t.insuranceProvider}
                       onChange={(e) => updateTraveller(idx, { insuranceProvider: e.target.value })}
                       placeholder="e.g. World Nomads"
@@ -349,7 +353,6 @@ export const TravellerFlightModal: React.FC<TravellerFlightModalProps> = ({
                     </label>
                     <input
                       type="text"
-                      required
                       value={t.insurancePolicyNumber}
                       onChange={(e) => updateTraveller(idx, { insurancePolicyNumber: e.target.value })}
                       placeholder="Policy No."
@@ -366,7 +369,6 @@ export const TravellerFlightModal: React.FC<TravellerFlightModalProps> = ({
                     </label>
                     <input
                       type="text"
-                      required
                       value={t.nextOfKinName}
                       onChange={(e) => updateTraveller(idx, { nextOfKinName: e.target.value })}
                       placeholder="Emergency contact name"
@@ -391,7 +393,6 @@ export const TravellerFlightModal: React.FC<TravellerFlightModalProps> = ({
                     </label>
                     <input
                       type="tel"
-                      required
                       value={t.nextOfKinPhone}
                       onChange={(e) => updateTraveller(idx, { nextOfKinPhone: e.target.value })}
                       placeholder="+1 (555) 000-0000"
@@ -474,6 +475,11 @@ export const TravellerFlightModal: React.FC<TravellerFlightModalProps> = ({
             ))}
           </div>
 
+          {failed && (
+            <p role="alert" className="text-sm font-medium text-destructive">
+              This has not reached our team yet. Please check your connection and press Save again.
+            </p>
+          )}
           <div className="pt-3 border-t border-border flex items-center justify-end gap-2.5">
             <button
               type="button"
@@ -484,9 +490,10 @@ export const TravellerFlightModal: React.FC<TravellerFlightModalProps> = ({
             </button>
             <button
               type="submit"
+              disabled={saving || savedSuccess}
               className="rounded-md bg-primary px-5 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 cursor-pointer shadow-xs"
             >
-              Save Traveller &amp; Flight Details
+              {saving ? 'Saving…' : 'Save details'}
             </button>
           </div>
         </form>
