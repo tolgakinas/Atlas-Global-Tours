@@ -3,39 +3,35 @@ import { PanelNav, usePanelSections } from '../components/PanelNav';
 import { finalizeCardPayment, StripePaymentForm } from '../components/StripePaymentForm';
 import { useCardPayment } from '../utils/cardPayment';
 import {
-  Briefcase,
-  User,
-  Shield,
-  Percent,
-  Calendar,
-  Users,
-  Printer,
-  CheckCircle,
-  FileText,
-  Search,
-  Sparkles,
-  Phone,
-  Mail,
-  Building2,
-  Lock,
-  ArrowRight,
-  LogOut,
-  ChevronRight,
-  Info,
-  DollarSign,
-  Compass,
   AlertCircle,
+  Briefcase,
+  Building2,
+  CheckCircle,
   Clock,
+  Compass,
   Eye,
   EyeOff,
+  FileText,
   Loader2,
+  KeyRound,
+  Lock,
+  LogOut,
+  Mail,
+  Pencil,
+  Percent,
+  Printer,
   Tag,
+  Wallet,
   X,
 } from 'lucide-react';
-import { useAuth, RegisteredAdvisor, ClientPassengerInfo, Booking } from '../context/AuthContext';
+import { useAuth, ClientPassengerInfo, Booking } from '../context/AuthContext';
 import { useTours } from '../context/ToursContext';
-import { useCurrency } from '../context/CurrencyContext';
 import { useBookingSync } from '../utils/useBookingSync';
+import { advisorSplit, advisorTotals, commissionState } from '../utils/advisorMoney';
+import { AdvisorEarnings } from '../components/advisor/AdvisorEarnings';
+import { ChangePasswordModal } from '../components/advisor/ChangePasswordModal';
+import { ClientFields, emptyClient } from '../components/advisor/ClientFields';
+import { EditClientsModal } from '../components/advisor/EditClientsModal';
 import { AdvisorClientVoucher } from '../components/AdvisorClientVoucher';
 import { AccountRegistrationForm } from '../components/AccountRegistrationForm';
 import { DepartureDropdown } from '../components/DepartureDropdown';
@@ -70,11 +66,13 @@ interface AdvisorPageProps {
 
 export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTour }) => {
   const {
+    user,
+    authLoading,
     currentAdvisor,
-    registeredAdvisors,
-    advisorLogin,
-    advisorLogout,
+    desk,
+    refreshBookings,
     signInWithEmailPassword,
+    sendPasswordReset,
     logout,
     bookings,
     createAdvisorBooking,
@@ -82,7 +80,6 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
   } = useAuth();
 
   const { tours, siteContent, bookDepartureSeats } = useTours();
-  const { formatPrice, currency, rates } = useCurrency();
 
   // Login & Registration state
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
@@ -94,13 +91,13 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
   const [loginPendingNotice, setLoginPendingNotice] = useState('');
 
   // Active Dashboard Tab
-  const [activeTab, setActiveTab, steps] = usePanelSections<'book' | 'bookings' | 'terms'>('book');
+  const [activeTab, setActiveTab, steps] = usePanelSections<'book' | 'bookings' | 'earnings' | 'terms'>('book');
 
   // Booking Flow State
   const [selectedTourSlug, setSelectedTourSlug] = useState<string>(tours[0]?.slug || '');
   const [selectedDate, setSelectedDate] = useState<string>('');
   const [guestCount, setGuestCount] = useState<number>(2);
-  const [commissionRate, setCommissionRate] = useState<number>(20); // 0 to 20%
+  const [commissionRate, setCommissionRate] = useState<number | null>(null); // the full rate until changed
   const [commissionAgreed, setCommissionAgreed] = useState<boolean>(true);
   const [specialRequests, setSpecialRequests] = useState<string>('');
   const [applyFullPayDiscount, setApplyFullPayDiscount] = useState<boolean>(false);
@@ -110,90 +107,29 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
   const [promoError, setPromoError] = useState<string | null>(null);
 
   // Clients / Passenger Manifest (Array of length guestCount)
-  const [clients, setClients] = useState<ClientPassengerInfo[]>([
-    {
-      id: 'pax-1',
-      firstName: '',
-      middleName: '',
-      lastName: '',
-      gender: 'Female',
-      dob: '1985-06-12',
-      passportNumber: '',
-      passportExpiry: '2031-10-15',
-      passportCountry: 'United States',
-      phone: '',
-      email: '',
-      dietaryRequirements: 'None',
-      medicalConditions: 'None',
-      emergencyContactName: '',
-      emergencyContactPhone: '',
-      roomPreference: 'Double',
-    },
-    {
-      id: 'pax-2',
-      firstName: '',
-      middleName: '',
-      lastName: '',
-      gender: 'Male',
-      dob: '1982-03-24',
-      passportNumber: '',
-      passportExpiry: '2030-05-20',
-      passportCountry: 'United States',
-      phone: '',
-      email: '',
-      dietaryRequirements: 'None',
-      medicalConditions: 'None',
-      emergencyContactName: '',
-      emergencyContactPhone: '',
-      roomPreference: 'Double',
-    },
-  ]);
-
-  // Agency contact name
-  const [cardholderName, setCardholderName] = useState('');
+  const [clients, setClients] = useState<ClientPassengerInfo[]>(() => [emptyClient(0), emptyClient(1)]);
 
   // Newly Created Booking for Voucher Modal
   const [createdBooking, setCreatedBooking] = useState<Booking | null>(null);
   const [viewingVoucherBooking, setViewingVoucherBooking] = useState<Booking | null>(null);
   const [bookingSuccessMsg, setBookingSuccessMsg] = useState(false);
   const [bookingError, setBookingError] = useState('');
+  const [sending, setSending] = useState(false);
+  const [editingClients, setEditingClients] = useState<Booking | null>(null);
+  const [notice, setNotice] = useState('');
+  const [loginNotice, setLoginNotice] = useState('');
+  const [password, setPassword] = useState<'closed' | 'open' | 'saved'>('closed');
 
-  // Card payment, once it is set up and advisor payment codes exist
+  // Card payment, once it is set up
   const cardPayment = useCardPayment();
   const [payByCard, setPayByCard] = useState(true);
-  const [advisorCode, setAdvisorCode] = useState('');
   const [cardCheckoutKey, setCardCheckoutKey] = useState<string | null>(null);
   const [createdPaid, setCreatedPaid] = useState(false);
 
   // Sync clients array when guestCount changes
   const handleGuestCountChange = (newCount: number) => {
     setGuestCount(newCount);
-    setClients((prev) => {
-      const updated = [...prev];
-      if (newCount > prev.length) {
-        for (let i = prev.length; i < newCount; i++) {
-          updated.push({
-            id: `pax-${Date.now()}-${i + 1}`,
-            firstName: '',
-            middleName: '',
-            lastName: '',
-            gender: 'Female',
-            dob: '1988-01-01',
-            passportNumber: '',
-            passportExpiry: '2030-01-01',
-            passportCountry: currentAdvisor?.country || 'United States',
-            phone: '',
-            email: '',
-            dietaryRequirements: 'None',
-            medicalConditions: 'None',
-            roomPreference: 'Twin',
-          });
-        }
-      } else if (newCount < prev.length) {
-        return updated.slice(0, newCount);
-      }
-      return updated;
-    });
+    setClients((prev) => Array.from({ length: newCount }, (_, i) => prev[i] || emptyClient(i)));
   };
 
   const selectedTour = useMemo(() => {
@@ -301,17 +237,14 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
   const totalWebsiteDiscountsCents =
     dayTourGroupDiscountCents + promoDiscountCents + fullPayDiscountCents;
 
-  // Net operator amount stays fixed at 20% off the published website retail price (80% of published retail).
-  // Adjusting the 0%-20% slider reduces the advisor's retained commission and passes that discount directly to the Gross Retail Price.
-  const standardMaxCommissionCents = Math.round(publishedWebsiteRetailCents * 0.2);
-  const netOperatorPayableCents = publishedWebsiteRetailCents - standardMaxCommissionCents;
-
-  const commissionPercent = Math.min(20, Math.max(0, commissionRate));
-  const advisorClientDiscountPercent = 20 - commissionPercent;
-  const advisorClientDiscountCents = Math.round(
-    publishedWebsiteRetailCents * (advisorClientDiscountPercent / 100)
-  );
-  const commissionAmountCents = standardMaxCommissionCents - advisorClientDiscountCents;
+  // We get the published price less the advisor's full rate. What they give up of it lowers the client's price.
+  const fullRate = currentAdvisor?.commissionRate ?? 0;
+  const split = advisorSplit(publishedWebsiteRetailCents, fullRate, commissionRate ?? fullRate);
+  const netOperatorPayableCents = split.netCents;
+  const commissionPercent = split.rate;
+  const advisorClientDiscountPercent = fullRate - split.rate;
+  const advisorClientDiscountCents = split.clientDiscountCents;
+  const commissionAmountCents = split.commissionCents;
   const grossTotalCents = netOperatorPayableCents + commissionAmountCents;
   const totalAppliedDiscountsCents = totalWebsiteDiscountsCents + advisorClientDiscountCents;
 
@@ -385,43 +318,21 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
     setPromoError(null);
   };
 
-  useBookingSync(currentAdvisor !== null && activeTab === 'bookings');
+  // Also loads the advisor's details and commission after signing in.
+  const mayBeAdvisor = user?.role === 'advisor' || user?.role === 'admin';
+  useBookingSync(mayBeAdvisor);
 
   // Filter bookings created by current advisor
   const advisorBookings = useMemo(() => {
     if (!currentAdvisor) return [];
     return bookings.filter(
       (b) =>
-        b.isAdvisorBooking &&
-        (b.advisorDetails?.advisorEmail.toLowerCase() === currentAdvisor.email.toLowerCase() ||
-          b.advisorDetails?.advisorId === currentAdvisor.id)
+        b.isAdvisorBooking && b.advisorDetails?.advisorEmail.toLowerCase() === currentAdvisor.email.toLowerCase()
     );
   }, [bookings, currentAdvisor]);
 
-  // Overall Advisor Statistics (normalized accurately to active display currency)
-  const advisorStats = useMemo(() => {
-    const toDisplayCents = (amountCents: number, origCurrency?: string) => {
-      const orig = (origCurrency || 'USD').toUpperCase() as keyof typeof rates;
-      const baseRate = rates[orig] || rates.USD || 1.0;
-      const targetRate = rates[currency] || 1.0;
-      return Math.round((amountCents / baseRate) * targetRate);
-    };
+  const totals = useMemo(() => advisorTotals(advisorBookings), [advisorBookings]);
 
-    const totalBookings = advisorBookings.length;
-    const grossVolume = advisorBookings.reduce(
-      (sum, b) => sum + toDisplayCents(b.totalPriceCents, b.currency),
-      0
-    );
-    const earnedCommission = advisorBookings.reduce(
-      (sum, b) => sum + toDisplayCents(b.advisorDetails?.commissionAmountCents || 0, b.currency),
-      0
-    );
-    const paxCount = advisorBookings.reduce((sum, b) => sum + b.guests, 0);
-
-    return { totalBookings, grossVolume, earnedCommission, paxCount };
-  }, [advisorBookings, currency, rates]);
-
-  // Handle Login (server-verified email + password; also supports legacy pre-seeded partner roster)
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoginError('');
@@ -433,40 +344,32 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
       return;
     }
 
-    if (loginPassword) {
-      setLoginLoading(true);
-      try {
-        const result = await signInWithEmailPassword(trimmedEmail, loginPassword, 'advisor');
-        if (result.ok) {
-          setLoginPassword('');
-          if (result.advisor) {
-            setCardholderName(`${result.advisor.name} (${result.advisor.agencyName})`);
-          }
-          return;
-        }
-        if (result.approvalStatus === 'pending') {
-          setLoginPendingNotice(result.error);
-        } else {
-          setLoginError(result.error);
-        }
-        return;
-      } finally {
-        setLoginLoading(false);
+    setLoginLoading(true);
+    try {
+      const result = await signInWithEmailPassword(trimmedEmail, loginPassword, 'advisor');
+      setLoginPassword('');
+      // `=== false` because the project does not compile in strict mode.
+      if (result.ok === false) {
+        if (result.approvalStatus === 'pending') setLoginPendingNotice(result.error);
+        else setLoginError(result.error);
       }
-    }
-
-    const advisor = advisorLogin(trimmedEmail);
-    if (!advisor) {
-      setLoginError(
-        'Enter your account password to sign in, or apply below to register your travel agency for Master Admin approval.'
-      );
-    } else {
-      setCardholderName(`${advisor.name} (${advisor.agencyName})`);
+    } finally {
+      setLoginLoading(false);
     }
   };
 
+  const forgotPassword = async () => {
+    setLoginError('');
+    setLoginNotice('');
+    const email = loginEmail.trim();
+    if (!email) return setLoginError('Enter your email address first, then choose "Forgot password?" again.');
+    const result = await sendPasswordReset(email);
+    if (result.ok === false) setLoginError(result.error);
+    else setLoginNotice(`If there is an account for ${email}, we have sent it a link to choose a new password.`);
+  };
+
   // The card form stays open only while the booking it was opened for is unchanged
-  const checkoutKey = JSON.stringify([selectedTour?.id, selectedDate, guestCount, clients, activePromoCode, applyFullPayDiscount, commissionRate, advisorCode, specialRequests]);
+  const checkoutKey = JSON.stringify([selectedTour?.id, selectedDate, guestCount, clients, activePromoCode, applyFullPayDiscount, commissionRate, specialRequests]);
   const cardCheckoutOpen = cardPayment.advisors && payByCard && cardCheckoutKey === checkoutKey;
 
   // Handle Booking Submission
@@ -498,6 +401,16 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
   };
 
   const submitBooking = async (paid?: { paymentIntentId: string; reference: string }) => {
+    if (sending) return;
+    setSending(true);
+    try {
+      await sendBooking(paid);
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const sendBooking = async (paid?: { paymentIntentId: string; reference: string }) => {
     // Validate that passenger 1 has a name
     if (!clients[0]?.firstName || !clients[0]?.lastName) {
       return;
@@ -508,12 +421,10 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
       return;
     }
 
-    // Decrement live tour departure availability by number of passengers
-    const seatUpdate = bookDepartureSeats(selectedTour.id, departureDateStr, guestCount);
-
     const tourCode = resolveTourCode(selectedTour);
-    const newBooking = createAdvisorBooking({
+    const { booking: newBooking, error } = await createAdvisorBooking({
       reference: paid?.reference,
+      stripePaymentIntentId: paid?.paymentIntentId,
       tourCode,
       tourId: selectedTour.id,
       tourSlug: selectedTour.slug,
@@ -521,22 +432,25 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
       tourImage: selectedTour.hero_image,
       departureDate: departureDateStr,
       guests: guestCount,
-      totalPriceCents: grossTotalCents,
       currency: tourCurrency,
       commissionRatePercent: commissionPercent,
       clients,
-      paymentMethod: 'credit_card',
-      cardLast4: '',
-      cardholderName: cardholderName || currentAdvisor?.name || 'Authorized Advisor',
       specialRequests,
       promoCode: activePromoCode || undefined,
       promoDiscountCents: promoDiscountCents > 0 ? promoDiscountCents : undefined,
       fullPayDiscountCents: fullPayDiscountCents > 0 ? fullPayDiscountCents : undefined,
       grossTotalBeforeDiscountCents: standardGrossBeforeDiscountsCents,
       publishedRetailCents: publishedWebsiteRetailCents,
-      commissionAmountCents,
-      netOperatorAmountCents: netOperatorPayableCents,
     });
+    // A paid booking still goes to the team by email, even if it could not be saved.
+    if (error && !paid) {
+      setBookingSuccessMsg(false);
+      setBookingError(error);
+      return;
+    }
+    const seatUpdate = bookDepartureSeats(selectedTour.id, departureDateStr, guestCount);
+    const terms = newBooking.advisorDetails!;
+    const exact = (cents: number) => formatExactCurrency(cents, tourCurrency);
 
     // Notify admin email (bookings@atlasglobaltours.com)
     const notifyResult = await sendAdminBookingNotification({
@@ -548,27 +462,28 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
       guests: guestCount,
       remainingSeats: seatUpdate?.remainingSeats,
       capacity: seatUpdate?.capacity,
-      totalPriceFormatted: formatPrice(grossTotalCents, tourCurrency),
+      totalPriceFormatted: exact(newBooking.totalPriceCents),
       discountFormatted:
         fullPayDiscountCents > 0
-          ? `-${formatPrice(fullPayDiscountCents, tourCurrency)} (5% Pay-in-Full)`
+          ? `-${formatExactCurrency(fullPayDiscountCents, tourCurrency)} (5% Pay-in-Full)`
           : undefined,
       promoCode: activePromoCode || undefined,
       promoDiscountFormatted:
         promoDiscountCents > 0
-          ? `-${formatPrice(promoDiscountCents, tourCurrency)}`
+          ? `-${formatExactCurrency(promoDiscountCents, tourCurrency)}`
           : undefined,
       currency: tourCurrency,
       leadName: `${clients[0].firstName} ${clients[0].lastName}`.trim(),
-      leadEmail: clients[0].email || currentAdvisor?.email || 'bookings@atlasglobaltours.com',
-      leadPhone: clients[0].phone || currentAdvisor?.phone || '',
+      // The team answers the advisor, never the client.
+      leadEmail: currentAdvisor!.email,
+      leadPhone: currentAdvisor!.phone,
       paymentMethod: paid ? 'Card (Stripe)' : 'Bank Transfer (Invoice Requested)',
       stripePaymentIntentId: paid?.paymentIntentId,
       specialRequests,
       isAdvisorBooking: true,
-      advisorName: currentAdvisor?.name || cardholderName,
-      agencyName: currentAdvisor?.agencyName,
-      commissionRatePercent: commissionPercent,
+      advisorName: currentAdvisor!.name,
+      agencyName: currentAdvisor!.agencyName,
+      advisorTerms: `Website price ${exact(terms.publishedRetailCents || 0)}. Client pays ${exact(newBooking.totalPriceCents)}. Commission ${terms.commissionRatePercent}%: ${exact(terms.commissionAmountCents)}. Net price to us: ${exact(terms.netOperatorAmountCents)}.`,
     });
 
     if (!notifyResult.delivered && !paid) {
@@ -590,24 +505,51 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
   // =========================================================================
   // VIEW 1: AUTHENTICATION (AUTHORIZED OR REGISTERED ADVISOR LOGIN)
   // =========================================================================
+  if (authLoading || (mayBeAdvisor && !currentAdvisor)) {
+    const failed = !authLoading && desk.status === 'offline';
+    return (
+      <div className="container-page min-h-screen space-y-6 py-10">
+        <PanelNav onNavigate={onNavigate} />
+        <div className="rounded-2xl border border-border bg-card p-10 text-center text-sm text-muted-foreground" role="status">
+          {failed ? (
+            <>
+              <p>Your account could not be loaded. Please check your connection.</p>
+              <button
+                type="button"
+                onClick={() => void refreshBookings()}
+                className="mt-4 cursor-pointer rounded-lg bg-primary px-4 py-2 text-xs font-bold text-primary-foreground"
+              >
+                Try again
+              </button>
+            </>
+          ) : (
+            <p className="inline-flex items-center gap-2">
+              <Loader2 className="size-4 animate-spin" /> Opening the advisor panel...
+            </p>
+          )}
+        </div>
+      </div>
+    );
+  }
+
   if (!currentAdvisor) {
     return (
       <div className="min-h-screen py-16 lg:py-24 bg-paper/60">
-        <div className="container-page max-w-2xl">
+        <div className="mx-auto w-full max-w-2xl px-4 sm:px-6">
           <div className="mb-6">
             <PanelNav onNavigate={onNavigate} />
           </div>
           {/* Header */}
           <div className="text-center space-y-3 mb-10">
-            <div className="inline-flex items-center justify-center size-14 rounded-2xl bg-primary/10 text-primary mb-2 shadow-xs border border-primary/20">
+            <div className="mx-auto flex items-center justify-center size-14 rounded-2xl bg-primary/10 text-primary mb-2 shadow-xs border border-primary/20">
               <Briefcase className="size-7" />
             </div>
-            <span className="eyebrow text-primary">B2B Trade Portal</span>
+            <p className="eyebrow text-primary">For travel agencies</p>
             <h1 className="font-display text-3xl sm:text-4xl font-bold text-foreground">
               Travel Consultant & Advisor Panel
             </h1>
             <p className="text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed">
-              Direct access for authorized travel advisors and retail consultants. Earn up to 20% flexible commission, customize client pricing, and generate white-label price-free traveler vouchers.
+              For approved travel advisors. Book for your clients, choose how much commission you keep, follow your earnings and print vouchers without prices.
             </p>
           </div>
 
@@ -647,6 +589,11 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
               </button>
             </div>
 
+            {authMode === 'login' && user && (
+              <p className="mb-4 rounded-lg border border-border bg-muted/40 p-3 text-xs text-muted-foreground">
+                You are signed in as <strong className="text-foreground">{user.email}</strong>, which is not an advisor account.
+              </p>
+            )}
             {authMode === 'login' ? (
               /* LOGIN FORM */
               <form onSubmit={(e) => void handleLoginSubmit(e)} className="space-y-4">
@@ -676,6 +623,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                     <Lock className="absolute left-3.5 top-3 size-4 text-muted-foreground" />
                     <input
                       type={showLoginPassword ? 'text' : 'password'}
+                      required
                       autoComplete="current-password"
                       value={loginPassword}
                       onChange={(e) => setLoginPassword(e.target.value)}
@@ -692,9 +640,22 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                     </button>
                   </div>
                   <p className="mt-1 text-[0.7rem] text-muted-foreground">
-                    Sign in with your approved agency account credentials, or use one of the demo partner accounts below.
+                    New here? Register your agency first. When we approve it, we email you your username and password.
                   </p>
+                  <button
+                    type="button"
+                    onClick={() => void forgotPassword()}
+                    className="mt-1 cursor-pointer text-xs font-semibold text-primary hover:underline"
+                  >
+                    Forgot password?
+                  </button>
                 </div>
+
+                {loginNotice && (
+                  <p role="status" className="rounded-lg border border-border bg-muted/40 p-3 text-xs text-foreground">
+                    {loginNotice}
+                  </p>
+                )}
 
                 {loginPendingNotice && (
                   <div className="rounded-lg bg-amber-500/10 border border-amber-500/30 p-3.5 text-xs text-amber-800 dark:text-amber-200 flex items-start gap-2.5">
@@ -712,32 +673,6 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                     <span>{loginError}</span>
                   </div>
                 )}
-
-                {/* Pre-Registered Quick Demo Credentials */}
-                <div className="rounded-xl border border-border/80 bg-muted/40 p-3.5 space-y-2">
-                  <span className="text-[0.68rem] font-bold uppercase tracking-wider text-muted-foreground block">
-                    Quick Sign-In with Demo Partner Accounts:
-                  </span>
-                  <div className="flex flex-wrap gap-2">
-                    {registeredAdvisors.slice(0, 3).map((adv) => (
-                      <button
-                        key={adv.id}
-                        type="button"
-                        onClick={() => {
-                          setLoginEmail(adv.email);
-                          setLoginPassword('');
-                          setLoginError('');
-                          setLoginPendingNotice('');
-                          advisorLogin(adv.email);
-                        }}
-                        className="rounded-md border border-border bg-background px-2.5 py-1 text-xs font-semibold text-foreground hover:bg-primary/10 hover:border-primary/40 transition-colors cursor-pointer text-left"
-                      >
-                        <span className="font-bold block">{adv.name}</span>
-                        <span className="text-[0.65rem] text-muted-foreground">{adv.agencyName}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
 
                 <button
                   type="submit"
@@ -807,11 +742,22 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            {password === 'saved' && (
+              <span role="status" className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                Password changed
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={() => setPassword('open')}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+            >
+              <KeyRound className="size-3.5" /> Change password
+            </button>
             <button
               type="button"
               onClick={() => {
-                advisorLogout();
                 logout();
               }}
               className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-muted-foreground hover:text-destructive hover:border-destructive/30 transition-colors cursor-pointer"
@@ -822,88 +768,56 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
           </div>
         </div>
 
-        {/* 4 Stats Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="rounded-xl border border-border bg-card p-4 shadow-xs">
-            <span className="text-[0.68rem] font-bold uppercase tracking-wider text-muted-foreground block">
-              Client Bookings
-            </span>
-            <span className="text-2xl font-display font-bold text-foreground mt-1 block">
-              {advisorStats.totalBookings}
-            </span>
-            <span className="text-[0.7rem] text-muted-foreground">
-              {advisorStats.paxCount} travelers hosted
-            </span>
-          </div>
-
-          <div className="rounded-xl border border-border bg-card p-4 shadow-xs">
-            <span className="text-[0.68rem] font-bold uppercase tracking-wider text-muted-foreground block">
-              Gross Client Volume
-            </span>
-            <span className="text-2xl font-display font-bold text-foreground mt-1 block">
-              {formatPrice(advisorStats.grossVolume, currency)}
-            </span>
-            <span className="text-[0.7rem] text-muted-foreground">Retail booking value</span>
-          </div>
-
-          <div className="rounded-xl border border-border bg-card p-4 shadow-xs bg-primary/5 border-primary/20">
-            <span className="text-[0.68rem] font-bold uppercase tracking-wider text-primary block">
-              Commissions Earned
-            </span>
-            <span className="text-2xl font-display font-bold text-primary mt-1 block">
-              {formatPrice(advisorStats.earnedCommission, currency)}
-            </span>
-            <span className="text-[0.7rem] text-muted-foreground">Retained by agency</span>
-          </div>
-
-          <div className="rounded-xl border border-border bg-card p-4 shadow-xs">
-            <span className="text-[0.68rem] font-bold uppercase tracking-wider text-muted-foreground block">
-              Standard B2B Tier
-            </span>
-            <span className="text-2xl font-display font-bold text-foreground mt-1 block">
-              20% Max
-            </span>
-            <span className="text-[0.7rem] text-muted-foreground">0% – 20% adjustable</span>
-          </div>
-        </div>
+        <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {[
+            { label: 'Your commission', values: [`${currentAdvisor.commissionRate}%`], note: 'Of the website price' },
+            {
+              label: 'Bookings',
+              values: [String(totals.reduce((sum, t) => sum + t.bookings, 0))],
+              note: 'Without cancelled ones',
+            },
+            {
+              label: 'Earned',
+              values: totals.filter((t) => t.earnedCents > 0).map((t) => formatExactCurrency(t.earnedCents, t.currency)),
+              note: 'Net price received',
+            },
+            {
+              label: 'Expected',
+              values: totals.filter((t) => t.expectedCents > 0).map((t) => formatExactCurrency(t.expectedCents, t.currency)),
+              note: 'Once the net price is paid',
+            },
+          ].map((card) => (
+            <div key={card.label} className="flex min-w-0 flex-col rounded-xl border border-border bg-card p-4 shadow-xs">
+              <dt className="text-xs font-semibold text-muted-foreground">{card.label}</dt>
+              <dd className="mt-1 break-words font-display text-xl font-bold tabular-nums text-foreground sm:text-2xl">
+                {card.values.length > 0 ? card.values.map((v) => <span key={v} className="block">{v}</span>) : '0'}
+              </dd>
+              <dd className="text-[0.7rem] text-muted-foreground">{card.note}</dd>
+            </div>
+          ))}
+        </dl>
 
         {/* Tab Navigation */}
         <div className="flex flex-wrap border-b border-border gap-x-6 gap-y-3">
-          <button
-            onClick={() => setActiveTab('book')}
-            className={`pb-3 text-sm font-bold transition-all cursor-pointer border-b-2 flex items-center gap-2 ${
-              activeTab === 'book'
-                ? 'border-primary text-primary'
-                : 'border-transparent text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            <Compass className="size-4" />
-            <span>Book for Clients & Set Commission</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('bookings')}
-            className={`pb-3 text-sm font-bold transition-all cursor-pointer border-b-2 flex items-center gap-2 ${
-              activeTab === 'bookings'
-                ? 'border-primary text-primary'
-                : 'border-transparent text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            <FileText className="size-4" />
-            <span>My Bookings & Price-Free Vouchers ({advisorBookings.length})</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('terms')}
-            className={`pb-3 text-sm font-bold transition-all cursor-pointer border-b-2 flex items-center gap-2 ${
-              activeTab === 'terms'
-                ? 'border-primary text-primary'
-                : 'border-transparent text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            <Percent className="size-4" />
-            <span>Commission Rules & Payout</span>
-          </button>
+          {([
+            ['book', 'New booking', Compass],
+            ['bookings', `My bookings (${advisorBookings.length})`, FileText],
+            ['earnings', 'Earnings', Wallet],
+            ['terms', 'How it works', Percent],
+          ] as const).map(([id, label, Icon]) => (
+            <button
+              key={id}
+              type="button"
+              aria-current={activeTab === id ? 'page' : undefined}
+              onClick={() => setActiveTab(id)}
+              className={`pb-3 text-sm font-bold transition-all cursor-pointer border-b-2 flex items-center gap-2 ${
+                activeTab === id ? 'border-primary text-primary' : 'border-transparent text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              <Icon className="size-4" />
+              <span>{label}</span>
+            </button>
+          ))}
         </div>
 
         {bookingError && (
@@ -1048,7 +962,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                     Published Website Rate:
                   </span>
                   <span className="font-mono font-bold text-primary">
-                    {formatPrice(pricePerPersonCents, tourCurrency)} / person
+                    {formatExactCurrency(pricePerPersonCents, tourCurrency)} / person
                   </span>
                   {selectedDeparture?.season_label && (
                     <span className="rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 text-[0.65rem] font-semibold">
@@ -1062,7 +976,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
               </div>
             </div>
 
-            {/* Step 2: COMMISSION ADJUSTMENT SLIDER (0% – 20%) */}
+            {/* Step 2: COMMISSION */}
             <div className="rounded-2xl border border-primary/30 bg-primary/5 p-6 shadow-sm space-y-5">
               <div className="flex items-center justify-between border-b border-primary/20 pb-3">
                 <div className="flex items-center gap-2">
@@ -1070,43 +984,44 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                     2
                   </span>
                   <h2 className="font-display text-lg font-bold text-foreground">
-                    Advisor Commission Rate (0% – 20% Flexible Slider)
+                    Your commission
                   </h2>
                 </div>
                 <span className="rounded-full bg-primary text-primary-foreground px-3 py-1 text-sm font-bold">
-                  {commissionPercent}% Commission
+                  {commissionPercent}% of {fullRate}%
                 </span>
               </div>
 
               <div className="space-y-4">
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  As an authorized travel consultant, your net operator rate is fixed at <strong>20% off</strong> the published website retail price. Adjust your retained commission between 0% and 20% to pass savings directly onto the Gross Retail Price for preferred clients while the Net Operator Amount stays fixed.
+                  Your commission is <strong>{fullRate}%</strong> of the website price. You can keep less of it to give your client a lower price. The net price you pay us stays the same.
                 </p>
 
                 {/* Slider Input */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-xs font-bold text-foreground">
-                    <span>0% (Net Only)</span>
+                    <span>0%</span>
                     <span className="text-primary font-mono text-base font-extrabold">{commissionPercent}%</span>
-                    <span>20% (Full B2B Partner Rate)</span>
+                    <span>{fullRate}% (all of it)</span>
                   </div>
                   <input
                     type="range"
                     min="0"
-                    max="20"
+                    max={fullRate}
                     step="1"
-                    value={commissionRate}
+                    aria-label="Commission you keep"
+                    value={commissionPercent}
                     onChange={(e) => setCommissionRate(Number(e.target.value))}
                     className="w-full h-2.5 bg-border rounded-lg appearance-none cursor-pointer accent-primary"
                   />
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                    {[0, 5, 10, 12, 15, 18, 20].map((preset) => (
+                    {[0, 5, 10, 12, 15, 18].filter((p) => p < fullRate).concat(fullRate).map((preset) => (
                       <button
                         key={preset}
                         type="button"
                         onClick={() => setCommissionRate(preset)}
                         className={`rounded-md px-2.5 py-1 text-xs font-bold transition-all cursor-pointer ${
-                          commissionRate === preset
+                          commissionPercent === preset
                             ? 'bg-primary text-primary-foreground'
                             : 'bg-card border border-border text-muted-foreground hover:text-foreground'
                         }`}
@@ -1117,15 +1032,15 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                   </div>
                 </div>
 
-                {/* Website Discounts & Price Adjustments (Reflected Directly on Gross Retail Price) */}
+                {/* Website Discounts & Price Adjustments (Reflected Directly on the client price) */}
                 <div className="rounded-xl border border-border bg-card/80 p-4 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[0.7rem] font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5">
                       <Tag className="size-3.5 text-primary" />
-                      Website Discounts & Rate Adjustments
+                      Website discounts
                     </span>
                     <span className="text-[0.68rem] text-muted-foreground">
-                      Any applied promo or website discount reduces Gross Retail Price directly
+                      Any applied promo or website discount lowers the client price
                     </span>
                   </div>
 
@@ -1146,7 +1061,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                             </span>
                             {promoDiscountCents > 0 && (
                               <span className="font-semibold text-emerald-700 dark:text-emerald-300">
-                                (-{formatPrice(promoDiscountCents, tourCurrency)})
+                                (-{formatExactCurrency(promoDiscountCents, tourCurrency)})
                               </span>
                             )}
                           </div>
@@ -1216,7 +1131,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                               {activePromoCode && !appliedPromoInput?.stackableWithFullPayDiscount
                                 ? `Not stackable with promo ${activePromoCode}`
                                 : fullPayDiscountCents > 0
-                                ? `Saves -${formatPrice(fullPayDiscountCents, tourCurrency)} on Gross Retail Price`
+                                ? `Saves -${formatExactCurrency(fullPayDiscountCents, tourCurrency)} on the client price`
                                 : 'Mirrors the 5% full-payment discount shown on the tour checkout page'}
                             </span>
                           </div>
@@ -1233,7 +1148,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                           </span>
                           <span className="text-[0.66rem] text-muted-foreground">
                             {dayTourGroupDiscountCents > 0
-                              ? `Group discount (-${dayTourPricing?.discountPercent}%): -${formatPrice(dayTourGroupDiscountCents, tourCurrency)} applied to Gross Retail Price`
+                              ? `Group discount (-${dayTourPricing?.discountPercent}%): -${formatExactCurrency(dayTourGroupDiscountCents, tourCurrency)} applied`
                               : '4+ guests automatically unlock 10%–20% tiered website discounts'}
                           </span>
                         </div>
@@ -1247,25 +1162,25 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                   <div>
                     <span className="text-muted-foreground block text-[0.7rem] uppercase font-bold">
                       {advisorClientDiscountCents > 0
-                        ? 'Gross Retail Price (Client Adjusted)'
-                        : 'Gross Retail Price (Website Published)'}
+                        ? 'Client price, with your discount'
+                        : 'Client price, same as the website'}
                     </span>
                     <div className="flex items-baseline gap-2 mt-0.5">
                       <span className="font-display text-xl font-bold text-foreground">
-                        {formatPrice(grossTotalCents, tourCurrency)}
+                        {formatExactCurrency(grossTotalCents, tourCurrency)}
                       </span>
                       {totalAppliedDiscountsCents > 0 && (
                         <span className="text-xs font-mono text-muted-foreground line-through">
-                          {formatPrice(standardGrossBeforeDiscountsCents, tourCurrency)}
+                          {formatExactCurrency(standardGrossBeforeDiscountsCents, tourCurrency)}
                         </span>
                       )}
                     </div>
                     <span className="text-[0.65rem] text-muted-foreground block mt-0.5">
                       {isDayTour && dayTourPricing
-                        ? `${guestCount} pax · ${dayTourPricing.tier.label} (${formatPrice(dayTourPricing.effectivePricePerPersonCents, tourCurrency)}/pax, No Rooming)`
-                        : `${guestCount} pax @ ${formatPrice(pricePerPersonCents, tourCurrency)}${
+                        ? `${guestCount} pax · ${dayTourPricing.tier.label} (${formatExactCurrency(dayTourPricing.effectivePricePerPersonCents, tourCurrency)}/pax, No Rooming)`
+                        : `${guestCount} pax @ ${formatExactCurrency(pricePerPersonCents, tourCurrency)}${
                             totalSingleSupplementCents > 0
-                              ? ` + ${singlePaxCount} Single (${formatPrice(totalSingleSupplementCents, tourCurrency)})`
+                              ? ` + ${singlePaxCount} Single (${formatExactCurrency(totalSingleSupplementCents, tourCurrency)})`
                               : ''
                           }`}
                     </span>
@@ -1273,22 +1188,22 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                       <div className="mt-1 space-y-0.5 text-[0.64rem] font-semibold text-emerald-700 dark:text-emerald-400">
                         {dayTourGroupDiscountCents > 0 && (
                           <div>
-                            Group Discount (-{dayTourPricing?.discountPercent}%): -{formatPrice(dayTourGroupDiscountCents, tourCurrency)}
+                            Group Discount (-{dayTourPricing?.discountPercent}%): -{formatExactCurrency(dayTourGroupDiscountCents, tourCurrency)}
                           </div>
                         )}
                         {promoDiscountCents > 0 && activePromoCode && (
                           <div>
-                            Promo ({activePromoCode}): -{formatPrice(promoDiscountCents, tourCurrency)}
+                            Promo ({activePromoCode}): -{formatExactCurrency(promoDiscountCents, tourCurrency)}
                           </div>
                         )}
                         {fullPayDiscountCents > 0 && (
                           <div>
-                            Pay-in-Full (-5%): -{formatPrice(fullPayDiscountCents, tourCurrency)}
+                            Pay-in-Full (-5%): -{formatExactCurrency(fullPayDiscountCents, tourCurrency)}
                           </div>
                         )}
                         {advisorClientDiscountCents > 0 && (
                           <div>
-                            Advisor Client Discount (-{advisorClientDiscountPercent}%): -{formatPrice(advisorClientDiscountCents, tourCurrency)}
+                            Advisor Client Discount (-{advisorClientDiscountPercent}%): -{formatExactCurrency(advisorClientDiscountCents, tourCurrency)}
                           </div>
                         )}
                       </div>
@@ -1297,10 +1212,10 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
 
                   <div className="border-t sm:border-t-0 sm:border-l border-border sm:pl-4 pt-2 sm:pt-0">
                     <span className="text-primary block text-[0.7rem] uppercase font-bold">
-                      Your Advisor Commission ({commissionPercent}%)
+                      Your commission ({commissionPercent}%)
                     </span>
                     <span className="font-display text-xl font-bold text-primary mt-0.5 block">
-                      {formatPrice(commissionAmountCents, tourCurrency)}
+                      {formatExactCurrency(commissionAmountCents, tourCurrency)}
                     </span>
                     <span className="text-[0.65rem] text-muted-foreground">
                       {advisorClientDiscountPercent > 0
@@ -1311,13 +1226,13 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
 
                   <div className="border-t sm:border-t-0 sm:border-l border-border sm:pl-4 pt-2 sm:pt-0">
                     <span className="text-muted-foreground block text-[0.7rem] uppercase font-bold">
-                      Net Operator Amount to Pay
+                      Net price you pay us
                     </span>
                     <span className="font-display text-xl font-bold text-foreground mt-0.5 block">
-                      {formatPrice(netOperatorPayableCents, tourCurrency)}
+                      {formatExactCurrency(netOperatorPayableCents, tourCurrency)}
                     </span>
                     <span className="text-[0.65rem] text-muted-foreground">
-                      Fixed at 20% off published retail · Charged today
+                      {cardPayment.advisors && payByCard ? 'Charged to your card today' : 'By bank transfer, after we confirm the places'}
                     </span>
                   </div>
                 </div>
@@ -1332,7 +1247,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                     className="rounded border-input text-primary mt-0.5 size-4"
                   />
                   <span>
-                    I confirm and agree with the commission rate of <strong>{commissionPercent}%</strong> ({formatPrice(commissionAmountCents, tourCurrency)} retained{advisorClientDiscountCents > 0 ? `, ${advisorClientDiscountPercent}% passed as client discount` : ''}). The fixed operator net remittance of <strong>{formatPrice(netOperatorPayableCents, tourCurrency)}</strong> (20% off published retail) will be charged to the agency payment method below.
+                    I agree: my client pays <strong>{formatExactCurrency(grossTotalCents, tourCurrency)}</strong>, I keep <strong>{formatExactCurrency(commissionAmountCents, tourCurrency)}</strong> and pay Atlas Global Tours the net price of <strong>{formatExactCurrency(netOperatorPayableCents, tourCurrency)}</strong>.
                   </span>
                 </label>
               </div>
@@ -1346,290 +1261,50 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                     3
                   </span>
                   <h2 className="font-display text-lg font-bold text-foreground">
-                    Client & Traveler Manifest ({guestCount} Passenger{guestCount !== 1 ? 's' : ''})
+                    Client details ({guestCount} {guestCount === 1 ? 'traveler' : 'travelers'})
                   </h2>
                 </div>
                 <span className="text-xs text-muted-foreground">
-                  Required for permits, room allocations & flight vouchers
+                  Only the lead name is needed now. You can add the rest later.
                 </span>
               </div>
 
               {clients.map((client, idx) => (
-                <div
-                  key={client.id || idx}
-                  className="rounded-xl border border-border/80 bg-muted/20 p-5 space-y-4"
+                <ClientFields
+                  key={client.id}
+                  client={client}
+                  index={idx}
+                  onChange={(changed) => setClients((prev) => prev.map((c, i) => (i === idx ? { ...c, ...changed } : c)))}
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="font-display font-bold text-sm text-foreground flex items-center gap-2">
-                      <User className="size-4 text-primary" />
-                      Passenger {idx + 1} {idx === 0 ? '(Lead Client)' : ''}
-                    </span>
-                    <span className="text-[0.65rem] uppercase font-bold text-muted-foreground">
-                      Passenger #{idx + 1}
-                    </span>
-                  </div>
-
-                  {/* Names */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div>
-                      <label className="block text-[0.7rem] uppercase font-bold text-muted-foreground mb-1">
-                        First Name *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={client.firstName}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          setClients((prev) =>
-                            prev.map((c, i) => (i === idx ? { ...c, firstName: val } : c))
-                          );
-                        }}
-                        placeholder="e.g. Alistair"
-                        className="w-full rounded-md border border-input bg-background px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-[0.7rem] uppercase font-bold text-muted-foreground mb-1">
-                        Middle Name
-                      </label>
-                      <input
-                        type="text"
-                        value={client.middleName || ''}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          setClients((prev) =>
-                            prev.map((c, i) => (i === idx ? { ...c, middleName: val } : c))
-                          );
-                        }}
-                        placeholder="e.g. James"
-                        className="w-full rounded-md border border-input bg-background px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-[0.7rem] uppercase font-bold text-muted-foreground mb-1">
-                        Last Name *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={client.lastName}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          setClients((prev) =>
-                            prev.map((c, i) => (i === idx ? { ...c, lastName: val } : c))
-                          );
-                        }}
-                        placeholder="e.g. Harrington"
-                        className="w-full rounded-md border border-input bg-background px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
-                      />
-                    </div>
-                  </div>
-
-                  {/* DOB, Gender & Contact */}
-                  <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
-                    <div>
-                      <label className="block text-[0.7rem] uppercase font-bold text-muted-foreground mb-1">
-                        Date of Birth (DOB) *
-                      </label>
-                      <input
-                        type="date"
-                        required
-                        value={client.dob}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          setClients((prev) =>
-                            prev.map((c, i) => (i === idx ? { ...c, dob: val } : c))
-                          );
-                        }}
-                        className="w-full rounded-md border border-input bg-background px-3 py-1.5 text-xs text-foreground"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-[0.7rem] uppercase font-bold text-muted-foreground mb-1">
-                        Gender *
-                      </label>
+                  {!isDayTour && (
+                    <label className="block min-w-0 text-xs font-semibold text-muted-foreground">
+                      Room
                       <select
-                        value={client.gender}
+                        value={client.roomPreference || 'Double'}
                         onChange={(e) => {
-                          const val = e.target.value as any;
-                          setClients((prev) =>
-                            prev.map((c, i) => (i === idx ? { ...c, gender: val } : c))
-                          );
+                          const roomPreference = e.target.value as ClientPassengerInfo['roomPreference'];
+                          setClients((prev) => prev.map((c, i) => (i === idx ? { ...c, roomPreference } : c)));
                         }}
-                        className="w-full rounded-md border border-input bg-background px-3 py-1.5 text-xs text-foreground"
+                        className="mt-1 w-full min-w-0 rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground"
                       >
-                        <option value="Female">Female</option>
-                        <option value="Male">Male</option>
-                        <option value="Other">Non-binary / Other</option>
-                        <option value="Prefer not to say">Prefer not to say</option>
+                        <option value="Double">Double (one bed)</option>
+                        <option value="Twin">Twin (two beds)</option>
+                        <option value="Single">Single (+{singleSupplementPercent}%)</option>
                       </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-[0.7rem] uppercase font-bold text-muted-foreground mb-1">
-                        Client Phone Number
-                      </label>
-                      <input
-                        type="tel"
-                        value={client.phone || ''}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          setClients((prev) =>
-                            prev.map((c, i) => (i === idx ? { ...c, phone: val } : c))
-                          );
-                        }}
-                        placeholder="+1 555-0199"
-                        className="w-full rounded-md border border-input bg-background px-3 py-1.5 text-xs text-foreground"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-[0.7rem] uppercase font-bold text-muted-foreground mb-1">
-                        Client Email Address
-                      </label>
-                      <input
-                        type="email"
-                        value={client.email || ''}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          setClients((prev) =>
-                            prev.map((c, i) => (i === idx ? { ...c, email: val } : c))
-                          );
-                        }}
-                        placeholder="client@email.com"
-                        className="w-full rounded-md border border-input bg-background px-3 py-1.5 text-xs text-foreground"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Passport Details */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div>
-                      <label className="block text-[0.7rem] uppercase font-bold text-muted-foreground mb-1">
-                        Passport Number *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={client.passportNumber}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          setClients((prev) =>
-                            prev.map((c, i) => (i === idx ? { ...c, passportNumber: val } : c))
-                          );
-                        }}
-                        placeholder="e.g. US94820194"
-                        className="w-full rounded-md border border-input bg-background px-3 py-1.5 text-xs font-mono font-bold text-foreground"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-[0.7rem] uppercase font-bold text-muted-foreground mb-1">
-                        Passport Expiry Date *
-                      </label>
-                      <input
-                        type="date"
-                        required
-                        value={client.passportExpiry}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          setClients((prev) =>
-                            prev.map((c, i) => (i === idx ? { ...c, passportExpiry: val } : c))
-                          );
-                        }}
-                        className="w-full rounded-md border border-input bg-background px-3 py-1.5 text-xs font-mono text-foreground"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-[0.7rem] uppercase font-bold text-muted-foreground mb-1">
-                        Issuing Country / Nationality
-                      </label>
-                      <input
-                        type="text"
-                        value={client.passportCountry}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          setClients((prev) =>
-                            prev.map((c, i) => (i === idx ? { ...c, passportCountry: val } : c))
-                          );
-                        }}
-                        placeholder="e.g. United States"
-                        className="w-full rounded-md border border-input bg-background px-3 py-1.5 text-xs text-foreground"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Food & Dietary Requirements + Medical Requirements */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div>
-                      <label className="block text-[0.7rem] uppercase font-bold text-muted-foreground mb-1">
-                        Food & Dietary Requirements *
-                      </label>
-                      <input
-                        type="text"
-                        value={client.dietaryRequirements}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          setClients((prev) =>
-                            prev.map((c, i) => (i === idx ? { ...c, dietaryRequirements: val } : c))
-                          );
-                        }}
-                        placeholder="e.g. Strict Vegetarian, Gluten-Free, Halal, Nut Allergy"
-                        className="w-full rounded-md border border-input bg-background px-3 py-1.5 text-xs text-foreground"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-[0.7rem] uppercase font-bold text-muted-foreground mb-1">
-                        Medical & Health Notes *
-                      </label>
-                      <input
-                        type="text"
-                        value={client.medicalConditions}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          setClients((prev) =>
-                            prev.map((c, i) => (i === idx ? { ...c, medicalConditions: val } : c))
-                          );
-                        }}
-                        placeholder="e.g. Mild asthma (inhaler), knee mobility, none"
-                        className="w-full rounded-md border border-input bg-background px-3 py-1.5 text-xs text-foreground"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-[0.7rem] uppercase font-bold text-muted-foreground mb-1">
-                        {isDayTour ? 'Excursion Type' : 'Bedding / Room Preference'}
-                      </label>
-                      {isDayTour ? (
-                        <div className="p-2 rounded border border-emerald-500/20 bg-emerald-500/10 text-xs text-emerald-800 dark:text-emerald-300 font-medium">
-                          Day Excursion · No rooming required
-                        </div>
-                      ) : (
-                        <select
-                          value={client.roomPreference || 'Double'}
-                          onChange={(e) => {
-                            const val = e.target.value as any;
-                            setClients((prev) =>
-                              prev.map((c, i) => (i === idx ? { ...c, roomPreference: val } : c))
-                            );
-                          }}
-                          className="w-full rounded-md border border-input bg-background px-3 py-1.5 text-xs text-foreground"
-                        >
-                          <option value="Double">Double Room (Couples - 1 Bed)</option>
-                          <option value="Twin">Twin Share (Friends / Companions - 2 Beds)</option>
-                          <option value="Single">Single Room (Solo - +{singleSupplementPercent}% Supplement)</option>
-                        </select>
-                      )}
-                    </div>
-                  </div>
-                </div>
+                    </label>
+                  )}
+                </ClientFields>
               ))}
+
+              <label className="block text-xs font-semibold text-muted-foreground">
+                Requests for this booking
+                <textarea
+                  rows={2}
+                  value={specialRequests}
+                  onChange={(e) => setSpecialRequests(e.target.value)}
+                  className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                />
+              </label>
             </div>
 
             {/* Step 4: AGENCY PAYMENT BY BANK TRANSFER */}
@@ -1640,7 +1315,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                     4
                   </span>
                   <h2 className="font-display text-lg font-bold text-foreground">
-                    {cardPayment.advisors && payByCard ? 'Agency Card Payment' : 'Agency Payment by Bank Transfer'} (Net Remittance: {formatPrice(netOperatorPayableCents, tourCurrency)})
+                    {cardPayment.advisors && payByCard ? 'Agency Card Payment' : 'Agency Payment by Bank Transfer'} ({formatExactCurrency(netOperatorPayableCents, tourCurrency)})
                   </h2>
                 </div>
               </div>
@@ -1669,28 +1344,10 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                 </div>
               )}
 
-              {cardPayment.advisors && payByCard ? (
-                <div>
-                  <label htmlFor="advisor-payment-code" className="block text-xs font-bold text-foreground mb-1">
-                    Advisor payment code *
-                  </label>
-                  <input
-                    id="advisor-payment-code"
-                    type="password"
-                    autoComplete="off"
-                    required
-                    value={advisorCode}
-                    onChange={(e) => setAdvisorCode(e.target.value.trim())}
-                    className="w-full max-w-sm rounded-lg border border-input bg-background px-3.5 py-2 text-sm text-foreground"
-                  />
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    Our team gives this code to approved advisors. It lets you pay the net price by card.
-                  </p>
-                </div>
-              ) : (
-              <p className="text-sm text-muted-foreground">
-                No card is needed. We check the places first, then email you the bank transfer details within 24 hours. The booking is confirmed once we have received your payment.
-              </p>
+              {!(cardPayment.advisors && payByCard) && (
+                <p className="text-sm text-muted-foreground">
+                  No card is needed. We check the places first, then email you the bank transfer details within 24 hours. The booking is confirmed once we have received your payment.
+                </p>
               )}
 
               <div className="rounded-xl border border-border bg-muted/30 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -1699,19 +1356,20 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                     {cardPayment.advisors && payByCard ? 'Amount to Pay by Card:' : 'Amount to Pay by Bank Transfer:'}
                   </span>
                   <span className="font-display text-2xl font-bold text-foreground">
-                    {formatPrice(netOperatorPayableCents, tourCurrency)}
+                    {formatExactCurrency(netOperatorPayableCents, tourCurrency)}
                   </span>
                   <span className="text-[0.7rem] text-primary block mt-0.5 font-medium">
-                    (Gross {formatPrice(grossTotalCents, tourCurrency)} minus {commissionPercent}% Retained Commission: {formatPrice(commissionAmountCents, tourCurrency)} · Fixed Net 20% off published retail)
+                    Client price {formatExactCurrency(grossTotalCents, tourCurrency)}, less your commission of {formatExactCurrency(commissionAmountCents, tourCurrency)}
                   </span>
                 </div>
 
                 {!cardCheckoutOpen && <button
                   type="submit"
-                  className="rounded-xl bg-primary px-8 py-3.5 text-sm font-bold text-primary-foreground hover:bg-primary/90 transition-all cursor-pointer shadow-lg flex items-center justify-center gap-2 self-start sm:self-auto"
+                  disabled={sending}
+                  className="rounded-xl bg-primary px-8 py-3.5 text-sm font-bold text-primary-foreground hover:bg-primary/90 transition-all cursor-pointer shadow-lg flex items-center justify-center gap-2 self-start sm:self-auto disabled:opacity-50"
                 >
                   <CheckCircle className="size-4" />
-                  <span>{cardPayment.advisors && payByCard ? 'Continue to Card Payment' : 'Send Booking Request'}</span>
+                  <span>{cardPayment.advisors && payByCard ? 'Continue to Card Payment' : sending ? 'Sending...' : 'Send Booking Request'}</span>
                 </button>}
               </div>
 
@@ -1739,7 +1397,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                   })}
                   onBeforeRedirect={() => {}}
                   onPaymentSuccess={finishCardBooking}
-                  advisor={{ code: advisorCode, applyFullPayDiscount }}
+                  advisor={{ applyFullPayDiscount }}
                 />
               )}
             </div>
@@ -1750,141 +1408,139 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
         {/* TAB 2: MY ADVISOR BOOKINGS & WHITE-LABEL PRICE-FREE VOUCHERS     */}
         {/* ================================================================= */}
         {activeTab === 'bookings' && (
-          <div className="space-y-6">
-            <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
-              <h2 className="font-display text-xl font-bold text-foreground">
-                Agency Client Manifest & Price-Free Vouchers
-              </h2>
-              <p className="text-xs text-muted-foreground mt-1">
-                All trips booked through your travel advisor account. Generate, view, and print white-label expedition vouchers without prices on them for your clients.
+          <div className="space-y-5">
+            <div>
+              <h2 className="font-display text-xl font-bold text-foreground">My bookings</h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Add passports and other client details here at any time before departure. The voucher shows no prices.
               </p>
             </div>
+            {notice && (
+              <p role="status" className="rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-sm font-medium text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200">
+                {notice}
+              </p>
+            )}
 
             {advisorBookings.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-border p-12 text-center bg-card">
-                <FileText className="size-12 text-muted-foreground/40 mx-auto mb-3" />
-                <h3 className="font-display text-base font-bold text-foreground">No bookings recorded yet</h3>
-                <p className="text-xs text-muted-foreground mt-1 max-w-sm mx-auto">
-                  Create your first client booking above to take advantage of up to 20% commission and download official traveler vouchers.
-                </p>
+              <div className="rounded-2xl border border-dashed border-border bg-card p-12 text-center">
+                <FileText className="mx-auto mb-3 size-12 text-muted-foreground/40" />
+                <h3 className="font-display text-base font-bold text-foreground">No bookings yet</h3>
                 <button
+                  type="button"
                   onClick={() => setActiveTab('book')}
-                  className="mt-4 rounded-lg bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer"
+                  className="mt-4 cursor-pointer rounded-lg bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90"
                 >
-                  Create New Client Booking
+                  Book for a client
                 </button>
               </div>
             ) : (
-              <div className="grid gap-4">
-                {advisorBookings.map((b) => (
-                  <div
-                    key={b.id}
-                    className="rounded-xl border border-border bg-card p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-5 hover:border-primary/40 transition-colors"
-                  >
-                    <div className="space-y-2">
-                      <div className="flex flex-wrap items-center gap-2.5">
-                        <span className="font-mono font-bold text-primary text-sm">
-                          {b.reference}
-                        </span>
-                        <span className="font-mono text-[0.68rem] font-bold text-foreground bg-muted px-2 py-0.5 rounded border border-border">
-                          {b.tourCode || resolveTourCode(b)}
-                        </span>
-                        <span className="rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider">
-                          Confirmed & Paid
-                        </span>
-                        <span className="text-[0.7rem] text-muted-foreground">
-                          {new Date(b.createdAt).toLocaleDateString()}
-                        </span>
-                      </div>
-
-                      <h3 className="font-display text-lg font-bold text-foreground">
-                        {b.tourTitle}
-                      </h3>
-
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs text-muted-foreground">
-                        <div>
-                          <span className="block text-[0.68rem] uppercase font-bold text-muted-foreground/80">Lead Client</span>
-                          <span className="font-semibold text-foreground">{b.leadName}</span>
+              <ul className="grid gap-4">
+                {advisorBookings.map((b) => {
+                  const state = commissionState(b);
+                  const [status, tone] =
+                    b.status === 'cancelled'
+                      ? ['Cancelled', 'text-red-700 dark:text-red-400']
+                      : b.paymentStatus === 'refunded'
+                        ? ['Refunded', 'text-muted-foreground']
+                        : state === 'earned'
+                          ? ['Confirmed and paid', 'text-emerald-700 dark:text-emerald-400']
+                          : ['Waiting for the net price', 'text-amber-700 dark:text-amber-400'];
+                  const people = b.advisorDetails?.clients || [];
+                  const upcoming = b.status !== 'cancelled' && b.departureDate >= getTodayIsoDate();
+                  const tour = tours.find((t) => t.slug === b.tourSlug);
+                  const isDay = tour?.tour_type === 'day' || tour?.days === 1;
+                  const missing = b.guests - people.filter((c) => c.firstName && c.lastName && (isDay || c.passportNumber)).length;
+                  return (
+                    <li key={b.id} className="space-y-4 rounded-xl border border-border bg-card p-5 shadow-xs">
+                      <div className="grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
+                        <div className="min-w-0 break-words">
+                          <p className="font-mono text-xs font-bold text-primary">{b.reference}</p>
+                          <h3 className="font-display text-lg font-bold text-foreground">{b.tourTitle}</h3>
+                          <p className="text-xs text-muted-foreground">
+                            Departs {b.departureDate} · {b.guests} {b.guests === 1 ? 'traveler' : 'travelers'} · booked {b.createdAt.slice(0, 10)}
+                          </p>
                         </div>
-                        <div>
-                          <span className="block text-[0.68rem] uppercase font-bold text-muted-foreground/80">Departure</span>
-                          <span className="font-semibold font-mono text-foreground">{b.departureDate}</span>
+                        <div className="min-w-0 break-words text-sm">
+                          <p className="font-semibold text-foreground">{b.leadName}</p>
+                          <p className={`text-xs font-semibold ${tone}`}>{status}</p>
+                          {upcoming && missing > 0 && (
+                            <p className="text-xs text-amber-700 dark:text-amber-400">
+                              {isDay ? 'Name' : 'Name or passport'} missing for {missing} of {b.guests}
+                            </p>
+                          )}
                         </div>
-                        <div>
-                          <span className="block text-[0.68rem] uppercase font-bold text-muted-foreground/80">Commission Retained</span>
-                          <span className="font-semibold text-primary font-mono">
-                            {b.advisorDetails?.commissionRatePercent ?? 20}% ({formatPrice(b.advisorDetails?.commissionAmountCents || 0, b.currency || 'USD')})
-                          </span>
-                        </div>
-                        <div>
-                          <span className="block text-[0.68rem] uppercase font-bold text-muted-foreground/80">Finance Status</span>
-                          <span className={b.advisorDetails?.financeNotified ? 'text-emerald-600 font-bold' : 'text-amber-600 font-medium'}>
-                            {b.advisorDetails?.financeNotified ? '✓ Finance Audited' : 'Pending Operations Audit'}
-                          </span>
+                        <div className="min-w-0 text-xs tabular-nums text-muted-foreground">
+                          <p>Client price {formatExactCurrency(b.totalPriceCents, b.currency)}</p>
+                          <p>Net price {formatExactCurrency(b.advisorDetails?.netOperatorAmountCents || 0, b.currency)}</p>
+                          <p className="font-semibold text-foreground">
+                            Commission {formatExactCurrency(state === 'none' ? 0 : b.advisorDetails?.commissionAmountCents || 0, b.currency)}
+                          </p>
                         </div>
                       </div>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2.5 shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-border">
-                      <button
-                        onClick={() => setViewingVoucherBooking(b)}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer shadow-xs"
-                      >
-                        <Printer className="size-3.5" />
-                        <span>View Client Voucher (No Prices)</span>
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
+                      <div className="flex flex-wrap gap-2">
+                        {upcoming && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setNotice('');
+                              setEditingClients(b);
+                            }}
+                            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-bold text-foreground hover:bg-muted"
+                          >
+                            <Pencil className="size-3.5" /> Client details
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => setViewingVoucherBooking(b)}
+                          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90"
+                        >
+                          <Printer className="size-3.5" /> Voucher without prices
+                        </button>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
             )}
           </div>
         )}
 
-        {/* ================================================================= */}
-        {/* TAB 3: COMMISSION POLICIES & B2B RULES                            */}
-        {/* ================================================================= */}
+        {activeTab === 'earnings' && <AdvisorEarnings bookings={advisorBookings} />}
+
         {activeTab === 'terms' && (
-          <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm space-y-6">
-            <div>
-              <span className="eyebrow text-primary">Official Terms of Representation</span>
-              <h2 className="font-display text-2xl font-bold text-foreground mt-1">
-                Travel Consultant Commission Structure
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-muted-foreground leading-relaxed">
-              <div className="rounded-xl border border-border p-4 bg-muted/20 space-y-2">
-                <strong className="text-foreground text-sm block">1. Commission Scale (0% – 20%)</strong>
-                <p>
-                  Travel consultants are entitled to up to 20% standard trade commission across all multi-day and day tour journeys.
-                </p>
-                <p>
-                  You hold full discretion to dial down commission (e.g. 10%, 5%, or 0% net) when creating quotes for VIP travelers or corporate incentives.
-                </p>
-              </div>
-
-              <div className="rounded-xl border border-border p-4 bg-muted/20 space-y-2">
-                <strong className="text-foreground text-sm block">2. White-Label Price-Free Vouchers</strong>
-                <p>
-                  Client vouchers generated through this portal strictly omit wholesale costs, net amounts, and advisor commissions.
-                </p>
-                <p>
-                  You can print or download the PDF voucher directly to hand over to clients with your own agency retail markup.
-                </p>
-              </div>
-
-              <div className="rounded-xl border border-border p-4 bg-muted/20 space-y-2">
-                <strong className="text-foreground text-sm block">3. Finance Auditing & Direct Remittance</strong>
-                <p>
-                  When you settle net operator amounts by bank transfer, the Operations and Admin desks automatically audit the dispatch notice.
-                </p>
-                <p>
-                  The finance department is formally notified with transaction receipts and client manifest verification.
-                </p>
-              </div>
-            </div>
+          <div className="space-y-5 rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
+            <h2 className="font-display text-2xl font-bold text-foreground">How it works</h2>
+            <ol className="max-w-2xl list-decimal space-y-3 pl-5 text-sm leading-relaxed text-muted-foreground">
+              <li>
+                Your commission is <strong className="text-foreground">{currentAdvisor.commissionRate}%</strong> of the website price. You can keep less of it to give your client a lower price.
+              </li>
+              <li>Your client pays you. You pay us the net price, which is the website price less your {currentAdvisor.commissionRate}%.</li>
+              <li>After you send a booking request, we check the places and email you the payment details within 24 hours.</li>
+              <li>Your commission counts as earned once we have received the net price. A cancelled booking earns no commission.</li>
+              <li>You can add or correct client details until departure. The client voucher never shows a price or your commission.</li>
+            </ol>
+            <p className="text-sm text-muted-foreground">
+              Questions, or changes to rooms, dates or travelers? Write to{' '}
+              <a className="font-semibold text-primary hover:underline" href="mailto:info@atlasglobaltours.com">
+                info@atlasglobaltours.com
+              </a>
+              .
+            </p>
           </div>
+        )}
+
+        {password === 'open' && <ChangePasswordModal onClose={() => setPassword('closed')} onSaved={() => setPassword('saved')} />}
+
+        {editingClients && (
+          <EditClientsModal
+            booking={editingClients}
+            onClose={() => setEditingClients(null)}
+            onSaved={() => {
+              setNotice(`Client details for ${editingClients.reference} are saved.`);
+              setEditingClients(null);
+            }}
+          />
         )}
 
         {/* PRICE-FREE CLIENT VOUCHER MODAL */}

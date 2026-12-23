@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bell, Check, Edit2, Lock, Mail, MapPin, Printer, Users } from 'lucide-react';
+import { Edit2, Lock, Mail, MapPin, Printer, Users } from 'lucide-react';
 import type { Booking, Departure } from '../../context/AuthContext';
 import { useCurrency } from '../../context/CurrencyContext';
 import { localToday } from '../../utils/opsDesk';
@@ -7,7 +7,7 @@ import { openAnswer } from '../../utils/emailTemplates';
 import type { OpsPermissions } from '../OperationsCockpitGate';
 import { CARD, Empty, SECONDARY } from './OpsUi';
 
-export type BookingAction = 'manifest' | 'trip' | 'voucher' | 'email' | 'payments' | 'notes' | 'finance' | 'toggle';
+export type BookingAction = 'manifest' | 'trip' | 'voucher' | 'email' | 'payments' | 'notes' | 'toggle';
 
 const PAYMENT: Record<Booking['paymentStatus'], [string, string]> = {
   paid: ['Paid', 'text-emerald-700 dark:text-emerald-400'],
@@ -119,17 +119,6 @@ export const BookingsList: React.FC<BookingsListProps> = ({ bookings, departures
               <button type="button" onClick={act('notes')} className={SECONDARY}>
                 <Edit2 className="size-3" /> Notes
               </button>
-              {advisor &&
-                perms.canDispatchFinance &&
-                (advisor.financeNotified ? (
-                  <span className="inline-flex items-center gap-1 px-2 text-emerald-700 dark:text-emerald-400">
-                    <Check className="size-3" /> Finance informed
-                  </span>
-                ) : (
-                  <button type="button" onClick={act('finance')} className={SECONDARY}>
-                    <Bell className="size-3" /> Notify finance
-                  </button>
-                ))}
               {canToggle ? (
                 <button type="button" onClick={act('toggle')} className={SECONDARY}>
                   {b.status === 'confirmed' ? 'Cancel booking' : 'Confirm booking'}

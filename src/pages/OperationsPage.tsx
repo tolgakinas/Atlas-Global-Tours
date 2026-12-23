@@ -12,8 +12,6 @@ import {
   Shield,
   X,
   ArrowRight,
-  Bell,
-  Send,
   LayoutDashboard,
   Lock,
   Menu,
@@ -81,7 +79,6 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
     bookings,
     updateBooking,
     addBooking,
-    notifyFinanceForBooking,
     refreshFromDatabase,
     logout,
   } = useAuth();
@@ -114,8 +111,7 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
   const [editingBooking, setEditingBooking] = useState<Booking | null>(null);
   const [editBkDietary, setEditBkDietary] = useState('');
   const [editBkSpecial, setEditBkSpecial] = useState('');
-  const [financeModalBooking, setFinanceModalBooking] = useState<Booking | null>(null);
-  const [financeNotes, setFinanceNotes] = useState('');
+
   const [manifestModalBooking, setManifestModalBooking] = useState<Booking | null>(null);
   const [voucherModalBooking, setVoucherModalBooking] = useState<Booking | null>(null);
   const [emailTo, setEmailTo] = useState<{ booking: Booking; templateId?: string } | null>(null);
@@ -379,9 +375,6 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
       setPaymentsBooking(b);
     } else if (action === 'notes') {
       openEditBookingModal(b);
-    } else if (action === 'finance') {
-      setFinanceModalBooking(b);
-      setFinanceNotes('');
     } else if (b.status !== 'confirmed') {
       updateBooking(b.reference, { status: 'confirmed' });
     } else if (window.confirm(`Cancel booking ${b.reference} for ${b.leadName}?`)) {
@@ -1066,12 +1059,12 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
                           <td className="px-3 py-2 font-mono tabular-nums align-top">{t.leadPhone}</td>
                           <td className="px-3 py-2 tabular-nums align-top">{t.guests} pax</td>
                           <td className="px-3 py-2 text-slate-700 dark:text-slate-300 align-top">
-                            {t.dietaryNotes || t.specialRequests || 'Standard'}
+                            {t.dietaryNotes || t.specialRequests || 'Not given'}
                           </td>
                           <td className="px-3 py-2 text-slate-500 text-[0.7rem] align-top">
                             {t.emergencyContactName
                               ? `${t.emergencyContactName} (${t.emergencyContactPhone})`
-                              : 'On file'}
+                              : 'Not given'}
                           </td>
                         </tr>
                       ))}
@@ -1392,113 +1385,6 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
       )}
 
       {/* ============================================================== */}
-      {/* MODAL 6: NOTIFY FINANCE DEPARTMENT (ADMIN SUPERVISOR ONLY)     */}
-      {/* ============================================================== */}
-      {perms.canDispatchFinance && financeModalBooking && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-xs overflow-y-auto">
-          <div className="relative w-full max-w-xl rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-2xl my-auto">
-            <button
-              type="button"
-              onClick={() => setFinanceModalBooking(null)}
-              className="absolute right-4 top-4 rounded-md p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-            >
-              <X className="size-5" />
-            </button>
-
-            <div className="flex items-center gap-2.5 mb-2">
-              <div className="flex size-9 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600 border border-amber-500/20">
-                <Bell className="size-5" />
-              </div>
-              <div>
-                <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
-                  Notify Finance Department
-                </h3>
-                <span className="text-[0.7rem] text-slate-500">
-                  B2B Advisor Commission & Net Remittance Notice (Admin Supervisor)
-                </span>
-              </div>
-            </div>
-
-            <div className="mt-4 space-y-4 text-xs">
-              <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 space-y-2.5">
-                <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
-                  <span className="font-mono font-semibold text-slate-900 dark:text-white text-sm">
-                    Ref: {financeModalBooking.reference}
-                  </span>
-                  <span className="text-[0.7rem] text-slate-500">
-                    To: <strong>finance@atlasglobaltours.com</strong>
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-3 gap-2 pt-1 tabular-nums">
-                  <div>
-                    <span className="text-slate-500 text-[0.65rem] block">Gross Retail</span>
-                    <strong className="text-sm block">
-                      {formatPrice(financeModalBooking.totalPriceCents, financeModalBooking.currency)}
-                    </strong>
-                  </div>
-                  <div>
-                    <span className="text-slate-500 text-[0.65rem] block">
-                      Comm ({financeModalBooking.advisorDetails?.commissionRatePercent}%)
-                    </span>
-                    <strong className="text-sm block">
-                      {formatPrice(
-                        financeModalBooking.advisorDetails?.commissionAmountCents || 0,
-                        financeModalBooking.currency
-                      )}
-                    </strong>
-                  </div>
-                  <div>
-                    <span className="text-slate-500 text-[0.65rem] block">Net Remitted</span>
-                    <strong className="text-sm text-emerald-600 block">
-                      {formatPrice(
-                        financeModalBooking.advisorDetails?.netOperatorAmountCents || 0,
-                        financeModalBooking.currency
-                      )}
-                    </strong>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Audit Remarks / Accounting Instructions
-                </label>
-                <textarea
-                  rows={3}
-                  value={financeNotes}
-                  onChange={(e) => setFinanceNotes(e.target.value)}
-                  placeholder="Optional settlement or contract remarks..."
-                  className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-2.5 text-xs text-foreground"
-                />
-              </div>
-
-              <div className="flex justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
-                <button
-                  type="button"
-                  onClick={() => setFinanceModalBooking(null)}
-                  className="rounded-lg border border-slate-200 dark:border-slate-700 px-3.5 py-2 font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    notifyFinanceForBooking(financeModalBooking.reference, financeNotes);
-                    setFinanceModalBooking(null);
-                  }}
-                  className="rounded-lg bg-amber-600 hover:bg-amber-700 px-4 py-2 font-semibold text-white transition-colors cursor-pointer flex items-center gap-1.5"
-                >
-                  <Send className="size-3.5" />
-                  <span>Transmit Notice & Mark Audited</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ============================================================== */}
       {/* MODAL 7: BOOKING PASSENGER MANIFEST & CREDENTIALS              */}
       {/* ============================================================== */}
       {manifestModalBooking && (
@@ -1556,10 +1442,10 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
                           <span className="block text-[0.65rem] text-slate-500">Exp: {c.passportExpiry}</span>
                         </td>
                         <td className="px-3.5 py-2.5 text-emerald-700 dark:text-emerald-400 font-medium">
-                          {c.dietaryRequirements || 'Standard'}
+                          {c.dietaryRequirements || 'Not given'}
                         </td>
                         <td className="px-3.5 py-2.5 text-slate-500">
-                          {c.medicalConditions || 'None reported'}
+                          {c.medicalConditions || 'Not given'}
                         </td>
                       </tr>
                     ))}
@@ -1572,7 +1458,7 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
                 <span>
                   Contact: {manifestModalBooking.leadEmail} · {manifestModalBooking.leadPhone}
                 </span>
-                <span className="block mt-1">Dietary: {manifestModalBooking.dietaryNotes || 'Standard'}</span>
+                <span className="block mt-1">Dietary: {manifestModalBooking.dietaryNotes || 'Not given'}</span>
               </div>
             )}
 

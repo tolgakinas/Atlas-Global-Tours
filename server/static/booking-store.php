@@ -137,11 +137,10 @@ function payment_fields($pi) {
     $currency = strtoupper($pi['currency']);
     $advisor = !empty($meta['advisor_agency']);
     $gross = (int) $meta['gross_total_cents'];
-    $discounts = (int) $meta['promo_discount_cents'] + (int) $meta['full_pay_discount_cents'];
-    return settle_booking(array(
+    $fields = settle_booking(array(
         'tourSlug' => $meta['tour_slug'], 'tourTitle' => $meta['tour_title'], 'departureDate' => $meta['departure_date'],
         'guests' => (int) $meta['guests'], 'leadEmail' => $meta['lead_email'], 'currency' => $currency,
-        'totalPriceCents' => $advisor ? $gross - $discounts : (int) $meta['net_total_cents'],
+        'totalPriceCents' => (int) $meta['net_total_cents'],
         'grossTotalCents' => $gross,
         'promoCode' => !empty($meta['promo_code']) ? $meta['promo_code'] : null,
         'promoDiscountCents' => (int) $meta['promo_discount_cents'],
@@ -150,6 +149,72 @@ function payment_fields($pi) {
         'stripePaymentIntentId' => $pi['id'],
         'installments' => stored_installments($meta, $currency),
     ));
+    // An advisor pays the net price; the client's price stays as advisor_money() worked it out.
+    if ($advisor) unset($fields['totalPriceCents']);
+    return $fields;
+}
+
+/** The desk record of an advisor, found by email address. */
+function advisor_id($email) {
+    return 'adv-' . substr(hash('sha256', strtolower($email)), 0, 24);
+}
+
+/** An approved advisor with the commission an admin set, or null for anyone else. */
+function advisor_profile($user) {
+    if ($user === null || $user['email'] === '' || !in_array($user['role'], array('advisor', 'admin'), true)) return null;
+    $saved = booking_dir() !== null ? read_record(desk_file('advisor', advisor_id($user['email']))) : null;
+    $profile = array('id' => advisor_id($user['email']), 'email' => $user['email'], 'name' => $user['name'],
+        'agencyName' => $user['role'] === 'admin' ? 'Atlas Global Tours' : '', 'iataClia' => '', 'phone' => '', 'country' => '', 'commissionRate' => 20);
+    foreach (array($user['profile'], $saved !== null ? $saved : array()) as $source) {
+        foreach (array('name', 'agencyName', 'iataClia', 'phone', 'country') as $name) {
+            if (!empty($source[$name])) $profile[$name] = $source[$name];
+        }
+    }
+    if ($profile['agencyName'] === '') $profile['agencyName'] = $profile['name'];
+    if (isset($saved['commissionRate'])) $profile['commissionRate'] = $saved['commissionRate'];
+    return $profile;
+}
+
+/**
+ * Splits the published price: we always get it less the advisor's full rate, and
+ * what the advisor gives up of that rate makes the client's price lower. The same
+ * sums are in src/utils/advisorMoney.ts.
+ */
+function advisor_money($published, $rate, $chosen, $net = null) {
+    $chosen = min($rate, max(0, $chosen));
+    if ($net === null) $net = $published - js_round($published * $rate / 100);
+    $commission = max(0, $published - $net - js_round($published * ($rate - $chosen) / 100));
+    return array('commissionRatePercent' => $chosen, 'publishedRetailCents' => $published, 'grossAmountCents' => $net + $commission,
+        'commissionAmountCents' => $commission, 'netOperatorAmountCents' => $net);
+}
+
+/** The travellers of an advisor booking, as far as they are known. */
+function advisor_clients($list, $guests) {
+    $limits = array('id' => 40, 'firstName' => 80, 'middleName' => 80, 'lastName' => 80, 'gender' => 20, 'dob' => 10, 'passportNumber' => 40, 'passportExpiry' => 10,
+        'passportCountry' => 80, 'phone' => 60, 'email' => 254, 'dietaryRequirements' => 300, 'medicalConditions' => 500, 'emergencyContactName' => 120,
+        'emergencyContactPhone' => 60, 'roomPreference' => 10);
+    $clients = array();
+    foreach (is_array($list) ? array_slice(array_values($list), 0, $guests) : array() as $item) {
+        $client = array();
+        foreach ($limits as $name => $max) $client[$name] = clean_line(is_array($item) && isset($item[$name]) ? $item[$name] : '', $max);
+        foreach (array('dob', 'passportExpiry') as $name) {
+            if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $client[$name]) !== 1) $client[$name] = '';
+        }
+        $clients[] = $client;
+    }
+    return $clients;
+}
+
+/** What the desk shows of these travellers: the lead client and everyone's diet. */
+function client_summary($clients) {
+    $diets = array();
+    foreach ($clients as $c) {
+        if ($c['dietaryRequirements'] !== '' && strtolower($c['dietaryRequirements']) !== 'none') $diets[] = $c['firstName'] . ': ' . $c['dietaryRequirements'];
+    }
+    $out = array('dietaryNotes' => implode('; ', $diets));
+    if ($clients) $out['leadName'] = trim($clients[0]['firstName'] . ' ' . $clients[0]['lastName']);
+    if ($clients && $clients[0]['phone'] !== '') $out['leadPhone'] = $clients[0]['phone'];
+    return $out;
 }
 
 /** Copies the current state of a Stripe payment into its booking, if we hold that booking. */
@@ -200,9 +265,23 @@ function http_json($url, $token, $post = null) {
     return array((int) curl_getinfo($ch, CURLINFO_HTTP_CODE), is_array($data) ? $data : array());
 }
 
+/** Where Google's sign-in and account list answer; the tests use their own. */
+function google_url($cfg, $service) {
+    return isset($cfg['google_base']) ? $cfg['google_base'] : "https://$service.googleapis.com";
+}
+
+/** One entry of the accounts list, as far as $token may read it: array(HTTP status, function(field)). */
+function account_document($cfg, $uid, $token) {
+    $data = include __DIR__ . '/payment-data.php';
+    $fb = $data['firebase'];
+    list($status, $doc) = http_json(google_url($cfg, 'firestore') . "/v1/projects/{$fb['projectId']}/databases/{$fb['databaseId']}/documents/users/" . rawurlencode($uid), $token);
+    return array($status, function ($key) use ($doc) { return isset($doc['fields'][$key]['stringValue']) ? $doc['fields'][$key]['stringValue'] : ''; }, $doc);
+}
+
 /**
- * Who sent the request, from their Firebase sign-in: array('email', 'role', 'name'), or
- * null for a visitor. Google checks the token; the role is the one an admin gave
+ * Who sent the request, from their Firebase sign-in: array('email', 'role', 'name',
+ * 'profile' with what an agency registered, 'uid', 'token', and 'address': the email
+ * address even when it is not confirmed yet), or null for a visitor. Google checks the token; the role is the one an admin gave
  * in the accounts list, which firestore.rules keeps users from changing.
  */
 function signed_in_user($cfg) {
@@ -210,8 +289,7 @@ function signed_in_user($cfg) {
     if (preg_match('/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/', $token) !== 1) return null;
     $data = include __DIR__ . '/payment-data.php';
     $fb = $data['firebase'];
-    $auth = isset($cfg['google_base']) ? $cfg['google_base'] : 'https://identitytoolkit.googleapis.com';
-    $store = isset($cfg['google_base']) ? $cfg['google_base'] : 'https://firestore.googleapis.com';
+    $auth = google_url($cfg, 'identitytoolkit');
     list($status, $answer) = http_json("$auth/v1/accounts:lookup?key=" . rawurlencode($fb['apiKey']), '', array('idToken' => $token));
     if ($status !== 200 || empty($answer['users'][0]['localId'])) {
         error_log('[bookings] Sign-in not accepted: ' . $status . ' ' . (isset($answer['error']['message']) ? $answer['error']['message'] : ''));
@@ -220,12 +298,53 @@ function signed_in_user($cfg) {
     $user = $answer['users'][0];
     $email = strtolower(isset($user['email']) ? $user['email'] : '');
     if (!empty($user['disabled'])) return null;
+    $account = array('uid' => $user['localId'], 'token' => $token, 'address' => $email);
     // Only a confirmed address opens the bookings made with it.
     if (empty($user['emailVerified'])) $email = '';
     $name = clean_line(!empty($user['displayName']) ? $user['displayName'] : (isset($user['email']) ? $user['email'] : ''), 120);
-    if ($email !== '' && $email === strtolower($fb['adminEmail'])) return array('email' => $email, 'role' => 'admin', 'name' => $name);
-    list($status, $doc) = http_json("$store/v1/projects/{$fb['projectId']}/databases/{$fb['databaseId']}/documents/users/" . rawurlencode($user['localId']), $token);
-    $value = function ($key) use ($doc) { return isset($doc['fields'][$key]['stringValue']) ? $doc['fields'][$key]['stringValue'] : ''; };
+    if ($email !== '' && $email === strtolower($fb['adminEmail'])) return $account + array('email' => $email, 'role' => 'admin', 'name' => $name, 'profile' => array());
+    list($status, $value, $doc) = account_document($cfg, $user['localId'], $token);
     $role = $status === 200 && $value('approvalStatus') === 'approved' ? $value('role') : '';
-    return array('email' => $email, 'role' => in_array($role, array('admin', 'operations'), true) ? $role : 'traveller', 'name' => $name);
+    $registered = isset($doc['fields']['registrationProfile']['mapValue']['fields']) ? $doc['fields']['registrationProfile']['mapValue']['fields'] : array();
+    $profile = array('name' => clean_line($value('displayName'), 120), 'phone' => clean_line($value('phone'), 60), 'country' => clean_line($value('country'), 80));
+    foreach (array('agencyName' => 160, 'iataClia' => 60) as $key => $max) {
+        $profile[$key] = clean_line(isset($registered[$key]['stringValue']) ? $registered[$key]['stringValue'] : '', $max);
+    }
+    return $account + array('email' => $email, 'role' => in_array($role, array('admin', 'operations', 'advisor'), true) ? $role : 'traveller', 'name' => $name, 'profile' => $profile);
+}
+
+/**
+ * Gives an approved advisor a new random password and returns it, or '' when they
+ * have chosen their own since (they registered with a one-time password that only
+ * $secrets, a list kept by the server, still knows). Google allows the change
+ * because it follows a sign-in with that one-time password.
+ */
+function new_advisor_password($cfg, $file, $uid, $email) {
+    $record = read_record($file);
+    $data = include __DIR__ . '/payment-data.php';
+    $key = '?key=' . rawurlencode($data['firebase']['apiKey']);
+    $auth = google_url($cfg, 'identitytoolkit');
+    foreach (isset($record['secrets']) ? $record['secrets'] : array() as $secret) {
+        list($status, $answer) = http_json("$auth/v1/accounts:signInWithPassword$key", '', array('email' => $email, 'password' => $secret, 'returnSecureToken' => true));
+        if ($status !== 200) {
+            // Google answers 400 to a wrong password; anything else is a fault to try again later.
+            if ($status !== 400 || (isset($answer['error']['message']) && strpos($answer['error']['message'], 'TOO_MANY') === 0)) throw new Exception("Google sign-in answered $status.");
+            continue;
+        }
+        if (!isset($answer['localId'], $answer['idToken']) || $answer['localId'] !== $uid) continue;
+        $letters = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+        do {
+            $password = '';
+            for ($i = 0; $i < 14; $i++) $password .= $letters[random_int(0, strlen($letters) - 1)];
+        } while (!preg_match('/[A-Z]/', $password) || !preg_match('/[a-z]/', $password) || !preg_match('/[0-9]/', $password));
+        // Kept until the email is sent, so a second attempt can still get in.
+        change_record($file, function ($record) use ($password) {
+            $record['secrets'] = array_slice(array_merge(array($password), $record['secrets']), 0, 4);
+            return $record;
+        });
+        list($status) = http_json("$auth/v1/accounts:update$key", '', array('idToken' => $answer['idToken'], 'password' => $password, 'returnSecureToken' => false));
+        if ($status !== 200) throw new Exception("Google did not change the password: $status.");
+        return $password;
+    }
+    return '';
 }

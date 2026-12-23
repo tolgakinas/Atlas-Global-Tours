@@ -7,6 +7,7 @@ import {
   useElements,
   useStripe,
 } from '@stripe/react-stripe-js';
+import { getAuthHeaders } from '../utils/apiClient';
 import { AlertCircle, Loader2, Lock, ShieldCheck } from 'lucide-react';
 import {
   formatExactCurrency,
@@ -65,7 +66,7 @@ export interface StripePaymentFormProps {
   onBeforeRedirect: (paymentIntentId: string) => void;
   onPaymentSuccess: (paymentIntentId: string) => Promise<void>;
   /** Set for an advisor booking: the server then charges the net price. */
-  advisor?: { code: string; applyFullPayDiscount: boolean };
+  advisor?: { applyFullPayDiscount: boolean };
 }
 
 interface InnerCheckoutFormProps {
@@ -300,7 +301,8 @@ export const StripePaymentForm: React.FC<StripePaymentFormProps> = ({
       try {
         const response = await fetch('/api/stripe/create-payment-intent', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          // The server reads the advisor's commission from their sign-in.
+          headers: advisor ? await getAuthHeaders() : { 'Content-Type': 'application/json' },
           signal: controller.signal,
           body: JSON.stringify({
             tourId,
@@ -316,7 +318,7 @@ export const StripePaymentForm: React.FC<StripePaymentFormProps> = ({
             leadName,
             leadEmail,
             leadPhone,
-            advisorCode: advisor?.code,
+            advisor: Boolean(advisor),
             applyFullPayDiscount: advisor?.applyFullPayDiscount,
           }),
         });
@@ -373,7 +375,7 @@ export const StripePaymentForm: React.FC<StripePaymentFormProps> = ({
     leadName,
     leadEmail,
     leadPhone,
-    advisor?.code,
+    Boolean(advisor),
     advisor?.applyFullPayDiscount,
     retryCounter,
   ]);

@@ -1,4 +1,5 @@
 import type { Booking } from '../context/AuthContext';
+import { netOf } from './advisorMoney';
 import type { InstallmentItem } from './paymentPlans';
 
 export interface PaymentRow {
@@ -12,11 +13,11 @@ export interface PaymentRow {
   payUrl?: string;
 }
 
-/** Every payment of a booking in order: the first one, then its instalments. */
+/** Every payment to us in order: the first one, then its instalments. An advisor pays the net price. */
 export function bookingPaymentRows(booking: Booking): PaymentRow[] {
   const installments = booking.installments || [];
   const later = installments.reduce((sum, item) => sum + item.amountCents, 0);
-  const first = Math.max(0, booking.totalPriceCents - later);
+  const first = Math.max(0, netOf(booking) - later);
   const allPaid = booking.paymentStatus === 'paid';
   const open = booking.status !== 'cancelled' && booking.paymentStatus !== 'refunded';
   return [
@@ -46,7 +47,8 @@ export function bookingPaymentRows(booking: Booking): PaymentRow[] {
 export function bookingPaymentTotals(booking: Booking) {
   const rows = bookingPaymentRows(booking);
   const paidCents = rows.filter((r) => r.paid).reduce((sum, r) => sum + r.amountCents, 0);
-  return { totalCents: booking.totalPriceCents, paidCents, dueCents: Math.max(0, booking.totalPriceCents - paidCents) };
+  const totalCents = netOf(booking);
+  return { totalCents, paidCents, dueCents: Math.max(0, totalCents - paidCents) };
 }
 
 /** The booking changes that follow from staff marking one payment as received or not. */
@@ -60,7 +62,7 @@ export function markPayment(booking: Booking, row: PaymentRow, paid: boolean): P
   return {
     installments,
     paidAmountCents: paidCents,
-    remainingBalanceCents: Math.max(0, booking.totalPriceCents - paidCents),
+    remainingBalanceCents: Math.max(0, netOf(booking) - paidCents),
     // "deposit_paid" also stands for "the first payment is in".
     paymentStatus: rows.every((r) => r.paid) ? 'paid' : rows[0]?.paid ? 'deposit_paid' : 'pending',
   };

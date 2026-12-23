@@ -19,11 +19,14 @@
  */
 import {
   createUserWithEmailAndPassword,
+  EmailAuthProvider,
+  reauthenticateWithCredential,
   sendEmailVerification,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
+  updatePassword,
   updateProfile,
   type User as FirebaseUser,
 } from 'firebase/auth';
@@ -39,6 +42,7 @@ import {
   Timestamp,
   updateDoc,
 } from 'firebase/firestore';
+import { apiFetchJson } from '../utils/apiClient';
 import { auth, BOOTSTRAPPED_ADMIN_EMAIL, db, googleProvider } from '../firebase';
 
 export type AccountRole = 'traveller' | 'advisor' | 'operations' | 'admin';
@@ -63,7 +67,8 @@ export interface AccountRecord {
 
 export interface RegisterInput {
   email: string;
-  password: string;
+  /** Advisors get theirs by email once they are approved. */
+  password?: string;
   fullName: string;
   phone: string;
   country?: string;
@@ -297,13 +302,15 @@ export async function registerWithEmail(
   const email = input.email.trim().toLowerCase();
   const fullName = input.fullName.trim().slice(0, 120);
   if (fullName.length < 2) return { ok: false, error: 'Full name is required.' };
-  if (input.password.length < 8 || input.password.length > 128) {
+  const advisor = input.requestedRole === 'advisor';
+  const password = advisor ? oneTimePassword() : input.password || '';
+  if (password.length < 8 || password.length > 128) {
     return { ok: false, error: 'Password must be between 8 and 128 characters.' };
   }
   if (input.phone.trim().length < 6) return { ok: false, error: 'A valid phone number is required.' };
 
   try {
-    const { user } = await createUserWithEmailAndPassword(auth, email, input.password);
+    const { user } = await createUserWithEmailAndPassword(auth, email, password);
     await updateProfile(user, { displayName: fullName }).catch(() => {});
     // Even the bootstrap admin registers as a pending traveller; their admin
     // role comes from the verified-email override in ensureAccount/signInWithEmail.
@@ -324,7 +331,23 @@ export async function registerWithEmail(
     if (Object.keys(profile).length) data.registrationProfile = profile;
     await setDoc(doc(db, USERS, user.uid), data);
     await sendEmailVerification(user).catch(() => {});
+    // Emails the applicant, and lets the server replace the password on approval.
+    if (advisor) {
+      const token = await user.getIdToken();
+      await fetch('/api/db/accounts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Atlas-Auth': token },
+        body: JSON.stringify({ secret: password }),
+      }).catch(() => {});
+    }
     await signOut(auth).catch(() => {});
+    if (advisor) {
+      return {
+        ok: true,
+        pendingApproval: true,
+        message: `We are reviewing your application. Please open the link we sent to ${email} to confirm your address. Once we approve you, we will email you your username and password.`,
+      };
+    }
     return {
       ok: true,
       pendingApproval: !admin,
@@ -336,6 +359,28 @@ export async function registerWithEmail(
     };
   } catch (error) {
     return { ok: false, error: authErrorMessage(error, 'Could not submit registration. Please verify your details.') };
+  }
+}
+
+/** A password nobody sees; it is replaced when the application is approved. */
+function oneTimePassword(): string {
+  return Array.from(crypto.getRandomValues(new Uint8Array(20)), (n) => n.toString(16).padStart(2, '0')).join('') + 'Aa1';
+}
+
+export async function changePassword(current: string, next: string): Promise<{ ok: true } | { ok: false; error: string }> {
+  const user = auth.currentUser;
+  if (!user?.email) return { ok: false, error: 'Please sign in again first.' };
+  try {
+    await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, current));
+  } catch (error) {
+    const wrong = ['auth/wrong-password', 'auth/invalid-credential'].includes((error as { code?: string })?.code || '');
+    return { ok: false, error: wrong ? 'The current password is not right.' : authErrorMessage(error, 'The password could not be changed. Please try again.') };
+  }
+  try {
+    await updatePassword(user, next);
+    return { ok: true };
+  } catch (error) {
+    return { ok: false, error: authErrorMessage(error, 'The password could not be changed. Please try again.') };
   }
 }
 
@@ -368,12 +413,23 @@ export async function setAccountRole(uid: string, nextRole: AccountRole): Promis
   return updated;
 }
 
+/** Emails an approved advisor how to sign in, with a new password if they never chose one. */
+export async function emailAdvisorAccess(uid: string): Promise<{ ok: boolean; error?: string }> {
+  try {
+    const res = await apiFetchJson<{ ok?: boolean; error?: string }>('/api/db/accounts', { method: 'POST', body: { uid } });
+    return res.ok && res.data.ok ? { ok: true } : { ok: false, error: res.data.error || 'The sign-in email could not be sent.' };
+  } catch {
+    return { ok: false, error: 'The sign-in email could not be sent. Please check your connection.' };
+  }
+}
+
+/** Also emails an advisor their sign-in when they are approved; `emailError` says if that failed. */
 export async function reviewAccount(
   uid: string,
   approvalStatus: AccountApprovalStatus,
   assignedRole?: AccountRole,
   rejectionReason?: string
-): Promise<AccountRecord> {
+): Promise<AccountRecord & { emailError?: string }> {
   const current = await getAccount(uid);
   if (!current) throw new Error('Account not found.');
   const nextRole =
@@ -390,6 +446,10 @@ export async function reviewAccount(
   });
   const updated = await getAccount(uid);
   if (!updated) throw new Error('Account not found.');
+  if (updated.approvalStatus === 'approved' && updated.role === 'advisor' && current.approvalStatus !== 'approved') {
+    const sent = await emailAdvisorAccess(uid);
+    if (!sent.ok) return { ...updated, emailError: sent.error };
+  }
   return updated;
 }
 

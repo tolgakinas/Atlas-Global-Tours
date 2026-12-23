@@ -193,10 +193,9 @@ export const AdminTeamRolesCard: React.FC<AdminTeamRolesCardProps> = ({
     setUpdatingUid(target.uid);
     setError(null);
     try {
-      const updatedUser = toTeamUser(
-        await reviewAccount(target.uid, approvalStatus, assignedRole, rejectionReason),
-        target.id - 1
-      );
+      const reviewed = await reviewAccount(target.uid, approvalStatus, assignedRole, rejectionReason);
+      const updatedUser = toTeamUser(reviewed, target.id - 1);
+      if (reviewed.emailError) setError(`Approved, but the email with the sign-in details was not sent: ${reviewed.emailError} You can send it from Advisors and finance.`);
       setUsers((prev) => prev.map((u) => (u.uid === target.uid ? { ...u, ...updatedUser } : u)));
       setRejectingUid(null);
       setRejectionReasonDraft('');

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
@@ -45,7 +45,7 @@ const ROLE_META: Record<
     subtitle: 'Apply for B2B partner access, flexible agency commission rates, and white-label vouchers.',
     submitLabel: 'Submit Advisor Application',
     approvalHint:
-      'Agency partner applications are verified and approved by a Master Administrator before activation.',
+      'We review every application. Once you are approved, we email you your username and password.',
   },
 };
 
@@ -93,6 +93,11 @@ export const AccountRegistrationForm: React.FC<AccountRegistrationFormProps> = (
     message: string;
     pendingApproval: boolean;
   } | null>(null);
+  // The page gets shorter once the form is gone, so bring the message into view.
+  const sentRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (submittedInfo) sentRef.current?.scrollIntoView({ block: 'center' });
+  }, [submittedInfo]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -110,11 +115,11 @@ export const AccountRegistrationForm: React.FC<AccountRegistrationFormProps> = (
       setError('Please enter a valid phone number including country code.');
       return;
     }
-    if (password.length < 8) {
+    if (role !== 'advisor' && password.length < 8) {
       setError('Password must be at least 8 characters long.');
       return;
     }
-    if (password !== confirmPassword) {
+    if (role !== 'advisor' && password !== confirmPassword) {
       setError('Passwords do not match.');
       return;
     }
@@ -187,7 +192,7 @@ export const AccountRegistrationForm: React.FC<AccountRegistrationFormProps> = (
 
   if (submittedInfo) {
     return (
-      <div className="rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/70 dark:bg-amber-950/30 p-5 space-y-4">
+      <div ref={sentRef} className="rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/70 dark:bg-amber-950/30 p-5 space-y-4">
         <div className="flex items-start gap-3">
           {submittedInfo.pendingApproval ? (
             <Clock className="size-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
@@ -521,7 +526,7 @@ export const AccountRegistrationForm: React.FC<AccountRegistrationFormProps> = (
         </div>
       )}
 
-      {/* Password Fields */}
+      {role !== 'advisor' && (
       <div className="grid gap-3 sm:grid-cols-2 pt-2 border-t border-slate-200 dark:border-slate-800">
         <div>
           <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
@@ -564,6 +569,7 @@ export const AccountRegistrationForm: React.FC<AccountRegistrationFormProps> = (
           />
         </div>
       </div>
+      )}
 
       <p className="text-[0.7rem] text-slate-500 dark:text-slate-400 leading-relaxed">
         {meta.approvalHint}

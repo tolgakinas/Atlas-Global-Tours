@@ -20,13 +20,11 @@
  *       'secret_key' => 'sk_live_...',
  *       'publishable_key' => 'pk_live_...',
  *       'webhook_secret' => 'whsec_...',
- *       // optional: advisors who may pay the net price by card (code => agency),
- *       // each code at least 10 characters
- *       'advisor_codes' => ['a-long-private-code' => 'Agency name'],
  *   ];
  *
  * Card payment stays off until all three keys and the mail login are there. With
  * test keys the pages offer it only after opening them with ?stripe_test=1.
+ * Approved advisors pay their net price once they are signed in.
  *
  * The browser never sends a price. It is worked out here from payment-data.php,
  * written by the build, with the same rules as src/utils/paymentPlans.ts. Keep
@@ -63,11 +61,6 @@ function stripe_config() {
     if (mail_config() === null) $missing[] = 'mail settings';
     $cfg['mode'] = $secretMode === 'live' ? 'live' : 'test';
     $cfg['missing'] = $missing;
-    $codes = array();
-    foreach (isset($cfg['advisor_codes']) && is_array($cfg['advisor_codes']) ? $cfg['advisor_codes'] : array() as $code => $agency) {
-        if (strlen((string) $code) >= 10) $codes[(string) $code] = (string) $agency;
-    }
-    $cfg['advisor_codes'] = $codes;
     return $cfg;
 }
 
@@ -486,7 +479,7 @@ if ($action === 'config') {
         'configured' => $ready,
         'publishableKey' => $ready ? $cfg['publishable_key'] : null,
         'mode' => $cfg['mode'],
-        'advisorCards' => $ready && count($cfg['advisor_codes']) > 0,
+        'advisorCards' => $ready,
         'missing' => $cfg['missing'],
     ));
 }
@@ -653,14 +646,12 @@ if ($field('promoCode', 40) !== '') {
     $promo = $check['promo'];
 }
 
-// Advisors pay the published price less 20%, in full, and need a code the site owner gave them.
+// Approved advisors pay the published price less their own commission, in full.
 $agency = '';
-if (!empty($body['advisorCode'])) {
-    $code = $field('advisorCode', 80);
-    foreach ($cfg['advisor_codes'] as $known => $label) {
-        if (hash_equals((string) $known, $code)) $agency = $label !== '' ? $label : 'Advisor';
-    }
-    if ($agency === '') send_json(403, array('ok' => false, 'error' => 'This advisor payment code is not valid.'));
+if (!empty($body['advisor']) || !empty($body['advisorCode'])) {
+    $advisor = advisor_profile(signed_in_user($cfg));
+    if ($advisor === null) send_json(403, array('ok' => false, 'error' => 'Please sign in again with your approved advisor account.'));
+    $agency = $advisor['agencyName'];
     $plan = 'full_pay';
 }
 $quote = payment_plan($order['gross'], $order['currency'], $order['multiDay'], $plan, $terms, $order['date'], $promo, $now);
@@ -669,7 +660,7 @@ if ($agency !== '') {
         $quote['netTotalCents'] += $quote['fullPayDiscountCents'];
         $quote['fullPayDiscountCents'] = 0;
     }
-    $quote['chargeNowCents'] = $quote['netTotalCents'] - js_round($quote['netTotalCents'] * 0.2);
+    $quote['chargeNowCents'] = $quote['netTotalCents'] - js_round($quote['netTotalCents'] * $advisor['commissionRate'] / 100);
     $quote['netTotalCents'] = $quote['chargeNowCents'];
 }
 

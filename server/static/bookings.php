@@ -9,12 +9,14 @@
  *   POST  /api/db/bookings/lookup       open a booking elsewhere, with an emailed code
  *   PATCH /api/db/bookings/<reference>  change a booking
  *   POST  /api/db/trips                 hotels, meeting point and guide of a departure (staff)
- *   POST  /api/db/desk                  save or remove an enquiry, departure, guide or email template (staff)
+ *   POST  /api/db/desk                  save or remove an enquiry, departure, guide, email template (staff) or advisor (admin)
  *   POST  /api/db/message               email the person of an enquiry or booking (staff)
+ *   POST  /api/db/accounts             email an agency: application received (itself), or approved with a password (admin)
  *   POST  /api/db/mail                  bring in new answers from the mailbox (staff)
  *
  * A booking opens for: a browser holding its key, a signed-in user with its email
- * address, and staff. What was paid comes from Stripe or an admin, not the browser.
+ * address, and staff. An advisor booking needs an approved advisor's sign-in, which
+ * also decides its commission. What was paid comes from Stripe or an admin, not the browser.
  */
 
 define('ATLAS_PAYMENTS_AS_LIBRARY', true);
@@ -73,7 +75,7 @@ if ($method !== 'POST' && $method !== 'PATCH') {
     header('Allow: POST, PATCH');
     send_json(405, array('ok' => false, 'error' => 'Use POST.'));
 }
-$limits = array('' => 20, 'sync' => 150, 'lookup' => 12, 'trips' => 60, 'desk' => 200, 'message' => 60, 'mail' => 150);
+$limits = array('' => 20, 'sync' => 150, 'lookup' => 12, 'trips' => 60, 'desk' => 200, 'message' => 60, 'mail' => 150, 'accounts' => 40);
 if (rate_limited('book-' . ($path === '' ? 'new' : (isset($limits[$path]) ? $path : 'edit')), isset($limits[$path]) ? $limits[$path] : 60)) {
     send_json(429, array('ok' => false, 'error' => 'Too many requests. Please try again in a few minutes.'));
 }
@@ -83,6 +85,7 @@ $cfg = stripe_config();
 $user = signed_in_user($cfg);
 $role = $user !== null ? $user['role'] : 'visitor';
 $staff = $role === 'admin' || $role === 'operations';
+$advisor = advisor_profile($user);
 $key = isset($body['accessKey']) ? $body['accessKey'] : '';
 $text = function ($from, $name, $max) { return clean_line(isset($from[$name]) ? $from[$name] : '', $max); };
 $isRef = function ($value) { return is_string($value) && preg_match('/^[A-Za-z0-9-]{4,40}$/', $value) === 1; };
@@ -99,17 +102,22 @@ try {
         if (!$isRef($reference) || !valid_email($email) || $title === '' || preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) !== 1 || $guests < 1 || $guests > 50) {
             send_json(400, array('ok' => false, 'error' => 'Missing or invalid booking details.'));
         }
+        $trade = !empty($in['isAdvisorBooking']);
+        if ($trade && $advisor === null) send_json(403, array('ok' => false, 'error' => 'Please sign in with an approved advisor account.'));
         $booking = array('id' => 'b-' . bin2hex(random_bytes(8)), 'reference' => $reference, 'tourSlug' => $slug, 'tourTitle' => $title,
             'departureDate' => $date, 'guests' => $guests, 'leadEmail' => $email, 'status' => 'confirmed', 'paymentStatus' => 'pending',
             'createdAt' => gmdate('c'), 'updatedAt' => gmdate('c'), 'paidAmountCents' => 0);
         $created = isset($in['createdAt']) ? strtotime((string) $in['createdAt']) : false;
         if ($created && $created < time()) $booking['createdAt'] = gmdate('c', $created);
         foreach (array('tourCode', 'tourType', 'tourId', 'tourImage', 'currency', 'leadName', 'leadPhone', 'specialRequests', 'emergencyContactName',
-            'emergencyContactPhone', 'dietaryNotes', 'travellers', 'flightDetails', 'isAdvisorBooking', 'advisorDetails', 'totalPriceCents',
+            'emergencyContactPhone', 'dietaryNotes', 'travellers', 'flightDetails', 'totalPriceCents',
             'grossTotalCents', 'promoCode', 'promoDiscountCents', 'fullPayDiscountCents', 'paymentPlan', 'installmentTerms') as $name) {
             if (isset($in[$name])) $booking[$name] = $in[$name];
         }
         $booking['totalPriceCents'] = isset($booking['totalPriceCents']) && is_int($booking['totalPriceCents']) ? max(0, $booking['totalPriceCents']) : 0;
+        $terms = isset($in['advisorDetails']) && is_array($in['advisorDetails']) ? $in['advisorDetails'] : array();
+        $published = isset($terms['publishedRetailCents']) && is_int($terms['publishedRetailCents']) ? max(0, $terms['publishedRetailCents']) : $booking['totalPriceCents'];
+        $net = null;
         $booking['remainingBalanceCents'] = $booking['totalPriceCents'];
         $booking['installments'] = array();
         foreach (isset($in['installments']) && is_array($in['installments']) ? array_slice($in['installments'], 0, 4) : array() as $i => $item) {
@@ -121,16 +129,28 @@ try {
             $pi = verified_payment($cfg, $text($in, 'stripePaymentIntentId', 120), $reference);
             if ($pi === null) send_json(402, array('ok' => false, 'error' => 'The card payment could not be checked.'));
             $booking = array_merge($booking, payment_fields($pi));
-            if (isset($booking['advisorDetails'])) {
-                $booking['advisorDetails']['netOperatorAmountCents'] = $pi['amount_received'];
-                $booking['advisorDetails']['commissionAmountCents'] = max(0, $booking['totalPriceCents'] - $pi['amount_received']);
+            if ($trade !== !empty($pi['metadata']['advisor_agency'])) send_json(402, array('ok' => false, 'error' => 'The card payment could not be checked.'));
+            if ($trade) {
+                $net = (int) $pi['metadata']['net_total_cents'];
+                $published = (int) $pi['metadata']['gross_total_cents'] - (int) $pi['metadata']['promo_discount_cents'] - (int) $pi['metadata']['full_pay_discount_cents'];
             }
         }
+        if ($trade) {
+            // Who booked and what they earn comes from the sign-in, not from the browser.
+            $chosen = isset($terms['commissionRatePercent']) && is_int($terms['commissionRatePercent']) ? $terms['commissionRatePercent'] : $advisor['commissionRate'];
+            $clients = advisor_clients(isset($terms['clients']) ? $terms['clients'] : array(), $guests);
+            $booking = array_merge($booking, client_summary($clients), array('isAdvisorBooking' => true, 'advisorDetails' => array_merge(array(
+                'advisorId' => $advisor['id'], 'advisorName' => $advisor['name'], 'advisorEmail' => $advisor['email'], 'agencyName' => $advisor['agencyName'],
+                'iataCliaNumber' => $advisor['iataClia'], 'paymentMethod' => $net === null ? 'bank_transfer' : 'card', 'clients' => $clients,
+            ), advisor_money($published, $advisor['commissionRate'], $chosen, $net))));
+            $booking['totalPriceCents'] = $booking['advisorDetails']['grossAmountCents'];
+            if ($net === null) $booking['remainingBalanceCents'] = $booking['advisorDetails']['netOperatorAmountCents'];
+        }
         $conflict = false;
-        $record = change_record(booking_file($reference, $booking['leadEmail']), function ($record) use ($booking, $key, $staff, &$conflict) {
+        $record = change_record(booking_file($reference, $booking['leadEmail']), function ($record) use ($booking, $key, $staff, $user, &$conflict) {
             if ($record === null) return add_key(array('keys' => array(), 'booking' => $booking), $key);
             // Sending it again changes nothing; only its own browser gets an answer.
-            $conflict = !$staff && !has_key($record, $key);
+            $conflict = !$staff && !has_key($record, $key) && !($user !== null && owned_by($record['booking'], $user));
             return null;
         });
         if ($conflict) send_json(409, array('ok' => false, 'error' => 'This booking is already saved.'));
@@ -156,8 +176,9 @@ try {
                 if ($staff || owned_by($record['booking'], $user)) $found[$file] = $record;
             }
         }
-        $desk = $staff ? array('inquiries' => array_map(function ($i) { return array_merge($i, array('status' => !empty($i['status']) ? $i['status'] : 'new')); }, desk_records('inquiry')), 'departures' => desk_records('departure'), 'guides' => desk_records('guide'), 'templates' => desk_records('template')) : null;
-        send_json(200, array('ok' => true, 'role' => $role, 'missing' => $missing, 'trips' => $staff ? desk_records('trip') : array(), 'desk' => $desk,
+        $desk = $staff ? array('inquiries' => array_map(function ($i) { return array_merge($i, array('status' => !empty($i['status']) ? $i['status'] : 'new')); }, desk_records('inquiry')), 'departures' => desk_records('departure'), 'guides' => desk_records('guide'), 'templates' => desk_records('template'),
+            'advisors' => $role === 'admin' ? desk_records('advisor') : array()) : null;
+        send_json(200, array('ok' => true, 'role' => $role, 'advisor' => $advisor, 'missing' => $missing, 'trips' => $staff ? desk_records('trip') : array(), 'desk' => $desk,
             'bookings' => array_map(function ($record) use ($staff) { return booking_for($record, $staff); }, array_values($found))));
     }
 
@@ -233,20 +254,28 @@ try {
             'departure' => array('endDate' => 10, 'status' => 20, 'driverVehicle' => 160, 'notes' => 1000),
             'guide' => array('name' => 120, 'licenseNo' => 60, 'speciality' => 240, 'phone' => 60, 'email' => 254, 'status' => 20),
             'template' => array('name' => 80, 'use' => 10, 'subject' => 200, 'body' => 4000),
+            'advisor' => array('email' => 254, 'name' => 120, 'agencyName' => 160, 'iataClia' => 60, 'phone' => 60, 'country' => 80),
         );
         $statuses = array(
             'inquiry' => array('new', 'contacted', 'quoted', 'booked', 'archived'),
             'departure' => array('guaranteed', 'confirmed', 'filling_fast', 'sold_out', 'cancelled'),
             'guide' => array('available', 'on_tour', 'unavailable'),
             'template' => array('active'),
+            'advisor' => array('active'),
         );
         if (!isset($fields[$kind])) send_json(400, array('ok' => false, 'error' => 'Unknown record.'));
+        if ($kind === 'advisor' && $role !== 'admin') send_json(403, array('ok' => false, 'error' => 'Only an admin can change an advisor.'));
         $new = array();
         if ($kind === 'departure') {
             // One record per tour and date, like the trip details.
             $new = array('tourSlug' => $text($in, 'tourSlug', 160), 'startDate' => $text($in, 'startDate', 10));
             if (tour_title($new['tourSlug']) === '' || preg_match('/^\d{4}-\d{2}-\d{2}$/', $new['startDate']) !== 1) send_json(400, array('ok' => false, 'error' => 'Unknown tour or date.'));
             $id = $new['tourSlug'] . '_' . $new['startDate'];
+        } elseif ($kind === 'advisor') {
+            // One record per email address, which is how an advisor's sign-in finds it.
+            if (!valid_email($text($in, 'email', 254))) send_json(400, array('ok' => false, 'error' => 'Please check the email address.'));
+            $in['email'] = strtolower($text($in, 'email', 254));
+            $id = advisor_id($in['email']);
         } else {
             $id = $text($in, 'id', 60);
             if (preg_match('/^[a-z0-9-]{3,60}$/', $id) !== 1) send_json(400, array('ok' => false, 'error' => 'Unknown record.'));
@@ -267,6 +296,10 @@ try {
             send_json(400, array('ok' => false, 'error' => 'The end date must be on or after the start date.'));
         }
         if (isset($in['capacity']) && is_int($in['capacity'])) $changes['capacity'] = min(100, max(1, $in['capacity']));
+        if ($kind === 'advisor' && isset($in['commissionRate'])) {
+            if (!is_int($in['commissionRate']) || $in['commissionRate'] < 0 || $in['commissionRate'] > 20) send_json(400, array('ok' => false, 'error' => 'The commission must be a whole number from 0 to 20.'));
+            $changes['commissionRate'] = $in['commissionRate'];
+        }
         if ($kind === 'guide' && isset($in['languages']) && is_array($in['languages'])) {
             $changes['languages'] = array_values(array_filter(array_map(function ($l) { return clean_line($l, 40); }, array_slice($in['languages'], 0, 12))));
         }
@@ -300,6 +333,59 @@ try {
             else $inquiries[] = $record;
         }
         send_json(200, array('ok' => true, 'mailbox' => $found['mailbox'], 'inquiries' => $inquiries, 'bookings' => $bookings));
+    }
+
+    if ($path === 'accounts') {
+        $uid = $text($body, 'uid', 128);
+        $approve = $uid !== '';
+        if ($approve ? $role !== 'admin' : $user === null) send_json(403, array('ok' => false, 'error' => 'Please sign in with an admin account.'));
+        if (!$approve) $uid = $user['uid'];
+        list($status, $value) = account_document($cfg, $uid, $user['token']);
+        $to = strtolower($approve ? $value('email') : $user['address']);
+        $isAdvisor = $approve ? $value('role') === 'advisor' && $value('approvalStatus') === 'approved'
+            : $value('requestedRole') === 'advisor' && $value('approvalStatus') === 'pending';
+        if ($status !== 200 || !$isAdvisor || !valid_email($to)) send_json(400, array('ok' => false, 'error' => $approve ? 'This account is not an approved advisor.' : 'There is no advisor application for this account.'));
+        $file = desk_file('account', substr(hash('sha256', $uid), 0, 32));
+        if (!$approve) {
+            $secret = isset($body['secret']) && is_string($body['secret']) && preg_match('/^[A-Za-z0-9]{24,64}$/', $body['secret']) === 1 ? $body['secret'] : '';
+            $first = false;
+            change_record($file, function ($record) use ($secret, &$first) {
+                if ($record !== null) return null;
+                $first = true;
+                return array('secrets' => $secret !== '' ? array($secret) : array(), 'createdAt' => gmdate('c'));
+            });
+            // One email for each application, so nobody can use this to fill a mailbox.
+            if (!$first) send_json(200, array('ok' => true));
+        }
+        $mail = mail_config();
+        if ($mail === null) send_json(503, array('ok' => false, 'error' => 'Email is not set up on the server.'));
+        // The name was typed by a stranger: never let it carry a link into our email.
+        $name = $value('displayName');
+        $hello = preg_match('/^[\p{L}\p{M}][\p{L}\p{M} \'’-]{0,79}$/u', $name) === 1 ? "Hello $name," : 'Hello,';
+        $password = $approve ? new_advisor_password($cfg, $file, $uid, $to) : '';
+        if (!$approve) {
+            $subject = 'We have received your advisor application';
+            $lines = array("Thank you for applying for an advisor account with Atlas Global Tours. We are reviewing your application now.",
+                'You will also receive a separate email with a link that confirms your email address. Please open that link, because you need a confirmed address to sign in.',
+                'Once your application is approved, we will email you your username and password.',
+                'If you did not apply, you can ignore this email.');
+        } else {
+            $subject = 'Your advisor account is approved';
+            $lines = array('Good news: your advisor account with Atlas Global Tours is approved.',
+                'Sign in here: https://atlasglobaltours.com/advisor',
+                "Username: $to\n" . ($password !== '' ? "Password: $password" : 'Password: the one you chose. If you do not have it, enter your email address on the sign-in page and choose "Forgot password?".'),
+                $password !== '' ? 'Please change this password after you sign in: choose "Change password" at the top of your advisor panel.' : '',
+                'If you have not confirmed your email address yet, we send you a confirmation link the first time you sign in. Open it, then sign in again.');
+        }
+        list($plain, $html) = build_letter(implode("\n\n", array_filter(array_merge(array($hello), $lines, array("Kind regards,\nAtlas Global Tours")))));
+        try {
+            smtp_send($mail, $to, $mail['recipient'], $subject, $plain, $html);
+        } catch (Exception $e) {
+            error_log('[bookings.php] Account email failed: ' . $e->getMessage());
+            send_json(502, array('ok' => false, 'error' => 'The email could not be sent. Please try again.'));
+        }
+        if ($approve && is_file($file)) change_record($file, function ($record) { return array('secrets' => array(), 'approvedAt' => gmdate('c')) + $record; });
+        send_json(200, array('ok' => true, 'password' => $password !== ''));
     }
 
     if ($path === 'message') {
@@ -406,9 +492,14 @@ try {
             }
         }
     }
-    if (isset($in['advisorDetails']) && $staff && isset($record['booking']['advisorDetails'])) {
-        $finance = array_intersect_key($in['advisorDetails'], array_flip(array('financeNotified', 'financeNotifiedAt', 'financeNotificationNotes')));
-        $changes['advisorDetails'] = array_merge($record['booking']['advisorDetails'], $finance);
+    $trade = !empty($record['booking']['isAdvisorBooking']) && isset($record['booking']['advisorDetails']);
+    if ($trade && isset($in['clients'])) {
+        $clients = advisor_clients($in['clients'], $record['booking']['guests']);
+        if (!$clients || $clients[0]['firstName'] === '' || $clients[0]['lastName'] === '') send_json(400, array('ok' => false, 'error' => 'Please fill in the name of the lead client.'));
+        $known = isset($record['booking']['advisorDetails']['clients']) ? $record['booking']['advisorDetails']['clients'] : array();
+        // Rooms are part of the price, so they only change with the team.
+        foreach ($clients as $i => $c) $clients[$i]['roomPreference'] = isset($known[$i]['roomPreference']) ? $known[$i]['roomPreference'] : '';
+        $changes = array_merge($changes, client_summary($clients), array('advisorDetails' => array_merge($record['booking']['advisorDetails'], array('clients' => $clients))));
     }
     $before = $record['booking'];
     $record = change_record($file, function ($record) use ($changes, $payment) {
@@ -419,7 +510,9 @@ try {
     // The team hears about what the traveller changed; the details are in the operations desk.
     if (!$staff) {
         $labels = array('dietaryNotes' => 'Dietary notes', 'specialRequests' => 'Requests', 'emergencyContactName' => 'Emergency contact', 'emergencyContactPhone' => 'Emergency contact',
-            'travellers' => 'Traveller details', 'flightDetails' => 'Flights', 'status' => 'Booking cancelled by the traveller');
+            'travellers' => 'Traveller details', 'flightDetails' => 'Flights', 'status' => 'Booking cancelled by the ' . ($trade ? 'advisor' : 'traveller'),
+            'advisorDetails' => 'Client details', 'leadName' => 'Client details', 'leadPhone' => 'Client details');
+        $by = $trade ? $before['advisorDetails']['advisorEmail'] : $before['leadEmail'];
         $changed = array();
         foreach ($changes as $name => $value) {
             if ($value != (isset($before[$name]) ? $before[$name] : '')) $changed[] = $labels[$name];
@@ -427,11 +520,11 @@ try {
         if ($changed) {
             $cancelled = isset($changes['status']);
             try {
-                mail_team(($cancelled ? '[Cancelled] ' : '[Booking changed] ') . "[{$before['reference']}] " . $text($before, 'leadName', 120), $cancelled ? 'Booking cancelled' : 'Booking changed by the traveller', array(
+                mail_team(($cancelled ? '[Cancelled] ' : '[Booking changed] ') . "[{$before['reference']}] " . $text($before, 'leadName', 120), $cancelled ? 'Booking cancelled' : 'Booking changed by the ' . ($trade ? 'advisor' : 'traveller'), array(
                     'Booking Ref' => $before['reference'], 'Tour' => $before['tourTitle'], 'Departure' => $before['departureDate'],
-                    'Name' => $text($before, 'leadName', 120), 'Email' => $before['leadEmail'], 'Changed' => implode(', ', array_unique($changed)),
+                    'Name' => $text($before, 'leadName', 120), 'Email' => $by, 'Changed' => implode(', ', array_unique($changed)),
                     'Next' => 'Open the booking in the operations desk to see the new details.',
-                ), $before['leadEmail'], 'Sent automatically by the traveller portal.');
+                ), $by, 'Sent automatically by the ' . ($trade ? 'advisor' : 'traveller') . ' portal.');
             } catch (Exception $e) {
                 error_log('[bookings.php] Change email failed: ' . $e->getMessage());
             }

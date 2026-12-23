@@ -170,6 +170,7 @@ if ($type === 'inquiry') {
         'Traveller Details' => $block('travellerManifestSummary', 4000),
         'Flights' => $block('flightSummary', 800),
         'Advisor' => trim($field('advisorName', 120) . ' ' . $field('agencyName', 140)),
+        'Advisor price' => $field('advisorTerms', 240),
     );
     $subject = ($payment !== null ? $test . '[Booking Paid]' : '[Booking Request]') . " [$reference] $name — $title";
     list($text, $html) = build_email($payment !== null ? 'New paid booking' : 'New booking request', $rows, "Reply directly to this email to respond to $email.");
