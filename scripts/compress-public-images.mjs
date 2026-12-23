@@ -13,7 +13,7 @@
  *
  * Usage: node scripts/compress-public-images.mjs [--dry-run] [--keep-originals] [dir ...]
  *   dirs default to: countries logos   (relative to public/)
- * Not touched: public/atlas-logo.png (favicon and schema.org logo, where PNG is safest).
+ * Not touched: public/atlas-logo.png (schema.org logo) and the favicons, where PNG is safest.
  */
 import fs from 'node:fs';
 import path from 'node:path';
