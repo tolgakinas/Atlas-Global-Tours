@@ -1636,7 +1636,7 @@ const RAW_TOURS_DATA: RawTour[] = [
       "All necessary equipment (kayak, paddles, bikes, helmets, life vests)",
       "Transportation for all excursions and transfers during the tour",
       "Entrance fees to archaeological sites, national parks, and museums listed",
-      "Boat trip with lunch on Day 6",
+      "Lunches on Days 2, 5 and 6 (Day 6 on the boat)",
       "Airport Arrival transfer"
     ],
     "excludes": [
@@ -1662,8 +1662,8 @@ const RAW_TOURS_DATA: RawTour[] = [
     "travel_style": "Spotlight",
     "best_time": "Apr–Jun & Sep–Oct",
     "meals_breakfasts": 6,
-    "meals_lunches": 7,
-    "meals_dinners": 6,
+    "meals_lunches": 3,
+    "meals_dinners": 1,
     "daysList": [
       {
         "id": "d17e038f-82f7-4aca-937a-8f2d70d430d8",
@@ -1936,10 +1936,11 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Private transport between sites",
       "Entry fees to archaeological sites & Museums",
       "Accommodation with breakfast",
-      "1 Domestic Flight"
+      "1 Domestic Flight",
+      "Welcome dinner on day 1"
     ],
     "excludes": [
-      "Lunch & dinner",
+      "Lunches, and dinners after day 1",
       "Tips for guide/driver",
       "Personal expenses",
       "Travel insurance"
@@ -1958,8 +1959,8 @@ const RAW_TOURS_DATA: RawTour[] = [
     "travel_style": "Spotlight",
     "best_time": "Apr–Jun & Sep–Oct",
     "meals_breakfasts": 9,
-    "meals_lunches": 7,
-    "meals_dinners": 6,
+    "meals_lunches": 0,
+    "meals_dinners": 1,
     "daysList": [
       {
         "id": "c023af89-9e8f-4e23-b6ae-3428928b532b",
@@ -2262,12 +2263,14 @@ const RAW_TOURS_DATA: RawTour[] = [
       "VIP TRANSPORTATION SERVICE",
       "PREMIUM GOURMET WINE TASTING EXPERIENCE",
       "UNIQUE WHIRLING DERVISH EXPERIENCE",
-      "UNIQUE HAMAM EXPERIENCE"
+      "UNIQUE HAMAM EXPERIENCE",
+      "MEALS: 9 BREAKFASTS, 1 LUNCH AND 7 DINNERS, PLUS A LUNCH OR DINNER ON DAY 2"
     ],
     "excludes": [
       "Tip & Gestures",
       "International Flights",
-      "Travel insurance"
+      "Travel insurance",
+      "Lunches and dinners not named in the itinerary"
     ],
     "adventure_level": 3,
     "culture_level": 4,
@@ -2283,8 +2286,8 @@ const RAW_TOURS_DATA: RawTour[] = [
     "travel_style": "Spotlight",
     "best_time": "Apr–Jun & Sep–Oct",
     "meals_breakfasts": 9,
-    "meals_lunches": 10,
-    "meals_dinners": 9,
+    "meals_lunches": 1,
+    "meals_dinners": 7,
     "daysList": [
       {
         "id": "e83c5bc3-c62b-432a-819f-5f183edf1c8f",
@@ -2647,9 +2650,9 @@ const RAW_TOURS_DATA: RawTour[] = [
     "activity_level": "3 - Active",
     "travel_style": "Spotlight",
     "best_time": "Apr–Jun & Sep–Oct",
-    "meals_breakfasts": 2,
-    "meals_lunches": 3,
-    "meals_dinners": 2,
+    "meals_breakfasts": 0,
+    "meals_lunches": 0,
+    "meals_dinners": 0,
     "daysList": [
       {
         "id": "e26b443d-873b-4dd8-b25f-ae19956444e9",
@@ -2740,7 +2743,8 @@ const RAW_TOURS_DATA: RawTour[] = [
     "excludes": [
       "Tip & Gestures",
       "Travel insurance",
-      "Optional Hot Air Balloon ride"
+      "Optional Hot Air Balloon ride",
+      "Lunches and dinners"
     ],
     "adventure_level": 3,
     "culture_level": 4,
@@ -2756,8 +2760,8 @@ const RAW_TOURS_DATA: RawTour[] = [
     "travel_style": "Spotlight",
     "best_time": "Apr–Jun & Sep–Oct",
     "meals_breakfasts": 6,
-    "meals_lunches": 7,
-    "meals_dinners": 6,
+    "meals_lunches": 0,
+    "meals_dinners": 0,
     "daysList": [
       {
         "id": "4f54fa6f-cfe6-4baa-97c7-f1ef4104ab5d",
@@ -2884,7 +2888,7 @@ const RAW_TOURS_DATA: RawTour[] = [
     ],
     "includes": [
       "Accommodation for 6 nights in boutique hotels, village guesthouses, or mountain lodges",
-      "Daily breakfast and dinners as per itinerary",
+      "Daily breakfast",
       "Professional English-speaking hiking guide throughout the tour",
       "Private transportation for transfers and luggage delivery between hiking points",
       "All entrance fees to historical and archaeological sites mentioned in the itinerary",
@@ -2897,7 +2901,8 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Personal expenses such as drinks, snacks, and souvenirs",
       "Tips for guide, driver, and boat crew",
       "Optional activities or site visits not mentioned in the itinerary",
-      "Hiking gear and personal equipment"
+      "Hiking gear and personal equipment",
+      "Dinners"
     ],
     "adventure_level": 3,
     "culture_level": 4,
@@ -2913,8 +2918,8 @@ const RAW_TOURS_DATA: RawTour[] = [
     "travel_style": "Spotlight",
     "best_time": "Apr–Jun & Sep–Oct",
     "meals_breakfasts": 6,
-    "meals_lunches": 7,
-    "meals_dinners": 6,
+    "meals_lunches": 1,
+    "meals_dinners": 0,
     "daysList": [
       {
         "id": "4383f319-b494-45a6-86e8-7a4c44275587",
@@ -3062,12 +3067,14 @@ const RAW_TOURS_DATA: RawTour[] = [
       "Guided sea kayaking on the Bosphorus (all equipment included)",
       "Guided hike in Belgrad Forest",
       "English-speaking professional guides throughout the itinerary",
-      "All entry fees and activity permits mentioned in the itinerary"
+      "All entry fees and activity permits mentioned in the itinerary",
+      "Seaside lunch on Büyükada (day 3)"
     ],
     "excludes": [
       "International or domestic flights to/from Istanbul",
       "Travel insurance (mandatory)",
-      "Tips for guides, drivers, or service staff"
+      "Tips for guides, drivers, or service staff",
+      "Lunches and dinners not named in the itinerary"
     ],
     "adventure_level": 3,
     "culture_level": 4,
@@ -3083,8 +3090,8 @@ const RAW_TOURS_DATA: RawTour[] = [
     "travel_style": "Spotlight",
     "best_time": "Apr–Jun & Sep–Oct",
     "meals_breakfasts": 5,
-    "meals_lunches": 6,
-    "meals_dinners": 5,
+    "meals_lunches": 1,
+    "meals_dinners": 1,
     "daysList": [
       {
         "id": "42ca06fa-84d1-493e-9204-2966937aa67a",
@@ -4104,8 +4111,8 @@ const RAW_TOURS_DATA: RawTour[] = [
     "travel_style": "Small Group Cultural Immersion",
     "best_time": "October – April",
     "meals_breakfasts": 9,
-    "meals_lunches": 6,
-    "meals_dinners": 5,
+    "meals_lunches": 1,
+    "meals_dinners": 2,
     "daysList": [
       {
         "id": "day-immersive-classic-vietnam-1",
@@ -4249,7 +4256,7 @@ const RAW_TOURS_DATA: RawTour[] = [
     "includes": [
       "All transfers by safari pop-up roof Land Cruiser",
       "All listed activities",
-      "Meals as per itinerary",
+      "Meals: 7 breakfasts, 8 lunches and 7 dinners",
       "Accommodations as per itinerary",
       "All national park entry fees",
       "Professional English-speaking safari guide",
@@ -4292,8 +4299,8 @@ const RAW_TOURS_DATA: RawTour[] = [
     "travel_style": "Small Group Cultural Immersion",
     "best_time": "July – October & January – March",
     "meals_breakfasts": 7,
-    "meals_lunches": 4,
-    "meals_dinners": 4,
+    "meals_lunches": 8,
+    "meals_dinners": 7,
     "daysList": [
       {
         "id": "day-immersive-kenya-safari-1",
@@ -4448,7 +4455,8 @@ const RAW_TOURS_DATA: RawTour[] = [
       "• Any expense of a personal nature",
       "• Yala jeep safari",
       "• Water sports in bentota",
-      "• Sea turtle hatchery"
+      "• Sea turtle hatchery",
+      "• Lunches and dinners not named in the itinerary"
     ],
     "adventure_level": 3,
     "culture_level": 5,
@@ -4462,8 +4470,8 @@ const RAW_TOURS_DATA: RawTour[] = [
     "travel_style": "Small Group Cultural Immersion",
     "best_time": "November – April",
     "meals_breakfasts": 9,
-    "meals_lunches": 6,
-    "meals_dinners": 5,
+    "meals_lunches": 1,
+    "meals_dinners": 1,
     "daysList": [
       {
         "id": "day-immersive-sri-lanka-tour-1",
