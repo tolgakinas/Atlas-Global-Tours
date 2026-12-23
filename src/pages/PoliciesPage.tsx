@@ -514,6 +514,7 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({
                     <ul className="list-disc list-inside mt-1.5 space-y-1 text-xs sm:text-sm pl-2">
                       <li>Local direct ground suppliers (hotels, licensed guides, private drivers)</li>
                       <li>Encrypted PCI-compliant payment processors</li>
+                      <li>Our WhatsApp messaging provider (Zernio) and Meta, to measure our WhatsApp advertising: when you send an enquiry or book, we pass on your phone number, the time, and the booking total. Zernio uses the number to check whether you first contacted us through one of our WhatsApp ads, and tells Meta only if you did</li>
                       <li>Official government authorities and border control when legally mandated</li>
                     </ul>
                   </div>

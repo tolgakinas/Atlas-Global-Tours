@@ -39,6 +39,7 @@
 define('ATLAS_PAYMENTS_AS_LIBRARY', true);
 require_once __DIR__ . '/atlas-lib.php';
 require_once __DIR__ . '/payments.php';
+require_once __DIR__ . '/conversions.php';
 
 // ---------------------------------------------------------------------------
 
@@ -92,6 +93,11 @@ if ($type === 'inquiry') {
             'destination' => $destination, 'travelDate' => $rows['Travel Dates'], 'guests' => $rows['Travellers'], 'message' => $message));
     } catch (Exception $e) {
         error_log('[notify.php] Saving the enquiry failed: ' . $e->getMessage());
+    }
+    // Questions about an existing booking are not new leads.
+    if ($ref === '') {
+        queue_lead($rows['Phone / WhatsApp']);
+        conversions_after_answer();
     }
     $subject = '[' . $source . ($ref !== '' ? " [$ref]" : '') . '] ' . $name . ($destination !== '' ? " — $destination" : '');
     list($text, $html) = build_email("New message from $name", $rows, "Reply directly to this email to respond to $email.");
