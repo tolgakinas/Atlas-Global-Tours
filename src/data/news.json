@@ -65,48 +65,6 @@
       ]
     },
     {
-      "id": "05e9e69556e6a675",
-      "sourceId": "google-news-turkiye",
-      "title": "Turkey issues coronavirus travel advisory for public",
-      "url": "https://en.yenisafak.com/turkiye/turkey-issues-coronavirus-travel-advisory-for-public-3513803",
-      "summary": "Health minister asks citizens to cancel or postpone international travel plans",
-      "publisher": "Yeni Safak English",
-      "publisherUrl": "https://en.yenisafak.com",
-      "via": "CBMimAFBVV95cUxPUXRXR0JNS2xTR3R3QnFaNGZlc3pHbXhuOWVkeTExbWFNakoxUlJRVUpOeGFOUWNSUVJXbTY1THpaNjJMRXpwcUE1alY3SkVfdlBWRDl3T1dPMWg5ME9qbXJ0VmpDMW1EY3RtMkxVS0x1N2FVZWtFVWJnYl9ET2RHaG9taDZib3R1MWpxRE1CS1N2aTc2WHpFTQ",
-      "publishedAt": "2026-12-21T09:32:01.000Z",
-      "image": "https://img.piri.net/resim/imagecrop/2020/03/12/11/04/resized_52248-1824_eng_picture_20200311_20969215_20969210.jpg",
-      "loadedAt": "2026-12-22T12:50:53Z",
-      "keywords": [
-        "Türkiye"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": []
-    },
-    {
-      "id": "a4d72f0841d53ac2",
-      "sourceId": "google-news-turkiye",
-      "title": "Turkey meets all criteria for EU visa-free travel: Bozkır",
-      "url": "https://en.yenisafak.com/world/turkey-meets-all-criteria-for-eu-visa-free-travel-bozkir-2461405",
-      "summary": "Turkey's EU Minister Volkan Bozkır said Ankara has met all 72 criteria set by EU for Turkish citizens' visa-free travel in to Schengen area.",
-      "publisher": "Yeni Safak English",
-      "publisherUrl": "https://en.yenisafak.com",
-      "via": "CBMimwFBVV95cUxPcGR5Z0tpN01WVkZHeE9USE05enBHd1NjUk1FbEk2SWpSOWtEOGZsZGVoaTdyaXd4RFdCLTlvU3phU19YOENGMktjQ3FrV0xGRklSWmliQnVoRDJMOFNJRHpncVdJNEp4bW9fWUxhV2FrY3l5X0kzaFdPMm5sUmtBM1ZRSW1Vc1ZMRzNkSllkUTdibzJudjdTVG5pUQ",
-      "publishedAt": "2026-12-20T23:10:09.000Z",
-      "image": "https://img.piri.net/resim/imagecrop/2016/05/04/04/23/resized_57b26-A732243_03.jpg",
-      "loadedAt": "2026-12-21T13:17:37Z",
-      "keywords": [
-        "Türkiye"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": [
-        "Ankara"
-      ]
-    },
-    {
       "id": "cfcda82332b0e96e",
       "sourceId": "bbc-travel",
       "title": "The Japanese 'hell' where visitors come to unwind",
@@ -122,68 +80,6 @@
       ],
       "destinations": [
         "japan"
-      ],
-      "places": []
-    },
-    {
-      "id": "5ce69e13f4c057a3",
-      "sourceId": "google-news-turkiye",
-      "title": "Turkey foresees to host nearly 52M tourists in 2019",
-      "url": "https://en.yenisafak.com/life/turkey-foresees-to-host-nearly-52m-tourists-in-2019-3504722",
-      "summary": "Turkish parliament speaker Mustafa Şentop says Turkey's tourist number target is 75M in 2023",
-      "publisher": "Yeni Safak English",
-      "publisherUrl": "https://en.yenisafak.com",
-      "via": "CBMikwFBVV95cUxQZmF1dFNEaVlqbDNNVnVFYkMtNkpTOUw2M2Z3WnpacUo2VFpvbUxfaTd1cEJRa1hnUUZGamI1QVpES1I1VnItMWhtYjFQVE1wRGU3VnRNTlNfWXlQRG1ST1NvQ2JHNmd1eWpqTU9CZGxobjBMNjhKM1pjb3R0QmJnYWw5dlJXUlo2NGFnb05hb2tkcXM",
-      "publishedAt": "2026-12-20T01:03:02.000Z",
-      "image": "https://img.piri.net/resim/imagecrop/2019/11/08/11/31/resized_f0860-561bd35a56gd6f5g5dfg.jpg",
-      "loadedAt": "2026-12-22T12:50:53Z",
-      "keywords": [
-        "Türkiye"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": []
-    },
-    {
-      "id": "6a1c19f64bae4016",
-      "sourceId": "google-news-turkiye",
-      "title": "Turkey cautions citizens about travel to 'anti-Turkey' Germany",
-      "url": "https://en.yenisafak.com/world/turkey-cautions-citizens-about-travel-to-anti-turkey-germany-2792509",
-      "summary": "Turkey cautions citizens about travel to 'anti-Turkey' Germany | Europe News - Yeni Safak English",
-      "publisher": "Yeni Safak English",
-      "publisherUrl": "https://en.yenisafak.com",
-      "via": "CBMioAFBVV95cUxPUWNCU0ZQQ3FsUUV2dWNFSWxKSXVYQ2dqd001NGhzdVc5bktPX3hjRUxSQ3BzU2ltRHd1dE95dmVBMjB0SkU5UUFZUkliNlpjYnhiV2hGa3BtakZlbWRhelI0djRPTjhoRDJYZDZUaDNTdVVqbG13c2t3N2FCZ21tLXBwdEo3ZHNjaGNOdG96ZGNfeVhaeDFHNW8yelFTdmEw",
-      "publishedAt": "2026-12-19T18:03:01.000Z",
-      "image": "https://img.piri.net/resim/imagecrop/2017/09/09/05/20/resized_317f4-b795667cresized_c65748de26f9f1.jpg",
-      "loadedAt": "2026-12-21T13:17:37Z",
-      "keywords": [
-        "Germany",
-        "Türkiye"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": []
-    },
-    {
-      "id": "9d6f97d942ae9ca0",
-      "sourceId": "google-news-turkiye",
-      "title": "Turkey issues travel alert for Kyrgyzstan amid protests",
-      "url": "https://en.yenisafak.com/turkiye/turkey-issues-travel-alert-for-kyrgyzstan-amid-protests-3551047",
-      "summary": "Foreign Ministry asks citizens to refrain from visiting Central Asian country unless necessary",
-      "publisher": "Yeni Safak English",
-      "publisherUrl": "https://en.yenisafak.com",
-      "via": "CBMinAFBVV95cUxNVG9zcF9YdTFJQ05sTDNYdTVaSE1vSk93cVRSSnRlNkZ2RFlzQTljSjRwcnhHRl9pWGRwaE5DSEhvbTVYcjZDOEoydWdjTWt3QzQ2MERrRlBEUG5qWFYzSEUyMTR5eGxLS0lXd21qRTNvQUFkSy1TR0NpNkJYbEJhMU9aQU5FaHM0RUZLdDljZ2twTFRTQzZRNl9TSE4",
-      "publishedAt": "2026-12-18T22:06:50.000Z",
-      "image": "https://img.piri.net/resim/imagecrop/2020/10/06/02/49/resized_2c973-be5b2d4ddissssss.jpg",
-      "loadedAt": "2026-12-20T10:56:48Z",
-      "keywords": [
-        "Kyrgyzstan",
-        "Türkiye"
-      ],
-      "destinations": [
-        "turkiye"
       ],
       "places": []
     },
@@ -655,30 +551,6 @@
       ],
       "destinations": [
         "turkiye"
-      ],
-      "places": []
-    },
-    {
-      "id": "2e94f32fac55a572",
-      "sourceId": "google-news-turkiye",
-      "title": "Türkiye, Syria and Jordan sign rail and road deal | Travel News",
-      "url": "https://en.yenisafak.com/life/turkiye-syria-and-jordan-sign-rail-and-road-deal-3726268",
-      "summary": "Türkiye, Syria and Jordan signed a transport agreement in Damascus to close rail gaps, restore parts of the Hejaz Railway and improve international highways.",
-      "publisher": "Yeni Safak English",
-      "publisherUrl": "https://en.yenisafak.com",
-      "via": "CBMijwFBVV95cUxPY2p0TmpvdVpIWHp3VmhQZ0FHX0pHdGRRN1pUVmxJVnZjZWgyamRVejY0Z2t0anowcWNnV1JMVEc5Qm9zTThEQ0o5dEg1aExJMzVqLWxWbjA3U1Y0UmhCbVc0ZzhINUExLXpQNi1pMDN4RjZ1cE5FOGlmeFJabFJOYTVyaENYNWpzbUxNUTVpTQ",
-      "publishedAt": "2026-12-03T08:00:00.000Z",
-      "image": "https://img.piri.net/piri/ys-en/img/2026/12/03/d8ec7c24-cvrg748bael3elbk7irkcf.webp",
-      "loadedAt": "2026-12-18T11:28:34Z",
-      "keywords": [
-        "Jordan",
-        "Syria",
-        "Türkiye",
-        "Train Travel"
-      ],
-      "destinations": [
-        "turkiye",
-        "jordan"
       ],
       "places": []
     },
