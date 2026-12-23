@@ -17,7 +17,7 @@ import { POSTS_DATA } from '../data/postsData';
 import { useTours } from '../context/ToursContext';
 import { destinationCountriesWithTours } from '../seo/routeMeta';
 import { articleDestinationIds } from '../data/destinationGuides';
-import { fetchJournalPost } from '../utils/journalData';
+import { fetchJournalPost, preloadedJournalPost } from '../utils/journalData';
 import { SafeArticleContent } from '../components/SafeArticleContent';
 import { LazyBlogPostEditorModal as BlogPostEditorModal } from '../components/LazyModals';
 import { useAuth } from '../context/AuthContext';
@@ -34,7 +34,11 @@ interface BlogPostPageProps {
   onSelectPost: (slug: string) => void;
 }
 
+type JournalPostResponse = { post?: JournalPost; related?: JournalPostSummary[] };
+
 function findLocalPost(slug: string): JournalPost | null {
+  const preloaded = preloadedJournalPost<JournalPostResponse>(slug)?.post;
+  if (preloaded) return preloaded;
   const match = POSTS_DATA.find((p) => p.slug === slug);
   if (!match) return null;
   return {
@@ -59,7 +63,9 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
   const isAdmin = user?.role === 'admin' || Boolean(getAdminSessionToken());
 
   const [post, setPost] = useState<JournalPost | null>(() => findLocalPost(slug));
-  const [related, setRelated] = useState<JournalPostSummary[]>([]);
+  const [related, setRelated] = useState<JournalPostSummary[]>(
+    () => preloadedJournalPost<JournalPostResponse>(slug)?.related ?? []
+  );
   const { tours } = useTours();
   const [loading, setLoading] = useState<boolean>(() => !findLocalPost(slug));
   const [notFound, setNotFound] = useState(false);
@@ -76,7 +82,8 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
 
     (async () => {
       try {
-        const data = await fetchJournalPost<{ post?: JournalPost; related?: JournalPostSummary[] }>(slug);
+        const data =
+          preloadedJournalPost<JournalPostResponse>(slug) ?? (await fetchJournalPost<JournalPostResponse>(slug));
         if (data?.post) {
           if (!cancelled) {
             setPost(data.post);
@@ -245,7 +252,7 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
 
         {post.cover_image && (
           <div className="relative aspect-16/9 overflow-hidden rounded-xl bg-muted mb-10 shadow-md border border-border">
-            <img src={post.cover_image} alt={post.title} className="size-full object-cover" />
+            <img src={post.cover_image} alt={post.title} fetchPriority="high" className="size-full object-cover" />
           </div>
         )}
 

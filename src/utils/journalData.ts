@@ -25,6 +25,25 @@ async function fetchJournal<T>(apiPath: string, staticPath: string): Promise<T |
   return (await fetchJson<T>(apiPath)) ?? (await fetchJson<T>(staticPath));
 }
 
+/** The article the visitor landed on, fetched before the first render (main.tsx). */
+let landingPost: { slug: string; data: unknown } | null = null;
+
+/**
+ * Fetches the landing article so the app's first render already has it. Asks
+ * the API and the static file together, and prefers the API (it has admin edits).
+ */
+export async function preloadJournalPost(slug: string): Promise<void> {
+  const safe = encodeURIComponent(slug);
+  const file = fetchJson<unknown>(`${STATIC_BASE}/posts/${safe}.json`);
+  const data = (await fetchJson<unknown>(`/api/journal/posts/${safe}`)) ?? (await file);
+  if (data) landingPost = { slug, data };
+}
+
+/** The preloaded landing article, if `slug` is the page the visitor landed on. */
+export function preloadedJournalPost<T>(slug: string): T | null {
+  return landingPost?.slug === slug ? (landingPost.data as T) : null;
+}
+
 /** The published post list: `{ posts, tagCounts, ... }`. */
 export function fetchJournalPosts<T>(): Promise<T | null> {
   return fetchJournal<T>('/api/journal/posts', `${STATIC_BASE}/posts.json`);
