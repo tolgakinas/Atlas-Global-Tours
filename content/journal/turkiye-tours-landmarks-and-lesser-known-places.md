@@ -100,6 +100,7 @@ Yes. Many travelers arrive early for one of our [Istanbul day tours](/blog/best-
 
 ## Keep planning
 
+- [Sefertepe and the oldest known staircase](/blog/sefertepe-oldest-staircase-turkiye)
 - [All Türkiye tours and the destination guide](/destinations/turkiye)
 - [Göbekli Tepe tours compared](/gobekli-tepe-tours)
 - [Türkiye by train](/turkey-train-tours)
