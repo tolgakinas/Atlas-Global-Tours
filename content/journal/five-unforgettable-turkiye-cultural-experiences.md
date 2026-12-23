@@ -60,6 +60,7 @@ Turkiye leaves its strongest impression when you let its people set the pace: ac
 
 ## Keep planning
 
+- [Six Türkiye routes beyond the usual landmarks](/blog/turkiye-tours-landmarks-and-lesser-known-places)
 - [Turkiye Cultural Etiquette Guide for Travelers](/blog/turkiye-cultural-etiquette-guide)
 - [Turkey Cultural Tours for Adults That Go Deeper](/blog/turkey-cultural-tours-for-adults)
 - [Cultural Immersion Travel Experiences That Matter](/blog/cultural-immersion-travel-experiences-that-matter)

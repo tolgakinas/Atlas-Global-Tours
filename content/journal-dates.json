@@ -153,7 +153,7 @@
   },
   "egypt-tours-for-meaningful-travel": {
     "publishedAt": "2026-11-07T09:00:00.000Z",
-    "updatedAt": "2026-12-22T10:00:00.000Z"
+    "updatedAt": "2026-12-23T08:00:00.000Z"
   },
   "custom-travel-versus-packaged-tours": {
     "publishedAt": "2026-11-06T09:00:00.000Z",
@@ -169,7 +169,7 @@
   },
   "best-egypt-nile-experiences": {
     "publishedAt": "2026-11-03T09:00:00.000Z",
-    "updatedAt": "2026-12-13T09:00:00.000Z"
+    "updatedAt": "2026-12-23T08:00:00.000Z"
   },
   "heritage-travel-local-culture": {
     "publishedAt": "2026-11-02T09:00:00.000Z",
@@ -265,11 +265,11 @@
   },
   "armenia-monastery-travel-guide": {
     "publishedAt": "2026-10-10T09:00:00.000Z",
-    "updatedAt": "2026-12-22T12:30:00.000Z"
+    "updatedAt": "2026-12-23T08:00:00.000Z"
   },
   "signature-turkey-tours": {
     "publishedAt": "2026-10-09T09:00:00.000Z",
-    "updatedAt": "2026-12-22T09:00:00.000Z"
+    "updatedAt": "2026-12-23T08:00:00.000Z"
   },
   "can-solo-travelers-join-tours": {
     "publishedAt": "2026-10-08T09:00:00.000Z",
@@ -309,7 +309,7 @@
   },
   "five-unforgettable-turkiye-cultural-experiences": {
     "publishedAt": "2026-09-29T09:00:00.000Z",
-    "updatedAt": "2026-12-13T09:00:00.000Z"
+    "updatedAt": "2026-12-23T08:00:00.000Z"
   },
   "india-festival-travel-guide": {
     "publishedAt": "2026-09-28T09:00:00.000Z",
@@ -401,7 +401,7 @@
   },
   "hidden-gems-guided-itineraries": {
     "publishedAt": "2026-09-06T09:00:00.000Z",
-    "updatedAt": "2026-12-22T12:30:00.000Z"
+    "updatedAt": "2026-12-23T08:00:00.000Z"
   },
   "local-food-travel-guide": {
     "publishedAt": "2026-09-05T09:00:00.000Z",
@@ -413,7 +413,7 @@
   },
   "what-makes-a-tour-culturally-immersive": {
     "publishedAt": "2026-09-03T09:00:00.000Z",
-    "updatedAt": "2026-12-13T09:00:00.000Z"
+    "updatedAt": "2026-12-23T08:00:00.000Z"
   },
   "when-to-book-international-guided-tours": {
     "publishedAt": "2026-09-02T09:00:00.000Z",
@@ -641,7 +641,7 @@
   },
   "why-small-group-armenia-tours-work-better": {
     "publishedAt": "2026-07-08T09:00:00.000Z",
-    "updatedAt": "2026-12-13T09:00:00.000Z"
+    "updatedAt": "2026-12-23T08:00:00.000Z"
   },
   "why-small-group-tunisia-tours-work": {
     "publishedAt": "2026-07-07T09:00:00.000Z",
@@ -706,5 +706,17 @@
   "compare-balkans-and-middle-east-guided-tours": {
     "publishedAt": "2026-12-22T12:20:00.000Z",
     "updatedAt": "2026-12-22T12:20:00.000Z"
+  },
+  "turkiye-tours-landmarks-and-lesser-known-places": {
+    "publishedAt": "2026-12-23T08:00:00.000Z",
+    "updatedAt": "2026-12-23T08:00:00.000Z"
+  },
+  "egypt-tours-pyramids-and-local-experiences": {
+    "publishedAt": "2026-12-23T08:10:00.000Z",
+    "updatedAt": "2026-12-23T08:10:00.000Z"
+  },
+  "how-to-choose-an-immersive-armenia-trip": {
+    "publishedAt": "2026-12-23T08:20:00.000Z",
+    "updatedAt": "2026-12-23T08:20:00.000Z"
   }
 }

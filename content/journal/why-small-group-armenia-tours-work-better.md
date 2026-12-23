@@ -66,6 +66,7 @@ If you are considering Armenia, choose the style of travel that gives the countr
 
 ## Keep planning
 
+- [How to choose an immersive trip to Armenia](/blog/how-to-choose-an-immersive-armenia-trip)
 - [Why Small Group Egypt Tours Work Better](/blog/why-small-group-egypt-tours-work-better)
 - [Why Small Group India Tours Work Better](/blog/why-small-group-india-tours-work-better)
 - [Why Small Group Jordan Tours Work Better](/blog/why-small-group-jordan-tours-work-better)
