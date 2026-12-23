@@ -25,6 +25,7 @@ import { useCurrency } from '../context/CurrencyContext';
 import { AdvisorClientVoucher } from '../components/AdvisorClientVoucher';
 import { BookingPaymentsModal } from '../components/BookingPaymentsModal';
 import { TripDetailsModal } from '../components/TripDetailsModal';
+import { FilesModal } from '../components/ops/FilesModal';
 import { BookingsList, type BookingAction } from '../components/ops/BookingsList';
 import { DeparturesList } from '../components/ops/DeparturesList';
 import { MessageModal } from '../components/ops/MessageModal';
@@ -116,6 +117,7 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
   const [voucherModalBooking, setVoucherModalBooking] = useState<Booking | null>(null);
   const [emailTo, setEmailTo] = useState<{ booking: Booking; templateId?: string } | null>(null);
   const [paymentsBooking, setPaymentsBooking] = useState<Booking | null>(null);
+  const [filesBooking, setFilesBooking] = useState<Booking | null>(null);
   const [tripModal, setTripModal] = useState<{
     tourSlug: string;
     tourTitle: string;
@@ -371,6 +373,8 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
       setVoucherModalBooking(b);
     } else if (action === 'email') {
       setEmailTo({ booking: b });
+    } else if (action === 'files') {
+      setFilesBooking(b);
     } else if (action === 'payments') {
       setPaymentsBooking(b);
     } else if (action === 'notes') {
@@ -1545,6 +1549,7 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
         />
       )}
       {tripModal && <TripDetailsModal {...tripModal} onClose={() => setTripModal(null)} />}
+      {filesBooking && <FilesModal booking={bookings.find((b) => b.id === filesBooking.id) || filesBooking} onClose={() => setFilesBooking(null)} />}
       {paymentsBooking && <BookingPaymentsModal booking={paymentsBooking} onClose={() => setPaymentsBooking(null)} />}
     </div>
   );

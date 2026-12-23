@@ -132,6 +132,16 @@ export interface StaffMessage {
   at: string;
 }
 
+export interface BookingFile {
+  id: string;
+  name: string;
+  type: string;
+  size: number;
+  at: string;
+  /** Who added it. Only staff receive this. */
+  by?: string;
+}
+
 export interface Booking {
   id: string;
   reference: string;
@@ -172,6 +182,10 @@ export interface Booking {
   staffMessages?: StaffMessage[];
   /** When the team decided that the last answer needs no reply. */
   mailHandledAt?: string;
+  /** For the traveller: the emails from the team and their own messages. */
+  messages?: StaffMessage[];
+  /** Documents the team added, such as tickets. */
+  files?: BookingFile[];
   createdAt: string;
   isAdvisorBooking?: boolean;
   advisorDetails?: AdvisorBookingDetails;
@@ -348,14 +362,23 @@ interface AuthContextType {
   ) => Booking;
   /** Resolves to true once the server has the change. */
   updateBooking: (reference: string, updated: Partial<Booking>) => Promise<boolean>;
-  cancelBooking: (reference: string) => void;
+  /** Resolves to true once the server has cancelled it. */
+  cancelBooking: (reference: string) => Promise<boolean>;
+  /** Bookings opened with a code in this browser tab, whoever is signed in. */
+  openedReferences: string[];
+  /** A message from the traveller to the team. It is only ok once the team has it. */
+  sendTravellerMessage: (booking: Booking, message: string) => Promise<{ ok: boolean; error?: string }>;
+  downloadFile: (booking: Booking, file: BookingFile) => Promise<{ ok: boolean; error?: string }>;
+  /** For staff. */
+  addFile: (booking: Booking, file: File) => Promise<{ ok: boolean; error?: string }>;
+  removeFile: (booking: Booking, file: BookingFile) => Promise<{ ok: boolean; error?: string }>;
   desk: OpsDesk;
   /** Saves an enquiry, departure or guide for the whole team; only the fields given change. */
   saveDeskItem: (kind: DeskKind, item: object, note?: string) => Promise<{ ok: boolean; error?: string }>;
   removeDeskItem: (kind: DeskKind, item: object) => Promise<{ ok: boolean; error?: string }>;
-  /** Emails the person of an enquiry or booking, and keeps the email with it. */
   /** Marks the traveller's last email as needing no reply. */
   closeAnswer: (to: { inquiry?: Inquiry; booking?: Booking }) => Promise<{ ok: boolean; error?: string }>;
+  /** Emails the person of an enquiry or booking, and keeps the email with it. */
   sendStaffMessage: (
     to: { inquiry?: Inquiry; booking?: Booking },
     subject: string,
@@ -688,6 +711,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return refreshing.current;
   }, [checkMail, saveDeskItem, sendBooking, sendChanges]);
 
+  const [openedReferences, setOpenedReferences] = useState<string[]>(() => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem('agt_opened_bookings') || '[]');
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  });
+  useEffect(() => {
+    try {
+      sessionStorage.setItem('agt_opened_bookings', JSON.stringify(openedReferences));
+    } catch {
+      // Without storage they stay open until the page is reloaded.
+    }
+  }, [openedReferences]);
+
   const clearRemoteBookings = useCallback(() => {
     setBookings((prev) => prev.filter((b) => !b.remoteOnly));
     setAdvisorProfile(null);
@@ -823,6 +862,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       .then(({ auth, signOut }) => signOut(auth))
       .catch(() => {});
     setUser(null);
+    setOpenedReferences([]);
     clearRemoteBookings();
   };
 
@@ -910,6 +950,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const lookupBookingRemote: AuthContextType['lookupBookingRemote'] = async (reference, email, code) => {
     const open = (found: Booking) => {
+      setOpenedReferences((prev) => [...prev.filter((r) => r !== found.reference), found.reference]);
       if (!user) login(found.leadEmail, found.leadName, 'traveller');
       return { booking: found };
     };
@@ -1045,9 +1086,57 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  const cancelBooking = (reference: string) => {
-    updateBooking(reference, { status: 'cancelled' });
+  const cancelBooking = (reference: string) => updateBooking(reference, { status: 'cancelled' });
+
+  /** Asks the server about one booking and takes over its answer. */
+  const askAboutBooking = async <T extends object>(path: string, booking: Booking, body: object, problem: string) => {
+    try {
+      const res = await apiFetchJson<{ booking?: Booking; error?: string } & Partial<T>>(path, {
+        method: 'POST',
+        body: { reference: booking.reference, leadEmail: booking.leadEmail, accessKey: booking.accessKey, ...body },
+      });
+      const { booking: saved, error } = res.data;
+      if (!res.ok) return { ok: false, error: error || problem };
+      if (saved) setBookings((prev) => mergeBookings(prev, [saved]));
+      return { ok: true, data: res.data };
+    } catch {
+      return { ok: false, error: problem };
+    }
   };
+
+  const sendTravellerMessage: AuthContextType['sendTravellerMessage'] = (booking, message) =>
+    askAboutBooking('/api/db/message', booking, { own: true, message }, 'Your message was not sent. Please check your connection and try again.');
+
+  const downloadFile: AuthContextType['downloadFile'] = async (booking, file) => {
+    const problem = 'The document could not be opened. Please try again.';
+    const answer = await askAboutBooking<{ data: string; type: string; name: string }>('/api/db/files', booking, { id: file.id }, problem);
+    if (!answer.ok) return { ok: false, error: answer.error };
+    if (!answer.data?.data) return { ok: false, error: problem };
+    const { data, type, name } = answer.data;
+    const url = URL.createObjectURL(new Blob([Uint8Array.from(atob(data), (c) => c.charCodeAt(0))], { type }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = name || file.name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    return { ok: true };
+  };
+
+  const addFile: AuthContextType['addFile'] = async (booking, file) => {
+    if (file.size > 4 * 1024 * 1024) return { ok: false, error: 'This file is larger than 4 MB. Please choose a smaller one.' };
+    const data = await new Promise<string>((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
+      reader.onerror = () => resolve('');
+      reader.readAsDataURL(file);
+    });
+    return askAboutBooking('/api/db/files', booking, { action: 'add', name: file.name, data }, 'The document could not be saved. Please try again.');
+  };
+
+  const removeFile: AuthContextType['removeFile'] = (booking, file) =>
+    askAboutBooking('/api/db/files', booking, { action: 'remove', id: file.id }, 'The document could not be removed. Please try again.');
 
   return (
     <AuthContext.Provider
@@ -1072,6 +1161,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         addBooking,
         updateBooking,
         cancelBooking,
+        openedReferences,
+        sendTravellerMessage,
+        downloadFile,
+        addFile,
+        removeFile,
         desk,
         saveDeskItem,
         removeDeskItem,

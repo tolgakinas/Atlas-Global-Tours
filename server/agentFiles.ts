@@ -466,7 +466,7 @@ AddCharset utf-8 .md .txt .xml .json .html .csv
   # Booking records shared by travellers and staff, answered by bookings.php.
   RewriteRule ^api/db/bookings/?$ /bookings.php [L]
   RewriteRule ^api/db/bookings/([A-Za-z0-9-]+)/?$ /bookings.php?path=$1 [L]
-  RewriteRule ^api/db/(trips|desk|message|mail|accounts)/?$ /bookings.php?path=$1 [L]
+  RewriteRule ^api/db/(trips|desk|message|mail|accounts|files)/?$ /bookings.php?path=$1 [L]
   RewriteRule ^bookings\\.php$ - [L]
 
   # What the team changed in the admin panel (tours, homepage texts, reviews),
