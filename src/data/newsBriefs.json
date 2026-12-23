@@ -1,6 +1,31 @@
 {
-  "updatedAt": "2026-12-22T05:30:00Z",
+  "updatedAt": "2026-12-23T05:30:00Z",
   "items": [
+    {
+      "id": "brief-2026-12-21-edirne-palace-cihannuma-pavilion",
+      "title": "Edirne Palace tower restored after 150 years",
+      "summary": "Edirne's Cihannüma Pavilion, a tower of the Ottoman palace founded under Murad II and completed by Mehmed II, stands again beside the Selimiye Mosque after about 150 years in ruins. Restoration of the palace's main buildings is over 95% complete, with gardens, riverside walls and museum routes to follow, and opening to visitors targeted for late 2027.",
+      "sourceTitle": "Pavilion returns to Edirne skyline after 150 years",
+      "publisher": "Hürriyet Daily News",
+      "publisherUrl": "https://www.hurriyetdailynews.com",
+      "url": "https://www.hurriyetdailynews.com/pavilion-returns-to-edirne-skyline-after-150-years-230847",
+      "publishedAt": "2026-12-21T09:48:00Z",
+      "addedAt": "2026-12-23T05:30:00Z",
+      "image": "/images/envato/topkapi-gate.webp",
+      "imageAlt": "Gate of Topkapı Palace in Istanbul, another Ottoman palace begun under Mehmed II",
+      "keywords": [
+        "Türkiye",
+        "Edirne",
+        "Ottoman heritage",
+        "Restoration"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Edirne"
+      ]
+    },
     {
       "id": "brief-2026-12-21-cambasi-ski-season-opens",
       "title": "Black Sea ski season opens at Cambaşı plateau",
