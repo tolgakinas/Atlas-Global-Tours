@@ -34,7 +34,7 @@
     "lucide-react": "^0.546.0",
     "marked": "^18.4.1",
     "motion": "^12.23.24",
-    "nodemailer": "^10.6.7",
+    "nodemailer": "^10.6.11",
     "pg": "^8.23.1",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
