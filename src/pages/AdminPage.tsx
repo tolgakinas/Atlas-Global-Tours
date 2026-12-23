@@ -20,6 +20,7 @@ import {
   Star,
   Bed,
   Tag,
+  BellRing,
   LayoutDashboard,
   Lock,
   Menu,
@@ -54,6 +55,7 @@ import { followBasePrice } from '../utils/departurePricing';
 import { loadAdminSite, type AdminSiteData, type SaveResult } from '../utils/siteData';
 import { SalesOverview } from '../components/admin/SalesOverview';
 import { ReviewsPanel } from '../components/admin/ReviewsPanel';
+import { RemindersPanel } from '../components/admin/RemindersPanel';
 import { PromoCodesPanel } from '../components/admin/PromoCodesPanel';
 import { ToursPanel } from '../components/admin/ToursPanel';
 import { OldEdits } from '../components/admin/OldEdits';
@@ -74,6 +76,7 @@ type AdminSectionId =
   | 'site_content'
   | 'blog'
   | 'promo_codes'
+  | 'reminders'
   | 'advisor_bookings'
   | 'reviews'
   | 'team_access'
@@ -86,6 +89,7 @@ const SECTION_TITLES: Record<AdminSectionId, string> = {
   site_content: 'Homepage and contact details',
   blog: 'Journal & Soro Dispatches',
   promo_codes: 'Promo codes',
+  reminders: 'Reminder emails',
   advisor_bookings: 'Advisors & Finance',
   reviews: 'Reviews',
   team_access: 'Team & Access Control',
@@ -334,6 +338,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
       items: [
         { id: 'overview', label: 'Sales and payments', icon: <LayoutDashboard className="size-4" /> },
         { id: 'promo_codes', label: 'Promo codes', icon: <Tag className="size-4" /> },
+        { id: 'reminders', label: 'Reminder emails', icon: <BellRing className="size-4" /> },
         { id: 'reviews', label: 'Reviews', icon: <Star className="size-4" />, count: pendingReviews || undefined },
         {
           id: 'advisor_bookings',
@@ -609,6 +614,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
           {/* ============================================================== */}
           {/* TAB: PROMO CODES MANAGEMENT & GENERATOR                        */}
           {/* ============================================================== */}
+          {activeTab === 'reminders' && <RemindersPanel onBanner={triggerBanner} />}
           {activeTab === 'promo_codes' && (
             site ? <PromoCodesPanel promos={site.promos} bookings={bookings} onChanged={loadSite} onBanner={triggerBanner} /> : siteMissing
           )}
