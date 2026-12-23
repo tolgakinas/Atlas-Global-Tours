@@ -4,7 +4,6 @@ import {
   Layers,
   Calendar,
   Users,
-  Search,
   CheckCircle,
   Plus,
   Trash2,
@@ -16,15 +15,8 @@ import {
   X,
   ExternalLink,
   Briefcase,
-  CreditCard,
-  Building2,
-  Phone,
-  Mail,
   AlertCircle,
-  Clock,
-  Send,
   Printer,
-  Award,
   Star,
   Bed,
   Tag,
@@ -52,6 +44,8 @@ import { AdminEmailDiagnosticsCard } from '../components/AdminEmailDiagnosticsCa
 import { useReviews } from '../context/ReviewsContext';
 import { useBookingSync } from '../utils/useBookingSync';
 import { AdvisorClientVoucher } from '../components/AdvisorClientVoucher';
+import { AdvisorsPanel } from '../components/admin/AdvisorsPanel';
+import { commissionState } from '../utils/advisorMoney';
 import { AdminSoroJournalPanel } from '../components/AdminSoroJournalPanel';
 import { AdminMediaLibraryCard } from '../components/AdminMediaLibraryCard';
 import { AdminTeamRolesCard } from '../components/AdminTeamRolesCard';
@@ -66,7 +60,6 @@ import { OldEdits } from '../components/admin/OldEdits';
 import { Empty, PRIMARY, SECONDARY } from '../components/ops/OpsUi';
 import { AdminCockpitGate, type VerifiedAdminSession } from '../components/AdminCockpitGate';
 import { clearAdminSessionToken } from '../utils/adminSession';
-import { resolveTourCode } from '../utils/bookingReference';
 import { printBookingManifest, downloadBookingManifest } from '../utils/manifestPrint';
 
 interface AdminPageProps {
@@ -119,9 +112,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
   const {
     bookings,
     desk,
-    registeredAdvisors,
-    notifyFinanceForBooking,
-    advisorRegister,
     refreshFromDatabase,
     logout,
   } = useAuth();
@@ -206,115 +196,14 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
     };
   }, [cockpitSession, handleLockCockpit]);
 
-  // Advisor & B2B Bookings State
-  const [advisorSearch, setAdvisorSearch] = useState('');
-  const [advisorFinanceFilter, setAdvisorFinanceFilter] = useState<'All' | 'pending' | 'notified'>('All');
-  const [advisorStatusFilter, setAdvisorStatusFilter] = useState('All');
-  const [financeModalBooking, setFinanceModalBooking] = useState<Booking | null>(null);
-  const [financeNotes, setFinanceNotes] = useState('');
   const [manifestModalBooking, setManifestModalBooking] = useState<Booking | null>(null);
   const [adminManifestFeedback, setAdminManifestFeedback] = useState<string | null>(null);
   const [adminPrintingManifest, setAdminPrintingManifest] = useState(false);
   const [voucherModalBooking, setVoucherModalBooking] = useState<Booking | null>(null);
-  const [showAddAdvisorModal, setShowAddAdvisorModal] = useState(false);
-
-  // New Advisor Form State
-  const [newAdvName, setNewAdvName] = useState('');
-  const [newAdvEmail, setNewAdvEmail] = useState('');
-  const [newAdvAgency, setNewAdvAgency] = useState('');
-  const [newAdvIata, setNewAdvIata] = useState('');
-  const [newAdvPhone, setNewAdvPhone] = useState('');
-  const [newAdvCountry, setNewAdvCountry] = useState('United States');
-  const [newAdvCommission, setNewAdvCommission] = useState(20);
-
-  // Filtered Advisor Bookings & Statistics
-  const advisorBookings = useMemo(() => {
-    return bookings.filter((b) => b.isAdvisorBooking);
-  }, [bookings]);
-
-  const filteredAdvisorBookings = useMemo(() => {
-    const q = advisorSearch.toLowerCase();
-    return advisorBookings.filter((b) => {
-      const code = (b.tourCode || resolveTourCode(b)).toLowerCase();
-      const matchSearch =
-        b.reference.toLowerCase().includes(q) ||
-        code.includes(q) ||
-        b.leadName.toLowerCase().includes(q) ||
-        b.tourTitle.toLowerCase().includes(q) ||
-        (b.advisorDetails?.agencyName && b.advisorDetails.agencyName.toLowerCase().includes(q)) ||
-        (b.advisorDetails?.advisorName && b.advisorDetails.advisorName.toLowerCase().includes(q)) ||
-        (b.advisorDetails?.advisorEmail && b.advisorDetails.advisorEmail.toLowerCase().includes(q));
-
-      const matchFinance =
-        advisorFinanceFilter === 'All' ||
-        (advisorFinanceFilter === 'pending' && !b.advisorDetails?.financeNotified) ||
-        (advisorFinanceFilter === 'notified' && b.advisorDetails?.financeNotified);
-
-      const matchStatus =
-        advisorStatusFilter === 'All' || b.status === advisorStatusFilter;
-
-      return matchSearch && matchFinance && matchStatus;
-    });
-  }, [advisorBookings, advisorSearch, advisorFinanceFilter, advisorStatusFilter]);
-
-  const advisorStats = useMemo(() => {
-    const totalCount = advisorBookings.length;
-    const grossTotalCents = advisorBookings.reduce((sum, b) => sum + b.totalPriceCents, 0);
-    const commissionTotalCents = advisorBookings.reduce(
-      (sum, b) => sum + (b.advisorDetails?.commissionAmountCents || 0),
-      0
-    );
-    const netOperatorTotalCents = advisorBookings.reduce(
-      (sum, b) => sum + (b.advisorDetails?.netOperatorAmountCents || 0),
-      0
-    );
-    const pendingFinanceCount = advisorBookings.filter(
-      (b) => !b.advisorDetails?.financeNotified
-    ).length;
-
-    return {
-      totalCount,
-      grossTotalCents,
-      commissionTotalCents,
-      netOperatorTotalCents,
-      pendingFinanceCount,
-    };
-  }, [advisorBookings]);
-
-  // Handle Authorizing New Consultant
-  const handleCreateAdvisorSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newAdvName || !newAdvEmail || !newAdvAgency) return;
-
-    advisorRegister({
-      name: newAdvName,
-      email: newAdvEmail,
-      agencyName: newAdvAgency,
-      iataClia: newAdvIata || 'IATA-VERIFIED',
-      phone: newAdvPhone,
-      country: newAdvCountry,
-      defaultCommissionRate: newAdvCommission,
-    });
-
-    triggerBanner(`Authorized Travel Consultant "${newAdvName}" (${newAdvAgency}) registered successfully!`);
-    setShowAddAdvisorModal(false);
-    setNewAdvName('');
-    setNewAdvEmail('');
-    setNewAdvAgency('');
-    setNewAdvIata('');
-    setNewAdvPhone('');
-  };
-
-  // Handle Dispatching Finance Notification
-  const handleSendFinanceNotification = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!financeModalBooking) return;
-
-    notifyFinanceForBooking(financeModalBooking.reference, financeNotes);
-    triggerBanner(`Finance Department successfully notified for booking ref: ${financeModalBooking.reference}`);
-    setFinanceModalBooking(null);
-    setFinanceNotes('');
-  };
+  const advisorsUnpaid = useMemo(
+    () => bookings.filter((b) => b.isAdvisorBooking && commissionState(b) === 'expected').length,
+    [bookings]
+  );
 
   // Modals state
   const [editingTour, setEditingTour] = useState<Tour | null>(null);
@@ -450,7 +339,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
           id: 'advisor_bookings',
           label: 'Advisors and finance',
           icon: <Briefcase className="size-4" />,
-          count: advisorStats.pendingFinanceCount || undefined,
+          count: advisorsUnpaid || undefined,
         },
       ],
     },
@@ -1798,410 +1687,16 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
         )}
 
         {/* ============================================================== */}
-        {/* TAB 3: CONSULTANT / ADVISOR BOOKINGS & FINANCE RECONCILIATION */}
+        {/* TAB 3: ADVISORS AND THEIR BOOKINGS */}
         {/* ============================================================== */}
         {activeTab === 'advisor_bookings' && (
-          <div className="mt-6 space-y-8">
-            {/* 1. Header Metrics Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-              <div className="rounded-xl border border-border bg-card p-4 shadow-xs">
-                <span className="text-[0.68rem] uppercase font-bold tracking-wider text-muted-foreground block">
-                  Advisor Bookings
-                </span>
-                <span className="font-display text-2xl font-bold text-foreground mt-1 block">
-                  {advisorStats.totalCount}
-                </span>
-                <span className="text-[0.65rem] text-muted-foreground mt-0.5 block">
-                  From {registeredAdvisors.length} registered agencies
-                </span>
-              </div>
-
-              <div className="rounded-xl border border-border bg-card p-4 shadow-xs">
-                <span className="text-[0.68rem] uppercase font-bold tracking-wider text-muted-foreground block">
-                  Gross B2B Volume
-                </span>
-                <span className="font-display text-2xl font-bold text-foreground mt-1 block">
-                  {formatPrice(advisorStats.grossTotalCents)}
-                </span>
-                <span className="text-[0.65rem] text-muted-foreground mt-0.5 block">
-                  Retail client value
-                </span>
-              </div>
-
-              <div className="rounded-xl border border-primary/30 bg-primary/5 p-4 shadow-xs">
-                <span className="text-[0.68rem] uppercase font-bold tracking-wider text-primary block">
-                  Advisor Commission (0-20%)
-                </span>
-                <span className="font-display text-2xl font-bold text-primary mt-1 block">
-                  {formatPrice(advisorStats.commissionTotalCents)}
-                </span>
-                <span className="text-[0.65rem] text-primary/80 mt-0.5 block">
-                  Retained by travel agencies
-                </span>
-              </div>
-
-              <div className="rounded-xl border border-border bg-card p-4 shadow-xs">
-                <span className="text-[0.68rem] uppercase font-bold tracking-wider text-muted-foreground block">
-                  Net Operator Collections
-                </span>
-                <span className="font-display text-2xl font-bold text-foreground mt-1 block">
-                  {formatPrice(advisorStats.netOperatorTotalCents)}
-                </span>
-                <span className="text-[0.65rem] text-muted-foreground mt-0.5 block">
-                  Collected via agency card
-                </span>
-              </div>
-
-              <div className={`rounded-xl border p-4 shadow-xs ${
-                advisorStats.pendingFinanceCount > 0
-                  ? 'border-amber-300 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200'
-                  : 'border-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200'
-              }`}>
-                <span className="text-[0.68rem] uppercase font-bold tracking-wider block">
-                  Finance Notice Status
-                </span>
-                <span className="font-display text-2xl font-bold mt-1 block">
-                  {advisorStats.pendingFinanceCount === 0 ? 'All Reconciled' : `${advisorStats.pendingFinanceCount} Pending`}
-                </span>
-                <span className="text-[0.65rem] mt-0.5 block opacity-90">
-                  {advisorStats.pendingFinanceCount === 0
-                    ? 'All notified to finance desk'
-                    : 'Requires notice to finance@'}
-                </span>
-              </div>
-            </div>
-
-            {/* 2. Filter & Action Toolbar */}
-            <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between rounded-xl border border-border bg-card p-4 shadow-xs">
-              <div className="relative flex-1 max-w-md">
-                <Search className="absolute left-3 top-2.5 size-4 text-muted-foreground" />
-                <input
-                  type="text"
-                  value={advisorSearch}
-                  onChange={(e) => setAdvisorSearch(e.target.value)}
-                  placeholder="Search by reference, agency, advisor, client or tour..."
-                  className="w-full rounded-md border border-input bg-background pl-9 pr-3 py-2 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
-                />
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2.5">
-                <select
-                  value={advisorFinanceFilter}
-                  onChange={(e) => setAdvisorFinanceFilter(e.target.value as any)}
-                  className="rounded-md border border-input bg-background px-3 py-2 text-xs font-semibold text-foreground"
-                >
-                  <option value="All">All Finance Statuses</option>
-                  <option value="pending">Pending Finance Notice (Action Needed)</option>
-                  <option value="notified">Finance Department Notified</option>
-                </select>
-
-                <select
-                  value={advisorStatusFilter}
-                  onChange={(e) => setAdvisorStatusFilter(e.target.value)}
-                  className="rounded-md border border-input bg-background px-3 py-2 text-xs font-medium text-foreground"
-                >
-                  <option value="All">All Booking Statuses</option>
-                  <option value="confirmed">Confirmed</option>
-                  <option value="pending">Pending</option>
-                  <option value="cancelled">Cancelled</option>
-                </select>
-
-                <button
-                  onClick={() => setShowAddAdvisorModal(true)}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3.5 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer shadow-xs"
-                >
-                  <Plus className="size-3.5" />
-                  <span>Authorize New Consultant</span>
-                </button>
-              </div>
-            </div>
-
-            {/* 3. Consultant Bookings Table */}
-            <div className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
-              <div className="border-b border-border bg-muted/40 px-5 py-3.5 flex items-center justify-between">
-                <div>
-                  <h3 className="font-display font-bold text-sm text-foreground flex items-center gap-2">
-                    <Briefcase className="size-4 text-primary" />
-                    <span>Travel Consultant Bookings & Financial Remittances</span>
-                  </h3>
-                  <p className="text-[0.7rem] text-muted-foreground">
-                    Observe commissions (0-20% flexible), agency credit/debit card collections, traveler manifests & finance notices.
-                  </p>
-                </div>
-                <span className="text-xs font-mono font-semibold text-muted-foreground">
-                  Showing {filteredAdvisorBookings.length} of {advisorBookings.length}
-                </span>
-              </div>
-
-              {filteredAdvisorBookings.length === 0 ? (
-                <div className="py-12 text-center text-xs text-muted-foreground">
-                  No travel consultant bookings match your filters.
-                </div>
-              ) : (
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
-                    <thead className="border-b border-border bg-muted/50 font-semibold text-muted-foreground">
-                      <tr>
-                        <th className="px-4 py-3">Reference & Date</th>
-                        <th className="px-4 py-3">Travel Consultant & Agency</th>
-                        <th className="px-4 py-3">Tour Expedition & Departure</th>
-                        <th className="px-4 py-3">Pax & Clients</th>
-                        <th className="px-4 py-3">Commercial Breakdown</th>
-                        <th className="px-4 py-3">Payment Remittance</th>
-                        <th className="px-4 py-3">Finance Status</th>
-                        <th className="px-4 py-3 text-right">Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-border font-medium">
-                      {filteredAdvisorBookings.map((b) => {
-                        const details = b.advisorDetails;
-                        const isNotified = details?.financeNotified;
-
-                        return (
-                          <tr key={b.id} className="hover:bg-muted/30 transition-colors">
-                            {/* Reference */}
-                            <td className="px-4 py-3 whitespace-nowrap">
-                              <span className="font-mono font-bold text-primary block">
-                                {b.reference}
-                              </span>
-                              <span className="inline-flex items-center rounded bg-muted text-foreground border border-border font-mono text-[0.62rem] font-bold px-1.5 py-0.2 my-0.5 mr-1">
-                                {b.tourCode || resolveTourCode(b)}
-                              </span>
-                              <span className="inline-flex items-center gap-1 rounded bg-primary/10 text-primary border border-primary/20 text-[0.6rem] font-bold px-1.5 py-0.2 my-0.5">
-                                <Briefcase className="size-2.5" /> B2B Partner
-                              </span>
-                              <span className="text-[0.65rem] text-muted-foreground block">
-                                {new Date(b.createdAt).toLocaleDateString()}
-                              </span>
-                            </td>
-
-                            {/* Consultant & Agency */}
-                            <td className="px-4 py-3">
-                              <div className="space-y-0.5">
-                                <span className="font-bold text-foreground block">
-                                  {details?.advisorName || 'Authorized Consultant'}
-                                </span>
-                                <span className="text-[0.7rem] text-primary font-semibold flex items-center gap-1">
-                                  <Building2 className="size-3" />
-                                  {details?.agencyName}
-                                </span>
-                                <span className="text-[0.65rem] text-muted-foreground block font-mono">
-                                  {details?.advisorEmail}
-                                </span>
-                                {details?.iataCliaNumber && (
-                                  <span className="text-[0.62rem] text-muted-foreground block">
-                                    ID: {details.iataCliaNumber}
-                                  </span>
-                                )}
-                              </div>
-                            </td>
-
-                            {/* Tour & Date */}
-                            <td className="px-4 py-3">
-                              <span className="font-semibold text-foreground line-clamp-1">
-                                {b.tourTitle}
-                              </span>
-                              <div className="mt-1 flex items-center gap-1.5 text-[0.68rem] text-muted-foreground">
-                                <Calendar className="size-3 text-primary" />
-                                <span className="font-mono font-bold text-foreground">{b.departureDate}</span>
-                              </div>
-                            </td>
-
-                            {/* Pax & Clients */}
-                            <td className="px-4 py-3 whitespace-nowrap">
-                              <span className="font-bold text-foreground block">
-                                {b.guests} Pax ({b.leadName})
-                              </span>
-                              <button
-                                onClick={() => setManifestModalBooking(b)}
-                                className="mt-1 text-[0.65rem] font-bold text-primary hover:underline flex items-center gap-1 cursor-pointer"
-                              >
-                                <Users className="size-3" />
-                                View Full Manifest
-                              </button>
-                            </td>
-
-                            {/* Financials & Commission */}
-                            <td className="px-4 py-3 whitespace-nowrap">
-                              <div className="space-y-0.5">
-                                <span className="text-muted-foreground text-[0.68rem] block">
-                                  Gross: <strong className="text-foreground">{formatPrice(b.totalPriceCents, b.currency)}</strong>
-                                </span>
-                                <span className="text-primary font-bold block text-[0.7rem]">
-                                  {details?.commissionRatePercent}% Comm: {formatPrice(details?.commissionAmountCents || 0, b.currency)}
-                                </span>
-                                <span className="text-foreground font-mono text-[0.7rem] block">
-                                  Net Remitted: <strong>{formatPrice(details?.netOperatorAmountCents || 0, b.currency)}</strong>
-                                </span>
-                              </div>
-                            </td>
-
-                            {/* Payment */}
-                            <td className="px-4 py-3 whitespace-nowrap">
-                              <div className="space-y-0.5">
-                                <span className="capitalize text-[0.68rem] font-semibold text-foreground flex items-center gap-1">
-                                  <CreditCard className="size-3 text-emerald-600" />
-                                  {details?.paymentMethod?.replace('_', ' ') || 'Credit Card'}
-                                </span>
-                                <span className="text-[0.65rem] font-mono text-muted-foreground block">
-                                  •••• {details?.cardLast4 || '4242'}
-                                </span>
-                                <span className="text-[0.62rem] text-muted-foreground block truncate max-w-[120px]">
-                                  {details?.cardholderName || 'Agency Card'}
-                                </span>
-                              </div>
-                            </td>
-
-                            {/* Finance Status */}
-                            <td className="px-4 py-3 whitespace-nowrap">
-                              {isNotified ? (
-                                <div className="space-y-1">
-                                  <span className="rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 px-2.5 py-0.5 text-[0.65rem] font-bold inline-flex items-center gap-1 border border-emerald-300">
-                                    <Check className="size-3" /> Finance Notified
-                                  </span>
-                                  {details?.financeNotifiedAt && (
-                                    <span className="text-[0.62rem] text-muted-foreground block">
-                                      {new Date(details.financeNotifiedAt).toLocaleDateString()}
-                                    </span>
-                                  )}
-                                </div>
-                              ) : (
-                                <div className="space-y-1">
-                                  <span className="rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 px-2.5 py-0.5 text-[0.65rem] font-bold inline-flex items-center gap-1 border border-amber-300">
-                                    <Clock className="size-3" /> Pending Notice
-                                  </span>
-                                  <button
-                                    onClick={() => {
-                                      setFinanceModalBooking(b);
-                                      setFinanceNotes(
-                                        `Booking ${b.reference}: Net payment of ${formatPrice(details?.netOperatorAmountCents || 0, b.currency)} received from ${details?.agencyName} (${details?.commissionRatePercent}% commission retained). Please reconcile ledger.`
-                                      );
-                                    }}
-                                    className="text-[0.65rem] text-primary font-bold hover:underline block cursor-pointer"
-                                  >
-                                    Notify Finance Now
-                                  </button>
-                                </div>
-                              )}
-                            </td>
-
-                            {/* Actions */}
-                            <td className="px-4 py-3 text-right whitespace-nowrap">
-                              <div className="flex items-center justify-end gap-1.5">
-                                {/* Notify Finance Button */}
-                                <button
-                                  onClick={() => {
-                                    setFinanceModalBooking(b);
-                                    setFinanceNotes(
-                                      `Booking ${b.reference}: Net payment of ${formatPrice(details?.netOperatorAmountCents || 0, b.currency)} received from ${details?.agencyName} (${details?.commissionRatePercent}% commission retained). Please reconcile ledger.`
-                                    );
-                                  }}
-                                  className={`inline-flex items-center gap-1 rounded px-2.5 py-1 text-[0.7rem] font-semibold transition-colors cursor-pointer border ${
-                                    isNotified
-                                      ? 'bg-muted text-foreground hover:bg-muted/80 border-border'
-                                      : 'bg-primary text-primary-foreground hover:bg-primary/90 border-primary shadow-xs'
-                                  }`}
-                                  title="Send or update Finance Department reconciliation notice"
-                                >
-                                  <Send className="size-3" />
-                                  <span>{isNotified ? 'Re-notify' : 'Notify Finance'}</span>
-                                </button>
-
-                                {/* Price-Free Client Voucher */}
-                                <button
-                                  onClick={() => setVoucherModalBooking(b)}
-                                  className="inline-flex items-center gap-1 rounded bg-card border border-border px-2.5 py-1 text-[0.7rem] font-semibold text-foreground hover:bg-muted transition-colors cursor-pointer"
-                                  title="Generate Price-Free Client Voucher"
-                                >
-                                  <Printer className="size-3 text-emerald-600" />
-                                  <span>Voucher</span>
-                                </button>
-
-                                {/* Full Manifest */}
-                                <button
-                                  onClick={() => setManifestModalBooking(b)}
-                                  className="inline-flex items-center gap-1 rounded bg-card border border-border px-2.5 py-1 text-[0.7rem] font-semibold text-foreground hover:bg-muted transition-colors cursor-pointer"
-                                  title="View Passenger & Client Manifest"
-                                >
-                                  <FileText className="size-3 text-primary" />
-                                  <span>Manifest</span>
-                                </button>
-                              </div>
-                            </td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-            </div>
-
-            {/* 4. Registered Travel Consultants & Agencies Roster */}
-            <div className="rounded-xl border border-border bg-card p-6 shadow-xs space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-border pb-3">
-                <div>
-                  <h3 className="font-display font-bold text-base text-foreground flex items-center gap-2">
-                    <Award className="size-4 text-primary" />
-                    <span>Authorized Travel Consultants & Registered Agencies</span>
-                  </h3>
-                  <p className="text-xs text-muted-foreground mt-0.5">
-                    Authorized consultant accounts permitted to access the B2B portal with flexible 0-20% commission rates.
-                  </p>
-                </div>
-
-                <button
-                  onClick={() => setShowAddAdvisorModal(true)}
-                  className="rounded-md bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground px-3.5 py-1.5 text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5 self-start sm:self-auto"
-                >
-                  <Plus className="size-3.5" />
-                  <span>Register Consultant</span>
-                </button>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {registeredAdvisors.map((adv) => (
-                  <div
-                    key={adv.id}
-                    className="rounded-xl border border-border/80 bg-muted/20 p-4 space-y-2 hover:border-primary/40 transition-colors"
-                  >
-                    <div className="flex items-start justify-between">
-                      <div>
-                        <strong className="text-sm font-bold text-foreground block">
-                          {adv.name}
-                        </strong>
-                        <span className="text-xs text-primary font-semibold flex items-center gap-1">
-                          <Building2 className="size-3" />
-                          {adv.agencyName}
-                        </span>
-                      </div>
-                      <span className="rounded-full bg-primary/10 text-primary border border-primary/20 px-2 py-0.5 text-[0.62rem] font-bold">
-                        {adv.defaultCommissionRate}% Comm
-                      </span>
-                    </div>
-
-                    <div className="text-xs space-y-1 text-muted-foreground pt-1 border-t border-border/60">
-                      <div className="flex items-center gap-1.5">
-                        <Mail className="size-3 text-muted-foreground" />
-                        <span className="font-mono text-[0.7rem] text-foreground">{adv.email}</span>
-                      </div>
-                      {adv.phone && (
-                        <div className="flex items-center gap-1.5">
-                          <Phone className="size-3 text-muted-foreground" />
-                          <span className="text-[0.7rem]">{adv.phone}</span>
-                        </div>
-                      )}
-                      {adv.iataClia && (
-                        <div className="text-[0.68rem] text-muted-foreground">
-                          ID: <span className="font-mono font-semibold text-foreground">{adv.iataClia}</span> · {adv.country || 'Global'}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+          <AdvisorsPanel
+            bookings={bookings}
+            onBanner={triggerBanner}
+            onOpenTeam={() => setActiveTab('team_access')}
+            onVoucher={setVoucherModalBooking}
+            onClients={setManifestModalBooking}
+          />
         )}
 
         {/* ============================================================== */}
@@ -2837,136 +2332,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
       )}
 
       {/* ============================================================== */}
-      {/* MODAL: NOTIFY FINANCE DEPARTMENT                               */}
-      {/* ============================================================== */}
-      {financeModalBooking && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/75 backdrop-blur-xs p-4 overflow-y-auto">
-          <div className="relative w-full max-w-lg rounded-2xl bg-card border border-border p-6 shadow-2xl my-8">
-            <button
-              onClick={() => setFinanceModalBooking(null)}
-              className="absolute right-4 top-4 rounded-full p-1 text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
-            >
-              <X className="size-5" />
-            </button>
-
-            <div className="flex items-center gap-2.5 text-primary mb-2">
-              <div className="rounded-lg bg-primary/10 p-2 border border-primary/20">
-                <Send className="size-5 text-primary" />
-              </div>
-              <div>
-                <h3 className="font-display text-base font-bold text-foreground">
-                  Notify Finance Department
-                </h3>
-                <span className="text-[0.7rem] text-muted-foreground">
-                  Booking Ref: <strong className="font-mono text-primary">{financeModalBooking.reference}</strong>
-                </span>
-              </div>
-            </div>
-
-            {/* Financial Reconciliation Summary */}
-            <div className="mt-4 rounded-xl border border-border bg-muted/30 p-3.5 space-y-2 text-xs">
-              <div className="flex justify-between items-center pb-2 border-b border-border/60">
-                <span className="text-muted-foreground">Agency & Consultant:</span>
-                <span className="font-bold text-foreground">
-                  {financeModalBooking.advisorDetails?.agencyName} ({financeModalBooking.advisorDetails?.advisorName})
-                </span>
-              </div>
-
-              <div className="flex justify-between items-center">
-                <span className="text-muted-foreground">Tour Expedition:</span>
-                <span className="font-semibold text-foreground truncate max-w-[220px]">
-                  {financeModalBooking.tourTitle}
-                </span>
-              </div>
-
-              <div className="flex justify-between items-center">
-                <span className="text-muted-foreground">Departure Date:</span>
-                <span className="font-mono font-bold text-foreground">
-                  {financeModalBooking.departureDate} ({financeModalBooking.guests} pax)
-                </span>
-              </div>
-
-              <div className="flex justify-between items-center">
-                <span className="text-muted-foreground">Gross Retail Price:</span>
-                <span className="font-semibold text-foreground">
-                  {formatPrice(financeModalBooking.totalPriceCents, financeModalBooking.currency)}
-                </span>
-              </div>
-
-              <div className="flex justify-between items-center text-primary font-bold">
-                <span>Advisor Retained Comm ({financeModalBooking.advisorDetails?.commissionRatePercent}%):</span>
-                <span>
-                  {formatPrice(financeModalBooking.advisorDetails?.commissionAmountCents || 0, financeModalBooking.currency)}
-                </span>
-              </div>
-
-              <div className="flex justify-between items-center pt-2 border-t border-border/60 text-sm font-bold text-foreground">
-                <span>Net Operator Collected:</span>
-                <span className="font-mono text-emerald-600">
-                  {formatPrice(financeModalBooking.advisorDetails?.netOperatorAmountCents || 0, financeModalBooking.currency)}
-                </span>
-              </div>
-
-              <div className="text-[0.68rem] text-muted-foreground flex items-center gap-1.5 pt-1">
-                <CreditCard className="size-3 text-emerald-600" />
-                <span>
-                  Paid via agency {financeModalBooking.advisorDetails?.paymentMethod === 'debit_card' ? 'Debit Card' : 'Credit Card'} (•••• {financeModalBooking.advisorDetails?.cardLast4 || '4242'})
-                </span>
-              </div>
-            </div>
-
-            <form onSubmit={handleSendFinanceNotification} className="mt-4 space-y-4 text-xs">
-              <div>
-                <label className="block uppercase font-bold text-muted-foreground mb-1">
-                  Recipient Dispatch Address
-                </label>
-                <div className="relative">
-                  <Mail className="absolute left-3 top-2.5 size-4 text-muted-foreground" />
-                  <input
-                    type="email"
-                    readOnly
-                    value="finance@atlasglobaltours.com"
-                    className="w-full rounded-md border border-input bg-muted pl-9 pr-3 py-2 text-foreground font-mono font-semibold"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block uppercase font-bold text-muted-foreground mb-1">
-                  Reconciliation Notes & Memo for Finance Desk
-                </label>
-                <textarea
-                  rows={4}
-                  required
-                  value={financeNotes}
-                  onChange={(e) => setFinanceNotes(e.target.value)}
-                  placeholder="Enter invoice reference, ledger code, or specific accounting reconciliation instructions..."
-                  className="w-full rounded-md border border-input bg-background p-2.5 text-foreground focus:outline-none focus:ring-1 focus:ring-primary leading-relaxed"
-                />
-              </div>
-
-              <div className="flex justify-end gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setFinanceModalBooking(null)}
-                  className="rounded-md border border-input px-3.5 py-2 font-semibold text-foreground hover:bg-muted cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="rounded-md bg-primary px-5 py-2 font-bold text-primary-foreground hover:bg-primary/90 cursor-pointer shadow-xs flex items-center gap-1.5"
-                >
-                  <Send className="size-3.5" />
-                  <span>Transmit to Finance Department</span>
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* ============================================================== */}
       {/* MODAL: PASSENGER & CLIENT MANIFEST                             */}
       {/* ============================================================== */}
       {manifestModalBooking && (
@@ -3022,20 +2387,20 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                       <div>
                         <span className="text-muted-foreground block text-[0.65rem] uppercase font-bold">DOB</span>
-                        <span className="font-mono text-foreground font-semibold">{pax.dob || 'On file'}</span>
+                        <span className="font-mono text-foreground font-semibold">{pax.dob || 'Not given'}</span>
                       </div>
                       <div>
                         <span className="text-muted-foreground block text-[0.65rem] uppercase font-bold">Gender</span>
-                        <span className="text-foreground">{pax.gender || 'Specified'}</span>
+                        <span className="text-foreground">{pax.gender || 'Not given'}</span>
                       </div>
                       <div>
                         <span className="text-muted-foreground block text-[0.65rem] uppercase font-bold">Passport Number</span>
-                        <span className="font-mono font-bold text-foreground">{pax.passportNumber || 'On file'}</span>
+                        <span className="font-mono font-bold text-foreground">{pax.passportNumber || 'Not given'}</span>
                       </div>
                       <div>
                         <span className="text-muted-foreground block text-[0.65rem] uppercase font-bold">Passport Expiry</span>
                         <span className="font-mono text-foreground">
-                          {pax.passportExpiry || 'Valid'} ({pax.passportCountry || 'Intl'})
+                          {pax.passportExpiry || 'not given'} ({pax.passportCountry || 'country not given'})
                         </span>
                       </div>
                     </div>
@@ -3043,11 +2408,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 border-t border-border/40">
                       <div>
                         <span className="text-muted-foreground block text-[0.65rem] uppercase font-bold">Food & Dietary Requirements</span>
-                        <span className="text-primary font-semibold">{pax.dietaryRequirements || 'Standard Dining'}</span>
+                        <span className="text-primary font-semibold">{pax.dietaryRequirements || 'Not given'}</span>
                       </div>
                       <div>
                         <span className="text-muted-foreground block text-[0.65rem] uppercase font-bold">Medical & Health Notes</span>
-                        <span className="text-foreground">{pax.medicalConditions || 'No medical alerts'}</span>
+                        <span className="text-foreground">{pax.medicalConditions || 'Not given'}</span>
                       </div>
                     </div>
 
@@ -3155,156 +2520,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
           booking={voucherModalBooking}
           onClose={() => setVoucherModalBooking(null)}
         />
-      )}
-
-      {/* ============================================================== */}
-      {/* MODAL: AUTHORIZE NEW TRAVEL CONSULTANT                         */}
-      {/* ============================================================== */}
-      {showAddAdvisorModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/75 backdrop-blur-xs p-4 overflow-y-auto">
-          <div className="relative w-full max-w-lg rounded-2xl bg-card border border-border p-6 shadow-2xl my-8">
-            <button
-              onClick={() => setShowAddAdvisorModal(false)}
-              className="absolute right-4 top-4 rounded-full p-1 text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
-            >
-              <X className="size-5" />
-            </button>
-
-            <div className="flex items-center gap-2.5 text-primary mb-3">
-              <div className="rounded-lg bg-primary/10 p-2 border border-primary/20">
-                <Briefcase className="size-5 text-primary" />
-              </div>
-              <div>
-                <h3 className="font-display text-base font-bold text-foreground">
-                  Authorize Travel Consultant
-                </h3>
-                <span className="text-[0.7rem] text-muted-foreground">
-                  Grant B2B partner access with 0-20% flexible commission privileges
-                </span>
-              </div>
-            </div>
-
-            <form onSubmit={handleCreateAdvisorSubmit} className="space-y-4 text-xs">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block uppercase font-bold text-muted-foreground mb-1">
-                    Consultant Full Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={newAdvName}
-                    onChange={(e) => setNewAdvName(e.target.value)}
-                    placeholder="e.g. Sarah Jenkins"
-                    className="w-full rounded-md border border-input bg-background p-2 text-foreground font-semibold"
-                  />
-                </div>
-
-                <div>
-                  <label className="block uppercase font-bold text-muted-foreground mb-1">
-                    Authorized Email *
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    value={newAdvEmail}
-                    onChange={(e) => setNewAdvEmail(e.target.value)}
-                    placeholder="e.g. advisor@luxetravel.com"
-                    className="w-full rounded-md border border-input bg-background p-2 text-foreground font-semibold"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block uppercase font-bold text-muted-foreground mb-1">
-                    Travel Agency Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={newAdvAgency}
-                    onChange={(e) => setNewAdvAgency(e.target.value)}
-                    placeholder="e.g. Virtuoso Member Agency"
-                    className="w-full rounded-md border border-input bg-background p-2 text-foreground"
-                  />
-                </div>
-
-                <div>
-                  <label className="block uppercase font-bold text-muted-foreground mb-1">
-                    IATA / CLIA / ARC / True ID
-                  </label>
-                  <input
-                    type="text"
-                    value={newAdvIata}
-                    onChange={(e) => setNewAdvIata(e.target.value)}
-                    placeholder="e.g. IATA-0928419"
-                    className="w-full rounded-md border border-input bg-background p-2 text-foreground font-mono"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div>
-                  <label className="block uppercase font-bold text-muted-foreground mb-1">
-                    Agency Phone
-                  </label>
-                  <input
-                    type="tel"
-                    value={newAdvPhone}
-                    onChange={(e) => setNewAdvPhone(e.target.value)}
-                    placeholder="+1 (212) 555-0199"
-                    className="w-full rounded-md border border-input bg-background p-2 text-foreground"
-                  />
-                </div>
-
-                <div>
-                  <label className="block uppercase font-bold text-muted-foreground mb-1">
-                    Country
-                  </label>
-                  <input
-                    type="text"
-                    value={newAdvCountry}
-                    onChange={(e) => setNewAdvCountry(e.target.value)}
-                    className="w-full rounded-md border border-input bg-background p-2 text-foreground"
-                  />
-                </div>
-
-                <div>
-                  <label className="block uppercase font-bold text-muted-foreground mb-1">
-                    Default Commission (%)
-                  </label>
-                  <select
-                    value={newAdvCommission}
-                    onChange={(e) => setNewAdvCommission(Number(e.target.value))}
-                    className="w-full rounded-md border border-input bg-background p-2 text-foreground font-bold"
-                  >
-                    <option value={20}>20% (Full Standard)</option>
-                    <option value={15}>15%</option>
-                    <option value={12}>12%</option>
-                    <option value={10}>10%</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="flex justify-end gap-2 pt-2 border-t border-border mt-4">
-                <button
-                  type="button"
-                  onClick={() => setShowAddAdvisorModal(false)}
-                  className="rounded-md border border-input px-3.5 py-2 font-semibold text-foreground hover:bg-muted cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="rounded-md bg-primary px-5 py-2 font-bold text-primary-foreground hover:bg-primary/90 cursor-pointer shadow-xs"
-                >
-                  Authorize Consultant
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
       )}
 
       {/* Focused Modal: Per-Departure & Seasonal / Holiday Pricing */}

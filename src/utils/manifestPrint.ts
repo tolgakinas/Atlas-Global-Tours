@@ -181,8 +181,8 @@ export function buildDepartureManifestHtml(
               .map(
                 (pax, idx) =>
                   `<div class="sub">${idx + 1}. ${escapeHtml(pax.fullName)} · PP: <span class="mono">${escapeHtml(
-                    pax.passportNumber || 'On file'
-                  )}</span> (Exp ${escapeHtml(pax.passportExpiry || 'Valid')})${
+                    pax.passportNumber || 'Not given'
+                  )}</span> (Exp ${escapeHtml(pax.passportExpiry || 'not given')})${
                     pax.insuranceProvider
                       ? ` · Ins: ${escapeHtml(pax.insuranceProvider)} #${escapeHtml(
                           pax.insurancePolicyNumber || ''
@@ -197,8 +197,8 @@ export function buildDepartureManifestHtml(
                   (c, idx) =>
                     `<div class="sub">${idx + 1}. ${escapeHtml(
                       `${c.firstName} ${c.middleName ? `${c.middleName} ` : ''}${c.lastName}`
-                    )} · PP: <span class="mono">${escapeHtml(c.passportNumber || 'On file')}</span> (Exp ${escapeHtml(
-                      c.passportExpiry || 'Valid'
+                    )} · PP: <span class="mono">${escapeHtml(c.passportNumber || 'Not given')}</span> (Exp ${escapeHtml(
+                      c.passportExpiry || 'not given'
                     )})</div>`
                 )
                 .join('')
@@ -212,7 +212,7 @@ export function buildDepartureManifestHtml(
 
       const emergency = b.emergencyContactName
         ? `${escapeHtml(b.emergencyContactName)} (${escapeHtml(b.emergencyContactPhone || '')})`
-        : 'On file';
+        : 'Not given';
 
       return `
         <tr>
@@ -229,7 +229,7 @@ export function buildDepartureManifestHtml(
           </td>
           <td class="mono">${escapeHtml(b.leadPhone || b.leadEmail)}</td>
           <td class="mono">${escapeHtml(b.guests)} pax</td>
-          <td>${escapeHtml(b.dietaryNotes || b.specialRequests || 'Standard')}</td>
+          <td>${escapeHtml(b.dietaryNotes || b.specialRequests || 'Not given')}</td>
           <td>${emergency}</td>
         </tr>
       `;
@@ -334,18 +334,18 @@ export function buildBookingManifestHtml(booking: Booking, isDayTour: boolean): 
           ${c.email ? `<div class="sub">${escapeHtml(c.email)}</div>` : ''}
         </td>
         <td>
-          <span class="mono">${escapeHtml(c.dob || 'On file')}</span>
-          <div class="sub">${escapeHtml(c.gender || 'Specified')}</div>
+          <span class="mono">${escapeHtml(c.dob || 'Not given')}</span>
+          <div class="sub">${escapeHtml(c.gender || 'Not given')}</div>
         </td>
         <td>
-          <strong class="mono">${escapeHtml(c.passportNumber || 'On file')}</strong>
-          <div class="sub">Exp: ${escapeHtml(c.passportExpiry || 'Valid')} (${escapeHtml(
-            c.passportCountry || 'Intl'
+          <strong class="mono">${escapeHtml(c.passportNumber || 'Not given')}</strong>
+          <div class="sub">Exp: ${escapeHtml(c.passportExpiry || 'not given')} (${escapeHtml(
+            c.passportCountry || 'country not given'
           )})</div>
         </td>
         <td>${isDayTour ? 'Day Excursion (No Rooming)' : escapeHtml(c.roomPreference || 'Double')}</td>
-        <td class="alert">${escapeHtml(c.dietaryRequirements || 'Standard')}</td>
-        <td>${escapeHtml(c.medicalConditions || 'None reported')}</td>
+        <td class="alert">${escapeHtml(c.dietaryRequirements || 'Not given')}</td>
+        <td>${escapeHtml(c.medicalConditions || 'Not given')}</td>
       </tr>
     `
       )
@@ -373,23 +373,23 @@ export function buildBookingManifestHtml(booking: Booking, isDayTour: boolean): 
           <strong>${idx + 1}. ${escapeHtml(t.fullName)}</strong>
           ${t.phone ? `<div class="sub mono">${escapeHtml(t.phone)}</div>` : ''}
         </td>
-        <td class="mono">${escapeHtml(t.dateOfBirth || 'On file')}</td>
+        <td class="mono">${escapeHtml(t.dateOfBirth || 'Not given')}</td>
         <td>
-          <strong class="mono">${escapeHtml(t.passportNumber || 'On file')}</strong>
-          <div class="sub">Exp: ${escapeHtml(t.passportExpiry || 'Valid')} (${escapeHtml(
+          <strong class="mono">${escapeHtml(t.passportNumber || 'Not given')}</strong>
+          <div class="sub">Exp: ${escapeHtml(t.passportExpiry || 'not given')} (${escapeHtml(
             t.nationality || 'Intl'
           )})</div>
         </td>
-        <td class="alert">${escapeHtml(t.dietaryNotes || booking.dietaryNotes || 'Standard')}</td>
+        <td class="alert">${escapeHtml(t.dietaryNotes || booking.dietaryNotes || 'Not given')}</td>
         <td>${
           t.insuranceProvider
             ? `${escapeHtml(t.insuranceProvider)} #${escapeHtml(t.insurancePolicyNumber || '')}`
-            : 'On file'
+            : 'Not given'
         }</td>
         <td>${
           t.nextOfKinName
             ? `${escapeHtml(t.nextOfKinName)} (${escapeHtml(t.nextOfKinPhone || '')})`
-            : 'On file'
+            : 'Not given'
         }</td>
       </tr>
     `
@@ -425,7 +425,7 @@ export function buildBookingManifestHtml(booking: Booking, isDayTour: boolean): 
           <td><strong>${escapeHtml(booking.leadName)}</strong></td>
           <td>${escapeHtml(booking.leadEmail)} · <span class="mono">${escapeHtml(booking.leadPhone)}</span></td>
           <td class="mono">${escapeHtml(booking.guests)} pax</td>
-          <td class="alert">${escapeHtml(booking.dietaryNotes || 'Standard')}</td>
+          <td class="alert">${escapeHtml(booking.dietaryNotes || 'Not given')}</td>
           <td>${escapeHtml(booking.specialRequests || 'None')}</td>
         </tr>
       </tbody>

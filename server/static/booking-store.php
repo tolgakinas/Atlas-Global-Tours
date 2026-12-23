@@ -137,11 +137,10 @@ function payment_fields($pi) {
     $currency = strtoupper($pi['currency']);
     $advisor = !empty($meta['advisor_agency']);
     $gross = (int) $meta['gross_total_cents'];
-    $discounts = (int) $meta['promo_discount_cents'] + (int) $meta['full_pay_discount_cents'];
-    return settle_booking(array(
+    $fields = settle_booking(array(
         'tourSlug' => $meta['tour_slug'], 'tourTitle' => $meta['tour_title'], 'departureDate' => $meta['departure_date'],
         'guests' => (int) $meta['guests'], 'leadEmail' => $meta['lead_email'], 'currency' => $currency,
-        'totalPriceCents' => $advisor ? $gross - $discounts : (int) $meta['net_total_cents'],
+        'totalPriceCents' => (int) $meta['net_total_cents'],
         'grossTotalCents' => $gross,
         'promoCode' => !empty($meta['promo_code']) ? $meta['promo_code'] : null,
         'promoDiscountCents' => (int) $meta['promo_discount_cents'],
@@ -150,6 +149,72 @@ function payment_fields($pi) {
         'stripePaymentIntentId' => $pi['id'],
         'installments' => stored_installments($meta, $currency),
     ));
+    // An advisor pays the net price; the client's price stays as advisor_money() worked it out.
+    if ($advisor) unset($fields['totalPriceCents']);
+    return $fields;
+}
+
+/** The desk record of an advisor, found by email address. */
+function advisor_id($email) {
+    return 'adv-' . substr(hash('sha256', strtolower($email)), 0, 24);
+}
+
+/** An approved advisor with the commission an admin set, or null for anyone else. */
+function advisor_profile($user) {
+    if ($user === null || $user['email'] === '' || !in_array($user['role'], array('advisor', 'admin'), true)) return null;
+    $saved = booking_dir() !== null ? read_record(desk_file('advisor', advisor_id($user['email']))) : null;
+    $profile = array('id' => advisor_id($user['email']), 'email' => $user['email'], 'name' => $user['name'],
+        'agencyName' => $user['role'] === 'admin' ? 'Atlas Global Tours' : '', 'iataClia' => '', 'phone' => '', 'country' => '', 'commissionRate' => 20);
+    foreach (array($user['profile'], $saved !== null ? $saved : array()) as $source) {
+        foreach (array('name', 'agencyName', 'iataClia', 'phone', 'country') as $name) {
+            if (!empty($source[$name])) $profile[$name] = $source[$name];
+        }
+    }
+    if ($profile['agencyName'] === '') $profile['agencyName'] = $profile['name'];
+    if (isset($saved['commissionRate'])) $profile['commissionRate'] = $saved['commissionRate'];
+    return $profile;
+}
+
+/**
+ * Splits the published price: we always get it less the advisor's full rate, and
+ * what the advisor gives up of that rate makes the client's price lower. The same
+ * sums are in src/utils/advisorMoney.ts.
+ */
+function advisor_money($published, $rate, $chosen, $net = null) {
+    $chosen = min($rate, max(0, $chosen));
+    if ($net === null) $net = $published - js_round($published * $rate / 100);
+    $commission = max(0, $published - $net - js_round($published * ($rate - $chosen) / 100));
+    return array('commissionRatePercent' => $chosen, 'publishedRetailCents' => $published, 'grossAmountCents' => $net + $commission,
+        'commissionAmountCents' => $commission, 'netOperatorAmountCents' => $net);
+}
+
+/** The travellers of an advisor booking, as far as they are known. */
+function advisor_clients($list, $guests) {
+    $limits = array('id' => 40, 'firstName' => 80, 'middleName' => 80, 'lastName' => 80, 'gender' => 20, 'dob' => 10, 'passportNumber' => 40, 'passportExpiry' => 10,
+        'passportCountry' => 80, 'phone' => 60, 'email' => 254, 'dietaryRequirements' => 300, 'medicalConditions' => 500, 'emergencyContactName' => 120,
+        'emergencyContactPhone' => 60, 'roomPreference' => 10);
+    $clients = array();
+    foreach (is_array($list) ? array_slice(array_values($list), 0, $guests) : array() as $item) {
+        $client = array();
+        foreach ($limits as $name => $max) $client[$name] = clean_line(is_array($item) && isset($item[$name]) ? $item[$name] : '', $max);
+        foreach (array('dob', 'passportExpiry') as $name) {
+            if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $client[$name]) !== 1) $client[$name] = '';
+        }
+        $clients[] = $client;
+    }
+    return $clients;
+}
+
+/** What the desk shows of these travellers: the lead client and everyone's diet. */
+function client_summary($clients) {
+    $diets = array();
+    foreach ($clients as $c) {
+        if ($c['dietaryRequirements'] !== '' && strtolower($c['dietaryRequirements']) !== 'none') $diets[] = $c['firstName'] . ': ' . $c['dietaryRequirements'];
+    }
+    $out = array('dietaryNotes' => implode('; ', $diets));
+    if ($clients) $out['leadName'] = trim($clients[0]['firstName'] . ' ' . $clients[0]['lastName']);
+    if ($clients && $clients[0]['phone'] !== '') $out['leadPhone'] = $clients[0]['phone'];
+    return $out;
 }
 
 /** Copies the current state of a Stripe payment into its booking, if we hold that booking. */
@@ -201,8 +266,8 @@ function http_json($url, $token, $post = null) {
 }
 
 /**
- * Who sent the request, from their Firebase sign-in: array('email', 'role', 'name'), or
- * null for a visitor. Google checks the token; the role is the one an admin gave
+ * Who sent the request, from their Firebase sign-in: array('email', 'role', 'name',
+ * 'profile' with what an agency registered), or null for a visitor. Google checks the token; the role is the one an admin gave
  * in the accounts list, which firestore.rules keeps users from changing.
  */
 function signed_in_user($cfg) {
@@ -223,9 +288,14 @@ function signed_in_user($cfg) {
     // Only a confirmed address opens the bookings made with it.
     if (empty($user['emailVerified'])) $email = '';
     $name = clean_line(!empty($user['displayName']) ? $user['displayName'] : (isset($user['email']) ? $user['email'] : ''), 120);
-    if ($email !== '' && $email === strtolower($fb['adminEmail'])) return array('email' => $email, 'role' => 'admin', 'name' => $name);
+    if ($email !== '' && $email === strtolower($fb['adminEmail'])) return array('email' => $email, 'role' => 'admin', 'name' => $name, 'profile' => array());
     list($status, $doc) = http_json("$store/v1/projects/{$fb['projectId']}/databases/{$fb['databaseId']}/documents/users/" . rawurlencode($user['localId']), $token);
     $value = function ($key) use ($doc) { return isset($doc['fields'][$key]['stringValue']) ? $doc['fields'][$key]['stringValue'] : ''; };
     $role = $status === 200 && $value('approvalStatus') === 'approved' ? $value('role') : '';
-    return array('email' => $email, 'role' => in_array($role, array('admin', 'operations'), true) ? $role : 'traveller', 'name' => $name);
+    $registered = isset($doc['fields']['registrationProfile']['mapValue']['fields']) ? $doc['fields']['registrationProfile']['mapValue']['fields'] : array();
+    $profile = array('name' => clean_line($value('displayName'), 120), 'phone' => clean_line($value('phone'), 60), 'country' => clean_line($value('country'), 80));
+    foreach (array('agencyName' => 160, 'iataClia' => 60) as $key => $max) {
+        $profile[$key] = clean_line(isset($registered[$key]['stringValue']) ? $registered[$key]['stringValue'] : '', $max);
+    }
+    return array('email' => $email, 'role' => in_array($role, array('admin', 'operations', 'advisor'), true) ? $role : 'traveller', 'name' => $name, 'profile' => $profile);
 }

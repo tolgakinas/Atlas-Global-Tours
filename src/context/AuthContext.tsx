@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback, use
 import type { AccountRecord } from '../services/accounts';
 import { loadAccounts, loadFirebaseAuth, whenPageIdle } from '../services/firebaseLoader';
 import { apiFetchJson } from '../utils/apiClient';
+import { advisorSplit } from '../utils/advisorMoney';
 import {
   clearUserSessionToken,
   getActiveBearerToken,
@@ -81,7 +82,8 @@ export interface ClientPassengerInfo {
   firstName: string;
   middleName?: string;
   lastName: string;
-  gender: 'Female' | 'Male' | 'Other' | 'Prefer not to say';
+  /** Empty until the advisor adds it. */
+  gender: '' | 'Female' | 'Male' | 'Other' | 'Prefer not to say';
   dob: string;
   passportNumber: string;
   passportExpiry: string;
@@ -102,15 +104,13 @@ export interface AdvisorBookingDetails {
   agencyName: string;
   iataCliaNumber?: string;
   commissionRatePercent: number; // 0 to 20%
+  /** The website price that the commission is a share of. */
+  publishedRetailCents?: number;
   grossAmountCents: number;
   commissionAmountCents: number;
   netOperatorAmountCents: number;
-  paymentMethod: 'credit_card' | 'debit_card';
-  cardLast4?: string;
-  cardholderName?: string;
-  financeNotified: boolean;
-  financeNotifiedAt?: string;
-  financeNotificationNotes?: string;
+  /** Bookings from before December 2026 say credit_card, whatever the payment was. */
+  paymentMethod: 'bank_transfer' | 'card' | 'credit_card' | 'debit_card';
   clients: ClientPassengerInfo[];
 }
 
@@ -278,6 +278,8 @@ export interface OpsDesk {
   departures: DepartureRecord[];
   guides: Guide[];
   templates: EmailTemplate[];
+  /** For admins only: what they set for each advisor. */
+  advisors: AdvisorProfile[];
   mailbox?: Mailbox;
 }
 
@@ -288,9 +290,10 @@ export interface Mailbox {
   problem: 'setup' | 'connect' | 'login' | 'read' | null;
 }
 
-export type DeskKind = 'inquiry' | 'departure' | 'guide' | 'template';
+export type DeskKind = 'inquiry' | 'departure' | 'guide' | 'template' | 'advisor';
 
-export interface RegisteredAdvisor {
+/** An approved advisor as the server knows them. */
+export interface AdvisorProfile {
   id: string;
   name: string;
   email: string;
@@ -298,8 +301,8 @@ export interface RegisteredAdvisor {
   iataClia?: string;
   phone?: string;
   country?: string;
-  defaultCommissionRate: number; // 0 to 20, defaults to 20
-  joinedDate: string;
+  /** 0 to 20, set by an admin; 20 until then. */
+  commissionRate?: number;
 }
 
 interface AuthContextType {
@@ -311,7 +314,7 @@ interface AuthContextType {
     password: string,
     portal?: 'traveller' | 'operations' | 'advisor' | 'admin'
   ) => Promise<
-    | { ok: true; user: User; advisor: RegisteredAdvisor | null }
+    | { ok: true; user: User }
     | { ok: false; error: string; approvalStatus?: AccountApprovalStatus }
   >;
   registerAccount: (
@@ -359,77 +362,40 @@ interface AuthContextType {
   ) => Promise<{ ok: boolean; error?: string }>;
 
   // Travel Advisor Portal Capabilities
-  currentAdvisor: RegisteredAdvisor | null;
-  registeredAdvisors: RegisteredAdvisor[];
-  advisorLogin: (email: string) => RegisteredAdvisor | null;
-  advisorRegister: (data: Omit<RegisteredAdvisor, 'id' | 'joinedDate'>) => RegisteredAdvisor;
-  advisorLogout: () => void;
-  createAdvisorBooking: (params: {
-    reference?: string;
-    tourCode?: string;
-    tourId: string;
-    tourSlug: string;
-    tourTitle: string;
-    tourImage: string;
-    departureDate: string;
-    guests: number;
-    totalPriceCents: number;
-    currency: string;
-    commissionRatePercent: number;
-    clients: ClientPassengerInfo[];
-    paymentMethod: 'credit_card' | 'debit_card';
-    cardLast4: string;
-    cardholderName: string;
-    specialRequests?: string;
-    promoCode?: string;
-    promoDiscountCents?: number;
-    fullPayDiscountCents?: number;
-    grossTotalBeforeDiscountCents?: number;
-    publishedRetailCents?: number;
-    commissionAmountCents?: number;
-    netOperatorAmountCents?: number;
-  }) => Booking;
-  notifyFinanceForBooking: (reference: string, notes?: string) => void;
+  /** The signed-in, approved advisor (or an admin), with their commission rate. */
+  currentAdvisor: Required<AdvisorProfile> | null;
+  saveAdvisorClients: (
+    booking: Booking,
+    clients: ClientPassengerInfo[],
+    specialRequests: string
+  ) => Promise<{ ok: boolean; error?: string }>;
+  /** Saves the booking on the server, which refuses it without an approved advisor's sign-in. */
+  createAdvisorBooking: (params: AdvisorBookingInput) => Promise<{ booking: Booking; error?: string }>;
+}
+
+export interface AdvisorBookingInput {
+  reference?: string;
+  stripePaymentIntentId?: string;
+  tourCode?: string;
+  tourId: string;
+  tourSlug: string;
+  tourTitle: string;
+  tourImage: string;
+  departureDate: string;
+  guests: number;
+  currency: string;
+  /** The website price after its own discounts, before the advisor lowers it. */
+  publishedRetailCents: number;
+  grossTotalBeforeDiscountCents: number;
+  commissionRatePercent: number;
+  clients: ClientPassengerInfo[];
+  specialRequests?: string;
+  promoCode?: string;
+  promoDiscountCents?: number;
+  fullPayDiscountCents?: number;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
-
-// Initial Registered Advisors
-export const INITIAL_ADVISORS: RegisteredAdvisor[] = [
-  {
-    id: 'adv-1',
-    name: 'Sarah Jenkins',
-    email: 'advisor@atlasglobaltours.com',
-    agencyName: 'Virtuoso Travel Specialists NYC',
-    iataClia: 'IATA-0928419',
-    phone: '+1 (212) 849-2041',
-    country: 'United States',
-    defaultCommissionRate: 20,
-    joinedDate: '2025-01-15',
-  },
-  {
-    id: 'adv-2',
-    name: 'Tolga Kınas',
-    email: 'tolgakinas@gmail.com',
-    agencyName: 'Atlas Premier Bespoke Journeys',
-    iataClia: 'ARC-7849102',
-    phone: '+1 (206) 555-0199',
-    country: 'United States',
-    defaultCommissionRate: 20,
-    joinedDate: '2025-03-01',
-  },
-  {
-    id: 'adv-3',
-    name: 'Marcus Beaumont',
-    email: 'marcus@signaturetravel.co.uk',
-    agencyName: 'Signature Luxury Escapes London',
-    iataClia: 'ABTA-P92041',
-    phone: '+44 20 7946 0912',
-    country: 'United Kingdom',
-    defaultCommissionRate: 15,
-    joinedDate: '2025-02-10',
-  },
-];
 
 // Sample bookings that earlier versions of the site kept in every browser.
 const DEMO_REFERENCES = new Set(['ISET261130-774', 'ISET261130-849', 'CAT261129-391']);
@@ -457,11 +423,13 @@ interface SyncAnswer {
   missing?: string[];
   trips?: TripDetails[];
   /** For staff only. */
-  desk?: Pick<OpsDesk, 'inquiries' | 'departures' | 'guides' | 'templates'> | null;
+  desk?: Pick<OpsDesk, 'inquiries' | 'departures' | 'guides' | 'templates' | 'advisors'> | null;
+  /** For approved advisors and admins only. */
+  advisor?: Required<AdvisorProfile> | null;
 }
 
-const EMPTY_DESK: OpsDesk = { status: 'loading', inquiries: [], departures: [], guides: [], templates: [] };
-const DESK_LISTS = { inquiry: 'inquiries', departure: 'departures', guide: 'guides', template: 'templates' } as const;
+const EMPTY_DESK: OpsDesk = { status: 'loading', inquiries: [], departures: [], guides: [], templates: [], advisors: [] };
+const DESK_LISTS = { inquiry: 'inquiries', departure: 'departures', guide: 'guides', template: 'templates', advisor: 'advisors' } as const;
 
 /** Departures, guides and enquiries that this browser kept before the server did, without the old samples. */
 function oldDeskItems(): Array<{ key: string; kind: DeskKind; items: Array<Record<string, unknown>> }> {
@@ -495,25 +463,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [user, setUser] = useState<User | null>(null);
   const [authLoading, setAuthLoading] = useState<boolean>(true);
 
-  // Registered Advisors List
-  const [registeredAdvisors, setRegisteredAdvisors] = useState<RegisteredAdvisor[]>(() => {
-    try {
-      const saved = localStorage.getItem('agt_registered_advisors_v1');
-      return saved ? JSON.parse(saved) : INITIAL_ADVISORS;
-    } catch {
-      return INITIAL_ADVISORS;
-    }
-  });
-
-  // Current Logged-in Advisor Session
-  const [currentAdvisor, setCurrentAdvisor] = useState<RegisteredAdvisor | null>(() => {
-    try {
-      const saved = localStorage.getItem('agt_advisor_session_v1');
-      return saved ? JSON.parse(saved) : null;
-    } catch {
-      return null;
-    }
-  });
+  /** Only the server says who is an advisor; nothing about it is kept on this device. */
+  const [advisorProfile, setAdvisorProfile] = useState<Required<AdvisorProfile> | null>(null);
+  const currentAdvisor = user?.role === 'advisor' || user?.role === 'admin' ? advisorProfile : null;
 
   // Bookings
   const [bookings, setBookings] = useState<Booking[]>(() => {
@@ -540,7 +492,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           role: UserRole;
         } | null;
         bookings?: Booking[];
-        advisors?: RegisteredAdvisor[];
       }>('/api/db/bootstrap');
 
       if (!res.ok || !res.data.ok) return;
@@ -568,17 +519,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           return Array.from(byRef.values());
         });
       }
-
-      if (Array.isArray(res.data.advisors) && res.data.advisors.length > 0) {
-        setRegisteredAdvisors((prev) => {
-          const byEmail = new Map<string, RegisteredAdvisor>();
-          res.data.advisors!.forEach((a) => byEmail.set(a.email.toLowerCase(), a));
-          prev.forEach((a) => {
-            if (!byEmail.has(a.email.toLowerCase())) byEmail.set(a.email.toLowerCase(), a);
-          });
-          return Array.from(byEmail.values());
-        });
-      }
     } catch {
       // Retain responsive UI state if offline
     }
@@ -596,7 +536,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       const res = await apiFetchJson<{ booking?: Booking }>('/api/db/bookings', { method: 'POST', body: booking });
       const saved = res.data.booking;
-      if (res.ok && saved) setBookings((prev) => mergeBookings(prev, [saved]));
+      // An advisor's bookings hold client passports, so they leave this device once they are saved.
+      if (res.ok && saved) setBookings((prev) => mergeBookings(saved.isAdvisorBooking ? prev.filter((b) => !sameBooking(b, saved)) : prev, [saved]));
     } catch {
       // Sent again by the next refreshBookings().
     }
@@ -708,6 +649,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
         const remote = res.data.bookings;
         setBookings((prev) => mergeBookings(prev, remote));
+        setAdvisorProfile(res.data.advisor || null);
         if (res.data.trips) setTrips(res.data.trips);
         const shared = res.data.desk;
         setDesk((prev) =>
@@ -747,6 +689,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const clearRemoteBookings = useCallback(() => {
     setBookings((prev) => prev.filter((b) => !b.remoteOnly));
+    setAdvisorProfile(null);
     setTrips([]);
     setDesk(EMPTY_DESK);
   }, []);
@@ -802,17 +745,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
   }, [refreshFromDatabase]);
 
+  // Earlier versions kept sample advisors and an unchecked advisor sign-in here.
   useEffect(() => {
-    if (currentAdvisor) {
-      localStorage.setItem('agt_advisor_session_v1', JSON.stringify(currentAdvisor));
-    } else {
-      localStorage.removeItem('agt_advisor_session_v1');
-    }
-  }, [currentAdvisor]);
-
-  useEffect(() => {
-    localStorage.setItem('agt_registered_advisors_v1', JSON.stringify(registeredAdvisors));
-  }, [registeredAdvisors]);
+    localStorage.removeItem('agt_advisor_session_v1');
+    localStorage.removeItem('agt_registered_advisors_v1');
+  }, []);
 
   useEffect(() => {
     localStorage.setItem('agt_bookings_v3', JSON.stringify(bookings.filter((b) => !b.remoteOnly)));
@@ -852,7 +789,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     password: string,
     portal?: 'traveller' | 'operations' | 'advisor' | 'admin'
   ): Promise<
-    | { ok: true; user: User; advisor: RegisteredAdvisor | null }
+    | { ok: true; user: User }
     | { ok: false; error: string; approvalStatus?: AccountApprovalStatus }
   > => {
     const result = await (await loadAccounts()).signInWithEmail(email, password, portal);
@@ -864,30 +801,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const syncedUser = userFromAccount(account);
     setUser(syncedUser);
 
-    let syncedAdvisor: RegisteredAdvisor | null = null;
-    if (account.role === 'advisor' || account.role === 'admin') {
-      syncedAdvisor =
-        registeredAdvisors.find((a) => a.email.toLowerCase() === account.email.toLowerCase()) || null;
-      if (!syncedAdvisor && account.role === 'advisor') {
-        syncedAdvisor = {
-          id: `adv-${account.uid.slice(0, 12)}`,
-          name: syncedUser.name,
-          email: account.email,
-          agencyName: account.registrationProfile?.agencyName || 'Approved Travel Partner',
-          iataClia: account.registrationProfile?.iataClia || undefined,
-          phone: account.phone || undefined,
-          country: account.country || 'International',
-          defaultCommissionRate: 20,
-          joinedDate: new Date().toISOString().slice(0, 10),
-        };
-        const created = syncedAdvisor;
-        setRegisteredAdvisors((prev) => [created, ...prev]);
-      }
-      if (syncedAdvisor) setCurrentAdvisor(syncedAdvisor);
-    }
-
     await refreshFromDatabase();
-    return { ok: true, user: syncedUser, advisor: syncedAdvisor };
+    return { ok: true, user: syncedUser };
   };
 
   // Fallback session setter (used after verified booking reference lookup)
@@ -910,184 +825,74 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     clearRemoteBookings();
   };
 
-  // Travel Advisor Portal Actions
-  const advisorLogin = (email: string): RegisteredAdvisor | null => {
-    const cleanEmail = email.trim().toLowerCase();
-    const found = registeredAdvisors.find(
-      (a) => a.email.toLowerCase() === cleanEmail
-    );
-    if (found) {
-      setCurrentAdvisor(found);
-      return found;
-    }
-    return null;
-  };
-
-  const advisorRegister = (data: Omit<RegisteredAdvisor, 'id' | 'joinedDate'>): RegisteredAdvisor => {
-    const newAdvisor: RegisteredAdvisor = {
-      id: 'adv-' + Math.random().toString(36).substring(2, 9),
-      joinedDate: new Date().toISOString().slice(0, 10),
-      ...data,
-      defaultCommissionRate: data.defaultCommissionRate ?? 20,
-    };
-    setRegisteredAdvisors((prev) => [newAdvisor, ...prev]);
-    setCurrentAdvisor(newAdvisor);
-    void apiFetchJson('/api/db/advisors', { method: 'POST', body: newAdvisor }).catch(() => {});
-    return newAdvisor;
-  };
-
-  const advisorLogout = () => {
-    setCurrentAdvisor(null);
-  };
-
-  // Create Consultant Booking with client passenger manifest and adjusted commission
-  const createAdvisorBooking = (params: {
-    reference?: string;
-    tourCode?: string;
-    tourId: string;
-    tourSlug: string;
-    tourTitle: string;
-    tourImage: string;
-    departureDate: string;
-    guests: number;
-    totalPriceCents: number;
-    currency: string;
-    commissionRatePercent: number;
-    clients: ClientPassengerInfo[];
-    paymentMethod: 'credit_card' | 'debit_card';
-    cardLast4: string;
-    cardholderName: string;
-    specialRequests?: string;
-    promoCode?: string;
-    promoDiscountCents?: number;
-    fullPayDiscountCents?: number;
-    grossTotalBeforeDiscountCents?: number;
-    publishedRetailCents?: number;
-    commissionAmountCents?: number;
-    netOperatorAmountCents?: number;
-  }): Booking => {
-    const resolvedTourCode = resolveTourCode({
-      tourCode: params.tourCode,
-      tourId: params.tourId,
-      tourSlug: params.tourSlug,
-    });
-    const reference = params.reference || generateBookingReference(resolvedTourCode, params.departureDate);
-
-    const advisor = currentAdvisor || {
-      id: 'adv-guest',
-      name: params.cardholderName || 'Partner Advisor',
-      email: 'advisor@partner.com',
-      agencyName: 'Independent Travel Consultancy',
-      iataClia: 'IATA-VERIFIED',
-      defaultCommissionRate: 20,
-      joinedDate: new Date().toISOString(),
-    };
-
-    const commRate = Math.min(20, Math.max(0, params.commissionRatePercent));
-    const publishedRetail = params.publishedRetailCents ?? params.totalPriceCents;
-    const standardMaxCommissionCents = Math.round(publishedRetail * 0.2);
-    const fixedNetOperatorCents = publishedRetail - standardMaxCommissionCents;
-    const clientDiscountCents = Math.round(publishedRetail * ((20 - commRate) / 100));
-    const grossCents = params.totalPriceCents;
-    const commissionCents =
-      typeof params.commissionAmountCents === 'number'
-        ? params.commissionAmountCents
-        : standardMaxCommissionCents - clientDiscountCents;
-    const netOperatorCents =
-      typeof params.netOperatorAmountCents === 'number'
-        ? params.netOperatorAmountCents
-        : fixedNetOperatorCents;
-
-    const leadClient = params.clients[0] || {
-      firstName: 'Lead',
-      lastName: 'Passenger',
-      email: advisor.email,
-      phone: advisor.phone || '+1 555-0100',
-    };
-
-    const allDietary = params.clients
-      .map((c, i) => (c.dietaryRequirements && c.dietaryRequirements !== 'None' ? `Pax ${i + 1} (${c.firstName}): ${c.dietaryRequirements}` : null))
-      .filter(Boolean)
-      .join('; ');
-
-    const newBooking: Booking = {
+  const createAdvisorBooking: AuthContextType['createAdvisorBooking'] = async (params) => {
+    if (!currentAdvisor) throw new Error('No advisor is signed in.');
+    const { clients, publishedRetailCents, commissionRatePercent, grossTotalBeforeDiscountCents, ...tour } = params;
+    const tourCode = resolveTourCode(params);
+    const split = advisorSplit(publishedRetailCents, currentAdvisor.commissionRate, commissionRatePercent);
+    const booking: Booking = {
+      ...tour,
       id: 'b-adv-' + Math.random().toString(36).substring(2, 9),
-      reference,
-      tourCode: resolvedTourCode,
-      tourId: params.tourId,
-      tourSlug: params.tourSlug,
-      tourTitle: params.tourTitle,
-      tourImage: params.tourImage,
-      departureDate: params.departureDate,
-      guests: params.guests,
-      totalPriceCents: grossCents,
-      currency: params.currency,
-      leadName: `${leadClient.firstName} ${leadClient.lastName}`.trim(),
-      leadEmail: leadClient.email || advisor.email,
-      leadPhone: leadClient.phone || advisor.phone || '',
-      specialRequests: params.specialRequests || '',
-      dietaryNotes: allDietary || 'No dietary restrictions submitted',
-      paymentStatus: 'paid',
-      paymentPlan: params.fullPayDiscountCents ? 'full_pay' : undefined,
-      grossTotalCents: params.grossTotalBeforeDiscountCents ?? grossCents,
-      promoCode: params.promoCode,
-      promoDiscountCents: params.promoDiscountCents,
-      fullPayDiscountCents: params.fullPayDiscountCents,
+      reference: params.reference || generateBookingReference(tourCode, params.departureDate),
+      tourCode,
+      totalPriceCents: split.clientPriceCents,
+      grossTotalCents: grossTotalBeforeDiscountCents,
+      leadName: `${clients[0].firstName} ${clients[0].lastName}`.trim(),
+      // The advisor pays by card, so that booking is filed under the advisor's address.
+      leadEmail: (!params.stripePaymentIntentId && clients[0].email?.trim()) || currentAdvisor.email,
+      leadPhone: clients[0].phone || currentAdvisor.phone,
+      paymentStatus: params.stripePaymentIntentId ? 'paid' : 'pending',
       status: 'confirmed',
       createdAt: new Date().toISOString(),
       isAdvisorBooking: true,
-      internalNotes: `Booked by Advisor: ${advisor.name} (${advisor.agencyName}). Commission: ${commRate}%. Retained: ${commissionCents / 100} ${params.currency}. Net remitted: ${netOperatorCents / 100} ${params.currency}.${params.promoCode ? ` Promo: ${params.promoCode} (-${(params.promoDiscountCents || 0) / 100} ${params.currency}).` : ''}${params.fullPayDiscountCents ? ` Pay-in-full -5%: -${params.fullPayDiscountCents / 100} ${params.currency}.` : ''}`,
       advisorDetails: {
-        advisorId: advisor.id,
-        advisorName: advisor.name,
-        advisorEmail: advisor.email,
-        agencyName: advisor.agencyName,
-        iataCliaNumber: advisor.iataClia || '',
-        commissionRatePercent: commRate,
-        grossAmountCents: grossCents,
-        commissionAmountCents: commissionCents,
-        netOperatorAmountCents: netOperatorCents,
-        paymentMethod: params.paymentMethod,
-        cardLast4: params.cardLast4,
-        cardholderName: params.cardholderName,
-        financeNotified: false,
-        clients: params.clients,
+        advisorId: currentAdvisor.id,
+        advisorName: currentAdvisor.name,
+        advisorEmail: currentAdvisor.email,
+        agencyName: currentAdvisor.agencyName,
+        iataCliaNumber: currentAdvisor.iataClia,
+        commissionRatePercent: split.rate,
+        publishedRetailCents,
+        grossAmountCents: split.clientPriceCents,
+        commissionAmountCents: split.commissionCents,
+        netOperatorAmountCents: split.netCents,
+        paymentMethod: params.stripePaymentIntentId ? 'card' : 'bank_transfer',
+        clients,
       },
       accessKey: newAccessKey(),
     };
-
-    setBookings((prev) => [newBooking, ...prev]);
-    void sendBooking(newBooking);
-
-    return newBooking;
+    try {
+      const res = await apiFetchJson<{ booking?: Booking; error?: string }>('/api/db/bookings', { method: 'POST', body: booking });
+      if (res.ok && res.data.booking) {
+        // Client details stay on the server, not on this device.
+        const saved = { ...res.data.booking, remoteOnly: true };
+        setBookings((prev) => mergeBookings(prev.filter((b) => !sameBooking(b, saved)), [saved]));
+        return { booking: saved };
+      }
+      if (res.status < 500 && res.status !== 429) {
+        return { booking, error: res.data.error || 'This booking could not be saved. Please sign in again and retry.' };
+      }
+    } catch {
+      // Kept on this device and sent again by the next refreshBookings().
+    }
+    setBookings((prev) => [booking, ...prev]);
+    return { booking };
   };
 
-  // Notify Finance Department for Advisor Booking
-  const notifyFinanceForBooking = (reference: string, notes?: string) => {
-    setBookings((prev) =>
-      prev.map((b) => {
-        if (b.reference === reference && b.advisorDetails) {
-          const nextAdvisorDetails = {
-            ...b.advisorDetails,
-            financeNotified: true,
-            financeNotifiedAt: new Date().toISOString(),
-            financeNotificationNotes: notes || 'Automated reconciliation notice transmitted to finance@atlasglobaltours.com',
-          };
-          const nextNotes =
-            (b.internalNotes || '') + ` | Finance Department notified on ${new Date().toLocaleDateString()}.`;
-          void apiFetchJson(`/api/db/bookings/${encodeURIComponent(reference)}`, {
-            method: 'PATCH',
-            body: { advisorDetails: nextAdvisorDetails, internalNotes: nextNotes },
-          }).catch(() => {});
-          return {
-            ...b,
-            advisorDetails: nextAdvisorDetails,
-            internalNotes: nextNotes,
-          };
-        }
-        return b;
-      })
-    );
+  const saveAdvisorClients: AuthContextType['saveAdvisorClients'] = async (booking, clients, specialRequests) => {
+    const problem = 'The client details could not be saved. Please check your connection and try again.';
+    try {
+      const res = await apiFetchJson<{ booking?: Booking; error?: string }>(
+        `/api/db/bookings/${encodeURIComponent(booking.reference)}`,
+        { method: 'PATCH', body: { leadEmail: booking.leadEmail, accessKey: booking.accessKey, clients, specialRequests } }
+      );
+      const saved = res.data.booking;
+      if (!res.ok || !saved) return { ok: false, error: res.data.error || problem };
+      setBookings((prev) => mergeBookings(prev, [saved]));
+      return { ok: true };
+    } catch {
+      return { ok: false, error: problem };
+    }
   };
 
   const lookupBooking = (reference: string, email: string): Booking | null => {
@@ -1272,12 +1077,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         sendStaffMessage,
         closeAnswer,
         currentAdvisor,
-        registeredAdvisors,
-        advisorLogin,
-        advisorRegister,
-        advisorLogout,
+        saveAdvisorClients,
         createAdvisorBooking,
-        notifyFinanceForBooking,
       }}
     >
       {children}

@@ -32,7 +32,8 @@ export interface BookingEmailNotificationRequest {
   isAdvisorBooking?: boolean;
   advisorName?: string;
   agencyName?: string;
-  commissionRatePercent?: number;
+  /** Published price, client price, commission and net price in one line. */
+  advisorTerms?: string;
 }
 
 export interface BookingEmailNotificationResult {
