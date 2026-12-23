@@ -623,6 +623,7 @@ if ($action === 'finalize') {
 
 $data = include __DIR__ . '/payment-data.php';
 if (!is_array($data)) send_json(500, array('ok' => false, 'error' => 'Card payment is not available right now.'));
+$data = site_data($data);
 $order = resolve_order($data, $body, $now);
 if (isset($order['error'])) send_json(400, array('ok' => false, 'valid' => false, 'error' => $order['error']));
 
@@ -633,7 +634,7 @@ if ($action === 'promo') {
     $check = find_promo($cfg, $data, isset($body['code']) ? $body['code'] : '', $order, $now);
     if (isset($check['error'])) send_json(200, array('ok' => true, 'valid' => false, 'error' => $check['error']));
     $promo = $check['promo'];
-    unset($promo['maxUses'], $promo['expiresAt'], $promo['active']);
+    unset($promo['maxUses'], $promo['expiresAt'], $promo['active'], $promo['updatedAt'], $promo['by']);
     send_json(200, array(
         'ok' => true, 'valid' => true, 'promo' => $promo,
         'breakdown' => payment_plan($order['gross'], $order['currency'], $order['multiDay'], $plan, $terms, $order['date'], $promo, $now),

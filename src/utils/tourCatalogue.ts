@@ -8,7 +8,7 @@
  */
 import { filterUpcomingDepartures } from '../data/toursData';
 import type { Tour, TourDeparture } from '../data/toursData';
-import { applyDepartureOverridesToTour } from './departurePricing';
+import { applyDepartureOverridesToTour, followBasePrice } from './departurePricing';
 import { withAvailableImages } from './availableTourImages';
 
 export interface CatalogueTourOverride {
@@ -69,7 +69,7 @@ export function mergeTourCatalogue(
       const baseDeps =
         Array.isArray(dataOverride.departuresList) && dataOverride.departuresList.length > 0
           ? dataOverride.departuresList
-          : defaultTour.departuresList;
+          : followBasePrice(defaultTour.departuresList || [], defaultTour.price_cents, dataOverride.price_cents ?? defaultTour.price_cents);
       merged.push(applyDepartureOverridesToTour({ ...defaultTour, ...dataOverride }, baseDeps));
     }
   });

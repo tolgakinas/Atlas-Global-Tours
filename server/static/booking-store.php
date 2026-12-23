@@ -40,6 +40,36 @@ function desk_records($kind) {
     return array_values(array_filter(array_map('read_record', glob(booking_dir() . "/{$kind}_*.json") ?: array())));
 }
 
+/**
+ * The prices, dates and promo codes of payment-data.php with the changes made
+ * in the admin panel (site.php) on top.
+ */
+function site_data($data) {
+    if (booking_dir() === null) return $data;
+    foreach (desk_records('tour') as $record) {
+        $slug = $record['slug'];
+        $pay = $record['pay'];
+        if (!empty($record['deleted']) || !empty($pay['off'])) {
+            unset($data['tours'][$slug]);
+            continue;
+        }
+        if (!isset($data['tours'][$slug])) {
+            // A new tour brings everything itself; one that left the site stays away.
+            if (empty($record['custom']) || !isset($pay['id'], $pay['title'], $pay['day'], $pay['currency'], $pay['singlePercent'], $pay['singleCents'])) continue;
+            $data['tours'][$slug] = array('departures' => array());
+        }
+        $dates = array_filter(array_replace($data['tours'][$slug]['departures'], $pay['departures']));
+        $data['tours'][$slug] = array_merge($data['tours'][$slug], $pay, array('departures' => $dates));
+    }
+    $promos = array_column($data['promos'], null, 'code');
+    foreach (desk_records('promo') as $record) {
+        if (!empty($record['removed'])) unset($promos[$record['code']]);
+        else $promos[$record['code']] = $record;
+    }
+    $data['promos'] = array_values($promos);
+    return $data;
+}
+
 /** Keeps a website enquiry for the operations desk. Sent twice on one day, it is kept once. */
 function save_inquiry($fields) {
     if (booking_dir() === null) return;

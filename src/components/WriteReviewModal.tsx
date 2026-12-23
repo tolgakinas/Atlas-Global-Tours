@@ -10,7 +10,6 @@ import {
   User,
   Mail,
   AlertCircle,
-  Sparkles,
 } from 'lucide-react';
 import { StarRating } from './StarRating';
 import { useReviews } from '../context/ReviewsContext';
@@ -34,6 +33,14 @@ const RATING_LABELS: Record<number, string> = {
   5: 'Exceptional — Truly extraordinary journey!',
 };
 
+/** This month and the eleven before it. */
+function recentMonths(): string[] {
+  const now = new Date();
+  return Array.from({ length: 12 }, (_, i) =>
+    new Date(now.getFullYear(), now.getMonth() - i, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
+  );
+}
+
 export const WriteReviewModal: React.FC<WriteReviewModalProps> = ({
   isOpen,
   onClose,
@@ -42,7 +49,7 @@ export const WriteReviewModal: React.FC<WriteReviewModalProps> = ({
   tourImage,
   onReviewSubmitted,
 }) => {
-  const { addReview } = useReviews();
+  const { submitReview } = useReviews();
   const { user } = useAuth();
 
   const [rating, setRating] = useState<number>(5);
@@ -56,13 +63,15 @@ export const WriteReviewModal: React.FC<WriteReviewModalProps> = ({
   const [authorName, setAuthorName] = useState('');
   const [authorEmail, setAuthorEmail] = useState('');
   const [authorLocation, setAuthorLocation] = useState('');
-  const [travelMonth, setTravelMonth] = useState('October 2026');
+  const months = recentMonths();
+  const [travelMonth, setTravelMonth] = useState(months[0]);
   const [travelerType, setTravelerType] = useState<TravelerType>('Couple');
   const [recommended, setRecommended] = useState<boolean>(true);
   const [certified, setCertified] = useState<boolean>(true);
 
   const [error, setError] = useState<string | null>(null);
   const [submittedSuccess, setSubmittedSuccess] = useState(false);
+  const [sending, setSending] = useState(false);
 
   // Pre-fill user details if logged in
   useEffect(() => {
@@ -74,7 +83,7 @@ export const WriteReviewModal: React.FC<WriteReviewModalProps> = ({
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
 
@@ -108,7 +117,8 @@ export const WriteReviewModal: React.FC<WriteReviewModalProps> = ({
       return;
     }
 
-    addReview({
+    setSending(true);
+    const result = await submitReview({
       tourSlug,
       authorName: authorName.trim(),
       authorEmail: authorEmail.trim(),
@@ -124,16 +134,17 @@ export const WriteReviewModal: React.FC<WriteReviewModalProps> = ({
       comment: comment.trim(),
       travelMonth,
       travelerType,
-      isVerified: true,
       recommended,
     });
 
+    setSending(false);
+    if (!result.ok) {
+      setError(result.error || 'Your review could not be sent.');
+      return;
+    }
+    setTitle('');
+    setComment('');
     setSubmittedSuccess(true);
-    setTimeout(() => {
-      setSubmittedSuccess(false);
-      onClose();
-      if (onReviewSubmitted) onReviewSubmitted();
-    }, 1800);
   };
 
   return (
@@ -155,17 +166,23 @@ export const WriteReviewModal: React.FC<WriteReviewModalProps> = ({
               <CheckCircle2 className="size-10" />
             </div>
             <h3 className="text-2xl font-display font-bold text-foreground">
-              Thank You for Your Feedback!
+              Thank you for your review
             </h3>
             <p className="text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
-              Your review for <span className="font-semibold text-foreground">{tourTitle}</span> has
-              been published. Your genuine insights help future travelers make confident journey
-              choices.
+              We received your review of <span className="font-semibold text-foreground">{tourTitle}</span>. Our
+              team reads every review before it goes on the website.
             </p>
-            <div className="inline-flex items-center gap-1.5 text-xs text-primary font-bold">
-              <Sparkles className="size-4" />
-              <span>Updating tour rating and traveler feedback...</span>
-            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setSubmittedSuccess(false);
+                onClose();
+                onReviewSubmitted?.();
+              }}
+              className="rounded-md bg-primary px-5 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 cursor-pointer"
+            >
+              Close
+            </button>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-6">
@@ -173,7 +190,7 @@ export const WriteReviewModal: React.FC<WriteReviewModalProps> = ({
             <div className="border-b border-border pb-4">
               <div className="flex items-center gap-2 text-primary text-xs font-bold uppercase tracking-wider mb-1">
                 <ShieldCheck className="size-4" />
-                <span>Verified Traveler Review</span>
+                <span>Traveler Review</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-display font-bold text-foreground">
                 Leave Feedback & Rating
@@ -371,13 +388,11 @@ export const WriteReviewModal: React.FC<WriteReviewModalProps> = ({
                     onChange={(e) => setTravelMonth(e.target.value)}
                     className="w-full rounded-lg border border-input bg-background pl-9 pr-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none cursor-pointer"
                   >
-                    <option value="October 2026">October 2026</option>
-                    <option value="September 2026">September 2026</option>
-                    <option value="August 2026">August 2026</option>
-                    <option value="July 2026">July 2026</option>
-                    <option value="June 2026">June 2026</option>
-                    <option value="May 2026">May 2026</option>
-                    <option value="April 2026">April 2026</option>
+                    {months.map((m) => (
+                      <option key={m} value={m}>
+                        {m}
+                      </option>
+                    ))}
                     <option value="Earlier Season">Earlier Season</option>
                   </select>
                 </div>
@@ -461,10 +476,11 @@ export const WriteReviewModal: React.FC<WriteReviewModalProps> = ({
               </button>
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow hover:bg-primary/90 cursor-pointer transition-colors"
+                disabled={sending}
+                className="inline-flex items-center gap-2 disabled:opacity-60 rounded-lg bg-primary px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow hover:bg-primary/90 cursor-pointer transition-colors"
               >
                 <Star className="size-4 fill-primary-foreground" />
-                <span>Submit Review</span>
+                <span>{sending ? 'Sending...' : 'Send review'}</span>
               </button>
             </div>
           </form>

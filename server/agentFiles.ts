@@ -469,10 +469,11 @@ AddCharset utf-8 .md .txt .xml .json .html .csv
   RewriteRule ^api/db/(trips|desk|message)/?$ /bookings.php?path=$1 [L]
   RewriteRule ^bookings\\.php$ - [L]
 
-  # Workspace bootstrap: the static host has no database, so every visitor gets
-  # the anonymous, empty answer written at build time (the client then keeps its
-  # bundled tours, content and reviews), instead of a 404 on every page load.
-  RewriteRule ^api/db/bootstrap/?$ /api-data/bootstrap.json [L]
+  # What the team changed in the admin panel (tours, homepage texts, reviews),
+  # read by every visitor, answered by site.php.
+  RewriteRule ^api/db/bootstrap/?$ /site.php [L]
+  RewriteRule ^api/db/(site|review|helpful)/?$ /site.php?path=$1 [L]
+  RewriteRule ^site\\.php$ - [L]
 
   # Markdown for agents: "Accept: text/markdown" on the homepage gets /index.md.
   RewriteCond %{HTTP_ACCEPT} text/markdown [NC]

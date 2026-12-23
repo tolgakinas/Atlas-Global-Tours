@@ -5,11 +5,7 @@
  */
 import type { Tour } from '../src/data/toursData';
 import { GROUP_TIER_CONFIG } from '../src/utils/dayTourPricing';
-import {
-  evaluateBookingCutoff,
-  resolveDayTourDepartureTime,
-  resolveTourTimezoneOffsetMinutes,
-} from '../src/utils/paymentPlans';
+import { paymentEntry } from '../src/utils/paymentEntry';
 import firebaseConfig from '../firebase-applet-config.json';
 import { BOOTSTRAPPED_ADMIN_EMAIL } from '../src/utils/adminAccount';
 import { DEFAULT_PROMO_CODES } from './promoDefaults';
@@ -38,33 +34,7 @@ export function buildPaymentData(tours: Tour[]) {
       stackableWithFullPayDiscount: p.stackableWithFullPayDiscount,
     })),
     tours: Object.fromEntries(
-      tours.map((tour) => {
-        const isDayTour = tour.tour_type === 'day' || tour.days === 1;
-        const departures = (tour.departuresList || []).map((d) => {
-          const { cutoffDateTimeIso } = evaluateBookingCutoff(d.start_date, new Date(), {
-            isDayTour,
-            departureTime: isDayTour ? resolveDayTourDepartureTime(tour, d) : null,
-            timezoneOffsetMinutes: resolveTourTimezoneOffsetMinutes(tour),
-          });
-          const left = d.status === 'sold_out' ? 0 : Math.max(0, d.capacity - d.seats_booked);
-          return [
-            d.start_date,
-            [d.price_cents || tour.price_cents, left, cutoffDateTimeIso ? Date.parse(cutoffDateTimeIso) / 1000 : 0],
-          ];
-        });
-        return [
-          tour.slug,
-          {
-            id: tour.id,
-            title: tour.title,
-            day: isDayTour,
-            currency: (tour.currency || 'USD').toUpperCase(),
-            singlePercent: tour.single_supplement_percent ?? 15,
-            singleCents: tour.single_supplement_cents || 0,
-            departures: Object.fromEntries(departures),
-          },
-        ];
-      })
+      tours.map((tour) => [tour.slug, paymentEntry(tour)])
     ),
   };
 }

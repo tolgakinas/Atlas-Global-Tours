@@ -177,6 +177,10 @@ function tour_title($slug) {
     foreach ($data['tours'] as $tour) {
         if (isset($tour['summary']['slug']) && $tour['summary']['slug'] === $slug) return $tour['summary']['title'];
     }
+    // Tours added in the admin panel.
+    foreach (function_exists('desk_records') && booking_dir() !== null ? desk_records('tour') : array() as $record) {
+        if ($record['slug'] === $slug && !empty($record['custom']) && empty($record['deleted'])) return $record['data']['title'];
+    }
     return '';
 }
 

@@ -132,7 +132,7 @@ export const TourReviewsSection: React.FC<TourReviewsSectionProps> = ({
                 <StarRating rating={stats.averageRating} size="sm" />
               </div>
               <p className="mt-2 text-xs text-muted-foreground tabular-nums">
-                {stats.totalReviews} verified {stats.totalReviews === 1 ? 'review' : 'reviews'} ·{' '}
+                {stats.totalReviews} {stats.totalReviews === 1 ? 'review' : 'reviews'} ·{' '}
                 {stats.percentRecommended}% recommend
               </p>
             </div>
