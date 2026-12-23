@@ -1,6 +1,70 @@
 {
-  "updatedAt": "2026-12-22T12:50:53Z",
+  "updatedAt": "2026-12-23T12:30:13Z",
   "items": [
+    {
+      "id": "af641afd38e14f34",
+      "sourceId": "google-news-turkiye",
+      "title": "Global Marine Travel Celebrates Maritime Partnerships in Türkiye",
+      "url": "https://news.gtp.gr/2026/12/23/global-marine-travel-celebrates-maritime-partnerships-in-turkiye/",
+      "summary": "Global Marine Travel (GMT) celebrates maritime partnerships in Türkiye, bringing together over 200 guests at its annual client appreciation event in Istanbul.",
+      "publisher": "GTP Headlines",
+      "publisherUrl": "https://news.gtp.gr",
+      "via": "CBMinAFBVV95cUxPUkZrQ3BNS2dYSzJjTVpMMHlkb3liZGNLQmV0ZXVkLWoxWTQ2UVhpWlZCZW1hRDh0RFBJYV9ocmZtOUpiLW9aazhVY1p5el9IUTVzdmRSNWpLUTNkbU9MMlp2dHJpQm9ZQlpha2dMU192X0lyRGhBQ1Y5cmp5NEVkLTZZMjJhMllYcVJwTVNORDR2bVNSSnYwTnVMdmY",
+      "publishedAt": "2026-12-23T11:48:45.000Z",
+      "image": "https://news.gtp.gr/wp-content/uploads/2026/12/Global-Marine-Travel_GMT_Turkey_event_November-2026_1.jpg",
+      "loadedAt": "2026-12-23T12:30:13Z",
+      "keywords": [
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Istanbul"
+      ]
+    },
+    {
+      "id": "cfe967c177814400",
+      "sourceId": "google-news-turkiye",
+      "title": "Turkey Has Become Nigeria’s Main Destination for Medical Travel – Here’s Why",
+      "url": "https://www.thisdaylive.com/2026/12/01/turkey-has-become-nigerias-main-destination-for-medical-travel-heres-why-2/",
+      "summary": "",
+      "publisher": "THISDAYLIVE",
+      "publisherUrl": "https://www.thisdaylive.com",
+      "via": "CBMitAFBVV95cUxOQ1lVWlNSRDMtRjFvZjlzeWtGMlp2blpOcEh1UWFzZDN6MFM0bVRCYWpMLW1yWkoxWDAySFBia281LWhBNjM3QlR3Smlwb2RFM2tac2N5WVZTdDJhTW9iVDF0Y3ExTTFwNHZsSG5mQVpueU01cTZJUlJXWUxtQ2xDUzNKUDh6dzBBclhKa2dYT3FaWHdJQ0g0YTN4ajBmdTU0Q0JKLXQzT0w4WXJ0TDhrMTlVdzY",
+      "publishedAt": "2026-12-22T13:43:38.000Z",
+      "image": "https://global.ariseplay.com/amg/www.thisdaylive.com/uploads/1-561.png",
+      "loadedAt": "2026-12-23T12:30:13Z",
+      "keywords": [
+        "Nigeria",
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
+    {
+      "id": "3b78688b62afbc22",
+      "sourceId": "google-news-turkiye",
+      "title": "Turkey’s tourism industry – a victim of circumstance and failed policy",
+      "url": "https://www.intellinews.com/turkeys-tourism-industry-a-victim-of-circumstance-and-failed-policy-90454/",
+      "summary": "Turkey’s tourism industry – a victim of circumstance and failed policy",
+      "publisher": "IntelliNews",
+      "publisherUrl": "https://www.intellinews.com",
+      "via": "CBMipAFBVV95cUxNVVBPOXl0WkNoenZPSkRLeDRxaVVuNmM2THk4Z3JRR3dxb01BZ2s0emdGNEJ6UnpPcTBIMGNYRXFPYmNRZTV4bGVGTnFycUhJODJhWlc4clpBNE13V1NvYjMtU3Q4X2kwNE1fQWNvenFsZ2ZJMklVNGdTR3JMVkNTMmxSa2Q0VWZ3NXNMeTczNDIyajQya1N0X0E1dmhoTGRrOFEtNw",
+      "publishedAt": "2026-12-22T10:21:52.000Z",
+      "image": "https://www.intellinews.com/wp-content/uploads/mig/2016/02/Ephesus_Strand_2C_Hotel_Richmond_Ephesus_Resort_20Cropped.jpg",
+      "imageAlt": "Turkey’s tourism industry – a victim of circumstance and failed policy",
+      "loadedAt": "2026-12-23T12:30:13Z",
+      "keywords": [
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
     {
       "id": "79c5d247f382fcfe",
       "sourceId": "google-news-turkiye",
@@ -290,27 +354,6 @@
       "places": []
     },
     {
-      "id": "e90a54a6fa0d62d5",
-      "sourceId": "google-news-turkiye",
-      "title": "Agents can win place on Holiday Best’s Turkiye fam trip",
-      "url": "https://travelgossip.co.uk/upforgrabs-news/agents-can-win-place-on-holiday-bests-turkiye-fam-trip/",
-      "summary": "​",
-      "publisher": "Travel Gossip",
-      "publisherUrl": "https://travelgossip.co.uk",
-      "via": "CBMinwFBVV95cUxPZXdKU2RNT0puM0xhYTZWWGllUGxxYnFLc0NvUUlYNUZKbjdCQThrY3FEOGVPVDZQMzBzaldrc0p4ekI1cTA5MUJ5ZDNIZmUzRWZYN0tKYjNHOUhpVUUxdEJEU0FDbGVDRFpDeDRvandEcDJ6Smt0aUxKalhFeFNkbzNBSXllS3FoTWFhNHJwWEZLTkxONFJ5T3JaV09xWkU",
-      "publishedAt": "2026-12-09T16:58:32.000Z",
-      "image": "https://travelgossip.co.uk/wp-content/uploads/2026/12/900-x-500-px-74552c82.jpg",
-      "loadedAt": "2026-12-15T08:28:53Z",
-      "keywords": [
-        "Türkiye",
-        "Culture"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": []
-    },
-    {
       "id": "eaa18880134c7798",
       "sourceId": "suitcase",
       "title": "At This Japanese Hotel You Can Meet the Maker Who Designed Your Room",
@@ -328,6 +371,28 @@
       ],
       "destinations": [
         "japan"
+      ],
+      "places": []
+    },
+    {
+      "id": "e90a54a6fa0d62d5",
+      "sourceId": "google-news-turkiye",
+      "title": "Agents can win place on Holiday Best’s Turkiye fam trip",
+      "url": "https://travelgossip.co.uk/upforgrabs-news/agents-can-win-place-on-holiday-bests-turkiye-fam-trip/",
+      "summary": "​",
+      "publisher": "Travel Gossip",
+      "publisherUrl": "https://travelgossip.co.uk",
+      "via": "CBMinwFBVV95cUxPZXdKU2RNT0puM0xhYTZWWGllUGxxYnFLc0NvUUlYNUZKbjdCQThrY3FEOGVPVDZQMzBzaldrc0p4ekI1cTA5MUJ5ZDNIZmUzRWZYN0tKYjNHOUhpVUUxdEJEU0FDbGVDRFpDeDRvandEcDJ6Smt0aUxKalhFeFNkbzNBSXllS3FoTWFhNHJwWEZLTkxONFJ5T3JaV09xWkU",
+      "publishedAt": "2026-12-09T08:00:00.000Z",
+      "image": "https://travelgossip.co.uk/wp-content/uploads/2026/12/900-x-500-px-74552c82.jpg",
+      "loadedAt": "2026-12-15T08:28:53Z",
+      "updatedAt": "2026-12-23T12:30:13Z",
+      "keywords": [
+        "Türkiye",
+        "Culture"
+      ],
+      "destinations": [
+        "turkiye"
       ],
       "places": []
     },
@@ -758,6 +823,70 @@
       "destinations": [
         "turkiye",
         "montenegro"
+      ],
+      "places": []
+    },
+    {
+      "id": "ab6f00e094c234f3",
+      "sourceId": "google-news-turkiye",
+      "title": "Turkey suspends visa-free travel for Montenegrin citizens",
+      "url": "https://www.turkishminute.com/2026/11/27/turkey-suspends-visa-free-travel-for-montenegrin-citizens/",
+      "summary": "Turkey suspended visa-free entry for Montenegrin citizens possessing ordinary passports on Friday, following Montenegro’s decision to require visas for Turkish nationals from November 1. The decision, signed by President Recep Tayyip Erdoğan and published in Turkey’s Official Gazette on November…",
+      "publisher": "Turkish Minute",
+      "publisherUrl": "https://www.turkishminute.com",
+      "via": "CBMioAFBVV95cUxPN2VzSTZ6T21kMkpvTi1xVTRYTkwyVzE3ZHhLRi1hTFdGYk5IeXJ1aXY5Rkwyb1ZUdi1ZcHk1c3VXcVpCa0paZk14bDNYZWwyeUlpRXNDZ1RXWGZjMmlzSU5pMFVBZ1Q5UktFNW9HcWw5eVFYSjliNEVmeVh6RkV2aEtXdEFmS0VEa2pVYVRzVjlRS0VfUjV0SWtxN0RKVWN20gGmAUFVX3lxTFBMMmkwSEdTMnRHWnFpeHVKemdOekFYU0xuNGstbUFmVjUyWV9TQWMtY3J2eGp3UGlFeC12X0U1N2hIall2Qjg2bXdfQ3dCelZ1RVkxSGhSVWhEa2Q4anBOYmZJWU9IcG43TVFVcXBEa0RSUHE1eW1ncjNockhSaFBEZDhzTFVNb2pBaVhZWlh3MkdmTEgzZGd4YnJKNWRlcm1FcmxVaVE",
+      "publishedAt": "2026-11-27T08:00:00.000Z",
+      "image": "https://www.turkishminute.com/wp-content/uploads/2026/06/AFP__20091219__Par2957769__v2003__MidRes__SerbiaEuVisa.jpg",
+      "loadedAt": "2026-12-23T12:30:13Z",
+      "keywords": [
+        "Montenegro",
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye",
+        "montenegro"
+      ],
+      "places": []
+    },
+    {
+      "id": "b5bddd7274c0f62c",
+      "sourceId": "google-news-turkiye",
+      "title": "Antalya targets year-round tourism with EXPO plan",
+      "url": "https://www.hurriyetdailynews.com/antalya-targets-year-round-tourism-with-expo-plan-229875",
+      "summary": "Culture and Tourism Minister Mehmet Nuri Ersoy has announced the Mediterranean province of Antalya’s EXPO grounds will host international congresses and fairs in winter and spring to boost visitor numbers.",
+      "publisher": "Hürriyet Daily News",
+      "publisherUrl": "https://www.hurriyetdailynews.com",
+      "via": "CBMilAFBVV95cUxOTXg5MWFUOWJfYmNVaVBnbENNTGozdl9Xb0NwbUNxMDF0cXVIcGFNc3dyLXBqWUtubkJWeE1TVjRwczA4LWZSSlVGUzRoNnA2SkRiQ2dLcG92ZmJMb2p3bW8wV2V4TVlicktHemZNRVE3djl4N2UyX0F2SW8zYzZtMVlFVWk1dF93ZGFoQjhINEtPTEVD",
+      "publishedAt": "2026-11-26T08:04:13.000Z",
+      "image": "https://image.hurimg.com/i/hurriyet/75/200x200/6b081211bb1c24f618126d60.jpg",
+      "loadedAt": "2026-12-23T12:30:13Z",
+      "keywords": [
+        "Culture",
+        "Winter Travel"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Antalya"
+      ]
+    },
+    {
+      "id": "2bdf3c3d80ea8c68",
+      "sourceId": "google-news-turkiye",
+      "title": "Turkish Tourism Ends October and First Ten Months of 2026 in Negative Territory | Revenue Target Revised Downward",
+      "url": "https://money-tourism.gr/en/turkish-tourism-ends-october-and-first-ten-months-of-2026-in-negative-territory-revenue-target-revised-downward/",
+      "summary": "",
+      "publisher": "money-tourism.gr",
+      "publisherUrl": "https://money-tourism.gr",
+      "via": "CBMi1wFBVV95cUxOT3pDWXNHc25sUW1YeUdKTDBYVGNnZzh1alV4R0lHT1B0Z0pObnBWWEoyUzFlOUlyNGZFRzM5dVF1MXNaZU9ZS3licFVjUy10azFOWWlZb3hjWGdRaHZMUGxKc05wd3pTWGFlSzJ2MUlYWTFXRFNJMU1aWktsdEhUdEdMTW9zMmt4dlN5bVlnVmlSczZMTnc2X1dwaTNETjl4a1Rjelo3QmVRWDB3N2ZCMFhEdG9kc3J0c2QtSnF2UTFjR0hpRlNSOGpVbkFQTzBnZlc4ME9QTQ",
+      "publishedAt": "2026-11-25T08:00:00.000Z",
+      "loadedAt": "2026-12-23T12:30:13Z",
+      "keywords": [
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
       ],
       "places": []
     }
