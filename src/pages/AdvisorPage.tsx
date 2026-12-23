@@ -13,6 +13,7 @@ import {
   EyeOff,
   FileText,
   Loader2,
+  KeyRound,
   Lock,
   LogOut,
   Mail,
@@ -28,6 +29,7 @@ import { useTours } from '../context/ToursContext';
 import { useBookingSync } from '../utils/useBookingSync';
 import { advisorSplit, advisorTotals, commissionState } from '../utils/advisorMoney';
 import { AdvisorEarnings } from '../components/advisor/AdvisorEarnings';
+import { ChangePasswordModal } from '../components/advisor/ChangePasswordModal';
 import { ClientFields, emptyClient } from '../components/advisor/ClientFields';
 import { EditClientsModal } from '../components/advisor/EditClientsModal';
 import { AdvisorClientVoucher } from '../components/AdvisorClientVoucher';
@@ -70,6 +72,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
     desk,
     refreshBookings,
     signInWithEmailPassword,
+    sendPasswordReset,
     logout,
     bookings,
     createAdvisorBooking,
@@ -114,6 +117,8 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
   const [sending, setSending] = useState(false);
   const [editingClients, setEditingClients] = useState<Booking | null>(null);
   const [notice, setNotice] = useState('');
+  const [loginNotice, setLoginNotice] = useState('');
+  const [password, setPassword] = useState<'closed' | 'open' | 'saved'>('closed');
 
   // Card payment, once it is set up
   const cardPayment = useCardPayment();
@@ -351,6 +356,16 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
     } finally {
       setLoginLoading(false);
     }
+  };
+
+  const forgotPassword = async () => {
+    setLoginError('');
+    setLoginNotice('');
+    const email = loginEmail.trim();
+    if (!email) return setLoginError('Enter your email address first, then choose "Forgot password?" again.');
+    const result = await sendPasswordReset(email);
+    if (result.ok === false) setLoginError(result.error);
+    else setLoginNotice(`If there is an account for ${email}, we have sent it a link to choose a new password.`);
   };
 
   // The card form stays open only while the booking it was opened for is unchanged
@@ -625,9 +640,22 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                     </button>
                   </div>
                   <p className="mt-1 text-[0.7rem] text-muted-foreground">
-                    New here? Register your agency first. You can sign in once our team has approved it.
+                    New here? Register your agency first. When we approve it, we email you your username and password.
                   </p>
+                  <button
+                    type="button"
+                    onClick={() => void forgotPassword()}
+                    className="mt-1 cursor-pointer text-xs font-semibold text-primary hover:underline"
+                  >
+                    Forgot password?
+                  </button>
                 </div>
+
+                {loginNotice && (
+                  <p role="status" className="rounded-lg border border-border bg-muted/40 p-3 text-xs text-foreground">
+                    {loginNotice}
+                  </p>
+                )}
 
                 {loginPendingNotice && (
                   <div className="rounded-lg bg-amber-500/10 border border-amber-500/30 p-3.5 text-xs text-amber-800 dark:text-amber-200 flex items-start gap-2.5">
@@ -714,7 +742,19 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            {password === 'saved' && (
+              <span role="status" className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                Password changed
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={() => setPassword('open')}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+            >
+              <KeyRound className="size-3.5" /> Change password
+            </button>
             <button
               type="button"
               onClick={() => {
@@ -1489,6 +1529,8 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
             </p>
           </div>
         )}
+
+        {password === 'open' && <ChangePasswordModal onClose={() => setPassword('closed')} onSaved={() => setPassword('saved')} />}
 
         {editingClients && (
           <EditClientsModal

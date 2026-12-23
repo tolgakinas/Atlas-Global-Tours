@@ -43,7 +43,8 @@ export interface RegistrationProfileData {
 export interface RegisterAccountPayload {
   fullName: string;
   email: string;
-  password: string;
+  /** Not for advisors, who get theirs by email. */
+  password?: string;
   phone: string;
   country?: string;
   requestedRole: 'traveller' | 'operations' | 'advisor';

@@ -11,6 +11,7 @@
  *   POST  /api/db/trips                 hotels, meeting point and guide of a departure (staff)
  *   POST  /api/db/desk                  save or remove an enquiry, departure, guide, email template (staff) or advisor (admin)
  *   POST  /api/db/message               email the person of an enquiry or booking (staff)
+ *   POST  /api/db/accounts             email an agency: application received (itself), or approved with a password (admin)
  *   POST  /api/db/mail                  bring in new answers from the mailbox (staff)
  *
  * A booking opens for: a browser holding its key, a signed-in user with its email
@@ -74,7 +75,7 @@ if ($method !== 'POST' && $method !== 'PATCH') {
     header('Allow: POST, PATCH');
     send_json(405, array('ok' => false, 'error' => 'Use POST.'));
 }
-$limits = array('' => 20, 'sync' => 150, 'lookup' => 12, 'trips' => 60, 'desk' => 200, 'message' => 60, 'mail' => 150);
+$limits = array('' => 20, 'sync' => 150, 'lookup' => 12, 'trips' => 60, 'desk' => 200, 'message' => 60, 'mail' => 150, 'accounts' => 40);
 if (rate_limited('book-' . ($path === '' ? 'new' : (isset($limits[$path]) ? $path : 'edit')), isset($limits[$path]) ? $limits[$path] : 60)) {
     send_json(429, array('ok' => false, 'error' => 'Too many requests. Please try again in a few minutes.'));
 }
@@ -332,6 +333,59 @@ try {
             else $inquiries[] = $record;
         }
         send_json(200, array('ok' => true, 'mailbox' => $found['mailbox'], 'inquiries' => $inquiries, 'bookings' => $bookings));
+    }
+
+    if ($path === 'accounts') {
+        $uid = $text($body, 'uid', 128);
+        $approve = $uid !== '';
+        if ($approve ? $role !== 'admin' : $user === null) send_json(403, array('ok' => false, 'error' => 'Please sign in with an admin account.'));
+        if (!$approve) $uid = $user['uid'];
+        list($status, $value) = account_document($cfg, $uid, $user['token']);
+        $to = strtolower($approve ? $value('email') : $user['address']);
+        $isAdvisor = $approve ? $value('role') === 'advisor' && $value('approvalStatus') === 'approved'
+            : $value('requestedRole') === 'advisor' && $value('approvalStatus') === 'pending';
+        if ($status !== 200 || !$isAdvisor || !valid_email($to)) send_json(400, array('ok' => false, 'error' => $approve ? 'This account is not an approved advisor.' : 'There is no advisor application for this account.'));
+        $file = desk_file('account', substr(hash('sha256', $uid), 0, 32));
+        if (!$approve) {
+            $secret = isset($body['secret']) && is_string($body['secret']) && preg_match('/^[A-Za-z0-9]{24,64}$/', $body['secret']) === 1 ? $body['secret'] : '';
+            $first = false;
+            change_record($file, function ($record) use ($secret, &$first) {
+                if ($record !== null) return null;
+                $first = true;
+                return array('secrets' => $secret !== '' ? array($secret) : array(), 'createdAt' => gmdate('c'));
+            });
+            // One email for each application, so nobody can use this to fill a mailbox.
+            if (!$first) send_json(200, array('ok' => true));
+        }
+        $mail = mail_config();
+        if ($mail === null) send_json(503, array('ok' => false, 'error' => 'Email is not set up on the server.'));
+        // The name was typed by a stranger: never let it carry a link into our email.
+        $name = $value('displayName');
+        $hello = preg_match('/^[\p{L}\p{M}][\p{L}\p{M} \'’-]{0,79}$/u', $name) === 1 ? "Hello $name," : 'Hello,';
+        $password = $approve ? new_advisor_password($cfg, $file, $uid, $to) : '';
+        if (!$approve) {
+            $subject = 'We have received your advisor application';
+            $lines = array("Thank you for applying for an advisor account with Atlas Global Tours. We are reviewing your application now.",
+                'You will also receive a separate email with a link that confirms your email address. Please open that link, because you need a confirmed address to sign in.',
+                'Once your application is approved, we will email you your username and password.',
+                'If you did not apply, you can ignore this email.');
+        } else {
+            $subject = 'Your advisor account is approved';
+            $lines = array('Good news: your advisor account with Atlas Global Tours is approved.',
+                'Sign in here: https://atlasglobaltours.com/advisor',
+                "Username: $to\n" . ($password !== '' ? "Password: $password" : 'Password: the one you chose. If you do not have it, enter your email address on the sign-in page and choose "Forgot password?".'),
+                $password !== '' ? 'Please change this password after you sign in: choose "Change password" at the top of your advisor panel.' : '',
+                'If you have not confirmed your email address yet, we send you a confirmation link the first time you sign in. Open it, then sign in again.');
+        }
+        list($plain, $html) = build_letter(implode("\n\n", array_filter(array_merge(array($hello), $lines, array("Kind regards,\nAtlas Global Tours")))));
+        try {
+            smtp_send($mail, $to, $mail['recipient'], $subject, $plain, $html);
+        } catch (Exception $e) {
+            error_log('[bookings.php] Account email failed: ' . $e->getMessage());
+            send_json(502, array('ok' => false, 'error' => 'The email could not be sent. Please try again.'));
+        }
+        if ($approve && is_file($file)) change_record($file, function ($record) { return array('secrets' => array(), 'approvedAt' => gmdate('c')) + $record; });
+        send_json(200, array('ok' => true, 'password' => $password !== ''));
     }
 
     if ($path === 'message') {

@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Loader2, Mail, Pencil, Printer, Search, Users } from 'lucide-react';
+import { KeyRound, Loader2, Mail, Pencil, Printer, Search, Users } from 'lucide-react';
 import { useAuth, type AdvisorProfile, type Booking } from '../../context/AuthContext';
-import { listAccounts, reviewAccount, type AccountRecord } from '../../services/accounts';
+import { emailAdvisorAccess, listAccounts, reviewAccount, type AccountRecord } from '../../services/accounts';
 import { advisorTotals, commissionState, netOf } from '../../utils/advisorMoney';
 import { formatExactCurrency as money } from '../../utils/paymentPlans';
 import { BookingPaymentsModal } from '../BookingPaymentsModal';
@@ -98,14 +98,27 @@ export const AdvisorsPanel: React.FC<AdvisorsPanelProps> = ({ bookings: all, onB
         commissionRate: startRates[a.uid] ?? FULL_RATE,
       });
       if (!saved.ok) throw new Error(saved.error);
-      await reviewAccount(a.uid, 'approved', 'advisor');
-      onBanner(`${a.displayName || a.email} can now sign in to the advisor panel.`);
+      const reviewed = await reviewAccount(a.uid, 'approved', 'advisor');
       await load();
+      if (reviewed.emailError) {
+        setAccountsError(`${a.email} is approved, but the email with the sign-in details was not sent: ${reviewed.emailError} Choose "Send sign-in details" below.`);
+      } else {
+        onBanner(`${a.displayName || a.email} is approved. We have emailed them their username and password.`);
+      }
     } catch (e) {
       setAccountsError(e instanceof Error && e.message ? e.message : 'This could not be saved. Please try again.');
     } finally {
       setBusy('');
     }
+  };
+
+  const sendAccess = async (a: AdvisorProfile) => {
+    setBusy(a.id);
+    setAccountsError('');
+    const sent = await emailAdvisorAccess(a.id);
+    setBusy('');
+    if (sent.ok) onBanner(`The sign-in details are on their way to ${a.email}.`);
+    else setAccountsError(sent.error || '');
   };
 
   const save = async () => {
@@ -225,6 +238,9 @@ export const AdvisorsPanel: React.FC<AdvisorsPanelProps> = ({ bookings: all, onB
                       className={SECONDARY}
                     >
                       <Pencil className="size-3" /> Commission and details
+                    </button>
+                    <button type="button" disabled={busy !== ''} onClick={() => void sendAccess(a)} className={SECONDARY}>
+                      <KeyRound className="size-3" /> Send sign-in details
                     </button>
                     <a href={`mailto:${a.email}`} className={SECONDARY}>
                       <Mail className="size-3" /> Email

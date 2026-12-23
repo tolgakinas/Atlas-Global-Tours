@@ -265,9 +265,23 @@ function http_json($url, $token, $post = null) {
     return array((int) curl_getinfo($ch, CURLINFO_HTTP_CODE), is_array($data) ? $data : array());
 }
 
+/** Where Google's sign-in and account list answer; the tests use their own. */
+function google_url($cfg, $service) {
+    return isset($cfg['google_base']) ? $cfg['google_base'] : "https://$service.googleapis.com";
+}
+
+/** One entry of the accounts list, as far as $token may read it: array(HTTP status, function(field)). */
+function account_document($cfg, $uid, $token) {
+    $data = include __DIR__ . '/payment-data.php';
+    $fb = $data['firebase'];
+    list($status, $doc) = http_json(google_url($cfg, 'firestore') . "/v1/projects/{$fb['projectId']}/databases/{$fb['databaseId']}/documents/users/" . rawurlencode($uid), $token);
+    return array($status, function ($key) use ($doc) { return isset($doc['fields'][$key]['stringValue']) ? $doc['fields'][$key]['stringValue'] : ''; }, $doc);
+}
+
 /**
  * Who sent the request, from their Firebase sign-in: array('email', 'role', 'name',
- * 'profile' with what an agency registered), or null for a visitor. Google checks the token; the role is the one an admin gave
+ * 'profile' with what an agency registered, 'uid', 'token', and 'address': the email
+ * address even when it is not confirmed yet), or null for a visitor. Google checks the token; the role is the one an admin gave
  * in the accounts list, which firestore.rules keeps users from changing.
  */
 function signed_in_user($cfg) {
@@ -275,8 +289,7 @@ function signed_in_user($cfg) {
     if (preg_match('/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/', $token) !== 1) return null;
     $data = include __DIR__ . '/payment-data.php';
     $fb = $data['firebase'];
-    $auth = isset($cfg['google_base']) ? $cfg['google_base'] : 'https://identitytoolkit.googleapis.com';
-    $store = isset($cfg['google_base']) ? $cfg['google_base'] : 'https://firestore.googleapis.com';
+    $auth = google_url($cfg, 'identitytoolkit');
     list($status, $answer) = http_json("$auth/v1/accounts:lookup?key=" . rawurlencode($fb['apiKey']), '', array('idToken' => $token));
     if ($status !== 200 || empty($answer['users'][0]['localId'])) {
         error_log('[bookings] Sign-in not accepted: ' . $status . ' ' . (isset($answer['error']['message']) ? $answer['error']['message'] : ''));
@@ -285,17 +298,53 @@ function signed_in_user($cfg) {
     $user = $answer['users'][0];
     $email = strtolower(isset($user['email']) ? $user['email'] : '');
     if (!empty($user['disabled'])) return null;
+    $account = array('uid' => $user['localId'], 'token' => $token, 'address' => $email);
     // Only a confirmed address opens the bookings made with it.
     if (empty($user['emailVerified'])) $email = '';
     $name = clean_line(!empty($user['displayName']) ? $user['displayName'] : (isset($user['email']) ? $user['email'] : ''), 120);
-    if ($email !== '' && $email === strtolower($fb['adminEmail'])) return array('email' => $email, 'role' => 'admin', 'name' => $name, 'profile' => array());
-    list($status, $doc) = http_json("$store/v1/projects/{$fb['projectId']}/databases/{$fb['databaseId']}/documents/users/" . rawurlencode($user['localId']), $token);
-    $value = function ($key) use ($doc) { return isset($doc['fields'][$key]['stringValue']) ? $doc['fields'][$key]['stringValue'] : ''; };
+    if ($email !== '' && $email === strtolower($fb['adminEmail'])) return $account + array('email' => $email, 'role' => 'admin', 'name' => $name, 'profile' => array());
+    list($status, $value, $doc) = account_document($cfg, $user['localId'], $token);
     $role = $status === 200 && $value('approvalStatus') === 'approved' ? $value('role') : '';
     $registered = isset($doc['fields']['registrationProfile']['mapValue']['fields']) ? $doc['fields']['registrationProfile']['mapValue']['fields'] : array();
     $profile = array('name' => clean_line($value('displayName'), 120), 'phone' => clean_line($value('phone'), 60), 'country' => clean_line($value('country'), 80));
     foreach (array('agencyName' => 160, 'iataClia' => 60) as $key => $max) {
         $profile[$key] = clean_line(isset($registered[$key]['stringValue']) ? $registered[$key]['stringValue'] : '', $max);
     }
-    return array('email' => $email, 'role' => in_array($role, array('admin', 'operations', 'advisor'), true) ? $role : 'traveller', 'name' => $name, 'profile' => $profile);
+    return $account + array('email' => $email, 'role' => in_array($role, array('admin', 'operations', 'advisor'), true) ? $role : 'traveller', 'name' => $name, 'profile' => $profile);
+}
+
+/**
+ * Gives an approved advisor a new random password and returns it, or '' when they
+ * have chosen their own since (they registered with a one-time password that only
+ * $secrets, a list kept by the server, still knows). Google allows the change
+ * because it follows a sign-in with that one-time password.
+ */
+function new_advisor_password($cfg, $file, $uid, $email) {
+    $record = read_record($file);
+    $data = include __DIR__ . '/payment-data.php';
+    $key = '?key=' . rawurlencode($data['firebase']['apiKey']);
+    $auth = google_url($cfg, 'identitytoolkit');
+    foreach (isset($record['secrets']) ? $record['secrets'] : array() as $secret) {
+        list($status, $answer) = http_json("$auth/v1/accounts:signInWithPassword$key", '', array('email' => $email, 'password' => $secret, 'returnSecureToken' => true));
+        if ($status !== 200) {
+            // Google answers 400 to a wrong password; anything else is a fault to try again later.
+            if ($status !== 400 || (isset($answer['error']['message']) && strpos($answer['error']['message'], 'TOO_MANY') === 0)) throw new Exception("Google sign-in answered $status.");
+            continue;
+        }
+        if (!isset($answer['localId'], $answer['idToken']) || $answer['localId'] !== $uid) continue;
+        $letters = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+        do {
+            $password = '';
+            for ($i = 0; $i < 14; $i++) $password .= $letters[random_int(0, strlen($letters) - 1)];
+        } while (!preg_match('/[A-Z]/', $password) || !preg_match('/[a-z]/', $password) || !preg_match('/[0-9]/', $password));
+        // Kept until the email is sent, so a second attempt can still get in.
+        change_record($file, function ($record) use ($password) {
+            $record['secrets'] = array_slice(array_merge(array($password), $record['secrets']), 0, 4);
+            return $record;
+        });
+        list($status) = http_json("$auth/v1/accounts:update$key", '', array('idToken' => $answer['idToken'], 'password' => $password, 'returnSecureToken' => false));
+        if ($status !== 200) throw new Exception("Google did not change the password: $status.");
+        return $password;
+    }
+    return '';
 }
