@@ -1099,7 +1099,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                     onChange={(e) => setCommissionRate(Number(e.target.value))}
                     className="w-full h-2.5 bg-border rounded-lg appearance-none cursor-pointer accent-primary"
                   />
-                  <div className="flex items-center justify-between gap-2 pt-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                     {[0, 5, 10, 12, 15, 18, 20].map((preset) => (
                       <button
                         key={preset}
