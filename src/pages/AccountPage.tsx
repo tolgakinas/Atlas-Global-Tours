@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { PanelNav } from '../components/PanelNav';
 import {
   Calendar,
   Users,
@@ -146,6 +147,9 @@ export const AccountPage: React.FC<AccountPageProps> = ({ onNavigate, onSelectTo
   return (
     <div className="min-h-screen py-12 lg:py-16 bg-background">
       <div className="container-page max-w-5xl">
+        <div className="mb-5">
+          <PanelNav onNavigate={onNavigate} />
+        </div>
         {/* User Header */}
         <div className="rounded-xl border border-border bg-card p-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>

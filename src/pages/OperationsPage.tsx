@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import { PanelNav, usePanelSections } from '../components/PanelNav';
 import {
   Calendar,
   Users,
@@ -92,7 +93,7 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
   const [lockedNotice, setLockedNotice] = useState<string | null>(null);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
-  const [activeTab, setActiveTab] = useState<OpsSectionId>('overview');
+  const [activeTab, setActiveTab, steps] = usePanelSections<OpsSectionId>('overview');
 
   // Search & Filters
   const [depSearch, setDepSearch] = useState('');
@@ -566,10 +567,11 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
             >
               <Menu className="size-5" />
             </button>
+            <PanelNav onNavigate={onNavigate} steps={steps} />
             <div className="min-w-0">
               <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                <span>Operations Desk</span>
-                <span>/</span>
+                <span className="hidden sm:inline">Operations Desk</span>
+                <span className="hidden sm:inline">/</span>
                 <span className="font-semibold text-slate-900 dark:text-white truncate">
                   {SECTION_TITLES[activeTab]}
                 </span>
@@ -587,7 +589,7 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
             >
               <Lock className="size-3.5" />
-              <span>Lock Desk</span>
+              <span className="sr-only sm:not-sr-only">Lock Desk</span>
             </button>
           </div>
         </header>

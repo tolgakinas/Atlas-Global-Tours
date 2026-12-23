@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { PanelNav, usePanelSections } from '../components/PanelNav';
 import { finalizeCardPayment, StripePaymentForm } from '../components/StripePaymentForm';
 import { useCardPayment } from '../utils/cardPayment';
 import {
@@ -93,7 +94,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
   const [loginPendingNotice, setLoginPendingNotice] = useState('');
 
   // Active Dashboard Tab
-  const [activeTab, setActiveTab] = useState<'book' | 'bookings' | 'terms'>('book');
+  const [activeTab, setActiveTab, steps] = usePanelSections<'book' | 'bookings' | 'terms'>('book');
 
   // Booking Flow State
   const [selectedTourSlug, setSelectedTourSlug] = useState<string>(tours[0]?.slug || '');
@@ -593,6 +594,9 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
     return (
       <div className="min-h-screen py-16 lg:py-24 bg-paper/60">
         <div className="container-page max-w-2xl">
+          <div className="mb-6">
+            <PanelNav onNavigate={onNavigate} />
+          </div>
           {/* Header */}
           <div className="text-center space-y-3 mb-10">
             <div className="inline-flex items-center justify-center size-14 rounded-2xl bg-primary/10 text-primary mb-2 shadow-xs border border-primary/20">
@@ -776,6 +780,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
   return (
     <div className="min-h-screen py-10 lg:py-14 bg-background">
       <div className="container-page space-y-8">
+        <PanelNav onNavigate={onNavigate} steps={steps} />
         {/* Top Profile Banner */}
         <div className="rounded-2xl border border-border bg-card p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-start sm:items-center gap-4">
@@ -863,7 +868,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex border-b border-border gap-6">
+        <div className="flex flex-wrap border-b border-border gap-x-6 gap-y-3">
           <button
             onClick={() => setActiveTab('book')}
             className={`pb-3 text-sm font-bold transition-all cursor-pointer border-b-2 flex items-center gap-2 ${

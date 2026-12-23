@@ -254,7 +254,7 @@ export default function App() {
 
   const navigate = (path: string) => {
     if (path !== currentPath) {
-      window.history.pushState({}, '', path);
+      window.history.pushState({ inSite: true }, '', path);
       setCurrentPath(path);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });

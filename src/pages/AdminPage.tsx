@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
+import { PanelNav, usePanelSections } from '../components/PanelNav';
 import {
   Layers,
   Calendar,
@@ -156,7 +157,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
   const hasContentEdits = Object.entries(contentEdits).some(([key, value]) => value !== savedContent[key as keyof SiteContent]);
 
   // Admin Workspace Section
-  const [activeTab, setActiveTab] = useState<AdminSectionId>('overview');
+  const [activeTab, setActiveTab, steps] = usePanelSections<AdminSectionId>('overview');
 
   useBookingSync(cockpitSession !== null);
 
@@ -627,6 +628,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
             >
               <Menu className="size-4" />
             </button>
+            <PanelNav onNavigate={onNavigate} steps={steps} />
             <div className="flex items-center gap-2 text-xs sm:text-sm truncate">
               <span className="text-slate-400 dark:text-slate-500 hidden sm:inline">
                 Master Cockpit
