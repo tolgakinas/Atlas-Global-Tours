@@ -20,6 +20,8 @@ import {ARD_MANIFEST_PATHS, buildArdManifest} from './server/ardManifest.ts';
 import {buildPageMarkdown, markdownFileName} from './server/pageMarkdown.ts';
 import {buildRedirectRules, renderStaticPage, routeFileName, staticRoutePaths} from './server/staticSite.ts';
 import {staticSiteInput} from './server/siteInput.ts';
+import {heroAlts, lightPosts, lightRawTours, replaceDataArray, tourDetailsData, withoutGalleries} from './server/clientData.ts';
+import {findLandingPage} from './src/data/landingPages.ts';
 import {stalePagePaths} from './server/pageFingerprint.ts';
 import {staleTourSlugs} from './server/tourContentDates.ts';
 import {itineraryIssues} from './server/itineraryCheck.ts';
@@ -33,13 +35,31 @@ import {journalPostsByTour} from './src/utils/tourJournal.ts';
  */
 function agentFilesPlugin(): Plugin {
   let outDir = 'dist';
+  /** Page module (from src/) -> its file and the files that one imports, without the main file's own. */
+  const chunks = new Map<string, string[]>();
   return {
     name: 'agent-files',
     apply: 'build',
     configResolved(config) {
       outDir = path.resolve(config.root, config.build.outDir);
     },
+    writeBundle(_options, bundle) {
+      const imports = (file: string, seen = new Set<string>()): Set<string> => {
+        const chunk = bundle[file];
+        if (seen.has(file) || chunk?.type !== 'chunk') return seen;
+        seen.add(file);
+        chunk.imports.forEach((next) => imports(next, seen));
+        return seen;
+      };
+      const main = new Set(Object.values(bundle).flatMap((c) => (c.type === 'chunk' && c.isEntry ? [...imports(c.fileName)] : [])));
+      for (const chunk of Object.values(bundle)) {
+        const module = chunk.type === 'chunk' && chunk.facadeModuleId?.replace(/\\/g, '/').split('/src/')[1];
+        if (module) chunks.set(module, [...imports(chunk.fileName)].filter((file) => !main.has(file)));
+      }
+    },
     closeBundle() {
+      // Also called after a failed build, whose own error should be the one shown.
+      if (chunks.size === 0) return;
       const input = staticSiteInput();
       const {posts} = input;
       const write = (name: string, content: string) => {
@@ -51,7 +71,7 @@ function agentFilesPlugin(): Plugin {
       // Prerendered routes (with their own <head> and a no-JS body) and the 404 page.
       const template = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
       for (const route of staticRoutePaths(input)) {
-        write(routeFileName(route), renderStaticPage(template, route, input));
+        write(routeFileName(route), renderStaticPage(template, route, input).replace('</head>', `${modulePreloads(route, chunks)}  </head>`));
       }
       write('404.html', renderStaticPage(template, null, input));
 
@@ -160,37 +180,64 @@ function agentFilesPlugin(): Plugin {
 }
 
 /**
- * The browser only needs alt text for photos the catalogue actually shows.
- * src/data/galleryAlts.json also describes photos that are no longer used, so
- * when src/utils/imageAlt.ts imports it for the client bundle this serves only
- * the entries for the heroes and galleries in TOURS_DATA (after stock photos are
- * filled in). The prerender reads the full file through Node, unchanged.
+ * Gives the browser light versions of the bundled data (server/clientData.ts):
+ * the main download has what lists and cards show, src/data/tourDetailsData.ts
+ * the rest. The prerender reads the full files through Node, unchanged.
  */
-function galleryAltsInUsePlugin(): Plugin {
-  const virtualId = '\0gallery-alts-in-use';
-  const altsFile = path.resolve(__dirname, 'src/data/galleryAlts.json');
+function clientDataPlugin(): Plugin {
+  const json: Record<string, () => unknown> = {
+    'galleryAlts.json': heroAlts,
+    'bokunTourPhotos.json': () => withoutGalleries(JSON.parse(readData('bokunTourPhotos.json'))),
+    'stockTourPhotos.json': () => withoutGalleries(JSON.parse(readData('stockTourPhotos.json'))),
+    'envatoTourPhotos.json': () => withoutGalleries(JSON.parse(readData('envatoTourPhotos.json'))),
+  };
+  const readData = (name: string) => fs.readFileSync(path.resolve(__dirname, 'src/data', name), 'utf8');
+  const prefix = '\0client-data:';
   return {
-    name: 'agt-gallery-alts-in-use',
+    name: 'client-data',
+    apply: 'build',
     enforce: 'pre',
-    resolveId(source, importer) {
-      if (source.endsWith('/data/galleryAlts.json') && importer?.replace(/\\/g, '/').endsWith('/src/utils/imageAlt.ts')) {
-        return virtualId;
-      }
-      return null;
+    resolveId(source) {
+      const name = source.match(/\/data\/([^/]+\.json)$/)?.[1];
+      return name && json[name] ? prefix + name : null;
     },
     load(id) {
-      if (id !== virtualId) return null;
-      this.addWatchFile(altsFile);
-      const all = JSON.parse(fs.readFileSync(altsFile, 'utf8')) as Record<string, string>;
-      const shown = new Set<string>();
-      for (const tour of TOURS_DATA) {
-        if (tour.hero_image) shown.add(tour.hero_image);
-        for (const url of tour.gallery || []) shown.add(url);
-      }
-      const inUse = Object.fromEntries(Object.entries(all).filter(([url]) => shown.has(url)));
-      return `export default ${JSON.stringify(inUse)};`;
+      if (id.startsWith(prefix)) return JSON.stringify(json[id.slice(prefix.length)]());
+      if (id.endsWith('/src/data/tourDetailsData.ts')) return `export default ${JSON.stringify(tourDetailsData())};`;
+      if (id.endsWith('/src/data/toursData.ts')) return replaceDataArray(readData('toursData.ts'), 'RAW_TOURS_DATA', lightRawTours());
+      if (id.endsWith('/src/data/postsData.ts')) return replaceDataArray(readData('postsData.ts'), 'POSTS_DATA', lightPosts());
+      return null;
     },
   };
+}
+
+/** The code each page loads after the main file, by URL. Keep in step with preloadRoute in src/App.tsx. */
+const LANDING_MODULES: Array<[RegExp, string[]]> = [
+  [/^\/$/, ['pages/HomePage.tsx']],
+  [/^\/tours\/[^/]+\/book$/, ['pages/BookTourPage.tsx', 'data/tourDetailsData.ts']],
+  [/^\/tours\/[^/]+$/, ['pages/TourDetailPage.tsx', 'data/tourDetailsData.ts']],
+  [/^\/(tours|destinations\/[^/]+)$/, ['pages/ToursPage.tsx']],
+  [/^\/destinations$/, ['pages/DestinationsPage.tsx']],
+  [/^\/day-tours$/, ['pages/DayToursPage.tsx']],
+  [/^\/blog$/, ['pages/BlogPage.tsx']],
+  [/^\/blog\/[^/]+$/, ['pages/BlogPostPage.tsx']],
+  [/^\/deals$/, ['pages/DealsPage.tsx']],
+  [/^\/about$/, ['pages/AboutPage.tsx']],
+  [/^\/contact$/, ['pages/ContactPage.tsx']],
+  [/^\/news$/, ['pages/NewsPage.tsx']],
+  [/^\/compare$/, ['pages/ComparePage.tsx', 'data/tourDetailsData.ts']],
+];
+
+/** <link rel="modulepreload"> for a page's own code, so it downloads next to the main file, not after it. */
+function modulePreloads(route: string, chunks: Map<string, string[]>): string {
+  const modules = LANDING_MODULES.find(([pattern]) => pattern.test(route))?.[1] ?? (findLandingPage(route) ? ['pages/LandingPage.tsx'] : []);
+  const files = new Set<string>();
+  for (const name of modules) {
+    const found = chunks.get(name);
+    if (!found) throw new Error(`[preload] ${name} is not a separate file; check LANDING_MODULES in vite.config.ts`);
+    for (const file of found) files.add(file);
+  }
+  return [...files].map((file) => `    <link rel="modulepreload" crossorigin href="/${file}">\n`).join('');
 }
 
 /** Puts the Google tag (server/googleTag.ts) right after <head> in index.html, in dev and build. */
@@ -245,7 +292,7 @@ function tourSeoPlugin(): Plugin {
 
 export default defineConfig(() => {
   return {
-    plugins: [googleTagPlugin(), galleryAltsInUsePlugin(), react(), tailwindcss(), tourSeoPlugin(), agentFilesPlugin()],
+    plugins: [googleTagPlugin(), clientDataPlugin(), react(), tailwindcss(), tourSeoPlugin(), agentFilesPlugin()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

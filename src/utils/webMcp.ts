@@ -14,6 +14,7 @@ import {
   tourMatchesCountry,
   type Tour,
 } from '../data/toursData';
+import { loadTourDetails } from '../data/tourDetails';
 import { destinationCountriesWithTours } from '../seo/routeMeta';
 import {
   CONTACT_EMAIL,
@@ -306,13 +307,16 @@ function buildWebMcpTools(): WebMcpToolDefinition[] {
         additionalProperties: false,
       },
       annotations: { readOnlyHint: true, idempotentHint: true, destructiveHint: false, openWorldHint: false },
-      execute: (rawInput) => {
+      execute: async (rawInput) => {
         const input = rawInput && typeof rawInput === 'object' ? rawInput : {};
         const rawSlug = typeof input.slug === 'string' ? input.slug.trim() : '';
         if (!rawSlug) {
           return { error: 'A tour slug is required. Call search_tours first to find available slugs.' };
         }
         const slug = rawSlug.replace(/[?#].*$/, '').replace(/\/+$/, '').split('/').pop()!.toLowerCase();
+        // The itinerary and inclusions load separately; then let the app pass its updated tours on.
+        await loadTourDetails().catch(() => {});
+        await new Promise((resolve) => setTimeout(resolve, 0));
         const tour = getPublishedTours().find((t) => t.slug.toLowerCase() === slug);
         if (!tour) {
           return { error: `No published tour found with slug "${slug}". Call search_tours to browse available tours.` };

@@ -17,19 +17,9 @@ import { ScrollUpDown } from './components/ScrollUpDown';
 import { TourComparisonBar } from './components/TourComparisonBar';
 import { LazyTourComparisonModal as TourComparisonModal } from './components/LazyModals';
 import { StickyInquiryBar } from './components/StickyInquiryBar';
-import { HomePage } from './pages/HomePage';
-import { ToursPage } from './pages/ToursPage';
-import { DestinationsPage } from './pages/DestinationsPage';
-import { DayToursPage } from './pages/DayToursPage';
 import type { InstallmentTerms, PaymentPlanType } from './utils/paymentPlans';
-import { BlogPage } from './pages/BlogPage';
-import { BlogPostPage } from './pages/BlogPostPage';
-import { AboutPage } from './pages/AboutPage';
-import { ContactPage } from './pages/ContactPage';
-import { DealsPage } from './pages/DealsPage';
 import { DealsBanner } from './components/DealsBanner';
 import type { PolicyTab } from './pages/PoliciesPage';
-import { LandingPage } from './pages/LandingPage';
 import { findLandingPage } from './data/landingPages';
 import { RoomingSelection } from './data/toursData';
 import { POSTS_DATA } from './data/postsData';
@@ -38,23 +28,37 @@ import { applyRouteMeta } from './seo/applyMeta';
 import { findDestinationCountry, findTourBySlug, resolveRouteMeta } from './seo/routeMeta';
 import { updateWebMcpBridge } from './utils/webMcp';
 import { preloadJournalPost } from './utils/journalData';
+import { loadTourDetails } from './data/tourDetails';
 
-// Pages most visitors never open load on demand, keeping the first download
-// small. main.tsx preloads the chunk for the page the visitor lands on, so the
-// prerendered HTML stays on screen until that page is ready.
+// Every page loads on demand, keeping the first download small. main.tsx preloads
+// the chunk for the page the visitor lands on, so the prerendered HTML stays on
+// screen until that page is ready, and the HTML names that chunk in its <head>
+// (LANDING_MODULES in vite.config.ts: keep it in step with preloadRoute).
 // The tour page carries the booking widgets (departures, rooming, day-tour
 // calendar and pricing), reviews and its modals, so it loads as its own chunk.
-const TourDetailPage = lazyPage(() => import('./pages/TourDetailPage'), 'TourDetailPage');
-const BookTourPage = lazyPage(() => import('./pages/BookTourPage'), 'BookTourPage');
+/** For pages that show or edit a tour's itinerary, gallery, description or inclusions. */
+const withTourDetails = <T,>(page: Promise<T>): Promise<T> => Promise.all([page, loadTourDetails()]).then(([m]) => m);
+const TourDetailPage = lazyPage(() => withTourDetails(import('./pages/TourDetailPage')), 'TourDetailPage');
+const BookTourPage = lazyPage(() => withTourDetails(import('./pages/BookTourPage')), 'BookTourPage');
+const HomePage = lazyPage(() => import('./pages/HomePage'), 'HomePage');
+const ToursPage = lazyPage(() => import('./pages/ToursPage'), 'ToursPage');
+const DestinationsPage = lazyPage(() => import('./pages/DestinationsPage'), 'DestinationsPage');
+const DayToursPage = lazyPage(() => import('./pages/DayToursPage'), 'DayToursPage');
+const BlogPage = lazyPage(() => import('./pages/BlogPage'), 'BlogPage');
+const BlogPostPage = lazyPage(() => import('./pages/BlogPostPage'), 'BlogPostPage');
+const AboutPage = lazyPage(() => import('./pages/AboutPage'), 'AboutPage');
+const ContactPage = lazyPage(() => import('./pages/ContactPage'), 'ContactPage');
+const DealsPage = lazyPage(() => import('./pages/DealsPage'), 'DealsPage');
+const LandingPage = lazyPage(() => import('./pages/LandingPage'), 'LandingPage');
 const NewsPage = lazyPage(() => import('./pages/NewsPage'), 'NewsPage');
 const TravelerLoginPage = lazyPage(() => import('./pages/TravelerLoginPage'), 'TravelerLoginPage');
-const AccountPage = lazyPage(() => import('./pages/AccountPage'), 'AccountPage');
-const OperationsPage = lazyPage(() => import('./pages/OperationsPage'), 'OperationsPage');
-const AdminPage = lazyPage(() => import('./pages/AdminPage'), 'AdminPage');
-const AdvisorPage = lazyPage(() => import('./pages/AdvisorPage'), 'AdvisorPage');
+const AccountPage = lazyPage(() => withTourDetails(import('./pages/AccountPage')), 'AccountPage');
+const OperationsPage = lazyPage(() => withTourDetails(import('./pages/OperationsPage')), 'OperationsPage');
+const AdminPage = lazyPage(() => withTourDetails(import('./pages/AdminPage')), 'AdminPage');
+const AdvisorPage = lazyPage(() => withTourDetails(import('./pages/AdvisorPage')), 'AdvisorPage');
 const PoliciesPage = lazyPage(() => import('./pages/PoliciesPage'), 'PoliciesPage');
 const SitemapPage = lazyPage(() => import('./pages/SitemapPage'), 'SitemapPage');
-const ComparePage = lazyPage(() => import('./pages/ComparePage'), 'ComparePage');
+const ComparePage = lazyPage(() => withTourDetails(import('./pages/ComparePage')), 'ComparePage');
 
 const POLICY_PATHS =
   /^\/(terms|bookingterms|booking-terms|terms-and-conditions|privacy|privacypolicy|privacy-policy|modern-slavery|modern-slavery-act|sustainable-tourism|sustainability|responsible-travel|responsibletravel|fairtravels|fair-travels|atlas-cares|cares|policies)\/?$/;
@@ -66,9 +70,11 @@ const POLICY_PATHS =
  * doesn't wait on a download.
  */
 export function preloadLikelyRoutes(): void {
-  TourDetailPage.preload().catch(() => {
-    // A failed download is retried when the page is actually opened.
-  });
+  for (const page of [TourDetailPage, ToursPage, DestinationsPage, DayToursPage, LandingPage, BlogPage, BlogPostPage, DealsPage, HomePage, AboutPage, ContactPage]) {
+    page.preload().catch(() => {
+      // A failed download is retried when the page is actually opened.
+    });
+  }
 }
 
 export function preloadRoute(path: string): Promise<unknown> {
@@ -87,11 +93,21 @@ export function preloadRoute(path: string): Promise<unknown> {
   const article = path.match(/^\/blog\/([^/]+)\/?$/);
   if (article) {
     // The prerendered article stays up meanwhile; don't hold the app back for long.
-    return Promise.race([
+    const data = Promise.race([
       preloadJournalPost(decodeURIComponent(article[1])),
       new Promise((resolve) => setTimeout(resolve, 2500)),
     ]);
+    return Promise.all([BlogPostPage.preload(), data]);
   }
+  if (p === '/') return HomePage.preload();
+  if (/^\/(tours|destinations\/[^/]+)\/?$/.test(p)) return ToursPage.preload();
+  if (/^\/destinations\/?$/.test(p)) return DestinationsPage.preload();
+  if (/^\/day-tours\/?$/.test(p)) return DayToursPage.preload();
+  if (/^\/blog\/?$/.test(p)) return BlogPage.preload();
+  if (/^\/deals\/?$/.test(p)) return DealsPage.preload();
+  if (/^\/about\/?$/.test(p)) return AboutPage.preload();
+  if (/^\/contact\/?$/.test(p)) return ContactPage.preload();
+  if (findLandingPage(path)) return LandingPage.preload();
   return Promise.resolve();
 }
 
@@ -162,7 +178,9 @@ const AppLayout: React.FC<{
   // Articles fetched from the journal API return null here; BlogPostPage
   // applies their meta once loaded.
   useEffect(() => {
-    const meta = resolveRouteMeta(currentPath, { tours, posts: POSTS_DATA });
+    // Same for bundled articles whose text is fetched (the website build).
+    const posts = currentPath.startsWith('/blog/') ? POSTS_DATA.filter((p) => p.body) : POSTS_DATA;
+    const meta = resolveRouteMeta(currentPath, { tours, posts });
     if (meta) applyRouteMeta(meta);
   }, [currentPath, tours]);
 

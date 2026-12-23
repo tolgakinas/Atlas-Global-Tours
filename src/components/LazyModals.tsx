@@ -1,4 +1,5 @@
 import React, { Suspense } from 'react';
+import { loadTourDetails } from '../data/tourDetails';
 import type { BlogPostEditorModalProps } from './BlogPostEditorModal';
 
 // These modals are large and rarely opened, so their code loads only when one
@@ -7,7 +8,7 @@ const BlogPostEditorModalImpl = React.lazy(() =>
   import('./BlogPostEditorModal').then((m) => ({ default: m.BlogPostEditorModal }))
 );
 const TourComparisonModalImpl = React.lazy(() =>
-  import('./TourComparisonModal').then((m) => ({ default: m.TourComparisonModal }))
+  Promise.all([import('./TourComparisonModal'), loadTourDetails()]).then(([m]) => ({ default: m.TourComparisonModal }))
 );
 
 export const LazyBlogPostEditorModal: React.FC<BlogPostEditorModalProps> = (props) =>

@@ -3,6 +3,11 @@ import type { Tour } from '../data/toursData';
 
 const ALTS = galleryAlts as Record<string, string>;
 
+/** Adds the gallery descriptions the website's main download leaves out (src/data/tourDetails.ts). */
+export function addImageAlts(alts: Record<string, string>): void {
+  Object.assign(ALTS, alts);
+}
+
 /** Keep alt text short enough for screen readers and image search. */
 const MAX_ALT = 125;
 

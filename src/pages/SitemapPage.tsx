@@ -57,7 +57,7 @@ const LOCAL_POST_SUMMARIES: JournalPostSummary[] = POSTS_DATA.map((p) => ({
   status: p.status,
   published_at: p.published_at,
   source: 'local',
-  readingTimeMinutes: estimateReadingTimeMinutes(p.body),
+  readingTimeMinutes: p.readingTimeMinutes ?? estimateReadingTimeMinutes(p.body),
   authorName: 'Atlas Global Tours Editorial',
 }));
 

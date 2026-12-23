@@ -13,7 +13,7 @@ const LOCAL: JournalPostSummary[] = POSTS_DATA.map((p) => ({
   status: p.status,
   published_at: p.published_at,
   source: 'local',
-  readingTimeMinutes: estimateReadingTimeMinutes(p.body),
+  readingTimeMinutes: p.readingTimeMinutes ?? estimateReadingTimeMinutes(p.body),
 }));
 
 /** The published journal post list: the bundled posts at first, then the full list once it loads. */
