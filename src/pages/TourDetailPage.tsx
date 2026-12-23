@@ -601,7 +601,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                   <span className="block truncate text-xs font-semibold text-foreground">
                     {tour.meals_breakfasts || tour.meals_lunches || tour.meals_dinners
                       ? `${tour.meals_breakfasts || 0}B, ${tour.meals_lunches || 0}L, ${tour.meals_dinners || 0}D`
-                      : 'Local meals incl.'}
+                      : tour.tour_type === 'multi_day' ? 'Not included' : 'Local meals incl.'}
                   </span>
                 </div>
               </div>

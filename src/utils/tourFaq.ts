@@ -52,7 +52,9 @@ export function buildTourFaq(tour: Tour, options: TourFaqOptions): TourFaqEntry[
   if (tour.meals_dinners) mealParts.push(`${tour.meals_dinners} ${tour.meals_dinners === 1 ? 'dinner' : 'dinners'}`);
   const mealSentence = mealParts.length
     ? `This tour includes ${mealParts.join(', ')}.`
-    : 'Meals included on this tour are listed in the itinerary and the inclusions.';
+    : isDayTour
+      ? 'Meals included on this tour are listed in the itinerary and the inclusions.'
+      : 'Meals are not included on this tour.';
 
   const rooming: TourFaqEntry = isDayTour
     ? {
