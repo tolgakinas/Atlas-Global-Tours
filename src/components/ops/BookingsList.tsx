@@ -3,6 +3,7 @@ import { Bell, Check, Edit2, Lock, Mail, MapPin, Printer, Users } from 'lucide-r
 import type { Booking, Departure } from '../../context/AuthContext';
 import { useCurrency } from '../../context/CurrencyContext';
 import { localToday } from '../../utils/opsDesk';
+import { openAnswer } from '../../utils/emailTemplates';
 import type { OpsPermissions } from '../OperationsCockpitGate';
 import { CARD, Empty, SECONDARY } from './OpsUi';
 
@@ -44,6 +45,7 @@ export const BookingsList: React.FC<BookingsListProps> = ({ bookings, departures
         const [payment, paymentTone] = PAYMENT[b.paymentStatus];
         const [status, statusTone] = finished ? ['Finished', 'text-slate-500'] : STATUS[b.status];
         const lastEmail = b.staffMessages?.[b.staffMessages.length - 1];
+        const answer = openAnswer({ booking: b });
         const act = (action: BookingAction) => () => onAction(action, b);
 
         return (
@@ -83,7 +85,12 @@ export const BookingsList: React.FC<BookingsListProps> = ({ bookings, departures
               <div className="space-y-0.5 break-words text-slate-500">
                 {b.dietaryNotes && <p className="text-amber-700 dark:text-amber-400">Dietary: {b.dietaryNotes}</p>}
                 {b.specialRequests && <p>Note: {b.specialRequests}</p>}
-                {lastEmail && (
+                {answer && (
+                  <p className="font-medium text-sky-700 dark:text-sky-400">
+                    New answer from {answer.by}: {answer.text.length > 160 ? `${answer.text.slice(0, 160)}...` : answer.text}
+                  </p>
+                )}
+                {!answer && lastEmail && (
                   <p>
                     Last email: {lastEmail.subject} · {lastEmail.by}, {new Date(lastEmail.at).toLocaleDateString()}
                   </p>

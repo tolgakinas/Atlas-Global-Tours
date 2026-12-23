@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { FileText, Mail, Phone, Plus, Search } from 'lucide-react';
-import { useAuth, type Inquiry } from '../../context/AuthContext';
+import { useAuth, type Inquiry, type Mailbox } from '../../context/AuthContext';
+import { openAnswer } from '../../utils/emailTemplates';
 import { MessageLog, MessageModal } from './MessageModal';
 import { TemplatesModal } from './TemplatesModal';
 import { CARD, DeleteButton, Empty, FIELD, FormModal, LABEL, PRIMARY, SECONDARY } from './OpsUi';
@@ -24,6 +25,13 @@ const NEW_FIELDS: Array<[keyof typeof BLANK, string, string]> = [
   ['guests', 'Travellers', 'text'],
 ];
 
+const MAIL_PROBLEM: Record<NonNullable<Mailbox['problem']>, string> = {
+  setup: 'Email is not set up on the server, so answers cannot show here.',
+  connect: 'The mailbox could not be reached. It is tried again every minute; answers are safe in your mailbox.',
+  login: 'did not accept the sign-in, so answers cannot show here. Please check the mailbox password in atlas-mail-config.php.',
+  read: 'The mailbox could not be read just now. It is tried again every minute; answers are safe in your mailbox.',
+};
+
 const when = (iso: string) =>
   new Date(iso).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
@@ -33,7 +41,8 @@ const InquiryCard: React.FC<{ inquiry: Inquiry; me: string; canDelete: boolean; 
   canDelete,
   onReply,
 }) => {
-  const { saveDeskItem, removeDeskItem } = useAuth();
+  const { saveDeskItem, removeDeskItem, closeAnswer } = useAuth();
+  const answer = openAnswer({ inquiry: i });
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -50,7 +59,9 @@ const InquiryCard: React.FC<{ inquiry: Inquiry; me: string; canDelete: boolean; 
   return (
     <li className={`${CARD} min-w-0 space-y-3 p-5 text-xs`}>
       <div className="flex items-center justify-between gap-2">
-        <span className={`font-semibold ${STATUS[i.status].tone}`}>{STATUS[i.status].label}</span>
+        <span className={`font-semibold ${STATUS[i.status].tone}`}>{STATUS[i.status].label}
+          {answer && <span className="ml-2 rounded-full bg-sky-700 px-2 py-0.5 text-white">New answer</span>}
+        </span>
         <time dateTime={i.createdAt} className="tabular-nums text-slate-500">
           {when(i.createdAt)}
         </time>
@@ -73,6 +84,11 @@ const InquiryCard: React.FC<{ inquiry: Inquiry; me: string; canDelete: boolean; 
         {i.email && (
           <button type="button" onClick={onReply} className={PRIMARY}>
             <Mail className="size-3" /> Reply
+          </button>
+        )}
+        {answer && (
+          <button type="button" disabled={busy} onClick={() => void run(closeAnswer({ inquiry: i }))} className={SECONDARY}>
+            No reply needed
           </button>
         )}
         {i.phone && (
@@ -171,9 +187,13 @@ export const InquiriesPanel: React.FC<InquiriesPanelProps> = ({ me, canDelete, s
             v?.toLowerCase().includes(q)
           )
         : status === 'all' ||
-          (status === 'open' ? !DONE.includes(i.status) : status === 'done' ? DONE.includes(i.status) : i.status === status)
+          (status === 'open' ? !DONE.includes(i.status) || Boolean(openAnswer({ inquiry: i })) : status === 'done' ? DONE.includes(i.status) : i.status === status)
     )
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    // Travellers waiting for a reply to their answer come first.
+    .sort(
+      (a, b) =>
+        Number(Boolean(openAnswer({ inquiry: b }))) - Number(Boolean(openAnswer({ inquiry: a }))) || b.createdAt.localeCompare(a.createdAt)
+    );
 
   const add = async () => {
     if (!draft) return;
@@ -234,6 +254,15 @@ export const InquiriesPanel: React.FC<InquiriesPanelProps> = ({ me, canDelete, s
           </button>
         </div>
       </div>
+
+      {desk.mailbox && (
+        <p className={`text-xs ${desk.mailbox.problem ? 'text-amber-700 dark:text-amber-400' : 'text-slate-500'}`}>
+          {desk.mailbox.problem === 'login' && `${desk.mailbox.address} `}
+          {desk.mailbox.problem
+            ? MAIL_PROBLEM[desk.mailbox.problem]
+            : `Answers sent to ${desk.mailbox.address} show here by themselves.${desk.mailbox.checkedAt ? ` Last checked ${when(desk.mailbox.checkedAt)}.` : ''}`}
+        </p>
+      )}
 
       {shown.length === 0 ? (
         <Empty>

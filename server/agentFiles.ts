@@ -461,12 +461,12 @@ AddCharset utf-8 .md .txt .xml .json .html .csv
   RewriteRule ^api/promo-codes/validate/?$ /payments.php?action=promo [L]
   RewriteRule ^api/stripe/change-plan/?$ /payments.php?action=plan [L]
   RewriteRule ^payments\\.php$ - [L]
-  RewriteRule ^(atlas-lib|payment-data|booking-store)\\.php$ - [R=404,L]
+  RewriteRule ^(atlas-lib|payment-data|booking-store|mailbox)\\.php$ - [R=404,L]
 
   # Booking records shared by travellers and staff, answered by bookings.php.
   RewriteRule ^api/db/bookings/?$ /bookings.php [L]
   RewriteRule ^api/db/bookings/([A-Za-z0-9-]+)/?$ /bookings.php?path=$1 [L]
-  RewriteRule ^api/db/(trips|desk|message)/?$ /bookings.php?path=$1 [L]
+  RewriteRule ^api/db/(trips|desk|message|mail)/?$ /bookings.php?path=$1 [L]
   RewriteRule ^bookings\\.php$ - [L]
 
   # What the team changed in the admin panel (tours, homepage texts, reviews),

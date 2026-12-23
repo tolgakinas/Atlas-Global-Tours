@@ -2,6 +2,7 @@ import type { Booking, Departure, DepartureRecord, Inquiry, TripDetails } from '
 import type { Tour } from '../data/toursData';
 import { bookingPaymentRows } from './bookingPayments';
 import { resolveTourCode } from './bookingReference';
+import { openAnswer, recipientOf } from './emailTemplates';
 
 const DAY_MS = 86_400_000;
 
@@ -89,6 +90,23 @@ export function buildTodo(
   const items: TodoItem[] = [];
   const within = (date: string, days: number) => date <= addDays(today, days);
   const join = (...parts: Array<string | false | undefined>) => parts.filter(Boolean).join(' · ');
+
+  for (const to of [...inquiries.map((inquiry) => ({ inquiry })), ...bookings.map((booking) => ({ booking }))]) {
+    const answer = openAnswer(to);
+    const booking = 'booking' in to ? to.booking : undefined;
+    // A new enquiry has its own job below.
+    if (!answer || ('inquiry' in to && to.inquiry.status === 'new')) continue;
+    items.push({
+      id: `answer-${'inquiry' in to ? to.inquiry.id : to.booking.id}`,
+      kind: 'inquiry',
+      done: false,
+      urgent: Date.now() - Date.parse(answer.at) >= DAY_MS,
+      date: answer.at.slice(0, 10),
+      title: `Answer ${recipientOf(to).name}`,
+      detail: join(booking?.reference, answer.subject),
+      ...to,
+    });
+  }
 
   for (const i of inquiries) {
     const done = i.status !== 'new';

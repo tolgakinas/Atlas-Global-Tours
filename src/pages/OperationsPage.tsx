@@ -29,7 +29,7 @@ import { TripDetailsModal } from '../components/TripDetailsModal';
 import { BookingsList, type BookingAction } from '../components/ops/BookingsList';
 import { DeparturesList } from '../components/ops/DeparturesList';
 import { MessageModal } from '../components/ops/MessageModal';
-import { TODO_TEMPLATE } from '../utils/emailTemplates';
+import { openAnswer, TODO_TEMPLATE } from '../utils/emailTemplates';
 import { DEPARTURE_STATUS, DepartureModal } from '../components/ops/DepartureModal';
 import { GuidesPanel } from '../components/ops/GuidesPanel';
 import { InquiriesPanel } from '../components/ops/InquiriesPanel';
@@ -253,8 +253,8 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
   const upcomingDepartures = departures.filter((d) => d.endDate >= localToday() && d.status !== 'cancelled');
   const totalBookedTravelers = upcomingDepartures.reduce((sum, d) => sum + d.bookedSeats, 0);
   const confirmedBookingsCount = bookings.filter((b) => b.status === 'confirmed').length;
-  const openInquiriesCount = desk.inquiries.filter((i) => i.status !== 'booked' && i.status !== 'archived').length;
-  const newInquiriesCount = desk.inquiries.filter((i) => i.status === 'new').length;
+  const openInquiriesCount = desk.inquiries.filter((i) => (i.status !== 'booked' && i.status !== 'archived') || openAnswer({ inquiry: i })).length;
+  const newInquiriesCount = desk.inquiries.filter((i) => i.status === 'new' || openAnswer({ inquiry: i })).length;
 
   // Travelers booked on selected manifest departure
   const manifestTravelers = useMemo(() => {
@@ -292,7 +292,9 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
       if (item.id.startsWith('trip-')) openTrip(item.departure);
       else setDepartureForm(item.departure);
     } else if (item.booking) {
-      if (item.kind === 'payment' && perms.canModifyPayments) {
+      if (item.kind === 'inquiry') {
+        setEmailTo({ booking: item.booking });
+      } else if (item.kind === 'payment' && perms.canModifyPayments) {
         setPaymentsBooking(item.booking);
       } else {
         setBookingSearch(item.booking.reference);
@@ -706,7 +708,7 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
                       {openInquiriesCount}
                     </span>
                     <span className="text-xs text-amber-600 dark:text-amber-400 font-medium">
-                      {newInquiriesCount} new
+                      {newInquiriesCount} to answer
                     </span>
                   </div>
                 </div>

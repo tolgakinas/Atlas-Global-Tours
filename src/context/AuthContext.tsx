@@ -115,7 +115,17 @@ export interface AdvisorBookingDetails {
 }
 
 export interface StaffMessage {
+  /** Emails have a subject; notes do not. */
   subject?: string;
+  /** An email from the traveller, read from the team's mailbox. */
+  in?: boolean;
+  from?: string;
+  /** An automatic reply, or already answered from the mailbox. */
+  closed?: boolean;
+  /** Found in the spam folder. */
+  spam?: boolean;
+  /** Names of attached files, which stay in the mailbox. */
+  files?: string[];
   text: string;
   by: string;
   at: string;
@@ -159,6 +169,8 @@ export interface Booking {
   internalNotes?: string;
   /** Emails the team sent from the operations desk. Only staff receive these. */
   staffMessages?: StaffMessage[];
+  /** When the team decided that the last answer needs no reply. */
+  mailHandledAt?: string;
   createdAt: string;
   isAdvisorBooking?: boolean;
   advisorDetails?: AdvisorBookingDetails;
@@ -233,6 +245,7 @@ export interface Inquiry {
   assignedStaff?: string;
   /** Notes for the team; those with a subject are emails that were sent. */
   noteLog?: StaffMessage[];
+  mailHandledAt?: string;
   createdAt: string;
   updatedAt?: string;
 }
@@ -265,6 +278,14 @@ export interface OpsDesk {
   departures: DepartureRecord[];
   guides: Guide[];
   templates: EmailTemplate[];
+  mailbox?: Mailbox;
+}
+
+/** Where travellers' answers are read, and what went wrong if they cannot be. */
+export interface Mailbox {
+  address: string;
+  checkedAt: string | null;
+  problem: 'setup' | 'connect' | 'login' | 'read' | null;
 }
 
 export type DeskKind = 'inquiry' | 'departure' | 'guide' | 'template';
@@ -329,6 +350,8 @@ interface AuthContextType {
   saveDeskItem: (kind: DeskKind, item: object, note?: string) => Promise<{ ok: boolean; error?: string }>;
   removeDeskItem: (kind: DeskKind, item: object) => Promise<{ ok: boolean; error?: string }>;
   /** Emails the person of an enquiry or booking, and keeps the email with it. */
+  /** Marks the traveller's last email as needing no reply. */
+  closeAnswer: (to: { inquiry?: Inquiry; booking?: Booking }) => Promise<{ ok: boolean; error?: string }>;
   sendStaffMessage: (
     to: { inquiry?: Inquiry; booking?: Booking },
     subject: string,
@@ -566,6 +589,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const bookingsRef = useRef(bookings);
   bookingsRef.current = bookings;
   const refreshing = useRef<Promise<void> | null>(null);
+  const checkingMail = useRef(false);
   const oldDeskMoved = useRef(false);
 
   const sendBooking = useCallback(async (booking: Booking) => {
@@ -638,6 +662,30 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, []);
 
+  /** Answers from the mailbox. It can take a few seconds, so the desk does not wait for it. */
+  const checkMail = useCallback(async () => {
+    if (checkingMail.current) return;
+    checkingMail.current = true;
+    try {
+      const res = await apiFetchJson<{ mailbox?: Mailbox; inquiries?: Inquiry[]; bookings?: Booking[] }>('/api/db/mail', {
+        method: 'POST',
+        body: {},
+      });
+      const { mailbox, inquiries = [], bookings: changed = [] } = res.data;
+      if (!res.ok || !mailbox) return;
+      setDesk((prev) =>
+        prev.status === 'denied'
+          ? prev
+          : { ...prev, mailbox, inquiries: prev.inquiries.map((i) => inquiries.find((x) => x.id === i.id) || i) }
+      );
+      if (changed.length > 0) setBookings((prev) => mergeBookings(prev, changed));
+    } catch {
+      // Tried again with the next refresh.
+    } finally {
+      checkingMail.current = false;
+    }
+  }, []);
+
   const refreshBookings = useCallback((): Promise<void> => {
     if (refreshing.current) return refreshing.current;
     const run = async () => {
@@ -662,7 +710,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setBookings((prev) => mergeBookings(prev, remote));
         if (res.data.trips) setTrips(res.data.trips);
         const shared = res.data.desk;
-        setDesk(shared ? { ...shared, status: 'ready', updatedAt: Date.now() } : { ...EMPTY_DESK, status: 'denied' });
+        setDesk((prev) =>
+          shared ? { ...shared, mailbox: prev.mailbox, status: 'ready', updatedAt: Date.now() } : { ...EMPTY_DESK, status: 'denied' }
+        );
+        if (shared) void checkMail();
         if (shared && !oldDeskMoved.current) {
           oldDeskMoved.current = true;
           for (const { key, kind, items } of oldDeskItems()) {
@@ -692,7 +743,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       refreshing.current = null;
     });
     return refreshing.current;
-  }, [saveDeskItem, sendBooking, sendChanges]);
+  }, [checkMail, saveDeskItem, sendBooking, sendChanges]);
 
   const clearRemoteBookings = useCallback(() => {
     setBookings((prev) => prev.filter((b) => !b.remoteOnly));
@@ -1171,6 +1222,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  const closeAnswer: AuthContextType['closeAnswer'] = async ({ inquiry, booking }) => {
+    const problem = 'This could not be saved. Please check your connection and try again.';
+    try {
+      const res = await apiFetchJson<{ item?: Inquiry; booking?: Booking; error?: string }>('/api/db/message', {
+        method: 'POST',
+        body: { inquiryId: inquiry?.id, reference: booking?.reference, leadEmail: booking?.leadEmail, handled: true },
+      });
+      if (!res.ok) return { ok: false, error: res.data.error || problem };
+      const { item, booking: saved } = res.data;
+      if (item) setDesk((prev) => ({ ...prev, inquiries: prev.inquiries.map((i) => (i.id === item.id ? item : i)) }));
+      if (saved) setBookings((prev) => mergeBookings(prev, [saved]));
+      return { ok: true };
+    } catch {
+      return { ok: false, error: problem };
+    }
+  };
+
   const cancelBooking = (reference: string) => {
     updateBooking(reference, { status: 'cancelled' });
   };
@@ -1202,6 +1270,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         saveDeskItem,
         removeDeskItem,
         sendStaffMessage,
+        closeAnswer,
         currentAdvisor,
         registeredAdvisors,
         advisorLogin,
