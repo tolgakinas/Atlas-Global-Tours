@@ -95,5 +95,26 @@
     "planning",
     "desert",
     "culture"
+  ],
+  "tours-with-maximum-10-travelers": [
+    "turkey",
+    "small group",
+    "planning",
+    "culture"
+  ],
+  "relaxed-pace-cultural-tours": [
+    "culture",
+    "small group",
+    "planning",
+    "turkey",
+    "egypt"
+  ],
+  "guided-tour-options-in-oman": [
+    "oman",
+    "culture",
+    "small group",
+    "local guides",
+    "desert",
+    "planning"
   ]
 }
