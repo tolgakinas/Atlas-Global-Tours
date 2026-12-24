@@ -782,5 +782,25 @@
   "croatia-or-montenegro": {
     "publishedAt": "2026-12-24T12:10:00.000Z",
     "updatedAt": "2026-12-24T12:10:00.000Z"
+  },
+  "morocco-in-november": {
+    "publishedAt": "2026-12-24T13:00:00.000Z",
+    "updatedAt": "2026-12-24T13:00:00.000Z"
+  },
+  "morocco-in-december": {
+    "publishedAt": "2026-12-24T13:10:00.000Z",
+    "updatedAt": "2026-12-24T13:10:00.000Z"
+  },
+  "morocco-in-january": {
+    "publishedAt": "2026-12-24T13:20:00.000Z",
+    "updatedAt": "2026-12-24T13:20:00.000Z"
+  },
+  "morocco-in-february": {
+    "publishedAt": "2026-12-24T13:30:00.000Z",
+    "updatedAt": "2026-12-24T13:30:00.000Z"
+  },
+  "morocco-in-march": {
+    "publishedAt": "2026-12-24T13:40:00.000Z",
+    "updatedAt": "2026-12-24T13:40:00.000Z"
   }
 }

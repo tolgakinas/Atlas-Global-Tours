@@ -8,13 +8,13 @@ The right answer also depends on your route. Morocco has a cool Atlantic coast, 
 
 ## Morocco weather by month
 
-These are average daytime highs. Ouarzazate stands for the desert side of the Atlas.
+These are average daytime highs. Ouarzazate stands for the desert side of the Atlas. Months with a link have their own guide.
 
 | Month | Marrakech | Fes | Ouarzazate | What to expect |
 | --- | --- | --- | --- | --- |
-| January | 67°F (19°C) | 61°F (16°C) | 63°F (17°C) | Mild days, cold nights, mountain snow |
-| February | 70°F (21°C) | 64°F (18°C) | 67°F (19°C) | Cool in the north; Ramadan in 2027 |
-| March | 75°F (24°C) | 68°F (20°C) | 73°F (23°C) | Pleasant, with some rain in the north |
+| [January](/blog/morocco-in-january) | 67°F (19°C) | 61°F (16°C) | 63°F (17°C) | Mild days, cold nights, mountain snow |
+| [February](/blog/morocco-in-february) | 70°F (21°C) | 64°F (18°C) | 67°F (19°C) | Cool in the north; Ramadan in 2027 |
+| [March](/blog/morocco-in-march) | 75°F (24°C) | 68°F (20°C) | 73°F (23°C) | Pleasant, with some rain in the north |
 | April | 78°F (26°C) | 72°F (22°C) | 80°F (27°C) | One of the two best months |
 | May | 85°F (29°C) | 80°F (27°C) | 87°F (31°C) | Warm; roses in the Dades area |
 | June | 92°F (33°C) | 88°F (31°C) | 96°F (36°C) | Hot inland, fresh on the coast |
@@ -22,8 +22,8 @@ These are average daytime highs. Ouarzazate stands for the desert side of the At
 | August | 99°F (37°C) | 96°F (36°C) | 100°F (38°C) | Very hot; total eclipse in 2027 |
 | September | 91°F (33°C) | 87°F (31°C) | 92°F (33°C) | Hot at first, easier by the end |
 | October | 84°F (29°C) | 80°F (27°C) | 82°F (28°C) | One of the two best months |
-| November | 74°F (23°C) | 69°F (21°C) | 71°F (22°C) | Mild days, rain in the north |
-| December | 68°F (20°C) | 63°F (17°C) | 64°F (18°C) | Sunny spells, cold nights |
+| [November](/blog/morocco-in-november) | 74°F (23°C) | 69°F (21°C) | 71°F (22°C) | Mild days, rain in the north |
+| [December](/blog/morocco-in-december) | 68°F (20°C) | 63°F (17°C) | 64°F (18°C) | Sunny spells, cold nights |
 
 The figures are averages for 1992 to 2021 from the weather records for [Marrakech](https://www.timeanddate.com/weather/morocco/marrakech/climate), [Fes](https://www.timeanddate.com/weather/morocco/fes/climate) and [Ouarzazate](https://www.timeanddate.com/weather/@2542443/climate). Fes gets more than twice as much rain as Marrakech, most of it from November to April.
 

@@ -66,6 +66,7 @@ The right riad does more than provide a bed between sightseeing days. It gives y
 
 ## Keep planning
 
+- [Morocco in January](/blog/morocco-in-january)
 - [Best time to visit Morocco](/blog/best-time-to-visit-morocco)
 - [Morocco Hidden Gems Itinerary for 10 Thoughtful Days](/blog/morocco-hidden-gems-itinerary-10-days)
 - [Nile Cruise Tour Review for Thoughtful Travelers](/blog/nile-cruise-tour-review)
