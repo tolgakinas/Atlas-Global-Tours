@@ -110,6 +110,7 @@ Yes. [Send us your dates](/contact) and the sites you care about, and tell us if
 
 ## Keep planning
 
+- [Istanbul to Cappadocia: how to get there](/blog/istanbul-to-cappadocia)
 - [Türkiye destination guide](/destinations/turkiye)
 - [How to compare guided Turkey tours](/blog/how-to-compare-guided-turkey-tours)
 - [Best time to visit Turkey in 2027](/blog/best-time-to-visit-turkey-2027)

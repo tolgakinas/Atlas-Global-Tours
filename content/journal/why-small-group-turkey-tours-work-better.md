@@ -68,6 +68,7 @@ That combination is why small group Turkey tours continue to resonate with cultu
 
 ## Keep planning
 
+- [Istanbul to Cappadocia: how to get there](/blog/istanbul-to-cappadocia)
 - [How to Compare Guided Turkey Tours](/blog/how-to-compare-guided-turkey-tours)
 - [Why Small Group Armenia Tours Work Better](/blog/why-small-group-armenia-tours-work-better)
 - [Why Small Group Egypt Tours Work Better](/blog/why-small-group-egypt-tours-work-better)

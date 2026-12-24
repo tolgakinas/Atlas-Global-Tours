@@ -21,7 +21,7 @@ All of these have a maximum of 10 travelers.
 
 ## 1. Compare the route, not the number of stops
 
-Türkiye is a large country, and its best-known places are far apart. Istanbul is in the northwest, Ephesus is on the Aegean coast, Cappadocia is in the center, and Göbekli Tepe is close to the Syrian border. A long list of stops can mean long days on the road.
+Türkiye is a large country, and its best-known places are far apart. Istanbul is in the northwest, Ephesus is on the Aegean coast, [Cappadocia](/blog/istanbul-to-cappadocia) is in the center, and Göbekli Tepe is close to the Syrian border. A long list of stops can mean long days on the road.
 
 Write out each itinerary by night, not by sight. Then ask:
 

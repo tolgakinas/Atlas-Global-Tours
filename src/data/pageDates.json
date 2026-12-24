@@ -1,7 +1,7 @@
 {
   "/": {
     "updated": "2026-12-24",
-    "hash": "c62ef3631f1d315f"
+    "hash": "8febc606f82e0a86"
   },
   "/tours": {
     "updated": "2026-12-22",
@@ -17,11 +17,11 @@
   },
   "/blog": {
     "updated": "2026-12-24",
-    "hash": "fef7bd2c4c86a4a8"
+    "hash": "005552ddb951eb78"
   },
   "/pdf": {
     "updated": "2026-12-24",
-    "hash": "bc48e4ae7e8d8fec"
+    "hash": "d46e813cffc4a6b5"
   },
   "/deals": {
     "updated": "2026-12-22",
@@ -61,7 +61,7 @@
   },
   "/sitemap": {
     "updated": "2026-12-24",
-    "hash": "d5b27617ac382116"
+    "hash": "c3b0bccba939e23d"
   },
   "/tours/istanbul-small-group-city-and-secret-streets-tour-with-guide": {
     "updated": "2026-12-24",
@@ -116,8 +116,8 @@
     "hash": "7b3e4514382e8c64"
   },
   "/tours/immersive-western-turkiye": {
-    "updated": "2026-12-23",
-    "hash": "8539b06cd7a4f799"
+    "updated": "2026-12-24",
+    "hash": "871690061c28b2d5"
   },
   "/tours/immersive-eastern-western-turkey": {
     "updated": "2026-12-24",
@@ -128,8 +128,8 @@
     "hash": "dfe7cef3c24ff9cf"
   },
   "/tours/cappadocia-hiking-adventure": {
-    "updated": "2026-12-23",
-    "hash": "19e762e870a7acb0"
+    "updated": "2026-12-24",
+    "hash": "72453afbea82c0aa"
   },
   "/tours/lycian-way-hike-in-turkey": {
     "updated": "2026-12-23",
@@ -141,19 +141,19 @@
   },
   "/tours/immersive-all-turkiye-culinary-cultural-tour": {
     "updated": "2026-12-24",
-    "hash": "25d0c4d42bee61c9"
+    "hash": "48557c501fa325c2"
   },
   "/tours/immersive-western-turkiye-tour-gallipoli-dalyan-aphrodisias": {
-    "updated": "2026-12-23",
-    "hash": "1ee03a8158c5259c"
+    "updated": "2026-12-24",
+    "hash": "a6b659a7ee8072d6"
   },
   "/tours/turkiye-by-rail": {
     "updated": "2026-12-23",
     "hash": "805bad24bfaa1eca"
   },
   "/tours/western-turkiye-by-rail": {
-    "updated": "2026-12-23",
-    "hash": "674604ad1d1919ea"
+    "updated": "2026-12-24",
+    "hash": "ff962423bd991aca"
   },
   "/tours/sunrise-walking-tour-of-istanbul-with-traditional-breakfast": {
     "updated": "2026-12-22",
@@ -217,7 +217,7 @@
   },
   "/destinations/turkiye": {
     "updated": "2026-12-24",
-    "hash": "dec2f551cacf2d7b"
+    "hash": "81f1b18e243a7b5d"
   },
   "/destinations/hungary": {
     "updated": "2026-12-22",
