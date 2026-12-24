@@ -1,7 +1,7 @@
 {
   "/": {
     "updated": "2026-12-24",
-    "hash": "44da136001e00318"
+    "hash": "9f0fa3c86b9312c0"
   },
   "/tours": {
     "updated": "2026-12-22",
@@ -17,11 +17,11 @@
   },
   "/blog": {
     "updated": "2026-12-24",
-    "hash": "9dc2f9267e194063"
+    "hash": "25d3b8df9f3558c6"
   },
   "/pdf": {
     "updated": "2026-12-24",
-    "hash": "afd3268e94e6b962"
+    "hash": "fadc24f93f7b2b08"
   },
   "/deals": {
     "updated": "2026-12-22",
@@ -61,39 +61,39 @@
   },
   "/sitemap": {
     "updated": "2026-12-24",
-    "hash": "aeb7fa51fc6082e3"
+    "hash": "e4d5d49ca2fcf98f"
   },
   "/tours/istanbul-small-group-city-and-secret-streets-tour-with-guide": {
     "updated": "2026-12-24",
-    "hash": "7b309644924fbaff"
+    "hash": "3cfe43926779d896"
   },
   "/tours/istanbul-topkapi-palace-and-harem-guided-tour": {
-    "updated": "2026-12-22",
-    "hash": "f24335426a8898b1"
+    "updated": "2026-12-24",
+    "hash": "38201d6ac5130a45"
   },
   "/tours/istanbul-kick-start-tour-first-time-visitor-essentials": {
-    "updated": "2026-12-22",
-    "hash": "69871ad10b9e2010"
+    "updated": "2026-12-24",
+    "hash": "7b9805263536116a"
   },
   "/tours/topkapi-palace-with-harem-blue-mosque-guided-tour": {
-    "updated": "2026-12-22",
-    "hash": "4eaa216a64449742"
+    "updated": "2026-12-24",
+    "hash": "28804fc71f53b7a6"
   },
   "/tours/multi-cultural-istanbul-galata-tower-fener-and-balat-golden-horn-by-ferry": {
-    "updated": "2026-12-22",
-    "hash": "64e1dcec85a1dbb0"
+    "updated": "2026-12-24",
+    "hash": "bf0f92398c408c9e"
   },
   "/tours/best-of-istanbul-basilica-cistern-blue-mosque-grand-bazaar": {
-    "updated": "2026-12-22",
-    "hash": "6e02dc009c606ba9"
+    "updated": "2026-12-24",
+    "hash": "517ce8ff3346e4d1"
   },
   "/tours/istanbul-modern-city-walking-taksim-to-galata-with-secret-passages": {
-    "updated": "2026-12-22",
-    "hash": "9391df723de88524"
+    "updated": "2026-12-24",
+    "hash": "eedf46267504c80d"
   },
   "/tours/byzantium-hagia-sophia-and-basilica-cistern-shared-tour": {
-    "updated": "2026-12-22",
-    "hash": "a7e1ad36548bdaea"
+    "updated": "2026-12-24",
+    "hash": "8677ef71fa845818"
   },
   "/tours/immersive-eastern-turkiye": {
     "updated": "2026-12-24",
@@ -101,7 +101,7 @@
   },
   "/tours/hike-bike-kayak-in-kas-turkey": {
     "updated": "2026-12-24",
-    "hash": "09255ee6ee9824fa"
+    "hash": "8170d6fe92034eca"
   },
   "/tours/immersive-aegean-turkiye-culinary-cultural-tour": {
     "updated": "2026-12-24",
@@ -109,7 +109,7 @@
   },
   "/tours/seven-churches-turkey": {
     "updated": "2026-12-24",
-    "hash": "f1cf3d01e9a9e4d5"
+    "hash": "0a3aaec4ff01eaab"
   },
   "/tours/shortbreak-eastern-turkiye": {
     "updated": "2026-12-24",
@@ -117,7 +117,7 @@
   },
   "/tours/immersive-western-turkiye": {
     "updated": "2026-12-24",
-    "hash": "871690061c28b2d5"
+    "hash": "e1e83d6448370c1b"
   },
   "/tours/immersive-eastern-western-turkey": {
     "updated": "2026-12-24",
@@ -125,7 +125,7 @@
   },
   "/tours/istanbul-short-break-tour": {
     "updated": "2026-12-24",
-    "hash": "dfe7cef3c24ff9cf"
+    "hash": "a4a5bf40b0ed3e9a"
   },
   "/tours/cappadocia-hiking-adventure": {
     "updated": "2026-12-24",
@@ -133,11 +133,11 @@
   },
   "/tours/lycian-way-hike-in-turkey": {
     "updated": "2026-12-24",
-    "hash": "baae89663c693a23"
+    "hash": "a8d2397483ba3b6d"
   },
   "/tours/6-day-istanbul-adventure-culture-nature-sea": {
     "updated": "2026-12-24",
-    "hash": "3ce290f228bc8f8f"
+    "hash": "a85d3f5d00e70e57"
   },
   "/tours/immersive-all-turkiye-culinary-cultural-tour": {
     "updated": "2026-12-24",
@@ -148,16 +148,16 @@
     "hash": "a6b659a7ee8072d6"
   },
   "/tours/turkiye-by-rail": {
-    "updated": "2026-12-23",
-    "hash": "805bad24bfaa1eca"
+    "updated": "2026-12-24",
+    "hash": "d0d110c06bf9014f"
   },
   "/tours/western-turkiye-by-rail": {
     "updated": "2026-12-24",
-    "hash": "5a6d88a890234ffa"
+    "hash": "9b7c7f42a189c2d4"
   },
   "/tours/sunrise-walking-tour-of-istanbul-with-traditional-breakfast": {
-    "updated": "2026-12-22",
-    "hash": "f2c41fc1287d3e16"
+    "updated": "2026-12-24",
+    "hash": "ac47577d0434381a"
   },
   "/tours/immersive-classic-vietnam": {
     "updated": "2026-12-24",
@@ -212,12 +212,12 @@
     "hash": "ff9fd4758c6d113e"
   },
   "/tours/pure-ephesus-shore-excursion-avoid-the-carpet-leather-factory-stops": {
-    "updated": "2026-12-23",
-    "hash": "b9a1b41d75548376"
+    "updated": "2026-12-24",
+    "hash": "d1c1cc4e15ac513e"
   },
   "/destinations/turkiye": {
     "updated": "2026-12-24",
-    "hash": "4c2694e060dd994e"
+    "hash": "6744e82831f36b73"
   },
   "/destinations/hungary": {
     "updated": "2026-12-22",

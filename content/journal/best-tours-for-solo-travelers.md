@@ -76,6 +76,7 @@ Traveling alone does not have to mean figuring everything out alone. The right t
 
 ## Keep planning
 
+- [Is Istanbul safe? An honest guide](/blog/is-istanbul-safe)
 - [Solo cultural tours after 60](/blog/solo-cultural-tours-over-60)
 - [Solo travel tours for women](/solo-travel-tours-for-women)
 - [Visa Requirements Morocco for U.S. Travelers](/blog/visa-requirements-morocco-us-travelers)

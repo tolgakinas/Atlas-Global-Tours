@@ -72,6 +72,7 @@ A solo journey is often where travelers rediscover their own pace. With the righ
 
 ## Keep planning
 
+- [Is Istanbul safe? An honest guide](/blog/is-istanbul-safe)
 - [Solo travel tours for women](/solo-travel-tours-for-women)
 - [Best Cultural Travel Experiences Around the World](/blog/best-destinations-for-cultural-travelers)
 - [10 Best Destinations for Cultural Immersion](/blog/best-destinations-cultural-immersion)

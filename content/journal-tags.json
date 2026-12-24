@@ -121,5 +121,10 @@
     "local guides",
     "desert",
     "planning"
+  ],
+  "is-istanbul-safe": [
+    "turkey",
+    "planning",
+    "safety"
   ]
 }

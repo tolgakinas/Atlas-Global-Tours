@@ -110,6 +110,7 @@ Yes. [Send us your dates](/contact) and the sites you care about, and tell us if
 
 ## Keep planning
 
+- [Is Istanbul safe? An honest guide](/blog/is-istanbul-safe)
 - [Istanbul to Cappadocia: how to get there](/blog/istanbul-to-cappadocia)
 - [Türkiye destination guide](/destinations/turkiye)
 - [How to compare guided Turkey tours](/blog/how-to-compare-guided-turkey-tours)
