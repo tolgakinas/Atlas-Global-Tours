@@ -54,6 +54,8 @@ Sbeitla also opens a window into Tunisia’s transition from Roman rule to the C
 
 Because Sbeitla sits inland, it works best for travelers willing to see more than Tunisia’s coast. The reward is space, strong preservation, and a sense of discovery that is increasingly rare at Europe’s most famous ancient sites.
 
+**Check travel advice before you plan a visit.** As of December 2026, the [UK government](https://www.gov.uk/foreign-travel-advice/tunisia/regional-risks) advises against all but essential travel to Kasserine Governorate, and names Sbeitla in that advice. The [US State Department](https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tun.html) does not name the town, but it advises against all travel to several mountain areas in the same governorate. Going against your government’s advice can cancel your travel insurance.
+
 ### Thuburbo Majus: The Everyday Texture of a Roman Town
 
 Thuburbo Majus, south of Tunis, is a valuable complement to Tunisia’s grander ruins. Its forum, Capitol, temples, houses, and baths reveal the structure of a thriving provincial town. The site is especially appealing for travelers interested in how Romans socialized, worshiped, traded, and maintained civic life beyond the empire’s largest cities.
@@ -62,7 +64,7 @@ The baths are a particular highlight, with visible traces of the changing temper
 
 ## How to Build a Meaningful Roman Tunisia Journey
 
-The strongest itinerary does not try to collect every ruin in a few days. Tunisia’s sites are spread across the country, and road time deserves to be balanced with proper time on location. For many travelers, a route that combines Tunis and Carthage, Dougga or Bulla Regia in the north, then El Jem and Sbeitla farther south creates a satisfying range of experiences.
+The strongest itinerary does not try to collect every ruin in a few days. Tunisia’s sites are spread across the country, and road time deserves to be balanced with proper time on location. For many travelers, a route that combines Tunis and Carthage, Dougga or Bulla Regia in the north, then El Jem farther south creates a satisfying range of experiences. Add Sbeitla only if your government’s travel advice allows it.
 
 Season matters. Spring and fall offer comfortable temperatures for long walks among exposed ruins, while winter can be pleasantly quiet, though weather may be variable. Summer brings intense heat, especially inland. It can still work with early starts, shaded breaks, and realistic expectations, but travelers who prefer a gentler pace may find shoulder season more enjoyable.
 
