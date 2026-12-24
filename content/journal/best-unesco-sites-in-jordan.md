@@ -76,6 +76,7 @@ Jordan’s World Heritage Sites are strongest when experienced as connected chap
 
 ## Keep planning
 
+- [Jordan food guide: what to eat](/blog/jordan-food-guide)
 - [10 Top Historical Sites in Jordan Worth the Journey](/blog/top-historical-sites-in-jordan)
 - [How to Pack for Jordan: A Smart Travel List](/blog/how-to-pack-for-jordan)
 - [Is Jordan Safe for Couples? A Thoughtful Look](/blog/is-jordan-safe-for-couples)

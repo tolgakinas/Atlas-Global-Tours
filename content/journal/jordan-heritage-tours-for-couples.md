@@ -40,7 +40,7 @@ Northern Jordan deserves attention as well. Jerash is among the region’s most 
 
 ## Food, Hospitality, and Meaningful Local Encounters
 
-Jordanian food is one of the pleasures of traveling here. Meals are generous and designed for sharing, which suits couples and small groups alike. You may encounter mansaf, the national dish of lamb, rice, and tangy jameed yogurt; maqluba, an upside-down rice dish; fresh flatbreads; grilled meats; and a wide range of vegetarian mezze.
+[Jordanian food](/blog/jordan-food-guide) is one of the pleasures of traveling here. Meals are generous and designed for sharing, which suits couples and small groups alike. You may encounter mansaf, the national dish of lamb, rice, and tangy jameed yogurt; maqluba, an upside-down rice dish; fresh flatbreads; grilled meats; and a wide range of vegetarian mezze.
 
 The most memorable meals are not always the most formal ones. A home-style lunch, tea with a local host, or a stop at a family-run restaurant can reveal the warmth that visitors often remember most. These encounters should feel respectful, not staged. The goal is not to collect a cultural performance, but to be welcomed into a more human understanding of the place.
 
