@@ -13,6 +13,8 @@ import {
 } from 'lucide-react';
 import { HeroVideo } from '../components/HeroVideo';
 import { TourCard } from '../components/TourCard';
+import { ExternalReviews } from '../components/ExternalReviews';
+import { HOME_REVIEWS } from '../data/externalReviews';
 import { DestinationCard } from '../components/DestinationCard';
 import { NewsletterModal } from '../components/NewsletterModal';
 import {
@@ -662,6 +664,31 @@ export const HomePage: React.FC<HomePageProps> = ({
                 Türkiye Operations: {siteContent.officeIstanbul}
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Traveler reviews from Google and Trustpilot */}
+      <section className="border-t border-border bg-paper py-16 lg:py-20 mb-16 lg:mb-20" aria-labelledby="home-reviews-heading">
+        <div className="container-page">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <p className="eyebrow text-primary">Traveler reviews</p>
+              <h2 id="home-reviews-heading" className="mt-2 text-3xl sm:text-4xl font-display font-bold text-ink">
+                What our travelers say
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('/about')}
+              className="inline-flex items-center gap-1.5 self-start whitespace-nowrap text-sm font-bold text-primary transition-colors hover:text-primary/80 cursor-pointer md:self-auto"
+            >
+              <span>Read all reviews</span>
+              <ArrowRight className="size-4" />
+            </button>
+          </div>
+          <div className="mt-10">
+            <ExternalReviews reviews={HOME_REVIEWS} columns={3} />
           </div>
         </div>
       </section>

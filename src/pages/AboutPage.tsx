@@ -7,14 +7,14 @@ import {
   Eye,
   Sparkles,
   CheckCircle2,
-  Star,
-  Quote,
   Globe,
   Mountain,
   Smile,
   Map
 } from 'lucide-react';
 import { useTours } from '../context/ToursContext';
+import { ExternalReviews } from '../components/ExternalReviews';
+import { EXTERNAL_REVIEWS } from '../data/externalReviews';
 import { TikTokIcon, LinkedInIcon } from '../components/Footer';
 import {
   ABOUT_CULTURE,
@@ -256,34 +256,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             </p>
           </div>
 
-          {ABOUT_TESTIMONIALS.items.map((t) => (
-          <div key={t.name} className="mt-8 rounded-2xl border border-border bg-card p-7 sm:p-9 shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-border/70">
-              <div className="flex items-center gap-3">
-                <div className="flex size-11 items-center justify-center rounded-full bg-primary/15 text-primary font-display font-bold text-lg">
-                  {t.name.charAt(0)}
-                </div>
-                <div>
-                  <h3 className="font-display text-base font-bold text-foreground">{t.name}</h3>
-                  <p className="text-xs text-muted-foreground">Verified Traveler · {t.trip}</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <div className="flex items-center gap-0.5 text-amber-500">
-                  {Array.from({ length: t.rating }, (_, n) => (
-                    <Star key={n} className="size-4 fill-amber-400 text-amber-400" />
-                  ))}
-                </div>
-                <span className="text-xs font-bold text-foreground ml-1">{t.rating.toFixed(1)}</span>
-              </div>
-            </div>
-
-            <div className="mt-5 flex gap-3">
-              <Quote className="size-6 text-primary/40 shrink-0 mt-0.5" />
-              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">{t.text}</p>
-            </div>
+          <div className="mt-8">
+            <ExternalReviews reviews={EXTERNAL_REVIEWS} columns={2} />
           </div>
-          ))}
         </div>
 
         {/* Ethical Travel, Sustainability & Atlas Cares Banner */}

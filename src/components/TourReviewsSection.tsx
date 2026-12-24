@@ -13,7 +13,9 @@ import {
 } from 'lucide-react';
 import { StarRating } from './StarRating';
 import { WriteReviewModal } from './WriteReviewModal';
+import { ExternalReviews } from './ExternalReviews';
 import { useReviews } from '../context/ReviewsContext';
+import { externalReviewsForTour } from '../data/externalReviews';
 import { TravelerType } from '../data/reviewsData';
 
 interface TourReviewsSectionProps {
@@ -84,6 +86,8 @@ export const TourReviewsSection: React.FC<TourReviewsSectionProps> = ({
 
     return list;
   }, [allReviews, starFilter, typeFilter, searchQuery, sortBy]);
+
+  const externalReviews = useMemo(() => externalReviewsForTour(tourSlug), [tourSlug]);
 
   const displayedReviews = filteredReviews.slice(0, visibleCount);
   const hasActiveFilters = starFilter !== 'all' || typeFilter !== 'all' || searchQuery.trim().length > 0;
@@ -415,7 +419,7 @@ export const TourReviewsSection: React.FC<TourReviewsSectionProps> = ({
             </div>
           )}
         </div>
-      ) : (
+      ) : externalReviews.length > 0 && !hasActiveFilters ? null : (
         <div className="space-y-3 rounded-2xl border border-dashed border-border bg-paper/50 p-10 text-center">
           <MessageSquare className="mx-auto size-9 text-muted-foreground/50" aria-hidden="true" />
           <h3 className="font-display text-lg font-bold text-ink">
@@ -446,6 +450,16 @@ export const TourReviewsSection: React.FC<TourReviewsSectionProps> = ({
               </button>
             )}
           </div>
+        </div>
+      )}
+
+      {/* Reviews of this tour on Google, Trustpilot and TourRadar */}
+      {externalReviews.length > 0 && (
+        <div className={allReviews.length > 0 ? 'mt-10' : 'mt-6'}>
+          <p className="mb-4 text-sm text-muted-foreground">
+            What travelers wrote about this trip on other review sites:
+          </p>
+          <ExternalReviews reviews={externalReviews} showReplies />
         </div>
       )}
 

@@ -1,7 +1,7 @@
 {
   "/": {
     "updated": "2026-12-24",
-    "hash": "6a67255a1bfa16bd"
+    "hash": "a830edee13d25902"
   },
   "/tours": {
     "updated": "2026-12-22",
@@ -24,8 +24,8 @@
     "hash": "b90f61e667b9080d"
   },
   "/about": {
-    "updated": "2026-12-14",
-    "hash": "c2938c09245b76d2"
+    "updated": "2026-12-24",
+    "hash": "e6838dbdb2795a21"
   },
   "/contact": {
     "updated": "2026-12-22",
@@ -60,8 +60,8 @@
     "hash": "0890cf1bb5b3e70b"
   },
   "/tours/istanbul-small-group-city-and-secret-streets-tour-with-guide": {
-    "updated": "2026-12-22",
-    "hash": "4f2b3c627b742fe7"
+    "updated": "2026-12-24",
+    "hash": "7b309644924fbaff"
   },
   "/tours/istanbul-topkapi-palace-and-harem-guided-tour": {
     "updated": "2026-12-22",
@@ -185,7 +185,7 @@
   },
   "/tours/immersive-morocco": {
     "updated": "2026-12-24",
-    "hash": "2365153da03f7c6f"
+    "hash": "35512343bb30034d"
   },
   "/tours/immersive-balkans": {
     "updated": "2026-12-24",
@@ -197,15 +197,15 @@
   },
   "/tours/immersive-egypt": {
     "updated": "2026-12-24",
-    "hash": "82a4bfc194d6fa97"
+    "hash": "0ea2c9b394d74e0d"
   },
   "/tours/immersive-oman-emirates": {
     "updated": "2026-12-22",
     "hash": "bda587789b2e49f3"
   },
   "/tours/cairo-old-town-walking-tour-with-local-guide": {
-    "updated": "2026-12-23",
-    "hash": "2c2c2a0c7bd82ac6"
+    "updated": "2026-12-24",
+    "hash": "f70ff2367bd61aad"
   },
   "/tours/pure-ephesus-shore-excursion-avoid-the-carpet-leather-factory-stops": {
     "updated": "2026-12-23",
@@ -213,7 +213,7 @@
   },
   "/destinations/turkiye": {
     "updated": "2026-12-24",
-    "hash": "fde8dedf6415bad6"
+    "hash": "cbaeb641e0a71454"
   },
   "/destinations/hungary": {
     "updated": "2026-12-22",
