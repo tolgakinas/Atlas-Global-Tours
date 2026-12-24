@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T08:46:24Z",
+  "updatedAt": "2026-12-24T08:48:04Z",
   "items": [
     {
       "id": "158473474d711663",
@@ -800,6 +800,48 @@
       "destinations": [
         "turkiye",
         "montenegro"
+      ],
+      "places": []
+    },
+    {
+      "id": "b5bddd7274c0f62c",
+      "sourceId": "google-news-turkiye",
+      "title": "Antalya targets year-round tourism with EXPO plan",
+      "url": "https://www.hurriyetdailynews.com/antalya-targets-year-round-tourism-with-expo-plan-229875",
+      "summary": "Culture and Tourism Minister Mehmet Nuri Ersoy has announced the Mediterranean province of Antalya’s EXPO grounds will host international congresses and fairs in winter and spring to boost visitor numbers.",
+      "publisher": "Hürriyet Daily News",
+      "publisherUrl": "https://www.hurriyetdailynews.com",
+      "via": "CBMilAFBVV95cUxOTXg5MWFUOWJfYmNVaVBnbENNTGozdl9Xb0NwbUNxMDF0cXVIcGFNc3dyLXBqWUtubkJWeE1TVjRwczA4LWZSSlVGUzRoNnA2SkRiQ2dLcG92ZmJMb2p3bW8wV2V4TVlicktHemZNRVE3djl4N2UyX0F2SW8zYzZtMVlFVWk1dF93ZGFoQjhINEtPTEVD",
+      "publishedAt": "2026-11-26T08:00:00.000Z",
+      "image": "https://image.hurimg.com/i/hurriyet/75/200x200/6b081211bb1c24f618126d60.jpg",
+      "loadedAt": "2026-12-24T08:48:04Z",
+      "keywords": [
+        "Culture",
+        "Winter Travel"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Antalya"
+      ]
+    },
+    {
+      "id": "2bdf3c3d80ea8c68",
+      "sourceId": "google-news-turkiye",
+      "title": "Turkish Tourism Ends October and First Ten Months of 2026 in Negative Territory | Revenue Target Revised Downward",
+      "url": "https://money-tourism.gr/en/turkish-tourism-ends-october-and-first-ten-months-of-2026-in-negative-territory-revenue-target-revised-downward/",
+      "summary": "",
+      "publisher": "money-tourism.gr",
+      "publisherUrl": "https://money-tourism.gr",
+      "via": "CBMi1wFBVV95cUxOT3pDWXNHc25sUW1YeUdKTDBYVGNnZzh1alV4R0lHT1B0Z0pObnBWWEoyUzFlOUlyNGZFRzM5dVF1MXNaZU9ZS3licFVjUy10azFOWWlZb3hjWGdRaHZMUGxKc05wd3pTWGFlSzJ2MUlYWTFXRFNJMU1aWktsdEhUdEdMTW9zMmt4dlN5bVlnVmlSczZMTnc2X1dwaTNETjl4a1Rjelo3QmVRWDB3N2ZCMFhEdG9kc3J0c2QtSnF2UTFjR0hpRlNSOGpVbkFQTzBnZlc4ME9QTQ",
+      "publishedAt": "2026-11-25T08:00:00.000Z",
+      "loadedAt": "2026-12-24T08:48:04Z",
+      "keywords": [
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
       ],
       "places": []
     },
