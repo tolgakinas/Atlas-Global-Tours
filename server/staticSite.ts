@@ -101,6 +101,9 @@ const MAIN_NAV: Array<[string, string]> = [
   ['/contact', 'Contact'],
 ];
 
+/** Landing pages linked under Journeys in the app's footer (src/components/Footer.tsx). */
+const JOURNEYS_NAV: Array<[string, string]> = [['/solo-travel-tours-for-women', 'Solo Tours for Women']];
+
 const LEGAL_NAV: Array<[string, string]> = [
   ['/about', 'About us'],
   ['/contact', 'Contact'],
@@ -937,7 +940,7 @@ function shellBody(heading: string, content: string): string {
     '<div data-prerendered>' +
     `<header><a href="/"><img src="/atlas-logo.png" alt="${esc(SITE_NAME)}" height="37" decoding="async"></a> ${navList(MAIN_NAV, 'Main')}</header>` +
     `<main><h1>${esc(heading)}</h1>${lazyImages(content)}</main>` +
-    `<footer>${navList(LEGAL_NAV, 'Company and legal')}` +
+    `<footer>${navList(JOURNEYS_NAV, 'Journeys')}${navList(LEGAL_NAV, 'Company and legal')}` +
     `<p>AGT Group LLC · ${esc(address)} · <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> · <a href="tel:${CONTACT_PHONE.replace(/[^+\d]/g, '')}">${CONTACT_PHONE}</a></p>` +
     '</footer></div>'
   );
