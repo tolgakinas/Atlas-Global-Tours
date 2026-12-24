@@ -147,4 +147,5 @@ Two full days cover the open-air museum, a valley walk and an underground city. 
 - [How to compare guided Turkey tours](/blog/how-to-compare-guided-turkey-tours)
 - [Cultural etiquette in Türkiye](/blog/turkiye-cultural-etiquette-guide)
 - [Mount Nemrut: how to visit](/blog/mount-nemrut-visitor-guide)
+- [Aphrodisias: how to visit the marble city](/blog/aphrodisias-visitor-guide)
 - [All Türkiye tours and the destination guide](/destinations/turkiye)

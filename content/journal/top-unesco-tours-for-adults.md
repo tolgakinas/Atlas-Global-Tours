@@ -83,4 +83,5 @@ Choose the destination that gives you more than a landmark to photograph. The ri
 - [Top Cultural Journeys for Solo Adults Worth Taking](/blog/top-cultural-journeys-for-solo-adults)
 - [Adult Cultural Travel Packages Worth Taking](/blog/adult-cultural-travel-packages)
 - [Authentic Cultural Itineraries That Feel Personal](/blog/authentic-cultural-itineraries)
+- [Aphrodisias: how to visit the marble city](/blog/aphrodisias-visitor-guide)
 - Browse our [small-group tours in Egypt](/destinations/egypt)

@@ -234,6 +234,8 @@ Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal
 | `public/journal/istanbul-to-cappadocia-rose-valley.webp` | High-Fliers | https://app.envato.com/photos/51e8bac1-d441-4d7a-a110-9f21f38a778b (licence e128779c-d918-4790-9e65-9db5ee3f2ac9) |
 | `public/journal/is-istanbul-safe.webp` | frimufilms | https://app.envato.com/photos/e4c00b95-92c9-4c83-81b1-c54c1da5a6f6 (licence 2eb6dd9e-a4dd-4a5f-b723-724e8a3caec4) |
 | `public/journal/is-istanbul-safe-metro-bridge.webp` | PedaltotheStock | https://app.envato.com/photos/73219143-9005-4700-9187-617af31e71d0 (licence 9c481679-5cb7-4622-82fd-313bce49fe15) |
+| `public/journal/aphrodisias-visitor-guide.webp` | ABBPhoto | https://app.envato.com/photos/eabeaba2-246a-4d2f-9cb9-d782390660fc (licence b69bf4f3-bb69-47ad-9462-abd3f2e119d0) |
+| `public/journal/aphrodisias-visitor-guide-stadium.webp` | ABBPhoto | https://app.envato.com/photos/83c91801-7ee0-469b-b857-e860e35078ce (licence ae664537-14c8-47a3-bdd5-646b0bc5d736) |
 
 ## World map (destinations page)
 

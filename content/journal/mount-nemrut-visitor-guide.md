@@ -142,6 +142,7 @@ Mount Nemrut had more than 380,000 visitors in 2026. The southeast of Türkiye b
 
 - [Istanbul to Cappadocia: how to get there](/blog/istanbul-to-cappadocia)
 - [Karahan Tepe: how to visit Göbekli Tepe's sister site](/blog/karahan-tepe-visitor-guide)
+- [Aphrodisias: how to visit the marble city](/blog/aphrodisias-visitor-guide)
 - [Türkiye tours that mix famous landmarks and lesser-known places](/blog/turkiye-tours-landmarks-and-lesser-known-places)
 - [A food guide to Gaziantep and Urfa](/blog/culinary-journey-gaziantep-urfa)
 - [Göbekli Tepe tours compared](/gobekli-tepe-tours)
