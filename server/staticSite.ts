@@ -25,7 +25,7 @@ import { DESTINATIONS_HUB_COPY, groupByRegion, tourCountLabel } from '../src/dat
 import { TOURS_HUB_COPY } from '../src/data/toursHubCopy.ts';
 import { DESTINATIONS_HUB_FAQS, HUB_FAQ_HEADING, TOURS_HUB_FAQS, type HubFaq } from '../src/data/hubFaqs.ts';
 import { tourQuestions } from '../src/data/tourQuestions.ts';
-import { tourTravelAdvice } from '../src/data/tourTravelAdvice.ts';
+import { destinationTravelAdvice, tourTravelAdvice, type TourTravelAdvice } from '../src/data/tourTravelAdvice.ts';
 import { LANDING_COMPARE_COLUMNS, LANDING_PAGES, findLandingPage, landingCompareRows, landingPagesForDestination, landingPagesForTour, landingTours, type LandingPage } from '../src/data/landingPages.ts';
 import {
   DESTINATION_COMPARE_COLUMNS,
@@ -331,8 +331,7 @@ function tourKeyFacts(tour: Tour): string {
   return `<dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
 }
 
-function travelAdviceSection(slug: string): string {
-  const advice = tourTravelAdvice(slug);
+function travelAdviceSection(advice: TourTravelAdvice | undefined): string {
   if (!advice) return '';
   return (
     `<section><h2>${esc(advice.title)}</h2>` +
@@ -530,7 +529,7 @@ function tourDetailBody(tour: Tour, tours: Tour[], posts: Post[]): string {
     landingPagesForTour(tour.slug)
       .map((p) => `<p><a href="/${esc(p.slug)}">${esc(p.heading)}: travel guide &amp; FAQ</a></p>`)
       .join('') +
-    travelAdviceSection(tour.slug) +
+    travelAdviceSection(tourTravelAdvice(tour.slug)) +
     itinerarySection(tour) +
     (tour.includes?.length || tour.excludes?.length
       ? `<section><h2>Inclusions</h2>${listSection("What's included", tour.includes)}${listSection('Not included', tour.excludes)}</section>`
@@ -973,7 +972,7 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
         : `<p><strong>${esc(country.name)} tours are coming soon.</strong> We are preparing small group itineraries in ${esc(country.name)}. <a href="/contact">Contact us</a> to hear first when dates open.</p>`;
       const guide = destinationGuide(country.id);
       const opening = guide?.intro ? guide.intro.map((p) => `<p>${esc(p)}</p>`).join('') : intro;
-      return { heading: guide?.heading || titleHeading, content: opening + toursHtml + destinationComparisonBody(country, tours) + externalReviewSection(externalReviewsForCountry(country.id)) + destinationGuideBody(country, input.posts) };
+      return { heading: guide?.heading || titleHeading, content: opening + travelAdviceSection(destinationTravelAdvice(country.id)) + toursHtml + destinationComparisonBody(country, tours) + externalReviewSection(externalReviewsForCountry(country.id)) + destinationGuideBody(country, input.posts) };
     }
   }
   if (segments.length === 1) {

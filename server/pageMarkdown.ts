@@ -45,7 +45,7 @@ import {
 import { TOURS_HUB_COPY } from '../src/data/toursHubCopy.ts';
 import { DESTINATIONS_HUB_FAQS, HUB_FAQ_HEADING, TOURS_HUB_FAQS, type HubFaq } from '../src/data/hubFaqs.ts';
 import { tourQuestions } from '../src/data/tourQuestions.ts';
-import { tourTravelAdvice } from '../src/data/tourTravelAdvice.ts';
+import { destinationTravelAdvice, tourTravelAdvice, type TourTravelAdvice } from '../src/data/tourTravelAdvice.ts';
 
 /** The journal-post fields used here (bundled Post and stored JournalPost both fit). */
 export interface MarkdownPost {
@@ -256,11 +256,7 @@ function tourDoc(tour: Tour, posts: MarkdownPost[]): string {
   const body: string[] = [...(glance ? ['## Trip at a glance', '', mdEscape(glance), ''] : []), '## Key facts', '', ...facts];
   const description = htmlToMarkdown(tour.description || tour.summary || '', 2);
   if (description) body.push('', '## Overview', '', description);
-  const advice = tourTravelAdvice(tour.slug);
-  if (advice) {
-    body.push('', `## ${advice.title}`, '', ...advice.paragraphs.flatMap((p) => [p, '']));
-    body.push(...advice.links.map((l) => `- ${mdLink(l.label, l.href)}`));
-  }
+  body.push(...travelAdviceLines(tourTravelAdvice(tour.slug)));
   if (tour.daysList?.length) {
     body.push('', '## Itinerary', '');
     for (const d of [...tour.daysList].sort((a, b) => a.day_number - b.day_number)) {
@@ -309,6 +305,17 @@ function mdCompareTable(columns: string[], rows: TourCompareRow[]): string[] {
   ];
 }
 
+function travelAdviceLines(advice: TourTravelAdvice | undefined): string[] {
+  if (!advice) return [];
+  return [
+    '',
+    `## ${advice.title}`,
+    '',
+    ...advice.paragraphs.flatMap((p) => [p, '']),
+    ...advice.links.map((l) => `- ${mdLink(l.label, l.href)}`),
+  ];
+}
+
 function destinationDoc(id: string, input: PageMarkdownInput): string | null {
   const tours = publishedTours(input);
   const country = findDestinationCountry(tours, id);
@@ -318,6 +325,7 @@ function destinationDoc(id: string, input: PageMarkdownInput): string | null {
     '## Highlights',
     '',
     ...country.places.map((p) => `- ${mdEscape(p)}`),
+    ...travelAdviceLines(destinationTravelAdvice(country.id)),
     '',
     `## Tours (${matching.length})`,
     '',

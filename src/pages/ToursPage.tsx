@@ -8,6 +8,8 @@ import { DestinationGuide } from '../components/DestinationGuide';
 import { ExternalReviews } from '../components/ExternalReviews';
 import { externalReviewsForCountry } from '../data/externalReviews';
 import { destinationGuide } from '../data/destinationGuides';
+import { destinationTravelAdvice } from '../data/tourTravelAdvice';
+import { TourTravelAdviceNote } from '../components/TourTravelAdviceNote';
 import { TOURS_HUB_COPY } from '../data/toursHubCopy';
 import { HUB_FAQ_HEADING, TOURS_HUB_FAQS } from '../data/hubFaqs';
 import { FAQAccordion } from '../components/FAQAccordion';
@@ -484,6 +486,8 @@ export const ToursPage: React.FC<ToursPageProps> = ({
             </div>
           </div>
         </div>
+
+        {destination && <TourTravelAdviceNote advice={destinationTravelAdvice(destination.id)} />}
 
         {/* Empty State */}
         {comingSoon && destination && (
