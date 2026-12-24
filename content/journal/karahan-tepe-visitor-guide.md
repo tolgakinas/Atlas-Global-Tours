@@ -123,7 +123,7 @@ Yes, when it is open. You will need your own transport, and you should confirm t
 
 ### Is the area safe?
 
-The city and the sites receive many visitors, but Şanlıurfa province borders Syria. In December 2026 both the [US](https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/turkey-travel-advisory.html) and [UK](https://www.gov.uk/foreign-travel-advice/turkey) governments advised against all travel within 10 km of that border. Karahan Tepe is more than 30 km from it by our reading of the map. The US also asks travelers to be more careful in the southeast in general. Read your own government's advice before you book, and check what your travel insurance covers.
+The city and the sites receive many visitors, but Şanlıurfa province borders Syria. In December 2026 both the [US](https://travel.state.gov/en/international-travel/travel-advisories/turkey.html) and [UK](https://www.gov.uk/foreign-travel-advice/turkey) governments advised against all travel within 10 km of that border. Karahan Tepe is more than 30 km from it by our reading of the map. The US also restricts travel by its own government staff in several southeastern provinces, and Şanlıurfa is one of them. Read your own government's advice before you book, and check what your travel insurance covers.
 
 ## Keep planning
 
