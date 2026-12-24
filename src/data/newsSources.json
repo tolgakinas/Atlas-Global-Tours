@@ -26,15 +26,13 @@
     "feed": "https://news.google.com/rss/search?q=site:travelweekly.com+when:30d&hl=en-US&gl=US&ceid=US:en",
     "format": "google-news",
     "maxAgeDays": 30,
-    "headlinesOnly": true,
-    "skipTourCompanies": true
+    "headlinesOnly": true
   },
   {
     "id": "breaking-travel-news",
     "name": "Breaking Travel News",
     "homepage": "https://www.breakingtravelnews.com/",
-    "feed": "https://feeds.feedburner.com/breakingtravelnews",
-    "skipTourCompanies": true
+    "feed": "https://feeds.feedburner.com/breakingtravelnews"
   },
   {
     "id": "afar",
@@ -96,7 +94,12 @@
       "accesswire.com",
       "newswire.com",
       "prlog.org",
-      "issuewire.com"
+      "issuewire.com",
+      "boxofficemojo.com",
+      "legal500.com",
+      "beninwebtv.com",
+      "thesun.co.uk",
+      "thesun.ie"
     ]
   }
 ]

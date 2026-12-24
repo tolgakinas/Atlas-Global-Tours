@@ -195,7 +195,8 @@ export function parsePromoListing(html, { baseUrl, timeZone } = {}) {
   };
   const seen = new Set();
   const entries = [];
-  for (const block of html.split(/(?=<div class="PagePromo[A-Z]?"[\s>])/)) {
+  // No space is required after the class: AFAR writes class="PagePromoB"data-align-top.
+  for (const block of html.split(/(?=<div class="PagePromo[A-Z]?")/)) {
     if (!block.startsWith('<div class="PagePromo')) continue;
     const card = block.slice(0, 20000);
     const link = card.match(/class="PagePromo-title"[\s\S]*?<a\b([^>]*)>([\s\S]*?)<\/a>/);
@@ -269,8 +270,8 @@ export function slugText(url) {
 
 /**
  * Tour companies promoting their own trips, which trade news carries as
- * stories ("Just You unveils trio of new tours"). Left out of sources marked
- * skipTourCompanies: this page should not advertise other operators' tours.
+ * stories ("Just You unveils trio of new tours"). Left out of every source:
+ * this page should not advertise other operators' tours.
  */
 const TOUR_COMPANY_PROMO =
   /\b(tour (operators?|compan(y|ies))|(escorted|small[- ]group) (tours?|travel|journeys?)|new (tours|itineraries)|tours? for 20\d\d|fam trips?|safari (specialist|operator|company)|river cruise (line|company)|dmcs?|destination management compan(y|ies)|takes guests|trafalgar|insight vacations|intrepid travel|g adventures|globus|collette|abercrombie & kent|tauck|exodus (travels|adventure)|explore worldwide|wendy wu|riviera travel|jet2holidays|just you|amawaterways|viking cruises|uniworld|audley travel|cox & kings|railbookers|contiki|country walkers)\b/i;
@@ -295,12 +296,18 @@ export const isGoogleNews = (source) => source.format === 'google-news';
 const TRAVEL_TOPIC =
   /\b(travel(s|led|ling|ler|lers|ed|ing|er|ers)?|touris(m|t|ts)|holiday(s|makers?)?|vacation(s|ers)?|trip(s)?|itinerar(y|ies)|things to do|sightseeing|hotel(s)?|resort(s)?|flight(s)?|airline(s)?|airport(s)?|visa(s)?(-free)?|cruise(s)?|destination(s)?|beach(es)?|museum(s)?|archaeolog\w*|ancient|ruins|cuisine|dish(es)?|buffet(s)?|food|train|rail|balloon(s)?|bazaar|hike|hiking|trek(king)?|ski(ing)?|guide)\b/i;
 
-/** Headline words for stories that are not travel reads, whatever they say about travel. */
+/** Headline words for stories that are not travel reads, or are travel-industry business, whatever they say about travel. */
 const OFF_TOPIC =
-  /\b(thanksgiving|turkey (trot|day|drop|dinner|night|chaos)|turkey trots?|arrest(s|ed)?|raids?|travel bans?|watchlist|terroris[mt]|military|delegation|minister meets|haftar|hegseth|court(house)?|probe|lawsuit|football|soccer|galatasaray|beşiktaş|besiktas|fenerbahçe|fenerbahce|fans|pitch|dental|surgery|hair transplant|election|sanctions?|steal(ing|s)?|stole|busted|jailed|sentenced|fraud(ster)?|investors?|CBI)\b/i;
+  /\b(thanksgiving|turkey (trot|day|drop|dinner|night|chaos)|turkey trots?|arrest(s|ed)?|raids?|travel bans?|watchlist|terroris[mt]|military|delegation|minister meets|haftar|hegseth|court(house)?|probe|lawsuit|football|soccer|galatasaray|beşiktaş|besiktas|fenerbahçe|fenerbahce|fans|pitch|dental|surgery|hair transplant|election|sanctions?|steal(ing|s)?|stole|busted|jailed|sentenced|fraud(ster)?|investors?|CBI|time travel|medical (travel|tourism)|travel aid|pope|l[ée]on? xiv|travel trade|partnerships?|(diamond|tourism|travel) awards?)(?![\p{L}])/iu;
 
 export function isTravelStory(title) {
   return TRAVEL_TOPIC.test(title) && !OFF_TOPIC.test(title);
+}
+
+/** Old pages that search feeds list as new: the only years the headline names are at least two years back. */
+export function isOldStory(title, now = new Date()) {
+  const years = [...title.matchAll(/\b20\d\d\b/g)].map((m) => +m[0]);
+  return years.length > 0 && Math.max(...years) <= now.getUTCFullYear() - 2;
 }
 
 const STORY_STOPWORDS = new Set(['turke', 'türki', 'turki', 'trave', 'touri', 'visit', 'about', 'their', 'there', 'which', 'after', 'years', 'thing', 'where', 'great', 'guide']);
@@ -899,9 +906,10 @@ async function main() {
       let listed = entries
         .filter((e) => e.title && e.url && !isSponsored(e) && !isExcluded(source, e))
         .filter((e) => !source.excludePublishers?.some((p) => (e.publisherUrl || '').includes(p)))
-        .filter((e) => !source.skipTourCompanies || !isTourCompanyPromo(e))
+        .filter((e) => !isTourCompanyPromo(e))
         // A search limited to one travel publisher needs no check that the story is about travel.
         .filter((e) => !isGoogleNews(source) || source.headlinesOnly || isTravelStory(stripPublisherSuffix(e.title, e.publisher)))
+        .filter((e) => !isGoogleNews(source) || !isOldStory(e.title))
         .filter((e) => !source.maxAgeDays || Date.parse(e.publishedAt || '') >= maxAgeCutoff)
         .filter((e) => {
           const { destinations } = matchDestinations(e);
@@ -923,7 +931,7 @@ async function main() {
       // headlinesOnly: the publisher's site turns automated readers away, so its article pages are not requested.
       const pages = await completeEntries(listed, storedById, source.headlinesOnly ? { left: 0 } : budget);
       // The article page's full summary can name a tour company the listing did not.
-      for (const e of listed) if (e.sponsored || (source.skipTourCompanies && isTourCompanyPromo(e))) blocked.add(idForUrl(e.url));
+      for (const e of listed) if (e.sponsored || isTourCompanyPromo(e)) blocked.add(idForUrl(e.url));
       fresh[source.id] = toItems(source, listed.filter((e) => !blocked.has(idForUrl(e.url))));
       const withImage = fresh[source.id].filter((i) => i.image).length;
       console.log(
@@ -941,10 +949,22 @@ async function main() {
     process.exit(1);
   }
 
-  // Reads already stored from a publisher added to excludePublishers later are removed too.
+  // The rules above also apply to reads already stored, so a rule added later cleans up the page.
   for (const source of sources) {
-    for (const i of stored.items || []) {
-      if (i.sourceId === source.id && source.excludePublishers?.some((p) => (i.publisherUrl || '').includes(p))) blocked.add(i.id);
+    const own = (stored.items || []).filter((i) => i.sourceId === source.id);
+    const search = isGoogleNews(source) && !source.headlinesOnly;
+    for (const i of own) {
+      const drop =
+        source.excludePublishers?.some((p) => (i.publisherUrl || '').includes(p)) ||
+        isTourCompanyPromo(i) ||
+        (search && (!isTravelStory(i.title) || isOldStory(i.title)));
+      if (drop) blocked.add(i.id);
+    }
+    if (search) {
+      const all = new Map([...own, ...(fresh[source.id] || [])].filter((i) => !blocked.has(i.id)).map((i) => [i.id, i]));
+      const kept = new Set(dropDuplicateStories([...all.values()]).map((i) => i.id));
+      for (const id of all.keys()) if (!kept.has(id)) blocked.add(id);
+      if (fresh[source.id]) fresh[source.id] = fresh[source.id].filter((i) => !blocked.has(i.id));
     }
   }
 
