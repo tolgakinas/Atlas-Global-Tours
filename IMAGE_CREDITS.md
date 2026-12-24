@@ -256,6 +256,8 @@ Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal
 | `public/journal/egypt-food-guide-ful.webp` | [2b59d5e9-5c40-4a08-aac0-ac1c9b795258](https://app.envato.com/photos/2b59d5e9-5c40-4a08-aac0-ac1c9b795258) | Envato Elements, licence c0385df3-6841-4bfc-a598-e14deddd9cb8, resized |
 | `public/journal/tunisia-food-guide.webp` | [5a6bb9cb-2398-4940-a7e9-8e4dcf6fcbf8](https://app.envato.com/photos/5a6bb9cb-2398-4940-a7e9-8e4dcf6fcbf8) | Envato Elements, licence 4a6eac1f-dbfe-40f2-8af0-87160573ab8a, resized |
 | `public/journal/tunisia-food-guide-eggs.webp` | [8c58133b-3440-4508-b72c-e3d0ad06f10a](https://app.envato.com/photos/8c58133b-3440-4508-b72c-e3d0ad06f10a) | Envato Elements, licence 3aecb4ea-8bad-4206-ad55-ecab79cfceab, resized |
+| `public/journal/oman-food-guide.webp` | [338de982-bd6c-4321-b9ec-cd9f6d745504](https://app.envato.com/photos/338de982-bd6c-4321-b9ec-cd9f6d745504) | Envato Elements, licence b61d7a91-78eb-4fe3-be01-61bc0b29963a, resized |
+| `public/journal/oman-food-guide-lamb.webp` | [8eecf005-860c-4371-a021-efd3377d5185](https://app.envato.com/photos/8eecf005-860c-4371-a021-efd3377d5185) | Envato Elements, licence c67625df-cf4f-4496-a2cd-64932f1fa1db, resized |
 | `public/journal/morocco-in-november-fes-tannery.webp` | see `fes-tannery.webp` above | cropped copy of `public/images/envato/fes-tannery.webp` |
 
 ## Booking resources page

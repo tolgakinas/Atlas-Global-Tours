@@ -150,4 +150,5 @@ Yes, in licensed hotels, bars and restaurants. Drinking in the street or other p
 - [How to pack for Jordan](/blog/how-to-pack-for-jordan)
 - [Best UNESCO sites in Jordan](/blog/best-unesco-sites-in-jordan)
 - [Egypt food guide: what to eat](/blog/egypt-food-guide)
+- [Oman food guide: what to eat](/blog/oman-food-guide)
 - [Jordan tours and highlights](/destinations/jordan)

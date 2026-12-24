@@ -110,6 +110,7 @@ Loose clothes that cover shoulders and knees are right almost everywhere. Women 
 
 ## Keep planning
 
+- [Oman food guide: what to eat](/blog/oman-food-guide)
 - [Oman destination guide](/destinations/oman)
 - [Middle East guided tours](/blog/middle-east-guided-tour-guide)
 - [Small group tours with a maximum of 10 travelers](/blog/tours-with-maximum-10-travelers)

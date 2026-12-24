@@ -56,7 +56,7 @@ Compliments are appreciated, particularly when they are specific. Tell your host
 
 ## What Changes From Place to Place
 
-The most confident travelers make room for variation. In Morocco, a communal tagine and mint tea may shape the meal. In Jordan, [mansaf](/blog/jordan-food-guide) may be eaten with the right hand in a celebratory setting. In [Egypt](/destinations/egypt), you may encounter bustling family-style spreads and generous offers of tea. In Oman and other Gulf destinations, dates and coffee can be an important expression of welcome.
+The most confident travelers make room for variation. In Morocco, a communal tagine and mint tea may shape the meal. In Jordan, [mansaf](/blog/jordan-food-guide) may be eaten with the right hand in a celebratory setting. In [Egypt](/destinations/egypt), you may encounter bustling family-style spreads and generous offers of tea. In Oman and other Gulf destinations, [dates and coffee](/blog/oman-food-guide) can be an important expression of welcome.
 
 These examples are invitations to learn, not fixed scripts. Urban restaurants may feel cosmopolitan and familiar, while rural homes or traditional gatherings may follow more formal customs. Gender, age, the occasion, and the household’s own preferences can also affect seating and service. Your local hosts are the best authority in the room.
 

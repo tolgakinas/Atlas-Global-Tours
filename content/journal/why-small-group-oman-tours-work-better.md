@@ -76,6 +76,7 @@ The best Oman journeys do not rush you past the country’s character. They give
 
 ## Keep planning
 
+- [Oman food guide: what to eat](/blog/oman-food-guide)
 - [Guided tour options in Oman, compared](/blog/guided-tour-options-in-oman)
 - [Why Small Group Armenia Tours Work Better](/blog/why-small-group-armenia-tours-work-better)
 - [Why Small Group Egypt Tours Work Better](/blog/why-small-group-egypt-tours-work-better)
