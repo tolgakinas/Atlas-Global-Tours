@@ -163,6 +163,13 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
         priority: '0.7',
       },
       {
+        title: 'Booking Resources & Trip Information',
+        path: '/booking-resources',
+        description: 'Deposits, cancellations, visas, travel alerts, insurance, packing and booking questions in one place.',
+        category: 'core',
+        priority: '0.7',
+      },
+      {
         title: 'Custom Trip Inquiry & Contact Desk',
         path: '/contact',
         description: 'Bespoke private journey planning, group coordination, and direct support desk.',

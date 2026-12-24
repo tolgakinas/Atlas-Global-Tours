@@ -274,6 +274,7 @@ export function buildLlmsTxt({ tours, posts }: AgentFileInput): string {
     pageLink('/advisor', 'Travel advisor portal'),
     pageLink('/blog', 'Travel journal'),
     pageLink('/pdf', 'Travel guides in PDF'),
+    pageLink('/booking-resources', 'Booking resources: payments, cancellations, visas, travel alerts and FAQs'),
     '',
   ];
 

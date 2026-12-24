@@ -14,6 +14,7 @@
  * request (server/seo.ts), so both deployments answer alike.
  */
 import { PDF_PAGE_COPY } from '../src/data/pdfPageContent.ts';
+import { BOOKING_FAQS, BOOKING_FAQ_HEADING, BOOKING_RESOURCES_COPY, RESOURCE_CARDS, RESOURCE_SECTIONS } from '../src/data/bookingResources.ts';
 import { articlePdfPath } from '../src/utils/articlePdf.ts';
 import { HERO_POSTER_URL, HERO_SIZES, heroSrcSet } from '../src/data/heroMedia.ts';
 import type { Tour } from '../src/data/toursData.ts';
@@ -113,8 +114,13 @@ const MAIN_NAV: Array<[string, string]> = [
   ['/contact', 'Contact'],
 ];
 
-/** Landing pages linked under Journeys in the app's footer (src/components/Footer.tsx). */
-const JOURNEYS_NAV: Array<[string, string]> = [['/solo-travel-tours-for-women', 'Solo Tours for Women']];
+const BOOKING_RESOURCES_LINK: [string, string] = ['/booking-resources', 'Booking Resources'];
+
+/** Pages linked under Journeys in the app's footer (src/components/Footer.tsx). */
+const JOURNEYS_NAV: Array<[string, string]> = [
+  ['/solo-travel-tours-for-women', 'Solo Tours for Women'],
+  BOOKING_RESOURCES_LINK,
+];
 
 const LEGAL_NAV: Array<[string, string]> = [
   ['/about', 'About us'],
@@ -449,6 +455,30 @@ function externalReviewSection(reviews: ExternalReview[]): string {
   return reviews.length ? `<section><h2>Traveler reviews</h2>${externalReviewList(reviews)}</section>` : '';
 }
 
+/** /booking-resources: the same cards, sections and questions as src/pages/BookingResourcesPage.tsx. */
+function bookingResourcesBody(): string {
+  const link = (l: { label: string; href: string }) => `<li><a href="${esc(l.href)}">${esc(l.label)}</a></li>`;
+  const { intro, hero, help } = BOOKING_RESOURCES_COPY;
+  const sections = RESOURCE_SECTIONS.map(
+    (s) =>
+      `<section id="${s.id}"><h2>${esc(s.heading)}</h2>${s.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}` +
+      (s.table
+        ? `<table><thead><tr>${s.table.head.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>` +
+          s.table.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('') +
+          '</tbody></table>'
+        : '') +
+      `<ul>${s.links.map(link).join('')}</ul></section>`
+  ).join('');
+  return (
+    `<p>${esc(intro)}</p><img src="${hero.image}" alt="${esc(hero.alt)}" width="1600" height="500" fetchpriority="high">` +
+    `<ul>${RESOURCE_CARDS.map((c) => `<li><a href="${esc(c.href)}">${esc(c.title)}</a>: ${esc(c.text)}</li>`).join('')}</ul>` +
+    sections +
+    `<section id="faqs"><h2>${esc(BOOKING_FAQ_HEADING)}</h2><dl>` +
+    BOOKING_FAQS.map((f) => `<dt><strong>${esc(f.question)}</strong></dt><dd>${esc(f.answer)}</dd>`).join('') +
+    `</dl></section><h2>${esc(help.heading)}</h2><p>${esc(help.text)} <a href="/contact">Contact us</a></p>`
+  );
+}
+
 function faqSection(faqs: HubFaq[]): string {
   if (!faqs.length) return '';
   return (
@@ -670,7 +700,7 @@ function datedLink(href: string, text: string, day: string | null): string {
 /** The HTML sitemap: every page with the date its content last changed. */
 function sitemapBody(input: StaticSiteInput): string {
   const tours = published(input);
-  const pageLinks = [...MAIN_NAV, ...LEGAL_NAV].filter(
+  const pageLinks = [...MAIN_NAV, BOOKING_RESOURCES_LINK, ...LEGAL_NAV].filter(
     ([href], i, all) => href !== '/sitemap' && all.findIndex(([h]) => h === href) === i
   );
   const postDay = (p: Post) => p.updated_at || p.published_at;
@@ -899,6 +929,7 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
     const items = newestFirst(input.posts).map((p) => `<li><a href="/blog/${esc(p.slug)}">${esc(p.title)}</a></li>`).join('');
     return { heading: titleHeading, content: intro + (items ? `<ul>${items}</ul>` : '') };
   }
+  if (path === '/booking-resources') return { heading: BOOKING_RESOURCES_COPY.heading, content: bookingResourcesBody() };
   if (path === '/pdf') {
     const items = newestFirst(input.posts)
       .map((p) => `<li><a href="${esc(articlePdfPath(p.slug))}">${esc(p.title)} (PDF)</a> · <a href="/blog/${esc(p.slug)}">Read online</a></li>`)

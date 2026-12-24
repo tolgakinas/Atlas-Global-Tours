@@ -10,6 +10,7 @@ import { findLandingPage, landingTours, type LandingPage } from '../data/landing
 import type { DestinationCountry, Tour } from '../data/toursData.ts';
 import type { Post } from '../data/postsData.ts';
 import { NEWS_SOURCES } from '../data/news.ts';
+import { BOOKING_FAQS, BOOKING_RESOURCES_COPY } from '../data/bookingResources.ts';
 import { getTourDeal, saleSummary, toursOnSale } from '../utils/tourDeals.ts';
 import { tourGalleryAlt, tourHeroAlt } from '../utils/imageAlt.ts';
 import { buildTourFaq } from '../utils/tourFaq.ts';
@@ -89,6 +90,12 @@ export const STATIC_ROUTES: Record<string, StaticRoute> = {
     title: "Travel Guides in PDF: Free Downloads | Atlas Global Tours",
     description:
       "Download any Atlas Global Tours travel guide as a free PDF: itineraries, best times to visit, visas, food and culture, ready to print or read offline.",
+    sitemap: true,
+  },
+  '/booking-resources': {
+    title: "Booking Resources & Trip Information | Atlas Global Tours",
+    description:
+      "Booking help from Atlas Global Tours: deposits, cancellation refunds, visas and health, travel alerts, insurance, packing and answers to common questions.",
     sitemap: true,
   },
   '/deals': {
@@ -1115,6 +1122,29 @@ export function resolveRouteMeta(pathname: string, ctx: ResolveContext): RouteMe
       breadcrumbs([
         { name: 'Home', path: '/' },
         { name: 'PDF', path: '/pdf' },
+      ]),
+    ];
+  } else if (path === '/booking-resources') {
+    staticJsonLd = [
+      {
+        '@context': 'https://schema.org',
+        '@type': ['CollectionPage', 'FAQPage'],
+        '@id': `${absoluteUrl(path)}#webpage`,
+        name: BOOKING_RESOURCES_COPY.heading,
+        description: route.description,
+        url: absoluteUrl(path),
+        isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+        publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+        inLanguage: 'en',
+        mainEntity: BOOKING_FAQS.map((f) => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: { '@type': 'Answer', text: f.answer },
+        })),
+      },
+      breadcrumbs([
+        { name: 'Home', path: '/' },
+        { name: 'Booking resources', path },
       ]),
     ];
   } else if (!route.noindex) {
