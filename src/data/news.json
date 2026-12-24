@@ -1,17 +1,37 @@
 {
-  "updatedAt": "2026-12-24T08:48:04Z",
+  "updatedAt": "2026-12-24T12:39:13Z",
   "items": [
+    {
+      "id": "efa0585f5c318049",
+      "sourceId": "breaking-travel-news",
+      "title": "KERTEN HOSPITALITY EXPANDS EUROPEAN LIFESTYLE PORTFOLIO",
+      "url": "https://www.breakingtravelnews.com/news/article/kerten-hospitality-expands-european-lifestyle-portfolio/",
+      "summary": "Kerten Hospitality, the global lifestyle hospitality group known for creating purpose-driven, community-centric destinations, will operate the second Casadora by Cloud 7 destination, a lifestyle resort at Peyragudes in the French Pyrenees. It builds on the partnership with Toulouse-based developer…",
+      "publishedAt": "2026-12-24T09:14:31.000Z",
+      "image": "https://www.breakingtravelnews.com/images/sized/images/uploads/hotel/Casadora_by_Cloud_7_Pyreģneģes-600x315.jpg",
+      "loadedAt": "2026-12-24T12:39:13Z",
+      "keywords": [
+        "Hotels",
+        "Morocco"
+      ],
+      "destinations": [
+        "morocco"
+      ],
+      "places": []
+    },
     {
       "id": "158473474d711663",
       "sourceId": "google-news-turkiye",
       "title": "Türkiye Proposes Two-Week Visa-Free Travel to Russia",
       "url": "https://caspianpost.com/regions/turkiye-proposes-two-week-visa-free-travel-to-russia",
-      "summary": "",
+      "summary": "Türkiye has proposed allowing its citizens to visit Russia without a visa for stays of up to 14 days, a move that could significantly boost tourist flows between the two countries.",
       "publisher": "Caspian Post",
       "publisherUrl": "https://caspianpost.com",
       "via": "CBMijAFBVV95cUxNb0JjSnZXYnJiMWVOYVoyYjdsaEpPQ0t2ZVNBbHZfcWpLcm5vMDNzYXhpV09oS3hraHNwZ2U1eTY1OFBReWFISXZEazlDTXNKWU5hV3lOV1hCUE1Xa3RIaWdEUUZTVTVQVE9zeTh3bURJZXVBd0RFeExmdW5xOVFTekdNRERkVXktQW1fcw",
       "publishedAt": "2026-12-24T06:38:33.000Z",
+      "image": "https://caspianpost.com/storage/photos/thumbs/aspect/LlcbVy2KX1de8ZD5kJ93OS7ZeEaUkyu97NMebpHs.webp",
       "loadedAt": "2026-12-24T08:37:57Z",
+      "updatedAt": "2026-12-24T12:39:13Z",
       "keywords": [
         "Russia",
         "Türkiye"
