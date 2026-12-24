@@ -134,10 +134,17 @@ export function parseFeed(xml) {
     summary: cleanText(isAtom ? tag(b, 'summary') || tag(b, 'content') : tag(b, 'description')),
     author: cleanText(isAtom ? tag(tag(b, 'author'), 'name') : tag(b, 'dc:creator') || tag(b, 'author')),
     publishedAt: isoDate(isAtom ? tag(b, 'published') || tag(b, 'updated') : tag(b, 'pubDate') || tag(b, 'dc:date')),
-    categories: tags(b, 'category').map(cleanText).filter(Boolean),
+    categories: feedCategories(b),
     image: feedImage(b),
     ...feedPublisher(b),
   }));
+}
+
+/** <category> tags, or the comma-separated <dc:subject> some feeds use instead (Breaking Travel News). */
+function feedCategories(block) {
+  const categories = tags(block, 'category').map(cleanText).filter(Boolean);
+  if (categories.length > 0) return categories;
+  return cleanText(tag(block, 'dc:subject')).split(',').map((c) => c.trim()).filter(Boolean);
 }
 
 /** An RSS <source url="...">Name</source> (Google News puts the real publisher there). */
@@ -213,6 +220,63 @@ export function parsePromoListing(html, { baseUrl, timeZone } = {}) {
     });
   }
   return entries;
+}
+
+// ---------------------------------------------------------------------------
+// Section pages (format "section-listing"), for publishers without a working
+// feed: CNN Travel, whose RSS stopped in 2022. The page gives article links and
+// headlines; the share image, summary and exact publish time come from the
+// article page.
+// ---------------------------------------------------------------------------
+
+/** "/2026/11/23/travel/..." -> that day at noon UTC, or null when the address has no date. */
+export function dateFromUrl(url) {
+  const m = String(url).match(/\/(20\d{2})\/(\d{2})\/(\d{2})\//);
+  return m ? `${m[1]}-${m[2]}-${m[3]}T12:00:00Z` : null;
+}
+
+/** Links on a section page whose path matches articlePath, one entry per article. */
+export function parseSectionListing(html, { baseUrl, articlePath }) {
+  const wanted = new RegExp(articlePath);
+  const byUrl = new Map();
+  for (const [, attrs, inner] of html.matchAll(/<a\b((?:[^>"']|"[^"]*"|'[^']*')*)>([\s\S]*?)<\/a>/g)) {
+    let u;
+    try {
+      u = new URL(attr(attrs, 'href'), baseUrl);
+    } catch {
+      continue;
+    }
+    if (u.host !== new URL(baseUrl).host || !wanted.test(u.pathname)) continue;
+    const url = u.origin + u.pathname; // the query only says which section the link was on
+    const headline = inner.match(/<span\b[^>]*data-editable="headline"[^>]*>([\s\S]*?)<\/span>/);
+    const title = cleanText(headline?.[1]) || cleanText(attr(attrs, 'title'));
+    const entry = byUrl.get(url) ?? { title: '', url, summary: '', author: '', publishedAt: dateFromUrl(url), categories: [], image: '', slugText: slugText(url) };
+    entry.title ||= title;
+    byUrl.set(url, entry);
+  }
+  return [...byUrl.values()].filter((e) => e.title);
+}
+
+/** "/travel/hagia-sophia-tunnels" -> "Hagia Sophia Tunnels": the address often names the place when the headline does not. */
+export function slugText(url) {
+  const slug = new URL(url).pathname.split('/').filter(Boolean).pop() ?? '';
+  return slug
+    .split('-')
+    .filter(Boolean)
+    .map((w) => w[0].toUpperCase() + w.slice(1))
+    .join(' ');
+}
+
+/**
+ * Tour companies promoting their own trips, which trade news carries as
+ * stories ("Just You unveils trio of new tours"). Left out of sources marked
+ * skipTourCompanies: this page should not advertise other operators' tours.
+ */
+const TOUR_COMPANY_PROMO =
+  /\b(tour (operators?|compan(y|ies))|(escorted|small[- ]group) (tours?|travel|journeys?)|new (tours|itineraries)|tours? for 20\d\d|fam trips?|safari (specialist|operator|company)|river cruise (line|company)|dmcs?|destination management compan(y|ies)|takes guests|trafalgar|insight vacations|intrepid travel|g adventures|globus|collette|abercrombie & kent|tauck|exodus (travels|adventure)|explore worldwide|wendy wu|riviera travel|jet2holidays|just you|amawaterways|viking cruises|uniworld|audley travel|cox & kings|railbookers|contiki|country walkers)\b/i;
+
+export function isTourCompanyPromo({ title = '', summary = '' }) {
+  return TOUR_COMPANY_PROMO.test(`${title}\n${summary}`);
 }
 
 // ---------------------------------------------------------------------------
@@ -334,8 +398,10 @@ export function parseArticleMeta(html, pageUrl) {
   } catch {
     image = '';
   }
+  const published = meta['article:published_time'] || html.match(/"datePublished"\s*:\s*"([^"]+)"/)?.[1];
   return {
     image,
+    publishedAt: published ? isoDate(published) : null,
     imageAlt: cleanText(meta['og:image:alt'] || meta['twitter:image:alt'] || ''),
     description: cleanText(meta['og:description'] || meta['twitter:description'] || meta.description || ''),
     sponsored:
@@ -382,7 +448,7 @@ function truncate(text, max) {
 const GENERIC_CATEGORIES = new Set(
   ['stories', 'guides', 'insider guides', 'hotlists', 'news', 'features', 'travel', 'uncategorized', 'sponsored content', 'sponsored', 'partner content', 'europe', 'asia', 'africa', 'americas',
     'trending news', 'travel news', 'where to travel next', 'where to go in winter', 'in the magazine', 'tips + news', 'inspiration',
-    'destinations', 'news & advice', "readers' choice awards"]
+    'destinations', 'news & advice', "readers' choice awards", 'organisations & operators', 'tourism', 'events', 'technology', 'ai']
 );
 
 /** Publisher categories renamed to this page's keyword names. */
@@ -407,6 +473,12 @@ const CATEGORY_LABELS = {
   'travel tips + etiquette': 'Travel Tips',
   'wellness & spas': 'Wellness',
   'train journeys': 'Train Travel',
+  hotel: 'Hotels',
+  airline: 'Air Travel',
+  cruise: 'Cruises',
+  rail: 'Train Travel',
+  spa: 'Wellness',
+  'food & beverage': 'Food & Drink',
 };
 
 // Country names and common short forms only: nationality adjectives ("German
@@ -547,8 +619,8 @@ function namesOtherPlace(text) {
   return PLACES.some((p) => !OUR_NAMES.has(p.toLowerCase()) && containsPhrase(lower, p));
 }
 
-export function matchDestinations({ title = '', summary = '', categories = [] }) {
-  const text = `${title}\n${summary}\n${categories.join('\n')}`.replace(/[’']s\b/g, '');
+export function matchDestinations({ title = '', summary = '', categories = [], slugText: slug = '' }) {
+  const text = `${title}\n${summary}\n${slug}\n${categories.join('\n')}`.replace(/[’']s\b/g, '');
   const destinations = [];
   const places = [];
   let elsewhere;
@@ -626,12 +698,13 @@ const sameContent = (a, b) =>
 /**
  * Merge fresh items for the sources that answered into the stored list.
  * blockedIds: stored reads found to be sponsored, which are removed.
+ * slugSources: section-listing sources, whose article addresses also name places.
  */
-export function mergeNews(stored, freshBySource, now, blockedIds = new Set(), maxAgeDaysBySource = {}) {
+export function mergeNews(stored, freshBySource, now, blockedIds = new Set(), maxAgeDaysBySource = {}, slugSources = new Set()) {
   const byId = new Map(
     (stored.items || [])
       .filter((i) => !blockedIds.has(i.id))
-      .map((i) => ({ ...i, ...matchDestinations(i) }))
+      .map((i) => ({ ...i, ...matchDestinations(slugSources.has(i.sourceId) ? { ...i, slugText: slugText(i.url) } : i) }))
       .filter((i) => i.destinations.length > 0)
       .map((i) => [i.id, i])
   );
@@ -685,7 +758,14 @@ async function fetchText(url, accept) {
   return res.text();
 }
 
-const isListing = (source) => source.format === 'promo-listing';
+const isSection = (source) => source.format === 'section-listing';
+const isListing = (source) => source.format === 'promo-listing' || isSection(source);
+
+function parseSource(source, text) {
+  if (isSection(source)) return parseSectionListing(text, { baseUrl: source.feed, articlePath: source.articlePath });
+  if (isListing(source)) return parsePromoListing(text, { baseUrl: source.feed, timeZone: source.timeZone });
+  return parseFeed(text);
+}
 
 async function loadSource(source) {
   if (fixturesDir()) return fs.readFileSync(path.join(fixturesDir(), `${source.id}.${isListing(source) ? 'html' : 'xml'}`), 'utf8');
@@ -764,9 +844,10 @@ async function completeEntries(entries, storedById, budget) {
         e.imageAlt = prev.imageAlt;
       }
       if (!e.summary && prev.summary) e.summary = prev.summary;
+      if (e.slugText && prev.publishedAt) e.publishedAt = prev.publishedAt;
       if (prev.image) continue; // already complete (or checked) on an earlier run
     }
-    if (!e.image || !e.summary) todo.push(e);
+    if (!e.image || !e.summary || !e.publishedAt) todo.push(e);
   }
   const queue = todo.slice(0, Math.max(0, budget.left));
   const budgetUsed = queue.length;
@@ -783,6 +864,7 @@ async function completeEntries(entries, storedById, budget) {
           e.imageAlt = page.imageAlt || e.imageAlt || '';
         }
         if (!e.summary && page.description) e.summary = page.description;
+        if (e.slugText && page.publishedAt) e.publishedAt = page.publishedAt;
         // Search feeds: a headline like "Turkey Travel Trouble" may be about Thanksgiving.
         if (e.via && OFF_TOPIC.test(page.description || '')) e.offTopic = true;
       } catch {
@@ -807,7 +889,7 @@ async function main() {
   for (const source of sources) {
     try {
       const text = await loadSource(source);
-      const entries = isListing(source) ? parsePromoListing(text, { baseUrl: source.feed, timeZone: source.timeZone }) : parseFeed(text);
+      const entries = parseSource(source, text);
       if (entries.length === 0) throw new Error('no entries found');
       // Only the newest MAX_PER_SOURCE: an older one would be added and trimmed again on every run.
       // Only reads about our destinations (judged on what the feed gives, so no
@@ -817,7 +899,9 @@ async function main() {
       let listed = entries
         .filter((e) => e.title && e.url && !isSponsored(e) && !isExcluded(source, e))
         .filter((e) => !source.excludePublishers?.some((p) => (e.publisherUrl || '').includes(p)))
-        .filter((e) => !isGoogleNews(source) || isTravelStory(stripPublisherSuffix(e.title, e.publisher)))
+        .filter((e) => !source.skipTourCompanies || !isTourCompanyPromo(e))
+        // A search limited to one travel publisher needs no check that the story is about travel.
+        .filter((e) => !isGoogleNews(source) || source.headlinesOnly || isTravelStory(stripPublisherSuffix(e.title, e.publisher)))
         .filter((e) => !source.maxAgeDays || Date.parse(e.publishedAt || '') >= maxAgeCutoff)
         .filter((e) => {
           const { destinations } = matchDestinations(e);
@@ -836,14 +920,16 @@ async function main() {
         if (resolved.failed) console.log(`${source.name}: ${resolved.failed} Google News links could not be resolved; the next run tries again.`);
       }
       for (const e of entries) if (isSponsored(e) || isExcluded(source, e)) blocked.add(idForUrl(e.url));
-      const pages = await completeEntries(listed, storedById, budget);
-      for (const e of listed) if (e.sponsored) blocked.add(idForUrl(e.url));
-      fresh[source.id] = toItems(source, listed);
+      // headlinesOnly: the publisher's site turns automated readers away, so its article pages are not requested.
+      const pages = await completeEntries(listed, storedById, source.headlinesOnly ? { left: 0 } : budget);
+      // The article page's full summary can name a tour company the listing did not.
+      for (const e of listed) if (e.sponsored || (source.skipTourCompanies && isTourCompanyPromo(e))) blocked.add(idForUrl(e.url));
+      fresh[source.id] = toItems(source, listed.filter((e) => !blocked.has(idForUrl(e.url))));
       const withImage = fresh[source.id].filter((i) => i.image).length;
       console.log(
         `${source.name}: ${entries.length} entries, ${fresh[source.id].length} about our destinations, ${withImage} with images` +
           (pages.checked || pages.failed ? ` (${pages.checked} article pages read, ${pages.failed} failed)` : '') +
-          (pages.skipped ? `, ${pages.skipped} left for the next run` : '')
+          (pages.skipped && !source.headlinesOnly ? `, ${pages.skipped} left for the next run` : '')
       );
     } catch (err) {
       failures.push(source.name);
@@ -863,7 +949,7 @@ async function main() {
   }
 
   const maxAgeDays = Object.fromEntries(sources.filter((s) => s.maxAgeDays).map((s) => [s.id, s.maxAgeDays]));
-  const { news, added, updated, removed, changed } = mergeNews(stored, fresh, now, blocked, maxAgeDays);
+  const { news, added, updated, removed, changed } = mergeNews(stored, fresh, now, blocked, maxAgeDays, new Set(sources.filter(isSection).map((s) => s.id)));
   if (!changed && fs.existsSync(NEWS_FILE)) {
     console.log('No new or changed reads.');
     return;

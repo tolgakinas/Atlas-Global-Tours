@@ -384,7 +384,7 @@ export const NewsPage: React.FC<{ onNavigate: (path: string) => void }> = ({ onN
                 — {sourceCounts[s.id] ?? 0} reads, from{' '}
                 {s.format === 'google-news'
                   ? `a Google News search of the last ${s.maxAgeDays ?? 30} days; each read credits and links its own publisher`
-                  : `its ${s.format === 'promo-listing' ? 'latest-articles page' : 'public feed'}`}
+                  : `its ${s.format === 'promo-listing' || s.format === 'section-listing' ? 'latest-articles page' : 'public feed'}`}
               </li>
             ))}
           </ul>
