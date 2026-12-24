@@ -95,6 +95,7 @@ Start with the Şanlıurfa Archaeology Museum, which tells the story of the regi
 
 ## Keep planning
 
+- [Karahan Tepe: how to visit Göbekli Tepe's sister site](/blog/karahan-tepe-visitor-guide)
 - [Göbekli Tepe guide: a practical plan for visiting](/blog/gobeklitepe-tours-and-eastern-turkey-itinerary-guide)
 - [Türkiye tours with famous and lesser-known places](/blog/turkiye-tours-landmarks-and-lesser-known-places)
 - [All Türkiye tours and the destination guide](/destinations/turkiye)
