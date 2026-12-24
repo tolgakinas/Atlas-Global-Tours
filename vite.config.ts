@@ -25,7 +25,7 @@ import {findLandingPage} from './src/data/landingPages.ts';
 import {stalePagePaths} from './server/pageFingerprint.ts';
 import {staleTourSlugs} from './server/tourContentDates.ts';
 import {itineraryIssues} from './server/itineraryCheck.ts';
-import {writeArticlePdfs} from './server/articlePdf.ts';
+import {buildPdfHtaccess, writeArticlePdfs} from './server/articlePdf.ts';
 import {ensureGoogleTagInDist, withGoogleTag} from './server/googleTag.ts';
 import {toJournalSummary, type JournalPost} from './src/utils/journalPosts.ts';
 import {journalPostsByTour} from './src/utils/tourJournal.ts';
@@ -142,7 +142,7 @@ function agentFilesPlugin(): Plugin {
       }
       write('llms.txt', buildLlmsTxt(input));
       write('index.md', buildHomeMarkdown(input));
-      write('.htaccess', buildHtaccess(buildRedirectRules(input)));
+      write('.htaccess', buildHtaccess(buildRedirectRules(input)) + buildPdfHtaccess(journal));
 
       // MCP: server card (SEP-1649) + the PHP endpoint and the catalogue it serves.
       write('.well-known/mcp/server-card.json', `${JSON.stringify(buildMcpServerCard(), null, 2)}\n`);
