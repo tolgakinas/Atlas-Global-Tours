@@ -64,6 +64,7 @@ Before you pack, take ten quiet minutes to confirm your passport validity, lengt
 
 ## Keep planning
 
+- [Best time to visit Morocco](/blog/best-time-to-visit-morocco)
 - [Morocco Medina Guide for Confident Travelers](/blog/morocco-medina-guide-confident-travelers)
 - [12 Best Tours for Solo Travelers](/blog/best-tours-for-solo-travelers)
 - [How to Prepare for Morocco With Confidence](/blog/how-to-prepare-for-morocco)

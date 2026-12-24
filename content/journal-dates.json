@@ -746,5 +746,9 @@
   "best-time-to-visit-egypt": {
     "publishedAt": "2026-12-24T07:45:00.000Z",
     "updatedAt": "2026-12-24T07:45:00.000Z"
+  },
+  "best-time-to-visit-morocco": {
+    "publishedAt": "2026-12-24T08:15:00.000Z",
+    "updatedAt": "2026-12-24T08:15:00.000Z"
   }
 }

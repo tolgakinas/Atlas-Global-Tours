@@ -819,7 +819,7 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
     capital: 'Rabat',
     currency: 'Moroccan dirham (MAD)',
     languages: 'Arabic and Tamazight (Berber); French is widely spoken',
-    timeZone: 'UTC+1 (UTC+0 during Ramadan)',
+    timeZone: 'UTC+0 all year',
     bestTime: 'March to May and September to November',
     bestTimeDetail: 'Comfortable temperatures in the cities and desert. Summer is very hot inland; winter nights in the desert and mountains are cold.',
     highlights: [

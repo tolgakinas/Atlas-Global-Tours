@@ -32,7 +32,7 @@ Electricity in Morocco typically uses 220V outlets with European-style two-round
 
 ## Pack for Morocco's Climate and Cultural Setting
 
-Packing for Morocco is less about dressing a certain way and more about comfort, context, and versatility. Weather varies dramatically by season and region. Marrakech can be hot during the day and cool after sunset. The Atlas Mountains demand layers. Desert evenings can feel surprisingly cold, while coastal cities may be breezy even in warmer months.
+Packing for Morocco is less about dressing a certain way and more about comfort, context, and versatility. Weather varies dramatically by [season and region](/blog/best-time-to-visit-morocco). Marrakech can be hot during the day and cool after sunset. The Atlas Mountains demand layers. Desert evenings can feel surprisingly cold, while coastal cities may be breezy even in warmer months.
 
 Modest, breathable clothing will serve you well in nearly every setting. Women do not need to cover their hair unless visiting a place that specifically requests it, but clothing that covers shoulders, chest, and knees often feels comfortable and respectful in medinas, villages, and religious areas. Men will find lightweight pants and shirts more useful than athletic shorts for many cultural sites and evenings out.
 

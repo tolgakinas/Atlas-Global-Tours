@@ -76,7 +76,7 @@ That means choosing locally rooted guides, allowing time for real conversations,
 
 ## Planning Details That Protect the Experience
 
-Morocco is generally welcoming and rewarding for organized travel, but thoughtful preparation improves every day. Spring and fall offer comfortable weather for most regions, while summer can be very hot in Marrakech and the Sahara. Winter brings cooler evenings and possible snow in the mountains, though it can be an excellent season for travelers who prefer fewer crowds.
+Morocco is generally welcoming and rewarding for organized travel, but thoughtful preparation improves every day. [Spring and fall](/blog/best-time-to-visit-morocco) offer comfortable weather for most regions, while summer can be very hot in Marrakech and the Sahara. Winter brings cooler evenings and possible snow in the mountains, though it can be an excellent season for travelers who prefer fewer crowds.
 
 Dress modestly in towns and religious settings, carry layers for mountain and desert temperatures, and wear shoes suited to uneven medina streets. Ask before photographing people, particularly in rural areas and artisan workshops. A few words of Arabic or French are appreciated, although guides can bridge communication with ease.
 

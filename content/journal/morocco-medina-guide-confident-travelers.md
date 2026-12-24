@@ -68,6 +68,7 @@ Bring curiosity, comfortable shoes, and enough flexibility to follow an interest
 
 ## Keep planning
 
+- [Best time to visit Morocco](/blog/best-time-to-visit-morocco)
 - [Morocco Riad Review: Is a Medina Stay Right?](/blog/morocco-riad-review)
 - [Visa Requirements Morocco for U.S. Travelers](/blog/visa-requirements-morocco-us-travelers)
 - [12 Best Tours for Solo Travelers](/blog/best-tours-for-solo-travelers)
