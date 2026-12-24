@@ -136,7 +136,7 @@ export const RESOURCE_SECTIONS: ResourceSection[] = [
     paragraphs: [
       'A deposit of 10% of the tour price holds your place. It is not refundable, because we use it to reserve your hotels, guide and transport.',
       'On most multi-day tours you can pay the rest in up to four parts, or pay everything at once for a 5% discount. How many parts you can choose depends on how soon the tour starts.',
-      'Before you confirm, the booking page shows each amount and the date it is due. If you book close to departure, the full price is due straight away.',
+      'The last payment is due 7 days before the tour starts. Before you confirm, the booking page shows each amount and its date. If you book 7 days or less before departure, the full price is due straight away.',
     ],
     links: [
       { label: 'Read the payment terms', href: '/terms' },

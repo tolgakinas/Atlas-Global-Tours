@@ -237,7 +237,7 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({
                   <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground mt-2">
                     <span className="flex items-center gap-1">
                       <Calendar className="size-3.5" />
-                      Last Updated: December 2025
+                      Last Updated: December 2026
                     </span>
                     <span>•</span>
                     <span>AGT Group LLC</span>
@@ -269,7 +269,7 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({
                     <div>
                       <h4 className="font-semibold text-foreground text-sm">1.2 Final Payment</h4>
                       <p>
-                        Full balance payment must be completed no later than <strong>30 days before the tour start date</strong>. For reservations confirmed less than 30 days prior to departure, full payment is required immediately upon booking.
+                        Full balance payment must be completed no later than <strong>7 days before the tour start date</strong>. For reservations confirmed 7 days or less prior to departure, full payment is required immediately upon booking.
                       </p>
                     </div>
                     <div>
