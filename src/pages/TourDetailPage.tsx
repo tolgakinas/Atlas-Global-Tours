@@ -43,6 +43,7 @@ import { InquiryModal } from '../components/InquiryModal';
 import { TourCard } from '../components/TourCard';
 import { StarRating } from '../components/StarRating';
 import { TourReviewsSection } from '../components/TourReviewsSection';
+import { TourTravelAdviceNote } from '../components/TourTravelAdviceNote';
 import { TourJournalLinks } from '../components/TourJournalLinks';
 import { DayTourGuideSection } from '../components/DayTourGuideSection';
 import { SultanahmetComparison } from '../components/SultanahmetComparison';
@@ -51,6 +52,7 @@ import { RoomingSelector } from '../components/RoomingSelector';
 import { FAQAccordion, FAQItem } from '../components/FAQAccordion';
 import { landingPagesForTour } from '../data/landingPages';
 import { buildTourFaq } from '../utils/tourFaq';
+import { tourTravelAdvice } from '../data/tourTravelAdvice';
 import { tourAtAGlance } from '../seo/tourAtAGlance';
 import { formatDay, tourUpdatedDay } from '../seo/pageDates';
 import { LazyTourRouteMap as TourRouteMap } from '../components/LazyTourRouteMap';
@@ -707,6 +709,8 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
               ))}
             </nav>
           )}
+
+          <TourTravelAdviceNote advice={tourTravelAdvice(tour.slug)} />
 
           {/* Day by Day Itinerary Section */}
           {tour.daysList && tour.daysList.length > 0 && (

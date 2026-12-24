@@ -22,6 +22,7 @@ import { DESTINATIONS_HUB_COPY, groupByRegion, tourCountLabel } from '../src/dat
 import { TOURS_HUB_COPY } from '../src/data/toursHubCopy.ts';
 import { DESTINATIONS_HUB_FAQS, HUB_FAQ_HEADING, TOURS_HUB_FAQS, type HubFaq } from '../src/data/hubFaqs.ts';
 import { tourQuestions } from '../src/data/tourQuestions.ts';
+import { tourTravelAdvice } from '../src/data/tourTravelAdvice.ts';
 import { LANDING_COMPARE_COLUMNS, LANDING_PAGES, findLandingPage, landingCompareRows, landingPagesForDestination, landingPagesForTour, landingTours, type LandingPage } from '../src/data/landingPages.ts';
 import {
   DESTINATION_COMPARE_COLUMNS,
@@ -307,6 +308,16 @@ function tourKeyFacts(tour: Tour): string {
   return `<dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
 }
 
+function travelAdviceSection(slug: string): string {
+  const advice = tourTravelAdvice(slug);
+  if (!advice) return '';
+  return (
+    `<section><h2>${esc(advice.title)}</h2>` +
+    advice.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('') +
+    `<ul>${advice.links.map((l) => `<li><a href="${esc(l.href)}">${esc(l.label)}</a></li>`).join('')}</ul></section>`
+  );
+}
+
 function itinerarySection(tour: Tour): string {
   const days = [...(tour.daysList || [])].sort((a, b) => a.day_number - b.day_number);
   if (!days.length) return '';
@@ -452,6 +463,7 @@ function tourDetailBody(tour: Tour, tours: Tour[], posts: Post[]): string {
     landingPagesForTour(tour.slug)
       .map((p) => `<p><a href="/${esc(p.slug)}">${esc(p.heading)}: travel guide &amp; FAQ</a></p>`)
       .join('') +
+    travelAdviceSection(tour.slug) +
     itinerarySection(tour) +
     (tour.includes?.length || tour.excludes?.length
       ? `<section><h2>Inclusions</h2>${listSection("What's included", tour.includes)}${listSection('Not included', tour.excludes)}</section>`
