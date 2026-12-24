@@ -5996,7 +5996,6 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "themes": [
       "Muscat & Nizwa Forts",
       "Wahiba Sands Desert",
-      "Musandam Fjords",
       "Old Dubai Souqs"
     ],
     "region": "Middle East",
@@ -6426,7 +6425,7 @@ export const DESTINATION_REGIONS: DestinationRegion[] = [
     name: "Middle East",
     continent: "Asia",
     subtitle: "Rose-Red Canyons, Bedouin Glamping & Desert Forts",
-    description: "The ancient rock-hewn treasury of Petra, lunar red sands of Wadi Rum, dramatic fjords of Musandam in Oman, and traditional spice souqs.",
+    description: "The ancient rock-hewn treasury of Petra, lunar red sands of Wadi Rum, golden dunes of the Wahiba Sands in Oman, and traditional spice souqs.",
     heroImage: "/countries/jordan.webp",
     places: ["Jordan (Petra & Wadi Rum)", "Dead Sea", "Oman (Muscat & Nizwa)", "Wahiba Sands Desert", "Dubai Heritage"]
   },
