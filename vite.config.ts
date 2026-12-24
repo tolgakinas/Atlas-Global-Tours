@@ -25,6 +25,7 @@ import {findLandingPage} from './src/data/landingPages.ts';
 import {stalePagePaths} from './server/pageFingerprint.ts';
 import {staleTourSlugs} from './server/tourContentDates.ts';
 import {itineraryIssues} from './server/itineraryCheck.ts';
+import {writeArticlePdfs} from './server/articlePdf.ts';
 import {ensureGoogleTagInDist, withGoogleTag} from './server/googleTag.ts';
 import {toJournalSummary, type JournalPost} from './src/utils/journalPosts.ts';
 import {journalPostsByTour} from './src/utils/tourJournal.ts';
@@ -57,7 +58,7 @@ function agentFilesPlugin(): Plugin {
         if (module) chunks.set(module, [...imports(chunk.fileName)].filter((file) => !main.has(file)));
       }
     },
-    closeBundle() {
+    async closeBundle() {
       // Also called after a failed build, whose own error should be the one shown.
       if (chunks.size === 0) return;
       const input = staticSiteInput();
@@ -168,6 +169,10 @@ function agentFilesPlugin(): Plugin {
       }
       write('payment-data.php', buildPaymentDataPhp(TOURS_DATA));
 
+      // A PDF of every article, listed on /pdf.
+      const pdfs = await writeArticlePdfs(journal, outDir);
+      console.log(`[pdf] ${pdfs.files} article PDF(s), ${(pdfs.bytes / 1024 / 1024).toFixed(1)} MB`);
+
       // Last: every HTML page gets exactly one Google tag right after <head>
       // (new static pages included); the build fails if a page can't.
       const tag = ensureGoogleTagInDist(outDir);
@@ -224,6 +229,7 @@ const LANDING_MODULES: Array<[RegExp, string[]]> = [
   [/^\/deals$/, ['pages/DealsPage.tsx']],
   [/^\/about$/, ['pages/AboutPage.tsx']],
   [/^\/contact$/, ['pages/ContactPage.tsx']],
+  [/^\/pdf$/, ['pages/PdfPage.tsx']],
   [/^\/news$/, ['pages/NewsPage.tsx']],
   [/^\/compare$/, ['pages/ComparePage.tsx', 'data/tourDetailsData.ts']],
 ];

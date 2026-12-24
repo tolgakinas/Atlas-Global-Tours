@@ -13,6 +13,8 @@
  * Used only by vite.config.ts. The Express server renders the same meta on
  * request (server/seo.ts), so both deployments answer alike.
  */
+import { PDF_PAGE_COPY } from '../src/data/pdfPageContent.ts';
+import { articlePdfPath } from '../src/utils/articlePdf.ts';
 import { HERO_POSTER_URL, HERO_SIZES, heroSrcSet } from '../src/data/heroMedia.ts';
 import type { Tour } from '../src/data/toursData.ts';
 import { filterUpcomingDepartures, tourMatchesCountry } from '../src/data/toursData.ts';
@@ -106,6 +108,7 @@ const MAIN_NAV: Array<[string, string]> = [
   ['/destinations', 'Destinations'],
   ['/deals', 'Deals'],
   ['/blog', 'Journal'],
+  ['/pdf', 'PDF'],
   ['/about', 'About us'],
   ['/contact', 'Contact'],
 ];
@@ -253,7 +256,9 @@ function articleBody(post: Post, tours: Tour[]): string {
     .filter((c) => ids.includes(c.id))
     .map((c) => `<p><a href="/destinations/${esc(c.id)}">${esc(c.name)} tours &amp; travel guide</a></p>`)
     .join('');
-  return dates + summary + cover + bodyHtml + destinationLinks + '<p><a href="/blog">More from the Travel Journal</a></p>';
+  return dates + summary + cover + bodyHtml + destinationLinks +
+    `<p><a href="${esc(articlePdfPath(post.slug))}">Download this article as a PDF</a></p>` +
+    '<p><a href="/blog">More from the Travel Journal</a></p>';
 }
 
 // ---------------------------------------------------------------------------
@@ -893,6 +898,12 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
   if (path === '/blog') {
     const items = newestFirst(input.posts).map((p) => `<li><a href="/blog/${esc(p.slug)}">${esc(p.title)}</a></li>`).join('');
     return { heading: titleHeading, content: intro + (items ? `<ul>${items}</ul>` : '') };
+  }
+  if (path === '/pdf') {
+    const items = newestFirst(input.posts)
+      .map((p) => `<li><a href="${esc(articlePdfPath(p.slug))}">${esc(p.title)} (PDF)</a> · <a href="/blog/${esc(p.slug)}">Read online</a></li>`)
+      .join('');
+    return { heading: PDF_PAGE_COPY.heading, content: `<p>${esc(PDF_PAGE_COPY.intro)}</p><ul>${items}</ul>` };
   }
   if (segments[0] === 'tours' && segments[1]) {
     const tour = tours.find((t) => t.slug === segments[1]);

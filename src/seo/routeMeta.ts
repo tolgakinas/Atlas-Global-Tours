@@ -85,6 +85,12 @@ export const STATIC_ROUTES: Record<string, StaticRoute> = {
       "Seasonal guides, hiking notes, culinary stories, and expedition dispatches from Atlas Global Tours field leaders.",
     sitemap: true,
   },
+  '/pdf': {
+    title: "Travel Guides in PDF: Free Downloads | Atlas Global Tours",
+    description:
+      "Download any Atlas Global Tours travel guide as a free PDF: itineraries, best times to visit, visas, food and culture, ready to print or read offline.",
+    sitemap: true,
+  },
   '/deals': {
     title: "Early Booking Sale: 25% Off Türkiye Tours | Atlas Global Tours",
     description:
@@ -1091,6 +1097,24 @@ export function resolveRouteMeta(pathname: string, ctx: ResolveContext): RouteMe
       breadcrumbs([
         { name: 'Home', path: '/' },
         { name: 'Journal', path: '/blog' },
+      ]),
+    ];
+  } else if (path === '/pdf') {
+    staticJsonLd = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        '@id': `${absoluteUrl('/pdf')}#webpage`,
+        name: route.title.replace(/\s*\|\s*Atlas Global Tours$/, ''),
+        description: route.description,
+        url: absoluteUrl('/pdf'),
+        isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+        publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+        inLanguage: 'en',
+      },
+      breadcrumbs([
+        { name: 'Home', path: '/' },
+        { name: 'PDF', path: '/pdf' },
       ]),
     ];
   } else if (!route.noindex) {

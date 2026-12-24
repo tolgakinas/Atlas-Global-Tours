@@ -4,6 +4,7 @@ import {
   BookOpen,
   Calendar,
   Clock,
+  FileDown,
   Loader2,
   Pencil,
   Plus,
@@ -51,7 +52,7 @@ function formatTagLabel(tag: string): string {
     .join(' ');
 }
 
-export const BlogPage: React.FC<BlogPageProps> = ({ onSelectPost }) => {
+export const BlogPage: React.FC<BlogPageProps> = ({ onSelectPost, onNavigate }) => {
   const { user } = useAuth();
   const isAdmin = user?.role === 'admin' || Boolean(getAdminSessionToken());
 
@@ -148,6 +149,18 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onSelectPost }) => {
               <p className="mt-3 text-white/80 text-sm sm:text-base leading-relaxed">
                 Route ideas, seasonal timing, visas, local gastronomy, and practical travel guides curated by our field specialists worldwide.
               </p>
+              <a
+                href="/pdf"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onNavigate('/pdf');
+                }}
+                className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-sand underline-offset-4 hover:underline"
+              >
+                <FileDown className="size-4" aria-hidden="true" />
+                All articles in PDF
+              </a>
             </div>
 
             {/* Live Search + Admin New Article */}

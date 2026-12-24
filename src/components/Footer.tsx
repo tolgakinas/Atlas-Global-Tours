@@ -633,6 +633,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <a
+                  href="/pdf"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/pdf'); }}
+                  className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
+                >
+                  PDF Travel Guides
+                </a>
+              </li>
+              <li>
+                <a
                   href="/about"
                   onClick={(e) => { e.preventDefault(); onNavigate('/about'); }}
                   className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"

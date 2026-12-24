@@ -156,6 +156,13 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
         priority: '0.8',
       },
       {
+        title: 'PDF Travel Guides',
+        path: '/pdf',
+        description: 'Every journal article as a free PDF to download, print or read offline.',
+        category: 'core',
+        priority: '0.7',
+      },
+      {
         title: 'Custom Trip Inquiry & Contact Desk',
         path: '/contact',
         description: 'Bespoke private journey planning, group coordination, and direct support desk.',
