@@ -86,6 +86,7 @@ The most rewarding journey is rarely the one with the longest list of sights. Ch
 
 ## Keep planning
 
+- [10 best cities for culture lovers](/blog/best-cities-for-culture-lovers)
 - [Best Cultural Travel Experiences Around the World](/blog/best-destinations-for-cultural-travelers)
 - [10 Best Cultural Trips in Asia for Meaningful Travel](/blog/best-cultural-trips-in-asia)
 - [12 Best Destinations for Solo Travelers Abroad](/blog/best-destinations-for-solo-travelers)
