@@ -66,6 +66,7 @@ Jordan is a destination where the right packing choices create more room for pre
 
 ## Keep planning
 
+- [Jordan food guide: what to eat](/blog/jordan-food-guide)
 - [7 Best UNESCO Sites in Jordan Worth Your Time](/blog/best-unesco-sites-in-jordan)
 - [Is Jordan Safe for Couples? A Thoughtful Look](/blog/is-jordan-safe-for-couples)
 - [Jordan Heritage Tours for Couples That Feel Personal](/blog/jordan-heritage-tours-for-couples)

@@ -64,6 +64,7 @@ A good Wadi Rum camp stay leaves you with more than beautiful photos. It gives y
 
 ## Keep planning
 
+- [Jordan food guide: what to eat](/blog/jordan-food-guide)
 - [8 Best Jordan Archaeological Experiences](/blog/best-jordan-archaeological-experiences)
 - [Egypt and Jordan Itinerary Example: 12 Days](/blog/egypt-and-jordan-itinerary-example)
 - [A Jordan Archaeology Tour Example for 7 Days](/blog/jordan-archaeology-tour-example)

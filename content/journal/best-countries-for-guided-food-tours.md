@@ -56,7 +56,7 @@ That makes Italy ideal for travelers who want to move past familiar menu staples
 
 ### Jordan
 
-Jordan offers an especially warm and generous entry into Middle Eastern food traditions. Meals often center on hospitality, with fragrant rice, grilled meats, fresh flatbreads, mezze, olive oil, yogurt, and sweet tea creating a table designed for sharing. Mansaf, the country’s celebrated national dish, is more than a meal - it is a window into Bedouin heritage and communal celebration.
+Jordan offers an especially warm and generous entry into Middle Eastern food traditions. Meals often center on hospitality, with fragrant rice, grilled meats, fresh flatbreads, mezze, olive oil, yogurt, and sweet tea creating a table designed for sharing. [Mansaf](/blog/jordan-food-guide), the country’s celebrated national dish, is more than a meal - it is a window into Bedouin heritage and communal celebration.
 
 Food experiences here pair naturally with cultural touring. After walking through Petra or floating in the Dead Sea, a home-cooked meal or desert dinner offers a quieter form of connection. Local guidance is valuable not because Jordanian food is difficult to enjoy, but because the stories behind it are so meaningful. The right host can explain the customs of serving, sharing, and welcoming guests that make a meal feel personal rather than performative.
 
