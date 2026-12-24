@@ -2,36 +2,34 @@
 
 > How to visit Karahan Tepe: is it open, tickets, how to get there from Şanlıurfa, what you will see, and how it compares with nearby Göbekli Tepe.
 
-**Karahan Tepe** is a Neolithic site about 11,000 years old in southeastern Türkiye, 55 km from the city of Şanlıurfa. People come for one small room: ten stone pillars cut from the living rock, watched by a carved human head. You need a car, a taxi or a tour to reach it, and you should check that it is open before you set out.
+**Karahan Tepe** is a Neolithic site about 11,000 years old in southeastern Türkiye, 55 km from the city of Şanlıurfa. People come for one small room: ten stone pillars cut from the living rock, watched by a carved human head. You need a car, a taxi or a tour to reach it, and it is worth confirming the day's hours before you set out.
 
-That last point matters now. On December 24, 2026, the culture ministry's [official page for Karahantepe](https://muze.gov.tr/muze-detay?SectionId=KRH01&DistId=MRK) marked the site **closed**. It gave no reason and no reopening date.
+**Karahan Tepe is open to visitors.** The excavation project's own site, [Taş Tepeler](https://tastepeler.org/en/settlements/karahantepe), lists it as open every day.
 
 ## Is Karahan Tepe open to visitors?
 
-It has been open to the public, but not on the day we checked. The same ministry site listed Göbekli Tepe as open, so this is about Karahan Tepe alone.
+Yes. You may still read that it is shut. When we checked on December 24, 2026, the culture ministry's [ticket page for Karahantepe](https://muze.gov.tr/muze-detay?SectionId=KRH01&DistId=MRK) carried the word "Closed", while the project's site said "Open". The two pages are not always in step.
 
-We found no official notice explaining the closure. We do know that a [protective roof and a visitor center](https://www.aa.com.tr/tr/kultur/karahantepede-ziyaretci-merkezi-ve-cevre-duzenlemesi-projelerinde-sona-yaklasildi/3951026) are being built, and that the roof was due to go up [after the 2026 digging season](https://arkeonews.net/what-lies-beneath-karahantepe-a-12000-year-old-stone-sealed-chamber-will-soon-be-opened/). That may be the cause, but nobody has said so.
-
-Check the ministry page in the week you travel, and ask your hotel or guide to call the Şanlıurfa museum on +90 414 313 15 88. If Karahan Tepe is shut, Göbekli Tepe and the museum in Şanlıurfa still make the journey worthwhile.
+So make one call before the drive. The Şanlıurfa museum answers on +90 414 313 15 88, and your hotel or guide can ring for you. Parts of the site can also close for work: a [protective roof and a visitor center](https://www.aa.com.tr/tr/kultur/karahantepede-ziyaretci-merkezi-ve-cevre-duzenlemesi-projelerinde-sona-yaklasildi/3951026) are being built, with the roof due to go up [after the 2026 digging season](https://arkeonews.net/what-lies-beneath-karahantepe-a-12000-year-old-stone-sealed-chamber-will-soon-be-opened/).
 
 ## Tickets, hours and other basics
 
 | | Karahan Tepe |
 | --- | --- |
-| Status | Closed on December 24, 2026 |
-| Listed hours | 8:30 am to 5:30 pm, last tickets at 5 pm (winter) |
+| Status | Open every day, according to the project's site |
+| Listed hours | 8:30 am to 5:30 pm in winter on the ministry page |
 | Ticket | The €20 [Göbekli Tepe ticket](https://muze.gov.tr/muze-detay?SectionId=SGT01&DistId=SGT) is also valid for Karahan Tepe |
 | Distance | 55 km from central Şanlıurfa |
 | Public transport | We found none to the site |
 | Time to allow | About an hour and a half at the site, half a day with the drive |
 
-The status, hours, ticket and distance come from the ministry's pages; the rest is our advice. Hours are usually longer in summer. Some guides describe Karahan Tepe as free, so check the ministry page for the price as well as the status.
+The hours, ticket and distance come from the ministry's pages; the last two rows are our advice. Hours are usually longer in summer. The two official sites give different times for the last winter ticket, 4:30 pm and 5 pm, so arrive well before 4:30. Some guides describe Karahan Tepe as free, so check the ministry page for the price as well as the status.
 
 ## What will you see at Karahan Tepe?
 
-![Smooth stone pillars standing close together in a sunken chamber cut into pale bedrock at Karahan Tepe](/journal/karahan-tepe-visitor-guide-pillars.webp)
+![Stone pillars standing in an oval chamber sunk into the bedrock at Karahan Tepe, seen from above](/journal/karahan-tepe-visitor-guide-pillars.webp)
 
-*The pillar chamber. The builders cut away the rock around these pillars and left them standing. Photo: Frantisek Trampota.*
+*The pillar chamber from above. The builders cut away the rock around ten of these pillars and left them standing. Photo: Erdem Barın, source: [Taş Tepeler](https://tastepeler.org/en/settlements/karahantepe).*
 
 Only a small part of the hill has been dug. What is open to view sits close together on the western slope, and the [excavation team describes it](https://tastepeler.org/en/settlements/karahantepe) in detail:
 
@@ -41,9 +39,9 @@ Only a small part of the hill has been dug. What is open to view sits close toge
 - **The great round building.** Stairs link the chamber to a structure 23 meters across, with a bedrock wall 4.5 meters high on one side, stone benches and T-shaped pillars.
 - **The houses.** Small dwellings with grinding stones, mortars and pestles surround the larger buildings. People lived here.
 
-![A carved human face with a strong nose and closed lips emerging from the rock wall at Karahan Tepe](/journal/karahan-tepe-visitor-guide-head.webp)
+![A carved human head with heavy brows and full lips leaning out of a sunlit rock wall at Karahan Tepe](/journal/karahan-tepe-visitor-guide-head.webp)
 
-*The head in the chamber wall. It is part of the hill, not a statue placed there. Photo: Frantisek Trampota.*
+*The head in the chamber wall. It is part of the hill, not a statue placed there. Photo: Karahantepe Project Archive, source: [Taş Tepeler](https://tastepeler.org/en/settlements/karahantepe).*
 
 ## What has been found lately?
 
@@ -53,7 +51,7 @@ In August 2026 came a [statue of a person riding a leopard](https://www.smithson
 
 ## Karahan Tepe or Göbekli Tepe?
 
-See both if you can. If you have time for one, choose Göbekli Tepe. It is easier to reach, better set up for visitors and more likely to be open.
+See both if you can. If you have time for one, choose Göbekli Tepe. It is easier to reach and better set up for visitors.
 
 | | Karahan Tepe | Göbekli Tepe |
 | --- | --- | --- |
@@ -78,10 +76,6 @@ From the city, allow about an hour by road each way. The site lies east of Şanl
 
 Göbekli Tepe and Karahan Tepe fit into one long day. Two days feel better, with the museum in between.
 
-![PORTION](/journal/karahan-tepe-visitor-guide-visitors.webp)
-
-*CAPTION Photo: Frantisek Trampota.*
-
 ## When is the best time to visit?
 
 Go from April to June, or in September and October. In July and August Şanlıurfa often passes 40°C and the hill has almost no shade, so arrive when the gate opens. Winter is cold and quiet, and bad weather has closed the site before.
@@ -101,7 +95,7 @@ Four of our small-group tours have Karahan Tepe on the route, each with no more 
 - [14-day Eastern and Western Türkiye](/tours/immersive-eastern-western-turkey): adds Ephesus, Cappadocia and the Mediterranean coast
 - [18-day All Türkiye](/tours/immersive-all-turkiye-culinary-cultural-tour): the whole country, west to east
 
-Compare them on our [Göbekli Tepe tours page](/gobekli-tepe-tours). If Karahan Tepe is still closed near your dates, [ask us](/contact) what we plan to do that day before you book.
+Compare them on our [Göbekli Tepe tours page](/gobekli-tepe-tours). If you have a question about the day at Karahan Tepe, [ask us](/contact) before you book.
 
 ## Frequently asked questions
 
@@ -119,7 +113,7 @@ The Turkish archaeologist Bahattin Çelik recorded it in 1997. Necmi Karul of Is
 
 ### Can you visit Karahan Tepe without a tour?
 
-Yes, when it is open. You will need your own transport, and you should confirm the opening hours that week.
+Yes. You will need your own transport, and you should confirm the opening hours that week.
 
 ### Is the area safe?
 
@@ -131,3 +125,5 @@ The city and the sites receive many visitors, but Şanlıurfa province borders S
 - [Sefertepe and the world's oldest known staircase](/blog/sefertepe-oldest-staircase-turkiye)
 - [A food guide to Gaziantep and Urfa](/blog/culinary-journey-gaziantep-urfa)
 - [All Türkiye tours and the destination guide](/destinations/turkiye)
+
+*Photo credits: the photo at the top shows the great round building among the houses. All photos on this page come from [Taş Tepeler](https://tastepeler.org/en/settlements/karahantepe), the project site of the Republic of Türkiye Ministry of Culture and Tourism, which credits the Karahantepe Project Archive, Bekir Köşker and Yusuf Aslan. The pillar chamber photo is signed by Erdem Barın.*
