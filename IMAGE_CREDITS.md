@@ -254,6 +254,8 @@ Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal
 | `public/journal/jordan-food-guide-hummus.webp` | [9c3b69dd-460d-4ed0-9ede-60ab3fa0b25d](https://app.envato.com/photos/9c3b69dd-460d-4ed0-9ede-60ab3fa0b25d) | Envato Elements, licence 61329309-cfff-4303-8564-193153724ea0, resized |
 | `public/journal/egypt-food-guide.webp` | [d3f28725-d720-4482-89a3-b5e3eece82b0](https://app.envato.com/photos/d3f28725-d720-4482-89a3-b5e3eece82b0) | Envato Elements, licence 1cc218ed-a0e3-4fd6-8ae4-b82e0d834035, resized |
 | `public/journal/egypt-food-guide-ful.webp` | [2b59d5e9-5c40-4a08-aac0-ac1c9b795258](https://app.envato.com/photos/2b59d5e9-5c40-4a08-aac0-ac1c9b795258) | Envato Elements, licence c0385df3-6841-4bfc-a598-e14deddd9cb8, resized |
+| `public/journal/tunisia-food-guide.webp` | [5a6bb9cb-2398-4940-a7e9-8e4dcf6fcbf8](https://app.envato.com/photos/5a6bb9cb-2398-4940-a7e9-8e4dcf6fcbf8) | Envato Elements, licence 4a6eac1f-dbfe-40f2-8af0-87160573ab8a, resized |
+| `public/journal/tunisia-food-guide-eggs.webp` | [8c58133b-3440-4508-b72c-e3d0ad06f10a](https://app.envato.com/photos/8c58133b-3440-4508-b72c-e3d0ad06f10a) | Envato Elements, licence 3aecb4ea-8bad-4206-ad55-ecab79cfceab, resized |
 | `public/journal/morocco-in-november-fes-tannery.webp` | see `fes-tannery.webp` above | cropped copy of `public/images/envato/fes-tannery.webp` |
 
 ## Booking resources page

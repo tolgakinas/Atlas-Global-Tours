@@ -60,7 +60,7 @@ This is particularly valuable in North Africa, where history is layered across A
 
 ## Eat Curiously and Travel Considerately
 
-Food is one of the clearest ways to understand a destination. Try [regional dishes](/blog/authentic-food-tours-abroad) where they belong: tagine and pastilla in Morocco, koshari and fresh Nile-side specialties in Egypt, couscous, brik, and harissa-rich cooking in Tunisia. Ask about ingredients, accept hospitality with gratitude, and remember that meals may unfold at a more leisurely pace than at home.
+Food is one of the clearest ways to understand a destination. Try [regional dishes](/blog/authentic-food-tours-abroad) where they belong: tagine and pastilla in Morocco, koshari and fresh Nile-side specialties in Egypt, couscous, brik, and [harissa-rich cooking](/blog/tunisia-food-guide) in Tunisia. Ask about ingredients, accept hospitality with gratitude, and remember that meals may unfold at a more leisurely pace than at home.
 
 Use normal food and water precautions, especially if you have a sensitive stomach. Choose busy establishments with freshly prepared food, stay hydrated, and follow local guidance on drinking water. You do not need to avoid street food entirely, but it is wise to choose vendors with a strong local following and good food turnover.
 

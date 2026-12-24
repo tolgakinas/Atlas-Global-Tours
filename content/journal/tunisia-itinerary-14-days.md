@@ -29,7 +29,7 @@ The times are map estimates without stops. Add at least a quarter for fuel, phot
 
 ## Days 1 to 4: Tunis, Carthage and Dougga
 
-**Day 1.** Land, check in, and eat something simple. Try *brik*, a thin fried pastry with an egg inside. It is hard to eat neatly, and nobody minds.
+**Day 1.** Land, check in, and eat something simple. Try [*brik*](/blog/tunisia-food-guide), a thin fried pastry with an egg inside. It is hard to eat neatly, and nobody minds.
 
 **Day 2.** Walk the medina of Tunis in the morning, when the workshops are open and the lanes are cool. Give the afternoon to the Bardo National Museum and its Roman mosaics. The Bardo usually closes on Mondays, so swap this with Day 3 if you need to.
 
@@ -136,6 +136,7 @@ Yes. Starting with Sousse and El Jem works just as well. Keep the desert in the 
 
 ## Keep planning
 
+- [Tunisia food guide: what to eat](/blog/tunisia-food-guide)
 - [A 10-day Tunisia itinerary](/blog/tunisia-itinerary-example-10-days)
 - [Top Roman sites in Tunisia](/blog/top-tunisia-roman-archaeology-sites)
 - [Why small-group Tunisia tours work](/blog/why-small-group-tunisia-tours-work)

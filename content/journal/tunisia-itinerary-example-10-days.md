@@ -92,6 +92,7 @@ The most memorable Tunisia trips leave space for the unplanned moment: a convers
 
 ## Keep planning
 
+- [Tunisia food guide: what to eat](/blog/tunisia-food-guide)
 - [Tunisia itinerary: 14 days from Carthage to the Sahara](/blog/tunisia-itinerary-14-days)
 - [Egypt and Jordan Itinerary Example: 12 Days](/blog/egypt-and-jordan-itinerary-example)
 - [A 10-Day Japan Cultural Itinerary Example](/blog/japan-cultural-itinerary-example)
