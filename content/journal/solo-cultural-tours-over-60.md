@@ -68,16 +68,11 @@ It is rarely the destination. Look for these signs in the itinerary:
 
 ## Senior-only tour or mixed-age group?
 
-Our tours are mixed. You may travel with couples, friends and other solo guests of different ages. That suits many people over 60, but not everyone.
+Our tours are mixed. You may travel with couples, friends and other solo guests of different ages. Many people over 60 like that, because the talk at dinner is more varied and nobody assumes you need to slow down.
 
-| You want | Look for |
-| --- | --- |
-| Mainly people your own age | A company for travelers over 50 |
-| Everyone traveling alone | A solo-only departure |
-| Different ages, small and local | A small mixed group, such as ours |
-| Your own pace and dates | A private tour |
+It is not for everyone. If you would rather travel only with people you know, at your own pace, ask us about a private tour. We can plan the route around rest days, shorter walks or longer stays in each place.
 
-Two US companies are worth knowing if you want your own age group. [Road Scholar](https://www.roadscholar.org/collections/solo-only/) runs educational trips and has some departures only for solo travelers. [Overseas Adventure Travel](https://www.oattravel.com/ways-to-save/leader-in-solo-travel) designs its trips for people over 50, says half of its travelers come alone, and offers many single rooms at no extra cost. We do not work with either company.
+Before you join a group, ask who has booked so far. We cannot share names, but we can tell you if there are other solo guests on your date.
 
 ## What does a private room cost?
 
@@ -101,7 +96,7 @@ A label such as "moderate" does not tell you much. Ask for facts:
 
 Then test yourself at home. Walk for two hours on uneven ground, two days in a row. If you feel fine on the third morning, most cultural tours will suit you.
 
-Tell the company about health conditions, mobility needs and food allergies when you book, not when you arrive. A good company would rather suggest a different trip than watch you struggle.
+Tell us about health conditions, mobility needs and food allergies when you book, not when you arrive. We would rather suggest a different trip than watch you struggle.
 
 ## Health and insurance, before you pay
 
@@ -109,7 +104,7 @@ Tell the company about health conditions, mobility needs and food allergies when
 - **Buy medical and evacuation cover.** Read the rules on existing conditions and age limits before you pay. Our [travel insurance guide](/blog/how-to-choose-travel-insurance) shows what to look for.
 - **See your doctor early.** The [CDC](https://wwwnc.cdc.gov/travel/page/senior-citizens) advises older travelers to go at least four to six weeks before leaving.
 - **Pack extra medicine.** Bring enough for the whole trip and for delays, and keep it in your hand luggage.
-- **Leave a copy of your plans** with someone at home, including the company's phone number.
+- **Leave a copy of your plans** with someone at home, including our phone number.
 - **Read your government's travel advice** for the country before you book, and again before you leave.
 
 ## Making the first day easier
@@ -136,11 +131,11 @@ No trip is free of risk, but a guided group removes several common problems. Tra
 
 ### Are there guided tours for seniors traveling alone near me?
 
-You do not need a company in your town. Most international tours start at the destination, so you fly there and meet the group. If you would like to fly with others from home, ask for a tour that includes flights and an escort.
+You do not need a tour that leaves from your town. Most international tours start at the destination, so you fly there and meet the group. Our tours work this way, wherever you live.
 
 ### Will I be the only solo traveler, or the oldest?
 
-Possibly, on any one date. Ask the company how many solo travelers have booked and the rough age range. It cannot give you names, but it should answer honestly.
+Possibly, on any one date. Ask us how many solo travelers have booked your date before you decide. We cannot give you names, but we will answer honestly.
 
 ### How much walking is there on a cultural tour?
 
