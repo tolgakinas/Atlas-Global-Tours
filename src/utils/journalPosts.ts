@@ -225,7 +225,7 @@ export function sanitizeJournalHtml(rawHtml: string): string {
 
 const TOPIC_RULES: Array<{ tag: string; pattern: RegExp }> = [
   { tag: 'turkey', pattern: /\b(turkey|türkiye|turkiye|istanbul|cappadocia|ephesus|pamukkale|antalya|gaziantep|ankara|izmir|gallipoli|troy|bosphorus)\b/i },
-  { tag: 'morocco', pattern: /\b(morocco|marrakech|marrakesh|fez|fes|casablanca|sahara|chefchaouen|atlas mountains|essaouira|rabat)\b/i },
+  { tag: 'morocco', pattern: /\b(morocco|marrakech|marrakesh|fez|fes|casablanca|chefchaouen|atlas mountains|essaouira|rabat)\b/i },
   { tag: 'egypt', pattern: /\b(egypt|cairo|nile|luxor|aswan|giza|pyramids|alexandria|abu simbel)\b/i },
   { tag: 'jordan', pattern: /\b(jordan|petra|wadi rum|amman|dead sea|jerash|aqaba)\b/i },
   { tag: 'japan', pattern: /\b(japan|tokyo|kyoto|osaka|hiroshima|hokkaido|nara|mount fuji|ryokan|shinkansen)\b/i },
