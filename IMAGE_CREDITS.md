@@ -221,6 +221,8 @@ Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal
 | `public/journal/best-time-to-visit-egypt-aswan.webp` | SpeedStock | https://app.envato.com/photos/db2b9058-6848-424e-b084-c7c8ceccc217 (licence 6317f7c9-daa9-4a0c-aea0-e8ba351509ed) |
 | `public/journal/best-time-to-visit-morocco.webp` | Chatham172 | https://app.envato.com/photos/451f36db-97fa-4811-a31f-3d113ac1b2ce (licence d5790f0e-a084-46c3-a900-d534e35eb63a) |
 | `public/journal/best-time-to-visit-morocco-atlas.webp` | akophotography | https://app.envato.com/photos/d1d571f2-9ee7-4a00-a871-bb33b96981d6 (licence 4259dc26-476e-47bd-b9a1-d37c56c5ef1b) |
+| `public/journal/istanbul-to-cappadocia.webp` | gilitukha | https://app.envato.com/photos/8142da22-3505-4b6d-b062-73a49711fea7 (licence af2dda3c-8c4d-4114-be1b-fcbc88ea42c6) |
+| `public/journal/istanbul-to-cappadocia-rose-valley.webp` | High-Fliers | https://app.envato.com/photos/51e8bac1-d441-4d7a-a110-9f21f38a778b (licence e128779c-d918-4790-9e65-9db5ee3f2ac9) |
 
 ## World map (destinations page)
 
