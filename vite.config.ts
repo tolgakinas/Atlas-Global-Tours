@@ -230,6 +230,7 @@ const LANDING_MODULES: Array<[RegExp, string[]]> = [
   [/^\/about$/, ['pages/AboutPage.tsx']],
   [/^\/contact$/, ['pages/ContactPage.tsx']],
   [/^\/pdf$/, ['pages/PdfPage.tsx']],
+  [/^\/booking-resources$/, ['pages/BookingResourcesPage.tsx']],
   [/^\/news$/, ['pages/NewsPage.tsx']],
   [/^\/compare$/, ['pages/ComparePage.tsx', 'data/tourDetailsData.ts']],
 ];

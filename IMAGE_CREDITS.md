@@ -250,6 +250,10 @@ Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal
 | `public/journal/morocco-in-november.webp` | see `sahara-camel-caravan.webp` above | cropped copy of `public/images/envato/sahara-camel-caravan.webp` |
 | `public/journal/morocco-in-november-fes-tannery.webp` | see `fes-tannery.webp` above | cropped copy of `public/images/envato/fes-tannery.webp` |
 
+## Booking resources page
+
+The photos in `public/images/booking-resources/` are cropped copies of photos already on the site (`public/images/envato/` and `public/images/tours/`); see their entries above.
+
 ## World map (destinations page)
 
 `public/images/world-map.svg` is drawn from Natural Earth 1:110m land data (public domain), via the `world-atlas` package.

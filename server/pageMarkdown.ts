@@ -13,6 +13,7 @@
 import TurndownService from 'turndown';
 import type { Tour } from '../src/data/toursData.ts';
 import { PDF_PAGE_COPY } from '../src/data/pdfPageContent.ts';
+import { BOOKING_FAQS, BOOKING_FAQ_HEADING, BOOKING_RESOURCES_COPY, RESOURCE_CARDS, RESOURCE_SECTIONS } from '../src/data/bookingResources.ts';
 import { articlePdfPath } from '../src/utils/articlePdf.ts';
 import { tourMatchesCountry } from '../src/data/toursData.ts';
 import {
@@ -221,6 +222,25 @@ function pdfListDoc(input: PageMarkdownInput): string {
   );
 }
 
+function bookingResourcesDoc(): string {
+  const link = (l: { label: string; href: string }) => (l.href.startsWith('/') ? `- ${mdLink(l.label, l.href)}` : `- [${l.label}](${l.href})`);
+  return finish('/booking-resources', BOOKING_RESOURCES_COPY.heading, BOOKING_RESOURCES_COPY.intro, [
+    ...RESOURCE_CARDS.filter((c) => !c.href.startsWith('#')).map((c) => `${link({ label: c.title, href: c.href })}: ${mdEscape(c.text)}`),
+    ...RESOURCE_SECTIONS.flatMap((s) => [
+      '',
+      `## ${mdEscape(s.heading)}`,
+      '',
+      ...s.paragraphs.flatMap((p) => [mdEscape(p), '']),
+      ...(s.table ? [s.table.head, ['---', '---'], ...s.table.rows].map((r) => `| ${r.join(' | ')} |`).concat('') : []),
+      ...s.links.map(link),
+    ]),
+    '',
+    `## ${BOOKING_FAQ_HEADING}`,
+    '',
+    ...BOOKING_FAQS.flatMap((f) => [`### ${mdEscape(f.question)}`, '', mdEscape(f.answer), '']),
+  ]);
+}
+
 function tourDoc(tour: Tour, posts: MarkdownPost[]): string {
   const path = `/tours/${tour.slug}`;
   const facts: string[] = [`- Duration: ${tourDuration(tour)}`];
@@ -402,6 +422,7 @@ export function buildPageMarkdown(rawPath: string, input: PageMarkdownInput): st
   if (path === '/destinations') return destinationsListDoc(input);
   if (path === '/blog') return blogListDoc(input);
   if (path === '/pdf') return pdfListDoc(input);
+  if (path === '/booking-resources') return bookingResourcesDoc();
   if (seg[0] === 'tours' && seg.length === 2) {
     const tour = findTourBySlug(publishedTours(input), seg[1]);
     return tour ? tourDoc(tour, input.posts) : null;
