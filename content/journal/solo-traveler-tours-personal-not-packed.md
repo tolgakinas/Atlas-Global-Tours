@@ -72,6 +72,7 @@ The most memorable solo journeys are rarely about proving you can do everything 
 
 ## Keep planning
 
+- [Solo travel tours for women](/solo-travel-tours-for-women)
 - [How Guided Travel Feels Personal, Not Packaged](/blog/how-guided-travel-feels-personal)
 - [Authentic Cultural Itineraries That Feel Personal](/blog/authentic-cultural-itineraries)
 - [Can Solo Travelers Join Tours? What to Know](/blog/can-solo-travelers-join-tours)

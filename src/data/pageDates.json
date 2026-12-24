@@ -56,8 +56,8 @@
     "hash": "f365bf1c81eefd98"
   },
   "/sitemap": {
-    "updated": "2026-12-23",
-    "hash": "4d93fe426e084dcb"
+    "updated": "2026-12-24",
+    "hash": "533139df7e52f895"
   },
   "/tours/istanbul-small-group-city-and-secret-streets-tour-with-guide": {
     "updated": "2026-12-22",
@@ -100,8 +100,8 @@
     "hash": "f9115a53582a576f"
   },
   "/tours/immersive-aegean-turkiye-culinary-cultural-tour": {
-    "updated": "2026-12-22",
-    "hash": "1a3111daa7e42c97"
+    "updated": "2026-12-24",
+    "hash": "4578c257fba704b5"
   },
   "/tours/seven-churches-turkey": {
     "updated": "2026-12-23",
@@ -168,8 +168,8 @@
     "hash": "a2e2c7c269118d67"
   },
   "/tours/immersive-jordan": {
-    "updated": "2026-12-22",
-    "hash": "8ad222ce7d0a745e"
+    "updated": "2026-12-24",
+    "hash": "3c6c23a3a2bb8324"
   },
   "/tours/immersive-egypt-jordan": {
     "updated": "2026-12-23",
@@ -180,24 +180,24 @@
     "hash": "3d004d9b76f586da"
   },
   "/tours/immersive-tunisia": {
-    "updated": "2026-12-22",
-    "hash": "93dcb92324d6eafd"
+    "updated": "2026-12-24",
+    "hash": "a923ed4fbc0a1e18"
   },
   "/tours/immersive-morocco": {
-    "updated": "2026-12-22",
-    "hash": "135f547b69e96027"
+    "updated": "2026-12-24",
+    "hash": "2365153da03f7c6f"
   },
   "/tours/immersive-balkans": {
     "updated": "2026-12-22",
     "hash": "88669f8dca0b5a8b"
   },
   "/tours/immersive-georgia-armenia-azerbaijan": {
-    "updated": "2026-12-23",
-    "hash": "c1b1aa1748dc8055"
+    "updated": "2026-12-24",
+    "hash": "0e5c83c39d6c0e1c"
   },
   "/tours/immersive-egypt": {
-    "updated": "2026-12-22",
-    "hash": "c44e1d22ccf0c200"
+    "updated": "2026-12-24",
+    "hash": "82a4bfc194d6fa97"
   },
   "/tours/immersive-oman-emirates": {
     "updated": "2026-12-22",
@@ -240,20 +240,20 @@
     "hash": "70a09c31e92b1070"
   },
   "/destinations/jordan": {
-    "updated": "2026-12-22",
-    "hash": "a05eac1b75594d94"
+    "updated": "2026-12-24",
+    "hash": "d70619be881824c2"
   },
   "/destinations/georgia": {
-    "updated": "2026-12-22",
-    "hash": "7a4476822fb32d24"
+    "updated": "2026-12-24",
+    "hash": "91306530d31eee5f"
   },
   "/destinations/armenia": {
-    "updated": "2026-12-23",
-    "hash": "1ac7f55e2e1056b0"
+    "updated": "2026-12-24",
+    "hash": "429537d03550a773"
   },
   "/destinations/azerbaijan": {
-    "updated": "2026-12-22",
-    "hash": "e9f2606065ed8d6b"
+    "updated": "2026-12-24",
+    "hash": "ecee999815e7df06"
   },
   "/destinations/oman": {
     "updated": "2026-12-22",
@@ -276,16 +276,16 @@
     "hash": "091ecfc38ce3a3c7"
   },
   "/destinations/egypt": {
-    "updated": "2026-12-23",
-    "hash": "2c4b381c8b5d1056"
+    "updated": "2026-12-24",
+    "hash": "4df50f2468aa597d"
   },
   "/destinations/morocco": {
-    "updated": "2026-12-22",
-    "hash": "029fe181b089c73c"
+    "updated": "2026-12-24",
+    "hash": "064efb7cf10814d8"
   },
   "/destinations/tunisia": {
-    "updated": "2026-12-22",
-    "hash": "a393698b81c43e5e"
+    "updated": "2026-12-24",
+    "hash": "82eb23c7a6805d9e"
   },
   "/destinations/kenya": {
     "updated": "2026-12-22",
@@ -310,5 +310,9 @@
   "/north-africa-tours": {
     "updated": "2026-12-22",
     "hash": "a126370f6ecd5d08"
+  },
+  "/solo-travel-tours-for-women": {
+    "updated": "2026-12-24",
+    "hash": "2a90c793071d2a22"
   }
 }
