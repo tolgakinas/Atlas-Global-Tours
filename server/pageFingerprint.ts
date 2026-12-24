@@ -22,7 +22,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 /** Pages whose visible content is mostly in a React component rather than in data. */
 export const PAGE_SOURCE_FILES: Record<string, string[]> = {
   '/': ['src/pages/HomePage.tsx'],
-  '/about': ['src/pages/AboutPage.tsx'],
+  '/about': ['src/pages/AboutPage.tsx', 'src/components/SocialLinksCard.tsx'],
   '/contact': ['src/pages/ContactPage.tsx'],
   '/advisor': ['src/pages/AdvisorPage.tsx'],
   '/terms': ['src/pages/PoliciesPage.tsx'],

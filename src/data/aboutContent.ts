@@ -109,6 +109,6 @@ export const ABOUT_RESPONSIBLE = {
 
 export const ABOUT_SOCIAL = {
   eyebrow: 'Follow Our Community',
-  heading: 'Connect on TikTok & LinkedIn',
-  text: 'See real on-the-ground expedition videos from our local guides, behind-the-scenes cultural moments, and company updates.',
+  heading: 'Find us on your favorite channel',
+  text: 'See our journeys, local guides and company news, or message us on WhatsApp with a question.',
 };
