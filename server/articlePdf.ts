@@ -188,6 +188,31 @@ interface Piece {
 }
 type Line = Piece[];
 type Doc = InstanceType<typeof PDFDocument>;
+type Tag = ReturnType<Doc['struct']>;
+
+/**
+ * Draws into a structure tag, which is what a screen reader reads. Without a tag the
+ * content is marked as decoration (lines, backgrounds, page numbers, repeated headers).
+ */
+function tagged(doc: Doc, tag: Tag | null, type: string, draw: () => void): void {
+  if (tag) {
+    const content = doc.markStructureContent(type);
+    draw();
+    doc.endMarkedContent();
+    tag.add(content);
+  } else {
+    doc.markContent('Artifact', { type: 'Layout' });
+    draw();
+    doc.endMarkedContent();
+  }
+}
+
+/** A new tag inside `parent`. */
+function child(doc: Doc, parent: Tag, type: string, options: Parameters<Doc['struct']>[1] = {}): Tag {
+  const tag = doc.struct(type as Parameters<Doc['struct']>[0], options);
+  parent.add(tag);
+  return tag;
+}
 
 /** Word widths at size 1, shared by all articles: measuring is most of the work and words repeat. */
 const widthCache = new Map<string, number>();
@@ -257,18 +282,23 @@ function layout(doc: Doc, runs: Run[], width: number, style: Style): Line[] {
   return lines.filter((l, i) => l.length || i < lines.length - 1);
 }
 
-function drawLine(doc: Doc, line: Line, x: number, y: number, style: Style): void {
+/** Draws one line into `tag` (null: decoration). `wraps`: the text goes on, so its last word needs a space after it. */
+function drawLine(doc: Doc, line: Line, x: number, y: number, style: Style, tag: Tag | null, wraps = false): void {
   let at = x;
-  for (const piece of line) {
+  line.forEach((piece, i) => {
     doc.font(piece.font).fontSize(style.size).fillColor(piece.href ? COLOR.link : style.color);
-    doc.text(piece.text, at, y, { lineBreak: false });
+    const text = wraps && i === line.length - 1 ? `${piece.text} ` : piece.text;
+    const url = piece.href?.startsWith('/') ? absoluteUrl(piece.href) : piece.href;
+    const link = tag && url && /^(https?:|mailto:|tel:)/i.test(url) ? child(doc, tag, 'Link') : null;
+    tagged(doc, link ?? tag, link ? 'Link' : 'Span', () => doc.text(text, at, y, { lineBreak: false }));
+    if (link && url) doc.link(at, y, piece.width, style.leading, url, { structParent: link, Contents: new String(piece.text) } as object);
     if (piece.href) {
-      const url = piece.href.startsWith('/') ? absoluteUrl(piece.href) : piece.href;
-      if (/^(https?:|mailto:|tel:)/i.test(url)) doc.link(at, y, piece.width, style.leading, url);
-      doc.moveTo(at, y + style.size * 1.27).lineTo(at + piece.width, y + style.size * 1.27).lineWidth(0.4).strokeColor(COLOR.link).stroke();
+      tagged(doc, null, '', () =>
+        doc.moveTo(at, y + style.size * 1.27).lineTo(at + piece.width, y + style.size * 1.27).lineWidth(0.4).strokeColor(COLOR.link).stroke()
+      );
     }
     at += piece.width;
-  }
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -335,6 +365,7 @@ export async function buildArticlePdf(post: PdfPost): Promise<Buffer> {
     lang: 'en',
     displayTitle: true,
     pdfVersion: '1.7',
+    tagged: true,
     info: {
       Title: post.title,
       Author: SITE_NAME,
@@ -353,6 +384,10 @@ export async function buildArticlePdf(post: PdfPost): Promise<Buffer> {
   });
   for (const [name, file] of Object.entries(FONTS)) doc.registerFont(name, path.join(FONT_DIR, file));
 
+  // Tags for screen readers: the article's headings, paragraphs, lists, tables and photos.
+  const root = doc.struct('Document');
+  doc.addStructure(root);
+
   let y = MARGIN;
   const newPage = () => {
     doc.addPage();
@@ -361,43 +396,51 @@ export async function buildArticlePdf(post: PdfPost): Promise<Buffer> {
   const room = (height: number) => {
     if (y + height > BOTTOM && y > MARGIN) newPage();
   };
-  const text = (runs: Run[], style: Style, x = MARGIN, width = WIDTH) => {
+  const text = (runs: Run[], style: Style, tag: Tag | null, x = MARGIN, width = WIDTH) => {
     const lines = layout(doc, runs, width, style);
     lines.forEach((line, i) => {
       // Keep at least two lines together at the top and the foot of a page.
       const together = (i === 0 && lines.length > 1) || i === lines.length - 2 ? 2 : 1;
       room(style.leading * together);
-      drawLine(doc, line, x, y, style);
+      drawLine(doc, line, x, y, style, tag, i < lines.length - 1);
       y += style.leading;
     });
   };
-  const photo = (p: Photo, alt: string) => {
+  const photo = (p: Photo, alt: string, showAlt: boolean) => {
     const scale = Math.min(WIDTH / p.width, 300 / p.height);
     const w = p.width * scale;
     const h = p.height * scale;
     if (y > MARGIN) y += 4;
     room(h + 26);
-    doc.image(p.data, MARGIN + (WIDTH - w) / 2, y, { width: w, height: h });
+    const x = MARGIN + (WIDTH - w) / 2;
+    const figure = child(doc, root, 'Figure', { alt: alt || post.title, bbox: [x, y, x + w, y + h], placement: 'Block' } as object);
+    tagged(doc, figure, 'Figure', () => doc.image(p.data, x, y, { width: w, height: h }));
     y += h + 6;
-    if (alt) {
-      text([{ text: alt, italic: true }], { size: 8.5, leading: 12, color: COLOR.muted });
-    }
+    // The description printed under a photo is already its alt text, so it is not read out twice.
+    if (showAlt && alt) text([{ text: alt, italic: true }], { size: 8.5, leading: 12, color: COLOR.muted }, null);
     y += 10;
   };
 
   // Title block
-  doc.font('bold').fontSize(8.5).fillColor(COLOR.link).text(`${SITE_NAME.toUpperCase()}  ·  TRAVEL JOURNAL`, MARGIN, y, { lineBreak: false, link: articleUrl });
+  tagged(doc, child(doc, root, 'P'), 'P', () =>
+    doc.font('bold').fontSize(8.5).fillColor(COLOR.muted).text(`${SITE_NAME.toUpperCase()}  ·  TRAVEL JOURNAL`, MARGIN, y, { lineBreak: false })
+  );
   y += 22;
-  text([{ text: post.title }], { size: 24, leading: 31, color: COLOR.ink, font: 'display' });
+  text([{ text: post.title }], { size: 24, leading: 31, color: COLOR.ink, font: 'display' }, child(doc, root, 'H1'));
   y += 6;
   const published = longDate(post.published_at);
   const updated = longDate(post.updated_at);
   const dates = [published && `Published ${published}`, updated && updated !== published && `Updated ${updated}`].filter(Boolean).join('  ·  ');
-  if (dates) text([{ text: dates }], { size: 9, leading: 14, color: COLOR.muted });
+  if (dates) text([{ text: dates }], { size: 9, leading: 14, color: COLOR.muted }, child(doc, root, 'P'));
+  text(
+    [{ text: 'Read online: ' }, { text: articleUrl.replace(/^https:\/\//, ''), href: articleUrl }],
+    { size: 10, leading: 16, color: COLOR.text },
+    child(doc, root, 'P')
+  );
   y += 10;
-  if (cover) photo(cover, '');
+  if (cover) photo(cover, post.title, false);
   if (post.excerpt) {
-    text([{ text: post.excerpt, italic: true }], { size: 11.5, leading: 18, color: COLOR.muted });
+    text([{ text: post.excerpt, italic: true }], { size: 11.5, leading: 18, color: COLOR.muted }, child(doc, root, 'P'));
     y += 10;
   }
 
@@ -428,29 +471,54 @@ export async function buildArticlePdf(post: PdfPost): Promise<Buffer> {
       const cells = r.cells.map((c, i) => layout(doc, c, widths[i] - pad * 2, style));
       return { header: r.header, cells, height: Math.max(1, ...cells.map((c) => c.length)) * style.leading + pad * 2 };
     });
-    const drawRow = (row: (typeof laid)[number]) => {
-      if (row.header) doc.rect(MARGIN, y, WIDTH, row.height).fill(COLOR.head);
+    const tableTag = child(doc, root, 'Table');
+    // A blank top-left cell means the first column names the rows.
+    const rowHeaders = laid[0]?.header && !laid[0].cells[0].length;
+    const drawRow = (row: (typeof laid)[number], repeated = false) => {
+      const rowTag = repeated ? null : child(doc, tableTag, 'TR');
+      if (row.header) tagged(doc, null, '', () => doc.rect(MARGIN, y, WIDTH, row.height).fill(COLOR.head));
       let x = MARGIN;
       row.cells.forEach((lines, i) => {
-        lines.forEach((line, n) => drawLine(doc, line, x + pad, y + pad + n * style.leading, row.header ? { ...style, color: COLOR.ink } : style));
+        const scope = row.header ? (lines.length ? 'Column' : null) : i === 0 && rowHeaders ? 'Row' : null;
+        const cell = rowTag && (scope ? child(doc, rowTag, 'TH', { scope } as object) : child(doc, rowTag, 'TD'));
+        lines.forEach((line, n) =>
+          drawLine(doc, line, x + pad, y + pad + n * style.leading, row.header ? { ...style, color: COLOR.ink } : style, cell, n < lines.length - 1)
+        );
         x += widths[i];
       });
       y += row.height;
-      doc.moveTo(MARGIN, y).lineTo(MARGIN + WIDTH, y).lineWidth(0.6).strokeColor(COLOR.line).stroke();
+      tagged(doc, null, '', () => doc.moveTo(MARGIN, y).lineTo(MARGIN + WIDTH, y).lineWidth(0.6).strokeColor(COLOR.line).stroke());
     };
     const head = laid[0]?.header ? laid[0] : null;
     room((head?.height ?? 0) + (laid[head ? 1 : 0]?.height ?? 0));
     laid.forEach((row, i) => {
       if (y + row.height > BOTTOM && y > MARGIN) {
         newPage();
-        if (head && i > 0) drawRow(head);
+        if (head && i > 0) drawRow(head, true);
       }
       drawRow(row);
     });
     y += 14;
   };
 
+  /** The open lists, outermost first, each with the tag that holds its latest item's text. */
+  let lists: Array<{ tag: Tag; body: Tag; ordered: boolean }> = [];
+  /** The tag for a list item's text: opens, continues or closes lists as its depth and marker ask. */
+  const itemBody = (block: Extract<Block, { type: 'item' }>): { list: Tag; item: Tag | null; body: Tag } => {
+    const ordered = /\d/.test(block.marker);
+    lists = lists.slice(0, block.depth);
+    const last = lists[block.depth - 1];
+    const starts = last && block.marker && (last.ordered !== ordered || block.marker === '1.');
+    const list = starts ? undefined : last;
+    if (starts) lists.pop();
+    if (list && !block.marker) return { list: list.tag, item: null, body: list.body };
+    const tag = list?.tag ?? child(doc, lists[lists.length - 1]?.body ?? root, 'L');
+    const item = child(doc, tag, 'LI');
+    return { list: tag, item, body: item };
+  };
+
   blocks.forEach((block, index) => {
+    if (block.type !== 'item') lists = [];
     if (block.type === 'heading') {
       const big = block.level <= 2;
       const style: Style = big ? { size: 16, leading: 22, color: COLOR.ink, font: 'display' } : { size: 12, leading: 17, color: COLOR.ink, font: 'bold' };
@@ -459,27 +527,35 @@ export async function buildArticlePdf(post: PdfPost): Promise<Buffer> {
       // A heading never ends a page on its own.
       room(lines * style.leading + BODY.leading * 3);
       if (big) doc.outline.addItem(block.runs.map((r) => r.text).join('').trim());
-      text(block.runs, style);
+      text(block.runs, style, child(doc, root, `H${Math.max(2, block.level)}`));
       y += big ? 6 : 3;
     } else if (block.type === 'paragraph') {
-      if (block.quote) text(block.runs.map((r) => ({ ...r, italic: true })), { ...BODY, color: COLOR.muted }, MARGIN + 16, WIDTH - 16);
-      else text(block.runs, { ...BODY, color: COLOR.text });
+      if (block.quote) text(block.runs.map((r) => ({ ...r, italic: true })), { ...BODY, color: COLOR.muted }, child(doc, child(doc, root, 'BlockQuote'), 'P'), MARGIN + 16, WIDTH - 16);
+      else text(block.runs, { ...BODY, color: COLOR.text }, child(doc, root, 'P'));
       y += 8;
     } else if (block.type === 'item') {
       const x = MARGIN + 18 * block.depth;
-      if (block.marker) {
+      const open = itemBody(block);
+      let body = open.body;
+      if (open.item) {
         const lines = layout(doc, block.runs, MARGIN + WIDTH - x, { ...BODY, color: COLOR.text }).length;
         room(BODY.leading * Math.min(lines, 2));
-        doc.font('regular').fontSize(BODY.size).fillColor(COLOR.link).text(block.marker, x - 14, y, { lineBreak: false });
+        if (block.marker)
+          tagged(doc, child(doc, open.item, 'Lbl'), 'Lbl', () =>
+            doc.font('regular').fontSize(BODY.size).fillColor(COLOR.link).text(block.marker, x - 14, y, { lineBreak: false })
+          );
+        body = child(doc, open.item, 'LBody');
+        lists.length = Math.min(lists.length, block.depth - 1);
+        lists.push({ tag: open.list, body, ordered: /\d/.test(block.marker) });
       }
-      text(block.runs, { ...BODY, color: COLOR.text }, x, MARGIN + WIDTH - x);
+      text(block.runs, { ...BODY, color: COLOR.text }, body, x, MARGIN + WIDTH - x);
       y += blocks[index + 1]?.type === 'item' ? 4 : 10;
     } else if (block.type === 'image') {
       const p = photos.get(block);
       // Many photos have their own caption: a paragraph in italics right after them.
       const next = blocks[index + 1];
       const captioned = next?.type === 'paragraph' && next.runs.every((r) => r.italic || !r.text.trim());
-      if (p) photo(p, captioned ? '' : block.alt);
+      if (p) photo(p, block.alt, !captioned);
     } else drawTable(block);
   });
 
@@ -496,18 +572,20 @@ export async function buildArticlePdf(post: PdfPost): Promise<Buffer> {
   const boxHeight = (lines: number) => lines * boxStyle.leading + 23;
   const boxBottom = PAGE.height - 54;
   while (box.length && y + boxHeight(box.length) > boxBottom) box.pop();
-  if (box.length) doc.rect(MARGIN, y, WIDTH, boxHeight(box.length)).fill(COLOR.head);
-  box.forEach((runs, i) => drawLine(doc, layout(doc, runs, 10_000, boxStyle)[0], MARGIN + 12, y + 11 + i * boxStyle.leading, boxStyle));
+  if (box.length) tagged(doc, null, '', () => doc.rect(MARGIN, y, WIDTH, boxHeight(box.length)).fill(COLOR.head));
+  box.forEach((runs, i) => drawLine(doc, layout(doc, runs, 10_000, boxStyle)[0], MARGIN + 12, y + 11 + i * boxStyle.leading, boxStyle, child(doc, root, 'P')));
 
   // Page footers, once the page count is known.
   const range = doc.bufferedPageRange();
   for (let i = 0; i < range.count; i++) {
     doc.switchToPage(range.start + i);
+    doc.markContent('Artifact', { type: 'Pagination' });
     doc.moveTo(MARGIN, PAGE.height - 48).lineTo(MARGIN + WIDTH, PAGE.height - 48).lineWidth(0.6).strokeColor(COLOR.line).stroke();
     doc.font('regular').fontSize(8).fillColor(COLOR.muted);
-    doc.text('atlasglobaltours.com', MARGIN, PAGE.height - 40, { lineBreak: false, link: absoluteUrl('/') });
+    doc.text('atlasglobaltours.com', MARGIN, PAGE.height - 40, { lineBreak: false });
     const label = `Page ${i + 1} of ${range.count}`;
     doc.text(label, MARGIN + WIDTH - doc.widthOfString(label), PAGE.height - 40, { lineBreak: false });
+    doc.endMarkedContent();
   }
   doc.end();
   return done;
