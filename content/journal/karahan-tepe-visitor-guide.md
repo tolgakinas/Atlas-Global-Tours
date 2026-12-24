@@ -78,6 +78,10 @@ From the city, allow about an hour by road each way. The site lies east of Şanl
 
 Göbekli Tepe and Karahan Tepe fit into one long day. Two days feel better, with the museum in between.
 
+![PORTION](/journal/karahan-tepe-visitor-guide-visitors.webp)
+
+*CAPTION Photo: Frantisek Trampota.*
+
 ## When is the best time to visit?
 
 Go from April to June, or in September and October. In July and August Şanlıurfa often passes 40°C and the hill has almost no shade, so arrive when the gate opens. Winter is cold and quiet, and bad weather has closed the site before.
@@ -124,7 +128,6 @@ The city and the sites receive many visitors, but Şanlıurfa province borders S
 ## Keep planning
 
 - [Göbekli Tepe guide: a practical plan for visiting](/blog/gobeklitepe-tours-and-eastern-turkey-itinerary-guide)
-- [Mount Nemrut: how to visit the giant stone heads](/blog/mount-nemrut-visitor-guide)
 - [Sefertepe and the world's oldest known staircase](/blog/sefertepe-oldest-staircase-turkiye)
 - [A food guide to Gaziantep and Urfa](/blog/culinary-journey-gaziantep-urfa)
 - [All Türkiye tours and the destination guide](/destinations/turkiye)

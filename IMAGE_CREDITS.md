@@ -212,8 +212,6 @@ Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal
 | `public/journal/best-cities-for-culture-lovers-samarkand.webp` | collab_media | https://app.envato.com/photos/eee3cff8-f3a8-44c5-b68d-e5ffe2cb10dd (licence 2f15e8ba-cf91-4045-99c8-105335d61ead) |
 | `public/journal/solo-cultural-tours-over-60.webp` | lucigerma | https://app.envato.com/photos/7b73565b-7ec7-43b5-aefb-225964f0f415 (licence 22fb10ef-f8b6-4e9d-b4ac-39340adb43cf) |
 | `public/journal/solo-cultural-tours-over-60-dinner.webp` | oneinchpunchphotos | https://app.envato.com/photos/216e4973-6247-414b-9925-af6375332822 (licence 5c279144-a799-4890-b073-dddecc66aee7) |
-| `public/journal/mount-nemrut-visitor-guide.webp` | emirkoo | https://app.envato.com/photos/a42b8dc7-74b4-4311-b547-4f3c06f7addf (licence 56e26c29-55a9-4bd5-9f8d-f2d40c0868b9) |
-| `public/journal/mount-nemrut-visitor-guide-heads.webp` | wirestock | https://app.envato.com/photos/88d8e419-7c5d-43ad-9e92-322d861c4830 (licence 6d39df28-7b98-408e-ab4d-1f3b1304937f) |
 
 ## World map (destinations page)
 
