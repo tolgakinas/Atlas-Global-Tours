@@ -76,6 +76,7 @@ Tunisia’s Roman ruins are not a substitute for Rome. They tell a different and
 
 ## Keep planning
 
+- [Tunisia food guide: what to eat](/blog/tunisia-food-guide)
 - [Tunisia itinerary: 14 days from Carthage to the Sahara](/blog/tunisia-itinerary-14-days)
 - [How to Visit UNESCO Sites With More Meaning](/blog/how-to-visit-unesco-sites)
 - [10 Top Historical Sites in Jordan Worth the Journey](/blog/top-historical-sites-in-jordan)

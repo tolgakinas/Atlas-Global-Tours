@@ -167,4 +167,5 @@ Often, with bread as the spoon, especially for ful, dips and shared plates. Kosh
 - [Best time to visit Egypt, month by month](/blog/best-time-to-visit-egypt)
 - [7 best Nile experiences](/blog/best-egypt-nile-experiences)
 - [Jordan food guide: what to eat](/blog/jordan-food-guide)
+- [Tunisia food guide: what to eat](/blog/tunisia-food-guide)
 - [Egypt tours and highlights](/destinations/egypt)
