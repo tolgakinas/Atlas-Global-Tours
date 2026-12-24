@@ -141,6 +141,7 @@ Two full days cover the open-air museum, a valley walk and an underground city. 
 
 ## Keep planning
 
+- [Is Istanbul safe? An honest guide](/blog/is-istanbul-safe)
 - [Best time to visit Turkey](/blog/best-time-to-visit-turkey)
 - [Istanbul day tours with a local guide](/blog/best-istanbul-day-tours-with-a-local-guide)
 - [How to compare guided Turkey tours](/blog/how-to-compare-guided-turkey-tours)

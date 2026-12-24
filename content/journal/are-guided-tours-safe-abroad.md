@@ -72,6 +72,7 @@ So, are guided tours safe abroad? Often, yes - and for many travelers, they are 
 
 ## Keep planning
 
+- [Is Istanbul safe? An honest guide](/blog/is-istanbul-safe)
 - [Authentic Food Tours Abroad That Feel Local](/blog/authentic-food-tours-abroad)
 - [Best Countries for Guided Food Tours in 2026](/blog/best-countries-for-guided-food-tours)
 - [12 Best Destinations for Solo Travelers Abroad](/blog/best-destinations-for-solo-travelers)

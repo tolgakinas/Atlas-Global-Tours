@@ -223,6 +223,8 @@ Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal
 | `public/journal/best-time-to-visit-morocco-atlas.webp` | akophotography | https://app.envato.com/photos/d1d571f2-9ee7-4a00-a871-bb33b96981d6 (licence 4259dc26-476e-47bd-b9a1-d37c56c5ef1b) |
 | `public/journal/istanbul-to-cappadocia.webp` | gilitukha | https://app.envato.com/photos/8142da22-3505-4b6d-b062-73a49711fea7 (licence af2dda3c-8c4d-4114-be1b-fcbc88ea42c6) |
 | `public/journal/istanbul-to-cappadocia-rose-valley.webp` | High-Fliers | https://app.envato.com/photos/51e8bac1-d441-4d7a-a110-9f21f38a778b (licence e128779c-d918-4790-9e65-9db5ee3f2ac9) |
+| `public/journal/is-istanbul-safe.webp` | frimufilms | https://app.envato.com/photos/e4c00b95-92c9-4c83-81b1-c54c1da5a6f6 (licence 2eb6dd9e-a4dd-4a5f-b723-724e8a3caec4) |
+| `public/journal/is-istanbul-safe-metro-bridge.webp` | PedaltotheStock | https://app.envato.com/photos/73219143-9005-4700-9187-617af31e71d0 (licence 9c481679-5cb7-4622-82fd-313bce49fe15) |
 
 ## World map (destinations page)
 

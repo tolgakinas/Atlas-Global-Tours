@@ -75,6 +75,7 @@ Travel thoughtfully, stay curious, and let good planning give you the freedom to
 
 ## Keep planning
 
+- [Is Istanbul safe? An honest guide](/blog/is-istanbul-safe)
 - [Guided Travel Packing Tips for Cultural Journeys](/blog/guided-travel-packing-tips)
 - [Are Guided Tours Safe Abroad? What to Know](/blog/are-guided-tours-safe-abroad)
 - [Why Balkans Small Group Journeys Feel Different](/blog/balkans-small-group-journeys)

@@ -754,5 +754,9 @@
   "istanbul-to-cappadocia": {
     "publishedAt": "2026-12-24T08:00:00.000Z",
     "updatedAt": "2026-12-24T08:00:00.000Z"
+  },
+  "is-istanbul-safe": {
+    "publishedAt": "2026-12-24T08:30:00.000Z",
+    "updatedAt": "2026-12-24T08:30:00.000Z"
   }
 }

@@ -60,6 +60,7 @@ Turkiye leaves its strongest impression when you let its people set the pace: ac
 
 ## Keep planning
 
+- [Is Istanbul safe? An honest guide](/blog/is-istanbul-safe)
 - [Istanbul to Cappadocia: how to get there](/blog/istanbul-to-cappadocia)
 - [Sefertepe and the oldest known staircase](/blog/sefertepe-oldest-staircase-turkiye)
 - [Six Türkiye routes beyond the usual landmarks](/blog/turkiye-tours-landmarks-and-lesser-known-places)
