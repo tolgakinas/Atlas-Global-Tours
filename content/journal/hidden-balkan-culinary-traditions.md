@@ -74,6 +74,7 @@ When you travel through the Balkans, listen for the story behind the recipe. It 
 
 ## Keep planning
 
+- [Split or Dubrovnik: which should you visit?](/blog/split-or-dubrovnik)
 - [Why Balkan Small Group Tours Work So Well](/blog/why-balkan-small-group-tours-work-so-well)
 - [Balkans Tour Review: Is Small-Group Travel Worth It?](/blog/balkans-tour-review-small-group-travel)
 - [Cultural Tour Planning Guide for Meaningful Trips](/blog/cultural-tour-planning-guide)

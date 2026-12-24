@@ -236,6 +236,10 @@ Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal
 | `public/journal/is-istanbul-safe-metro-bridge.webp` | PedaltotheStock | https://app.envato.com/photos/73219143-9005-4700-9187-617af31e71d0 (licence 9c481679-5cb7-4622-82fd-313bce49fe15) |
 | `public/journal/aphrodisias-visitor-guide.webp` | ABBPhoto | https://app.envato.com/photos/eabeaba2-246a-4d2f-9cb9-d782390660fc (licence b69bf4f3-bb69-47ad-9462-abd3f2e119d0) |
 | `public/journal/aphrodisias-visitor-guide-stadium.webp` | ABBPhoto | https://app.envato.com/photos/83c91801-7ee0-469b-b857-e860e35078ce (licence ae664537-14c8-47a3-bdd5-646b0bc5d736) |
+| `public/journal/split-or-dubrovnik-walls.webp` | see `dubrovnik-walls.webp` above | cropped copy of `public/images/envato/dubrovnik-walls.webp` |
+| `public/journal/split-or-dubrovnik.webp` | tour gallery photo | cropped copy from `public/images/tours/immersive-balkans/` (Split old town and the Riva) |
+| `public/journal/croatia-or-montenegro.webp` | tour gallery photo | cropped copy from `public/images/tours/immersive-balkans/` (Bay of Kotor) |
+| `public/journal/croatia-or-montenegro-dubrovnik.webp` | tour gallery photo | cropped copy from `public/images/tours/immersive-balkans/` (Dubrovnik old port) |
 
 ## World map (destinations page)
 

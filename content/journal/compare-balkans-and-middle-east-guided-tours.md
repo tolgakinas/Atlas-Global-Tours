@@ -119,6 +119,7 @@ Yes. Pécs, Tara and Višegrad see far fewer visitors than Dubrovnik, and Ajloun
 
 ## Keep planning
 
+- [Croatia or Montenegro: which should you visit?](/blog/croatia-or-montenegro)
 - [Balkans tours](/balkans-tours)
 - [Jordan destination guide](/destinations/jordan) and [Oman destination guide](/destinations/oman)
 - [Oman cultural travel guide](/blog/oman-cultural-travel-guide)

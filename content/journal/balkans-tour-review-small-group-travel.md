@@ -60,6 +60,8 @@ The best Balkans trip does not ask you to rush from one postcard view to the nex
 
 ## Keep planning
 
+- [Split or Dubrovnik: which should you visit?](/blog/split-or-dubrovnik)
+- [Croatia or Montenegro: which should you visit?](/blog/croatia-or-montenegro)
 - [Small Group Balkans Tours: routes and prices](/balkans-tours)
 - [Why Balkans Small Group Journeys Feel Different](/blog/balkans-small-group-journeys)
 - [Why Balkan Small Group Tours Work So Well](/blog/why-balkan-small-group-tours-work-so-well)
