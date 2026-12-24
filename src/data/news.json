@@ -1,6 +1,26 @@
 {
-  "updatedAt": "2026-12-24T08:33:49Z",
+  "updatedAt": "2026-12-24T08:37:57Z",
   "items": [
+    {
+      "id": "158473474d711663",
+      "sourceId": "google-news-turkiye",
+      "title": "Türkiye Proposes Two-Week Visa-Free Travel to Russia",
+      "url": "https://caspianpost.com/regions/turkiye-proposes-two-week-visa-free-travel-to-russia",
+      "summary": "",
+      "publisher": "Caspian Post",
+      "publisherUrl": "https://caspianpost.com",
+      "via": "CBMijAFBVV95cUxNb0JjSnZXYnJiMWVOYVoyYjdsaEpPQ0t2ZVNBbHZfcWpLcm5vMDNzYXhpV09oS3hraHNwZ2U1eTY1OFBReWFISXZEazlDTXNKWU5hV3lOV1hCUE1Xa3RIaWdEUUZTVTVQVE9zeTh3bURJZXVBd0RFeExmdW5xOVFTekdNRERkVXktQW1fcw",
+      "publishedAt": "2026-12-24T06:38:33.000Z",
+      "loadedAt": "2026-12-24T08:37:57Z",
+      "keywords": [
+        "Russia",
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
     {
       "id": "af641afd38e14f34",
       "sourceId": "google-news-turkiye",
@@ -38,27 +58,6 @@
         "Portugal",
         "Türkiye",
         "Culture"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": []
-    },
-    {
-      "id": "cfe967c177814400",
-      "sourceId": "google-news-turkiye",
-      "title": "Turkey Has Become Nigeria’s Main Destination for Medical Travel – Here’s Why",
-      "url": "https://www.thisdaylive.com/2026/12/01/turkey-has-become-nigerias-main-destination-for-medical-travel-heres-why-2/",
-      "summary": "",
-      "publisher": "THISDAYLIVE",
-      "publisherUrl": "https://www.thisdaylive.com",
-      "via": "CBMitAFBVV95cUxOQ1lVWlNSRDMtRjFvZjlzeWtGMlp2blpOcEh1UWFzZDN6MFM0bVRCYWpMLW1yWkoxWDAySFBia281LWhBNjM3QlR3Smlwb2RFM2tac2N5WVZTdDJhTW9iVDF0Y3ExTTFwNHZsSG5mQVpueU01cTZJUlJXWUxtQ2xDUzNKUDh6dzBBclhKa2dYT3FaWHdJQ0g0YTN4ajBmdTU0Q0JKLXQzT0w4WXJ0TDhrMTlVdzY",
-      "publishedAt": "2026-12-22T13:43:38.000Z",
-      "image": "https://global.ariseplay.com/amg/www.thisdaylive.com/uploads/1-561.png",
-      "loadedAt": "2026-12-23T12:30:13Z",
-      "keywords": [
-        "Nigeria",
-        "Türkiye"
       ],
       "destinations": [
         "turkiye"
@@ -116,10 +115,10 @@
       "publishedAt": "2026-12-21T19:17:56.000Z",
       "image": "https://media.cntraveler.com/photos/6b295e48b1c0e85bf4d592b1/16:9/w_1280,c_limit/Osiris-Nile-River-Sun-Glare-Egypt.jpg",
       "loadedAt": "2026-12-22T12:50:53Z",
+      "updatedAt": "2026-12-24T08:37:57Z",
       "keywords": [
-        "Cruise",
-        "History",
-        "Cruises"
+        "Cruises",
+        "History"
       ],
       "destinations": [
         "egypt"
@@ -170,6 +169,29 @@
       ],
       "places": [
         "Sarajevo"
+      ]
+    },
+    {
+      "id": "2a35441eda4994c6",
+      "sourceId": "google-news-turkiye",
+      "title": "Deep inside Turkey’s ancient underground city",
+      "url": "https://www.cnn.com/2026/12/21/travel/video/turkey-derinyuku-underground-city-spc-digvid",
+      "summary": "Deep beneath Turkey’s Cappadocia region, CNN’s Leroy Ah Ben explores Derinkuyu, an ancient underground city that once provided sanctuary for thousands of people.",
+      "publisher": "CNN",
+      "publisherUrl": "https://www.cnn.com",
+      "via": "CBMikgFBVV95cUxNckNpQ3MyTTVWeFhraWthYzdxR2ZwYUtXMEJsY0xvaEthYnVqMWd1UFdmTTdCbGZ5eDJNb1FReDE3OW0tZi1Pa2Y2RFE5X0tMM2Z4c3hNelc4dnBGNDlfWXFxOEhvWmM4VVFtazhFak0yNDIyR1ZfWnRHR3NaZUVwdERzcjRMQk1zTmdfbnJvTXRPQQ",
+      "publishedAt": "2026-12-21T08:34:00.000Z",
+      "image": "https://media.cnn.com/api/v1/images/stellar/prod/derinkuyu-still-3.jpg?c=16x9&q=w_800,c_fill",
+      "loadedAt": "2026-12-24T08:37:57Z",
+      "keywords": [
+        "Türkiye",
+        "History"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Cappadocia"
       ]
     },
     {
@@ -317,6 +339,47 @@
       ],
       "destinations": [
         "turkiye"
+      ],
+      "places": []
+    },
+    {
+      "id": "e389f4d3b0ed302c",
+      "sourceId": "travel-weekly",
+      "title": "Club Med reveals plans for resort in Essaouira, Morocco",
+      "url": "https://www.travelweekly.com/Travel-News/Hotel-News/club-med-to-open-its-third-moroccan-resort-in-late-2029",
+      "summary": "",
+      "publisher": "Travel Weekly",
+      "publisherUrl": "https://www.travelweekly.com",
+      "via": "CBMiqwFBVV95cUxQSWY2bG0ycWg2ZF9reXZRdE1FSW0tRzAzRzhlNjdBVDhYQ3hYRXVUMVRiN0loZlR6WW1aaHU5NHFlRG9lNXJ3c1daZTNCT19UNVY3cEh1QmpiWnJ4VHhrZmY0WmpJaDNaUHlocHVKTlpnNGM0eFdPaXVLdDZjU3JvNHlSLU9EeDJvQXhmNk1PLXdtbnk1UzNDSG9meDNoLU5aZElrOW9EdkdrTWc",
+      "publishedAt": "2026-12-15T04:11:00.000Z",
+      "loadedAt": "2026-12-24T08:37:57Z",
+      "keywords": [
+        "Morocco",
+        "Hotels"
+      ],
+      "destinations": [
+        "morocco"
+      ],
+      "places": [
+        "Essaouira"
+      ]
+    },
+    {
+      "id": "4c6f1992d78f8a4c",
+      "sourceId": "travel-weekly",
+      "title": "Traveling through the untamed side of Romania",
+      "url": "https://www.travelweekly.com/Europe-Travel/traveling-through-the-untamed-side-of-romania",
+      "summary": "",
+      "publisher": "Travel Weekly",
+      "publisherUrl": "https://www.travelweekly.com",
+      "via": "CBMikgFBVV95cUxOblBJVHV2OW00dHJqZm0wbU5nUEM0VXNuSVNLNjY4QmxaS1NTNV85bzRRbzRhb2trVWFyaUgxSGdDV3NfTV9pM2lmb2t4R1dLMFFGV1h5OTBJX2dfUjlyTkxSc1hEM2JkRDF1N3B5NEhlc0taVlBibDRlbl9NTXBkRnRGb0R3SXhnMW1LT05YYjg0UQ",
+      "publishedAt": "2026-12-12T08:00:00.000Z",
+      "loadedAt": "2026-12-24T08:37:57Z",
+      "keywords": [
+        "Romania"
+      ],
+      "destinations": [
+        "romania"
       ],
       "places": []
     },
@@ -490,6 +553,26 @@
         "Istanbul",
         "Cappadocia"
       ]
+    },
+    {
+      "id": "eb877c8d10fc0d45",
+      "sourceId": "travel-weekly",
+      "title": "Park Hyatt resort opens in Vietnam",
+      "url": "https://www.travelweekly.com/Travel-News/Hotel-News/park-hyatt-resort-opens-in-vietnam",
+      "summary": "",
+      "publisher": "Travel Weekly",
+      "publisherUrl": "https://www.travelweekly.com",
+      "via": "CBMijwFBVV95cUxNUTktSDZFc1RGNmY0YXpTNkgwaVBSdFp3LUUwTXB0ck1sU3h4S04wUnlNMUJzVFBqaU92VTQtTEo1OGlwX2FCcU4waWJpZnFCZEhwZ012czR5dGc0ejBLNUR3MG9jbmlDTEg1ODhLOUtZSlVQMVNfSlJjbHNxREVrRFM1S3VUVHp2ZkFxenRnQQ",
+      "publishedAt": "2026-12-09T08:00:00.000Z",
+      "loadedAt": "2026-12-24T08:37:57Z",
+      "keywords": [
+        "Vietnam",
+        "Hotels"
+      ],
+      "destinations": [
+        "vietnam"
+      ],
+      "places": []
     },
     {
       "id": "06a1bec75d96c1be",
@@ -776,6 +859,28 @@
       "places": []
     },
     {
+      "id": "cfe967c177814400",
+      "sourceId": "google-news-turkiye",
+      "title": "Turkey Has Become Nigeria’s Main Destination for Medical Travel – Here’s Why",
+      "url": "https://www.thisdaylive.com/2026/12/01/turkey-has-become-nigerias-main-destination-for-medical-travel-heres-why-2/",
+      "summary": "",
+      "publisher": "THISDAYLIVE",
+      "publisherUrl": "https://www.thisdaylive.com",
+      "via": "CBMitAFBVV95cUxOQ1lVWlNSRDMtRjFvZjlzeWtGMlp2blpOcEh1UWFzZDN6MFM0bVRCYWpMLW1yWkoxWDAySFBia281LWhBNjM3QlR3Smlwb2RFM2tac2N5WVZTdDJhTW9iVDF0Y3ExTTFwNHZsSG5mQVpueU01cTZJUlJXWUxtQ2xDUzNKUDh6dzBBclhKa2dYT3FaWHdJQ0g0YTN4ajBmdTU0Q0JKLXQzT0w4WXJ0TDhrMTlVdzY",
+      "publishedAt": "2026-12-01T08:00:00.000Z",
+      "image": "https://global.ariseplay.com/amg/www.thisdaylive.com/uploads/1-561.png",
+      "loadedAt": "2026-12-23T12:30:13Z",
+      "updatedAt": "2026-12-24T08:37:57Z",
+      "keywords": [
+        "Nigeria",
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
+    {
       "id": "4e32a1dee7a8d3bf",
       "sourceId": "google-news-turkiye",
       "title": "How Türkiye can build a $100 billion tourism economy",
@@ -914,48 +1019,6 @@
       "destinations": [
         "turkiye",
         "montenegro"
-      ],
-      "places": []
-    },
-    {
-      "id": "b5bddd7274c0f62c",
-      "sourceId": "google-news-turkiye",
-      "title": "Antalya targets year-round tourism with EXPO plan",
-      "url": "https://www.hurriyetdailynews.com/antalya-targets-year-round-tourism-with-expo-plan-229875",
-      "summary": "Culture and Tourism Minister Mehmet Nuri Ersoy has announced the Mediterranean province of Antalya’s EXPO grounds will host international congresses and fairs in winter and spring to boost visitor numbers.",
-      "publisher": "Hürriyet Daily News",
-      "publisherUrl": "https://www.hurriyetdailynews.com",
-      "via": "CBMilAFBVV95cUxOTXg5MWFUOWJfYmNVaVBnbENNTGozdl9Xb0NwbUNxMDF0cXVIcGFNc3dyLXBqWUtubkJWeE1TVjRwczA4LWZSSlVGUzRoNnA2SkRiQ2dLcG92ZmJMb2p3bW8wV2V4TVlicktHemZNRVE3djl4N2UyX0F2SW8zYzZtMVlFVWk1dF93ZGFoQjhINEtPTEVD",
-      "publishedAt": "2026-11-26T08:04:13.000Z",
-      "image": "https://image.hurimg.com/i/hurriyet/75/200x200/6b081211bb1c24f618126d60.jpg",
-      "loadedAt": "2026-12-23T12:30:13Z",
-      "keywords": [
-        "Culture",
-        "Winter Travel"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": [
-        "Antalya"
-      ]
-    },
-    {
-      "id": "2bdf3c3d80ea8c68",
-      "sourceId": "google-news-turkiye",
-      "title": "Turkish Tourism Ends October and First Ten Months of 2026 in Negative Territory | Revenue Target Revised Downward",
-      "url": "https://money-tourism.gr/en/turkish-tourism-ends-october-and-first-ten-months-of-2026-in-negative-territory-revenue-target-revised-downward/",
-      "summary": "",
-      "publisher": "money-tourism.gr",
-      "publisherUrl": "https://money-tourism.gr",
-      "via": "CBMi1wFBVV95cUxOT3pDWXNHc25sUW1YeUdKTDBYVGNnZzh1alV4R0lHT1B0Z0pObnBWWEoyUzFlOUlyNGZFRzM5dVF1MXNaZU9ZS3licFVjUy10azFOWWlZb3hjWGdRaHZMUGxKc05wd3pTWGFlSzJ2MUlYWTFXRFNJMU1aWktsdEhUdEdMTW9zMmt4dlN5bVlnVmlSczZMTnc2X1dwaTNETjl4a1Rjelo3QmVRWDB3N2ZCMFhEdG9kc3J0c2QtSnF2UTFjR0hpRlNSOGpVbkFQTzBnZlc4ME9QTQ",
-      "publishedAt": "2026-11-25T08:00:00.000Z",
-      "loadedAt": "2026-12-23T12:30:13Z",
-      "keywords": [
-        "Türkiye"
-      ],
-      "destinations": [
-        "turkiye"
       ],
       "places": []
     },
