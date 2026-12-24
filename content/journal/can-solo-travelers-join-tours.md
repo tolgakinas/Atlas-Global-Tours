@@ -68,6 +68,7 @@ Your next journey does not need to wait for a friend’s calendar to clear. Choo
 
 ## Keep planning
 
+- [Solo cultural tours after 60](/blog/solo-cultural-tours-over-60)
 - [Solo travel tours for women](/solo-travel-tours-for-women)
 - [12 Best Destinations for Solo Travelers Abroad](/blog/best-destinations-for-solo-travelers)
 - [Do Tours Include Airfare? What Travelers Should Know](/blog/do-tours-include-airfare)
