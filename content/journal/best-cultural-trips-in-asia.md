@@ -66,6 +66,7 @@ The most lasting cultural trips do not promise that you will fully understand a 
 
 ## Keep planning
 
+- [10 best cities for culture lovers](/blog/best-cities-for-culture-lovers)
 - [10 Best Destinations for Cultural Immersion](/blog/best-destinations-cultural-immersion)
 - [Best Cultural Travel Experiences Around the World](/blog/best-destinations-for-cultural-travelers)
 - [Oman Cultural Travel Guide for Meaningful Days](/blog/oman-cultural-travel-guide)
