@@ -210,6 +210,8 @@ Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal
 | `public/journal/tunisia-itinerary-14-days-douz.webp` | StructuredVision | https://app.envato.com/photos/e2b59761-6d4c-4105-915d-5bed8a159e5a (licence 80dff8e0-e0e1-423c-8d2d-4fed35191147) |
 | `public/journal/best-cities-for-culture-lovers.webp` | Unai82 | https://app.envato.com/photos/f2893a73-66d7-4a30-b6a3-3eb56ce4c8d5 (licence df171a77-c953-48d0-b5dd-908ef04d52d3) |
 | `public/journal/best-cities-for-culture-lovers-samarkand.webp` | collab_media | https://app.envato.com/photos/eee3cff8-f3a8-44c5-b68d-e5ffe2cb10dd (licence 2f15e8ba-cf91-4045-99c8-105335d61ead) |
+| `public/journal/solo-cultural-tours-over-60.webp` | lucigerma | https://app.envato.com/photos/7b73565b-7ec7-43b5-aefb-225964f0f415 (licence 22fb10ef-f8b6-4e9d-b4ac-39340adb43cf) |
+| `public/journal/solo-cultural-tours-over-60-dinner.webp` | oneinchpunchphotos | https://app.envato.com/photos/216e4973-6247-414b-9925-af6375332822 (licence 5c279144-a799-4890-b073-dddecc66aee7) |
 
 ## World map (destinations page)
 
