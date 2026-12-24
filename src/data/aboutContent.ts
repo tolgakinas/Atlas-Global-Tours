@@ -84,15 +84,7 @@ export const ABOUT_IMPACT_STATS = [
 export const ABOUT_TESTIMONIALS = {
   eyebrow: 'Client Testimonials',
   heading: 'Real travelers. Real stories.',
-  intro: 'Real opinions from our extended travel family to help you make the right choice.',
-  items: [
-    {
-      name: 'Katie Pngt',
-      trip: '10-Day Immersive Tour of Egypt',
-      rating: 5,
-      text: 'I highly recommend traveling with Atlas Global Tours! I took a 10-day immersive tour of Egypt, and it was an incredible experience. Our guide, Bakari, was outstanding—knowledgeable, engaging, and attentive to everyone in the group. We were also fortunate to have a wonderful group of fellow travelers. January is the perfect time to visit Egypt, and the tour was exceptionally well-organized, covering all the must-see sights. A big thank you for an unforgettable journey!',
-    },
-  ],
+  intro: 'What travelers wrote about us on Google, Trustpilot and TourRadar, in their own words.',
 };
 
 export const ABOUT_RESPONSIBLE = {

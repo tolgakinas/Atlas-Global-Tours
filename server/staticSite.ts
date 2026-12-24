@@ -58,6 +58,15 @@ import {
   type RichText,
 } from '../src/data/aboutContent.ts';
 import {
+  EXTERNAL_REVIEWS,
+  HOME_REVIEWS,
+  REVIEW_SOURCE_NAMES,
+  externalReviewsForCountry,
+  externalReviewsForTour,
+  reviewMonth,
+  type ExternalReview,
+} from '../src/data/externalReviews.ts';
+import {
   BOOKINGS_EMAIL,
   CONTACT_COPY,
   OFFICE_MAP_URL,
@@ -415,6 +424,26 @@ function dayTourGuideSection(tour: Tour): string {
   );
 }
 
+/** Reviews from other sites: the prerendered form of src/components/ExternalReviews.tsx. */
+function externalReviewList(reviews: ExternalReview[]): string {
+  return reviews
+    .map((r) => {
+      const source = REVIEW_SOURCE_NAMES[r.source];
+      const when = r.traveled ? `traveled ${r.traveled}` : `reviewed ${reviewMonth(r.date)}`;
+      return (
+        `<figure><blockquote>${r.title ? `<p><strong>${esc(r.title)}</strong></p>` : ''}${paragraphs(r.text)}</blockquote>` +
+        `<figcaption>${esc(r.author)}, ${esc(when)}, ${r.rating} out of 5, ` +
+        `<a href="${esc(r.url)}" rel="noopener nofollow">review on ${esc(source)}</a>` +
+        `${r.translatedFrom ? ` (translated from ${esc(r.translatedFrom)})` : ''}</figcaption></figure>`
+      );
+    })
+    .join('');
+}
+
+function externalReviewSection(reviews: ExternalReview[]): string {
+  return reviews.length ? `<section><h2>Traveler reviews</h2>${externalReviewList(reviews)}</section>` : '';
+}
+
 function faqSection(faqs: HubFaq[]): string {
   if (!faqs.length) return '';
   return (
@@ -473,6 +502,7 @@ function tourDetailBody(tour: Tour, tours: Tour[], posts: Post[]): string {
       : '') +
     dayTourGuideSection(tour) +
     sultanahmetSection(tour) +
+    externalReviewSection(externalReviewsForTour(tour.slug)) +
     faqSection(tourQuestions(tour.slug)) +
     departuresSection(tour) +
     gallerySection(tour) +
@@ -718,13 +748,7 @@ function aboutBody(): string {
     '</ul>';
   const testimonials =
     `<h2>${esc(ABOUT_TESTIMONIALS.eyebrow)}: ${esc(ABOUT_TESTIMONIALS.heading)}</h2><p>${esc(ABOUT_TESTIMONIALS.intro)}</p>` +
-    ABOUT_TESTIMONIALS.items
-      .map(
-        (t) =>
-          `<figure><blockquote><p>${esc(t.text)}</p></blockquote>` +
-          `<figcaption>${esc(t.name)}, verified traveler, ${esc(t.trip)} (${t.rating} out of 5)</figcaption></figure>`
-      )
-      .join('');
+    externalReviewList(EXTERNAL_REVIEWS);
   const responsible =
     `<h2>${esc(ABOUT_RESPONSIBLE.heading)}</h2><p>${richText(ABOUT_RESPONSIBLE.text)}</p>` +
     `<ul>${ABOUT_RESPONSIBLE.links.map((l) => `<li><a href="${l.href}">${esc(l.label)}</a></li>`).join('')}</ul>`;
@@ -829,6 +853,7 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
         dealsHtml +
         `<h2>Multi-day small group tours</h2>${tourList(tours.filter((t) => t.tour_type !== 'day'))}` +
         `<h2>Day tours</h2>${tourList(tours.filter((t) => t.tour_type === 'day'))}` +
+        externalReviewSection(HOME_REVIEWS) +
         journalHtml +
         faqHtml,
     };
@@ -906,7 +931,7 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
         : `<p><strong>${esc(country.name)} tours are coming soon.</strong> We are preparing small group itineraries in ${esc(country.name)}. <a href="/contact">Contact us</a> to hear first when dates open.</p>`;
       const guide = destinationGuide(country.id);
       const opening = guide?.intro ? guide.intro.map((p) => `<p>${esc(p)}</p>`).join('') : intro;
-      return { heading: guide?.heading || titleHeading, content: opening + toursHtml + destinationComparisonBody(country, tours) + destinationGuideBody(country, input.posts) };
+      return { heading: guide?.heading || titleHeading, content: opening + toursHtml + destinationComparisonBody(country, tours) + externalReviewSection(externalReviewsForCountry(country.id)) + destinationGuideBody(country, input.posts) };
     }
   }
   if (segments.length === 1) {

@@ -5,6 +5,8 @@ import { useTours } from '../context/ToursContext';
 import { useComparison } from '../context/ComparisonContext';
 import { TourCard } from '../components/TourCard';
 import { DestinationGuide } from '../components/DestinationGuide';
+import { ExternalReviews } from '../components/ExternalReviews';
+import { externalReviewsForCountry } from '../data/externalReviews';
 import { destinationGuide } from '../data/destinationGuides';
 import { TOURS_HUB_COPY } from '../data/toursHubCopy';
 import { HUB_FAQ_HEADING, TOURS_HUB_FAQS } from '../data/hubFaqs';
@@ -675,6 +677,15 @@ export const ToursPage: React.FC<ToursPageProps> = ({
         {destination ? (
           <>
             <DestinationComparisonSection destination={destination} tours={tours} />
+            {externalReviewsForCountry(destination.id).length > 0 && (
+              <section aria-labelledby="destination-reviews-heading" className="mt-20 border-t border-border pt-14">
+                <p className="eyebrow text-primary">Traveler reviews</p>
+                <h2 id="destination-reviews-heading" className="mb-8 mt-1 text-3xl font-display font-bold text-foreground">
+                  What travelers say about {destination.name}
+                </h2>
+                <ExternalReviews reviews={externalReviewsForCountry(destination.id)} columns={2} />
+              </section>
+            )}
             <DestinationGuide destination={destination} />
           </>
         ) : (

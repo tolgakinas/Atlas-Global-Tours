@@ -1,0 +1,140 @@
+[
+  {
+    "id": "trustpilot-6abd015b2f0271faf01d3b21",
+    "source": "trustpilot",
+    "author": "Rania Yahia",
+    "rating": 5,
+    "date": "2026-09-30",
+    "text": "Excellent service and great value for money. Everything was well organized, communication was smooth and professional, and the whole experience exceeded expectations. Highly recommended!",
+    "title": "Best experience",
+    "url": "https://www.trustpilot.com/reviews/6abd015b2f0271faf01d3b21"
+  },
+  {
+    "id": "trustpilot-6abb5cc173d7ded5f10c4baf",
+    "source": "trustpilot",
+    "author": "Olivia",
+    "rating": 5,
+    "date": "2026-09-29",
+    "text": "It was a great adventure",
+    "url": "https://www.trustpilot.com/reviews/6abb5cc173d7ded5f10c4baf"
+  },
+  {
+    "id": "trustpilot-6a47a6240a3f66ec476e7335",
+    "source": "trustpilot",
+    "author": "Sheila Danson",
+    "rating": 5,
+    "date": "2026-07-03",
+    "text": "Excellent organisation. Excellent guides. An amazing country.",
+    "url": "https://www.trustpilot.com/reviews/6a47a6240a3f66ec476e7335"
+  },
+  {
+    "id": "trustpilot-69b26085f536034a69bc6cbc",
+    "source": "trustpilot",
+    "author": "Doris",
+    "rating": 5,
+    "date": "2026-03-12",
+    "text": "Our tour of Turkey with Atlas Global Tours was very well planned and organized. The days were not strenuous and our guide was very informative and lots of fun. He made our visit to Turkey unforgettable. I have no hesitation recommending him and Atlas Global Tours most highly.",
+    "countryIds": [
+      "turkiye"
+    ],
+    "url": "https://www.trustpilot.com/reviews/69b26085f536034a69bc6cbc"
+  },
+  {
+    "id": "trustpilot-695deb6ae5d8bb61c9f3830b",
+    "source": "trustpilot",
+    "author": "Arda Mentese",
+    "rating": 5,
+    "date": "2026-01-07",
+    "text": "The trip was well planned and organized; Our guide was knowledgeable, friendly and entertaining; the transportaion vehicle was very clean and comfortable; our driver was excellent and safe at all times. i highly reccomend Atlas Global Tours.",
+    "url": "https://www.trustpilot.com/reviews/695deb6ae5d8bb61c9f3830b"
+  },
+  {
+    "id": "trustpilot-695d43c10180fe956b46285a",
+    "source": "trustpilot",
+    "author": "Katie",
+    "rating": 5,
+    "date": "2026-01-06",
+    "text": "This was a very well-planned trip, not too demanding. The attractions were all characteristic of Turkey and were introduced and summarized comprehensively, systematically, and easily, understandable by the Guide. The accommodations were great and it was conveniently located in the city center, making it easily to explore on my own. Overall, I was satisfied with everything.",
+    "countryIds": [
+      "turkiye"
+    ],
+    "url": "https://www.trustpilot.com/reviews/695d43c10180fe956b46285a"
+  },
+  {
+    "id": "tourradar-375939-1",
+    "source": "tourradar",
+    "author": "Rania",
+    "rating": 5,
+    "date": "2026-12-11",
+    "traveled": "December 2026",
+    "text": "A wonderful day exploring Istanbul with Atlas Global Tours! A well-organized and enjoyable experience that beautifully combined history, culture, and the unique charm of this incredible city. It was a lovely way to discover Istanbul and appreciate its rich heritage. I would definitely recommend Atlas Global Tours to anyone looking for a memorable experience in Istanbul.",
+    "tourSlug": "istanbul-small-group-city-and-secret-streets-tour-with-guide",
+    "url": "https://www.tourradar.com/t/375939#reviews"
+  },
+  {
+    "id": "tourradar-375939-2",
+    "source": "tourradar",
+    "author": "Katerina",
+    "rating": 5,
+    "date": "2026-10-18",
+    "traveled": "October 2026",
+    "text": "An Unforgettable Experience with Atlas Global Tours\n\nWe had an amazing time in  Turkiye with Atlas Global Tours! Our guide was friendly, knowledgeable, and passionate about sharing the city’s hidden gems and authentic local culture. Beyond the famous attractions, we discovered beautiful places and unique experiences we would never have found on our own.\n\nEverything was well organized, personal, and memorable. Highly recommended for anyone who wants to experience in Turkiye beyond the typical tourist routes!\n\nThank you, Atlas Global Tours, for an unforgettable experience.",
+    "tourSlug": "istanbul-small-group-city-and-secret-streets-tour-with-guide",
+    "url": "https://www.tourradar.com/t/375939#reviews",
+    "reply": "Thank you so much for your kind words and for choosing Atlas Global Tours for your journey in Türkiye! Reading that you enjoyed discovering the hidden gems and authentic local culture beyond the standard tourist routes truly makes our day. We put a lot of heart into crafting well-organized, personal experiences that showcase the true spirit of our country, and it was an absolute pleasure sharing these special places with you. We hope the memories of your trip stay with you for years to come, and we would love to welcome you back for another adventure in the future!\n\nWarm regards,\nAtlas Global Tours"
+  },
+  {
+    "id": "tourradar-376623-1",
+    "source": "tourradar",
+    "author": "Gamze",
+    "rating": 5,
+    "date": "2026-11-21",
+    "traveled": "November 2026",
+    "text": "I enjoyed it so much.  It has been one of my favourite trip ever...The guide was great,he was very knowledgeable...and the agency was very professional and helpful...highly recommended",
+    "tourSlug": "cairo-old-town-walking-tour-with-local-guide",
+    "url": "https://www.tourradar.com/t/376623#reviews",
+    "reply": "Thank you so much for sharing this lovely review. It really makes us happy to know you enjoyed your trip so much and that it became one of your favourite travel experiences. We’ll be sure to share your kind words with our guide as well; they will mean a lot to him.\nWe put a lot of heart into what we do, and hearing feedback like yours reminds us why we love bringing people together through travel. Thank you for trusting us with your journey. We hope our paths cross again on another adventure!\n\nWarm wishes,\nAtlas Global Tours"
+  },
+  {
+    "id": "tourradar-376623-2",
+    "source": "tourradar",
+    "author": "Nancy",
+    "rating": 5,
+    "date": "2026-11-04",
+    "traveled": "October 2026",
+    "text": "Everything about this adventure was absolutely wonderful! The booking process was incredibly easy, and the guide and staff were exceptionally polite and knowledgeable. I was very impressed by the seamless organization of the itinerary—I learned a tremendous amount and had a truly memorable experience. I highly recommend this operator!",
+    "tourSlug": "cairo-old-town-walking-tour-with-local-guide",
+    "url": "https://www.tourradar.com/t/376623#reviews",
+    "reply": "Thank you so much for your kind words and for choosing Atlas Global Tours for your journey in Egypt."
+  },
+  {
+    "id": "google-katie-pngt",
+    "source": "google",
+    "author": "Katie Pngt",
+    "rating": 5,
+    "date": "2025-02-05",
+    "text": "I highly recommend traveling with Atlas Global Tours! I took a 10-day immersive tour of Egypt, and it was an incredible experience. Our guide, Bakari, was outstanding—knowledgeable, engaging, and attentive to everyone in the group. We were also fortunate to have a wonderful group of fellow travelers. January is the perfect time to visit Egypt, and the tour was exceptionally well-organized, covering all the must-see sights. A big thank you for an unforgettable journey!",
+    "tourSlug": "immersive-egypt",
+    "url": "https://www.google.com/maps?cid=14732019577649742084"
+  },
+  {
+    "id": "google-arda-mentese",
+    "source": "google",
+    "author": "arda mentese",
+    "rating": 5,
+    "date": "2025-02-09",
+    "text": "Our immersive trip to Morocco was absolutely unforgettable. We explored breathtaking sights, and the duration of the journey allowed us to fully appreciate both the rich history of religious sites and the stunning natural landscapes. I was especially captivated by Fes, the vast beauty of the Sahara Desert, and the dramatic, Grand Canyon-like scenery of the Atlas Mountains.",
+    "tourSlug": "immersive-morocco",
+    "url": "https://www.google.com/maps?cid=14732019577649742084"
+  },
+  {
+    "id": "google-reyhan-ckr",
+    "source": "google",
+    "author": "Reyhan Ckr",
+    "rating": 5,
+    "date": "2025-11-07",
+    "text": "It was a pleasure traveling with Atlas Global. Mr. Mete was very friendly and explained all the sights to us superbly.",
+    "translatedFrom": "German",
+    "url": "https://www.google.com/maps?cid=14732019577649742084"
+  }
+]
