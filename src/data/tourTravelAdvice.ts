@@ -21,6 +21,22 @@ const JORDAN_LINKS: TourTravelAdvice['links'] = [
 const JORDAN_LEVEL =
   'As of December 2026, the US State Department rates Jordan Level 3, “Reconsider travel”, because of terrorism and armed conflict in the region.';
 
+const OMAN_LINKS: TourTravelAdvice['links'] = [
+  { label: 'US travel advice for Oman', href: 'https://travel.state.gov/en/international-travel/travel-advisories/oman.html' },
+  { label: 'UK travel advice for Oman', href: 'https://www.gov.uk/foreign-travel-advice/oman' },
+];
+
+const UAE_LINKS: TourTravelAdvice['links'] = [
+  { label: 'US travel advice for the UAE', href: 'https://travel.state.gov/en/international-travel/travel-advisories/united-arab-emirates.html' },
+  { label: 'UK travel advice for the UAE', href: 'https://www.gov.uk/foreign-travel-advice/united-arab-emirates' },
+];
+
+const OMAN_AREAS =
+  'In Oman, it advises against all travel to the Yemen border area, the city of Duqm and the Musandam province.';
+
+const GULF_FLIGHTS =
+  'The UK government warns that flights can be cancelled and airspace closed at short notice.';
+
 const BEFORE_YOU_BOOK =
   'Before you book, and again before you fly, read your own government’s advice and check that your travel insurance covers the trip.';
 
@@ -45,6 +61,14 @@ const TOUR_TRAVEL_ADVICE: Record<string, TourTravelAdvice> = {
       { label: 'Ask us about your dates', href: '/contact' },
     ],
   },
+  'immersive-oman-emirates': {
+    title: 'Check travel advice for Oman and the Emirates',
+    paragraphs: [
+      `As of December 2026, the US State Department rates both Oman and the United Arab Emirates Level 3, “Reconsider travel”, because of terrorism and armed conflict in the region. ${OMAN_AREAS} The day-by-day itinerary below does not visit these places.`,
+      `${GULF_FLIGHTS} ${BEFORE_YOU_BOOK} Ask us about the current plan for your dates.`,
+    ],
+    links: [...OMAN_LINKS, ...UAE_LINKS, { label: 'Ask us about your dates', href: '/contact' }],
+  },
   'immersive-tunisia': {
     title: 'Check travel advice for Day 6',
     paragraphs: [
@@ -68,6 +92,20 @@ const DESTINATION_TRAVEL_ADVICE: Record<string, TourTravelAdvice> = {
     title: 'Check travel advice for Jordan',
     paragraphs: [`${JORDAN_LEVEL} ${BEFORE_YOU_BOOK}`],
     links: JORDAN_LINKS,
+  },
+  oman: {
+    title: 'Check travel advice for Oman',
+    paragraphs: [
+      `As of December 2026, the US State Department rates Oman Level 3, “Reconsider travel”, because of the risk of armed conflict and terrorism. ${OMAN_AREAS} ${GULF_FLIGHTS} ${BEFORE_YOU_BOOK}`,
+    ],
+    links: OMAN_LINKS,
+  },
+  uae: {
+    title: 'Check travel advice for the Emirates',
+    paragraphs: [
+      `As of December 2026, the US State Department rates the United Arab Emirates Level 3, “Reconsider travel”, because of terrorism and armed conflict. ${GULF_FLIGHTS} ${BEFORE_YOU_BOOK}`,
+    ],
+    links: UAE_LINKS,
   },
 };
 
