@@ -72,6 +72,7 @@ A small group tour is, at heart, a middle path between independent travel and la
 
 ## Keep planning
 
+- [Small group tours with a maximum of 10 travelers](/blog/tours-with-maximum-10-travelers)
 - [Are Single Supplements Required on Small-Group Tours?](/blog/are-single-supplements-required)
 - [Are Small Group Tours Worth It?](/blog/are-small-group-tours-worth-it)
 - [Why Balkans Small Group Journeys Feel Different](/blog/balkans-small-group-journeys)

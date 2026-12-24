@@ -72,6 +72,7 @@ The most rewarding trip is rarely the one with the most stops or the most freedo
 
 ## Keep planning
 
+- [Small group tours with a maximum of 10 travelers](/blog/tours-with-maximum-10-travelers)
 - [Are Single Supplements Required on Small-Group Tours?](/blog/are-single-supplements-required)
 - [Are Small Group Tours Worth It?](/blog/are-small-group-tours-worth-it)
 - [Why Balkans Small Group Journeys Feel Different](/blog/balkans-small-group-journeys)
