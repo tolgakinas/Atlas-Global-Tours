@@ -62,6 +62,7 @@ Choose a cruise that treats the river as more than transportation and the sites 
 
 ## Keep planning
 
+- [Egypt food guide: what to eat](/blog/egypt-food-guide)
 - [Best time to visit Egypt, month by month](/blog/best-time-to-visit-egypt)
 - [7 Best Egypt Nile Experiences Worth Planning For](/blog/best-egypt-nile-experiences)
 - [Egypt Tour Review for Small-Group Travelers](/blog/egypt-tour-review-small-group-travelers)

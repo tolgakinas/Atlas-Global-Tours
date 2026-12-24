@@ -78,7 +78,7 @@ Be careful with words such as "authentic" or "immersive" when nothing specific f
 
 ## 6. Compare the food
 
-Hotel and boat buffets are comfortable, but they won't show you much Egyptian cooking. Check how often you eat elsewhere, and look for a chance to try:
+Hotel and boat buffets are comfortable, but they won't show you much [Egyptian cooking](/blog/egypt-food-guide). Check how often you eat elsewhere, and look for a chance to try:
 
 - **Koshari:** rice, lentils and pasta with tomato sauce and fried onions.
 - **Ful medames:** slow-cooked fava beans, often eaten at breakfast.

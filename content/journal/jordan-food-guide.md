@@ -149,4 +149,5 @@ Yes, in licensed hotels, bars and restaurants. Drinking in the street or other p
 - [Desert camps in Wadi Rum](/blog/jordan-desert-camps-wadi-rum-stay)
 - [How to pack for Jordan](/blog/how-to-pack-for-jordan)
 - [Best UNESCO sites in Jordan](/blog/best-unesco-sites-in-jordan)
+- [Egypt food guide: what to eat](/blog/egypt-food-guide)
 - [Jordan tours and highlights](/destinations/jordan)
