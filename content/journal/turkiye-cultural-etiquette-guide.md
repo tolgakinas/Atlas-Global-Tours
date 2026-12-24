@@ -66,6 +66,7 @@ Bring your patience to the tea table, your appetite to the shared meal, and your
 
 ## Keep planning
 
+- [Your first Turkish hammam: what to expect](/blog/turkish-hammam-guide)
 - [Is Istanbul safe? An honest guide](/blog/is-istanbul-safe)
 - [Istanbul to Cappadocia: how to get there](/blog/istanbul-to-cappadocia)
 - [Five Unforgettable Turkiye Cultural Experiences](/blog/five-unforgettable-turkiye-cultural-experiences)

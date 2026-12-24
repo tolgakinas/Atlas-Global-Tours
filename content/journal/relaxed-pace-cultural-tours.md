@@ -33,7 +33,7 @@ Two or more is comfortable for most people. Below 1.5, expect to live out of you
 
 In Kaş you unpack once and walk to the harbor in the evening. The days themselves are lively, with sea kayaking at Kekova, a mountain bike ride and a hike to the ruins of Aperlai that finishes on a boat. Easy logistics, busy legs.
 
-The six-day Istanbul Adventure works the same way. You sleep in the city every night, spend a morning in a kayak on the Bosphorus and have that afternoon to yourself. There is a Turkish bath on day two, which helps.
+The six-day Istanbul Adventure works the same way. You sleep in the city every night, spend a morning in a kayak on the Bosphorus and have that afternoon to yourself. There is a [Turkish bath](/blog/turkish-hammam-guide) on day two, which helps.
 
 Neither is a sofa holiday. Choose them if constant packing is what wears you out, not walking.
 

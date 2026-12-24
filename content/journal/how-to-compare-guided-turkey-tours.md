@@ -67,7 +67,7 @@ Most tours of Türkiye visit mosques, palaces and ancient cities. The difference
 | [Western Türkiye by Rail](/tours/western-turkiye-by-rail) | 10 | Dinner with a local family, pottery and weaving workshops, cooking class | 10 |
 | [Immersive Southeastern Türkiye](/tours/shortbreak-eastern-turkiye) | 6 | Lunch with a Kurdish family, Sıra Gecesi music evening | 10 |
 | [Immersive Eastern Türkiye](/tours/immersive-eastern-turkiye) | 10 | Village family lunch, Sıra Gecesi, Syriac monastery near Mardin | 10 |
-| [Istanbul Adventure](/tours/6-day-istanbul-adventure-culture-nature-sea) | 6 | Turkish bath, Ottoman welcome dinner, walk through the works of the architect Sinan | 10 |
+| [Istanbul Adventure](/tours/6-day-istanbul-adventure-culture-nature-sea) | 6 | [Turkish bath](/blog/turkish-hammam-guide), Ottoman welcome dinner, walk through the works of the architect Sinan | 10 |
 | [Seven Churches of Revelation](/tours/seven-churches-turkey) | 10 | Early Christian sites from Nicaea to Laodicea | 10 |
 
 For more ideas on what to look for, read our [five unforgettable Türkiye cultural experiences](/blog/five-unforgettable-turkiye-cultural-experiences).

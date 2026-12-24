@@ -248,6 +248,8 @@ Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal
 | `public/journal/morocco-in-march.webp` | see `ait-benhaddou.webp` above | cropped copy of `public/images/envato/ait-benhaddou.webp` |
 | `public/journal/morocco-in-march-chefchaouen.webp` | see `chefchaouen-street.webp` above | cropped copy of `public/images/envato/chefchaouen-street.webp` |
 | `public/journal/morocco-in-november.webp` | see `sahara-camel-caravan.webp` above | cropped copy of `public/images/envato/sahara-camel-caravan.webp` |
+| `public/journal/turkish-hammam-guide.webp` | tour gallery photo | copy of `public/images/tours/6-day-istanbul-adventure-culture-nature-sea/woman-relaxing-under-soap-foam-on-the-marble-slab-of-a-turkish-hammam.webp` |
+| `public/journal/turkish-hammam-guide-interior.webp` | [cd18c014-b63c-418c-8b78-eda42b5ff20e](https://app.envato.com/photos/cd18c014-b63c-418c-8b78-eda42b5ff20e) | Envato Elements, licence 48bee065-df9a-4cb4-b86b-4f0059dda7d0, cropped |
 | `public/journal/morocco-in-november-fes-tannery.webp` | see `fes-tannery.webp` above | cropped copy of `public/images/envato/fes-tannery.webp` |
 
 ## Booking resources page

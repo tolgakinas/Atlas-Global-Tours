@@ -90,7 +90,7 @@ Many women visit Istanbul alone and enjoy it. Staring, comments and unwanted con
 What helps:
 
 - Choose a hotel on a busy street, and ask reception to call your taxi.
-- Pick a hammam with good reviews and female attendants.
+- Pick a hammam with good reviews and female attendants. Our [Turkish hammam guide](/blog/turkish-hammam-guide) explains what should happen.
 - Sit in the back of a taxi and share your trip with someone.
 - If a man will not leave you alone, step into a shop or a café and say so. A loud "Ayıp!" ("Shame on you!") also draws attention.
 - Wear what you like in the city. Jeans are normal. Carry a scarf for mosques.
