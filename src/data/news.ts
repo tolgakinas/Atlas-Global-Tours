@@ -20,8 +20,6 @@ export interface NewsSource {
   articlePath?: string;
   /** Show headline, date and link only: the publisher's site turns automated readers away. */
   headlinesOnly?: boolean;
-  /** Leave out stories where tour companies promote their own trips. */
-  skipTourCompanies?: boolean;
   /** Several feeds read as one source (Google News searches in more than one edition). */
   feeds?: string[];
   /** Reads older than this many days are dropped (default: a year). */

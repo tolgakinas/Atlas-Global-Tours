@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T08:37:57Z",
+  "updatedAt": "2026-12-24T08:46:24Z",
   "items": [
     {
       "id": "158473474d711663",
@@ -22,28 +22,6 @@
       "places": []
     },
     {
-      "id": "af641afd38e14f34",
-      "sourceId": "google-news-turkiye",
-      "title": "Global Marine Travel Celebrates Maritime Partnerships in Türkiye",
-      "url": "https://news.gtp.gr/2026/12/23/global-marine-travel-celebrates-maritime-partnerships-in-turkiye/",
-      "summary": "Global Marine Travel (GMT) celebrates maritime partnerships in Türkiye, bringing together over 200 guests at its annual client appreciation event in Istanbul.",
-      "publisher": "GTP Headlines",
-      "publisherUrl": "https://news.gtp.gr",
-      "via": "CBMinAFBVV95cUxPUkZrQ3BNS2dYSzJjTVpMMHlkb3liZGNLQmV0ZXVkLWoxWTQ2UVhpWlZCZW1hRDh0RFBJYV9ocmZtOUpiLW9aazhVY1p5el9IUTVzdmRSNWpLUTNkbU9MMlp2dHJpQm9ZQlpha2dMU192X0lyRGhBQ1Y5cmp5NEVkLTZZMjJhMllYcVJwTVNORDR2bVNSSnYwTnVMdmY",
-      "publishedAt": "2026-12-23T11:48:45.000Z",
-      "image": "https://news.gtp.gr/wp-content/uploads/2026/12/Global-Marine-Travel_GMT_Turkey_event_November-2026_1.jpg",
-      "loadedAt": "2026-12-23T12:30:13Z",
-      "keywords": [
-        "Türkiye"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": [
-        "Istanbul"
-      ]
-    },
-    {
       "id": "dcbe563639e4d863",
       "sourceId": "euronews-travel",
       "title": "Already thinking about a summer holiday? These European destinations offer the best value in 2027",
@@ -61,6 +39,29 @@
       ],
       "destinations": [
         "turkiye"
+      ],
+      "places": []
+    },
+    {
+      "id": "b4f4ad82d988f9ae",
+      "sourceId": "afar",
+      "title": "For the First Time, U.S. and Canada Travelers Have Direct Access to This Winter Wonderland in Japan",
+      "url": "https://www.afar.com/magazine/united-airlines-first-flights-to-sapporo-japan-take-off",
+      "summary": "Here’s what you should do when you get there.",
+      "author": "Philip S. Kay",
+      "publishedAt": "2026-12-22T21:27:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/c5176fd/2147483647/strip/true/crop/1000x500+0+84/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2F10%2Fb3%2F258c8ebc084d1da4fa8d6a57fe02%2Foriginal-hokkaido-sapporo.jpg",
+      "imageAlt": "Why You Should Go to Hokkaido in Winter—Even if You’re Not a Skier",
+      "loadedAt": "2026-12-24T08:46:24Z",
+      "keywords": [
+        "Air Travel",
+        "Canada",
+        "Japan",
+        "United States",
+        "Winter Travel"
+      ],
+      "destinations": [
+        "japan"
       ],
       "places": []
     },
@@ -104,6 +105,29 @@
         "turkiye"
       ],
       "places": []
+    },
+    {
+      "id": "13c167a81ef8f58c",
+      "sourceId": "afar",
+      "title": "Kyoto Has No Shortage of Great Hotels. These Are the 10 to Book",
+      "url": "https://www.afar.com/hotels/best-hotels-in-kyoto",
+      "summary": "From centuries-old ryokan to a newly restored Gion landmark, these hotels reveal a more subdued side of one of Japan’s most-visited cities.",
+      "author": "Adam H. Graham",
+      "publishedAt": "2026-12-21T20:35:00Z",
+      "image": "https://afar.brightspotcdn.com/dims4/default/d44b84d/2147483647/strip/true/crop/3000x1500+0+250/resize/1440x720!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2Fb5%2F17%2F4ff1749b446095c6e9ded67164a1%2F21-hero-kyoto-facility-8-hoshinoya-kyoto.jpg",
+      "imageAlt": "Hoshinoya",
+      "loadedAt": "2026-12-24T08:46:24Z",
+      "keywords": [
+        "Hotels",
+        "Japan",
+        "Kyoto"
+      ],
+      "destinations": [
+        "japan"
+      ],
+      "places": [
+        "Kyoto"
+      ]
     },
     {
       "id": "7ee7c0a3b2dffbc1",
@@ -259,26 +283,6 @@
       ]
     },
     {
-      "id": "19ac8ef028519ca0",
-      "sourceId": "google-news-turkiye",
-      "title": "Genre Keyword: Time Travel (Türkiye)",
-      "url": "https://www.boxofficemojo.com/genre/sg501149953/?area",
-      "summary": "",
-      "publisher": "Box Office Mojo",
-      "publisherUrl": "https://www.boxofficemojo.com",
-      "via": "CBMilwFBVV95cUxNWGZkUHBlYUhTWUFkdlBPaUpxMmRla0R5MDRJY2pfYWdaY21OY0s5Yk1vcVFmRnhua3A5WGxJWllicVFxeHE3akQwQUptczJxUWQ5TDJ1N2l1d3VncnlYOHhKakJJdXFULWg5b1VqeUVha0ZHem10OVdEaEFZbGY3dXFxQzROelVDeTNzaXdLLV9JS1BaS1Q4",
-      "publishedAt": "2026-12-17T00:07:54.000Z",
-      "image": "https://www.boxofficemojo.com/og-image.png",
-      "loadedAt": "2026-12-18T11:28:34Z",
-      "keywords": [
-        "Türkiye"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": []
-    },
-    {
       "id": "329275407cd07a4e",
       "sourceId": "google-news-turkiye",
       "title": "Turkey Develops Four Marinas in Datça, Aydıncık, Tekirdağ, and Haliç to Boost Coastal Tourism",
@@ -293,49 +297,6 @@
       "keywords": [
         "Türkiye",
         "Beaches & Islands"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": []
-    },
-    {
-      "id": "246b8d360b16866a",
-      "sourceId": "google-news-turkiye",
-      "title": "First trip of Léon XIV to Turkey then to Lebanon at the end of November",
-      "url": "https://beninwebtv.com/en/first-trip-of-leon-xiv-to-turkey-then-to-lebanon-at-the-end-of-november/",
-      "summary": "The Vatican announced Tuesday 7 October that Pope Léon XIV will travel to Turkey then Lebanon from 27 November to 2 December for his f",
-      "publisher": "beninwebtv.com",
-      "publisherUrl": "https://beninwebtv.com",
-      "via": "CBMinwFBVV95cUxORTREcHVIVXBrVVNaSEZRMkRKaTFOQ2VvLUVEelZKWmtIZW4wbDZ4Q2NaS2dnUWlaWllaNTl6ZDlCR1ZhMnA4Rkg5T0JvaU81UDZGS1I0UFZRTThoN19wQU52c3RfRFJTUUNSc3VSUnpXLWNoczlDVmJ0TXFQQm1wOUZ5bkUtNVIwbGdkY3NQenZ6ZERoZUpJbHhBUURrTnM",
-      "publishedAt": "2026-12-15T17:20:59.000Z",
-      "image": "https://beninwebtv.com/en/wp-content/uploads/sites/3/2026/10/pape-leon-xiv-archive-en-b1af78be4613.webp",
-      "loadedAt": "2026-12-20T10:56:48Z",
-      "keywords": [
-        "Lebanon",
-        "Türkiye"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": []
-    },
-    {
-      "id": "e609ed8c0eb2de7b",
-      "sourceId": "google-news-turkiye",
-      "title": "Türkiye raises travel aid limit for students in 2027 | Daily Sabah",
-      "url": "https://www.dailysabah.com/turkiye/turkiye-raises-travel-aid-limit-for-students-in-2027/news",
-      "summary": "Türkiye has raised the upper limit of intercity travel assistance for students from low-income families to TL 3,000 ($69) per one-way trip in 2027, Family...",
-      "publisher": "Daily Sabah",
-      "publisherUrl": "https://www.dailysabah.com",
-      "via": "CBMilwFBVV95cUxOY3ZTdXF3Y19hWHNIZGpZMGVBMWJheURUZGZjRFdSanNYNTRKSkJyUUpLeVdyUElrZ19sOUFFSHFha05XdnF6RlBna0k1dV9vWUxVcHh4SnE3bUU2cHFIbzczU0Y2TlBnZUoxeTM4ekZJbU50U0xtLXZkMHNyTzFiOHhfcnhMNlNpOG9PSHhGZmN1TUZUVGY40gGcAUFVX3lxTE15ZDF3TmN6ZF9TMHcyeVRUUlpWYnRtMmhEOTk0Ylh1UTZlQzF3R0lmTXRkU091XzUtV3dvZm5ZR3oteFd2Qk5XMEVHNWRQMWVYVTdtNGNFUkZySnJCQlBfSHIyQnM0bzQ4VXhNU2ZTel9qRHdTYW9yTzQtWXJobTdDczkteTJGYk5oZmszUDFFdVB6Zks0SjJVOU5RXw",
-      "publishedAt": "2026-12-15T07:40:00.000Z",
-      "image": "https://idsb.tmgrup.com.tr/ly/uploads/images/2026/12/15/thumbs/1200x675/474905.jpg",
-      "loadedAt": "2026-12-16T01:23:40Z",
-      "updatedAt": "2026-12-18T11:28:34Z",
-      "keywords": [
-        "Türkiye",
-        "Family Travel"
       ],
       "destinations": [
         "turkiye"
@@ -507,28 +468,6 @@
       "places": []
     },
     {
-      "id": "e90a54a6fa0d62d5",
-      "sourceId": "google-news-turkiye",
-      "title": "Agents can win place on Holiday Best’s Turkiye fam trip",
-      "url": "https://travelgossip.co.uk/upforgrabs-news/agents-can-win-place-on-holiday-bests-turkiye-fam-trip/",
-      "summary": "​",
-      "publisher": "Travel Gossip",
-      "publisherUrl": "https://travelgossip.co.uk",
-      "via": "CBMinwFBVV95cUxPZXdKU2RNT0puM0xhYTZWWGllUGxxYnFLc0NvUUlYNUZKbjdCQThrY3FEOGVPVDZQMzBzaldrc0p4ekI1cTA5MUJ5ZDNIZmUzRWZYN0tKYjNHOUhpVUUxdEJEU0FDbGVDRFpDeDRvandEcDJ6Smt0aUxKalhFeFNkbzNBSXllS3FoTWFhNHJwWEZLTkxONFJ5T3JaV09xWkU",
-      "publishedAt": "2026-12-09T08:00:00.000Z",
-      "image": "https://travelgossip.co.uk/wp-content/uploads/2026/12/900-x-500-px-74552c82.jpg",
-      "loadedAt": "2026-12-15T08:28:53Z",
-      "updatedAt": "2026-12-23T12:30:13Z",
-      "keywords": [
-        "Türkiye",
-        "Culture"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": []
-    },
-    {
       "id": "acc48ff136d72f0f",
       "sourceId": "google-news-turkiye",
       "title": "Türkiye: One of the Most Diverse Destinations for International Travelers",
@@ -575,53 +514,6 @@
       "places": []
     },
     {
-      "id": "06a1bec75d96c1be",
-      "sourceId": "google-news-turkiye",
-      "title": "Month-long Turkey holiday that's CHEAPER than rent - including flights & luggage",
-      "url": "https://www.thesun.co.uk/travel/41305342/cheaper-turkey-holiday-includes-flights-luggage/",
-      "summary": "RISING rents looming over our heads is a constant Debbie Downer but why not ditch your flat and swap it for a sunny spot abroad? EasyJet has revealed that a 28-night escape to Turkey costs up to £3…",
-      "publisher": "The Sun",
-      "publisherUrl": "https://www.thesun.co.uk",
-      "via": "CBMikwFBVV95cUxOWEdkRWN5OTNzd3ZRRk5WT2NRcWpkTWRROFlFdHh3eDM2QzgzZldnLU5CcVI2NXhuTjJoMjhDQUhmYzVISERWTjc5aThzX0pOR1JqQ0VQbkNUSE1WSVZMODdRaFJYWHVWX19VRHRBVFo2WnZsdGFnU0pZYko1emZpVjBseGkwV0JPSS1VaVl3RlAyaVU",
-      "publishedAt": "2026-12-08T08:00:00.000Z",
-      "image": "https://www.thesun.co.uk/wp-content/uploads/2026/12/stunning-aerial-view-side-ancient-1128381326.jpg?quality=90&strip=all&w=1920&h=1080&crop=1",
-      "imageAlt": "An image collage containing 3 images, Image 1 shows Aerial view of Side Ancient City in Antalya, showing its peninsula location, ruins, harbor, and coastline, Image 2 shows An aerial view of the Sun City Apartments complex, featuring a large outdoor swimming pool surrounded by palm trees, sun loungers, and multi-story hotel buildings with orange-tiled roofs, Image 3 shows Sun City Apartments with a swimming pool and water slide in Turkey",
-      "loadedAt": "2026-12-15T08:28:53Z",
-      "updatedAt": "2026-12-17T11:47:57Z",
-      "keywords": [
-        "Türkiye",
-        "Culture",
-        "Air Travel"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": []
-    },
-    {
-      "id": "6c519bfa4d94210a",
-      "sourceId": "google-news-turkiye",
-      "title": "Month-long Turkey holiday that's CHEAPER than rent - including flights & luggage",
-      "url": "https://www.thesun.ie/travel/18032350/cheaper-turkey-holiday-includes-flights-luggage/",
-      "summary": "RISING rents looming over our heads is a constant Debbie Downer but why not ditch your flat and swap it for a sunny spot abroad? EasyJet has revealed that a 28-night escape to Turkey costs up to £3…",
-      "publisher": "The Irish Sun",
-      "publisherUrl": "https://www.thesun.ie",
-      "via": "CBMijwFBVV95cUxNMU5zZm5RSlRoMXZNMGg2U2ZDOHBzMENmQnA0blJ6RzBBMUpKeVQ0eEJ5Z3NINDRMYm1wYkduN1BjbHBZdjJyaUgxbkw0aWpaQUtqUC1tUEpsU3pKeWlSc3NFTldIZFd5eF9sM1B1eGo2VHl4d2o1YlREbGRUN1gxLWd3YUVlOWlKbDhnczdaWQ",
-      "publishedAt": "2026-12-08T08:00:00.000Z",
-      "image": "https://www.thesun.ie/wp-content/uploads/sites/3/2026/12/stunning-aerial-view-side-ancient-1128381326.jpg?quality=90&strip=all&w=1920&h=1080&crop=1",
-      "imageAlt": "An image collage containing 3 images, Image 1 shows Aerial view of Side Ancient City in Antalya, showing its peninsula location, ruins, harbor, and coastline, Image 2 shows An aerial view of the Sun City Apartments complex, featuring a large outdoor swimming pool surrounded by palm trees, sun loungers, and multi-story hotel buildings with orange-tiled roofs, Image 3 shows Sun City Apartments with a swimming pool and water slide in Turkey",
-      "loadedAt": "2026-12-20T10:56:48Z",
-      "keywords": [
-        "Türkiye",
-        "Culture",
-        "Air Travel"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": []
-    },
-    {
       "id": "ea117ce9df229e56",
       "sourceId": "google-news-turkiye",
       "title": "Ömer Karaca calls on Türkiye to subsidize Germany flights",
@@ -663,29 +555,6 @@
         "turkiye"
       ],
       "places": []
-    },
-    {
-      "id": "a3d92fa72e14f050",
-      "sourceId": "google-news-turkiye",
-      "title": "KATA Leads Kenya’s Travel Trade Representation at TTI İzmir Türkiye 2026",
-      "url": "https://katakenya.org/kata-leads-kenyas-travel-trade-representation-at-tti-izmir-turkiye-2026/",
-      "summary": "",
-      "publisher": "Kenya Association of Travel Agents",
-      "publisherUrl": "https://katakenya.org",
-      "via": "CBMimgFBVV95cUxOOE9mWDcxemQ4bVRsdWhBdFpHQ095ZlRQSmVIZ0ppQlJvVUEyZ0wwbjRPcjRhVlBpRUhXRGZsd3ZlY3pvTHpuSnQyUEJhSUpIbjYwdkdIU2dwbkh5aFZzbXJSbzg0cnlmYkNIVTJkVmxBM003VUVDbEpZcmhGSkVsR3pWMTdRa2pHQ18xWk9SRUFWbjlrTFBUcWVB",
-      "publishedAt": "2026-12-04T14:14:35.000Z",
-      "loadedAt": "2026-12-18T11:28:34Z",
-      "keywords": [
-        "Kenya",
-        "Türkiye"
-      ],
-      "destinations": [
-        "turkiye",
-        "kenya"
-      ],
-      "places": [
-        "İzmir"
-      ]
     },
     {
       "id": "825caf88278fc3bb",
@@ -794,29 +663,6 @@
       "places": []
     },
     {
-      "id": "60a0a8776be4832e",
-      "sourceId": "google-news-turkiye",
-      "title": "Paloma Diamond Awards put Belgium–Türkiye tourism ties in the spotlight",
-      "url": "https://traveltomorrow.com/paloma-diamond-awards-put-belgium-turkiye-tourism-ties-in-the-spotlight/",
-      "summary": "Paloma Hotels Group honoured its leading Belgian travel partners at the 15th Paloma Diamond Awards on 1 December 2026 at Egmont Palace in Brussels. The ceremony […]",
-      "publisher": "Travel Tomorrow",
-      "publisherUrl": "https://traveltomorrow.com",
-      "via": "CBMioAFBVV95cUxPR0JXQ0luN3BYcm1WU1dmd3duMmpsUkRwajV6SVlzQktZeUlLWDI1akNvdXBJeERFd2VFU1JaaGQ3b29jY1Y5OFJlZ0wwdkVNNW9DVXBpM3BJbllzdFVmZTBwMThfMC1qUlZ2SDlaR2Z0eG9ZQkNaV3FlNXV6OHJ5TzFFM2RCNUk4bjdFbVBFNEFTcVFHSjVfLVJpOXRaUU5v",
-      "publishedAt": "2026-12-02T08:00:00.000Z",
-      "image": "https://traveltomorrow.com/wp-content/uploads/2026/12/PalomaDiamondAwards-7-scaled.jpg#189521",
-      "loadedAt": "2026-12-19T10:53:47Z",
-      "keywords": [
-        "Belgium",
-        "Türkiye",
-        "Brussels",
-        "Hotels"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": []
-    },
-    {
       "id": "03ce2f00b29bb0c1",
       "sourceId": "google-news-turkiye",
       "title": "Yağcı: Türkiye is getting the price its tourism deserves",
@@ -830,49 +676,6 @@
       "imageAlt": "Yağcı: Türkiye is getting the price its tourism deserves",
       "loadedAt": "2026-12-20T10:56:48Z",
       "keywords": [
-        "Türkiye"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": []
-    },
-    {
-      "id": "c08d9e0f88e3f70e",
-      "sourceId": "google-news-turkiye",
-      "title": "Travel Agencies Receive Government Payment For Bringing Tourists To Turkey Via Certain Airports During April And May 2016",
-      "url": "https://www.legal500.com/intelligence/turkey/corporate-commercial-law/travel-agencies-receive-government-payment-for-bringing-tourists-to-turkey-via-certain-airports-during-april-and-may-2016",
-      "summary": "Qualifying travel agencies which bring tourists to Turkey via certain airports during April and May 2016 will receive US $6,000 per flight from the Ministry of…",
-      "publisher": "Legal 500",
-      "publisherUrl": "https://www.legal500.com",
-      "via": "CBMimwJBVV95cUxPc0VVS2JreFgzRXNOd05Rb3RFc01UTnViTUVtaE01Z3JDRzloZms0ZXdYbmh2bjAxQktxOVhMRHd2MzFrMWEwanRlSzEwVkNCLVBvdUFmaDdla2x5TndSSFBWSEswcW5kRWJLU3dQenA1SEkyckJrMDVjMzBmM2F6dDRhOUdMXzRhTzRMTUZvWHhCQ0p2SmVBMHVKTHJ5MmdOWEo0SHhtMFRtRXNrQ2JsMXB6eEQxeFZndE9JUWN3NHNxV21rSDFwVVBFZFlUcDBsRjVJNXdGV0tpUGllSWFuM2RiWWx0RnFjelRZejNzcDA0TGZfYTNsckV2aElaTi1yWXVBa0NfYTdHU0JqQUlFanJvZFRLbzFVQjdv",
-      "publishedAt": "2026-12-02T07:35:59.000Z",
-      "image": "https://www.legal500.com/assets/dynamic/8c50594199d13712de48713a0a4a8f935fd100c6ea37a786061bf20655d09ccd/ma-main-stacked-logo-black-transparent.png",
-      "loadedAt": "2026-12-16T01:23:40Z",
-      "keywords": [
-        "Türkiye",
-        "Air Travel"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": []
-    },
-    {
-      "id": "cfe967c177814400",
-      "sourceId": "google-news-turkiye",
-      "title": "Turkey Has Become Nigeria’s Main Destination for Medical Travel – Here’s Why",
-      "url": "https://www.thisdaylive.com/2026/12/01/turkey-has-become-nigerias-main-destination-for-medical-travel-heres-why-2/",
-      "summary": "",
-      "publisher": "THISDAYLIVE",
-      "publisherUrl": "https://www.thisdaylive.com",
-      "via": "CBMitAFBVV95cUxOQ1lVWlNSRDMtRjFvZjlzeWtGMlp2blpOcEh1UWFzZDN6MFM0bVRCYWpMLW1yWkoxWDAySFBia281LWhBNjM3QlR3Smlwb2RFM2tac2N5WVZTdDJhTW9iVDF0Y3ExTTFwNHZsSG5mQVpueU01cTZJUlJXWUxtQ2xDUzNKUDh6dzBBclhKa2dYT3FaWHdJQ0g0YTN4ajBmdTU0Q0JKLXQzT0w4WXJ0TDhrMTlVdzY",
-      "publishedAt": "2026-12-01T08:00:00.000Z",
-      "image": "https://global.ariseplay.com/amg/www.thisdaylive.com/uploads/1-561.png",
-      "loadedAt": "2026-12-23T12:30:13Z",
-      "updatedAt": "2026-12-24T08:37:57Z",
-      "keywords": [
-        "Nigeria",
         "Türkiye"
       ],
       "destinations": [
@@ -990,28 +793,6 @@
       "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/11/27/thumbs_b_c_e2ff4cfc04344e5b872eba92fa47821d.jpg",
       "imageAlt": "Türkiye suspends visa exemption for Montenegrin citizens holding ordinary passports",
       "loadedAt": "2026-12-15T08:28:53Z",
-      "keywords": [
-        "Montenegro",
-        "Türkiye"
-      ],
-      "destinations": [
-        "turkiye",
-        "montenegro"
-      ],
-      "places": []
-    },
-    {
-      "id": "ab6f00e094c234f3",
-      "sourceId": "google-news-turkiye",
-      "title": "Turkey suspends visa-free travel for Montenegrin citizens",
-      "url": "https://www.turkishminute.com/2026/11/27/turkey-suspends-visa-free-travel-for-montenegrin-citizens/",
-      "summary": "Turkey suspended visa-free entry for Montenegrin citizens possessing ordinary passports on Friday, following Montenegro’s decision to require visas for Turkish nationals from November 1. The decision, signed by President Recep Tayyip Erdoğan and published in Turkey’s Official Gazette on November…",
-      "publisher": "Turkish Minute",
-      "publisherUrl": "https://www.turkishminute.com",
-      "via": "CBMioAFBVV95cUxPN2VzSTZ6T21kMkpvTi1xVTRYTkwyVzE3ZHhLRi1hTFdGYk5IeXJ1aXY5Rkwyb1ZUdi1ZcHk1c3VXcVpCa0paZk14bDNYZWwyeUlpRXNDZ1RXWGZjMmlzSU5pMFVBZ1Q5UktFNW9HcWw5eVFYSjliNEVmeVh6RkV2aEtXdEFmS0VEa2pVYVRzVjlRS0VfUjV0SWtxN0RKVWN20gGmAUFVX3lxTFBMMmkwSEdTMnRHWnFpeHVKemdOekFYU0xuNGstbUFmVjUyWV9TQWMtY3J2eGp3UGlFeC12X0U1N2hIall2Qjg2bXdfQ3dCelZ1RVkxSGhSVWhEa2Q4anBOYmZJWU9IcG43TVFVcXBEa0RSUHE1eW1ncjNockhSaFBEZDhzTFVNb2pBaVhZWlh3MkdmTEgzZGd4YnJKNWRlcm1FcmxVaVE",
-      "publishedAt": "2026-11-27T08:00:00.000Z",
-      "image": "https://www.turkishminute.com/wp-content/uploads/2026/06/AFP__20091219__Par2957769__v2003__MidRes__SerbiaEuVisa.jpg",
-      "loadedAt": "2026-12-23T12:30:13Z",
       "keywords": [
         "Montenegro",
         "Türkiye"
