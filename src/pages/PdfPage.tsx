@@ -148,13 +148,14 @@ export const PdfPage: React.FC<{ onNavigate: (path: string) => void }> = ({ onNa
                     <div className="flex min-w-0 flex-1 flex-col">
                       <h2 className="font-display text-base font-bold leading-snug text-foreground">{post.title}</h2>
                       <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p>
+                      {/* Phones: reading online is the main action, since a PDF page does not fit a small screen. */}
                       <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 text-sm font-semibold text-primary">
                         <a
                           href={articlePdfPath(post.slug)}
                           target="_blank"
                           rel="noopener"
                           aria-label={`Download PDF: ${post.title}`}
-                          className="inline-flex items-center gap-1.5 py-1 underline-offset-4 hover:underline"
+                          className="order-last inline-flex min-h-10 items-center gap-1.5 underline-offset-4 hover:underline sm:order-first sm:min-h-0 sm:py-1"
                         >
                           <FileDown className="size-4" aria-hidden="true" />
                           Download PDF
@@ -167,7 +168,7 @@ export const PdfPage: React.FC<{ onNavigate: (path: string) => void }> = ({ onNa
                             onNavigate(`/blog/${post.slug}`);
                           }}
                           aria-label={`Read online: ${post.title}`}
-                          className="py-1 text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                          className="inline-flex min-h-10 items-center rounded-md bg-primary px-4 text-primary-foreground sm:min-h-0 sm:rounded-none sm:bg-transparent sm:px-0 sm:py-1 sm:text-muted-foreground sm:underline-offset-4 sm:hover:text-foreground sm:hover:underline"
                         >
                           Read online
                         </a>
