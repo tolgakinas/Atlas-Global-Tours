@@ -12,17 +12,15 @@ import {
   Smile,
   Map
 } from 'lucide-react';
-import { useTours } from '../context/ToursContext';
 import { ExternalReviews } from '../components/ExternalReviews';
 import { EXTERNAL_REVIEWS } from '../data/externalReviews';
-import { TikTokIcon, LinkedInIcon } from '../components/Footer';
+import { SocialLinksCard } from '../components/SocialLinksCard';
 import {
   ABOUT_CULTURE,
   ABOUT_HERO,
   ABOUT_IMPACT_STATS,
   ABOUT_PILLARS,
   ABOUT_RESPONSIBLE,
-  ABOUT_SOCIAL,
   ABOUT_STORY,
   ABOUT_TESTIMONIALS,
   type RichText,
@@ -45,8 +43,6 @@ const Rich: React.FC<{ text: RichText; strongClass: string }> = ({ text, strongC
 );
 
 export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
-  const { siteContent } = useTours();
-
   return (
     <div className="min-h-screen bg-background">
       {/* Hero Header */}
@@ -125,38 +121,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               );
             })}
 
-            {/* Connect on TikTok and LinkedIn */}
-            <div className="rounded-xl border border-border bg-card p-6 shadow-sm space-y-3">
-              <span className="eyebrow text-primary text-[0.6875rem]">{ABOUT_SOCIAL.eyebrow}</span>
-              <h3 className="font-display text-base font-bold text-foreground">
-                {ABOUT_SOCIAL.heading}
-              </h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                {ABOUT_SOCIAL.text}
-              </p>
-              <div className="flex flex-wrap gap-2.5 pt-1">
-                <a
-                  href={siteContent.tiktokUrl || 'https://www.tiktok.com/@atlasglobaltours'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-border bg-muted/40 hover:bg-black hover:border-[#25F4EE] hover:text-[#25F4EE] px-3.5 py-2 text-xs font-semibold text-foreground transition-all cursor-pointer shadow-xs"
-                  title="Follow Atlas Global Tours on TikTok"
-                >
-                  <TikTokIcon className="size-3.5 text-[#25F4EE]" />
-                  <span>Follow on TikTok</span>
-                </a>
-                <a
-                  href={siteContent.linkedinUrl || 'https://www.linkedin.com/company/atlas-global-tours'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-border bg-muted/40 hover:bg-[#0A66C2] hover:border-[#0A66C2] hover:text-white px-3.5 py-2 text-xs font-semibold text-foreground transition-all cursor-pointer shadow-xs"
-                  title="Connect with Atlas Global Tours on LinkedIn"
-                >
-                  <LinkedInIcon className="size-3.5" />
-                  <span>Connect on LinkedIn</span>
-                </a>
-              </div>
-            </div>
+            <SocialLinksCard />
           </div>
         </div>
       </section>
