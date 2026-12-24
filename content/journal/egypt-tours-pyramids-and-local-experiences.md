@@ -32,7 +32,7 @@ Short of time? There is a [four-hour Giza tour with a local guide](/tours/cairo-
 
 Why cooking? Because it gives strangers something to do with their hands. Conversation at a table can be stiff for the first half hour. Ask someone to roll vine leaves and it goes much faster.
 
-Home food is also different from what hotels serve. Expect dishes built on beans, rice, greens, garlic and patience. *Koshary*, the national plate of lentils, rice, pasta and fried onions, is street food you should try on your own. *Molokhia*, a green soup that divides visitors sharply, belongs to the home.
+Home food is also different from what hotels serve. Expect dishes built on beans, rice, greens, garlic and patience. [*Koshary*](/blog/egypt-food-guide), the national plate of lentils, rice, pasta and fried onions, is street food you should try on your own. *Molokhia*, a green soup that divides visitors sharply, belongs to the home.
 
 Historic Cairo fits around this. Our tour leader picks the moment for it, since traffic and prayer times change from day to day. Go for the lanes as much as for the monuments: bread carried on a tray above the crowd, tea arriving at a shop that did not appear to order any.
 

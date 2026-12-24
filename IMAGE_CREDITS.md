@@ -252,6 +252,8 @@ Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal
 | `public/journal/turkish-hammam-guide-interior.webp` | [cd18c014-b63c-418c-8b78-eda42b5ff20e](https://app.envato.com/photos/cd18c014-b63c-418c-8b78-eda42b5ff20e) | Envato Elements, licence 48bee065-df9a-4cb4-b86b-4f0059dda7d0, cropped |
 | `public/journal/jordan-food-guide.webp` | [bfd5482c-c056-4b7e-84d8-58868e5f258c](https://app.envato.com/photos/bfd5482c-c056-4b7e-84d8-58868e5f258c) | Envato Elements, licence eecbf378-e10b-4e23-8692-dd56b1548721, resized |
 | `public/journal/jordan-food-guide-hummus.webp` | [9c3b69dd-460d-4ed0-9ede-60ab3fa0b25d](https://app.envato.com/photos/9c3b69dd-460d-4ed0-9ede-60ab3fa0b25d) | Envato Elements, licence 61329309-cfff-4303-8564-193153724ea0, resized |
+| `public/journal/egypt-food-guide.webp` | [d3f28725-d720-4482-89a3-b5e3eece82b0](https://app.envato.com/photos/d3f28725-d720-4482-89a3-b5e3eece82b0) | Envato Elements, licence 1cc218ed-a0e3-4fd6-8ae4-b82e0d834035, resized |
+| `public/journal/egypt-food-guide-ful.webp` | [2b59d5e9-5c40-4a08-aac0-ac1c9b795258](https://app.envato.com/photos/2b59d5e9-5c40-4a08-aac0-ac1c9b795258) | Envato Elements, licence c0385df3-6841-4bfc-a598-e14deddd9cb8, resized |
 | `public/journal/morocco-in-november-fes-tannery.webp` | see `fes-tannery.webp` above | cropped copy of `public/images/envato/fes-tannery.webp` |
 
 ## Booking resources page

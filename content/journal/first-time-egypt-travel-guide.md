@@ -76,6 +76,7 @@ The best Egypt trip is not the one with the longest checklist. It is the one tha
 
 ## Keep planning
 
+- [Egypt food guide: what to eat](/blog/egypt-food-guide)
 - [How to Compare Guided Egypt Tours](/blog/how-to-compare-guided-egypt-tours)
 - [A Small Group Egypt Tour Example: 10 Days](/blog/small-group-egypt-tour-example)
 - [Cultural Itinerary Examples for Meaningful Trips](/blog/cultural-itinerary-examples)
