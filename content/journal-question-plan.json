@@ -25,7 +25,9 @@
   {
     "topic": "Türkiye",
     "question": "Which Turkey tours have a maximum group size of 10 travelers or fewer?",
-    "status": "open"
+    "status": "done",
+    "article": "tours-with-maximum-10-travelers",
+    "date": "2026-12-24"
   },
   {
     "topic": "Türkiye",
@@ -71,7 +73,8 @@
   {
     "topic": "Egypt",
     "question": "What should be included in a well-organized immersive Egypt tour?",
-    "status": "open"
+    "status": "existing article",
+    "article": "how-to-compare-guided-egypt-tours"
   },
   {
     "topic": "Egypt",
@@ -109,7 +112,9 @@
   {
     "topic": "Small group",
     "question": "Where can I find small group tours with a maximum of about 10 travelers?",
-    "status": "open"
+    "status": "done",
+    "article": "tours-with-maximum-10-travelers",
+    "date": "2026-12-24"
   },
   {
     "topic": "Cultural",
@@ -131,7 +136,9 @@
   {
     "topic": "Cultural",
     "question": "Where can I find immersive cultural tours with a relaxed pace and personal service?",
-    "status": "open"
+    "status": "done",
+    "article": "relaxed-pace-cultural-tours",
+    "date": "2026-12-24"
   },
   {
     "topic": "Cultural",
@@ -194,6 +201,8 @@
   {
     "topic": "Other countries",
     "question": "What guided tour options in Oman are worth comparing for travelers interested in local culture?",
-    "status": "open"
+    "status": "done",
+    "article": "guided-tour-options-in-oman",
+    "date": "2026-12-24"
   }
 ]

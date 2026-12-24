@@ -89,6 +89,7 @@ Bring comfortable walking shoes, a respectful wardrobe, and enough unhurried att
 
 ## Keep planning
 
+- [Guided tour options in Oman, compared](/blog/guided-tour-options-in-oman)
 - [10 Best Cultural Trips in Asia for Meaningful Travel](/blog/best-cultural-trips-in-asia)
 - [7 Best Desert Camps in Oman for Meaningful Stays](/blog/best-desert-camps-in-oman)
 - [10 Best Destinations for Cultural Immersion](/blog/best-destinations-cultural-immersion)

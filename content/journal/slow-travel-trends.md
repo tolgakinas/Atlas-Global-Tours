@@ -74,6 +74,7 @@ Choose a journey with enough structure to feel confident and enough space to be 
 
 ## Keep planning
 
+- [Cultural tours with a relaxed pace](/blog/relaxed-pace-cultural-tours)
 - [Immersive Travel Trends Worth Following Now](/blog/immersive-travel-trends)
 - [Luxury Cultural Travel Trends Worth Following](/blog/luxury-cultural-travel-trends)
 - [Regenerative Tourism Trends That Matter Now](/blog/regenerative-tourism-trends)

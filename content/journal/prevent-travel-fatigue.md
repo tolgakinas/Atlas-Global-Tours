@@ -64,4 +64,5 @@ Set a pace that lets the destination meet you halfway. You will return home with
 
 ## Keep planning
 
+- [Cultural tours with a relaxed pace](/blog/relaxed-pace-cultural-tours)
 - Browse all [small-group tours](/tours) with licensed local guides

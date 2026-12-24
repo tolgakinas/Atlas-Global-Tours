@@ -62,6 +62,7 @@ The right trip should leave you with stories worth retelling, not a need to reco
 
 ## Keep planning
 
+- [Cultural tours with a relaxed pace](/blog/relaxed-pace-cultural-tours)
 - [Solo cultural tours after 60](/blog/solo-cultural-tours-over-60)
 - [Why Nepal Guided Tours for Solo Travelers Work](/blog/nepal-guided-tours-solo-travelers)
 - [Small Group Guided Tours Japan Travelers Want](/blog/small-group-guided-tours-japan)

@@ -221,6 +221,15 @@ Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal
 | `public/journal/best-time-to-visit-egypt-aswan.webp` | SpeedStock | https://app.envato.com/photos/db2b9058-6848-424e-b084-c7c8ceccc217 (licence 6317f7c9-daa9-4a0c-aea0-e8ba351509ed) |
 | `public/journal/best-time-to-visit-morocco.webp` | Chatham172 | https://app.envato.com/photos/451f36db-97fa-4811-a31f-3d113ac1b2ce (licence d5790f0e-a084-46c3-a900-d534e35eb63a) |
 | `public/journal/best-time-to-visit-morocco-atlas.webp` | akophotography | https://app.envato.com/photos/d1d571f2-9ee7-4a00-a871-bb33b96981d6 (licence 4259dc26-476e-47bd-b9a1-d37c56c5ef1b) |
+| `public/journal/tours-with-maximum-10-travelers.webp` | africaimages | https://app.envato.com/photos/fc2009ec-7e9e-4004-9d6f-9aacd99d0d52 (licence f6c54e5e-83ef-43c0-a526-e008e625ff53) |
+| `public/journal/tours-with-maximum-10-travelers-road.webp` | africaimages | https://app.envato.com/photos/c40e6ee2-c392-425b-a2ab-00c3d0e45562 (licence ba18b505-dd69-4f60-bc3f-dd7fd275162f) |
+| `public/journal/tours-with-maximum-10-travelers-breakfast.webp` | cookelma | https://app.envato.com/photos/662292fb-833f-401a-87aa-c3a0023678e2 (licence cc3d36d2-351a-430f-9565-e58878e746d0) |
+| `public/journal/relaxed-pace-cultural-tours.webp` | fokkebok | https://app.envato.com/photos/4f92dcba-9794-488a-b35d-8b0d8c585147 (licence 34b3d8df-75e6-4d93-ba74-a784ecb4fbd8) |
+| `public/journal/relaxed-pace-cultural-tours-nile-sailing-boat.webp` | EwaStudio | https://app.envato.com/photos/434eef2f-86f9-4a80-8f95-ceed5454c7aa (licence 6048b981-b93d-4fb3-af90-e9e17d0b70c6) |
+| `public/journal/relaxed-pace-cultural-tours-cappadocia-terrace.webp` | GreensandBlues | https://app.envato.com/photos/c9b9aa3b-3f11-4687-81f3-e606dff44c20 (licence 6ee14414-c69b-42f0-b177-f840998a9527) |
+| `public/journal/guided-tour-options-in-oman.webp` | cavanimages | https://app.envato.com/photos/cfa8eb02-82b7-43df-aeea-c6c7a08ef704 (licence ec3e1ad4-8183-42e2-b119-774d9e5f77eb) |
+| `public/journal/guided-tour-options-in-oman-nizwa-souq.webp` | AltrendoImages | https://app.envato.com/photos/f1745349-f927-45e6-83de-6d5097fc6203 (licence 7003f6ac-8128-4ccc-8ced-13e965485262) |
+| `public/journal/guided-tour-options-in-oman-wahiba-sands.webp` | westend61 | https://app.envato.com/photos/3f65a53a-85d7-4950-aef3-b950ec77edd9 (licence 6da83ff0-2a4c-4874-97e9-a64e2233bd64) |
 | `public/journal/istanbul-to-cappadocia.webp` | gilitukha | https://app.envato.com/photos/8142da22-3505-4b6d-b062-73a49711fea7 (licence af2dda3c-8c4d-4114-be1b-fcbc88ea42c6) |
 | `public/journal/istanbul-to-cappadocia-rose-valley.webp` | High-Fliers | https://app.envato.com/photos/51e8bac1-d441-4d7a-a110-9f21f38a778b (licence e128779c-d918-4790-9e65-9db5ee3f2ac9) |
 | `public/journal/is-istanbul-safe.webp` | frimufilms | https://app.envato.com/photos/e4c00b95-92c9-4c83-81b1-c54c1da5a6f6 (licence 2eb6dd9e-a4dd-4a5f-b723-724e8a3caec4) |
