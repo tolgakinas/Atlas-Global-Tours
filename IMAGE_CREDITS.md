@@ -219,6 +219,8 @@ Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal
 | `public/journal/mount-nemrut-visitor-guide-heads.webp` | wirestock | https://app.envato.com/photos/88d8e419-7c5d-43ad-9e92-322d861c4830 (licence 6d39df28-7b98-408e-ab4d-1f3b1304937f) |
 | `public/journal/best-time-to-visit-egypt.webp` | BeeBonnet | https://app.envato.com/photos/011e6c5a-db9e-4a38-91d5-8a54bc254281 (licence 6777613a-1cd7-46b2-b3a1-1488bf8d739f) |
 | `public/journal/best-time-to-visit-egypt-aswan.webp` | SpeedStock | https://app.envato.com/photos/db2b9058-6848-424e-b084-c7c8ceccc217 (licence 6317f7c9-daa9-4a0c-aea0-e8ba351509ed) |
+| `public/journal/best-time-to-visit-morocco.webp` | Chatham172 | https://app.envato.com/photos/451f36db-97fa-4811-a31f-3d113ac1b2ce (licence d5790f0e-a084-46c3-a900-d534e35eb63a) |
+| `public/journal/best-time-to-visit-morocco-atlas.webp` | akophotography | https://app.envato.com/photos/d1d571f2-9ee7-4a00-a871-bb33b96981d6 (licence 4259dc26-476e-47bd-b9a1-d37c56c5ef1b) |
 
 ## World map (destinations page)
 

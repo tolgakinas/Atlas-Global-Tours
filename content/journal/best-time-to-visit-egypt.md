@@ -127,6 +127,7 @@ Read your government's advice before you book. In December 2026 the [US](https:/
 
 ## Keep planning
 
+- [Best time to visit Morocco](/blog/best-time-to-visit-morocco)
 - [First-time Egypt travel guide](/blog/first-time-egypt-travel-guide)
 - [The best Nile experiences in Egypt](/blog/best-egypt-nile-experiences)
 - [How to compare guided Egypt tours](/blog/how-to-compare-guided-egypt-tours)

@@ -52,7 +52,7 @@ That said, even experienced travelers often prefer small group travel here. Inde
 
 ## Timing, pace, and expectations
 
-Spring and fall are often the most comfortable seasons for broad Morocco itineraries, especially if your trip includes cities, desert regions, and the mountains. Summer can work, but interior temperatures can be intense. Winter brings cooler conditions and, depending on the region, a different kind of beauty. The best season depends on the route and your tolerance for heat or cold evenings.
+Spring and fall are often the most comfortable seasons for broad Morocco itineraries, especially if your trip includes cities, desert regions, and the mountains. Summer can work, but interior temperatures can be intense. Winter brings cooler conditions and, depending on the region, a different kind of beauty. [The best season](/blog/best-time-to-visit-morocco) depends on the route and your tolerance for heat or cold evenings.
 
 Pace matters just as much as season. Some travelers want a more active schedule with early starts and full sightseeing days. Others want more free time for wandering, shopping, or simply sitting with a coffee in a courtyard. Neither preference is wrong. The key is choosing a tour style that fits how you actually like to travel, not how you think you should travel.
 

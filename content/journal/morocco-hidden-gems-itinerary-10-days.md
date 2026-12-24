@@ -74,7 +74,7 @@ Fes can be overwhelming without guidance. Its medina is not simply a maze to nav
 
 The difference between a memorable journey and an exhausting one often comes down to a few decisions. Avoid changing hotels every night when possible, and build in two-night stays in Marrakech and the Sahara. Choose locally rooted experiences over generic shopping stops. Most importantly, remain flexible. Road conditions, seasonal heat, religious holidays, and local events can all shape the best version of a day.
 
-Travelers should also consider the season. Spring and fall offer generally comfortable conditions, though popular places can be busier. Winter brings crisp desert nights and possible snow in the mountains. Summer can work well for those prepared for heat, especially when the itinerary limits midday activity and uses well-chosen accommodations.
+Travelers should also consider [the season](/blog/best-time-to-visit-morocco). Spring and fall offer generally comfortable conditions, though popular places can be busier. Winter brings crisp desert nights and possible snow in the mountains. Summer can work well for those prepared for heat, especially when the itinerary limits midday activity and uses well-chosen accommodations.
 
 A small group is particularly well suited to this kind of route. With no large coach schedule to protect, there is more room for a longer conversation, an unplanned viewpoint, or a meal in a place too small for a crowd. At the same time, professional coordination provides reassurance across the country’s longer travel days.
 
