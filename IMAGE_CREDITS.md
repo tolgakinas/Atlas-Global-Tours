@@ -240,6 +240,15 @@ Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal
 | `public/journal/split-or-dubrovnik.webp` | tour gallery photo | cropped copy from `public/images/tours/immersive-balkans/` (Split old town and the Riva) |
 | `public/journal/croatia-or-montenegro.webp` | tour gallery photo | cropped copy from `public/images/tours/immersive-balkans/` (Bay of Kotor) |
 | `public/journal/croatia-or-montenegro-dubrovnik.webp` | tour gallery photo | cropped copy from `public/images/tours/immersive-balkans/` (Dubrovnik old port) |
+| `public/journal/morocco-in-december.webp` | tour gallery photo | cropped copy from `public/images/tours/immersive-morocco/` (Hassan II Mosque, Casablanca) |
+| `public/journal/morocco-in-december-lanterns.webp` | tour gallery photo | cropped copy from `public/images/tours/immersive-morocco/` (lantern shop, Marrakech) |
+| `public/journal/morocco-in-january.webp` | tour gallery photo | cropped copy from `public/images/tours/immersive-morocco/` (camel caravan, Merzouga) |
+| `public/journal/morocco-in-february.webp` | tour gallery photo | cropped copy from `public/images/tours/immersive-morocco/` (Outa el Hammam square, Chefchaouen) |
+| `public/journal/morocco-in-february-breakfast.webp` | tour gallery photo | cropped copy from `public/images/tours/immersive-morocco/` (Moroccan breakfast table) |
+| `public/journal/morocco-in-march.webp` | see `ait-benhaddou.webp` above | cropped copy of `public/images/envato/ait-benhaddou.webp` |
+| `public/journal/morocco-in-march-chefchaouen.webp` | see `chefchaouen-street.webp` above | cropped copy of `public/images/envato/chefchaouen-street.webp` |
+| `public/journal/morocco-in-november.webp` | see `sahara-camel-caravan.webp` above | cropped copy of `public/images/envato/sahara-camel-caravan.webp` |
+| `public/journal/morocco-in-november-fes-tannery.webp` | see `fes-tannery.webp` above | cropped copy of `public/images/envato/fes-tannery.webp` |
 
 ## World map (destinations page)
 

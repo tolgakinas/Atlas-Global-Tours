@@ -84,6 +84,8 @@ The best hidden gem is rarely a secret place with no other visitors. More often,
 
 ## Keep planning
 
+- [Morocco in November](/blog/morocco-in-november)
+- [Morocco in March](/blog/morocco-in-march)
 - [A Morocco Cultural Trip Example for 10 Days](/blog/morocco-cultural-trip-example)
 - [A Guide to Moroccan Riads for Thoughtful Travelers](/blog/guide-to-moroccan-riads)
 - [Egypt and Jordan Itinerary Example: 12 Days](/blog/egypt-and-jordan-itinerary-example)

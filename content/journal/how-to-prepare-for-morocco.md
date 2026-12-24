@@ -77,6 +77,8 @@ The most memorable moments in Morocco are not always the famous ones. They may b
 
 ## Keep planning
 
+- [Morocco in December](/blog/morocco-in-december)
+- [Morocco in January](/blog/morocco-in-january)
 - [Morocco Medina Guide for Confident Travelers](/blog/morocco-medina-guide-confident-travelers)
 - [Morocco Riad Review: Is a Medina Stay Right?](/blog/morocco-riad-review)
 - [What Morocco Tour Reviews Should Tell You](/blog/morocco-tour-reviews)
