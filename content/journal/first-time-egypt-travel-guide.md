@@ -20,7 +20,7 @@ October through April is generally the most comfortable period for sightseeing, 
 
 Shoulder months, particularly October, November, February, March, and April, can offer an appealing balance of manageable weather and fewer crowds. Summer can mean lower rates and quieter monuments, but the heat is serious. If you travel between May and September, plan early starts, long midday breaks, and light expectations for afternoons outdoors.
 
-Ramadan can be a memorable time to visit, with special evening energy and generosity around shared meals. It can also affect business hours and dining routines. That is not a reason to avoid it, but it is a reason to travel with flexibility and respect for local customs.
+Ramadan can be a memorable time to visit, with special evening energy and generosity around shared meals. It can also affect business hours and dining routines. That is not a reason to avoid it, but it is a reason to travel with flexibility and respect for local customs. For temperatures and dates, see our month-by-month guide to the [best time to visit Egypt](/blog/best-time-to-visit-egypt).
 
 ## Entry requirements, money, and trip protection
 

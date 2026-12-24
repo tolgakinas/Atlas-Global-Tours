@@ -68,6 +68,7 @@ Bring lightweight layers for cool mornings and air-conditioned interiors, sun pr
 
 ## Keep planning
 
+- [Best time to visit Egypt, month by month](/blog/best-time-to-visit-egypt)
 - [Pairing the pyramids with local life in Egypt](/blog/egypt-tours-pyramids-and-local-experiences)
 - [First Time Egypt Travel Guide for Confident Trips](/blog/first-time-egypt-travel-guide)
 - [A Small Group Egypt Tour Example: 10 Days](/blog/small-group-egypt-tour-example)

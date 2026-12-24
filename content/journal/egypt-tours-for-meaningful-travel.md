@@ -60,7 +60,7 @@ Finally, ask who will guide you on the ground. Egypt is best understood with loc
 
 ## When to Go to Egypt
 
-October through April is generally the most comfortable season for Egypt tours, with cooler temperatures that make extensive sightseeing easier. December and January are especially popular, so booking early is wise if you have limited travel dates.
+October through April is generally the most comfortable season for Egypt tours (see the [best time to visit Egypt](/blog/best-time-to-visit-egypt), month by month), with cooler temperatures that make extensive sightseeing easier. December and January are especially popular, so booking early is wise if you have limited travel dates.
 
 May, September, and early October can offer fewer crowds and sometimes better availability, but daytime heat may be significant. Summer travel is possible, particularly with early morning site visits and well-air-conditioned accommodations, though it is best suited to travelers who tolerate heat well.
 

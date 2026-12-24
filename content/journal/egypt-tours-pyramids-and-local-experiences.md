@@ -78,7 +78,7 @@ People who like depth should resist the longer trip and spend extra days in Cair
 
 ## When to go
 
-October to April is the season for both tours. Midday in Luxor in July is no place for a tomb visit. December and January bring cool evenings on deck and the biggest crowds at Giza, so November and March are a good compromise.
+October to April is the season for both tours. Midday in Luxor in July is no place for a tomb visit. December and January bring cool evenings on deck and the biggest crowds at Giza, so November and March are a good compromise. Our guide to the [best time to visit Egypt](/blog/best-time-to-visit-egypt) compares every month.
 
 ## Frequently asked questions
 

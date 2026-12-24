@@ -73,6 +73,7 @@ Pack with respect, leave room for flexibility, and let Egypt itself be the most 
 
 ## Keep planning
 
+- [Best time to visit Egypt, month by month](/blog/best-time-to-visit-egypt)
 - [Egypt Tour Review for Small-Group Travelers](/blog/egypt-tour-review-small-group-travelers)
 - [Egypt Tours for Travelers Who Want More Than Photos](/blog/egypt-tours-for-meaningful-travel)
 - [Why Small Group Egypt Tours Work Better](/blog/why-small-group-egypt-tours-work-better)
