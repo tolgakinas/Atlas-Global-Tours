@@ -35,7 +35,7 @@ The other reason to stop is the Zeugma Mosaic Museum. Its Roman floors were resc
 
 In the 1st century BC, Antiochus I of Commagene ordered a tomb on top of a mountain more than 2,000 meters high and had statues of himself placed among the gods. The heads have since fallen from their bodies and sit upright in the gravel. It is [a World Heritage Site](https://whc.unesco.org/en/list/448/), and also slightly comic, which the king would have hated.
 
-You go up for sunset. Take a warm layer even in June, because the wind does not care what the weather was like in the valley.
+You go up for sunset, and only when the road is free of snow: our [Mount Nemrut guide](/blog/mount-nemrut-visitor-guide) has the season. Take a warm layer even in June, because the wind does not care what the weather was like in the valley.
 
 ### Divriği: a doorway worth a long detour
 

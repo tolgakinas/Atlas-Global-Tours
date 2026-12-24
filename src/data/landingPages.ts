@@ -168,6 +168,7 @@ export const LANDING_PAGES: LandingPage[] = [
     ],
     related: [
       { label: 'Göbekli Tepe guide: a practical plan for visiting', href: '/blog/gobeklitepe-tours-and-eastern-turkey-itinerary-guide' },
+      { label: 'Mount Nemrut: season, sunrise or sunset, and the walk', href: '/blog/mount-nemrut-visitor-guide' },
       { label: 'Karahan Tepe: how to visit the sister site', href: '/blog/karahan-tepe-visitor-guide' },
       { label: 'A food guide to Gaziantep and Urfa', href: '/blog/culinary-journey-gaziantep-urfa' },
       { label: 'The best time to visit Türkiye', href: '/blog/best-time-to-visit-turkey' },
