@@ -277,7 +277,7 @@ export const HOME_FAQS: HomeFaqItem[] = [
   {
     question: 'Are departures guaranteed and suitable for solo travelers?',
     answer:
-      'Yes. Every departure is guaranteed and runs even if only one person has booked. Solo travelers are welcome and pay the single supplement for a room of their own on multi-day tours.',
+      'Yes. Every departure is guaranteed and runs even if only one person has booked. Solo travelers are welcome and pay the single supplement for a room of their own on multi-day tours. You can ask to share a twin room, and the supplement applies if we cannot find a roommate.',
   },
   {
     question: 'How far in advance can I book a day tour or multi-day tour?',

@@ -582,7 +582,7 @@ export const TourComparisonModal: React.FC<TourComparisonModalProps> = ({
                           {tour.tour_type === 'day' ? (
                             <span>No single supplement on day tours</span>
                           ) : (
-                            <span>+{tour.single_supplement_percent || 15}% for private single room; free twin-share match available</span>
+                            <span>+{tour.single_supplement_percent || 15}% for a private single room; no supplement if we match you with a roommate</span>
                           )}
                         </div>
                       ))}

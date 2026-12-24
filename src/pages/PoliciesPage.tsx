@@ -313,6 +313,12 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({
                         Unless expressly stated otherwise in writing: international flights, mandatory personal comprehensive travel insurance, visa and consular fees, optional hot air ballooning or elective excursions, personal discretionary expenses, alcoholic beverages, and personal tips/gratuities.
                       </p>
                     </div>
+                    <div>
+                      <h4 className="font-semibold text-foreground text-sm">2.4 Single Supplement & Twin Share</h4>
+                      <p>
+                        On multi-day tours, a traveler who has a room to themselves pays the single supplement shown on the tour page. A traveler who books alone can request twin share with another traveler of the same gender and pays no supplement if we find a match. If we cannot find a roommate, you have a room of your own and the single supplement applies. We tell you before your final payment is due, and the supplement is added to your balance.
+                      </p>
+                    </div>
                   </div>
                 </div>
 
