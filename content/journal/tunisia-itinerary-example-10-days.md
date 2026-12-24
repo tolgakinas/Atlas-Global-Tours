@@ -58,6 +58,10 @@ Tozeur offers a welcome change of pace after the road. Walk through the old quar
 
 Use a capable local driver and vehicle for a day exploring the mountain oases near Chebika, Tamerza, and Mides. Water, palms, rocky gorges, and open desert meet in a landscape that seems designed to challenge assumptions about the Sahara. These areas are also tied to Amazigh heritage and to the practical ingenuity required to live in a dry environment.
 
+**Check travel advice before you plan this day.** All three oases are close to the Algerian border: by our map measurement, Mides is about 5 km away, Tamerza 8 km and Chebika 13 km. As of December 2026, the [US State Department](https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tun.html) advises against all travel within 16 km of that border, apart from the towns of Tabarka and Ain Draham. The [UK government](https://www.gov.uk/foreign-travel-advice/tunisia/regional-risks) advises against all but essential travel within 10 km of this stretch, which covers Mides and Tamerza. Going against your government’s advice can cancel your travel insurance.
+
+If you would rather stay outside those zones, spend the day in Tozeur’s old town and palm groves instead. Our [14-day Tunisia itinerary](/blog/tunisia-itinerary-14-days) does this, and lists the other areas to check.
+
 Some travelers prefer a more active day with short walks near the gorges. Others favor scenic stops and a slower lunch. Both approaches work, but comfortable shoes, sun protection, and plenty of water are essential.
 
 ### Day 8: Matmata and a Desert Overnight
