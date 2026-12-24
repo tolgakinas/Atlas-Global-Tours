@@ -76,6 +76,7 @@ Traveling alone does not have to mean figuring everything out alone. The right t
 
 ## Keep planning
 
+- [Solo travel tours for women](/solo-travel-tours-for-women)
 - [Visa Requirements Morocco for U.S. Travelers](/blog/visa-requirements-morocco-us-travelers)
 - [12 Best Destinations for Solo Travelers Abroad](/blog/best-destinations-for-solo-travelers)
 - [Can Solo Travelers Join Tours? What to Know](/blog/can-solo-travelers-join-tours)

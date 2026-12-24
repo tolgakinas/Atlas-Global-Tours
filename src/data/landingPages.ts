@@ -1,7 +1,7 @@
 /**
  * Topic landing pages (/gobekli-tepe-tours, /turkey-train-tours,
  * /seven-churches-tours, /balkans-tours,
- * /north-africa-tours): one page per search topic, listing the tours that
+ * /north-africa-tours, /solo-travel-tours-for-women): one page per search topic, listing the tours that
  * cover it with a practical guide and FAQ.
  *
  * Rendered by src/pages/LandingPage.tsx, in the no-JS HTML by
@@ -540,6 +540,166 @@ export const LANDING_PAGES: LandingPage[] = [
       { label: 'Morocco: a 10-day hidden gems itinerary', href: '/blog/morocco-hidden-gems-itinerary-10-days' },
       { label: 'Tunisia’s best Roman archaeology sites', href: '/blog/top-tunisia-roman-archaeology-sites' },
       { label: 'Immersive Egypt & Jordan tour', href: '/tours/immersive-egypt-jordan' },
+      { label: 'All multi-day tours', href: '/tours' },
+    ],
+  },
+  {
+    slug: 'solo-travel-tours-for-women',
+    destination: 'morocco',
+    alsoIn: ['egypt', 'jordan', 'tunisia', 'armenia', 'georgia', 'azerbaijan'],
+    eyebrow: 'Traveling on your own',
+    heading: 'Solo Travel Tours for Women',
+    seoTitle: 'Solo Travel Tours for Women: Local Guides',
+    description:
+      'Small group tours for women traveling solo: local guides, max 10 guests and a private room or a same-gender twin share. Compare 6 cultural trips.',
+    intro: [
+      'Six of our tours suit women who travel alone and want real cultural contact: Morocco, Egypt, Jordan, Tunisia, the Caucasus and western Türkiye. Each has a local or professional guide, no more than 10 travelers, and a cooking class or a meal with a local family. You can book a private room, or share a twin room with another woman.',
+      'These are mixed groups, not women-only departures. You may travel with couples, friends and other solo guests. If you want a trip only for women, we can plan a private one for you and your friends.',
+    ],
+    tourSlugs: [
+      'immersive-morocco',
+      'immersive-jordan',
+      'immersive-egypt',
+      'immersive-tunisia',
+      'immersive-georgia-armenia-azerbaijan',
+      'immersive-aegean-turkiye-culinary-cultural-tour',
+    ],
+    toursHeading: 'Cultural tours that suit solo women',
+    compare: {
+      heading: 'Compare the six tours',
+      intro:
+        'All six have a maximum of 10 travelers. The biggest differences for a solo traveler are the length, how you get from the airport on day one, and how much time you spend with local people.',
+      tours: [
+        {
+          slug: 'immersive-morocco',
+          startEnd: 'Starts in Casablanca; ends in Marrakech',
+          route: 'Casablanca, Rabat, Chefchaouen, Fes, Midelt, Merzouga, Todra Gorge, Dades Valley, Ait Benhaddou, Marrakech',
+          transport: 'Airport transfer on arrival, then a private air-conditioned vehicle',
+          included: 'Family lunches in Rabat and near Tinghir, cooking class in a Fes riad, women’s rosewater cooperatives, licensed local guide',
+        },
+        {
+          slug: 'immersive-jordan',
+          startEnd: 'Starts and ends in Amman',
+          route: 'Amman, Jerash, Ajloun, Wadi Rum, Petra, Shobak, Dead Sea',
+          transport: 'Airport transfers on arrival and departure, private air-conditioned vehicle',
+          included: 'Jordanian cooking class, a night at a Wadi Rum camp, a free day in Amman, licensed local guide',
+        },
+        {
+          slug: 'immersive-egypt',
+          startEnd: 'Starts and ends in Cairo',
+          route: 'Cairo, Giza, Aswan, Abu Simbel, Kom Ombo, Edfu, Luxor, Hurghada',
+          transport: 'Airport transfer on arrival, two domestic flights, a dahabia on the Nile and a private minibus',
+          included: 'Cooking class and homemade meal with a Cairo family, welcome dinner, licensed guide',
+        },
+        {
+          slug: 'immersive-tunisia',
+          startEnd: 'Starts and ends at Tunis airport',
+          route: 'Hammamet, Carthage, Sidi Bou Said, Tunis, Dougga, Matmata, Ksar Ghilane, Tozeur, Kairouan, El Jem, Sousse',
+          transport: 'Airport transfers on arrival and departure, private transport',
+          included: 'Lunch with a Tunisian family, all breakfasts and dinners, licensed local guide for 6 days',
+        },
+        {
+          slug: 'immersive-georgia-armenia-azerbaijan',
+          startEnd: 'Starts in Yerevan, Armenia; ends in Baku, Azerbaijan',
+          route: 'Yerevan, Garni, Geghard, Haghpat, Kakheti, Tbilisi, Kazbegi, Gori, Uplistsikhe, Baku',
+          transport: 'Airport transfer on arrival, private minibus and a flight from Tbilisi to Baku',
+          included: 'Cooking class, dinners with two local families, licensed local guide',
+        },
+        {
+          slug: 'immersive-aegean-turkiye-culinary-cultural-tour',
+          startEnd: 'Starts in Istanbul; ends at Istanbul airport',
+          route: 'Istanbul, Gallipoli, Troy, Ephesus, Pamukkale, Antalya',
+          transport: 'You meet the guide at the hotel; private minibus and a flight back to Istanbul',
+          included: 'Cooking class and dinner with a local chef, an evening in a meyhane, 4 dinners in all, professional guide',
+        },
+      ],
+    },
+    sections: [
+      {
+        heading: 'Which tour should you choose?',
+        items: [
+          { name: 'Your first trip alone: Jordan', text: 'One week, one country, and airport transfers both ways. The free day in Amman lets you try being on your own after five days with the group.' },
+          { name: 'Meeting local women: Morocco', text: 'You eat with families in Rabat and near Tinghir, and visit women’s cooperatives that make rosewater in the Dades Valley.' },
+          { name: 'Ancient history: Egypt', text: 'You cook with a family in Cairo on day two, then spend four nights on a traditional sailing boat on the Nile.' },
+          { name: 'Fewest meals alone: Tunisia', text: 'Breakfast and dinner are included every day, so you never have to look for a table for one in the evening.' },
+          { name: 'Three countries: the Caucasus', text: 'You share dinner with an Armenian family and a Molokan family, then continue to Georgia’s wine country and Baku.' },
+          { name: 'Food: western Türkiye', text: 'A cooking class near Ephesus, Ezine cheese by Troy, and a meyhane evening of small shared plates.' },
+        ],
+      },
+      {
+        heading: 'Private room or shared room',
+        items: [
+          { name: 'Private room', text: 'You have a room to yourself for the whole tour and pay a single supplement. The booking page shows the amount before you book.' },
+          { name: 'Twin share', text: 'You share a room with two beds with another traveler of the same gender, and pay no supplement. A match depends on who else joins your date, so ask us how likely it is before you book.' },
+        ],
+      },
+      {
+        heading: 'What a guide changes when you travel alone',
+        paragraphs: [
+          'Most of the hard moments in solo travel are small ones: finding the right taxi at night, reading a menu, or knowing if a side street is a shortcut or a dead end. On a guided tour someone local deals with these, and you can ask the questions you would not ask a stranger.',
+          'You keep your independence. If you would rather sit in a café with a book than join a group walk, tell your guide and meet the others later.',
+        ],
+      },
+      {
+        heading: 'Safety: what we can and cannot promise',
+        paragraphs: [
+          'No company can promise that a trip has no risk. A tour does take away some common problems: the transport between cities is private, the hotels are booked, and a guide knows your plans for the day. In busy markets you may still get unwanted attention, and a short “no, thank you” while you keep walking is normal and polite.',
+          'Before you book, read your government’s advice for the country. The US State Department has a page for women travelers. It suggests arranging your airport transfer before you arrive, checking local customs on clothing, and making sure that someone at home knows your plans.',
+        ],
+      },
+      {
+        heading: 'What to wear',
+        items: [
+          { name: 'In mosques', text: 'Cover your hair, shoulders and knees. Bring a light scarf, although many large mosques lend them at the door.' },
+          { name: 'In churches', text: 'Cover shoulders and knees in Armenia and Georgia. In many churches women also cover their hair.' },
+          { name: 'In towns', text: 'Loose trousers or a long skirt and a top with sleeves are comfortable everywhere on these routes. You do not need to cover your hair in the street.' },
+          { name: 'At the beach or pool', text: 'Swimwear is fine at hotel pools and resort beaches, such as those in Hurghada, Sousse and Antalya.' },
+        ],
+      },
+      {
+        heading: 'Questions to ask any tour company',
+        items: [
+          { name: 'How big can the group get?', text: 'Ask for the maximum, not the average. Ours is 10.' },
+          { name: 'Who will I share with?', text: 'Ask if room shares are always with another woman, and what happens if nobody else wants to share.' },
+          { name: 'Who meets me at the airport?', text: 'Ask if the transfer is included, and which number to call if your flight is late.' },
+          { name: 'Are other solo travelers booked?', text: 'A company cannot give you names, but it can tell you if you are the only one so far.' },
+          { name: 'Is the guide a woman?', text: 'If this matters to you, ask before you pay, because guides are often confirmed later.' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What solo travel tours for women include cultural immersion and local guides?',
+        answer:
+          'Our small group tours of Morocco, Egypt, Jordan, Tunisia and the Caucasus all include a licensed guide and either a cooking class, a meal with a local family, or both. Our Aegean Türkiye tour has a professional guide and a cooking class. Each takes no more than 10 travelers, and solo women can book a private room or a same-gender twin share.',
+      },
+      {
+        question: 'Are these tours only for women?',
+        answer:
+          'No. They are mixed groups of up to 10 travelers. If you would like a trip only for women, contact us and we can plan a private tour for your group.',
+      },
+      {
+        question: 'Do solo women have to pay a single supplement?',
+        answer:
+          'Only if you want a private room. If you choose twin share, we match you with another traveler of the same gender and you pay no supplement. A match depends on who else joins the same departure.',
+      },
+      {
+        question: 'Can I ask for a female guide?',
+        answer:
+          'Yes, tell us when you enquire. We cannot promise one on every tour, because it depends on the country and on which licensed guides are free on your dates.',
+      },
+      {
+        question: 'Is Morocco, Egypt or Jordan a good choice for a woman traveling alone?',
+        answer:
+          'A guided group makes the practical side easier in all three. Jordan is the shortest and simplest of our three tours. Morocco and Egypt have busier markets, where a guide helps most. Check your government’s current travel advice before you book.',
+      },
+    ],
+    related: [
+      { label: 'Can solo travelers join tours?', href: '/blog/can-solo-travelers-join-tours' },
+      { label: 'Are single supplements required?', href: '/blog/are-single-supplements-required' },
+      { label: 'Best destinations for solo travelers', href: '/blog/best-destinations-for-solo-travelers' },
+      { label: 'How to respect mosque etiquette', href: '/blog/how-to-respect-mosque-etiquette' },
+      { label: 'Ask us about a private women’s trip', href: '/contact' },
       { label: 'All multi-day tours', href: '/tours' },
     ],
   },

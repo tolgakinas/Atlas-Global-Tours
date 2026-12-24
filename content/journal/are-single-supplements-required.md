@@ -64,6 +64,7 @@ Ask for the policy in writing, understand the possible outcomes, and choose the 
 
 ## Keep planning
 
+- [Solo travel tours for women](/solo-travel-tours-for-women)
 - [Are Small Group Tours Worth It?](/blog/are-small-group-tours-worth-it)
 - [Why Balkans Small Group Journeys Feel Different](/blog/balkans-small-group-journeys)
 - [Balkans Tour Review: Is Small-Group Travel Worth It?](/blog/balkans-tour-review-small-group-travel)
