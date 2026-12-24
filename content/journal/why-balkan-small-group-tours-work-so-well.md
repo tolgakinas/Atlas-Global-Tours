@@ -68,6 +68,7 @@ The Balkans tend to stay with people. Not because they are easy to summarize, bu
 
 ## Keep planning
 
+- [Croatia or Montenegro: which should you visit?](/blog/croatia-or-montenegro)
 - [Balkans or Middle East: how to compare guided tours](/blog/compare-balkans-and-middle-east-guided-tours)
 - [Small Group Balkans Tours: routes and prices](/balkans-tours)
 - [Why Balkans Small Group Journeys Feel Different](/blog/balkans-small-group-journeys)

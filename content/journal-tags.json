@@ -133,5 +133,17 @@
     "unesco",
     "culture",
     "planning"
+  ],
+  "split-or-dubrovnik": [
+    "croatia",
+    "balkans",
+    "planning",
+    "unesco"
+  ],
+  "croatia-or-montenegro": [
+    "croatia",
+    "montenegro",
+    "balkans",
+    "planning"
   ]
 }
