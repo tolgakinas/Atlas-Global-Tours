@@ -632,7 +632,7 @@ export const LANDING_PAGES: LandingPage[] = [
         heading: 'Private room or shared room',
         items: [
           { name: 'Private room', text: 'You have a room to yourself for the whole tour and pay a single supplement. The booking page shows the amount before you book.' },
-          { name: 'Twin share', text: 'You share a room with two beds with another traveler of the same gender, and pay no supplement. A match depends on who else joins your date, so ask us how likely it is before you book.' },
+          { name: 'Twin share', text: 'You share a room with two beds with another traveler of the same gender, and pay no supplement. A match depends on who else joins your date. If we cannot find a roommate, you have your own room and pay the single supplement, so ask us how likely a match is before you book.' },
         ],
       },
       {
@@ -683,7 +683,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         question: 'Do solo women have to pay a single supplement?',
         answer:
-          'Only if you want a private room. If you choose twin share, we match you with another traveler of the same gender and you pay no supplement. A match depends on who else joins the same departure.',
+          'You pay it if you have a room to yourself. If you choose twin share and we match you with another traveler of the same gender, you pay no supplement. If we cannot find a roommate on your departure, you have your own room and the supplement applies.',
       },
       {
         question: 'Can I ask for a female guide?',

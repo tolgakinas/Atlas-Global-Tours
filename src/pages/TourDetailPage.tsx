@@ -53,6 +53,7 @@ import { FAQAccordion, FAQItem } from '../components/FAQAccordion';
 import { landingPagesForTour } from '../data/landingPages';
 import { buildTourFaq } from '../utils/tourFaq';
 import { tourTravelAdvice } from '../data/tourTravelAdvice';
+import { countSingleOccupancy } from '../utils/rooming';
 import { tourAtAGlance } from '../seo/tourAtAGlance';
 import { formatDay, tourUpdatedDay } from '../seo/pageDates';
 import { LazyTourRouteMap as TourRouteMap } from '../components/LazyTourRouteMap';
@@ -328,9 +329,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
 
   const singleRoomsCount = isDayTour
     ? 0
-    : roomSelections
-        .slice(0, passengers)
-        .filter((s) => s.roomType === 'single').length;
+    : countSingleOccupancy(roomSelections, passengers);
 
   const totalSupplementCents = isDayTour ? 0 : singleRoomsCount * supplementPerPersonCents;
   const totalPriceCents = isDayTour

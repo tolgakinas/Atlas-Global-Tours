@@ -226,7 +226,7 @@ export const BOOKING_FAQS: HubFaq[] = [
   {
     question: 'Can I join a tour on my own?',
     answer:
-      'Yes. Every departure is guaranteed, so your tour runs even if you are the only person booked. A single room costs extra, and the tour page shows how much.',
+      'Yes. Every departure is guaranteed, so your tour runs even if you are the only person booked. A single room costs extra, and the tour page shows how much. You can ask to share a twin room instead. If we cannot find a roommate for you, the single supplement applies.',
   },
   {
     question: 'Do I need travel insurance?',

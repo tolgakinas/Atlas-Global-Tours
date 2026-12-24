@@ -2,6 +2,7 @@ import React, { useId } from 'react';
 import { Bed, Users, User, Info, Check, ShieldCheck } from 'lucide-react';
 import { RoomType, RoomingSelection, RoomPolicyNotes } from '../data/toursData';
 import { useCurrency } from '../context/CurrencyContext';
+import { countSingleOccupancy, NO_ROOMMATE_RULE } from '../utils/rooming';
 
 interface RoomingSelectorProps {
   passengers: number;
@@ -74,7 +75,7 @@ export const RoomingSelector: React.FC<RoomingSelectorProps> = ({
     onChange(updated);
   };
 
-  const singleRoomsCount = activeSelections.filter((s) => s.roomType === 'single').length;
+  const singleRoomsCount = countSingleOccupancy(activeSelections, passengers);
   const doubleCount = activeSelections.filter((s) => s.roomType === 'double').length;
   const twinCount = activeSelections.filter((s) => s.roomType === 'twin').length;
 
@@ -181,27 +182,29 @@ export const RoomingSelector: React.FC<RoomingSelectorProps> = ({
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-bold text-foreground">Twin Share (Match)</span>
                     <span className="text-[0.65rem] font-medium px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border border-emerald-500/20">
-                      Save +{singleSupplementPercent}%
+                      If matched
                     </span>
                   </div>
                   <p className="text-[0.7rem] text-muted-foreground mt-0.5">
-                    {twinNote}
+                    Share a room with two beds with another traveler of the same gender. {NO_ROOMMATE_RULE}
                   </p>
                 </div>
               </div>
               <div className="text-right shrink-0">
                 <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 block">
-                  No Surcharge
+                  No supplement
                 </span>
-                <span className="text-[0.65rem] text-muted-foreground">Standard price</span>
+                <span className="text-[0.65rem] text-muted-foreground">
+                  +{formatPrice(supplementPerPersonCents, currency)} if no match
+                </span>
               </div>
             </div>
             {activeSelections[0]?.roomType === 'twin' && (
               <div className="mt-2 pt-2 border-t border-border/60 flex items-center justify-between text-[0.68rem] text-muted-foreground">
                 <span className="flex items-center gap-1 text-primary font-medium">
-                  <Check className="size-3" /> Matched with same-gender traveller
+                  <Check className="size-3" /> Roommate requested
                 </span>
-                <span className="text-emerald-600 font-medium">No single supplement</span>
+                <span>We confirm before your final payment</span>
               </div>
             )}
           </button>
@@ -481,7 +484,11 @@ export const RoomingSelector: React.FC<RoomingSelectorProps> = ({
             Rooming Plan Summary
           </span>
           <span className="text-xs text-primary font-bold">
-            {singleRoomsCount > 0
+            {passengers === 1 && twinCount === 1
+              ? 'Twin Share, roommate requested'
+              : passengers === 1 && doubleCount === 1
+              ? `1 Double, Single Use (+${formatPrice(totalSupplementCents, currency)})`
+              : singleRoomsCount > 0
               ? `${singleRoomsCount} Single (+${formatPrice(totalSupplementCents, currency)})${
                   doubleCount > 0 ? `, ${Math.ceil(doubleCount / 2)} Double` : ''
                 }${twinCount > 0 ? `, ${Math.ceil(twinCount / 2)} Twin` : ''}`
@@ -493,7 +500,7 @@ export const RoomingSelector: React.FC<RoomingSelectorProps> = ({
           </span>
         </div>
         <p className="text-[0.67rem] leading-relaxed text-muted-foreground">
-          Double room for couples · Twin share for friends or matched same-gender travellers (no supplement) · Single room subject to +{singleSupplementPercent}% single supplement.
+          Double room for couples · Twin share for friends or matched same-gender travellers (no supplement when shared) · Single room subject to +{singleSupplementPercent}% single supplement. A traveler left without a roommate pays the single supplement.
         </p>
       </div>
     </div>

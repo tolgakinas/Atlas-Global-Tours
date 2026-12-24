@@ -1,3 +1,4 @@
+import { countSingleOccupancy } from '../utils/rooming';
 import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { useCardPayment } from '../utils/cardPayment';
 import {
@@ -312,9 +313,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
 
   const singleRoomsCount = isDayTour
     ? 0
-    : roomSelections
-        .slice(0, guests)
-        .filter((s) => s.roomType === 'single').length;
+    : countSingleOccupancy(roomSelections, guests);
 
   const doubleCount = isDayTour
     ? 0
@@ -561,12 +560,18 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
     if (isDayTour) {
       return 'Day Excursion (No lodging required)';
     }
+    if (guests === 1 && doubleCount > 0) {
+      return `1 Double Room, Single Use (+${singleSupplementPercent}% supplement)`;
+    }
+    if (guests === 1 && twinCount > 0) {
+      return `Twin Share, roommate requested (+${singleSupplementPercent}% supplement if no match)`;
+    }
     const parts: string[] = [];
     if (doubleCount > 0) parts.push(`${Math.ceil(doubleCount / 2)} Double Room (Couples)`);
     if (twinCount > 0) parts.push(`${Math.ceil(twinCount / 2)} Twin Share (2 Beds)`);
     if (singleRoomsCount > 0) parts.push(`${singleRoomsCount} Single Room (+${singleSupplementPercent}% supplement)`);
     return parts.join(', ') || 'Standard rooming';
-  }, [isDayTour, doubleCount, twinCount, singleRoomsCount, singleSupplementPercent]);
+  }, [isDayTour, guests, doubleCount, twinCount, singleRoomsCount, singleSupplementPercent]);
 
   const multiDayValidation = useMemo(
     () => validateMultiDayTravellers(travellers, resolvedDepartureDate),

@@ -1,3 +1,4 @@
+import { NO_ROOMMATE_RULE } from './rooming';
 import type { Tour } from '../data/toursData';
 import { tourQuestions } from '../data/tourQuestions.ts';
 
@@ -69,7 +70,7 @@ export function buildTourFaq(tour: Tour, options: TourFaqOptions): TourFaqEntry[
         answer: [
           'You can choose from three room types on every departure:',
           `• Double room: one large bed for couples (${tour.room_policy_notes?.double || 'standard tour price, no supplement'}).`,
-          `• Twin share: two separate beds for two travelers sharing (${tour.room_policy_notes?.twin || 'no single supplement'}).`,
+          `• Twin share: two separate beds for two travelers sharing (${tour.room_policy_notes?.twin || 'no single supplement'}). If you book alone, we look for a roommate of the same gender. ${NO_ROOMMATE_RULE}`,
           `• Single room: a private room for solo travelers, with a ${options.singleSupplementPercent}% single supplement (${options.singleSupplementPrice}).`,
           'You choose your room type when you book.',
         ].join('\n'),
@@ -108,7 +109,7 @@ export function buildTourFaq(tour: Tour, options: TourFaqOptions): TourFaqEntry[
     {
       question: 'Are departures guaranteed, and what is your cancellation policy?',
       category: 'Booking & Pricing',
-      answer: `Yes. Every departure is guaranteed and runs even if only one person has booked.${isDayTour ? '' : ' A solo traveler in a single room pays the single supplement.'} We would only cancel for safety, a key supplier failing, or events outside our control, such as extreme weather, natural disasters or political instability. If we cancel a tour, you choose between a full refund of everything you paid us or a move to another departure at no extra cost. ${CANCELLATION_SUMMARY} The full terms are in our Booking & Cancellation Policies.`,
+      answer: `Yes. Every departure is guaranteed and runs even if only one person has booked.${isDayTour ? '' : ' A solo traveler with a room to themselves pays the single supplement.'} We would only cancel for safety, a key supplier failing, or events outside our control, such as extreme weather, natural disasters or political instability. If we cancel a tour, you choose between a full refund of everything you paid us or a move to another departure at no extra cost. ${CANCELLATION_SUMMARY} The full terms are in our Booking & Cancellation Policies.`,
     },
     arrival,
     {

@@ -78,7 +78,7 @@ Before you join a group, ask who has booked so far. We cannot share names, but w
 
 On most tours, the price assumes that two people share a room. If you want your own, you pay a single supplement. On the five tours above, it is between $500 and $1,000 per person for the whole trip, as of December 2026. The tour page shows the current amount.
 
-You can avoid it by choosing twin share. We match you with another traveler of the same gender, if someone on your date also wants to share. Ask how likely that is before you count on it.
+You can avoid it by choosing twin share. We match you with another traveler of the same gender, if someone on your date also wants to share. If we cannot find a roommate, you have your own room and pay the supplement. Ask how likely a match is before you count on it.
 
 Our honest advice after 60: if you can afford the private room, take it. Sleep is what makes the next day enjoyable. Our guide to [single supplements](/blog/are-single-supplements-required) explains more.
 
