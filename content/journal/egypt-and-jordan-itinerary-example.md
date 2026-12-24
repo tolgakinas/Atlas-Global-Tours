@@ -96,6 +96,7 @@ A [guided small-group journey](/blog/guided-tours-vs-independent-travel) is part
 
 ## Keep planning
 
+- [Best time to visit Egypt, month by month](/blog/best-time-to-visit-egypt)
 - [A Jordan Archaeology Tour Example for 7 Days](/blog/jordan-archaeology-tour-example)
 - [A Japan Guided Itinerary Example for 10 Days](/blog/japan-guided-itinerary-example)
 - [A Small Group Egypt Tour Example: 10 Days](/blog/small-group-egypt-tour-example)

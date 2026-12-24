@@ -217,6 +217,8 @@ Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal
 | `public/journal/solo-cultural-tours-over-60-dinner.webp` | oneinchpunchphotos | https://app.envato.com/photos/216e4973-6247-414b-9925-af6375332822 (licence 5c279144-a799-4890-b073-dddecc66aee7) |
 | `public/journal/mount-nemrut-visitor-guide.webp` | emirkoo | https://app.envato.com/photos/a42b8dc7-74b4-4311-b547-4f3c06f7addf (licence 56e26c29-55a9-4bd5-9f8d-f2d40c0868b9) |
 | `public/journal/mount-nemrut-visitor-guide-heads.webp` | wirestock | https://app.envato.com/photos/88d8e419-7c5d-43ad-9e92-322d861c4830 (licence 6d39df28-7b98-408e-ab4d-1f3b1304937f) |
+| `public/journal/best-time-to-visit-egypt.webp` | BeeBonnet | https://app.envato.com/photos/011e6c5a-db9e-4a38-91d5-8a54bc254281 (licence 6777613a-1cd7-46b2-b3a1-1488bf8d739f) |
+| `public/journal/best-time-to-visit-egypt-aswan.webp` | SpeedStock | https://app.envato.com/photos/db2b9058-6848-424e-b084-c7c8ceccc217 (licence 6317f7c9-daa9-4a0c-aea0-e8ba351509ed) |
 
 ## World map (destinations page)
 

@@ -115,7 +115,7 @@ Choose one that joins Cairo, the Nile and Luxor in 8 to 10 days, with a licensed
 
 ### When is the best time to take a guided tour of Egypt?
 
-October to April has the most comfortable weather for walking around temples. Summer is extremely hot, especially in Luxor and Aswan.
+October to April has the most comfortable weather for walking around temples. Summer is extremely hot, especially in Luxor and Aswan. Compare the months in our guide to the [best time to visit Egypt](/blog/best-time-to-visit-egypt).
 
 ### Is a guided tour of Egypt worth it?
 
