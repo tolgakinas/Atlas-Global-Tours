@@ -1,7 +1,7 @@
 import React from 'react';
 import type { TourTravelAdvice } from '../data/tourTravelAdvice';
 
-/** Government travel advice that affects this tour's route, above its itinerary. */
+/** Government travel advice for this tour's route or this destination. */
 export function TourTravelAdviceNote({ advice }: { advice?: TourTravelAdvice }) {
   if (!advice) return null;
   return (

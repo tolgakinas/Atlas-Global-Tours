@@ -1,6 +1,7 @@
 /**
- * Government travel advice that affects a tour's published route. Shown above
- * the itinerary on the tour page and in its prerendered HTML and Markdown.
+ * Government travel advice that affects a tour's published route or a country.
+ * Shown above the itinerary on the tour page, above the tours on the
+ * destination page, and in their prerendered HTML and Markdown.
  *
  * Say what the official pages say, with the month they were checked, and link
  * them. Update or remove an entry when the advice or the route changes.
@@ -11,7 +12,39 @@ export interface TourTravelAdvice {
   links: Array<{ label: string; href: string }>;
 }
 
+const JORDAN_LINKS: TourTravelAdvice['links'] = [
+  { label: 'US travel advice for Jordan', href: 'https://travel.state.gov/en/international-travel/travel-advisories/jordan.html' },
+  { label: 'UK travel advice for Jordan', href: 'https://www.gov.uk/foreign-travel-advice/jordan' },
+  { label: 'Our Jordan safety guide', href: '/blog/is-jordan-safe-for-couples' },
+];
+
+const JORDAN_LEVEL =
+  'As of December 2026, the US State Department rates Jordan Level 3, “Reconsider travel”, because of terrorism and armed conflict in the region.';
+
+const BEFORE_YOU_BOOK =
+  'Before you book, and again before you fly, read your own government’s advice and check that your travel insurance covers the trip.';
+
 const TOUR_TRAVEL_ADVICE: Record<string, TourTravelAdvice> = {
+  'immersive-jordan': {
+    title: 'Check travel advice for Jordan',
+    paragraphs: [
+      `${JORDAN_LEVEL} It also reports a higher risk along parts of the Desert Highway, the usual road between Amman, Wadi Rum and Petra.`,
+      `${BEFORE_YOU_BOOK} Ask us about the current plan for your dates.`,
+    ],
+    links: [...JORDAN_LINKS, { label: 'Ask us about your dates', href: '/contact' }],
+  },
+  'immersive-egypt-jordan': {
+    title: 'Check travel advice for Egypt and Jordan',
+    paragraphs: [
+      `${JORDAN_LEVEL} It also reports a higher risk along parts of the Desert Highway, the usual road between Amman, Wadi Rum and Petra. Egypt is Level 2, “Exercise increased caution”.`,
+      `${BEFORE_YOU_BOOK} Ask us about the current plan for your dates.`,
+    ],
+    links: [
+      ...JORDAN_LINKS,
+      { label: 'US travel advice for Egypt', href: 'https://travel.state.gov/en/international-travel/travel-advisories/egypt.html' },
+      { label: 'Ask us about your dates', href: '/contact' },
+    ],
+  },
   'immersive-tunisia': {
     title: 'Check travel advice for Day 6',
     paragraphs: [
@@ -28,6 +61,19 @@ const TOUR_TRAVEL_ADVICE: Record<string, TourTravelAdvice> = {
     ],
   },
 };
+
+/** By destination id (src/data/toursData.ts). */
+const DESTINATION_TRAVEL_ADVICE: Record<string, TourTravelAdvice> = {
+  jordan: {
+    title: 'Check travel advice for Jordan',
+    paragraphs: [`${JORDAN_LEVEL} ${BEFORE_YOU_BOOK}`],
+    links: JORDAN_LINKS,
+  },
+};
+
+export function destinationTravelAdvice(id: string): TourTravelAdvice | undefined {
+  return DESTINATION_TRAVEL_ADVICE[id];
+}
 
 export function tourTravelAdvice(slug: string): TourTravelAdvice | undefined {
   return TOUR_TRAVEL_ADVICE[slug];
