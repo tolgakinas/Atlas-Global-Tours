@@ -51,7 +51,7 @@ Nearby Bahla adds another dimension. Bahla Fort, a UNESCO World Heritage Site, s
 
 Omani hospitality is one of the country’s great cultural gifts, and accepting it graciously is part of the experience. A small cup of kahwa, lightly spiced Arabic coffee, is commonly served with dates. It may be offered in a hotel, shop, home, or [desert camp](/blog/jordan-desert-camps-wadi-rum-stay). Receive it with your right hand when possible, and take your cues from your hosts.
 
-[Food in Oman](/blog/culinary-tourism-that-brings-a-destination-closer) reflects centuries of trade across the Indian Ocean. You may find Indian spices, East African influences, rice dishes, grilled seafood, and slow-cooked meats alongside local staples. Shuwa, meat marinated with spices and traditionally cooked slowly in an underground oven, is especially associated with celebrations and communal gatherings. It is not available in every restaurant on every day, which is part of what makes a well-timed local meal feel special.
+[Food in Oman](/blog/culinary-tourism-that-brings-a-destination-closer) reflects centuries of trade across the Indian Ocean. You may find Indian spices, East African influences, rice dishes, grilled seafood, and slow-cooked meats alongside local staples. [Shuwa](/blog/oman-food-guide), meat marinated with spices and traditionally cooked slowly in an underground oven, is especially associated with celebrations and communal gatherings. It is not available in every restaurant on every day, which is part of what makes a well-timed local meal feel special.
 
 In Muscat and coastal towns, fresh fish and seafood deserve attention. In the interior, dates, honey, flatbreads, and lamb dishes offer a different expression of regional life. Travelers with [dietary requirements](/blog/can-dietary-needs-be-accommodated) can generally be well accommodated in established hotels and restaurants, but clear advance communication is wise. A small-group journey with planned meals and local support can remove much of the uncertainty while still leaving room for discovery.
 
@@ -89,6 +89,7 @@ Bring comfortable walking shoes, a respectful wardrobe, and enough unhurried att
 
 ## Keep planning
 
+- [Oman food guide: what to eat](/blog/oman-food-guide)
 - [Guided tour options in Oman, compared](/blog/guided-tour-options-in-oman)
 - [10 Best Cultural Trips in Asia for Meaningful Travel](/blog/best-cultural-trips-in-asia)
 - [7 Best Desert Camps in Oman for Meaningful Stays](/blog/best-desert-camps-in-oman)

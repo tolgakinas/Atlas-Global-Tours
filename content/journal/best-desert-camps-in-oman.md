@@ -74,6 +74,7 @@ A thoughtfully planned desert stay also removes the logistical friction that can
 
 ## Keep planning
 
+- [Oman food guide: what to eat](/blog/oman-food-guide)
 - [Guided tour options in Oman, compared](/blog/guided-tour-options-in-oman)
 - [Oman Cultural Travel Guide for Meaningful Days](/blog/oman-cultural-travel-guide)
 - [Why Small Group Oman Tours Work Better](/blog/why-small-group-oman-tours-work-better)

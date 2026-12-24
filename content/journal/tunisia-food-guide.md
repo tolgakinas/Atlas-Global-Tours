@@ -167,4 +167,5 @@ Yes, in licensed restaurants, bars and hotels. Drinking in the street is illegal
 - [A 10-day Tunisia itinerary](/blog/tunisia-itinerary-example-10-days)
 - [Roman sites in Tunisia](/blog/top-tunisia-roman-archaeology-sites)
 - [Egypt food guide: what to eat](/blog/egypt-food-guide)
+- [Oman food guide: what to eat](/blog/oman-food-guide)
 - [Tunisia tours and highlights](/destinations/tunisia)
