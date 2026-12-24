@@ -50,6 +50,7 @@ const AboutPage = lazyPage(() => import('./pages/AboutPage'), 'AboutPage');
 const ContactPage = lazyPage(() => import('./pages/ContactPage'), 'ContactPage');
 const DealsPage = lazyPage(() => import('./pages/DealsPage'), 'DealsPage');
 const LandingPage = lazyPage(() => import('./pages/LandingPage'), 'LandingPage');
+const PdfPage = lazyPage(() => import('./pages/PdfPage'), 'PdfPage');
 const NewsPage = lazyPage(() => import('./pages/NewsPage'), 'NewsPage');
 const TravelerLoginPage = lazyPage(() => import('./pages/TravelerLoginPage'), 'TravelerLoginPage');
 const AccountPage = lazyPage(() => withTourDetails(import('./pages/AccountPage')), 'AccountPage');
@@ -81,6 +82,7 @@ export function preloadRoute(path: string): Promise<unknown> {
   const p = path.toLowerCase();
   if (p.startsWith('/tours/') && p.endsWith('/book')) return BookTourPage.preload();
   if (/^\/tours\/[^/]+\/?$/.test(p)) return TourDetailPage.preload();
+  if (/^\/pdf\/?$/.test(p)) return PdfPage.preload();
   if (/^\/news\/?$/.test(p)) return NewsPage.preload();
   if (/^\/(login|auth)\/?$/.test(p)) return TravelerLoginPage.preload();
   if (/^\/account\/?$/.test(p)) return AccountPage.preload();
@@ -404,6 +406,9 @@ export default function App() {
       case '/deals':
       case '/deals/':
         return <DealsPage onSelectTour={handleSelectTour} onNavigate={navigate} />;
+      case '/pdf':
+      case '/pdf/':
+        return <PdfPage onNavigate={navigate} />;
       case '/news':
       case '/news/':
         return <NewsPage onNavigate={navigate} />;

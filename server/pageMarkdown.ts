@@ -12,6 +12,8 @@
  */
 import TurndownService from 'turndown';
 import type { Tour } from '../src/data/toursData.ts';
+import { PDF_PAGE_COPY } from '../src/data/pdfPageContent.ts';
+import { articlePdfPath } from '../src/utils/articlePdf.ts';
 import { tourMatchesCountry } from '../src/data/toursData.ts';
 import {
   ROUTE_ALIASES,
@@ -210,6 +212,15 @@ function blogListDoc(input: PageMarkdownInput): string {
   );
 }
 
+function pdfListDoc(input: PageMarkdownInput): string {
+  return finish(
+    '/pdf',
+    PDF_PAGE_COPY.heading,
+    PDF_PAGE_COPY.intro,
+    sortedPosts(input).map((p) => `- ${mdLink(p.title, articlePdfPath(p.slug))} (PDF), ${mdLink('read online', `/blog/${p.slug}`)}`)
+  );
+}
+
 function tourDoc(tour: Tour, posts: MarkdownPost[]): string {
   const path = `/tours/${tour.slug}`;
   const facts: string[] = [`- Duration: ${tourDuration(tour)}`];
@@ -390,6 +401,7 @@ export function buildPageMarkdown(rawPath: string, input: PageMarkdownInput): st
   if (path === '/tours' || path === '/day-tours') return tourListDoc(path, input);
   if (path === '/destinations') return destinationsListDoc(input);
   if (path === '/blog') return blogListDoc(input);
+  if (path === '/pdf') return pdfListDoc(input);
   if (seg[0] === 'tours' && seg.length === 2) {
     const tour = findTourBySlug(publishedTours(input), seg[1]);
     return tour ? tourDoc(tour, input.posts) : null;

@@ -7,6 +7,7 @@ import {
   Calendar,
   Check,
   Clock,
+  FileDown,
   Loader2,
   MapPin,
   Pencil,
@@ -14,6 +15,7 @@ import {
   Tag,
 } from 'lucide-react';
 import { POSTS_DATA } from '../data/postsData';
+import { articlePdfPath } from '../utils/articlePdf';
 import { useTours } from '../context/ToursContext';
 import { destinationCountriesWithTours } from '../seo/routeMeta';
 import { articleDestinationIds } from '../data/destinationGuides';
@@ -282,6 +284,16 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
             </div>
           </div>
 
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <a
+            href={articlePdfPath(post.slug)}
+            target="_blank"
+            rel="noopener"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+          >
+            <FileDown className="size-3.5" aria-hidden="true" />
+            <span>Download PDF</span>
+          </a>
           <button
             type="button"
             onClick={handleShare}
@@ -299,6 +311,7 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
               </>
             )}
           </button>
+          </div>
         </div>
 
         {articleDestinations.length > 0 && (

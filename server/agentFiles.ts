@@ -203,7 +203,7 @@ export function buildSitemapXml({ tours, posts, buildDate = new Date() }: AgentF
   for (const [path, route] of Object.entries(STATIC_ROUTES)) {
     if (route.sitemap && !route.noindex) {
       const newer =
-        path === '/news' ? [NEWS_UPDATED_AT] : path === '/blog' ? posts.map(postDate) : path === '/' || path === '/sitemap' ? [...live.map(tourEdit), ...posts.map(postDate)] : [];
+        path === '/news' ? [NEWS_UPDATED_AT] : path === '/blog' || path === '/pdf' ? posts.map(postDate) : path === '/' || path === '/sitemap' ? [...live.map(tourEdit), ...posts.map(postDate)] : [];
       entries.push({ loc: absoluteUrl(path), lastmod: pageUpdatedDay(path, newer) ?? today });
     }
   }
@@ -273,6 +273,7 @@ export function buildLlmsTxt({ tours, posts }: AgentFileInput): string {
     pageLink('/contact', 'Contact and custom trip inquiry'),
     pageLink('/advisor', 'Travel advisor portal'),
     pageLink('/blog', 'Travel journal'),
+    pageLink('/pdf', 'Travel guides in PDF'),
     '',
   ];
 
