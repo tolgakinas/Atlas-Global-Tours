@@ -24,7 +24,7 @@ export interface TourFaqOptions {
 
 /** Matches the deposit and refund schedule in the Booking & Cancellation Policies. */
 export const CANCELLATION_SUMMARY =
-  'Bookings are secured with a non-refundable deposit of 10% of the tour price. If you cancel in writing more than 60 days before departure, everything except the deposit is refunded; 30 to 60 days before departure, 50% is refunded; less than 30 days before departure, no refund is possible.';
+  'Bookings are secured with a non-refundable deposit of 10% of the tour price. If you cancel in writing more than 61 days before departure, everything except the deposit is refunded; 30 to 60 days before departure, 50% is refunded; less than 30 days before departure, no refund is possible.';
 
 function listCountries(countries: string[]): string {
   if (countries.length <= 1) return countries[0] || 'your destination';

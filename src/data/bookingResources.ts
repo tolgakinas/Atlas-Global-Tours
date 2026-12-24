@@ -153,7 +153,7 @@ export const RESOURCE_SECTIONS: ResourceSection[] = [
     table: {
       head: ['When you tell us', 'What you get back'],
       rows: [
-        ['More than 60 days before departure', 'Everything except the 10% deposit'],
+        ['More than 61 days before departure', 'Everything except the 10% deposit'],
         ['30 to 60 days before', '50% of the tour price'],
         ['Less than 30 days before', 'No refund'],
       ],

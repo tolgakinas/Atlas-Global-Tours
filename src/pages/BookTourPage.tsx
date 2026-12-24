@@ -2437,7 +2437,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                       className="mt-0.5 rounded border-border text-primary focus:ring-primary"
                     />
                     <span className="text-muted-foreground">
-                      I have reviewed the tour itinerary, payment plan terms, and cancellation policy (10% non-refundable deposit; full refund of the rest more than 60 days before departure, 50% at 30 to 60 days, none within 30 days), and agree to Atlas Global Tours terms and conditions.
+                      I have reviewed the tour itinerary, payment plan terms, and cancellation policy (10% non-refundable deposit; full refund of the rest more than 61 days before departure, 50% at 30 to 60 days, none within 30 days), and agree to Atlas Global Tours terms and conditions.
                     </span>
                   </label>
                   {!agreeTerms && (
