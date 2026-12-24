@@ -148,7 +148,7 @@ export const RESOURCE_SECTIONS: ResourceSection[] = [
     heading: 'Trip cancellations',
     paragraphs: [
       'To cancel, email info@atlasglobaltours.com. The refund depends on the day we receive your message.',
-      'If we have to cancel a tour, you receive either a full refund of what you paid us or a move to another departure with no extra fee. We cannot refund flights, visas or other costs you paid to someone else, so travel insurance is worth having.',
+      'All our tours are guaranteed departures, so we never cancel because too few people have booked. If we have to cancel for safety or events outside our control, you receive either a full refund of what you paid us or a move to another departure with no extra fee. We cannot refund flights, visas or other costs you paid to someone else, so travel insurance is worth having.',
     ],
     table: {
       head: ['When you tell us', 'What you get back'],
@@ -226,7 +226,7 @@ export const BOOKING_FAQS: HubFaq[] = [
   {
     question: 'Can I join a tour on my own?',
     answer:
-      'Yes. Many tours welcome solo travelers. A single room usually costs extra, and the tour page or our team can tell you how much.',
+      'Yes. Every departure is guaranteed, so your tour runs even if you are the only person booked. A single room costs extra, and the tour page shows how much.',
   },
   {
     question: 'Do I need travel insurance?',

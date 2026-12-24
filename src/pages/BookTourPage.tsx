@@ -1436,7 +1436,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                     1. Choose Departure Date
                   </h2>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    All departures are guaranteed once booked. Booking for{' '}
+                    All departures are guaranteed, even for one traveller. Booking for{' '}
                     <span className="font-semibold text-foreground">
                       {guests} {guests === 1 ? (isDayTour ? 'adult' : 'traveller') : (isDayTour ? 'adults' : 'travellers')}
                     </span>

@@ -108,7 +108,7 @@ export function buildTourFaq(tour: Tour, options: TourFaqOptions): TourFaqEntry[
     {
       question: 'Are departures guaranteed, and what is your cancellation policy?',
       category: 'Booking & Pricing',
-      answer: `${isDayTour ? '' : 'Departures marked "Guaranteed" will run. Other departures may be cancelled if too few travelers book. '}If we cancel a tour, you choose between a full refund of everything you paid us or a move to another departure at no extra cost. ${CANCELLATION_SUMMARY} The full terms are in our Booking & Cancellation Policies.`,
+      answer: `Yes. Every departure is guaranteed and runs even if only one person has booked.${isDayTour ? '' : ' A solo traveler in a single room pays the single supplement.'} We would only cancel for safety, a key supplier failing, or events outside our control, such as extreme weather, natural disasters or political instability. If we cancel a tour, you choose between a full refund of everything you paid us or a move to another departure at no extra cost. ${CANCELLATION_SUMMARY} The full terms are in our Booking & Cancellation Policies.`,
     },
     arrival,
     {

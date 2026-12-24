@@ -1421,7 +1421,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "original_price_cents": 400000,
     "deposit_cents": 60000,
     "currency": "USD",
-    "min_pax": 2,
+    "min_pax": 1,
     "max_pax": 10,
     "difficulty": "moderate",
     "themes": [
@@ -1608,7 +1608,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "original_price_cents": 280000,
     "deposit_cents": 42000,
     "currency": "USD",
-    "min_pax": 2,
+    "min_pax": 1,
     "max_pax": 10,
     "difficulty": "moderate",
     "themes": [
@@ -1768,7 +1768,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "original_price_cents": 280000,
     "deposit_cents": 42000,
     "currency": "USD",
-    "min_pax": 2,
+    "min_pax": 1,
     "max_pax": 10,
     "difficulty": "moderate",
     "themes": [
@@ -1916,7 +1916,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "original_price_cents": 400000,
     "deposit_cents": 60000,
     "currency": "USD",
-    "min_pax": 2,
+    "min_pax": 1,
     "max_pax": 10,
     "difficulty": "moderate",
     "themes": [
@@ -2085,7 +2085,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "original_price_cents": 240000,
     "deposit_cents": 36000,
     "currency": "USD",
-    "min_pax": 2,
+    "min_pax": 1,
     "max_pax": 10,
     "difficulty": "moderate",
     "themes": [
@@ -2237,7 +2237,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "original_price_cents": 1250000,
     "deposit_cents": 187500,
     "currency": "USD",
-    "min_pax": 2,
+    "min_pax": 1,
     "max_pax": 10,
     "difficulty": "moderate",
     "themes": [
@@ -2421,7 +2421,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "original_price_cents": 560000,
     "deposit_cents": 84000,
     "currency": "USD",
-    "min_pax": 2,
+    "min_pax": 1,
     "max_pax": 10,
     "difficulty": "moderate",
     "themes": [
@@ -2612,7 +2612,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "price_cents": 75000,
     "deposit_cents": 15000,
     "currency": "USD",
-    "min_pax": 2,
+    "min_pax": 1,
     "max_pax": 10,
     "difficulty": "moderate",
     "themes": [
@@ -2719,7 +2719,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "original_price_cents": 210000,
     "deposit_cents": 31500,
     "currency": "USD",
-    "min_pax": 2,
+    "min_pax": 1,
     "max_pax": 10,
     "difficulty": "moderate",
     "themes": [
@@ -2871,7 +2871,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "original_price_cents": 210000,
     "deposit_cents": 31500,
     "currency": "USD",
-    "min_pax": 2,
+    "min_pax": 1,
     "max_pax": 10,
     "difficulty": "moderate",
     "themes": [
@@ -3042,7 +3042,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "original_price_cents": 180000,
     "deposit_cents": 27000,
     "currency": "USD",
-    "min_pax": 2,
+    "min_pax": 1,
     "max_pax": 10,
     "difficulty": "moderate",
     "themes": [
@@ -3198,7 +3198,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "original_price_cents": 720000,
     "deposit_cents": 108000,
     "currency": "USD",
-    "min_pax": 2,
+    "min_pax": 1,
     "max_pax": 10,
     "difficulty": "moderate",
     "themes": [
@@ -3432,7 +3432,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "original_price_cents": 400000,
     "deposit_cents": 60000,
     "currency": "USD",
-    "min_pax": 2,
+    "min_pax": 1,
     "max_pax": 10,
     "difficulty": "moderate",
     "themes": [
@@ -3597,7 +3597,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "original_price_cents": 400000,
     "deposit_cents": 60000,
     "currency": "USD",
-    "min_pax": 2,
+    "min_pax": 1,
     "max_pax": 10,
     "difficulty": "Moderate",
     "themes": [
@@ -3924,7 +3924,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "price_cents": 15000,
     "deposit_cents": 3000,
     "currency": "USD",
-    "min_pax": 2,
+    "min_pax": 1,
     "max_pax": 10,
     "difficulty": "Moderate",
     "themes": [
@@ -4038,7 +4038,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "price_cents": 235000,
     "deposit_cents": 47000,
     "currency": "USD",
-    "min_pax": 2,
+    "min_pax": 1,
     "max_pax": 10,
     "difficulty": "Moderate",
     "themes": [
@@ -4238,7 +4238,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "price_cents": 485000,
     "deposit_cents": 97000,
     "currency": "USD",
-    "min_pax": 2,
+    "min_pax": 1,
     "max_pax": 10,
     "difficulty": "Moderate",
     "themes": [
@@ -4408,7 +4408,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "price_cents": 200000,
     "deposit_cents": 40000,
     "currency": "USD",
-    "min_pax": 2,
+    "min_pax": 1,
     "max_pax": 10,
     "difficulty": "Moderate",
     "themes": [
@@ -4594,7 +4594,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "price_cents": 300000,
     "deposit_cents": 60000,
     "currency": "USD",
-    "min_pax": 2,
+    "min_pax": 1,
     "max_pax": 10,
     "difficulty": "Moderate",
     "themes": [
@@ -4758,7 +4758,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "price_cents": 850000,
     "deposit_cents": 170000,
     "currency": "USD",
-    "min_pax": 2,
+    "min_pax": 1,
     "max_pax": 10,
     "difficulty": "Moderate",
     "themes": [
@@ -4964,7 +4964,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "price_cents": 500000,
     "deposit_cents": 100000,
     "currency": "USD",
-    "min_pax": 2,
+    "min_pax": 1,
     "max_pax": 10,
     "difficulty": "Moderate",
     "themes": [
@@ -5145,7 +5145,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "price_cents": 360000,
     "deposit_cents": 72000,
     "currency": "USD",
-    "min_pax": 2,
+    "min_pax": 1,
     "max_pax": 10,
     "difficulty": "Moderate",
     "themes": [
@@ -5302,7 +5302,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "price_cents": 500000,
     "deposit_cents": 100000,
     "currency": "USD",
-    "min_pax": 2,
+    "min_pax": 1,
     "max_pax": 10,
     "difficulty": "Moderate",
     "themes": [
@@ -5480,7 +5480,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "price_cents": 500000,
     "deposit_cents": 100000,
     "currency": "USD",
-    "min_pax": 2,
+    "min_pax": 1,
     "max_pax": 10,
     "difficulty": "Moderate",
     "themes": [
@@ -5649,7 +5649,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "price_cents": 500000,
     "deposit_cents": 100000,
     "currency": "USD",
-    "min_pax": 2,
+    "min_pax": 1,
     "max_pax": 10,
     "difficulty": "Moderate",
     "themes": [
@@ -5827,7 +5827,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "price_cents": 550000,
     "deposit_cents": 110000,
     "currency": "USD",
-    "min_pax": 2,
+    "min_pax": 1,
     "max_pax": 10,
     "difficulty": "Moderate",
     "themes": [
@@ -5990,7 +5990,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "price_cents": 500000,
     "deposit_cents": 100000,
     "currency": "USD",
-    "min_pax": 2,
+    "min_pax": 1,
     "max_pax": 10,
     "difficulty": "Moderate",
     "themes": [

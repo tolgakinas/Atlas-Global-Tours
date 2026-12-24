@@ -29,7 +29,7 @@ export const DAY_TOUR_GUIDES: Record<string, DayTourGuide> = {
     whatToWear:
       'Wear comfortable walking shoes and bring a light layer: mornings by the Bosphorus are cool even in summer, and the ferry deck is breezy. You do not enter a mosque on this tour, so no head covering is needed, though modest clothing is always welcome in the old city.',
     accessibility:
-      'Expect about six hours with plenty of walking on cobbled and uneven streets, with some slopes. The pace is relaxed, with stops for photos and a long sit-down breakfast. It is rated moderate and suits most people who are comfortable walking for an hour at a time. Groups have 2 to 10 people.',
+      'Expect about six hours with plenty of walking on cobbled and uneven streets, with some slopes. The pace is relaxed, with stops for photos and a long sit-down breakfast. It is rated moderate and suits most people who are comfortable walking for an hour at a time. Groups have up to 10 people.',
     compared:
       'It covers the same Sultanahmet landmarks as our other old-city walks, but at sunrise and from the outside, and adds a ferry and breakfast. To go inside, choose [Topkapı Palace with Harem & Blue Mosque](/tours/topkapi-palace-with-harem-blue-mosque-guided-tour) or [Hagia Sophia and the Basilica Cistern](/tours/byzantium-hagia-sophia-and-basilica-cistern-shared-tour). If you have just arrived, the 2-hour [Istanbul Kick-Start Tour](/tours/istanbul-kick-start-tour-first-time-visitor-essentials) is a shorter introduction.',
   },

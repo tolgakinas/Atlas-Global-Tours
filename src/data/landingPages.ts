@@ -82,7 +82,7 @@ export const LANDING_PAGES: LandingPage[] = [
     compare: {
       heading: 'Compare our Göbekli Tepe tours',
       intro:
-        'All four tours start in Istanbul, take 2 to 10 guests and include entrance fees and a guide. They differ in length, route and how you reach the southeast.',
+        'All four tours start in Istanbul, take up to 10 guests and include entrance fees and a guide. They differ in length, route and how you reach the southeast.',
       tours: [
         {
           slug: 'shortbreak-eastern-turkiye',

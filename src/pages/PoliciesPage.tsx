@@ -349,7 +349,7 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({
                     <div className="pt-2">
                       <h4 className="font-semibold text-foreground text-sm">3.2 Company Cancellation</h4>
                       <p>
-                        AGT Group LLC reserves the right to cancel a tour due to: Force Majeure (extreme weather, political instability, natural disasters), safety concerns, low participant thresholds, or critical supplier disruption. If we cancel a tour, travelers receive either:
+                        All our tours are guaranteed departures and run even if only one person has booked. We do not cancel a tour because too few people have booked. AGT Group LLC reserves the right to cancel a tour only due to: Force Majeure (extreme weather, political instability, natural disasters), safety concerns, or critical supplier disruption. If we cancel a tour, travelers receive either:
                       </p>
                       <ul className="list-disc list-inside mt-1 space-y-1 text-xs pl-2">
                         <li><strong>A full 100% refund</strong> of all monies paid to AGT Group LLC, or</li>
