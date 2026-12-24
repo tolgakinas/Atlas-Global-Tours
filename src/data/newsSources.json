@@ -6,6 +6,37 @@
     "feed": "https://www.bbc.com/travel/feed.rss"
   },
   {
+    "id": "cnn-travel",
+    "name": "CNN Travel",
+    "homepage": "https://edition.cnn.com/travel/news",
+    "feed": "https://edition.cnn.com/travel/news",
+    "format": "section-listing",
+    "articlePath": "^/20\\d{2}/\\d{2}/\\d{2}/travel/[^/]+$"
+  },
+  {
+    "id": "euronews-travel",
+    "name": "Euronews Travel",
+    "homepage": "https://www.euronews.com/travel/travel-news",
+    "feed": "https://www.euronews.com/rss?level=vertical&name=travel"
+  },
+  {
+    "id": "travel-weekly",
+    "name": "Travel Weekly",
+    "homepage": "https://www.travelweekly.com/",
+    "feed": "https://news.google.com/rss/search?q=site:travelweekly.com+when:30d&hl=en-US&gl=US&ceid=US:en",
+    "format": "google-news",
+    "maxAgeDays": 30,
+    "headlinesOnly": true,
+    "skipTourCompanies": true
+  },
+  {
+    "id": "breaking-travel-news",
+    "name": "Breaking Travel News",
+    "homepage": "https://www.breakingtravelnews.com/",
+    "feed": "https://feeds.feedburner.com/breakingtravelnews",
+    "skipTourCompanies": true
+  },
+  {
     "id": "afar",
     "name": "AFAR",
     "homepage": "https://www.afar.com/",

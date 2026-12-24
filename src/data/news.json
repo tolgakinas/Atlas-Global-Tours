@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T12:30:13Z",
+  "updatedAt": "2026-12-24T08:33:49Z",
   "items": [
     {
       "id": "af641afd38e14f34",
@@ -22,6 +22,27 @@
       "places": [
         "Istanbul"
       ]
+    },
+    {
+      "id": "dcbe563639e4d863",
+      "sourceId": "euronews-travel",
+      "title": "Already thinking about a summer holiday? These European destinations offer the best value in 2027",
+      "url": "https://www.euronews.com/2026/12/23/already-thinking-about-a-summer-holiday-these-european-destinations-offer-the-best-value-i",
+      "summary": "Portugal dominates the rankings, taking 11 of the top 15 places, while Spain and Türkiye also feature among the most affordable spots for a summer break in 2027.",
+      "publishedAt": "2026-12-23T08:33:59.000Z",
+      "image": "https://images.euronews.com/articles/stories/10/04/55/00/1200x675_cmsv2_abfb7ae8-c4ba-5e8d-a5e6-3564487de992-10045500.jpg",
+      "imageAlt": "Already thinking about a summer holiday? These European destinations offer the best value in 2027",
+      "loadedAt": "2026-12-24T08:33:49Z",
+      "keywords": [
+        "Spain",
+        "Portugal",
+        "Türkiye",
+        "Culture"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
     },
     {
       "id": "cfe967c177814400",
@@ -129,6 +150,29 @@
       ]
     },
     {
+      "id": "bb55643361b4628c",
+      "sourceId": "euronews-travel",
+      "title": "‘The slopes were great’: High hopes for a strong ski season in Bosnia and Herzegovina",
+      "url": "https://www.euronews.com/2026/12/21/the-slopes-were-great-high-hopes-for-a-strong-ski-season-in-bosnia-and-herzegovina",
+      "summary": "Despite low snowfall so far this winter, ski resorts near Sarajevo that hosted the 1984 Winter Olympics are hoping for a strong season.",
+      "publishedAt": "2026-12-21T08:37:40.000Z",
+      "image": "https://images.euronews.com/articles/stories/10/04/31/68/1200x675_cmsv2_5eccf62c-d68e-50de-9ca7-93300f71aa6f-10043168.jpg",
+      "imageAlt": "‘The slopes were great’: High hopes for a strong ski season in Bosnia and Herzegovina",
+      "loadedAt": "2026-12-24T08:33:49Z",
+      "keywords": [
+        "Sarajevo",
+        "Hotels",
+        "Outdoors",
+        "Winter Travel"
+      ],
+      "destinations": [
+        "bosnia"
+      ],
+      "places": [
+        "Sarajevo"
+      ]
+    },
+    {
       "id": "cfcda82332b0e96e",
       "sourceId": "bbc-travel",
       "title": "The Japanese 'hell' where visitors come to unwind",
@@ -146,6 +190,31 @@
         "japan"
       ],
       "places": []
+    },
+    {
+      "id": "72e96f241f70db51",
+      "sourceId": "euronews-travel",
+      "title": "Ita Airways weighs Milan Malpensa return with long-haul flights to New York, Tokyo, Los Angeles",
+      "url": "https://www.euronews.com/2026/12/17/ita-airways-weighs-milan-malpensa-return-with-long-haul-flights-to-new-york-tokyo-los-ange",
+      "summary": "The Italian carrier owned by Lufthansa is considering bringing back intercontinental flights from Milan Malpensa, CEO Joerg Eberhart said, reviving competition with Rome Fiumicino.",
+      "publishedAt": "2026-12-17T15:50:50.000Z",
+      "image": "https://images.euronews.com/articles/stories/10/03/94/80/1200x675_cmsv2_2034210d-1a12-516f-8297-98cc4ca6f795-10039480.jpg",
+      "imageAlt": "Ita Airways weighs Milan Malpensa return with long-haul flights to New York, Tokyo, Los Angeles",
+      "loadedAt": "2026-12-24T08:33:49Z",
+      "keywords": [
+        "Rome",
+        "Milan",
+        "Tokyo",
+        "New York",
+        "Los Angeles",
+        "Air Travel"
+      ],
+      "destinations": [
+        "japan"
+      ],
+      "places": [
+        "Tokyo"
+      ]
     },
     {
       "id": "773e49911b89aa77",
@@ -889,6 +958,27 @@
         "turkiye"
       ],
       "places": []
+    },
+    {
+      "id": "a41a754344c9bdad",
+      "sourceId": "cnn-travel",
+      "title": "For centuries, there were rumors of tunnels under this 1,500-year-old landmark. Now they’ve been found",
+      "url": "https://edition.cnn.com/2026/11/23/travel/hagia-sophia-tunnels",
+      "summary": "A network of newly discovered tunnels and underground spaces, some hundreds of meters long, has been excavated under the Hagia Sophia Grand Mosque in Istanbul, with more expected to be be revealed.",
+      "publishedAt": "2026-11-23T09:43:20.876Z",
+      "image": "https://media.cnn.com/api/v1/images/stellar/prod/01-ayasofya-tunel-5.jpg?c=16x9&q=w_800,c_fill",
+      "loadedAt": "2026-12-24T08:33:49Z",
+      "keywords": [
+        "Türkiye",
+        "History"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Istanbul",
+        "Hagia Sophia"
+      ]
     }
   ]
 }

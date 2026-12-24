@@ -100,7 +100,7 @@ export const STATIC_ROUTES: Record<string, StaticRoute> = {
   '/news': {
     title: "Travel News From Our Destinations | Atlas Global Tours",
     description:
-      "The latest stories about Türkiye, the Balkans, the Caucasus, the Middle East, North Africa and our other destinations from BBC Travel, Condé Nast Traveler, AFAR and SUITCASE Magazine, checked daily.",
+      "The latest stories about Türkiye, the Balkans, the Caucasus, the Middle East, North Africa and our other destinations from BBC Travel, CNN Travel, Euronews, Travel Weekly and more, checked daily.",
     // Other publishers' headlines and summaries: useful to visitors, not ours to rank.
     // noindex, follow keeps it out of search results and the sitemap; its links still count.
     noindex: true,
