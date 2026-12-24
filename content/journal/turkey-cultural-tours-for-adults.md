@@ -8,7 +8,7 @@ Turke çy ( Turkiye ) rewards travelers who want more than a photo at the Blue M
 
 Why Turkey works so well for culturally curious adults
 
-Turkey ( Turkşye )is one of those rare destinations that can satisfy very different interests without feeling scattered. If you care about archaeology, you have [Ephesus](/tours/immersive-aegean-turkiye-culinary-cultural-tour), Troy, Aphrodisias, and countless smaller sites that reveal how empires rose, blended, and fell. If food is part of why you travel, Turkey ( Türkiye )offers regional cuisine with real distinction, from Aegean olive oil dishes to southeastern kebabs and rich breakfast spreads that turn mornings into an event.
+Turkey ( Turkşye )is one of those rare destinations that can satisfy very different interests without feeling scattered. If you care about archaeology, you have [Ephesus](/tours/immersive-aegean-turkiye-culinary-cultural-tour), Troy, [Aphrodisias](/blog/aphrodisias-visitor-guide), and countless smaller sites that reveal how empires rose, blended, and fell. If food is part of why you travel, Turkey ( Türkiye )offers regional cuisine with real distinction, from Aegean olive oil dishes to southeastern kebabs and rich breakfast spreads that turn mornings into an event.
 
 Then there is the human side of travel, which often becomes the most lasting part. In Turkey, cultural connection tends to happen naturally over tea, at a family run restaurant, in a neighborhood market, or during conversations with a [LOCAL guide](/blog/how-local-guides-add-value) who can explain not just what you are seeing, but how people live now. That balance between past and present is what makes the destination especially appealing for adults who want substance without sacrificing comfort.
 

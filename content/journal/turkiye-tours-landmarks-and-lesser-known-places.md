@@ -101,6 +101,7 @@ Yes. Many travelers arrive early for one of our [Istanbul day tours](/blog/best-
 ## Keep planning
 
 - [Istanbul to Cappadocia: how to get there](/blog/istanbul-to-cappadocia)
+- [Aphrodisias: how to visit the marble city](/blog/aphrodisias-visitor-guide)
 - [Karahan Tepe: how to visit](/blog/karahan-tepe-visitor-guide)
 - [Sefertepe and the oldest known staircase](/blog/sefertepe-oldest-staircase-turkiye)
 - [All Türkiye tours and the destination guide](/destinations/turkiye)
