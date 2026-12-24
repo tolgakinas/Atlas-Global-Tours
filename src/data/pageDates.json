@@ -1,7 +1,7 @@
 {
   "/": {
     "updated": "2026-12-24",
-    "hash": "205c2713b8b18266"
+    "hash": "44da136001e00318"
   },
   "/tours": {
     "updated": "2026-12-22",
@@ -17,11 +17,11 @@
   },
   "/blog": {
     "updated": "2026-12-24",
-    "hash": "c72b705163ca206a"
+    "hash": "9dc2f9267e194063"
   },
   "/pdf": {
     "updated": "2026-12-24",
-    "hash": "5880e559ba608145"
+    "hash": "afd3268e94e6b962"
   },
   "/deals": {
     "updated": "2026-12-22",
@@ -61,7 +61,7 @@
   },
   "/sitemap": {
     "updated": "2026-12-24",
-    "hash": "9dc9cd7809544a47"
+    "hash": "aeb7fa51fc6082e3"
   },
   "/tours/istanbul-small-group-city-and-secret-streets-tour-with-guide": {
     "updated": "2026-12-24",
@@ -116,8 +116,8 @@
     "hash": "7b3e4514382e8c64"
   },
   "/tours/immersive-western-turkiye": {
-    "updated": "2026-12-23",
-    "hash": "8539b06cd7a4f799"
+    "updated": "2026-12-24",
+    "hash": "871690061c28b2d5"
   },
   "/tours/immersive-eastern-western-turkey": {
     "updated": "2026-12-24",
@@ -128,8 +128,8 @@
     "hash": "dfe7cef3c24ff9cf"
   },
   "/tours/cappadocia-hiking-adventure": {
-    "updated": "2026-12-23",
-    "hash": "19e762e870a7acb0"
+    "updated": "2026-12-24",
+    "hash": "72453afbea82c0aa"
   },
   "/tours/lycian-way-hike-in-turkey": {
     "updated": "2026-12-24",
@@ -141,11 +141,11 @@
   },
   "/tours/immersive-all-turkiye-culinary-cultural-tour": {
     "updated": "2026-12-24",
-    "hash": "25d0c4d42bee61c9"
+    "hash": "48557c501fa325c2"
   },
   "/tours/immersive-western-turkiye-tour-gallipoli-dalyan-aphrodisias": {
-    "updated": "2026-12-23",
-    "hash": "1ee03a8158c5259c"
+    "updated": "2026-12-24",
+    "hash": "a6b659a7ee8072d6"
   },
   "/tours/turkiye-by-rail": {
     "updated": "2026-12-23",
@@ -153,7 +153,7 @@
   },
   "/tours/western-turkiye-by-rail": {
     "updated": "2026-12-24",
-    "hash": "194586dba02763fb"
+    "hash": "5a6d88a890234ffa"
   },
   "/tours/sunrise-walking-tour-of-istanbul-with-traditional-breakfast": {
     "updated": "2026-12-22",
@@ -217,7 +217,7 @@
   },
   "/destinations/turkiye": {
     "updated": "2026-12-24",
-    "hash": "a9290f2077a8aa0b"
+    "hash": "4c2694e060dd994e"
   },
   "/destinations/hungary": {
     "updated": "2026-12-22",

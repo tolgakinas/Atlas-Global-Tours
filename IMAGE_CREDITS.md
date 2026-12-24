@@ -230,6 +230,8 @@ Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal
 | `public/journal/guided-tour-options-in-oman.webp` | cavanimages | https://app.envato.com/photos/cfa8eb02-82b7-43df-aeea-c6c7a08ef704 (licence ec3e1ad4-8183-42e2-b119-774d9e5f77eb) |
 | `public/journal/guided-tour-options-in-oman-nizwa-souq.webp` | AltrendoImages | https://app.envato.com/photos/f1745349-f927-45e6-83de-6d5097fc6203 (licence 7003f6ac-8128-4ccc-8ced-13e965485262) |
 | `public/journal/guided-tour-options-in-oman-wahiba-sands.webp` | westend61 | https://app.envato.com/photos/3f65a53a-85d7-4950-aef3-b950ec77edd9 (licence 6da83ff0-2a4c-4874-97e9-a64e2233bd64) |
+| `public/journal/istanbul-to-cappadocia.webp` | gilitukha | https://app.envato.com/photos/8142da22-3505-4b6d-b062-73a49711fea7 (licence af2dda3c-8c4d-4114-be1b-fcbc88ea42c6) |
+| `public/journal/istanbul-to-cappadocia-rose-valley.webp` | High-Fliers | https://app.envato.com/photos/51e8bac1-d441-4d7a-a110-9f21f38a778b (licence e128779c-d918-4790-9e65-9db5ee3f2ac9) |
 
 ## World map (destinations page)
 

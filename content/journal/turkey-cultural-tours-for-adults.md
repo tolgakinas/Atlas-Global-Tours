@@ -74,6 +74,7 @@ A well-planned journey through Turkey should leave you with more than photos and
 
 ## Keep planning
 
+- [Istanbul to Cappadocia: how to get there](/blog/istanbul-to-cappadocia)
 - [Five Unforgettable Turkiye Cultural Experiences](/blog/five-unforgettable-turkiye-cultural-experiences)
 - [Signature Turkey Tours: Travel Beyond the Highlights](/blog/signature-turkey-tours)
 - [Turkiye Cultural Etiquette Guide for Travelers](/blog/turkiye-cultural-etiquette-guide)
