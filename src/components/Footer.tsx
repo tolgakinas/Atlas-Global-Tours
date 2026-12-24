@@ -543,6 +543,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <a
+                  href="/pdf"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/pdf'); }}
+                  className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
+                >
+                  PDF Travel Guides
+                </a>
+              </li>
+              <li>
+                <a
                   href="/compare"
                   onClick={(e) => { e.preventDefault(); onNavigate('/compare'); }}
                   className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
@@ -629,15 +638,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
                 >
                   Journal & Field Guides
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/pdf"
-                  onClick={(e) => { e.preventDefault(); onNavigate('/pdf'); }}
-                  className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
-                >
-                  PDF Travel Guides
                 </a>
               </li>
               <li>
