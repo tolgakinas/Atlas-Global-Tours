@@ -1,6 +1,58 @@
 {
-  "updatedAt": "2026-12-23T05:30:00Z",
+  "updatedAt": "2026-12-24T05:30:00Z",
   "items": [
+    {
+      "id": "brief-2026-12-24-afkule-monastery-fethiye",
+      "title": "Hikers climb to Afkule Monastery above Fethiye",
+      "summary": "Above Kayaköy near Fethiye, the Afkule Monastery is cut into limestone cliffs about 400 metres above the sea. The fifth- or sixth-century retreat has 11 sections, including a church and monks' cells. A one-kilometre trail leads up to it. Entry is free, but there are no facilities, so bring water. On clear days the view reaches Rhodes.",
+      "sourceTitle": "Cliffside retreat above Fethiye draws hikers to fifth-century Afkule Monastery",
+      "publisher": "Türkiye Today",
+      "publisherUrl": "https://www.turkiyetoday.com",
+      "url": "https://www.turkiyetoday.com/lifestyle/cliffside-retreat-above-fethiye-draws-hikers-to-fifth-century-afkule-monastery-3235113",
+      "publishedAt": "2026-12-24T02:07:02Z",
+      "addedAt": "2026-12-24T05:30:00Z",
+      "image": "/images/tours/lycian-way-hike-in-turkey/hiker-in-a-red-cap-walking-a-stony-mountain-path-on-the-lycian-way.webp",
+      "imageAlt": "Hiker in a red cap walking a stony mountain path on the Lycian Way",
+      "keywords": [
+        "Türkiye",
+        "Fethiye",
+        "Hiking",
+        "Byzantine heritage"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Fethiye",
+        "Kayaköy"
+      ]
+    },
+    {
+      "id": "brief-2026-12-23-oludeniz-best-value-summer-2027",
+      "title": "Ölüdeniz ranks 14th for summer 2027 value",
+      "summary": "A Solmar Villas ranking of 104 European summer destinations for 2027 puts Ölüdeniz 14th for value, the best-placed resort outside Portugal and Spain. Portugal's Viana do Castelo came first. The ranking weighs villa, flight, grocery, dining and drink prices, and Ölüdeniz had the cheapest meal out in the top 15, at just under €36 for two.",
+      "sourceTitle": "Best-value summer 2027: Portugal wins, Türkiye's Oludeniz ranks 14th",
+      "publisher": "Türkiye Today",
+      "publisherUrl": "https://www.turkiyetoday.com",
+      "url": "https://www.turkiyetoday.com/business/best-value-summer-2027-portugal-wins-turkiyes-oludeniz-ranks-14th-3235120",
+      "publishedAt": "2026-12-23T12:39:03Z",
+      "addedAt": "2026-12-24T05:30:00Z",
+      "image": "/images/envato/oludeniz-lagoon.webp",
+      "imageAlt": "The turquoise lagoon at Ölüdeniz near Fethiye",
+      "keywords": [
+        "Türkiye",
+        "Ölüdeniz",
+        "Summer 2027",
+        "Travel costs"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Ölüdeniz",
+        "Fethiye"
+      ]
+    },
     {
       "id": "brief-2026-12-21-edirne-palace-cihannuma-pavilion",
       "title": "Edirne Palace tower restored after 150 years",
