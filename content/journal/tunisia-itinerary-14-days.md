@@ -59,7 +59,9 @@ Many itineraries use this day for the mountain oases of Chebika, Tamerza and Mid
 
 **Day 9.** In Matmata, families dug their homes downward, with rooms opening off a round pit. Some are still lived in, so ask before you take photos and leave something if you are shown around. Continue to Ksar Ghilane, an oasis at the edge of the dunes with a warm spring to swim in. Spend the night at a camp there.
 
-![A line of camels crossing sand dunes](/images/envato/sahara-camel-caravan.webp)
+![Sun low over sand dunes in the Sahara south of Douz](/journal/tunisia-itinerary-14-days-douz.webp)
+
+*The dunes south of Douz, late in the day.*
 
 **Day 10.** Chenini is an Amazigh (Berber) village cut into a ridge, with a white mosque on the saddle. From there it is half an hour to Tataouine. If you have energy, look for a *ksar* nearby. These are fortified granaries, with storage rooms stacked up like honeycomb.
 

@@ -207,6 +207,7 @@ Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal
 | `public/journal/sefertepe-oldest-staircase-turkiye-excavation.webp` | Frantisek Trampota | https://commons.wikimedia.org/wiki/File:Sefer_Tepe.jpg (Public Domain Mark, 6 November 2024) |
 | `public/journal/tunisia-itinerary-14-days.webp` | 01Rasti | https://app.envato.com/photos/763a731a-3a5d-4e19-a2b4-be7b9828a647 (licence adb5e2ff-89f1-4b74-8e20-7254fa25e159) |
 | `public/journal/tunisia-itinerary-14-days-dougga.webp` | StructuredVision | https://app.envato.com/photos/f5a40b45-6624-41f3-9202-035898ea7dff (licence 43127c36-1be7-47f2-a13f-41b1490128af) |
+| `public/journal/tunisia-itinerary-14-days-douz.webp` | StructuredVision | https://app.envato.com/photos/e2b59761-6d4c-4105-915d-5bed8a159e5a (licence 80dff8e0-e0e1-423c-8d2d-4fed35191147) |
 
 ## World map (destinations page)
 
