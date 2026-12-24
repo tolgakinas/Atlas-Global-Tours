@@ -41,11 +41,11 @@ export const ABOUT_PILLARS = [
   {
     id: 'departures',
     title: 'Departures Guaranteed',
-    text: 'Minimum 2 number of guests is required for that trip to run — giving you confidence and peace of mind when planning your journey.',
+    text: 'Every tour is a guaranteed departure. It runs even if only one person has booked, so you can plan your journey with confidence.',
   },
   {
     id: 'small-groups',
-    title: 'Small Group Tours · 2 – 10 People',
+    title: 'Small Group Tours · Up to 10 People',
     text: 'Intimate groups capped at 10 travellers allow us to dine at family-run tables, travel at a relaxed pace, and venture far beyond crowded tourist buses.',
   },
 ] as const;

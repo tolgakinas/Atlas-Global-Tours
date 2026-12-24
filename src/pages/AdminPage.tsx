@@ -267,7 +267,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onSelectTour, onNavigate }
       price_cents: 0,
       deposit_cents: 0,
       currency: 'USD',
-      min_pax: 2,
+      min_pax: 1,
       max_pax: 12,
       difficulty: 'Moderate',
       continent: 'Europe',

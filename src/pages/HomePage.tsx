@@ -66,7 +66,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   const trustPillars = [
     {
       title: 'Small Groups, Max 10',
-      description: 'Intimate departures guaranteed to run from just 2 travelers.',
+      description: 'Every departure is guaranteed to run, even for one traveler.',
       icon: Users,
     },
     {
@@ -605,7 +605,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="mt-8 grid grid-cols-3 gap-6 border-t border-border pt-6">
               <div>
                 <span className="font-display text-2xl sm:text-3xl font-bold text-primary tabular-nums">
-                  2–10
+                  1–10
                 </span>
                 <p className="text-xs text-muted-foreground mt-1">
                   Travelers per group

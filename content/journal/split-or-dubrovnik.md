@@ -105,7 +105,7 @@ With a week, add a night on Hvar or Korčula, or stop at Ston on the way for its
 
 ## Can you see both on one of our tours?
 
-Yes. Our 10-day [Balkans tour from Budapest to Kotor](/tours/immersive-balkans) spends Day 7 in Split and Day 8 in Dubrovnik, with a guided walk in each. Groups have 2 to 10 travelers.
+Yes. Our 10-day [Balkans tour from Budapest to Kotor](/tours/immersive-balkans) spends Day 7 in Split and Day 8 in Dubrovnik, with a guided walk in each. Groups have up to 10 travelers.
 
 It is a journey through five countries, so you get about a day in each city. That is enough for the palace and the old town, but not for the islands. If Croatia is the main reason for your trip, add nights before or after, or [ask us](/contact) what would suit your dates.
 

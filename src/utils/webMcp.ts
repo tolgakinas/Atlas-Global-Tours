@@ -347,7 +347,7 @@ function buildWebMcpTools(): WebMcpToolDefinition[] {
           description: plainText(tour.description || tour.summary, 3000),
           nights: tour.tour_type === 'day' ? null : tour.nights,
           deposit: formatMoney(tour.deposit_cents, tour.currency),
-          min_group_size: tour.min_pax || 2,
+          min_group_size: tour.min_pax || 1,
           activity_level: tour.activity_level || null,
           best_time: tour.best_time || null,
           meeting_point: tour.meeting_point || null,
