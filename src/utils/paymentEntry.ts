@@ -4,6 +4,7 @@
  * tour is changed, so the card price is always the price on the page.
  */
 import { filterUpcomingDepartures, type Tour } from '../data/toursData';
+import { getTourDeal } from './tourDeals';
 import { evaluateBookingCutoff, resolveDayTourDepartureTime, resolveTourTimezoneOffsetMinutes } from './paymentPlans';
 
 /** Price in cents, free places, and when online booking closes (Unix time). */
@@ -16,6 +17,9 @@ export interface PaymentEntry {
   currency: string;
   singlePercent: number;
   singleCents: number;
+  /** The "from" price and, on sale, the price before it (else 0): advisors pay full prices. */
+  baseCents: number;
+  originalCents: number;
   departures: Record<string, PaidDeparture>;
 }
 
@@ -37,6 +41,8 @@ export function paymentEntry(tour: Tour): PaymentEntry {
     currency: (tour.currency || 'USD').toUpperCase(),
     singlePercent: tour.single_supplement_percent ?? 15,
     singleCents: tour.single_supplement_cents || 0,
+    baseCents: tour.price_cents,
+    originalCents: getTourDeal(tour)?.originalCents || 0,
     departures: Object.fromEntries(departures),
   };
 }
@@ -48,7 +54,7 @@ export function paymentChanges(tour: Tour, published?: Tour): { off: true } | Pa
   if (!published) return next;
   const before = paymentEntry({ ...published, departuresList: filterUpcomingDepartures(published.departuresList) });
   const changes: Record<string, unknown> = {};
-  for (const key of ['title', 'day', 'currency', 'singlePercent', 'singleCents'] as const) {
+  for (const key of ['title', 'day', 'currency', 'singlePercent', 'singleCents', 'baseCents', 'originalCents'] as const) {
     if (next[key] !== before[key]) changes[key] = next[key];
   }
   const departures: Record<string, PaidDeparture | null> = {};

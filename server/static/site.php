@@ -45,9 +45,10 @@ function clean_pay($in) {
         if (!is_numeric($in['singlePercent']) || $in['singlePercent'] < 0 || $in['singlePercent'] > 100) return null;
         $pay['singlePercent'] = $in['singlePercent'] + 0;
     }
-    if (isset($in['singleCents'])) {
-        if (!is_int($in['singleCents']) || $in['singleCents'] < 0) return null;
-        $pay['singleCents'] = $in['singleCents'];
+    foreach (array('singleCents', 'baseCents', 'originalCents') as $name) {
+        if (!isset($in[$name])) continue;
+        if (!is_int($in[$name]) || $in[$name] < 0) return null;
+        $pay[$name] = $in[$name];
     }
     $pay['departures'] = array();
     foreach (isset($in['departures']) && is_array($in['departures']) ? $in['departures'] : array() as $date => $d) {

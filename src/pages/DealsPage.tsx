@@ -10,7 +10,7 @@ export const DealsPage: React.FC<{ onSelectTour: (slug: string) => void; onNavig
   onSelectTour,
   onNavigate,
 }) => {
-  const { tours } = useTours();
+  const { tours, fullPrices } = useTours();
   const { formatPrice } = useCurrency();
   const deals = toursOnSale(tours);
   const summary = saleSummary(tours);
@@ -34,7 +34,9 @@ export const DealsPage: React.FC<{ onSelectTour: (slug: string) => void; onNavig
                 ? `Our small-group tours, led by licensed local guides, at early booking prices on every departure. The original price is shown struck through next to the sale price${
                     biggest > 0 ? `, and you save up to ${formatPrice(biggest, currency)} per person` : ''
                   }.`
-                : 'There are no tours on sale right now. Have a look at our full collection of small-group tours.'}
+                : fullPrices
+                  ? 'Sale prices are for travelers who book directly. As a travel advisor you work with our full tour prices.'
+                  : 'There are no tours on sale right now. Have a look at our full collection of small-group tours.'}
             </p>
           </div>
         </div>

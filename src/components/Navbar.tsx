@@ -46,7 +46,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
     { label: 'Multi-day Tours', path: '/tours' },
     { label: 'Day Tours', path: '/day-tours' },
     { label: 'Destinations', path: '/destinations' },
-    { label: 'Deals', path: '/deals' },
+    // Advisors see full prices, so there are no deals for them.
+    ...(user?.role === 'advisor' ? [] : [{ label: 'Deals', path: '/deals' }]),
     { label: 'Journal', path: '/blog' },
     { label: 'About Us', path: '/about' },
     { label: 'Contact', path: '/contact' },

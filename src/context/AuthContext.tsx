@@ -105,7 +105,7 @@ export interface AdvisorBookingDetails {
   agencyName: string;
   iataCliaNumber?: string;
   commissionRatePercent: number; // 0 to 20%
-  /** The website price that the commission is a share of. */
+  /** The full tour price that the commission is a share of. */
   publishedRetailCents?: number;
   grossAmountCents: number;
   commissionAmountCents: number;
@@ -410,7 +410,7 @@ export interface AdvisorBookingInput {
   departureDate: string;
   guests: number;
   currency: string;
-  /** The website price after its own discounts, before the advisor lowers it. */
+  /** The full tour price after its own discounts, before the advisor lowers it. */
   publishedRetailCents: number;
   grossTotalBeforeDiscountCents: number;
   commissionRatePercent: number;

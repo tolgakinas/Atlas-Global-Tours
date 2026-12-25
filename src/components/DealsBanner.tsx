@@ -28,7 +28,9 @@ export const DealsBanner: React.FC<{ currentPath: string; onNavigate: (path: str
   }, []);
 
   const saleKey = summary ? `${SALE_NAME}: ${summary.label}` : '';
-  if (!summary || dismissed === saleKey || currentPath.replace(/\/$/, '') === '/deals') return null;
+  // The sale is for travellers, so it is not announced on the advisor pages either.
+  const hiddenHere = /^\/(deals|advisor|consultant)(\/|$)/.test(currentPath);
+  if (!summary || dismissed === saleKey || hiddenHere) return null;
 
   const dismiss = () => {
     setDismissed(saleKey);
