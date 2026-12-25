@@ -1,6 +1,85 @@
 {
-  "updatedAt": "2026-12-24T05:30:00Z",
+  "updatedAt": "2026-12-25T05:30:00Z",
   "items": [
+    {
+      "id": "brief-2026-12-25-edirne-holiday-rush",
+      "title": "Edirne fills up for Christmas and New Year",
+      "summary": "Edirne's hotels and restaurants are close to full for Christmas and New Year, with visitors arriving from Bulgaria, Greece and across Türkiye. The border city recorded 3.64 million foreign entries in the first ten months of 2026. Hotels are preparing New Year's Eve menus and music, and sweet shops are busy with almond paste and Turkish delight.",
+      "sourceTitle": "Edirne prepares for Christmas, New Year rush as foreign tourists fill hotels",
+      "publisher": "Türkiye Today",
+      "publisherUrl": "https://www.turkiyetoday.com",
+      "url": "https://www.turkiyetoday.com/business/edirne-prepares-for-christmas-new-year-rush-as-foreign-tourists-fill-hotels-3235186",
+      "publishedAt": "2026-12-25T03:14:37Z",
+      "addedAt": "2026-12-25T05:30:00Z",
+      "image": "/images/tours/immersive-eastern-western-turkey/plate-of-rose-and-pistachio-turkish-delight.webp",
+      "imageAlt": "Plate of rose and pistachio Turkish delight",
+      "keywords": [
+        "Türkiye",
+        "Edirne",
+        "New Year",
+        "Food"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Edirne"
+      ]
+    },
+    {
+      "id": "brief-2026-12-24-western-black-sea-shared-destination",
+      "title": "Seven Western Black Sea provinces team up on tourism",
+      "summary": "Düzce, Bolu, Zonguldak, Bartın, Karabük, Kastamonu and Sinop have joined forces to market the Western Black Sea as one destination. The plans include more trips on the Karaelmas tourist train, flights from Zonguldak to Germany and France, and more cruise calls at Amasra. Safranbolu, Bolu's lakes and Kastamonu's canyons would be linked into shared routes.",
+      "sourceTitle": "Seven Turkish provinces join forces to create shared tourism destination",
+      "publisher": "Türkiye Today",
+      "publisherUrl": "https://www.turkiyetoday.com",
+      "url": "https://www.turkiyetoday.com/lifestyle/seven-turkish-provinces-join-forces-to-create-shared-tourism-destination-3235174",
+      "publishedAt": "2026-12-24T11:07:02Z",
+      "addedAt": "2026-12-25T05:30:00Z",
+      "image": "/images/tours/turkiye-by-rail/blue-passenger-train-crossing-green-countryside-below-mountains-in.webp",
+      "imageAlt": "Blue passenger train crossing green countryside below mountains in Türkiye",
+      "keywords": [
+        "Türkiye",
+        "Black Sea",
+        "Safranbolu",
+        "Rail travel"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Black Sea",
+        "Safranbolu",
+        "Amasra",
+        "Bolu"
+      ]
+    },
+    {
+      "id": "brief-2026-12-24-turkiye-unesco-tentative-list",
+      "title": "Türkiye has 80 sites waiting for UNESCO listing",
+      "summary": "Türkiye has 80 sites on UNESCO's Tentative List: 73 cultural, three natural and four mixed. They range from Karain Cave, waiting since 1994, to a network of Genoese trading posts that includes Galata Tower. Istanbul will host the World Heritage Committee from 27 June to 7 July 2027. Türkiye already has 22 World Heritage sites.",
+      "sourceTitle": "Türkiye’s 80 sites await UNESCO World Heritage listing",
+      "publisher": "Hürriyet Daily News",
+      "publisherUrl": "https://www.hurriyetdailynews.com",
+      "url": "https://www.hurriyetdailynews.com/turkiyes-80-sites-await-unesco-world-heritage-listing-230917",
+      "publishedAt": "2026-12-24T03:11:15Z",
+      "addedAt": "2026-12-25T05:30:00Z",
+      "image": "/images/envato/ephesus-celsus.webp",
+      "imageAlt": "Library of Celsus at Ephesus, one of Türkiye's UNESCO World Heritage sites",
+      "keywords": [
+        "Türkiye",
+        "UNESCO",
+        "Heritage",
+        "Istanbul"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Istanbul",
+        "Ephesus"
+      ]
+    },
     {
       "id": "brief-2026-12-24-afkule-monastery-fethiye",
       "title": "Hikers climb to Afkule Monastery above Fethiye",
