@@ -18,12 +18,15 @@ To render again, download them from the Envato account and save them under these
 | `music/balloon.wav` | Oriental Impulse | StudioEtude | Oriental Impulse.wav | https://app.envato.com/music/c6d3afa3-2b34-49ff-8b25-9d8a544ac9d6 |
 | `music/bigfive.wav` | Africa Street Percussion | Valharmony | Africa Street Percussion.wav | https://app.envato.com/music/f3787b5e-6af1-4b5d-8ac3-89391f8ad860 |
 | `music/cats.wav` | Sneaky Pets | GentleJammers | Sneaky Pets - Full.wav | https://app.envato.com/music/fbb00d8b-1948-4aa2-9ff5-1efc24cbe315 |
+| `music/never.wav` | Cheerful Comedy Pizzicato | lucafrancini | lucafrancini_cheerful-comedy-pizzicato_main-01_full.wav | https://app.envato.com/music/b34f011d-bb77-47b3-8788-a3e7087e2b9d |
+| `music/notgreece.wav` | Percussion Trailer | Anuch | Percussion Trailer.wav | https://app.envato.com/music/c1155f2b-ab2f-43b4-9a98-e7b324efccbd |
+| `music/normal.wav` | Modern Oriental Turkish | AndrewVovchyna | andrewvovchyna_modern-oriental-turkish_main.wav | https://app.envato.com/music/b3041548-45ef-4a4c-bf3b-076a6295f7e8 |
 
-Scene lengths in `reels.html` are cut to these tracks (quiz, versus, older and bigfive 120 BPM, balloon 125, cats 122, morocco, food and temple 100, solo 95, mosque 80, months 114). A different track needs new scene lengths.
+Scene lengths in `reels.html` are cut to these tracks (quiz, versus, older and bigfive 120 BPM, balloon 125, cats 122, morocco, food and temple 100, solo 95, mosque 80, months 114, never 130, notgreece 150, normal 98). A different track needs new scene lengths.
 
 # Footage
 
-The balloon, bigfive and cats Reels play stock video, licensed the same way on the same day.
+The balloon, bigfive, cats, never, notgreece and normal Reels play stock video, licensed the same way on the same day.
 Save each clip under its name in `footage/src/` (also not in the repository), then run `bash marketing/reels/footage.sh`.
 
 | Save as | Clip | Envato page |
@@ -50,3 +53,17 @@ Save each clip under its name in `footage/src/` (also not in the repository), th
 | `footage/src/black.mov` | People in Live with Cat in Istanbul City | https://app.envato.com/stock-video/2eb63043-8c3a-4899-a0d0-0b3e4db4c98e |
 | `footage/src/window.mov` | Close up of orange and white cat eating | https://app.envato.com/stock-video/539f310c-c9f1-4730-86f5-6998860c8735 |
 | `footage/src/ferry.mov` | View of the Istanbul skyline from a ferry, Turkiye. | https://app.envato.com/stock-video/ca5dcc4f-d1d1-41b5-a5ff-5767295dd5b5 |
+| `footage/src/tea.mov` | Tea Pouring into Clear Glass on Saucer | https://app.envato.com/stock-video/d471ccde-70c3-4ab6-b049-0113a2935adf |
+| `footage/src/glasses.mov` | Tea Pouring into Traditional Turkish Tea Glasses | https://app.envato.com/stock-video/180ea5e9-f56b-4182-a0b6-b732d749e812 |
+| `footage/src/breakfast.mov` | Overhead View Delicious Turkish Breakfast Spread on Table | https://app.envato.com/stock-video/8597c288-7b92-4aa6-bb47-31af73b4bbb8 |
+| `footage/src/lagoon.mov` | Aerial view of Oludeniz Blue Lagoon beach and coastal mountains in Mugla Turkey | https://app.envato.com/stock-video/6fc61ed7-b72a-490a-9991-d40d067de3db |
+| `footage/src/baklava.mov` | Delicious Baklava Pastries Topped with Pistachios, Close Up | https://app.envato.com/stock-video/ab40ed52-140a-473b-ad4c-97b1cf0ae102 |
+| `footage/src/side.mov` | Temple of Apollo Ruins in Side, Turkey | https://app.envato.com/stock-video/46d9eb95-3b86-470a-84e7-5b85022411ca |
+| `footage/src/aspendos.mov` | Aerial View of Ancient Aspendos Amphitheater, Turkey | https://app.envato.com/stock-video/e35ad835-ac0e-426c-aac8-e400c56b6aed |
+| `footage/src/obelisk.mov` | Hyperlapse Low Angle View Of Theodosius Obelisk As Clouds Move Across The Sky In Istanbul | https://app.envato.com/stock-video/3d4e7749-3a39-4017-b178-fd71fc61cf66 |
+| `footage/src/patara.mov` | Aerial View of Sand Dunes and Trees | https://app.envato.com/stock-video/3a8e61e6-da0d-409c-bdf3-f72d45d8db6d |
+| `footage/src/uzungol.mov` | Turkey Trabzon Uzungol | https://app.envato.com/stock-video/2e2a2bfb-3072-43fc-8fd1-591053037074 |
+| `footage/src/pamukkale.mov` | Pamukkale Travertines in Turkey at Golden Hour | https://app.envato.com/stock-video/f964a5d3-b88e-42ee-88c8-f6e04d41648a |
+| `footage/src/evileye.mov` | Evil Eye Charms Hanging on Leafless Tree Branches | https://app.envato.com/stock-video/8f28de3d-a8bf-49dc-b2f0-beeb3086a38f |
+| `footage/src/bridge.mov` | Fishermen on Galata Bridge fishing with view of Istanbul's old peninsula | https://app.envato.com/stock-video/3bc2e845-7259-4421-9699-5a5a84629207 |
+| `footage/src/boat.mov` | View of a passenger ferry boat on the Bosphorus, Turkiye. | https://app.envato.com/stock-video/1b077f14-76dc-4d5a-b0da-38145b9a5602 |

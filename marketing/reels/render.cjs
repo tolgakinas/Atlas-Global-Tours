@@ -1,9 +1,9 @@
-// node marketing/reels/render.cjs [quiz|morocco|solo|versus|food|temple|older|mosque|months|balloon|bigfive|cats ...]   -> marketing/reels/out/*.mp4 (1080x1920, 30 fps)
-// balloon, bigfive and cats play stock footage: run footage.sh first.
+// node marketing/reels/render.cjs [quiz|morocco|solo|versus|food|temple|older|mosque|months|balloon|bigfive|cats|never|notgreece|normal ...]   -> marketing/reels/out/*.mp4 (1080x1920, 30 fps)
+// balloon, bigfive, cats, never, notgreece and normal play stock footage: run footage.sh first.
 // --stills <dir> writes a few check frames with the Instagram safe zone outlined instead of a video.
 const {chromium}=require('playwright'),{spawn,spawnSync}=require('child_process'),path=require('path'),fs=require('fs');
 const a=process.argv.slice(2),si=a.indexOf('--stills'),stills=si>=0?a.splice(si,2)[1]:null;
-const list=a.length?a:['quiz','morocco','solo','versus','food','temple','older','mosque','months','balloon','bigfive','cats'],FPS=30,MUSIC={quiz:11.375,morocco:37.2,solo:0,versus:45.24,food:7.2,temple:4.8,older:41,mosque:3,months:15.247,balloon:63.61,bigfive:20.39,cats:49.305},out=path.join(__dirname,'out');
+const list=a.length?a:['quiz','morocco','solo','versus','food','temple','older','mosque','months','balloon','bigfive','cats','never','notgreece','normal'],FPS=30,MUSIC={quiz:11.375,morocco:37.2,solo:0,versus:45.24,food:7.2,temple:4.8,older:41,mosque:3,months:15.247,balloon:63.61,bigfive:20.39,cats:49.305,never:.09,notgreece:3.17,normal:6.11},out=path.join(__dirname,'out');
 (async()=>{fs.mkdirSync(stills||out,{recursive:true});const b=await chromium.launch();
 await Promise.all(list.map(async r=>{const p=await b.newPage({viewport:{width:1080,height:1920}});
  p.on('requestfailed',q=>console.log('MISSING',q.url()));

@@ -196,7 +196,42 @@ const cats=[
  clip('calico',6*C1,{shade:lowT,y:1020,html:lines(['One palace has','a cat door.'],106)+sub('Topkapı Palace. It’s centuries old,<br>and freshly restored.')}),
  clip('black',8*C1,{html:lines(['Send this to','a cat person.'],128),foot:1})
 ];
-const R={quiz,morocco,solo,versus,food,temple,older,mosque,months,balloon,bigfive,cats};
+/* reasons to stay away, all of them compliments: 130 BPM */
+const N1=60/130, deep='linear-gradient(180deg,rgba(5,15,30,.72) 0%,rgba(5,15,30,.62) 38%,rgba(5,15,30,0) 62%)', big=(h,c='')=>`<div class="late pf ${c}" style="font-size:72px;line-height:1.12;margin-top:26px">${h}</div>`;
+const never=[
+ clip('tea',8*N1,{still:1,shade:deep,html:lines(['Never visit','Türkiye.'],150)+big('The tea is free<br>and it never stops.')}),
+ clip('breakfast',6*N1,{html:lines(['Breakfast takes','two hours.'],106)}),
+ clip('tabby',6*N1,{shade:lowT,y:1080,html:lines(['The cats','choose you.'],140)}),
+ clip('lagoon',6*N1,{html:lines(['The sea is','far too blue.'],128)}),
+ clip('sun',6*N1,{html:lines(['Balloons wake','you at sunrise.'],116)}),
+ clip('baklava',6*N1,{html:lines(['Supermarket','baklava is ruined','for life.'],100)}),
+ clip('glasses',8*N1,{html:lines(['More tea?'],160)+big('You were warned.'),foot:1})
+];
+
+/* six places that look like somewhere else: 150 BPM, the drums drop on "This is Türkiye." */
+const N2=60/150, isnt=(name,b,c,o)=>clip(c,b*N2,{html:lines(['This is not',name+'.'],132),...o});
+const notgreece=[
+ isnt('Greece',8,'side',{still:1,shade:lowT,y:1140}),
+ isnt('Italy',6,'aspendos'),
+ isnt('Egypt',6,'obelisk',{html:lines(['This is not','Egypt.'],132)+sub('(Fine. The obelisk is from there.)')}),
+ isnt('the Sahara',4,'patara'),
+ isnt('Switzerland',8,'uzungol'),
+ clip('pamukkale',8*N2,{html:lines(['This is','Türkiye.'],180)}),
+ clip('pamukkale2',10*N2,{shade:deep,html:`<div style="font-size:46px;line-height:1.5">1. Side<br>2. Aspendos<br>3. Istanbul<br>4. Patara<br>5. Uzungöl<br>6. Pamukkale</div>`+'<div class="late pf sand" style="font-size:84px;line-height:1.1;margin-top:26px">How many did<br>you know?</div>',foot:1})
+];
+
+/* five everyday things: 98 BPM */
+const N3=60/98, usual=(n,b,c,l,s,size=118,o)=>clip(c,b*N3,{html:`<div class="sand" style="font-size:50px">${n} of 5</div>`+lines(l,size)+(s?sub(s):''),...o});
+const normal=[
+ clip('town2',6*N3,{still:1,html:lines(['5 things that','are completely','normal in','Türkiye.'],116)}),
+ usual(1,4,'car',['A cat','on your car.'],'No, it won’t move.'),
+ usual(2,6,'evileye',['An evil eye','on everything.'],'It keeps bad luck away.<br>Trees get them too.'),
+ usual(3,4,'bridge',['Fishing in the','city centre.']),
+ usual(4,6,'boat',['Going to work','on another','continent.'],'Europe to Asia, by ferry.'),
+ usual(5,6,'tea2',['Tea with','someone you','just met.'],'Saying no is the hard part.',118,{shade:deep}),
+ {d:6*N3,img:'none',solid:1,y:420,html:lines(['Which one','would you miss','the most?'],104)+`<div class="late sand" style="margin-top:44px;font-size:50px">Comment it below.</div><div class="late" style="margin-top:90px">${logo}${handle}</div>`}
+];
+const R={quiz,morocco,solo,versus,food,temple,older,mosque,months,balloon,bigfive,cats,never,notgreece,normal};
 const S=R[new URLSearchParams(location.search).get('r')||'quiz'];
 if(location.hash=='#guides')document.body.classList.add('guides');
 let t0=0;

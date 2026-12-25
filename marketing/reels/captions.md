@@ -254,3 +254,60 @@ If a cat takes your chair at breakfast, it's their chair now.
 
 #Istanbul #CatsOfIstanbul #Turkiye #CatLovers
 ```
+
+## atlas-reel-never.mp4
+
+Stock footage and music: see music.md. The sea is Ölüdeniz.
+
+```
+Never visit Türkiye. You'll come home and nothing will be good enough.
+
+Your breakfast will look sad. One plate? No olives, no honey, no second pot of tea?
+
+Your baklava will come in a plastic box, and you'll know what it's supposed to taste like.
+
+Your beach will be fine. Just fine.
+
+And nobody will put a glass of tea in your hand while you're looking at a carpet you had no plan to buy.
+
+So stay home. Or send this to the person you'd be stuck there with.
+
+#Turkiye #TurkishFood #Istanbul #Cappadocia
+```
+
+## atlas-reel-notgreece.mp4
+
+Facts: obelisk, https://www.thebyzantinelegacy.com/theodosius-obelisk; Aspendos opera festival, https://www.aa.com.tr/en/turkiye/turkiye-s-opera-ballet-festival-kicks-off-in-ancient-aspendos-theater-/3687942. Stock footage and music: see music.md.
+
+```
+Six places in Türkiye that look like somewhere else. How many did you get before the end?
+
+1. Side. The Temple of Apollo, right on the sea.
+2. Aspendos. A Roman theatre about 2,000 years old. They still put on opera there.
+3. Istanbul. The obelisk really is Egyptian. A pharaoh had it made, and a Roman emperor put it up here in the year 390.
+4. Patara. Sand dunes behind a beach on the south coast.
+5. Uzungöl. A mountain lake near Trabzon, up by the Black Sea.
+6. Pamukkale. White terraces made by hot spring water.
+
+Tell me your score in the comments. No points for the obelisk, that one was a trick.
+
+#Turkiye #Pamukkale #Aspendos #HiddenGems
+```
+
+## atlas-reel-normal.mp4
+
+Stock footage and music: see music.md. The bridge is Galata Bridge, the ferry is on the Bosphorus and the balloons are in Cappadocia.
+
+```
+Five things that are completely normal in Türkiye, and a bit strange everywhere else.
+
+1. A cat on your car. You wait. It was there first.
+2. Evil eye beads on everything: doors, babies, taxis, trees.
+3. A row of people fishing off Galata Bridge, in the middle of Istanbul, while the trams go past behind them.
+4. A ferry to work that starts in Europe and stops in Asia. You get tea and seagulls on the way.
+5. Tea with someone you met a minute ago. Say yes. It's quicker than saying no.
+
+Which one would you miss the most? Tell me below.
+
+#Turkiye #Istanbul #TurkishTea #TravelTurkey
+```
