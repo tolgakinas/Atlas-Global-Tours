@@ -4,6 +4,7 @@
  * Pure module: no DOM, no Node APIs.
  */
 import { DESTINATION_COUNTRIES, tourMatchesCountry } from '../data/toursData.ts';
+import { wholeUp } from '../utils/currencyFormat.ts';
 import { destinationFaqs, destinationGuide } from '../data/destinationGuides.ts';
 import { TOUR_SEO_TITLES } from './tourSeoTitles.ts';
 import { findLandingPage, landingTours, type LandingPage } from '../data/landingPages.ts';
@@ -654,7 +655,7 @@ function tourFaqJsonLd(tour: Tour): object | null {
       : undefined;
   const knownSupplement = typeof ownPercent === 'number' || ownCents !== undefined;
   const percent = ownPercent ?? 15;
-  const cents = ownCents ?? Math.round(tour.price_cents * (percent / 100));
+  const cents = ownCents ?? wholeUp((tour.price_cents * percent) / 100);
   const currency = tour.currency || 'USD';
   const entries = buildTourFaq(tour, {
     singleSupplementPercent: percent,

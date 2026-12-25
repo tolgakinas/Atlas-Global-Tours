@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { wholeUp } from '../utils/currencyFormat';
 import {
   X,
   Plus,
@@ -514,7 +515,7 @@ export const TourComparisonModal: React.FC<TourComparisonModalProps> = ({
                       </div>
                       {selectedTours.map((tour) => {
                         const days = tour.days || 1;
-                        const dailyCents = Math.round(tour.price_cents / days);
+                        const dailyCents = wholeUp(tour.price_cents / days);
                         return (
                           <div key={tour.id} className="p-3.5 sm:p-4 border-r border-border last:border-r-0 text-xs">
                             <span className="font-semibold text-foreground">

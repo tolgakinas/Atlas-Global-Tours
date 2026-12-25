@@ -7,6 +7,7 @@
  * Pure module: shared by the website, the prerendered HTML and the agent files.
  */
 import type { Tour, TourDeparture } from '../data/toursData';
+import { wholeUp } from './currencyFormat';
 
 /** The name of the current sale, used wherever the site announces it. */
 export const SALE_NAME = 'Early Booking Sale';
@@ -37,7 +38,7 @@ export interface TourDeal {
 }
 
 const isOpen = (d: TourDeparture) => d.status !== 'sold_out' && d.status !== 'cancelled' && d.capacity > d.seats_booked;
-const reduced = (cents: number) => Math.round((cents * (100 - SALE.percentOff)) / 100);
+const reduced = (cents: number) => wholeUp((cents * (100 - SALE.percentOff)) / 100);
 
 /** The tour as travellers get it while the sale runs. Its "from" price is the sale price when a date in the sale is open. */
 export function withSale(tour: Tour, now: Date = new Date()): Tour {

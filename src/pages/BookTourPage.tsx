@@ -1,4 +1,5 @@
 import { countSingleOccupancy } from '../utils/rooming';
+import { wholeUp } from '../utils/currencyFormat';
 import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { useCardPayment } from '../utils/cardPayment';
 import {
@@ -309,7 +310,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
   const supplementPerPersonCents =
     typeof tour.single_supplement_cents === 'number' && tour.single_supplement_cents > 0
       ? tour.single_supplement_cents
-      : Math.round(pricePerPersonCents * (singleSupplementPercent / 100));
+      : wholeUp((pricePerPersonCents * singleSupplementPercent) / 100);
 
   const singleRoomsCount = isDayTour
     ? 0
