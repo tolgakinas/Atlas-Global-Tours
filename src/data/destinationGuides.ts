@@ -553,7 +553,7 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
       {
         question: 'What should I wear in Oman?',
         answer:
-          'Wear light clothing that covers your shoulders and knees. For the Sultan Qaboos Grand Mosque, cover your arms and legs; women also need a headscarf. Swimwear is fine at hotel pools, but bring a T-shirt and shorts for swimming in the wadis.',
+          'Wear light clothing that covers your shoulders and knees. Our tour sees the Sultan Qaboos Grand Mosque from outside only. If you go inside on your own, cover your arms and legs; women also need a headscarf. Swimwear is fine at hotel pools, but bring a T-shirt and shorts for swimming in the wadis.',
       },
       {
         question: 'Which tour operators offer small-group trips to Oman and Jordan?',
@@ -572,7 +572,7 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
     bestTime: 'October to April',
     bestTimeDetail: 'Warm, dry days. Summer is extremely hot.',
     highlights: [
-      { name: 'Sultan Qaboos Grand Mosque', text: 'Muscat’s great mosque, open to visitors in the morning.' },
+      { name: 'Sultan Qaboos Grand Mosque', text: 'Muscat’s great mosque, open to visitors in the morning. Our tour sees it from outside.' },
       { name: 'Nizwa', text: 'A historic fort and a traditional souq.' },
       { name: 'Wadi Shab', text: 'Hiking and swimming through a canyon of pools.' },
       { name: 'Wahiba Sands', text: 'Desert dunes and Bedouin camps.' },
