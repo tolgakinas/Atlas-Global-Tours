@@ -466,7 +466,7 @@ export const OMAN_COMPARISON: DestinationComparison = {
       heading: 'A 10-day Oman and Emirates itinerary',
       intro: 'This is the outline of our Immersive Oman & Emirates tour, for up to 10 travelers with an officially licensed local guide. It starts in Muscat and ends in Abu Dhabi.',
       items: [
-        { name: 'Day 1, Muscat', text: 'Welcome meeting at 1 pm, the Sultan Qaboos Grand Mosque, the Royal Opera House, Mutrah Souq and a welcome dinner.' },
+        { name: 'Day 1, Muscat', text: 'Welcome meeting at 1 pm, the Sultan Qaboos Grand Mosque (from outside only), the Royal Opera House, Mutrah Souq and a welcome dinner.' },
         { name: 'Day 2, Jebel Akhdar', text: 'A mountain drive to the “Green Mountain” and a guided walk through its villages.' },
         { name: 'Day 3, Nizwa', text: 'Nizwa Fort and souq, then two UNESCO World Heritage Sites: Falaj Daris and Bahla Fort. Dinner with a local family.' },
         { name: 'Day 4, Wahiba Sands', text: 'A drive of about 4.5 hours to the dunes, and a night at a desert camp.' },
