@@ -140,7 +140,8 @@ function installment_schedule($remaining, $currency, $terms, $window, $today) {
 }
 
 /** calculatePaymentPlan() of src/utils/paymentPlans.ts, for a dated departure. */
-function payment_plan($gross, $currency, $isMultiDay, $plan, $terms, $date, $promo, $now) {
+function payment_plan($gross, $currency, $isMultiDay, $plan, $terms, $date, $promo, $now, $noDiscounts = false) {
+    if ($noDiscounts) $promo = null;
     $day = 86400;
     $today = intdiv($now, $day) * $day;
     $departure = strtotime($date . 'T00:00:00Z');
@@ -165,7 +166,7 @@ function payment_plan($gross, $currency, $isMultiDay, $plan, $terms, $date, $pro
     );
 
     if ($plan === 'full_pay' || !$eligible) {
-        $discounted = $isMultiDay && ($promoCents === 0 || $promo['stackableWithFullPayDiscount']);
+        $discounted = $isMultiDay && !$noDiscounts && ($promoCents === 0 || $promo['stackableWithFullPayDiscount']);
         $discount = $discounted ? js_round($subtotal * (5 / 100)) : 0;
         $net = max(100, $subtotal - $discount);
         return $result + array(
@@ -184,6 +185,11 @@ function payment_plan($gross, $currency, $isMultiDay, $plan, $terms, $date, $pro
         'fullPayDiscountCents' => 0, 'netTotalCents' => $subtotal, 'depositPercent' => 10,
         'chargeNowCents' => $charge, 'remainingBalanceCents' => $remaining, 'installmentSchedule' => $schedule,
     );
+}
+
+/** Travel advisors get the full price: no sale, no promo code, no discount for paying in full. */
+function for_advisor($body) {
+    return !empty($body['advisor']) || !empty($body['advisorCode']) || !empty($body['fullPrices']);
 }
 
 /** The price before a sale, as withoutDeal() in src/utils/tourDeals.ts works it out. */
@@ -205,7 +211,7 @@ function resolve_order($data, $body, $now) {
     if (!isset($tour['departures'][$date])) return array('error' => 'This departure date is not available. Please choose another date.');
     list($price, $left, $closesAt) = $tour['departures'][$date];
     // Sale prices are for travellers who book themselves; advisors work with full prices.
-    if (!empty($body['advisor']) || !empty($body['advisorCode']) || !empty($body['fullPrices'])) $price = full_price($tour, $price);
+    if (for_advisor($body)) $price = full_price($tour, $price);
     if ($now >= $closesAt) return array('error' => 'Online booking for this date has closed. Please choose a later date or send us an inquiry.');
     if ($guests > $left) return array('error' => $left > 0 ? "Only $left places are left on this date." : 'This departure date is sold out.');
 
@@ -632,8 +638,11 @@ if (isset($order['error'])) send_json(400, array('ok' => false, 'valid' => false
 
 $plan = isset($body['paymentPlan']) && $body['paymentPlan'] === 'full_pay' ? 'full_pay' : 'deposit_installments';
 $terms = isset($body['installmentTerms']) ? $body['installmentTerms'] : 2;
+$forAdvisor = for_advisor($body);
+$noPromo = 'Promo codes are for travelers who book directly. They do not apply to advisor bookings.';
 
 if ($action === 'promo') {
+    if ($forAdvisor) send_json(200, array('ok' => true, 'valid' => false, 'error' => $noPromo));
     $check = find_promo($cfg, $data, isset($body['code']) ? $body['code'] : '', $order, $now);
     if (isset($check['error'])) send_json(200, array('ok' => true, 'valid' => false, 'error' => $check['error']));
     $promo = $check['promo'];
@@ -651,6 +660,7 @@ if ($name === '' || !valid_email($email)) {
 }
 $promo = null;
 if ($field('promoCode', 40) !== '') {
+    if ($forAdvisor) send_json(400, array('ok' => false, 'error' => $noPromo));
     $check = find_promo($cfg, $data, $body['promoCode'], $order, $now);
     if (isset($check['error'])) send_json(400, array('ok' => false, 'error' => $check['error']));
     $promo = $check['promo'];
@@ -664,12 +674,8 @@ if (!empty($body['advisor']) || !empty($body['advisorCode'])) {
     $agency = $advisor['agencyName'];
     $plan = 'full_pay';
 }
-$quote = payment_plan($order['gross'], $order['currency'], $order['multiDay'], $plan, $terms, $order['date'], $promo, $now);
+$quote = payment_plan($order['gross'], $order['currency'], $order['multiDay'], $plan, $terms, $order['date'], $promo, $now, $forAdvisor);
 if ($agency !== '') {
-    if (isset($body['applyFullPayDiscount']) && $body['applyFullPayDiscount'] === false) {
-        $quote['netTotalCents'] += $quote['fullPayDiscountCents'];
-        $quote['fullPayDiscountCents'] = 0;
-    }
     $quote['chargeNowCents'] = $quote['netTotalCents'] - js_round($quote['netTotalCents'] * $advisor['commissionRate'] / 100);
     $quote['netTotalCents'] = $quote['chargeNowCents'];
 }
