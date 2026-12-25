@@ -161,7 +161,7 @@ function agentFilesPlugin(): Plugin {
         `${AGENT_SKILLS_BASE_PATH.slice(1)}/.htaccess`,
         '<IfModule mod_headers.c>\n  Header set Access-Control-Allow-Origin "*"\n</IfModule>\n'
       );
-      write('mcp-data.json', JSON.stringify(buildStaticMcpBundle(TOURS_DATA)));
+      write('mcp-data.json', JSON.stringify(buildStaticMcpBundle(input.tours)));
       fs.copyFileSync(path.resolve(__dirname, 'server/static/mcp.php'), path.join(outDir, 'mcp.php'));
       // Form notifications via Hostinger SMTP, and card payments via Stripe.
       for (const file of ['atlas-lib.php', 'notify.php', 'payments.php', 'booking-store.php', 'mailbox.php', 'reminders.php', 'conversions.php', 'bookings.php', 'site.php']) {

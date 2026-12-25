@@ -56,8 +56,10 @@ export const DealsBanner: React.FC<{ currentPath: string; onNavigate: (path: str
           <span className="min-w-0">
             <span className="font-bold uppercase sm:tracking-wider">{SALE_NAME}</span>
             <span aria-hidden="true"> · </span>
-            <span className="sm:hidden">{summary.shortLabel}</span>
-            <span className="hidden sm:inline">{summary.label}</span>
+            <span>{summary.label}</span>
+            <span aria-hidden="true"> · </span>
+            <span className="sm:hidden">{summary.shortDeadline}</span>
+            <span className="hidden sm:inline">{summary.deadline}</span>
           </span>
           <span className="hidden sm:inline-flex items-center gap-1 whitespace-nowrap font-bold">
             See the deals <ArrowRight className="size-3.5" aria-hidden="true" />

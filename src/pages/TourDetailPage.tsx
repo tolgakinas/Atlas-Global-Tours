@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { useCardPayment } from '../utils/cardPayment';
 import { useStickyHeaderOffset } from '../hooks/useStickyHeaderOffset';
-import { getTourDeal } from '../utils/tourDeals';
+import { SALE, SALE_TERMS, getTourDeal } from '../utils/tourDeals';
 import {
   MapPin,
   Calendar,
@@ -313,7 +313,9 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
   const basePricePerPersonCents = selectedDeparture
     ? selectedDeparture.price_cents
     : tour.price_cents;
-  const deal = getTourDeal(tour, basePricePerPersonCents);
+  const deal = getTourDeal(selectedDeparture || tour);
+  // The chosen date is not in the sale, but others are.
+  const saleOnOtherDates = !deal && getTourDeal(tour) !== null;
 
   const dayTourPricing = useMemo(() => {
     return calculateDayTourPricing(basePricePerPersonCents, passengers);
@@ -971,7 +973,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
 
               {deal && (
                 <p className="mt-2 text-xs font-semibold text-cta">
-                  You save {formatPrice(deal.savingsCents, tour.currency)} per person.{' '}
+                  You save {formatPrice(deal.savingsCents, tour.currency)} per person. Book by {SALE.bookByLabel}.{' '}
                   <a
                     href="/deals"
                     onClick={(e) => {
@@ -982,6 +984,12 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                   >
                     See all deals
                   </a>
+                </p>
+              )}
+
+              {saleOnOtherDates && (
+                <p className="mt-2 text-xs font-semibold text-cta">
+                  This date is at the full price. Get {SALE.percentOff}% off {SALE_TERMS}.
                 </p>
               )}
 

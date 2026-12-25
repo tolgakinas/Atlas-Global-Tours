@@ -34,7 +34,7 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onSelect }) => {
   const isCompared = isTourInComparison(tour.slug);
   const ratingStats = getTourRatingStats(tour.slug, tour.title);
   const priceRange = getTourPriceRange(tour);
-  const deal = getTourDeal(tour, priceRange.minPriceCents);
+  const deal = priceRange.minPriceCents === tour.price_cents ? getTourDeal(tour) : null;
 
   const isDayTour = tour.tour_type === 'day';
 

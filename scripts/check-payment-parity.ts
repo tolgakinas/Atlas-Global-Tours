@@ -8,18 +8,19 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { TOURS_DATA } from '../src/data/toursData';
-import { withoutDeal } from '../src/utils/tourDeals';
+import { SALE, withSale } from '../src/utils/tourDeals';
 import { calculateDayTourPricing } from '../src/utils/dayTourPricing';
 import { calculatePaymentPlan, evaluateBookingCutoff, resolveDayTourDepartureTime, resolveTourTimezoneOffsetMinutes } from '../src/utils/paymentPlans';
 import { buildPaymentDataPhp } from '../server/paymentData';
 import { DEFAULT_PROMO_CODES } from '../server/promoDefaults';
 
-const now = new Date();
+// Also runs as if the sale has just ended: npx tsx scripts/check-payment-parity.ts ended
+const now = process.argv[2] === 'ended' ? new Date(SALE.endsAt) : new Date();
 const cases: Array<Record<string, unknown>> = [];
 const expected: Array<Record<string, unknown> | null> = [];
 let n = 0;
-for (const [saleTour, fullPrices] of TOURS_DATA.flatMap((t) => (withoutDeal(t) === t ? [[t, false]] : [[t, false], [t, true]]) as Array<[typeof t, boolean]>)) {
-  const tour = fullPrices ? withoutDeal(saleTour) : saleTour;
+for (const [fullTour, fullPrices] of TOURS_DATA.flatMap((t) => [[t, false], [t, true]] as Array<[typeof t, boolean]>)) {
+  const tour = fullPrices ? fullTour : withSale(fullTour, now);
   const isDay = tour.tour_type === 'day' || tour.days === 1;
   const deps = tour.departuresList || [];
   const picks = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 14, 20, 30, 40, 60, 90, deps.length - 1]);

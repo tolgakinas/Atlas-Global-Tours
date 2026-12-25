@@ -308,9 +308,11 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
     e.preventDefault();
     const tour = tours.find((t) => t.slug === newBkTourSlug) || tours[0];
     const isDayTour = tour.tour_type === 'day' || tour.days === 1;
+    // The sale is only on some dates; a date that is not in our list has the full price.
+    const personCents = tour.departuresList?.find((d) => d.start_date === newBkDate)?.price_cents || tour.original_price_cents || tour.price_cents;
     const priceCents = isDayTour
-      ? calculateDayTourPricing(tour.price_cents, newBkGuests).totalCents
-      : tour.price_cents * newBkGuests;
+      ? calculateDayTourPricing(personCents, newBkGuests).totalCents
+      : personCents * newBkGuests;
 
     addBooking({
       tourCode: resolveTourCode(tour),

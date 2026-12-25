@@ -14,6 +14,6 @@ export function formatWithCode(amount: number, currency: string = 'USD', fractio
 
 /** Same, from an amount in cents. */
 export function formatCentsWithCode(cents: number, currency: string = 'USD', fractionDigits = 0): string {
-  const amount = fractionDigits === 0 ? Math.round(cents / 100) : cents / 100;
-  return formatWithCode(amount, currency, fractionDigits);
+  // A sale price can have cents (EUR 41.25): show them, so it is the price that is charged.
+  return formatWithCode(cents / 100, currency, cents % 100 === 0 ? fractionDigits : 2);
 }

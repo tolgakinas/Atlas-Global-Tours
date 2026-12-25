@@ -3,7 +3,7 @@ import { BadgePercent, Compass } from 'lucide-react';
 import { useTours } from '../context/ToursContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { TourCard } from '../components/TourCard';
-import { SALE_NAME, saleSummary, toursOnSale } from '../utils/tourDeals';
+import { SALE, SALE_NAME, SALE_TERMS, saleSummary, toursOnSale } from '../utils/tourDeals';
 
 /** Every tour currently on sale, biggest saving first. */
 export const DealsPage: React.FC<{ onSelectTour: (slug: string) => void; onNavigate: (path: string) => void }> = ({
@@ -27,11 +27,11 @@ export const DealsPage: React.FC<{ onSelectTour: (slug: string) => void; onNavig
               Tour deals
             </p>
             <h1 className="mt-2.5 text-4xl font-display font-bold sm:text-5xl text-white leading-tight">
-              {summary ? `${SALE_NAME}: ${summary.label.replace(/^Up/, 'up')}` : 'Tour deals'}
+              {summary ? `${SALE_NAME}: ${summary.label}` : 'Tour deals'}
             </h1>
             <p className="mt-3 text-white/80 text-sm sm:text-base leading-relaxed">
               {summary
-                ? `Our small-group tours, led by licensed local guides, at early booking prices on every departure. The original price is shown struck through next to the sale price${
+                ? `Small-group tours and day tours led by licensed local guides, ${SALE.percentOff}% off ${SALE_TERMS}. The full price is shown struck through next to the sale price${
                     biggest > 0 ? `, and you save up to ${formatPrice(biggest, currency)} per person` : ''
                   }.`
                 : fullPrices
