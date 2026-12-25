@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowRight, BadgePercent, X } from 'lucide-react';
 import { useTours } from '../context/ToursContext';
 import { SALE_NAME, saleSummary } from '../utils/tourDeals';
@@ -6,7 +6,8 @@ import { SALE_NAME, saleSummary } from '../utils/tourDeals';
 const DISMISS_KEY = 'agt-deals-banner-dismissed';
 
 /**
- * Site-wide strip above the header announcing the current sale. Built from the
+ * Site-wide strip above the header announcing the current sale. It stays at the
+ * top of the window while the page scrolls. Built from the
  * tours on sale, so it disappears by itself when no tour is discounted.
  * Dismissing it hides it until the sale changes. It flashes three times when
  * the page opens (see `.sale-flash` in index.css).
@@ -28,9 +29,27 @@ export const DealsBanner: React.FC<{ currentPath: string; onNavigate: (path: str
   }, []);
 
   const saleKey = summary ? `${SALE_NAME}: ${summary.label}` : '';
-  // The sale is for travellers, so it is not announced on the advisor pages either.
-  const hiddenHere = /^\/(deals|advisor|consultant)(\/|$)/.test(currentPath);
-  if (!summary || dismissed === saleKey || hiddenHere) return null;
+  // The sale is for travellers, so it is not announced on the advisor and staff pages.
+  const hiddenHere = /^\/(deals|advisor|consultant|admin|operations)(\/|$)/.test(currentPath);
+  const visible = summary !== null && dismissed !== saleKey && !hiddenHere;
+
+  // Tell the other sticky bars how much room this one takes (see index.css).
+  const barRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const bar = barRef.current;
+    const root = document.documentElement;
+    if (!visible || !bar) return;
+    const measure = () => root.style.setProperty('--sale-bar', `${bar.offsetHeight}px`);
+    measure();
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
+    observer?.observe(bar);
+    return () => {
+      observer?.disconnect();
+      root.style.removeProperty('--sale-bar');
+    };
+  }, [visible]);
+
+  if (!summary || !visible) return null;
 
   const dismiss = () => {
     setDismissed(saleKey);
@@ -42,7 +61,7 @@ export const DealsBanner: React.FC<{ currentPath: string; onNavigate: (path: str
   };
 
   return (
-    <div className="sale-flash bg-cta text-cta-foreground">
+    <div ref={barRef} data-sticky-header className="sale-flash sticky top-0 z-50 bg-cta text-cta-foreground">
       <div className="container-page flex items-center justify-center gap-3 py-2 text-xs sm:text-sm">
         <a
           href="/deals"

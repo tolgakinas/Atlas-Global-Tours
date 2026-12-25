@@ -140,6 +140,11 @@ h1, h2 {
   pointer-events: none;
 }
 
+/* The sale bar stays at the top of the window. DealsBanner sets its height here,
+   so the header and the other sticky bars stick below it; 0px without a bar. */
+:root { --sale-bar: 0px; }
+html { scroll-padding-top: var(--sale-bar); }
+
 /* Reduced motion accessibility */
 /* The sale bar flashes three times when the page opens: one flash a second,
    well under the three-a-second limit for people sensitive to flashing. */

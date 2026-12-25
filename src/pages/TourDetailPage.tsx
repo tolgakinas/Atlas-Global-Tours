@@ -938,7 +938,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
         </div>
 
         {/* Right Column: Floating Booking & Departure Selector Card */}
-        <div className="lg:sticky lg:top-24 h-fit min-w-0">
+        <div className="lg:sticky lg:top-[calc(6rem+var(--sale-bar))] h-fit min-w-0">
           <div className="rounded-xl border border-border bg-card p-6 shadow-xl space-y-6 min-w-0">
             <div>
               <span className="eyebrow text-primary">
