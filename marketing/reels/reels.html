@@ -78,8 +78,9 @@ window.seek=t=>{S.forEach((s,i)=>{const u=t-s.t,last=i==S.length-1,on=u>=0&&(las
  const q=x=>[...s.el.querySelectorAll(x)];
  if(s.img&&!s.solid){let z=s.z[0]+(s.z[1]-s.z[0])*clamp(u/(s.d+.5));if(s.punch&&i)z+=.16*(1-out(u/.4));s.el.querySelector('.photo img').style.cssText+=`;transform-origin:${s.org||'50% 50%'};transform:scale(${z})`}
  if(s.fade&&i)s.el.style.opacity=clamp(u/.35);
+ if(!last&&S[i+1].fade)q('.txt').forEach(x=>x.style.opacity=clamp((s.d-u)/.2));
  if(s.slide){const p=s.el.querySelector('.photo');p.style.clipPath=`inset(0 0 0 ${100-100*io(u/.5)}%)`}
- q('.ln>span').forEach((l,k)=>l.style.transform=s.still?'none':`translateY(${110*(1-out((u-.08-k*.09)/.45))}%)`);
+ q('.ln>span').forEach((l,k)=>l.style.transform=s.still?'none':`translateY(${110*(1-out((u-(s.fade?.2:.08)-k*.09)/.45))}%)`);
  q('.late').forEach(l=>{const a=out((u-(s.still?.75:.7))/.45);l.style.opacity=a;if(!l.style.top)l.style.transform=`translateY(${24*(1-a)}px)`});
  q('.track b').forEach(b=>b.style.width=(s.prev+(+b.dataset.n-s.prev)*io(u/.6))/12*100+'%');
  q('.st').forEach((x,k)=>x.style.transform=`translateX(${(k%2?1:-1)*1080*(1-out((u-.05-k*.07)/.55))}px)`);
