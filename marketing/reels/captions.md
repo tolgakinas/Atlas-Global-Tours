@@ -1,6 +1,6 @@
 # Reel captions
 
-Post with sound added in Instagram: the videos are silent.
+The videos already have licensed music (see music.md). Do not add an Instagram track on top.
 Facts come from src/data/toursData.ts and src/data/bookingResources.ts. Check them again before reposting later.
 
 ## atlas-reel-quiz.mp4

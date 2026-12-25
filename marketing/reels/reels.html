@@ -36,29 +36,29 @@ const quiz=[
  clue(5,AT+'visitors-wading-barefoot-across-the-white-pamukkale-travertines.webp','50% 50%',['White terraces','walked barefoot']),
  clue(6,AT+'library-of-celsus-lit-up-at-night-in-ephesus.webp','50% 50%',['A Roman','library']),
  clue(7,T+'immersive-western-turkiye/hot-air-balloons-floating-above-fairy-chimneys-in-cappadocia.webp','45% 50%',['Balloons','at sunrise']),
- {d:5.5,strips:1}
+ {d:6,strips:1}
 ];
 const names=[['Mount Nemrut','60% 50%'],['Akdamar Island','40% 50%'],['Mardin','50% 50%'],['Konya','50% 42%'],['Pamukkale','50% 52%'],['Ephesus','50% 42%'],['Cappadocia','50% 45%']];
 
 const track=(n)=>`<div class="track" style="position:absolute;left:80px;top:1398px;width:770px;height:10px;background:rgba(255,255,255,.2)"><b data-n="${n}" style="display:block;height:100%;background:#f0b43c"></b></div>`;
-const day=(p,n,img,pos,place,what,o={})=>({d:2.25,img,pos,z:[1.0,1.1],box:1190,slide:1,y:1218,html:`<div style="display:flex;align-items:flex-end;gap:36px"><div class="pf sand ln" style="font-size:190px;line-height:.86"><span>${n}</span></div><div style="padding-bottom:6px"><div style="font-size:40px;color:#b9c9dc">Day ${n}: ${what}</div><div class="pf" style="font-size:${place.length>11?64:84}px;white-space:nowrap">${place}</div></div></div>`,extra:track(n),prev:p,...o});
+const day=(p,n,img,pos,place,what,o={})=>({d:2.4,img,pos,z:[1.0,1.1],box:1190,slide:1,y:1218,html:`<div style="display:flex;align-items:flex-end;gap:36px"><div class="pf sand ln" style="font-size:190px;line-height:.86"><span>${n}</span></div><div style="padding-bottom:6px"><div style="font-size:40px;color:#b9c9dc">Day ${n}: ${what}</div><div class="pf" style="font-size:${place.length>11?64:84}px;white-space:nowrap">${place}</div></div></div>`,extra:track(n),prev:p,...o});
 const morocco=[
- {d:2.75,img:MO+'camel-caravan-crossing-orange-sahara-dunes-at-merzouga-morocco.webp',pos:'50% 50%',z:[1.18,1.04],still:1,shade:top_,y:250,html:lines(['5 days won’t','cover Morocco.'],106)+'<div class="pf sand late" style="font-size:150px;margin-top:22px">Take 12.</div>'},
+ {d:3.6,img:MO+'camel-caravan-crossing-orange-sahara-dunes-at-merzouga-morocco.webp',pos:'50% 50%',z:[1.18,1.04],still:1,shade:top_,y:250,html:lines(['5 days won’t','cover Morocco.'],106)+'<div class="pf sand late" style="font-size:150px;margin-top:22px">Take 12.</div>'},
  day(0,1,MO+'hassan-ii-mosque-and-its-minaret-by-the-atlantic-at-dusk-in-casablanca.webp','50% 50%','Casablanca','Hassan II Mosque'),
  day(1,3,MO+'traveller-on-the-blue-painted-stairs-of-a-chefchaouen-alley-morocco.webp','50% 60%','Chefchaouen','the blue town'),
  day(3,4,E+'fes-tannery.webp','50% 50%','Fes','medina and tanneries'),
- day(4,7,MO+'glowing-luxury-desert-camp-tent-at-night-in-the-sahara-morocco.webp','50% 88%','Sahara camp','camels at sunset',{d:3}),
+ day(4,7,MO+'glowing-luxury-desert-camp-tent-at-night-in-the-sahara-morocco.webp','50% 88%','Sahara camp','camels at sunset'),
  day(7,10,MO+'kasbah-of-ait-benhaddou-with-mud-brick-towers-and-palm-trees-morocco.webp','50% 50%','Ait Benhaddou','an earthen village'),
  day(10,11,MO+'shop-of-brass-lanterns-glowing-in-the-marrakech-medina.webp','50% 50%','Marrakech','palaces and souks'),
- {d:3.5,img:MO+'travellers-on-top-of-a-sahara-dune-under-a-starry-night-sky-in-merzouga.webp',pos:'70% 50%',z:[1,1.07],shade:'linear-gradient(180deg,rgba(6,18,36,.55),rgba(6,18,36,.1) 70%)',y:290,html:lines(['12 days.','10 people','at most.'],132)+`<div class="late" style="margin-top:44px;font-size:46px;line-height:1.35">Leaves every Sunday.<br><span class="sand">Save this for your next trip.</span></div>`,foot:1}
+ {d:3.6,img:MO+'travellers-on-top-of-a-sahara-dune-under-a-starry-night-sky-in-merzouga.webp',pos:'70% 50%',z:[1,1.07],shade:'linear-gradient(180deg,rgba(6,18,36,.55),rgba(6,18,36,.1) 70%)',y:290,html:lines(['12 days.','10 people','at most.'],132)+`<div class="late" style="margin-top:44px;font-size:46px;line-height:1.35">Leaves every Sunday.<br><span class="sand">Save this for your next trip.</span></div>`,foot:1}
 ];
 const solo=[
- {d:3,img:T+'immersive-egypt/traveller-silhouetted-in-the-sunlit-doorway-of-an-egyptian-temple.webp',pos:'50% 60%',z:[1.0,1.12],still:1,shade:'linear-gradient(180deg,rgba(20,8,4,.7),rgba(20,8,4,.25) 34%,rgba(20,8,4,0) 48%)',y:250,html:lines(['1 booking.'],156)+'<div class="pf sand late" style="font-size:112px">It still runs.</div>'},
- {d:2.75,img:T+'immersive-tunisia/hiker-climbing-a-dune-towards-towering-sandstone-rock-pinnacles.webp',pos:'50% 50%',z:[1.1,1.02],fade:1,shade:top_,y:250,html:lines(['No minimum','group size.'],118)},
- {d:2.75,img:MO+'man-in-a-blue-djellaba-walking-across-golden-sahara-dunes-in-morocco.webp',pos:'48% 50%',z:[1.02,1.12],fade:1,shade:top_,y:250,html:lines(['Every departure','is guaranteed.'],100)},
- {d:2.75,img:MO+'shop-of-brass-lanterns-glowing-in-the-marrakech-medina.webp',pos:'48% 50%',z:[1.12,1.02],fade:1,shade:top_,y:250,html:lines(['And never more','than 10 people.'],100)},
- {d:3.25,img:MO+'riad-courtyard-plunge-pool-with-white-loungers-and-green-tiles-in.webp',pos:'45% 50%',z:[1.02,1.1],fade:1,shade:low,y:1050,html:lines(['A single room','costs extra.'],112)+'<div class="late" style="font-size:44px;line-height:1.35;margin-top:24px">The price is on every tour page.</div>'},
- {d:3.5,img:T+'immersive-oman-emirates/none',solid:1,y:480,html:lines(['Send this to','the friend who','says “next year”.'],100)+`<div class="late" style="margin-top:90px">${logo}${handle}</div>`,fade:1}
+ {d:2.53,img:T+'immersive-egypt/traveller-silhouetted-in-the-sunlit-doorway-of-an-egyptian-temple.webp',pos:'50% 60%',z:[1.0,1.12],still:1,shade:'linear-gradient(180deg,rgba(20,8,4,.7),rgba(20,8,4,.25) 34%,rgba(20,8,4,0) 48%)',y:250,html:lines(['1 booking.'],156)+'<div class="pf sand late" style="font-size:112px">It still runs.</div>'},
+ {d:2.527,img:T+'immersive-tunisia/hiker-climbing-a-dune-towards-towering-sandstone-rock-pinnacles.webp',pos:'50% 50%',z:[1.1,1.02],fade:1,shade:top_,y:250,html:lines(['No minimum','group size.'],118)},
+ {d:2.527,img:MO+'man-in-a-blue-djellaba-walking-across-golden-sahara-dunes-in-morocco.webp',pos:'48% 50%',z:[1.02,1.12],fade:1,shade:top_,y:250,html:lines(['Every departure','is guaranteed.'],100)},
+ {d:2.527,img:MO+'shop-of-brass-lanterns-glowing-in-the-marrakech-medina.webp',pos:'48% 50%',z:[1.12,1.02],fade:1,shade:top_,y:250,html:lines(['And never more','than 10 people.'],100)},
+ {d:3.79,img:MO+'riad-courtyard-plunge-pool-with-white-loungers-and-green-tiles-in.webp',pos:'45% 50%',z:[1.02,1.1],fade:1,shade:low,y:1050,html:lines(['A single room','costs extra.'],112)+'<div class="late" style="font-size:44px;line-height:1.35;margin-top:24px">The price is on every tour page.</div>'},
+ {d:3.79,img:T+'immersive-oman-emirates/none',solid:1,y:480,html:lines(['Send this to','the friend who','says “next year”.'],100)+`<div class="late" style="margin-top:90px">${logo}${handle}</div>`,fade:1}
 ];
 const R={quiz,morocco,solo};
 const S=R[new URLSearchParams(location.search).get('r')||'quiz'];
@@ -81,11 +81,11 @@ window.seek=t=>{S.forEach((s,i)=>{const u=t-s.t,last=i==S.length-1,on=u>=0&&(las
  if(!last&&S[i+1].fade)q('.txt').forEach(x=>x.style.opacity=clamp((s.d-u)/.2));
  if(s.slide){const p=s.el.querySelector('.photo');p.style.clipPath=`inset(0 0 0 ${100-100*io(u/.5)}%)`}
  q('.ln>span').forEach((l,k)=>l.style.transform=s.still?'none':`translateY(${110*(1-out((u-(s.fade?.2:.08)-k*.09)/.45))}%)`);
- q('.late').forEach(l=>{const a=out((u-(s.still?.75:.7))/.45);l.style.opacity=a;if(!l.style.top)l.style.transform=`translateY(${24*(1-a)}px)`});
+ q('.late').forEach(l=>{const a=out((u-(s.still?.6:.7))/.45);l.style.opacity=a;if(!l.style.top)l.style.transform=`translateY(${24*(1-a)}px)`});
  q('.track b').forEach(b=>b.style.width=(s.prev+(+b.dataset.n-s.prev)*io(u/.6))/12*100+'%');
  q('.st').forEach((x,k)=>x.style.transform=`translateX(${(k%2?1:-1)*1080*(1-out((u-.05-k*.07)/.55))}px)`);
  /* quiz: the strips give way to the closing question */
- if(s.strips){const c=q('.late')[0];c.innerHTML=u<3.4?'All 7 on one 18-day trip.':'<span class="sand">Which clue gave it away?</span>';c.style.opacity=u<3.4?out((u-.7)/.45):out((u-3.4)/.4)}
+ if(s.strips){const c=q('.late')[0];c.innerHTML=u<4?'All 7 on one 18-day trip.':'<span class="sand">Which clue gave it away?</span>';c.style.opacity=u<4?out((u-.7)/.45):out((u-4)/.4)}
 })};
 seek(0);
 </script>
