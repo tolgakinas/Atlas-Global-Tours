@@ -72,6 +72,7 @@ Choose the destination that makes you want to learn, not simply collect photogra
 
 ## Keep planning
 
+- [Guided cultural tours by age: 20s to 50s](/blog/cultural-tours-by-age)
 - [Solo travel tours for women](/solo-travel-tours-for-women)
 - [Cultural Journeys That Change How You Travel](/blog/cultural-journeys-that-change-how-you-travel)
 - [8 Top UNESCO Tours for Adults Worth Taking](/blog/top-unesco-tours-for-adults)
