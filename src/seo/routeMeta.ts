@@ -99,9 +99,9 @@ export const STATIC_ROUTES: Record<string, StaticRoute> = {
     sitemap: true,
   },
   '/deals': {
-    title: "Early Booking Sale: 25% Off 2027 Tours | Atlas Global Tours",
+    title: `Early Booking Sale: ${SALE.percentOff}% Off ${SALE.year} Tours | Atlas Global Tours`,
     description:
-      "Early Booking Sale: 25% off all small-group tours and day tours departing in 2027 when you book by March 31, 2027. Led by licensed local guides.",
+      `Early Booking Sale: ${SALE.percentOff}% off all small-group tours and day tours departing in ${SALE.year} when you book by ${SALE.bookByLabel}. Led by licensed local guides.`,
     sitemap: true,
   },
   '/news': {

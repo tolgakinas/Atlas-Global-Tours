@@ -12,6 +12,7 @@ import {
   BadgePercent,
 } from 'lucide-react';
 import { HeroVideo } from '../components/HeroVideo';
+import { HeroSale } from '../components/HeroSale';
 import { TourCard } from '../components/TourCard';
 import { ExternalReviews } from '../components/ExternalReviews';
 import { HOME_REVIEWS } from '../data/externalReviews';
@@ -183,6 +184,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         />
 
         <div className="container-page relative z-10 flex w-full flex-col justify-end pb-14 pt-28 lg:pb-18">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
           <div className="max-w-3xl">
             <p className="eyebrow text-sand">{siteContent.heroTagline}</p>
             <h1 className="mt-3 font-display font-bold text-white text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.08] tracking-tight">
@@ -191,6 +193,8 @@ export const HomePage: React.FC<HomePageProps> = ({
             <p className="mt-4 max-w-2xl text-white/88 text-base sm:text-lg leading-relaxed">
               {siteContent.heroSubtitle}
             </p>
+          </div>
+            {sale && <HeroSale onNavigate={onNavigate} />}
           </div>
 
           {/* Signature Collette "Find Your Tour" Search Bar (Declarative WebMCP enabled) */}

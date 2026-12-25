@@ -12,7 +12,7 @@ import type { Tour, TourDeparture } from '../data/toursData';
 export const SALE_NAME = 'Early Booking Sale';
 
 export const SALE = {
-  percentOff: 25,
+  percentOff: 27,
   /** The last day to book at the sale price, and when it ends: midnight in Istanbul. */
   bookBy: '2027-03-31',
   bookByLabel: 'March 31, 2027',
@@ -31,7 +31,7 @@ export interface TourDeal {
   originalCents: number;
   /** The price the tour is sold at, in cents. */
   priceCents: number;
-  /** Whole-number percentage off, e.g. 25. */
+  /** Whole-number percentage off, e.g. 27. */
   percentOff: number;
   savingsCents: number;
 }
@@ -90,6 +90,11 @@ export function saleSummary(tours: Tour[]): { label: string; deadline: string; s
     deadline: `Book by ${SALE.bookByLabel}`,
     shortDeadline: 'Book by March 31',
   };
+}
+
+/** Days left to book at the sale price, counting today; 1 on the last day. */
+export function saleDaysLeft(now: Date = new Date()): number {
+  return Math.max(0, Math.ceil((Date.parse(SALE.endsAt) - now.getTime()) / 86_400_000));
 }
 
 /** Up to `count` deals from different countries, biggest saving first, for a varied selection. */
