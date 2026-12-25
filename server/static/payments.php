@@ -110,6 +110,11 @@ function js_round($value) {
     return (int) floor($value + 0.5);
 }
 
+/** wholeUp() of src/utils/currencyFormat.ts: prices after a discount are rounded up to a whole unit. */
+function whole_up($cents) {
+    return (int) ceil($cents / 100) * 100;
+}
+
 function convert_cents($cents, $from, $to) {
     if ($from === $to) return (int) $cents;
     $rates = array('EUR' => 1.0, 'USD' => 1.085, 'GBP' => 0.855, 'AUD' => 1.672, 'CAD' => 1.494, 'NZD' => 1.823);
@@ -125,7 +130,7 @@ function max_terms($window) {
 
 /** Equal instalments spread over the days left; the last one takes the remainder. */
 function installment_schedule($remaining, $currency, $terms, $window, $today) {
-    $base = intdiv($remaining, $terms);
+    $base = intdiv($remaining, $terms * 100) * 100;
     $schedule = array();
     for ($i = 1; $i <= $terms; $i++) {
         $last = $i === $terms;
@@ -151,9 +156,9 @@ function payment_plan($gross, $currency, $isMultiDay, $plan, $terms, $date, $pro
     $promoCents = 0;
     if ($promo !== null && $gross > 100) {
         $off = $promo['discountType'] === 'percentage'
-            ? js_round($gross * (max(0, min(90, $promo['discountValue'])) / 100))
+            ? $gross * max(0, min(90, $promo['discountValue'])) / 100
             : convert_cents(max(0, $promo['discountValue']), $promo['currency'], $currency);
-        $promoCents = max(0, min($gross - 100, $off));
+        $promoCents = max(0, min($gross - 100, $gross - whole_up($gross - $off)));
     }
     $subtotal = max(100, $gross - $promoCents);
     $result = array(
@@ -166,7 +171,7 @@ function payment_plan($gross, $currency, $isMultiDay, $plan, $terms, $date, $pro
 
     if ($plan === 'full_pay' || !$eligible) {
         $discounted = $isMultiDay && ($promoCents === 0 || $promo['stackableWithFullPayDiscount']);
-        $discount = $discounted ? js_round($subtotal * (5 / 100)) : 0;
+        $discount = $discounted ? max(0, $subtotal - whole_up($subtotal * 95 / 100)) : 0;
         $net = max(100, $subtotal - $discount);
         return $result + array(
             'paymentPlan' => 'full_pay', 'installmentTerms' => 1, 'fullPayDiscountPercent' => $discounted ? 5 : 0,
@@ -176,7 +181,7 @@ function payment_plan($gross, $currency, $isMultiDay, $plan, $terms, $date, $pro
     }
 
     $terms = is_int($terms) && $terms >= 1 && $terms <= $maxTerms ? $terms : $maxTerms;
-    $charge = max(50, js_round($subtotal * (10 / 100)));
+    $charge = whole_up($subtotal * 10 / 100);
     $remaining = max(0, $subtotal - $charge);
     $schedule = installment_schedule($remaining, $currency, $terms, $window, $today);
     return $result + array(
@@ -189,7 +194,7 @@ function payment_plan($gross, $currency, $isMultiDay, $plan, $terms, $date, $pro
 /** What a traveller pays for a date while the sale runs, as withSale() in src/utils/tourDeals.ts works it out. */
 function sale_price($sale, $price, $date, $now) {
     if ($now >= $sale['endsAt'] || $date < $sale['from'] || $date > $sale['to']) return $price;
-    return js_round($price * (100 - $sale['percentOff']) / 100);
+    return whole_up($price * (100 - $sale['percentOff']) / 100);
 }
 
 /** The tour, date and price of an order, or a message saying why it cannot be booked. */
@@ -212,10 +217,10 @@ function resolve_order($data, $body, $now) {
         foreach ($data['dayTiers'] as $tier) {
             if ($guests >= $tier[0] && $guests <= $tier[1]) $percent = $tier[2];
         }
-        $gross = js_round($price * (1 - $percent / 100)) * $guests;
+        $gross = whole_up($price * (100 - $percent) / 100) * $guests;
     } else {
         $singles = isset($body['singleRoomsCount']) && is_int($body['singleRoomsCount']) ? max(0, min($guests, $body['singleRoomsCount'])) : 0;
-        $supplement = $tour['singleCents'] > 0 ? $tour['singleCents'] : js_round($price * ($tour['singlePercent'] / 100));
+        $supplement = $tour['singleCents'] > 0 ? $tour['singleCents'] : whole_up($price * $tour['singlePercent'] / 100);
         $gross = $price * $guests + $singles * $supplement;
     }
     return array(
@@ -267,7 +272,7 @@ function find_promo($cfg, $data, $rawCode, $order, $now) {
 }
 
 function format_money($cents, $currency) {
-    return strtoupper($currency) . ' ' . number_format($cents / 100, 2, '.', ',');
+    return strtoupper($currency) . ' ' . number_format($cents / 100, $cents % 100 ? 2 : 0, '.', ',');
 }
 
 /** Instalments kept in the payment's metadata as "amount|due date|link|date paid|link id". */

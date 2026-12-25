@@ -33,7 +33,7 @@ export const DealsPage: React.FC<{ onSelectTour: (slug: string) => void; onNavig
               {summary
                 ? `Small-group tours and day tours led by licensed local guides, ${SALE.percentOff}% off ${SALE_TERMS}. The full price is shown struck through next to the sale price${
                     biggest > 0 ? `, and you save up to ${formatPrice(biggest, currency)} per person` : ''
-                  }.`
+                  }. Sale prices are rounded up to a whole amount.`
                 : fullPrices
                   ? 'Sale prices are for travelers who book directly. As a travel advisor you work with our full tour prices.'
                   : 'There are no tours on sale right now. Have a look at our full collection of small-group tours.'}

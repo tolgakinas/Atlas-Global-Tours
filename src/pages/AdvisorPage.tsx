@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { wholeUp } from '../utils/currencyFormat';
 import { PanelNav, usePanelSections } from '../components/PanelNav';
 import { finalizeCardPayment, StripePaymentForm } from '../components/StripePaymentForm';
 import { useCardPayment } from '../utils/cardPayment';
@@ -39,7 +40,7 @@ import { calculateDayTourPricing } from '../utils/dayTourPricing';
 import {
   computePromoDiscountCents,
   formatExactCurrency,
-  MULTI_DAY_FULL_PAY_DISCOUNT_PERCENT,
+  computeFullPayDiscountCents,
   type AppliedPromoInput,
   calculatePaymentPlan,
   evaluateBookingCutoff,
@@ -186,7 +187,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
   const singleSupplementAmountPerPersonCents =
     typeof selectedTour?.single_supplement_cents === 'number' && selectedTour.single_supplement_cents > 0
       ? selectedTour.single_supplement_cents
-      : Math.round(pricePerPersonCents * (singleSupplementPercent / 100));
+      : wholeUp((pricePerPersonCents * singleSupplementPercent) / 100);
   const singlePaxCount = isDayTour
     ? 0
     : clients.slice(0, guestCount).filter((c) => c.roomPreference === 'Single').length;
@@ -231,7 +232,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
     (!activePromoCode || Boolean(appliedPromoInput?.stackableWithFullPayDiscount));
 
   const fullPayDiscountCents = canApplyFullPayDiscount
-    ? Math.round(subtotalAfterPromoCents * (MULTI_DAY_FULL_PAY_DISCOUNT_PERCENT / 100))
+    ? computeFullPayDiscountCents(subtotalAfterPromoCents)
     : 0;
 
   const publishedWebsiteRetailCents = Math.max(100, subtotalAfterPromoCents - fullPayDiscountCents);

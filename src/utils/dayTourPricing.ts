@@ -1,3 +1,5 @@
+import { wholeUp } from './currencyFormat';
+
 /**
  * Pricing utility for Day Tours with Adult and Tiered Group Pricing (up to 12 guests)
  * Group discounts are calculated dynamically per person from the base adult fare.
@@ -55,13 +57,13 @@ export function calculateDayTourPricing(
   ) || GROUP_TIER_CONFIG[0];
 
   const discountPercent = activeTier.discountPercent;
-  const pricePerPersonCents = Math.round(baseAdultPriceCents * (1 - discountPercent / 100));
+  const pricePerPersonCents = wholeUp((baseAdultPriceCents * (100 - discountPercent)) / 100);
   const totalPriceCents = pricePerPersonCents * safeGuests;
   const standardTotalCents = baseAdultPriceCents * safeGuests;
   const totalSavingsCents = Math.max(0, standardTotalCents - totalPriceCents);
 
   const allTiers: GroupPricingTier[] = GROUP_TIER_CONFIG.map((tier) => {
-    const pppCents = Math.round(baseAdultPriceCents * (1 - tier.discountPercent / 100));
+    const pppCents = wholeUp((baseAdultPriceCents * (100 - tier.discountPercent)) / 100);
     return {
       minGuests: tier.minGuests,
       maxGuests: tier.maxGuests,

@@ -65,7 +65,7 @@ export const ChangePaymentPlan: React.FC<{ booking: Booking }> = ({ booking }) =
             >
               {choices.map((n) => (
                 <option key={n} value={n}>
-                  {n === 1 ? '1 payment' : `${n} payments of about ${formatExactCurrency(Math.floor(dueCents / n), booking.currency)}`}
+                  {n === 1 ? '1 payment' : `${n} payments of about ${formatExactCurrency(Math.floor(dueCents / n / 100) * 100, booking.currency)}`}
                 </option>
               ))}
             </select>

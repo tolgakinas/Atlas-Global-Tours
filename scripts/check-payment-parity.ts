@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { TOURS_DATA } from '../src/data/toursData';
+import { wholeUp } from '../src/utils/currencyFormat';
 import { SALE, withSale } from '../src/utils/tourDeals';
 import { calculateDayTourPricing } from '../src/utils/dayTourPricing';
 import { calculatePaymentPlan, evaluateBookingCutoff, resolveDayTourDepartureTime, resolveTourTimezoneOffsetMinutes } from '../src/utils/paymentPlans';
@@ -34,7 +35,7 @@ for (const [fullTour, fullPrices] of TOURS_DATA.flatMap((t) => [[t, false], [t, 
       const terms = ((n % 4) + 1) as 1 | 2 | 3 | 4;
       n += 1;
       const price = dep.price_cents || tour.price_cents;
-      const supplement = tour.single_supplement_cents || Math.round(price * ((tour.single_supplement_percent ?? 15) / 100));
+      const supplement = tour.single_supplement_cents || wholeUp((price * (tour.single_supplement_percent ?? 15)) / 100);
       const gross = isDay ? calculateDayTourPricing(price, guests).totalPriceCents : price * guests + singles * supplement;
       cases.push({ tourSlug: tour.slug, departureDate: dep.start_date, guests, singleRoomsCount: singles, fullPrices, plan, terms, promo: usable ? promo.code : null });
       const open = evaluateBookingCutoff(dep.start_date, now, {
@@ -88,6 +89,15 @@ const sorted = (v: unknown): unknown =>
       ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a.localeCompare(b)).map(([k, x]) => [k, sorted(x)]))
       : v;
 let wrong = 0;
+// Every price, deposit and instalment is a whole amount.
+for (const q of expected as Array<Record<string, any> | null>) {
+  if (!q) continue;
+  const amounts = [q.grossTotalCents, q.promoDiscountCents, q.fullPayDiscountCents, q.netTotalCents, q.chargeNowCents, q.remainingBalanceCents, ...q.installmentSchedule.map((i: any) => i.amountCents)];
+  if (amounts.some((a) => a % 100 !== 0)) {
+    wrong += 1;
+    console.error('NOT WHOLE', q);
+  }
+}
 cases.forEach((c, i) => {
   if (JSON.stringify(sorted(expected[i])) === JSON.stringify(sorted(out[i]))) return;
   wrong += 1;

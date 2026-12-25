@@ -1,4 +1,5 @@
 import React, { useId } from 'react';
+import { wholeUp } from '../utils/currencyFormat';
 import { Bed, Users, User, Info, Check, ShieldCheck } from 'lucide-react';
 import { RoomType, RoomingSelection, RoomPolicyNotes } from '../data/toursData';
 import { useCurrency } from '../context/CurrencyContext';
@@ -34,7 +35,7 @@ export const RoomingSelector: React.FC<RoomingSelectorProps> = ({
   const supplementPerPersonCents =
     typeof singleSupplementCents === 'number' && singleSupplementCents > 0
       ? singleSupplementCents
-      : Math.round(basePricePerPersonCents * (singleSupplementPercent / 100));
+      : wholeUp((basePricePerPersonCents * singleSupplementPercent) / 100);
 
   // Ensure selections array matches passengers count
   const activeSelections: RoomingSelection[] = React.useMemo(() => {

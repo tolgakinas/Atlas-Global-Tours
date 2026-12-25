@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { wholeUp } from '../utils/currencyFormat';
 import { useCardPayment } from '../utils/cardPayment';
 import { useStickyHeaderOffset } from '../hooks/useStickyHeaderOffset';
 import { SALE, SALE_TERMS, getTourDeal } from '../utils/tourDeals';
@@ -327,7 +328,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
   const supplementPerPersonCents =
     typeof tour.single_supplement_cents === 'number' && tour.single_supplement_cents > 0
       ? tour.single_supplement_cents
-      : Math.round(basePricePerPersonCents * (singleSupplementPercent / 100));
+      : wholeUp((basePricePerPersonCents * singleSupplementPercent) / 100);
 
   const singleRoomsCount = isDayTour
     ? 0

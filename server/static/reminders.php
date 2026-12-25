@@ -107,7 +107,7 @@ function reminder_for($record, $today, $closed, $settled = false) {
             $id = $kind . '-' . $item['installmentNumber'] . '-' . $item['dueDate'];
             if ($kind === '' || isset($sent[$id])) continue;
             $currency = !empty($item['currency']) ? $item['currency'] : (isset($b['currency']) ? $b['currency'] : '');
-            return array('id' => $id, 'kind' => $kind, 'values' => array_merge($values, array('amount' => trim($currency . ' ' . number_format($item['amountCents'] / 100, 2)), 'due' => reminder_date($item['dueDate'])),
+            return array('id' => $id, 'kind' => $kind, 'values' => array_merge($values, array('amount' => trim($currency . ' ' . number_format($item['amountCents'] / 100, $item['amountCents'] % 100 ? 2 : 0)), 'due' => reminder_date($item['dueDate'])),
                 strncmp($url, 'https://', 8) === 0 ? array('link' => $url) : array()));
         }
     }
