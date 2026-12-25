@@ -157,6 +157,40 @@ html { scroll-padding-top: var(--sale-bar); }
   .sale-flash { animation: none; }
 }
 
+/* Snow and small lights over the homepage video in the holiday season
+   (HolidayTouches). Only transform and opacity move, so it stays light. */
+.snowflake {
+  position: absolute;
+  top: -10px;
+  border-radius: 9999px;
+  background: #fff;
+  animation: snow-fall linear infinite;
+}
+@keyframes snow-fall {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(var(--drift), 110vh, 0); }
+}
+.holiday-bulb {
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 7px;
+  height: 9px;
+  margin-left: -3.5px;
+  border-radius: 45% 45% 50% 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px 1px currentColor;
+  animation: bulb-glow 3.6s ease-in-out infinite;
+}
+@keyframes bulb-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snowflake { display: none; }
+  .holiday-bulb { animation: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

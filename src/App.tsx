@@ -18,6 +18,7 @@ import { TourComparisonBar } from './components/TourComparisonBar';
 import { LazyTourComparisonModal as TourComparisonModal } from './components/LazyModals';
 import { StickyInquiryBar } from './components/StickyInquiryBar';
 import type { InstallmentTerms, PaymentPlanType } from './utils/paymentPlans';
+import { armHolidayJingle } from './utils/holidayJingle';
 import { DealsBanner } from './components/DealsBanner';
 import type { PolicyTab } from './pages/PoliciesPage';
 import { findLandingPage } from './data/landingPages';
@@ -189,6 +190,10 @@ const AppLayout: React.FC<{
   }, [currentPath, tours]);
 
   const isBookingFlow = currentPath.includes('/book');
+
+  // A short jingle on a visitor's first visit in the holiday season; not while booking or on staff pages.
+  const jingleAllowed = !isBookingFlow && !/^\/(admin|operations|advisor|consultant)(\/|$)/.test(currentPath);
+  useEffect(() => (jingleAllowed ? armHolidayJingle() : undefined), [jingleAllowed]);
   const isCockpitRoute =
     currentPath === '/admin' ||
     currentPath === '/admin/' ||

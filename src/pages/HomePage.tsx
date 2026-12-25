@@ -12,6 +12,7 @@ import {
   BadgePercent,
 } from 'lucide-react';
 import { HeroVideo } from '../components/HeroVideo';
+import { HolidayTouches } from '../components/HolidayTouches';
 import { HeroSale } from '../components/HeroSale';
 import { TourCard } from '../components/TourCard';
 import { ExternalReviews } from '../components/ExternalReviews';
@@ -182,6 +183,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           className="absolute inset-0 z-[1] bg-gradient-to-t from-[#0B2545]/95 via-[#0B2545]/55 to-[#0B2545]/25"
           aria-hidden="true"
         />
+        <HolidayTouches />
 
         <div className="container-page relative z-10 flex w-full flex-col justify-end pb-14 pt-28 lg:pb-18">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">

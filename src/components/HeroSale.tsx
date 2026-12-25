@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { SantaHat, SnowCap } from './HolidayTouches';
 import { SALE, SALE_NAME, saleTimeLeft } from '../utils/tourDeals';
 
 /**
@@ -27,8 +28,10 @@ export const HeroSale: React.FC<{ onNavigate: (path: string) => void }> = ({ onN
         e.preventDefault();
         onNavigate('/deals');
       }}
-      className="group flex w-full shrink-0 items-center gap-4 max-[374px]:flex-col max-[374px]:items-stretch max-[374px]:gap-3 rounded-2xl bg-cta p-4 text-cta-foreground shadow-2xl ring-1 ring-white/25 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white sm:w-fit sm:gap-6 sm:p-5 lg:w-72 lg:flex-col lg:items-stretch lg:gap-3 lg:p-6"
+      className="group relative flex w-full shrink-0 items-center gap-4 max-[374px]:flex-col max-[374px]:items-stretch max-[374px]:gap-3 rounded-2xl bg-cta p-4 text-cta-foreground shadow-2xl ring-1 ring-white/25 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white sm:w-fit sm:gap-6 sm:p-5 lg:w-72 lg:flex-col lg:items-stretch lg:gap-3 lg:p-6"
     >
+      <SnowCap />
+      <SantaHat />
       <span className="shrink-0">
         <span className="hidden text-xs font-bold uppercase tracking-widest lg:block">{SALE_NAME}</span>
         <span className="flex items-end gap-1.5 font-bold leading-none tracking-tight lg:mt-2">
