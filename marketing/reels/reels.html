@@ -155,7 +155,48 @@ const months=[
  mon(12,[12,1,2,3,4],T+'immersive-sri-lanka-tour/outrigger-fishing-boats-on-a-palm-lined-beach-at-sunset-sri-lanka.webp','62% 50%','December','Sri Lanka','Dry in the south and west.'),
  {d:BAR*2,img:'none',solid:1,y:420,html:lines(['What month','are you free?'],122)+`<div class="late sand" style="margin-top:44px;font-size:50px">Comment it below.</div><div class="late" style="margin-top:90px">${logo}${handle}</div>`}
 ];
-const R={quiz,morocco,solo,versus,food,temple,older,mosque,months};
+
+/* footage: clip names a folder of frames cut by footage.sh; .img is its first frame. */
+const F='footage/';
+const clip=(name,d,o)=>({d,clip:name,img:F+name+'/0001.jpg',pos:'50% 50%',z:[1,1.03],punch:1,shade:top_,y:250,...o});
+const sub=(h,c='')=>`<div class="late ${c}" style="font-size:48px;line-height:1.35;margin-top:22px">${h}</div>`;
+const lowT='linear-gradient(180deg,rgba(6,18,36,0) 42%,rgba(6,18,36,.8) 60%,rgba(6,18,36,.8) 72%,rgba(6,18,36,.2) 88%)';
+
+/* a Cappadocia balloon morning, in order: 125 BPM, 6 beats a scene */
+const B6=6*60/125;
+const balloon=[
+ clip('flame',B6,{still:1,html:lines(['Nobody warns','you about the','4 am part.'],116)}),
+ clip('night',B6,{html:lines(['It’s still dark.'],124)+sub('Pickup is about 4 am in summer,<br>5:30 in winter.')}),
+ clip('burners',B6,{html:lines(['Fans first.','Then fire.'],136)}),
+ clip('sun',B6,{html:lines(['Up with the sun.'],100)+sub('Balloons launch once a day,<br>around sunrise.')}),
+ clip('valley',B6,{html:lines(['About an hour','up there.'],112)}),
+ clip('ridge',B6,{html:lines(['Too windy?','Nobody flies.'],128)+sub('It’s the main reason flights<br>get cancelled.')}),
+ clip('town',B6,{html:lines(['So stay','three nights.'],136)+sub('Book the first morning. You still<br>have two more to try.')}),
+ clip('sky',B6*8/6,{html:lines(['Save this for','Cappadocia.'],128),foot:1})
+];
+
+/* five of these six are the Big Five: 120 BPM */
+const beast=(n,name,c=name)=>clip(c.toLowerCase(),1.5,{shade:lowT,y:1120,html:`<div class="sand" style="font-size:50px">${n} of 6</div>`+lines([name],170)});
+const bigfive=[
+ clip('lion',3,{still:1,shade:lowT,y:980,html:lines(['Your Big Five','list is probably','wrong.'],112)+'<div class="late sand" style="font-size:52px;margin-top:20px">One of the next 6 isn’t in it.</div>'}),
+ beast(1,'Elephant'),beast(2,'Leopard'),beast(3,'Buffalo'),beast(4,'Cheetah'),beast(5,'Rhino'),beast(6,'Lion','Lion2'),
+ clip('cheetah2',4,{shade:lowT,y:960,html:lines(['Not the','cheetah.'],150)+sub('Hunters picked the five hardest<br>to hunt on foot.')}),
+ {d:4,img:'none',solid:1,y:420,html:lines(['Which one','would you want','to see first?'],104)+`<div class="late sand" style="margin-top:44px;font-size:50px">Comment it below.</div><div class="late" style="margin-top:90px">${logo}${handle}</div>`}
+];
+
+/* Istanbul street cats: 122 BPM */
+const C1=60/122.02;
+const cats=[
+ clip('tabby',6*C1,{still:1,shade:lowT,y:990,html:'<div class="sand" style="font-size:50px">Istanbul</div>'+lines(['160,000 cats','live here.'],126)+'<div class="late pf sand" style="font-size:76px;margin-top:14px">Nobody owns them.</div>'}),
+ clip('orange',4*C1,{shade:lowT,y:1080,html:lines(['Everybody','feeds them.'],140)}),
+ clip('bowl',4*C1,{shade:lowT,y:1200,html:lines(['On the street.'],116)}),
+ clip('window',4*C1,{html:lines(['At the window.'],110)}),
+ clip('ferry',6*C1,{html:lines(['They ride','the ferries.'],136)}),
+ clip('car',6*C1,{html:lines(['They sleep on','your car.'],118)}),
+ clip('calico',6*C1,{shade:lowT,y:1020,html:lines(['One palace has','a cat door.'],106)+sub('Topkapı Palace. It’s centuries old,<br>and freshly restored.')}),
+ clip('black',8*C1,{html:lines(['Send this to','a cat person.'],128),foot:1})
+];
+const R={quiz,morocco,solo,versus,food,temple,older,mosque,months,balloon,bigfive,cats};
 const S=R[new URLSearchParams(location.search).get('r')||'quiz'];
 if(location.hash=='#guides')document.body.classList.add('guides');
 let t0=0;
@@ -169,10 +210,11 @@ S.forEach((s,i)=>{s.t=t0;t0+=s.d;const e=s.el=document.createElement('div');e.cl
   +`<div class="txt" style="top:${s.y}px">${s.html}</div>`+(s.extra||'')+(s.foot?`<div class="late" style="position:absolute;left:80px;top:1210px">${logo}${handle}</div>`:'');
  document.body.append(e)});
 window.DURATION=t0;
-window.seek=t=>{S.forEach((s,i)=>{const u=t-s.t,last=i==S.length-1,on=u>=0&&(last||u<s.d+(S[i+1].fade||S[i+1].slide?.5:0));s.el.style.visibility=on?'visible':'hidden';if(!on)return;
+window.seek=t=>{const wait=[];S.forEach((s,i)=>{const u=t-s.t,last=i==S.length-1,on=u>=0&&(last||u<s.d+(S[i+1].fade||S[i+1].slide?.5:0));s.el.style.visibility=on?'visible':'hidden';if(!on)return;
  const q=x=>[...s.el.querySelectorAll(x)];
  if(s.img&&!s.solid&&!s.raw){let z=s.z[0]+(s.z[1]-s.z[0])*clamp(u/(s.d+.5));if(s.punch&&i)z+=.16*(1-out(u/.4));s.el.querySelector('.photo img').style.cssText+=`;transform-origin:${s.org||'50% 50%'};transform:scale(${z})`}
  if(s.fn)s.fn(u,q);
+ if(s.clip){const im=s.el.querySelector('.photo img'),n=String(Math.min(Math.round(s.d*30),Math.max(1,Math.round(u*30)+1))).padStart(4,'0'),f=F+s.clip+'/'+n+'.jpg';if(im.getAttribute('src')!=f)im.src=f;wait.push(im.decode())}
  if(s.fade&&i)s.el.style.opacity=clamp(u/.35);
  if(!last&&S[i+1].fade)q('.txt').forEach(x=>x.style.opacity=clamp((s.d-u)/.2));
  if(s.slide){const p=s.el.querySelector('.photo');p.style.clipPath=`inset(0 0 0 ${100-100*io(u/.5)}%)`}
@@ -182,6 +224,6 @@ window.seek=t=>{S.forEach((s,i)=>{const u=t-s.t,last=i==S.length-1,on=u>=0&&(las
  q('.st').forEach((x,k)=>x.style.transform=`translateX(${(k%2?1:-1)*1080*(1-out((u-.05-k*.07)/.55))}px)`);
  /* quiz: the strips give way to the closing question */
  if(s.strips){const c=q('.late')[0];c.innerHTML=u<4?'All 7 on one 18-day trip.':'<span class="sand">Which clue gave it away?</span>';c.style.opacity=u<4?out((u-.7)/.45):out((u-4)/.4)}
-})};
+});return Promise.all(wait)};
 seek(0);
 </script>

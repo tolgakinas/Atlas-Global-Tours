@@ -1,8 +1,9 @@
-// node marketing/reels/render.cjs [quiz|morocco|solo|versus|food|temple|older|mosque|months ...]   -> marketing/reels/out/*.mp4 (1080x1920, 30 fps)
+// node marketing/reels/render.cjs [quiz|morocco|solo|versus|food|temple|older|mosque|months|balloon|bigfive|cats ...]   -> marketing/reels/out/*.mp4 (1080x1920, 30 fps)
+// balloon, bigfive and cats play stock footage: run footage.sh first.
 // --stills <dir> writes a few check frames with the Instagram safe zone outlined instead of a video.
 const {chromium}=require('playwright'),{spawn,spawnSync}=require('child_process'),path=require('path'),fs=require('fs');
 const a=process.argv.slice(2),si=a.indexOf('--stills'),stills=si>=0?a.splice(si,2)[1]:null;
-const list=a.length?a:['quiz','morocco','solo','versus','food','temple','older','mosque','months'],FPS=30,MUSIC={quiz:11.375,morocco:37.2,solo:0,versus:45.24,food:7.2,temple:4.8,older:41,mosque:3,months:15.247},out=path.join(__dirname,'out');
+const list=a.length?a:['quiz','morocco','solo','versus','food','temple','older','mosque','months','balloon','bigfive','cats'],FPS=30,MUSIC={quiz:11.375,morocco:37.2,solo:0,versus:45.24,food:7.2,temple:4.8,older:41,mosque:3,months:15.247,balloon:63.61,bigfive:20.39,cats:49.305},out=path.join(__dirname,'out');
 (async()=>{fs.mkdirSync(stills||out,{recursive:true});const b=await chromium.launch();
 await Promise.all(list.map(async r=>{const p=await b.newPage({viewport:{width:1080,height:1920}});
  p.on('requestfailed',q=>console.log('MISSING',q.url()));
@@ -17,5 +18,5 @@ await Promise.all(list.map(async r=>{const p=await b.newPage({viewport:{width:10
  const ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-framerate',FPS,'-c:v','mjpeg','-i','-',...(has?['-ss',at,'-i',m]:['-f','lavfi','-i','anullsrc=r=48000:cl=stereo']),'-map','0:v','-map','1:a','-t',Math.round(D*FPS)/FPS,'-af',`volume=${gain}dB,alimiter=limit=0.8:level=false,afade=t=in:d=0.02,afade=t=out:st=${D-.7}:d=0.7`,'-vf','scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p','-c:v','libx264','-preset','medium','-crf','17','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','192k','-ar','48000','-map_metadata','-1','-map_chapters','-1','-write_tmcd','0','-movflags','+faststart',`${out}/atlas-reel-${r}.mp4`],{stdio:['pipe','inherit','inherit']});
  for(let f=0;f<Math.round(D*FPS);f++){await p.evaluate(t=>seek(t),f/FPS);const im=await p.screenshot({type:'jpeg',quality:96});if(!ff.stdin.write(im))await new Promise(k=>ff.stdin.once('drain',k))}
  ff.stdin.end();await new Promise(k=>ff.on('close',k));
- await p.evaluate(()=>seek(S[0].d-.2));await p.screenshot({path:`${out}/atlas-reel-${r}-cover.jpg`,type:'jpeg',quality:93});console.log(r,D+'s done')}));
+ await p.evaluate(async()=>{await seek(S[0].d-.2)});await p.screenshot({path:`${out}/atlas-reel-${r}-cover.jpg`,type:'jpeg',quality:93});console.log(r,D+'s done')}));
 await b.close()})();

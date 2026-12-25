@@ -191,3 +191,66 @@ We run small group tours to all nine, 10 people at most.
 
 #BestTimeToVisit #TravelPlanning #SmallGroupTravel #TravelTips
 ```
+
+## atlas-reel-balloon.mp4
+
+Morning order and times come from our own Cappadocia pages. Stock footage and music: see music.md.
+
+```
+Save this for Cappadocia. The balloon ride starts with a pickup around 4 am, so don't plan a late dinner the night before.
+
+How the morning goes:
+
+1. Pickup is around 4 am in summer and 5:30 in winter.
+2. Fans fill the balloon with cold air. Then the burners start.
+3. Everyone goes up around sunrise. There's one launch window a day.
+4. You're in the air for about an hour. The whole morning takes 3 to 4.
+
+Türkiye's civil aviation authority decides if balloons can fly. Wind is the usual reason they can't.
+
+So stay three nights and book the first morning. If it's called off, you've still got two more.
+
+The ride is optional on our Türkiye tours. You choose.
+
+#Cappadocia #HotAirBalloon #Turkiye #TravelTips
+```
+
+## atlas-reel-bigfive.mp4
+
+Route, group size and departures come from the Kenya safari in src/data/toursData.ts. Stock footage and music: see music.md.
+
+```
+Comment the one you'd want to see first. The cheetah counts, even if it isn't in the Big Five.
+
+The Big Five are lion, leopard, elephant, buffalo and rhino.
+
+The name came from hunters. They picked the five that were hardest to hunt on foot, so the buffalo got in and the cheetah didn't.
+
+Our Kenya safari runs 8 days: Amboseli, Lake Naivasha, Lake Nakuru and the Masai Mara. It leaves every Sunday, 10 people at most, in a 4x4 with a roof that opens. We can't promise you'll see all five, because they're wild and don't read the itinerary.
+
+#BigFive #KenyaSafari #MasaiMara #Wildlife
+```
+
+## atlas-reel-cats.mp4
+
+Facts: Daily Sabah with AFP, 3 February 2026, https://www.dailysabah.com/life/purring-like-princes-istanbuls-street-cats-live-like-royalty/news. Stock footage and music: see music.md.
+
+```
+Send this to a cat person. Istanbul has more than 160,000 street cats, and that's the city's own count.
+
+Sixteen million people live here. That's one cat for every 100 of them.
+
+Nobody owns these cats. People leave food out for them, and shops let them in. You'll see them asleep on restaurant chairs, and some of them ride the ferries.
+
+A few got famous:
+
+Gli lived in Hagia Sophia. Barack Obama stroked her when he visited in 2009.
+Tombili has a bronze statue in Kadıköy, with one paw over the edge, the way he used to sit.
+Topkapı Palace has a cat flap that's centuries old. They restored it not long ago.
+
+If a cat takes your chair at breakfast, it's their chair now.
+
+(Numbers and stories from Daily Sabah and AFP, February 2026.)
+
+#Istanbul #CatsOfIstanbul #Turkiye #CatLovers
+```
