@@ -218,15 +218,15 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
   };
 
   const relatedTours = useMemo(() => {
-    const inSamePlace = TOURS_DATA.filter(
-      (t) => t.slug !== tour.slug && (t.region === tour.region || t.place === tour.place)
+    const inSamePlace = tours.filter(
+      (t) => t.is_published && t.slug !== tour.slug && (t.region === tour.region || t.place === tour.place)
     );
     if (inSamePlace.length >= 3) return inSamePlace.slice(0, 3);
-    const others = TOURS_DATA.filter(
-      (t) => t.slug !== tour.slug && !inSamePlace.includes(t) && t.tour_type === tour.tour_type
+    const others = tours.filter(
+      (t) => t.is_published && t.slug !== tour.slug && !inSamePlace.includes(t) && t.tour_type === tour.tour_type
     );
     return [...inSamePlace, ...others].slice(0, 3);
-  }, [tour]);
+  }, [tour, tours]);
 
   const isDayTour = tour.tour_type === 'day' || tour.days === 1;
 

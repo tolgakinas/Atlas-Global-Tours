@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { TOURS_DATA } from '../src/data/toursData';
+import { withoutDeal } from '../src/utils/tourDeals';
 import { calculateDayTourPricing } from '../src/utils/dayTourPricing';
 import { calculatePaymentPlan, evaluateBookingCutoff, resolveDayTourDepartureTime, resolveTourTimezoneOffsetMinutes } from '../src/utils/paymentPlans';
 import { buildPaymentDataPhp } from '../server/paymentData';
@@ -17,7 +18,8 @@ const now = new Date();
 const cases: Array<Record<string, unknown>> = [];
 const expected: Array<Record<string, unknown> | null> = [];
 let n = 0;
-for (const tour of TOURS_DATA) {
+for (const [saleTour, fullPrices] of TOURS_DATA.flatMap((t) => (withoutDeal(t) === t ? [[t, false]] : [[t, false], [t, true]]) as Array<[typeof t, boolean]>)) {
+  const tour = fullPrices ? withoutDeal(saleTour) : saleTour;
   const isDay = tour.tour_type === 'day' || tour.days === 1;
   const deps = tour.departuresList || [];
   const picks = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 14, 20, 30, 40, 60, 90, deps.length - 1]);
@@ -33,7 +35,7 @@ for (const tour of TOURS_DATA) {
       const price = dep.price_cents || tour.price_cents;
       const supplement = tour.single_supplement_cents || Math.round(price * ((tour.single_supplement_percent ?? 15) / 100));
       const gross = isDay ? calculateDayTourPricing(price, guests).totalPriceCents : price * guests + singles * supplement;
-      cases.push({ tourSlug: tour.slug, departureDate: dep.start_date, guests, singleRoomsCount: singles, plan, terms, promo: usable ? promo.code : null });
+      cases.push({ tourSlug: tour.slug, departureDate: dep.start_date, guests, singleRoomsCount: singles, fullPrices, plan, terms, promo: usable ? promo.code : null });
       const open = evaluateBookingCutoff(dep.start_date, now, {
         isDayTour: isDay,
         departureTime: isDay ? resolveDayTourDepartureTime(tour, dep) : null,

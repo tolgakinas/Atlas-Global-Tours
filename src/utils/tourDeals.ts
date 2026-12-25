@@ -27,11 +27,29 @@ export function getTourDeal(tour: Tour, priceCents: number = tour.price_cents): 
   const original = Number(tour.original_price_cents);
   const base = Number(tour.price_cents);
   if (!Number.isFinite(original) || !(base > 0) || original <= base || !(priceCents > 0)) return null;
-  const ratio = base / original;
-  const originalCents = priceCents === base ? original : Math.round(priceCents / ratio / 100) * 100;
+  const originalCents = fullPriceCents(priceCents, base, original);
   const percentOff = Math.round((1 - priceCents / originalCents) * 100);
   if (percentOff < 1) return null;
   return { originalCents, priceCents, percentOff, savingsCents: originalCents - priceCents };
+}
+
+/** The price before the sale. payments.php works it out the same way (full_price). */
+function fullPriceCents(cents: number, saleCents: number, originalCents: number): number {
+  return cents === saleCents ? originalCents : Math.round(cents / (saleCents / originalCents) / 100) * 100;
+}
+
+/** The tour at its full prices, as travel advisors get it: sales are for travellers who book themselves. */
+export function withoutDeal(tour: Tour): Tour {
+  const deal = getTourDeal(tour);
+  if (!deal) return tour;
+  const full = (cents: number) => (cents > 0 ? fullPriceCents(cents, deal.priceCents, deal.originalCents) : cents);
+  return {
+    ...tour,
+    price_cents: deal.originalCents,
+    original_price_cents: undefined,
+    deposit_cents: full(tour.deposit_cents),
+    departuresList: tour.departuresList?.map((d) => ({ ...d, price_cents: full(d.price_cents), deposit_cents: full(d.deposit_cents) })),
+  };
 }
 
 /** Published tours on sale, biggest saving first. */

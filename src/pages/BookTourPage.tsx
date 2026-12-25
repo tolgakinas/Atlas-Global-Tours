@@ -121,7 +121,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
   onNavigate,
   onSelectTour,
 }) => {
-  const { tours, siteContent, bookDepartureSeats } = useTours();
+  const { tours, siteContent, bookDepartureSeats, fullPrices } = useTours();
   const { currency: displayCurrency, formatPrice } = useCurrency();
   const { user, addBooking } = useAuth();
 
@@ -508,6 +508,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
           singleRoomsCount,
           paymentPlan,
           installmentTerms,
+          fullPrices,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -2481,6 +2482,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                       localBreakdown={activeBreakdown}
                       onBeforeRedirect={savePendingStripeDraft}
                       onPaymentSuccess={(piId) => finalizeStripeBooking(piId)}
+                      fullPrices={fullPrices}
                     />
 
                     <div className="pt-2 border-t border-border">
