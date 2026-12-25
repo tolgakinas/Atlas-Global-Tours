@@ -66,6 +66,7 @@ The right tour will not claim to show you everything about a culture in a week o
 
 ## Keep planning
 
+- [Best cultural immersion tours for food, history and daily life](/blog/cultural-immersion-tours-food-history-daily-life)
 - [Six checks for an immersive Armenia trip](/blog/how-to-choose-an-immersive-armenia-trip)
 - [How to Plan a Culturally Immersive Travel Experience](/blog/how-to-plan-a-culturally-immersive-travel-experience)
 - [Immersive Travel Trends Worth Following Now](/blog/immersive-travel-trends)

@@ -37,7 +37,7 @@
   },
   "best-destinations-cultural-immersion": {
     "publishedAt": "2026-12-06T09:00:00.000Z",
-    "updatedAt": "2026-12-13T09:00:00.000Z"
+    "updatedAt": "2026-12-25T08:05:00.000Z"
   },
   "sustainable-tourism-future-trends": {
     "publishedAt": "2026-12-05T09:00:00.000Z",
@@ -269,7 +269,7 @@
   },
   "signature-turkey-tours": {
     "publishedAt": "2026-10-09T09:00:00.000Z",
-    "updatedAt": "2026-12-23T17:00:00.000Z"
+    "updatedAt": "2026-12-25T08:05:00.000Z"
   },
   "can-solo-travelers-join-tours": {
     "publishedAt": "2026-10-08T09:00:00.000Z",
@@ -413,7 +413,7 @@
   },
   "what-makes-a-tour-culturally-immersive": {
     "publishedAt": "2026-09-03T09:00:00.000Z",
-    "updatedAt": "2026-12-23T08:00:00.000Z"
+    "updatedAt": "2026-12-25T08:05:00.000Z"
   },
   "when-to-book-international-guided-tours": {
     "publishedAt": "2026-09-02T09:00:00.000Z",
@@ -465,7 +465,7 @@
   },
   "middle-east-guided-tour-guide": {
     "publishedAt": "2026-08-21T09:00:00.000Z",
-    "updatedAt": "2026-12-13T09:00:00.000Z"
+    "updatedAt": "2026-12-25T08:05:00.000Z"
   },
   "adult-cultural-travel-packages": {
     "publishedAt": "2026-08-20T09:00:00.000Z",
@@ -513,7 +513,7 @@
   },
   "authentic-food-tours-abroad": {
     "publishedAt": "2026-08-09T09:00:00.000Z",
-    "updatedAt": "2026-12-13T09:00:00.000Z"
+    "updatedAt": "2026-12-25T08:05:00.000Z"
   },
   "jordan-heritage-tours-for-couples": {
     "publishedAt": "2026-08-08T09:00:00.000Z",
@@ -649,7 +649,7 @@
   },
   "why-small-group-oman-tours-work-better": {
     "publishedAt": "2026-07-06T09:00:00.000Z",
-    "updatedAt": "2026-12-24T08:00:00.000Z"
+    "updatedAt": "2026-12-25T08:05:00.000Z"
   },
   "why-small-group-nepal-tours-work-so-well": {
     "publishedAt": "2026-07-05T09:00:00.000Z",
@@ -661,11 +661,11 @@
   },
   "why-small-group-turkey-tours-work-better": {
     "publishedAt": "2026-07-03T09:00:00.000Z",
-    "updatedAt": "2026-12-22T09:00:00.000Z"
+    "updatedAt": "2026-12-25T08:05:00.000Z"
   },
   "why-small-group-jordan-tours-work-better": {
     "publishedAt": "2026-07-02T09:00:00.000Z",
-    "updatedAt": "2026-12-13T09:00:00.000Z"
+    "updatedAt": "2026-12-25T08:05:00.000Z"
   },
   "why-small-group-egypt-tours-work-better": {
     "publishedAt": "2026-07-01T09:00:00.000Z",
@@ -753,11 +753,11 @@
   },
   "istanbul-to-cappadocia": {
     "publishedAt": "2026-12-24T08:00:00.000Z",
-    "updatedAt": "2026-12-24T08:00:00.000Z"
+    "updatedAt": "2026-12-25T08:05:00.000Z"
   },
   "tours-with-maximum-10-travelers": {
     "publishedAt": "2026-12-24T08:00:00.000Z",
-    "updatedAt": "2026-12-24T08:00:00.000Z"
+    "updatedAt": "2026-12-25T08:05:00.000Z"
   },
   "relaxed-pace-cultural-tours": {
     "publishedAt": "2026-12-24T08:01:00.000Z",
@@ -765,7 +765,7 @@
   },
   "guided-tour-options-in-oman": {
     "publishedAt": "2026-12-24T08:02:00.000Z",
-    "updatedAt": "2026-12-24T08:02:00.000Z"
+    "updatedAt": "2026-12-25T08:05:00.000Z"
   },
   "is-istanbul-safe": {
     "publishedAt": "2026-12-24T08:30:00.000Z",
@@ -822,5 +822,17 @@
   "oman-food-guide": {
     "publishedAt": "2026-12-24T17:30:00.000Z",
     "updatedAt": "2026-12-24T17:30:00.000Z"
+  },
+  "best-turkey-tours-for-first-time-visitors": {
+    "publishedAt": "2026-12-25T08:00:00.000Z",
+    "updatedAt": "2026-12-25T08:00:00.000Z"
+  },
+  "jordan-and-oman-small-group-tours": {
+    "publishedAt": "2026-12-25T08:01:00.000Z",
+    "updatedAt": "2026-12-25T08:01:00.000Z"
+  },
+  "cultural-immersion-tours-food-history-daily-life": {
+    "publishedAt": "2026-12-25T08:02:00.000Z",
+    "updatedAt": "2026-12-25T08:02:00.000Z"
   }
 }

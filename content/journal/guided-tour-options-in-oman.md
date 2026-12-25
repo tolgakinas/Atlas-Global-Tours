@@ -6,6 +6,8 @@ If local culture is your main reason for visiting Oman, compare four options: gu
 
 The four differ less in what you see than in when you see it. Almost every visitor goes to Nizwa. The question is whether you wake up there or arrive late in the morning from the coast.
 
+**Read the travel advice before you book.** As of December 2026, the US State Department rates Oman [Level 3, "Reconsider travel"](https://travel.state.gov/en/international-travel/travel-advisories/oman.html), because of the risk of armed conflict and terrorism, and says not to go to the Yemen border area, Duqm or Musandam. The [UK government](https://www.gov.uk/foreign-travel-advice/oman) warns that flights may be canceled and airspace closed at short notice. Check your own government's page, and check that your insurance covers the trip.
+
 ## The four options side by side
 
 | Option | Best for | Contact with local life |
@@ -102,7 +104,7 @@ Yes, on a group tour. Independent travel here involves a lot of time alone in a 
 
 ### Can I combine Oman with another country?
 
-The Emirates are the simple addition, because you can continue by road. Jordan also pairs well if you have two weeks or more, but it means a flight.
+The Emirates are the simple addition, because you can continue by road. Jordan is possible too if you have about 18 days, but it means a flight. See [our Jordan and Oman tours compared](/blog/jordan-and-oman-small-group-tours).
 
 ### What should I wear?
 

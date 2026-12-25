@@ -62,6 +62,7 @@ Turkey rewards travelers who arrive curious, not hurried. Choose a journey that 
 
 ## Keep planning
 
+- [Best small group Turkey tours for first-time visitors](/blog/best-turkey-tours-for-first-time-visitors)
 - [Is Istanbul safe? An honest guide](/blog/is-istanbul-safe)
 - [Istanbul to Cappadocia: how to get there](/blog/istanbul-to-cappadocia)
 - [Sefertepe and the oldest known staircase](/blog/sefertepe-oldest-staircase-turkiye)
