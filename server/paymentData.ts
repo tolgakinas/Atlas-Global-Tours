@@ -6,6 +6,7 @@
 import type { Tour } from '../src/data/toursData';
 import { GROUP_TIER_CONFIG } from '../src/utils/dayTourPricing';
 import { paymentEntry } from '../src/utils/paymentEntry';
+import { SALE } from '../src/utils/tourDeals';
 import firebaseConfig from '../firebase-applet-config.json';
 import { BOOTSTRAPPED_ADMIN_EMAIL } from '../src/utils/adminAccount';
 import { DEFAULT_PROMO_CODES } from './promoDefaults';
@@ -19,6 +20,7 @@ export function buildPaymentData(tours: Tour[]) {
       databaseId: firebaseConfig.firestoreDatabaseId,
       adminEmail: BOOTSTRAPPED_ADMIN_EMAIL,
     },
+    sale: { percentOff: SALE.percentOff, from: SALE.from, to: SALE.to, endsAt: Date.parse(SALE.endsAt) / 1000 },
     dayTiers: GROUP_TIER_CONFIG.map((t) => [t.minGuests, t.maxGuests, t.discountPercent]),
     promos: DEFAULT_PROMO_CODES.map((p) => ({
       code: p.code,

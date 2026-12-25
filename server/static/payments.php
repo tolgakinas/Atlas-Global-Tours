@@ -186,15 +186,13 @@ function payment_plan($gross, $currency, $isMultiDay, $plan, $terms, $date, $pro
     );
 }
 
-/** The price before a sale, as withoutDeal() in src/utils/tourDeals.ts works it out. */
-function full_price($tour, $price) {
-    $base = isset($tour['baseCents']) ? $tour['baseCents'] : 0;
-    $original = isset($tour['originalCents']) ? $tour['originalCents'] : 0;
-    if ($base <= 0 || $original <= $base) return $price;
-    return $price === $base ? $original : js_round($price / ($base / $original) / 100) * 100;
+/** What a traveller pays for a date while the sale runs, as withSale() in src/utils/tourDeals.ts works it out. */
+function sale_price($sale, $price, $date, $now) {
+    if ($now >= $sale['endsAt'] || $date < $sale['from'] || $date > $sale['to']) return $price;
+    return js_round($price * (100 - $sale['percentOff']) / 100);
 }
 
-/** The tour, date and full price of an order, or a message saying why it cannot be booked. */
+/** The tour, date and price of an order, or a message saying why it cannot be booked. */
 function resolve_order($data, $body, $now) {
     $slug = clean_line(isset($body['tourSlug']) ? $body['tourSlug'] : '', 160);
     $date = clean_line(isset($body['departureDate']) ? $body['departureDate'] : '', 20);
@@ -205,7 +203,7 @@ function resolve_order($data, $body, $now) {
     if (!isset($tour['departures'][$date])) return array('error' => 'This departure date is not available. Please choose another date.');
     list($price, $left, $closesAt) = $tour['departures'][$date];
     // Sale prices are for travellers who book themselves; advisors work with full prices.
-    if (!empty($body['advisor']) || !empty($body['advisorCode']) || !empty($body['fullPrices'])) $price = full_price($tour, $price);
+    if (empty($body['advisor']) && empty($body['advisorCode']) && empty($body['fullPrices'])) $price = sale_price($data['sale'], $price, $date, $now);
     if ($now >= $closesAt) return array('error' => 'Online booking for this date has closed. Please choose a later date or send us an inquiry.');
     if ($guests > $left) return array('error' => $left > 0 ? "Only $left places are left on this date." : 'This departure date is sold out.');
 

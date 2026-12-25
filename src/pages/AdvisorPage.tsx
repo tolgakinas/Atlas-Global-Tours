@@ -27,7 +27,6 @@ import {
 import { useAuth, ClientPassengerInfo, Booking } from '../context/AuthContext';
 import { useTours } from '../context/ToursContext';
 import { useBookingSync } from '../utils/useBookingSync';
-import { withoutDeal } from '../utils/tourDeals';
 import { advisorSplit, advisorTotals, commissionState } from '../utils/advisorMoney';
 import { AdvisorEarnings } from '../components/advisor/AdvisorEarnings';
 import { ChangePasswordModal } from '../components/advisor/ChangePasswordModal';
@@ -80,9 +79,8 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
     cancelBooking,
   } = useAuth();
 
-  const { tours: siteTours, siteContent, bookDepartureSeats } = useTours();
   // Always the full prices, also for an admin who opens this page.
-  const tours = useMemo(() => siteTours.map(withoutDeal), [siteTours]);
+  const { fullPriceTours: tours, siteContent, bookDepartureSeats } = useTours();
 
   // Login & Registration state
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');

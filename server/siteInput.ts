@@ -3,6 +3,7 @@
  * that page fingerprints are computed from (scripts/update-page-dates.ts).
  */
 import { TOURS_DATA } from '../src/data/toursData.ts';
+import { withSale } from '../src/utils/tourDeals.ts';
 import { POSTS_DATA } from '../src/data/postsData.ts';
 import { getBundledArticles } from './journalBundle.ts';
 
@@ -17,5 +18,5 @@ export function staticSiteInput() {
     seenSlugs.add(key);
     return true;
   });
-  return { tours: TOURS_DATA, posts };
+  return { tours: TOURS_DATA.map((t) => withSale(t)), posts };
 }

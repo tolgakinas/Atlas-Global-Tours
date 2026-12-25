@@ -8,7 +8,7 @@ import {
 import { loadTourDetails, onTourDetails, tourDetailsVersion } from '../data/tourDetails';
 import { mergeTourCatalogue } from '../utils/tourCatalogue';
 import { extractDepartureDeltas, followBasePrice } from '../utils/departurePricing';
-import { withoutDeal } from '../utils/tourDeals';
+import { withSale } from '../utils/tourDeals';
 import { paymentChanges } from '../utils/paymentEntry';
 import { useAuth } from './AuthContext';
 import { loadSiteData, saveSite, type AdminSiteData, type SaveResult, type SiteData, type TourChange } from '../utils/siteData';
@@ -109,6 +109,8 @@ interface ToursContextType {
   tours: Tour[];
   /** An advisor is signed in: `tours` has the full prices and no sales. */
   fullPrices: boolean;
+  /** The tours without the sale, whoever is signed in. */
+  fullPriceTours: Tour[];
   siteContent: SiteContent;
   getTourBySlug: (slug: string) => Tour | undefined;
   /** The tours as saved, without closed dates and this browser's own bookings: what the admin panel edits. */
@@ -238,7 +240,7 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   }, [authLoading, fullPrices]);
 
-  const saleTours = useMemo(() => {
+  const fullPriceTours = useMemo(() => {
     const byId = new Map(tourChanges.map((c) => [c.tourId, c]));
     const withSeats = Object.entries(seatBookings).map(([tourId, seats]) => ({ ...byId.get(tourId), tourId, seatOverridesJson: seats }));
     const merged =
@@ -253,7 +255,7 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         : t
     );
   }, [editableTours, tourChanges, seatBookings, closedDates]);
-  const tours = useMemo(() => (fullPrices ? saleTours.map(withoutDeal) : saleTours), [saleTours, fullPrices]);
+  const tours = useMemo(() => (fullPrices ? fullPriceTours : fullPriceTours.map((t) => withSale(t))), [fullPriceTours, fullPrices]);
 
   const showAdminSite = useCallback((data: AdminSiteData) => {
     setTourChanges(data.tours.map((t) => ({ tourId: t.id, deleted: t.deleted, dataJson: t.data })));
@@ -448,6 +450,7 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       value={{
         tours,
         fullPrices,
+        fullPriceTours,
         siteContent,
         getTourBySlug,
         editableTours,
