@@ -1,6 +1,6 @@
 import { isHolidaySeason } from './holidaySeason';
 
-const PLAYED_KEY = 'agt-holiday-jingle-played';
+const PLAYED_KEY = 'agt-holiday-jingle-heard';
 
 /** The jingle, in seconds, with the last note ringing out. */
 export const JINGLE_SECONDS = 3;
@@ -15,12 +15,12 @@ const NOTES: Array<[number, number]> = [
   [E, 2],
 ];
 
-/** Plays the jingle on soft bells. No sound file: the browser makes the notes. */
+/** Plays the jingle on small bells. No sound file: the browser makes the notes. */
 export function scheduleJingle(ctx: BaseAudioContext, start = ctx.currentTime): void {
   const end = start + JINGLE_SECONDS;
   const master = ctx.createGain();
-  master.gain.setValueAtTime(0.16, start);
-  master.gain.setValueAtTime(0.16, end - 0.35);
+  master.gain.setValueAtTime(0.5, start);
+  master.gain.setValueAtTime(0.5, end - 0.35);
   master.gain.linearRampToValueAtTime(0, end);
   master.connect(ctx.destination);
 
@@ -41,6 +41,36 @@ export function scheduleJingle(ctx: BaseAudioContext, start = ctx.currentTime): 
     }
     at += beats * BEAT;
   }
+}
+
+let playing: AudioContext | null = null;
+
+/** Starts the jingle once sound is allowed. Does nothing while it is already playing. */
+function start(audio: AudioContext): void {
+  if (playing) {
+    if (playing !== audio) void audio.close();
+    return;
+  }
+  playing = audio;
+  try {
+    window.localStorage.setItem(PLAYED_KEY, 'true');
+  } catch {
+    /* storage unavailable */
+  }
+  // A short wait, because speakers and headphones can need a moment to wake up.
+  const wait = 0.25;
+  scheduleJingle(audio, audio.currentTime + wait);
+  window.setTimeout(() => {
+    playing = null;
+    void audio.close();
+  }, (wait + JINGLE_SECONDS + 0.5) * 1000);
+}
+
+/** Plays the jingle now. Call it from a click. */
+export function playHolidayJingle(): void {
+  if (playing || typeof AudioContext === 'undefined') return;
+  const audio = new AudioContext();
+  audio.resume().then(() => start(audio)).catch(() => {});
 }
 
 /**
@@ -73,9 +103,7 @@ export function armHolidayJingle(): () => void {
       .then(() => {
         if (done) return;
         disarm();
-        window.localStorage.setItem(PLAYED_KEY, 'true');
-        scheduleJingle(audio, audio.currentTime + 0.05);
-        window.setTimeout(() => void audio.close(), (JINGLE_SECONDS + 0.5) * 1000);
+        start(audio);
       })
       .catch(nothing);
   }
