@@ -92,9 +92,16 @@ export function saleSummary(tours: Tour[]): { label: string; deadline: string; s
   };
 }
 
-/** Days left to book at the sale price, counting today; 1 on the last day. */
-export function saleDaysLeft(now: Date = new Date()): number {
-  return Math.max(0, Math.ceil((Date.parse(SALE.endsAt) - now.getTime()) / 86_400_000));
+/** Time left to book at the sale price, for the countdown; null when the sale has ended. */
+export function saleTimeLeft(now: Date = new Date()): { days: number; hours: number; minutes: number; seconds: number } | null {
+  const total = Math.ceil((Date.parse(SALE.endsAt) - now.getTime()) / 1000);
+  if (total <= 0) return null;
+  return {
+    days: Math.floor(total / 86_400),
+    hours: Math.floor(total / 3600) % 24,
+    minutes: Math.floor(total / 60) % 60,
+    seconds: total % 60,
+  };
 }
 
 /** Up to `count` deals from different countries, biggest saving first, for a varied selection. */

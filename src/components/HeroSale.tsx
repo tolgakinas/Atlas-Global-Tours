@@ -1,10 +1,25 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { SALE, SALE_NAME, saleDaysLeft } from '../utils/tourDeals';
+import { SALE, SALE_NAME, saleTimeLeft } from '../utils/tourDeals';
 
-/** The sale, large, over the homepage video. The page shows it only while tours are on sale. */
+/**
+ * The sale, large, over the homepage video, with a live countdown to the end of
+ * the sale. The page shows it only while tours are on sale.
+ */
 export const HeroSale: React.FC<{ onNavigate: (path: string) => void }> = ({ onNavigate }) => {
-  const days = saleDaysLeft();
+  const [left, setLeft] = useState(() => saleTimeLeft());
+  useEffect(() => {
+    const timer = window.setInterval(() => setLeft(saleTimeLeft()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+  if (!left) return null;
+
+  const units: Array<[string, number]> = [
+    ['Days', left.days],
+    ['Hours', left.hours],
+    ['Min', left.minutes],
+    ['Sec', left.seconds],
+  ];
   return (
     <a
       href="/deals"
@@ -12,7 +27,7 @@ export const HeroSale: React.FC<{ onNavigate: (path: string) => void }> = ({ onN
         e.preventDefault();
         onNavigate('/deals');
       }}
-      className="group flex w-full shrink-0 items-center gap-4 rounded-2xl bg-cta p-4 text-cta-foreground shadow-2xl ring-1 ring-white/25 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white sm:w-fit sm:gap-6 sm:p-5 lg:w-72 lg:flex-col lg:items-stretch lg:gap-3 lg:p-6"
+      className="group flex w-full shrink-0 items-center gap-4 max-[374px]:flex-col max-[374px]:items-stretch max-[374px]:gap-3 rounded-2xl bg-cta p-4 text-cta-foreground shadow-2xl ring-1 ring-white/25 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white sm:w-fit sm:gap-6 sm:p-5 lg:w-72 lg:flex-col lg:items-stretch lg:gap-3 lg:p-6"
     >
       <span className="shrink-0">
         <span className="hidden text-xs font-bold uppercase tracking-widest lg:block">{SALE_NAME}</span>
@@ -24,12 +39,22 @@ export const HeroSale: React.FC<{ onNavigate: (path: string) => void }> = ({ onN
           </span>
         </span>
       </span>
-      <span className="min-w-0">
+      <span className="min-w-0 flex-1">
         <span className="block text-[0.7rem] font-bold uppercase tracking-wider lg:hidden">{SALE_NAME}</span>
         <span className="block text-lg font-bold leading-tight sm:text-xl lg:text-2xl">All {SALE.year} tours</span>
         <span className="mt-1 block text-sm font-medium leading-snug">
           Book by {SALE.bookByLabel}
-          <span className="block font-bold">{days === 1 ? 'Last day to book' : `${days} days left`}</span>
+        </span>
+        {/* Screen readers get the deadline above, not a number that changes every second. */}
+        <span className="mt-2.5 grid max-w-64 grid-cols-4 gap-1.5 lg:mt-3" aria-hidden="true" data-sale-countdown>
+          {units.map(([label, value]) => (
+            <span key={label} className="rounded-md bg-black/25 px-1 py-1.5 text-center lg:py-2">
+              <span className="block text-lg font-bold leading-none tabular-nums lg:text-2xl">
+                {String(value).padStart(2, '0')}
+              </span>
+              <span className="mt-1 block text-[0.65rem] font-semibold uppercase leading-none">{label}</span>
+            </span>
+          ))}
         </span>
         <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-bold underline-offset-4 group-hover:underline lg:mt-4 lg:flex lg:h-11 lg:justify-center lg:rounded-lg lg:bg-white lg:text-cta">
           See the deals <ArrowRight className="size-4" aria-hidden="true" />
