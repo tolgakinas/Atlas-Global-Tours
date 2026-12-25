@@ -433,7 +433,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
   };
 
   const appliedPromoInput: AppliedPromoInput | null = useMemo(() => {
-    if (!appliedPromo || fullPrices) return null;
+    if (!appliedPromo) return null;
     return {
       code: appliedPromo.code,
       discountType: appliedPromo.discountType,
@@ -441,7 +441,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
       currency: appliedPromo.currency,
       stackableWithFullPayDiscount: appliedPromo.stackableWithFullPayDiscount,
     };
-  }, [appliedPromo, fullPrices]);
+  }, [appliedPromo]);
 
   // Authoritative plan calculations (exact match to server.ts)
   const activeBreakdown = useMemo(
@@ -454,9 +454,8 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
         installmentTerms,
         departureDate: resolvedDepartureDate,
         promo: appliedPromoInput,
-        noDiscounts: fullPrices,
       }),
-    [grossTotalCents, tour.currency, isMultiDay, paymentPlan, installmentTerms, resolvedDepartureDate, appliedPromoInput, fullPrices]
+    [grossTotalCents, tour.currency, isMultiDay, paymentPlan, installmentTerms, resolvedDepartureDate, appliedPromoInput]
   );
 
   const fullPayPreview = useMemo(
@@ -469,9 +468,8 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
         installmentTerms: 1,
         departureDate: resolvedDepartureDate,
         promo: appliedPromoInput,
-        noDiscounts: fullPrices,
       }),
-    [grossTotalCents, tour.currency, isMultiDay, resolvedDepartureDate, appliedPromoInput, fullPrices]
+    [grossTotalCents, tour.currency, isMultiDay, resolvedDepartureDate, appliedPromoInput]
   );
 
   const depositPreview = useMemo(
@@ -484,9 +482,8 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
         installmentTerms,
         departureDate: resolvedDepartureDate,
         promo: appliedPromoInput,
-        noDiscounts: fullPrices,
       }),
-    [grossTotalCents, tour.currency, isMultiDay, installmentTerms, resolvedDepartureDate, appliedPromoInput, fullPrices]
+    [grossTotalCents, tour.currency, isMultiDay, installmentTerms, resolvedDepartureDate, appliedPromoInput]
   );
 
   const handleApplyPromoCode = async () => {
@@ -511,6 +508,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
           singleRoomsCount,
           paymentPlan,
           installmentTerms,
+          fullPrices,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -947,7 +945,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
 
     const fullSpecialRequests = [
       `Room Configuration: ${roomSummaryString}`,
-      !cardPaymentAvailable && !fullPrices && promoInput.trim() ? `Promo code to check: ${promoInput.trim()}` : '',
+      !cardPaymentAvailable && promoInput.trim() ? `Promo code to check: ${promoInput.trim()}` : '',
       specialRequests ? `Special Requests: ${specialRequests}` : '',
     ]
       .filter(Boolean)
@@ -2095,7 +2093,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                   </h2>
                   <p className="mt-1 text-xs text-muted-foreground">
                     Reserve your seats with a 10% deposit and flexible installments, or pay in full
-                    {isMultiDay && !fullPrices ? ' to unlock an automatic 5% multi-day discount.' : '.'} {!cardPaymentAvailable && 'You pay by bank transfer, after we have checked your places. No card is needed.'}
+                    {isMultiDay ? ' to unlock an automatic 5% multi-day discount.' : '.'} {!cardPaymentAvailable && 'You pay by bank transfer, after we have checked your places. No card is needed.'}
                   </p>
                 </div>
 
@@ -2289,8 +2287,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                   )}
                 </div>
 
-                {/* Promo Code Input (not for travel advisors) */}
-                {!fullPrices && (
+                {/* Promo Code Input */}
                 <div className="space-y-2.5 pt-2 border-t border-border">
                   <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     Promo Code (Optional)
@@ -2380,7 +2377,6 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                     </div>
                   )}
                 </div>
-                )}
 
                 {/* Payment Method Selector (only when card payment is available) */}
                 {cardPaymentAvailable && (
@@ -2477,7 +2473,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                       roomSummary={roomSummaryString}
                       paymentPlan={activeBreakdown.paymentPlan}
                       installmentTerms={activeBreakdown.installmentTerms}
-                      promoCode={appliedPromoInput?.code || null}
+                      promoCode={appliedPromo?.code || null}
                       leadName={leadName}
                       leadEmail={leadEmail}
                       leadPhone={leadPhone}

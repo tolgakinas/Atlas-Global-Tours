@@ -66,7 +66,7 @@ export interface StripePaymentFormProps {
   onBeforeRedirect: (paymentIntentId: string) => void;
   onPaymentSuccess: (paymentIntentId: string) => Promise<void>;
   /** Set for an advisor booking: the server then charges the net price. */
-  advisor?: boolean;
+  advisor?: { applyFullPayDiscount: boolean };
   /** An advisor is signed in, so the page shows prices without the sale. */
   fullPrices?: boolean;
 }
@@ -322,6 +322,7 @@ export const StripePaymentForm: React.FC<StripePaymentFormProps> = ({
             leadEmail,
             leadPhone,
             advisor: Boolean(advisor),
+            applyFullPayDiscount: advisor?.applyFullPayDiscount,
             fullPrices,
           }),
         });
@@ -379,6 +380,7 @@ export const StripePaymentForm: React.FC<StripePaymentFormProps> = ({
     leadEmail,
     leadPhone,
     Boolean(advisor),
+    advisor?.applyFullPayDiscount,
     fullPrices,
     retryCounter,
   ]);
