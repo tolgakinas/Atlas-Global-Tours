@@ -1,8 +1,8 @@
-// node marketing/reels/render.cjs [quiz|morocco|solo|versus|food|temple ...]   -> marketing/reels/out/*.mp4 (1080x1920, 30 fps)
+// node marketing/reels/render.cjs [quiz|morocco|solo|versus|food|temple|older|mosque|months ...]   -> marketing/reels/out/*.mp4 (1080x1920, 30 fps)
 // --stills <dir> writes a few check frames with the Instagram safe zone outlined instead of a video.
 const {chromium}=require('playwright'),{spawn,spawnSync}=require('child_process'),path=require('path'),fs=require('fs');
 const a=process.argv.slice(2),si=a.indexOf('--stills'),stills=si>=0?a.splice(si,2)[1]:null;
-const list=a.length?a:['quiz','morocco','solo','versus','food','temple'],FPS=30,MUSIC={quiz:11.375,morocco:37.2,solo:0,versus:45.24,food:7.2,temple:4.8},out=path.join(__dirname,'out');
+const list=a.length?a:['quiz','morocco','solo','versus','food','temple','older','mosque','months'],FPS=30,MUSIC={quiz:11.375,morocco:37.2,solo:0,versus:45.24,food:7.2,temple:4.8,older:41,mosque:3,months:15.247},out=path.join(__dirname,'out');
 (async()=>{fs.mkdirSync(stills||out,{recursive:true});const b=await chromium.launch();
 await Promise.all(list.map(async r=>{const p=await b.newPage({viewport:{width:1080,height:1920}});
  p.on('requestfailed',q=>console.log('MISSING',q.url()));

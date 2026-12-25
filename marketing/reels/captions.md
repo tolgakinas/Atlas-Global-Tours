@@ -121,3 +121,73 @@ We get there on day 4 of our 9-day small group tour of Egypt. You have about 2 h
 
 #AbuSimbel #Egypt #AncientEgypt #EgyptTravel
 ```
+
+## atlas-reel-older.mp4
+
+Dates: https://whc.unesco.org/en/list/1572/ and https://www.britannica.com/topic/Pyramids-of-Giza
+
+```
+Send this to the friend who reads every sign in the museum. Göbekli Tepe is about 7,000 years older than the pyramids.
+
+The oldest parts go back to around 9600 BC. The pyramids at Giza came around 2570 BC. So the pyramids are closer in time to you than they are to this place.
+
+It was built by hunter-gatherers. They cut the pillars from the rock nearby, some of them 5.5 metres tall, and carved them with wild animals.
+
+What was it for? Rituals and social events, probably, according to UNESCO. We don't really know.
+
+It's in the southeast of Türkiye, about 15 km from Şanlıurfa. If you go, give it at least an hour and a half, and pick spring or autumn. Summer days often pass 40°C.
+
+Four of our small group tours in Türkiye stop here. The shortest is 6 days. 10 people at most.
+
+#GobekliTepe #Turkiye #Sanliurfa #AncientHistory
+```
+
+## atlas-reel-mosque.mp4
+
+Rules: https://bluemosque.tr/visit/ (checked 2026-12-26). Check again before reposting.
+
+```
+Save this for your Istanbul trip. The Blue Mosque opens to visitors at 1:30 pm on Fridays, so don't plan it for that morning.
+
+The rest of the week:
+
+1. It closes to visitors during the five daily prayers. The times move through the year, so check them the day before.
+2. Cover your shoulders and knees. That goes for men too.
+3. Women cover their hair. If you forget a scarf, you can get one free at the entrance.
+4. Shoes come off before the carpet. They give you a bag for them.
+5. Entry is free. You can leave a donation on the way out.
+
+You can take photos, but not with flash, and not of people praying.
+
+Allow 30 to 45 minutes inside. Our Istanbul day tours are small groups too, 10 people at most.
+
+(Rules from bluemosque.tr, checked in December 2026.)
+
+#BlueMosque #Istanbul #IstanbulTravel #TravelTips
+```
+
+## atlas-reel-months.mp4
+
+Best months come from src/data/destinationGuides.ts.
+
+```
+Comment the month you're free. Just don't say July if you're dreaming of Egypt.
+
+Best time to visit, month by month:
+
+January: Egypt. Warm days, cool nights. July is extremely hot, above all in Luxor and Aswan.
+February: Vietnam
+March: Morocco
+May: Türkiye
+June: the Balkans, before the July crowds
+August: Kenya. The Great Migration is usually in the Maasai Mara from July to October.
+September: Georgia, for the wine harvest
+November: Tunisia
+December: Sri Lanka, for the south and west coasts
+
+The gold squares in the video are all the good months for each place, so you've got more than one shot at it.
+
+We run small group tours to all nine, 10 people at most.
+
+#BestTimeToVisit #TravelPlanning #SmallGroupTravel #TravelTips
+```

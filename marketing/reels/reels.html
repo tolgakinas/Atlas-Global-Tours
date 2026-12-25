@@ -104,7 +104,58 @@ const temple=[
  {d:4.8,img:EG+'four-colossal-statues-of-ramses-ii-on-the-facade-of-abu-simbel-temple.webp',pos:'52% 50%',z:[1.16,1.02],punch:1,box:1040,y:1090,html:lines(['It took 4 years.'],104)+'<div class="late" style="font-size:48px;line-height:1.35;margin-top:22px">You can still walk in<br>through that door.</div>'},
  {d:4.8,img:E+'felucca-aswan.webp',pos:'40% 50%',z:[1,1.07],shade:'linear-gradient(180deg,rgba(6,18,36,.75),rgba(6,18,36,.15) 45%,rgba(6,18,36,.8) 75%)',y:250,html:lines(['We leave','at 4:30 am.'],138)+'<div class="late" style="margin-top:34px;font-size:46px;line-height:1.4">Day 4 of 9 on our Egypt trip.<br><span class="sand">Send this to someone<br>who’d get up for it.</span></div>',foot:1}
 ];
-const R={quiz,morocco,solo,versus,food,temple};
+/* rise(): line reveal for raw scenes */
+const rise=(p,u)=>p.querySelectorAll('.ln>span').forEach((l,k)=>l.style.transform=`translateY(${110*(1-out((u-.05-k*.09)/.45))}%)`);
+
+/* Göbekli Tepe: a true-to-scale line from 9600 BC to today, 0.0685 px a year */
+const Y0=600,Y1=1080,Y2=1395;
+const mark=(k,y,img,pos,name,when)=>`<div class="mk" data-k="${k}" style="position:absolute;left:80px;top:${y-70}px;display:flex;align-items:center;gap:30px"><i style="width:44px;height:8px;background:#fff"></i>${img?`<img src="${img}" style="width:210px;height:140px;object-fit:cover;object-position:${pos}">`:''}<div style="height:140px;display:flex;flex-direction:column;justify-content:center"><div class="pf" style="font-size:58px">${name}</div><div style="font-size:38px;color:#b9c9dc;margin-top:6px">${when}</div></div></div>`;
+const line={d:8,raw:`<div class="shade" style="background:#0b2545"></div><div class="g1" style="position:absolute;left:80px;top:${Y0}px;width:18px;height:${Y1-Y0}px;background:#f0b43c;transform-origin:top"></div><div class="g2" style="position:absolute;left:80px;top:${Y1}px;width:18px;height:${Y2-Y1}px;background:#3f9ae0;transform-origin:top"></div>`
+ +`<div class="ph" style="position:absolute;left:80px;top:240px">${lines(['7,000 years','older.'],104)}</div><div class="ph" style="position:absolute;left:80px;top:240px">${lines(['The pyramids are','closer to you.'],98)}</div>`
+ +mark(0,Y0,E+'gobeklitepe-pillars.webp','40% 50%','Göbekli Tepe','from 9600 BC')+mark(1,Y1,E+'giza-pyramids-sunset.webp','50% 70%','The pyramids','about 2570 BC')+mark(2,Y2,'','','You, today','').replace('<div style="font-size:38px;color:#b9c9dc;margin-top:6px"></div>','')
+ +`<div class="n1 sand pf" style="position:absolute;left:154px;top:770px;font-size:104px"></div><div class="n2 pf" style="position:absolute;left:154px;top:1196px;font-size:80px;color:#7cc0f2"></div>`,
+ fn:(u,q)=>{const a=io((u-.3)/2.2),b=io((u-4.1)/1.6),P=q('.ph');P[0].style.visibility=u<4?'inherit':'hidden';P[1].style.visibility=u<4?'hidden':'inherit';rise(P[u<4?0:1],u<4?u:u-4);
+  q('.g1')[0].style.transform=`scaleY(${a})`;q('.g2')[0].style.transform=`scaleY(${b})`;
+  q('.n1')[0].textContent=a>0?(Math.round(a*70)*100).toLocaleString('en')+' years':'';q('.n2')[0].textContent=b>.01?(Math.round(b*46)*100).toLocaleString('en')+' years':'';
+  q('.mk').forEach((m,k)=>m.style.opacity=out((u-[.05,2.2,5.4][k])/.35))}};
+const older=[
+ {d:3,img:E+'gobeklitepe-pillars.webp',pos:'36% 50%',z:[1.12,1.02],still:1,shade:top_,y:250,html:lines(['This is older','than the','pyramids.'],132)},
+ line,
+ {d:3,img:AT+'carved-t-shaped-pillars-inside-a-stone-circle-at-gobeklitepe-sanliurfa.webp',pos:'58% 50%',z:[1.14,1.03],punch:1,shade:top_,y:250,html:lines(['Hunters built it','with stone tools.'],100)+'<div class="late" style="font-size:46px;margin-top:18px">About 6,000 years before writing.</div>'},
+ {d:3,img:T+'shortbreak-eastern-turkiye/sheltered-excavation-of-the-megalithic-enclosures-at-gobeklitepe.webp',pos:'50% 50%',z:[1.14,1.04],punch:1,shade:top_,y:250,html:lines(['Some pillars are','5.5 m tall.'],100)+'<div class="late" style="font-size:46px;margin-top:18px">Carved with foxes,<br>snakes and scorpions.</div>'},
+ {d:3,img:E+'gobeklitepe-pillars.webp',pos:'34% 50%',z:[1.5,1.62],org:'40% 40%',punch:1,shade:top_,y:250,html:lines(['What was it for?'],100)+'<div class="late" style="font-size:46px;line-height:1.35;margin-top:18px">Rituals, probably.<br>Nobody can say for sure.</div>'},
+ {d:4,img:'none',solid:1,y:400,html:lines(['It’s in Türkiye.','You can visit.'],104)+`<div class="late" style="margin-top:40px;font-size:46px;line-height:1.4">Near Şanlıurfa, in the southeast.<br><span class="sand">Send this to a history nerd.</span></div><div class="late" style="margin-top:90px">${logo}${handle}</div>`}
+];
+
+const rule=(n,img,pos,t,what)=>({d:3,raw:`<div class="photo" style="top:690px"><img src="${img}" style="object-position:${pos}"></div><div style="position:absolute;left:0;top:0;width:1080px;height:690px;background:#0b2545"></div><div class="ph" style="position:absolute;left:80px;top:240px"><div class="sand" style="font-size:46px;margin-bottom:8px">${n} of 5</div>${lines([t],t.length>15?92:112)}<div style="font-size:46px;line-height:1.4;color:#d5dfeb;margin-top:22px;white-space:nowrap">${what}</div></div>`,fn:(u,q)=>{rise(q('.ph')[0],u);q('.photo img')[0].style.transform=`scale(${1.02+.025*u+.12*(1-out(u/.4))})`}});
+const IB=T+'istanbul-short-break-tour/';
+const mosque=[
+ {d:3,img:IB+'blue-mosque-courtyard-framed-by-a-striped-stone-archway-istanbul.webp',pos:'50% 60%',z:[1.0,1.08],still:1,shade:'linear-gradient(180deg,rgba(6,18,36,.88),rgba(6,18,36,.6) 34%,rgba(6,18,36,0) 58%)',y:250,html:lines(['Don’t go to the','Blue Mosque on','Friday morning.'],104)+'<div class="late sand" style="font-size:50px;line-height:1.35;margin-top:26px">Visitors get in from 1:30 pm.</div>'},
+ rule(1,T+'western-turkiye-by-rail/blue-mosque-silhouetted-against-a-pink-sunset-sky-in-istanbul.webp','48% 50%','Check the hours.','It closes to visitors during<br>the five daily prayers.'),
+ rule(2,E+'blue-mosque-palms.webp','40% 50%','Cover up.','Shoulders and knees.<br>Men too.'),
+ rule(3,IB+'blue-mosque-minarets-seen-between-the-domes-of-hagia-sophia-istanbul.webp','62% 50%','Bring a scarf.','Women cover their hair. Forgot it?<br>They have free ones at the door.'),
+ rule(4,T+'istanbul/blue-mosque-domes.webp','40% 50%','Shoes off.','They give you a bag,<br>so you carry them with you.'),
+ rule(5,E+'obelisk-blue-mosque.webp','50% 60%','Don’t buy a ticket.','Entry is free. You can leave<br>a donation at the exit.'),
+ {d:4.5,img:'none',solid:1,y:420,html:lines(['Save this','for Istanbul.'],130)+`<div class="late" style="margin-top:44px;font-size:46px;line-height:1.4">We walk the old city in groups<br>of 10 at most.</div><div class="late" style="margin-top:90px">${logo}${handle}</div>`}
+];
+
+/* months: the strip lights the months our destination guides call best */
+const BAR=60/114*4;
+const strip=(best,now)=>`<div style="display:flex;gap:6px;margin-bottom:26px">${[...'JFMAMJJASOND'].map((c,i)=>`<i style="font-style:normal;width:58px;height:64px;line-height:62px;text-align:center;font-size:32px;${best.includes(i+1)?'background:#f0b43c;color:#0b2545':'background:rgba(6,18,36,.55);color:rgba(255,255,255,.75)'};${i+1==now?'box-shadow:0 0 0 5px #fff':''}">${c}</i>`).join('')}</div>`;
+const mon=(now,best,img,pos,name,place,why)=>({d:BAR,img,pos,z:[1.12,1.03],punch:1,shade:top_,y:250,html:strip(best,now)+`<div class="sand" style="font-size:56px">${name}</div>`+lines([place],128)+`<div style="font-size:46px;margin-top:14px;white-space:nowrap">${why}</div>`});
+const months=[
+ {d:BAR,img:E+'giza-pyramids-sunset.webp',pos:'52% 50%',z:[1.1,1.0],still:1,shade:top_,y:250,html:lines(['Don’t go to','Egypt in July.'],124)+'<div class="late pf sand" style="font-size:92px;margin-top:16px">Go in January.</div>'},
+ mon(2,[2,3,4,8,9,10],T+'immersive-classic-vietnam/limestone-islands-and-cruise-boats-in-halong-bay-vietnam.webp','50% 50%','February','Vietnam','Spring suits the whole country.'),
+ mon(3,[3,4,5,9,10,11],MO+'man-in-a-blue-djellaba-walking-across-golden-sahara-dunes-in-morocco.webp','48% 50%','March','Morocco','Before the desert gets hot.'),
+ mon(5,[4,5,6,9,10],TW+'hot-air-balloons-floating-above-fairy-chimneys-in-cappadocia.webp','50% 50%','May','Türkiye','Mild days, smaller crowds.'),
+ mon(6,[5,6,9,10],T+'immersive-balkans/dubrovnik-old-port-and-city-walls-seen-from-above-croatia.webp','55% 50%','June','Balkans','Ahead of the July crowds.'),
+ mon(8,[1,2,3,7,8,9,10],T+'immersive-kenya-safari/zebras-and-wildebeest-resting-in-the-shade-of-a-lone-acacia-kenya.webp','68% 50%','August','Kenya','The Great Migration.'),
+ mon(9,[5,6,7,8,9,10],T+'immersive-georgia-armenia-azarbaijan/colourful-houses-and-red-roofs-of-old-tbilisi-georgia.webp','50% 50%','September','Georgia','The wine harvest.'),
+ mon(11,[3,4,5,9,10,11],T+'immersive-tunisia/traveller-walking-along-a-sand-dune-ridge-in-the-tunisian-sahara.webp','30% 50%','November','Tunisia','Good for ruins and desert.'),
+ mon(12,[12,1,2,3,4],T+'immersive-sri-lanka-tour/outrigger-fishing-boats-on-a-palm-lined-beach-at-sunset-sri-lanka.webp','62% 50%','December','Sri Lanka','Dry in the south and west.'),
+ {d:BAR*2,img:'none',solid:1,y:420,html:lines(['What month','are you free?'],122)+`<div class="late sand" style="margin-top:44px;font-size:50px">Comment it below.</div><div class="late" style="margin-top:90px">${logo}${handle}</div>`}
+];
+const R={quiz,morocco,solo,versus,food,temple,older,mosque,months};
 const S=R[new URLSearchParams(location.search).get('r')||'quiz'];
 if(location.hash=='#guides')document.body.classList.add('guides');
 let t0=0;
