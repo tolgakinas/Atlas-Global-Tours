@@ -1,10 +1,5 @@
 import React from 'react';
-
-/** December 1 to January 6, every year, by the visitor's own date. */
-export function isHolidaySeason(now: Date = new Date()): boolean {
-  const month = now.getMonth();
-  return month === 11 || (month === 0 && now.getDate() <= 6);
-}
+import { isHolidaySeason } from '../utils/holidaySeason';
 
 // Spread evenly but not in a visible pattern, and the same on every visit.
 const FLAKES = Array.from({ length: 36 }, (_, i) => {
