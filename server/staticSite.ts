@@ -931,7 +931,11 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
   if (path === '/booking-resources') return { heading: BOOKING_RESOURCES_COPY.heading, content: bookingResourcesBody() };
   if (path === '/pdf') {
     const items = newestFirst(input.posts)
-      .map((p) => `<li><a href="${esc(articlePdfPath(p.slug))}">${esc(p.title)} (PDF)</a> · <a href="/blog/${esc(p.slug)}">Read online</a></li>`)
+      .map((p) => {
+        const updated = displayDate(p.updated_at || p.published_at);
+        const date = updated ? ` · <time datetime="${esc(p.updated_at || p.published_at || '')}">Updated ${esc(updated)}</time>` : '';
+        return `<li><a href="${esc(articlePdfPath(p.slug))}">${esc(p.title)} (PDF)</a>${date} · <a href="/blog/${esc(p.slug)}">Read online</a></li>`;
+      })
       .join('');
     return { heading: PDF_PAGE_COPY.heading, content: `<p>${esc(PDF_PAGE_COPY.intro)}</p><ul>${items}</ul>` };
   }
