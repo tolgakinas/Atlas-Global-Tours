@@ -70,3 +70,23 @@ export const SnowCap: React.FC = () => {
     </svg>
   );
 };
+
+/** A Santa hat on the top right corner of a card. The card has to be `relative`. */
+export const SantaHat: React.FC = () => {
+  if (!isHolidaySeason()) return null;
+  return (
+    <svg
+      className="pointer-events-none absolute -right-4 -top-8 z-10 w-16 rotate-[20deg] drop-shadow-md lg:-right-9 lg:-top-14 lg:w-28"
+      viewBox="0 0 120 92"
+      aria-hidden="true"
+      data-santa-hat
+    >
+      <path d="M16 68 C20 34 40 8 66 8 C90 8 106 26 109 52 C101 43 95 41 89 42 C95 50 98 59 99 68 Z" fill="#D3202F" />
+      <path d="M89 42 C82 32 74 27 64 25 C76 33 84 46 86 68 L99 68 C98 59 95 50 89 42 Z" fill="#A81522" />
+      <circle cx="109" cy="57" r="10" fill="#fff" />
+      <path d="M103 62 A10 10 0 0 0 118 61 A12 12 0 0 1 103 62 Z" fill="#DCE5EE" />
+      <rect x="6" y="63" width="102" height="21" rx="10.5" fill="#fff" />
+      <path d="M8 77 Q57 86 106 77 A10.5 10.5 0 0 1 97.500 84 H16.500 A10.500 10.500 0 0 1 8 77 Z" fill="#DCE5EE" />
+    </svg>
+  );
+};
