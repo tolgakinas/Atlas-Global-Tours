@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { FileDown, FileText, Loader2, Search, X } from 'lucide-react';
 import { PDF_PAGE_COPY } from '../data/pdfPageContent';
-import { articlePdfPath } from '../utils/articlePdf';
+import { articlePdfPath, byPdfUpdate } from '../utils/articlePdf';
 import { fetchJournalPosts } from '../utils/journalData';
 import type { JournalPostSummary } from '../utils/journalPosts';
 
@@ -31,7 +31,7 @@ export const PdfPage: React.FC<{ onNavigate: (path: string) => void }> = ({ onNa
     void fetchJournalPosts<{ posts?: JournalPostSummary[] }>().then((data) => {
       if (cancelled) return;
       if (data?.posts?.length) {
-        setPosts(data.posts);
+        setPosts([...data.posts].sort(byPdfUpdate));
         setStatus('ready');
       } else setStatus('failed');
     });
@@ -130,7 +130,7 @@ export const PdfPage: React.FC<{ onNavigate: (path: string) => void }> = ({ onNa
             </div>
 
             <p className="mt-6 text-sm text-muted-foreground" aria-live="polite">
-              {shown.length === posts.length ? `${posts.length} guides, newest first` : `${shown.length} of ${posts.length} guides`}
+              {shown.length === posts.length ? `${posts.length} guides, last updated first` : `${shown.length} of ${posts.length} guides`}
             </p>
 
             {shown.length === 0 ? (
