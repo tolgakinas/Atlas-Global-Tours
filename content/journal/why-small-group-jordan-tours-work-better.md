@@ -66,6 +66,7 @@ Jordan has a way of staying with people. It is the color of Petra at different h
 
 ## Keep planning
 
+- [Jordan and Oman small group tours compared](/blog/jordan-and-oman-small-group-tours)
 - [Why Small Group Armenia Tours Work Better](/blog/why-small-group-armenia-tours-work-better)
 - [Why Small Group Egypt Tours Work Better](/blog/why-small-group-egypt-tours-work-better)
 - [Why Small Group India Tours Work Better](/blog/why-small-group-india-tours-work-better)

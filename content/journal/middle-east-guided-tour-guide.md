@@ -72,6 +72,7 @@ When you choose a guide with local knowledge, sound judgment, and genuine pride 
 
 ## Keep planning
 
+- [Jordan and Oman small group tours compared](/blog/jordan-and-oman-small-group-tours)
 - [The Future of Guided Travel Is More Personal](/blog/future-of-guided-travel)
 - [How to Choose UNESCO Tour Itineraries Well](/blog/how-to-choose-unesco-tour-itineraries)
 - [How to Choose the Best Small Group Guided Tours](/blog/how-to-choose-the-best-small-group-guided-tours)
