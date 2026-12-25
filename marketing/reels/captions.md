@@ -18,7 +18,7 @@ We put the hard ones first, so if you got it on clue 1 or 2, we're impressed. An
 6. The Library of Celsus in Ephesus
 7. Cappadocia
 
-Clues 1 to 3 are all in the east. That church is from the 10th century, and you get to it by boat.
+Clues 1 to 3 are all in the east. The church in clue 2 is from the 10th century, and you get to it by boat.
 
 You'll see all seven places on our 18-day small group tour of Türkiye. 10 people at most. The balloon ride is optional.
 
@@ -56,7 +56,7 @@ Send this to the friend who keeps saying "next year". If they book 1 seat and no
 
 Every departure is guaranteed. We don't have a minimum group size, and we stop at 10 people.
 
-The honest part about solo travel: a single room costs extra. Each tour page shows how much, so there's no surprise at the end. You can ask to share a twin instead, and if we can't find you a roommate, the single price applies.
+The catch with solo travel? A single room costs extra. Each tour page shows how much. You can ask to share a twin instead, and if we can't find you a roommate, the single price applies.
 
 No need to talk three friends into the same dates. Pick yours.
 
