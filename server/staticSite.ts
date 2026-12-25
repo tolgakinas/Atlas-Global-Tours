@@ -15,7 +15,7 @@
  */
 import { PDF_PAGE_COPY } from '../src/data/pdfPageContent.ts';
 import { BOOKING_FAQS, BOOKING_FAQ_HEADING, BOOKING_RESOURCES_COPY, RESOURCE_CARDS, RESOURCE_SECTIONS } from '../src/data/bookingResources.ts';
-import { articlePdfPath } from '../src/utils/articlePdf.ts';
+import { articlePdfPath, byPdfUpdate } from '../src/utils/articlePdf.ts';
 import { HERO_POSTER_URL, HERO_SIZES, heroSrcSet } from '../src/data/heroMedia.ts';
 import type { Tour } from '../src/data/toursData.ts';
 import { filterUpcomingDepartures, tourMatchesCountry } from '../src/data/toursData.ts';
@@ -930,7 +930,7 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
   }
   if (path === '/booking-resources') return { heading: BOOKING_RESOURCES_COPY.heading, content: bookingResourcesBody() };
   if (path === '/pdf') {
-    const items = newestFirst(input.posts)
+    const items = [...input.posts].sort(byPdfUpdate)
       .map((p) => {
         const updated = displayDate(p.updated_at || p.published_at);
         const date = updated ? ` · <time datetime="${esc(p.updated_at || p.published_at || '')}">Updated ${esc(updated)}</time>` : '';
