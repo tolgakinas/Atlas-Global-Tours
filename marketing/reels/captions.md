@@ -64,3 +64,60 @@ Small group tours in Türkiye, Morocco, Egypt, Tunisia and more.
 
 #SoloTravel #SmallGroupTravel #SoloTraveler
 ```
+
+## atlas-reel-versus.mp4
+
+```
+Comment Türkiye or Morocco. If it was close, tell us which round made you hesitate.
+
+The five rounds:
+
+1. The ride: a balloon over Cappadocia, or a camel in the Sahara
+2. The city: Istanbul or Casablanca
+3. The market: the Grand Bazaar or the Marrakech medina
+4. The old stones: Ephesus or Ait Benhaddou
+5. The colour: white Pamukkale or blue Chefchaouen
+
+Round 1 is a bit unfair. The camels are part of our Morocco trip, but the balloon ride is optional and depends on the weather.
+
+Can't pick? We run a small group tour in each. Türkiye takes 18 days and Morocco takes 12. Both leave every Sunday, with 10 people at most.
+
+#Turkiye #Morocco #Cappadocia #SmallGroupTravel
+```
+
+## atlas-reel-food.mp4
+
+```
+Save this Turkish food list before you fly. 6 things to eat in Türkiye, and the city to eat them in.
+
+1. Meze in Çanakkale. Small shared plates in a meyhane, which is a tavern.
+2. Seafood in Antalya, by the Mediterranean.
+3. Testi kebabı in Cappadocia. It cooks in a sealed clay pot and gets cracked open.
+4. Ali Nazik in Gaziantep. Kebab on smoky aubergine and yogurt.
+5. Baklava, also in Gaziantep. We had to give this city two spots.
+6. Dondurma in Mardin. Thick, stretchy ice cream, served with even more baklava.
+
+Yes, two of the six are still kebabs. We only said to stop ordering the same one.
+
+All six are stops on our 18-day small group food and culture tour of Türkiye. 10 people at most.
+
+#TurkishFood #Gaziantep #Turkiye #FoodTravel
+```
+
+## atlas-reel-temple.mp4
+
+Relocation figures: https://whc.unesco.org/en/story-abu-simbel/
+
+```
+Send this to someone who'd set an alarm for Abu Simbel. We leave at 4:30 in the morning.
+
+In the 1960s, Egypt was building a dam at Aswan. The lake behind it was going to cover the temples Ramses II had cut into the rock.
+
+So they were taken apart. More than 1,000 blocks, about 30 tons each. Every block got a number. Then they were put back together inside an artificial cliff, 64 metres above the old site and 180 metres inland. The temples reopened on 22 September 1968.
+
+(The numbers are from UNESCO.)
+
+We get there on day 4 of our 9-day small group tour of Egypt. You have about 2 hours at the temples, and you're back on the boat by around 2 pm. Every Wednesday, 10 people at most.
+
+#AbuSimbel #Egypt #AncientEgypt #EgyptTravel
+```

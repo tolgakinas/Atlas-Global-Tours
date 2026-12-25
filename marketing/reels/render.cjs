@@ -1,15 +1,15 @@
-// node marketing/reels/render.cjs [quiz|morocco|solo ...]   -> marketing/reels/out/*.mp4 (1080x1920, 30 fps)
+// node marketing/reels/render.cjs [quiz|morocco|solo|versus|food|temple ...]   -> marketing/reels/out/*.mp4 (1080x1920, 30 fps)
 // --stills <dir> writes a few check frames with the Instagram safe zone outlined instead of a video.
 const {chromium}=require('playwright'),{spawn,spawnSync}=require('child_process'),path=require('path'),fs=require('fs');
 const a=process.argv.slice(2),si=a.indexOf('--stills'),stills=si>=0?a.splice(si,2)[1]:null;
-const list=a.length?a:['quiz','morocco','solo'],FPS=30,MUSIC={quiz:11.375,morocco:37.2,solo:0},out=path.join(__dirname,'out');
+const list=a.length?a:['quiz','morocco','solo','versus','food','temple'],FPS=30,MUSIC={quiz:11.375,morocco:37.2,solo:0,versus:45.24,food:7.2,temple:4.8},out=path.join(__dirname,'out');
 (async()=>{fs.mkdirSync(stills||out,{recursive:true});const b=await chromium.launch();
 await Promise.all(list.map(async r=>{const p=await b.newPage({viewport:{width:1080,height:1920}});
  p.on('requestfailed',q=>console.log('MISSING',q.url()));
  await p.goto('file://'+path.join(__dirname,'reels.html')+'?r='+r+(stills?'#guides':''));
  await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))});
  const D=await p.evaluate(()=>DURATION);
- if(stills){const ts=await p.evaluate(()=>S.flatMap((s,i)=>i==0?[0,s.d-.1]:i==S.length-1?[s.t+2,s.t+s.d-.1]:[s.t+s.d-.4]));
+ if(stills){const ts=await p.evaluate(()=>S.flatMap((s,i)=>i==0?[0,s.d-.1]:i==S.length-1?[s.t+2,s.t+s.d-.1]:s.d>6?[s.t+1.8,s.t+4.2,s.t+5.8,s.t+s.d-.4]:[s.t+s.d-.4]));
   for(const [i,t] of ts.entries()){await p.evaluate(t=>seek(t),t);await p.screenshot({path:`${stills}/${r}-${String(i).padStart(2,'0')}.jpg`,type:'jpeg',quality:85})}console.log(r,D+'s');return}
  // Music starts at the second that puts its hits on the cuts. Gain brings each excerpt to about -14 LUFS.
  const m=path.join(__dirname,'music',r+'.wav'),has=fs.existsSync(m),at=MUSIC[r];let gain=0;

@@ -60,7 +60,51 @@ const solo=[
  {d:3.79,img:MO+'riad-courtyard-plunge-pool-with-white-loungers-and-green-tiles-in.webp',pos:'45% 50%',z:[1.02,1.1],fade:1,shade:low,y:1050,html:lines(['A single room','costs extra.'],112)+'<div class="late" style="font-size:44px;line-height:1.35;margin-top:24px">The price is on every tour page.</div>'},
  {d:3.79,img:T+'immersive-oman-emirates/none',solid:1,y:480,html:lines(['Send this to','the friend who','says “next year”.'],100)+`<div class="late" style="margin-top:90px">${logo}${handle}</div>`,fade:1}
 ];
-const R={quiz,morocco,solo};
+/* this or that: Türkiye on top, Morocco below */
+const half=(img,pos,who,what,b)=>`<div class="h" data-b="${b}" style="position:absolute;left:0;width:1080px;top:${b?840:0}px;height:${b?1080:832}px;overflow:hidden"><img src="${img}" style="width:100%;height:100%;object-fit:cover;object-position:${pos}"><div style="position:absolute;inset:0;background:${b?'linear-gradient(180deg,rgba(6,18,36,0) 14%,rgba(6,18,36,.72) 36%,rgba(6,18,36,.72) 50%,rgba(6,18,36,0) 78%)':'linear-gradient(0deg,rgba(6,18,36,.88),rgba(6,18,36,.05) 55%,rgba(6,18,36,.75))'}"></div><div style="position:absolute;left:80px;bottom:${b?510:46}px"><div class="sand" style="font-size:42px">${who}</div><div class="pf" style="font-size:88px;white-space:nowrap">${what}</div></div></div>`;
+const vs=(n,q,a,pa,wa,b,pb,wb)=>({d:3,raw:half(a,pa,'Türkiye',wa,0)+half(b,pb,'Morocco',wb,1)+`<div style="position:absolute;left:80px;top:240px;font-size:46px;background:#0b2545;padding:14px 26px 16px"><span class="sand">${n} of 5</span>&ensp;${q}</div>`,fn:(u,q)=>q('.h').forEach(h=>{const b=+h.dataset.b;h.style.transform=`translateX(${(b?1:-1)*1080*(1-out(u/.4))}px)`;h.firstChild.style.transform=`scale(${1.1-.025*u})`})});
+const TW=T+'immersive-western-turkiye/',TE=T+'immersive-eastern-western-turkey/';
+const versus=[
+ {d:3,still:1,raw:half(T+'western-turkiye-by-rail/traveller-on-a-carpeted-terrace-watching-hot-air-balloons-over.webp','50% 30%','','',0)+half(MO+'camel-caravan-crossing-orange-sahara-dunes-at-merzouga-morocco.webp','50% 60%','','',1)+`<div class="txt" style="top:530px">${lines(['You can only','pick one.'],128)}</div><div class="late" style="position:absolute;left:80px;top:1190px"><div class="pf sand" style="font-size:84px;line-height:1.1">Türkiye<br>or Morocco?</div></div>`,fn:(u,q)=>q('.h').forEach(h=>h.firstChild.style.transform=`scale(${1.12-.03*u})`)},
+ vs(1,'The ride',AT+'dozens-of-hot-air-balloons-over-the-valleys-of-cappadocia-at-sunrise.webp','25% 40%','Balloon',E+'sahara-camel-caravan.webp','38% 50%','Camel'),
+ vs(2,'The city',E+'blue-mosque-sunset.webp','50% 50%','Istanbul',MO+'hassan-ii-mosque-and-its-minaret-by-the-atlantic-at-dusk-in-casablanca.webp','62% 50%','Casablanca'),
+ vs(3,'The market',E+'grand-bazaar-lamps.webp','50% 50%','Grand Bazaar',MO+'shop-of-brass-lanterns-glowing-in-the-marrakech-medina.webp','50% 50%','Marrakech'),
+ vs(4,'The old stones',E+'ephesus-celsus.webp','50% 50%','Ephesus',MO+'kasbah-of-ait-benhaddou-with-mud-brick-towers-and-palm-trees-morocco.webp','50% 40%','Ait Benhaddou'),
+ vs(5,'The colour',AT+'visitors-wading-barefoot-across-the-white-pamukkale-travertines.webp','50% 50%','White Pamukkale',MO+'traveller-on-the-blue-painted-stairs-of-a-chefchaouen-alley-morocco.webp','50% 55%','Blue Chefchaouen'),
+ {d:4,img:'none',solid:1,y:420,html:lines(['Which','country','won?'],180)+`<div class="late" style="margin-top:56px;font-size:50px;line-height:1.35"><span class="sand">Comment Türkiye or Morocco.</span></div><div class="late" style="margin-top:80px">${logo}${handle}</div>`}
+];
+
+const dish=(n,img,pos,name,city,what)=>({d:2.4,img,pos,z:[1.12,1.02],punch:1,box:1040,y:1072,html:`<div class="sand" style="font-size:44px">${n}. ${city}</div>`+lines([name],108)+`<div style="font-size:42px;line-height:1.35;color:#d5dfeb;margin-top:16px">${what}</div>`});
+const food=[
+ {d:2.4,img:TE+'adana-kebabs-and-chicken-skewers-grilling-over-charcoal.webp',pos:'62% 50%',z:[1.14,1.04],still:1,shade:top_,y:250,html:lines(['Stop ordering','the same','kebab.'],120)},
+ dish(1,T+'istanbul-short-break-tour/turkish-meze-spread-of-hummus-ezme-and-dips-with-flatbread.webp','50% 45%','Meze','Çanakkale','Small plates in a meyhane.<br>Everyone shares.'),
+ dish(2,TW+'aegean-seafood-spread-of-grilled-fish-octopus-shrimp-and-salads.webp','45% 50%','Seafood','Antalya','Dinner by the Mediterranean,<br>at sunset.'),
+ dish(3,TW+'testi-kebab-poured-from-its-broken-clay-pot-with-vegetables.webp','50% 50%','Testi kebabı','Cappadocia','Cooked in a sealed clay pot,<br>then cracked open.'),
+ dish(4,TW+'ali-nazik-kebab-on-smoky-aubergine-puree-with-fresh-flatbread.webp','66% 50%','Ali Nazik','Gaziantep','Kebab on smoky aubergine<br>and yogurt.'),
+ dish(5,T+'shortbreak-eastern-turkiye/glass-of-tea-with-pistachio-baklava-at-a-gaziantep-pastry-shop.webp','50% 92%','Baklava','Gaziantep','Green with pistachio.<br>Tea on the side.'),
+ dish(6,AT+'smiling-turkish-ice-cream-seller-in-a-fez-holding-up-dondurma.webp','60% 50%','Dondurma','Mardin','Ice cream so thick it stretches.<br>Have it with more baklava.'),
+ {d:5,img:'none',solid:1,y:420,html:lines(['Save this','before you fly.'],118)+`<div class="late" style="margin-top:44px;font-size:46px;line-height:1.4">All 6 are on our 18-day<br>Türkiye trip.</div><div class="late" style="margin-top:90px">${logo}${handle}</div>`}
+];
+
+/* Abu Simbel: the photo is cut into numbered blocks, spreads, and is rebuilt above the water */
+const GX=8,GY=5,BW=920/GX,BH=608/GY,EG=T+'immersive-egypt/';
+const ph=(a,b,h)=>`<div class="ph" data-a="${a}" data-b="${b}" style="position:absolute;left:80px;top:250px">${h}</div>`;
+const blocks={d:9.6,raw:`<div class="shade" style="background:#0b2545"></div><div class="water" style="position:absolute;left:0;top:0;width:1080px;height:1920px;background:#005596"></div><div class="old" style="position:absolute;left:80px;top:1330px;font-size:42px">The old site is under this.</div>`
+ +Array.from({length:GX*GY},(_,i)=>{const x=i%GX,y=i/GX|0;return`<div class="bl" style="position:absolute;left:${80+x*BW}px;top:${y*BH}px;width:${BW+.6}px;height:${BH+.6}px;background:url(${E}abu-simbel.webp) ${-80-x*BW}px ${-438-y*BH}px/1118px auto"><b style="position:absolute;left:8px;top:6px;font-size:24px;text-shadow:0 1px 5px #000">${i+1}</b></div>`}).join('')
+ +ph(0,2.4,lines(['So they cut it','into blocks.'],112))+ph(2.4,4.8,lines(['Over 1,000.'],132)+'<div style="font-size:48px;margin-top:18px">About 30 tons each.</div>')+ph(4.8,99,lines(['And rebuilt it','64 m higher.'],112)),
+ fn:(u,q)=>{q('.ph').forEach(p=>{const a=+p.dataset.a,b=+p.dataset.b;p.style.visibility=u>=a&&u<b?'inherit':'hidden';p.querySelectorAll('.ln>span').forEach((l,k)=>l.style.transform=`translateY(${110*(1-out((u-a-.05-k*.09)/.45))}%)`)});
+  const w=io((u-4.8)/2.6);q('.water')[0].style.transform=`translateY(${1920-690*w}px)`;q('.old')[0].style.opacity=out((u-7)/.5);
+  q('.bl').forEach((e,i)=>{const x=i%GX-(GX-1)/2,y=(i/GX|0)-(GY-1)/2,r=((i*37)%17-8)/8,cut=out((u-.1)/.4),far=io((u-2.4)/.9),up=io((u-4.8-(GX*GY-i)*.025)/1.3);
+   const g=(cut*.05+far*.13)*(1-up),j=far*(1-up);
+   e.style.transform=`translate(${x*BW*g*.55+r*14*j}px,${1010-460*up+y*BH*g+r*22*j}px) rotate(${r*5*j}deg) scale(${1-.07*cut*(1-up)-.08*j})`;e.firstChild.style.opacity=far*(1-up)})}};
+const temple=[
+ {d:2.4,img:E+'abu-simbel.webp',pos:'46% 50%',z:[1.02,1.1],still:1,shade:top_,y:250,html:lines(['They moved','this temple.'],138)+'<div class="pf sand late" style="font-size:84px;margin-top:20px">30 tons at a time.</div>'},
+ {d:2.4,img:EG+'felucca-sailing-on-the-nile-past-the-golden-dunes-of-aswan.webp',pos:'28% 50%',z:[1.12,1.03],punch:1,shade:top_,y:250,html:lines(['A new dam on','the Nile was','going to flood it.'],104)},
+ blocks,
+ {d:4.8,img:EG+'four-colossal-statues-of-ramses-ii-on-the-facade-of-abu-simbel-temple.webp',pos:'52% 50%',z:[1.16,1.02],punch:1,box:1040,y:1090,html:lines(['It took 4 years.'],104)+'<div class="late" style="font-size:48px;line-height:1.35;margin-top:22px">You can still walk in<br>through that door.</div>'},
+ {d:4.8,img:E+'felucca-aswan.webp',pos:'40% 50%',z:[1,1.07],shade:'linear-gradient(180deg,rgba(6,18,36,.75),rgba(6,18,36,.15) 45%,rgba(6,18,36,.8) 75%)',y:250,html:lines(['We leave','at 4:30 am.'],138)+'<div class="late" style="margin-top:34px;font-size:46px;line-height:1.4">Day 4 of 9 on our Egypt trip.<br><span class="sand">Send this to someone<br>who’d get up for it.</span></div>',foot:1}
+];
+const R={quiz,morocco,solo,versus,food,temple};
 const S=R[new URLSearchParams(location.search).get('r')||'quiz'];
 if(location.hash=='#guides')document.body.classList.add('guides');
 let t0=0;
@@ -69,18 +113,19 @@ S.forEach((s,i)=>{s.t=t0;t0+=s.d;const e=s.el=document.createElement('div');e.cl
   e.style.background='#0b2545';
   e.innerHTML=names.map((n,k)=>`<div class="st" style="position:absolute;left:0;top:${k*122+584}px;width:1080px;height:114px;overflow:hidden"><img src="${quiz[k].img}" style="width:100%;height:100%;object-fit:cover;object-position:${n[1]}"><div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,18,36,.85),rgba(6,18,36,.25) 75%)"></div><div style="position:absolute;left:80px;top:30px;font-size:42px">${n[0]}</div></div>`).join('')
   +`<div class="txt" style="top:240px">${lines(['Türkiye.'],190)}<div class="late" style="font-size:42px;margin-top:34px;white-space:nowrap">All 7 on one 18-day trip.</div></div>`;
- }else e.innerHTML=(s.solid?'<div class="shade" style="background:#005596"></div>':`<div class="photo" style="${s.box?`bottom:auto;height:${s.box}px`:''}"><img src="${s.img}" style="object-position:${s.pos}"></div>`)
+ }else e.innerHTML=s.raw||(s.solid?'<div class="shade" style="background:#005596"></div>':`<div class="photo" style="${s.box?`bottom:auto;height:${s.box}px`:''}"><img src="${s.img}" style="object-position:${s.pos}"></div>`)
   +(s.shade?`<div class="shade" style="background:${s.shade}"></div>`:'')+(s.box?`<div style="position:absolute;top:${s.box}px;left:0;right:0;bottom:0;background:#0b2545"></div>`:'')
   +`<div class="txt" style="top:${s.y}px">${s.html}</div>`+(s.extra||'')+(s.foot?`<div class="late" style="position:absolute;left:80px;top:1210px">${logo}${handle}</div>`:'');
  document.body.append(e)});
 window.DURATION=t0;
 window.seek=t=>{S.forEach((s,i)=>{const u=t-s.t,last=i==S.length-1,on=u>=0&&(last||u<s.d+(S[i+1].fade||S[i+1].slide?.5:0));s.el.style.visibility=on?'visible':'hidden';if(!on)return;
  const q=x=>[...s.el.querySelectorAll(x)];
- if(s.img&&!s.solid){let z=s.z[0]+(s.z[1]-s.z[0])*clamp(u/(s.d+.5));if(s.punch&&i)z+=.16*(1-out(u/.4));s.el.querySelector('.photo img').style.cssText+=`;transform-origin:${s.org||'50% 50%'};transform:scale(${z})`}
+ if(s.img&&!s.solid&&!s.raw){let z=s.z[0]+(s.z[1]-s.z[0])*clamp(u/(s.d+.5));if(s.punch&&i)z+=.16*(1-out(u/.4));s.el.querySelector('.photo img').style.cssText+=`;transform-origin:${s.org||'50% 50%'};transform:scale(${z})`}
+ if(s.fn)s.fn(u,q);
  if(s.fade&&i)s.el.style.opacity=clamp(u/.35);
  if(!last&&S[i+1].fade)q('.txt').forEach(x=>x.style.opacity=clamp((s.d-u)/.2));
  if(s.slide){const p=s.el.querySelector('.photo');p.style.clipPath=`inset(0 0 0 ${100-100*io(u/.5)}%)`}
- q('.ln>span').forEach((l,k)=>l.style.transform=s.still?'none':`translateY(${110*(1-out((u-(s.fade?.2:.08)-k*.09)/.45))}%)`);
+ if(!s.raw||s.still)q('.ln>span').forEach((l,k)=>l.style.transform=s.still?'none':`translateY(${110*(1-out((u-(s.fade?.2:.08)-k*.09)/.45))}%)`);
  q('.late').forEach(l=>{const a=out((u-(s.still?.6:.7))/.45);l.style.opacity=a;if(!l.style.top)l.style.transform=`translateY(${24*(1-a)}px)`});
  q('.track b').forEach(b=>b.style.width=(s.prev+(+b.dataset.n-s.prev)*io(u/.6))/12*100+'%');
  q('.st').forEach((x,k)=>x.style.transform=`translateX(${(k%2?1:-1)*1080*(1-out((u-.05-k*.07)/.55))}px)`);
