@@ -608,8 +608,6 @@ export function calculatePaymentPlan(params: {
   installmentTerms?: InstallmentTerms;
   departureDate?: string;
   promo?: AppliedPromoInput | null;
-  /** For a travel advisor: no promo code and no discount for paying in full. */
-  noDiscounts?: boolean;
   referenceNow?: Date;
 }): PaymentPlanBreakdown {
   const grossTotalCents = Math.max(0, Math.round(params.grossTotalCents));
@@ -624,14 +622,13 @@ export function calculatePaymentPlan(params: {
     params.paymentPlan === 'full_pay' ? 'full_pay' : 'deposit_installments';
   const effectivePlan: PaymentPlanType = eligibility.eligible ? requestedPlan : 'full_pay';
 
-  const promo = params.noDiscounts ? null : params.promo;
-  const promoDiscountCents = computePromoDiscountCents(grossTotalCents, currency, promo);
-  const promoCode = promoDiscountCents > 0 && promo ? promo.code.toUpperCase() : null;
+  const promoDiscountCents = computePromoDiscountCents(grossTotalCents, currency, params.promo);
+  const promoCode = promoDiscountCents > 0 && params.promo ? params.promo.code.toUpperCase() : null;
   const subtotalAfterPromo = Math.max(100, grossTotalCents - promoDiscountCents);
 
   if (effectivePlan === 'full_pay') {
     const canApplyFullPayDiscount =
-      isMultiDay && !params.noDiscounts && (!promoCode || Boolean(promo?.stackableWithFullPayDiscount));
+      isMultiDay && (!promoCode || Boolean(params.promo?.stackableWithFullPayDiscount));
     const fullPayDiscountPercent = canApplyFullPayDiscount ? MULTI_DAY_FULL_PAY_DISCOUNT_PERCENT : 0;
     const fullPayDiscountCents = canApplyFullPayDiscount
       ? Math.round(subtotalAfterPromo * (MULTI_DAY_FULL_PAY_DISCOUNT_PERCENT / 100))

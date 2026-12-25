@@ -113,7 +113,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
   const [chosenPlan, setPaymentPlan] = useState<PaymentPlanType>('deposit_installments');
   const [chosenTerms, setInstallmentTerms] = useState<InstallmentTerms>(2);
 
-  const { tours, siteContent, fullPrices } = useTours();
+  const { tours, siteContent } = useTours();
   const { getTourRatingStats } = useReviews();
   const { isTourInComparison, toggleTourComparison, openComparisonModal } = useComparison();
 
@@ -370,9 +370,8 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
         paymentPlan,
         installmentTerms,
         departureDate: selectedDepartureDate,
-        noDiscounts: fullPrices,
       }),
-    [totalPriceCents, tour.currency, isMultiDay, paymentPlan, installmentTerms, selectedDepartureDate, fullPrices]
+    [totalPriceCents, tour.currency, isMultiDay, paymentPlan, installmentTerms, selectedDepartureDate]
   );
 
   const depositPreview = useMemo(
@@ -384,9 +383,8 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
         paymentPlan: 'deposit_installments',
         installmentTerms,
         departureDate: selectedDepartureDate,
-        noDiscounts: fullPrices,
       }),
-    [totalPriceCents, tour.currency, isMultiDay, installmentTerms, selectedDepartureDate, fullPrices]
+    [totalPriceCents, tour.currency, isMultiDay, installmentTerms, selectedDepartureDate]
   );
 
   const fullPayPreview = useMemo(
@@ -398,9 +396,8 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
         paymentPlan: 'full_pay',
         installmentTerms: 1,
         departureDate: selectedDepartureDate,
-        noDiscounts: fullPrices,
       }),
-    [totalPriceCents, tour.currency, isMultiDay, selectedDepartureDate, fullPrices]
+    [totalPriceCents, tour.currency, isMultiDay, selectedDepartureDate]
   );
 
   const faqItems: FAQItem[] = useMemo(

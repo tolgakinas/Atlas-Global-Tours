@@ -47,7 +47,7 @@ for (const [saleTour, fullPrices] of TOURS_DATA.flatMap((t) => (withoutDeal(t) =
       }
       const { installmentEligibility: _drop, ...quote } = calculatePaymentPlan({
         grossTotalCents: gross, currency: tour.currency, isMultiDay: !isDay, paymentPlan: plan, installmentTerms: terms,
-        departureDate: dep.start_date, promo: usable ? promo : null, noDiscounts: fullPrices, referenceNow: now,
+        departureDate: dep.start_date, promo: usable ? promo : null, referenceNow: now,
       });
       expected.push(quote as unknown as Record<string, unknown>);
     }
@@ -70,7 +70,7 @@ foreach (json_decode(file_get_contents(__DIR__ . '/cases.json'), true) as $c) {
     if (isset($o['error'])) { $out[] = null; continue; }
     $promo = null;
     foreach ($data['promos'] as $p) if ($p['code'] === $c['promo']) $promo = $p;
-    $out[] = payment_plan($o['gross'], $o['currency'], $o['multiDay'], $c['plan'], $c['terms'], $o['date'], $promo, $now, for_advisor($c));
+    $out[] = payment_plan($o['gross'], $o['currency'], $o['multiDay'], $c['plan'], $c['terms'], $o['date'], $promo, $now);
 }
 echo json_encode($out);
 `
