@@ -130,8 +130,8 @@ export const STATIC_ROUTES: Record<string, StaticRoute> = {
     title: "Travel Advisor & Agent Program | Atlas Global Tours",
     description:
       "Partner with Atlas Global Tours: dedicated travel advisor portal with competitive commissions and direct support.",
-    // A sign-in portal for trade partners, like /login: keep it out of search results.
-    noindex: true,
+    // Public so new agencies can find it and register; the panel itself needs a sign-in.
+    sitemap: true,
   },
   '/terms': {
     title: "Booking Terms & Conditions | Atlas Global Tours",

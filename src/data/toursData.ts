@@ -4821,35 +4821,35 @@ export const RAW_TOURS_DATA: RawTour[] = [
         "tour_id": "immersive-egypt-jordan",
         "day_number": 4,
         "title": "NILE CRUISE - Abu Simbel Temple",
-        "body": "Today we depart at 4:30 am to the Sun Temple of Ramses II at Abu Simbel Temples, along with the temple dedicated to his beloved queen, Nefertari. We will spend aproximately 2 hours and drive back to your boat. We will be back at round 2 pm.\n\n\n\nThese extraordinary monuments, originally discovered in 1813 beneath the desert sands, were meticulously relocated in the 1960s by the Egyptian government in collaboration with UNESCO to protect them from the rising waters of the Nile. The grand temple stands as a powerful symbol of Ramesses II’s legacy, its walls adorned with detailed reliefs depicting his victory at the Battle of Kadesh.Nearby, the smaller yet equally captivating temple honors Queen Nefertari, celebrated for her beauty and importance, and stands as a remarkable tribute to royal devotion.\n\n\n\nMeals : Breakfast , Lunch , dinner\n\n\n\nAccommodation : LUXURY DAHABIA BOAT"
+        "body": "Today we depart at 4:30 am to the Sun Temple of Ramses II at Abu Simbel Temples, along with the temple dedicated to his beloved queen, Nefertari. We will spend approximately 2 hours and drive back to your boat. We will be back at around 2 pm.\n\n\n\nThese extraordinary monuments, originally discovered in 1813 beneath the desert sands, were meticulously relocated in the 1960s by the Egyptian government in collaboration with UNESCO to protect them from the rising waters of the Nile. The grand temple stands as a powerful symbol of Ramesses II’s legacy, its walls adorned with detailed reliefs depicting his victory at the Battle of Kadesh. Nearby, the smaller yet equally captivating temple honors Queen Nefertari, celebrated for her beauty and importance, and stands as a remarkable tribute to royal devotion.\n\n\n\nMeals : Breakfast , Lunch , dinner\n\n\n\nAccommodation : LUXURY DAHABIA BOAT"
       },
       {
         "id": "day-immersive-egypt-jordan-5",
         "tour_id": "immersive-egypt-jordan",
         "day_number": 5,
-        "title": "NILE CRUISE - Ob-Kombo and Edfu Temple",
-        "body": "Start your day with a delicious breakfast on board, then set sail to Edfu, home to one of the best-preserved cult temples in Egypt, the magnificent Temple of Horus at Edfu. Later, sail onward to Kom Ombo Temple to explore the unique double temple dedicated to the gods Sobek and Haroeris. Continue your journey sailing toward Edfu temple.\n\n\n\nMeals : Breakfast, Lunch and Dinner\n\n\n\nAccommodation : LUXURY DAHABIA BOAT"
+        "title": "NILE CRUISE - Kom Ombo and Edfu Temples",
+        "body": "Start your day with a delicious breakfast on board, then set sail to Kom Ombo Temple to explore the unique double temple dedicated to the gods Sobek and Haroeris. Later, sail onward to Edfu, home to one of the best-preserved cult temples in Egypt, the magnificent Temple of Horus.\n\n\n\nMeals : Breakfast, Lunch and Dinner\n\n\n\nAccommodation : LUXURY DAHABIA BOAT"
       },
       {
         "id": "day-immersive-egypt-jordan-6",
         "tour_id": "immersive-egypt-jordan",
         "day_number": 6,
         "title": "NILE CRUISE -  Karnak Temple",
-        "body": "After breakfast, Begin exploring the legendary West Bank. Explore the grand Karnak Temple Complex.\n\n\n\nAccommodation : LUXURY DAHABIA BOAT\n\n\n\nMeal : Breakfast - Lunch - Dinner"
+        "body": "After breakfast, explore Luxor on both sides of the Nile: the legendary West Bank and, on the East Bank, the grand Karnak Temple Complex.\n\n\n\nAccommodation : LUXURY DAHABIA BOAT\n\n\n\nMeal : Breakfast - Lunch - Dinner"
       },
       {
         "id": "day-immersive-egypt-jordan-7",
         "tour_id": "immersive-egypt-jordan",
         "day_number": 7,
-        "title": "Hurghada - Valley The King",
-        "body": "Early risers can add an optional hot air balloon ride over the West Bank of Luxor (not included in the tour price), drifting above the Nile and the ancient monuments as the desert landscape glows in the early morning light.\n\n\n\nVisit the famous Valley of the Kings, the royal burial ground where more than 60 pharaohs of ancient Egypt were laid to rest in tombs carved deep into the desert cliffs. On the West Bank, also see the Temple of Queen Hatshepsut and the Colossi of Memnon.\n\n\n\nToday we have 4 hours drive to Hurghada.\n\n\n\nAccommodation : Hurghada Marriott Beach Resort or Similar"
+        "title": "Valley of the Kings & Drive to Hurghada",
+        "body": "Early risers can add an optional hot air balloon ride over the West Bank of Luxor (not included in the tour price), drifting above the Nile and the ancient monuments as the desert landscape glows in the early morning light.\n\n\n\nVisit the famous Valley of the Kings, the royal burial ground where more than 60 pharaohs of ancient Egypt were laid to rest in tombs carved deep into the desert cliffs. On the West Bank, also see the Temple of Queen Hatshepsut and the Colossi of Memnon.\n\n\n\nToday we have a 4-hour drive to Hurghada.\n\n\n\nAccommodation : Hurghada Marriott Beach Resort or Similar"
       },
       {
         "id": "day-immersive-egypt-jordan-8",
         "tour_id": "immersive-egypt-jordan",
         "day_number": 8,
         "title": "Hurghada - Full Boat Trip",
-        "body": "Begin your day with a delightful breakfast at the hotel, featuring a selection of Egyptian specialties and international favorites. Then, set out for a full-day boat trip to some of Hurghada’s most beautiful snorkeling and diving spots, such as Giftun Island or Dolphin Reef. Immerse yourself in the crystal-clear waters of the Red Sea, discovering vibrant coral reefs and colorful marine life.\n\n\n\nAccomodation : Marriott beach Resort or Similar"
+        "body": "Begin your day with a delightful breakfast at the hotel, featuring a selection of Egyptian specialties and international favorites. Then, set out for a full-day boat trip to some of Hurghada’s most beautiful snorkeling and diving spots, such as Giftun Island or Dolphin Reef. Immerse yourself in the crystal-clear waters of the Red Sea, discovering vibrant coral reefs and colorful marine life.\n\n\n\nAccommodation : Marriott Beach Resort or Similar"
       },
       {
         "id": "day-immersive-egypt-jordan-9",
@@ -5890,35 +5890,35 @@ export const RAW_TOURS_DATA: RawTour[] = [
         "tour_id": "immersive-egypt",
         "day_number": 4,
         "title": "NILE CRUISE - Abu Simbel Temple",
-        "body": "Today we depart at 4:30 am to the Sun Temple of Ramses II at Abu Simbel Temples, along with the temple dedicated to his beloved queen, Nefertari. We will spend aproximately 2 hours and drive back to your boat. We will be back at round 2 pm.   \n\n\n\nThese extraordinary monuments, originally discovered in 1813 beneath the desert sands, were meticulously relocated in the 1960s by the Egyptian government in collaboration with UNESCO to protect them from the rising waters of the Nile. The grand temple stands as a powerful symbol of Ramesses II’s legacy, its walls adorned with detailed reliefs depicting his victory at the Battle of Kadesh.Nearby, the smaller yet equally captivating temple honors Queen Nefertari, celebrated for her beauty and importance, and stands as a remarkable tribute to royal devotion.\n\n\n\nMeals : Breakfast , Lunch , dinner\n\n\n\nAccommodation : LUXURY DAHABIA BOAT"
+        "body": "Today we depart at 4:30 am to the Sun Temple of Ramses II at Abu Simbel Temples, along with the temple dedicated to his beloved queen, Nefertari. We will spend approximately 2 hours and drive back to your boat. We will be back at around 2 pm.   \n\n\n\nThese extraordinary monuments, originally discovered in 1813 beneath the desert sands, were meticulously relocated in the 1960s by the Egyptian government in collaboration with UNESCO to protect them from the rising waters of the Nile. The grand temple stands as a powerful symbol of Ramesses II’s legacy, its walls adorned with detailed reliefs depicting his victory at the Battle of Kadesh. Nearby, the smaller yet equally captivating temple honors Queen Nefertari, celebrated for her beauty and importance, and stands as a remarkable tribute to royal devotion.\n\n\n\nMeals : Breakfast , Lunch , dinner\n\n\n\nAccommodation : LUXURY DAHABIA BOAT"
       },
       {
         "id": "day-immersive-egypt-5",
         "tour_id": "immersive-egypt",
         "day_number": 5,
-        "title": "NILE CRUISE - Ob-Kombo and Edfu Temple",
-        "body": "Start your day with a delicious breakfast on board, then set sail to Edfu, home to one of the best-preserved cult temples in Egypt, the magnificent Temple of Horus at Edfu. Later, sail onward to Kom Ombo Temple to explore the unique double temple dedicated to the gods Sobek and Haroeris. Continue your journey sailing toward Edfu temple. \n\n\n\nMeals : Breakfast, Lunch and Dinner\n\n\n\nAccommodation : LUXURY DAHABIA BOAT"
+        "title": "NILE CRUISE - Kom Ombo and Edfu Temples",
+        "body": "Start your day with a delicious breakfast on board, then set sail to Kom Ombo Temple to explore the unique double temple dedicated to the gods Sobek and Haroeris. Later, sail onward to Edfu, home to one of the best-preserved cult temples in Egypt, the magnificent Temple of Horus. \n\n\n\nMeals : Breakfast, Lunch and Dinner\n\n\n\nAccommodation : LUXURY DAHABIA BOAT"
       },
       {
         "id": "day-immersive-egypt-6",
         "tour_id": "immersive-egypt",
         "day_number": 6,
         "title": "NILE CRUISE -  Karnak Temple",
-        "body": "After breakfast, Begin exploring the legendary West Bank. Explore the grand Karnak Temple Complex. \n\n\n\nAccommodation : LUXURY DAHABIA BOAT\n\n\n\nMeal : Breakfast - Lunch - Dinner"
+        "body": "After breakfast, explore Luxor on both sides of the Nile: the legendary West Bank and, on the East Bank, the grand Karnak Temple Complex. \n\n\n\nAccommodation : LUXURY DAHABIA BOAT\n\n\n\nMeal : Breakfast - Lunch - Dinner"
       },
       {
         "id": "day-immersive-egypt-7",
         "tour_id": "immersive-egypt",
         "day_number": 7,
-        "title": "Hurghada - Valley The King",
-        "body": "Early risers can add an optional hot air balloon ride over the West Bank of Luxor (not included in the tour price), drifting above the Nile and the ancient monuments as the desert landscape glows in the early morning light.\n\n\n\nVisit the famous Valley of the Kings, the royal burial ground where more than 60 pharaohs of ancient Egypt were laid to rest in tombs carved deep into the desert cliffs. On the West Bank, also see the Temple of Queen Hatshepsut and the Colossi of Memnon.\n\n\n\nToday we have 4 hours to hurghada.\n\n\n\nAccommodation : Hurghada Marriott Beach Resort or Similar"
+        "title": "Valley of the Kings & Drive to Hurghada",
+        "body": "Early risers can add an optional hot air balloon ride over the West Bank of Luxor (not included in the tour price), drifting above the Nile and the ancient monuments as the desert landscape glows in the early morning light.\n\n\n\nVisit the famous Valley of the Kings, the royal burial ground where more than 60 pharaohs of ancient Egypt were laid to rest in tombs carved deep into the desert cliffs. On the West Bank, also see the Temple of Queen Hatshepsut and the Colossi of Memnon.\n\n\n\nToday we have a 4-hour drive to Hurghada.\n\n\n\nAccommodation : Hurghada Marriott Beach Resort or Similar"
       },
       {
         "id": "day-immersive-egypt-8",
         "tour_id": "immersive-egypt",
         "day_number": 8,
         "title": "Hurghada - Full Day Boat Trip",
-        "body": "Begin your day with a delightful breakfast at the hotel, featuring a selection of Egyptian specialties and international favorites. Then, set out for a full-day boat trip to some of Hurghada’s most beautiful snorkeling and diving spots, such as Giftun Island or Dolphin Reef. Immerse yourself in the crystal-clear waters of the Red Sea, discovering vibrant coral reefs and colorful marine life.\n\n\n\nAccomodation : Marriott Hotel or Similar"
+        "body": "Begin your day with a delightful breakfast at the hotel, featuring a selection of Egyptian specialties and international favorites. Then, set out for a full-day boat trip to some of Hurghada’s most beautiful snorkeling and diving spots, such as Giftun Island or Dolphin Reef. Immerse yourself in the crystal-clear waters of the Red Sea, discovering vibrant coral reefs and colorful marine life.\n\n\n\nAccommodation : Marriott Hotel or Similar"
       },
       {
         "id": "day-immersive-egypt-9",
