@@ -1,6 +1,6 @@
 import React from 'react';
 import { Fish, Leaf, Medal, MountainSnow, Swords } from 'lucide-react';
-import type { ExperienceIcon as Name } from '../data/tourCardStories';
+import type { ExperienceIcon as Name } from '../data/tourStories';
 
 const ICONS = { samurai: Swords, sushi: Fish, mountain: MountainSnow, tea: Leaf, sumo: Medal };
 

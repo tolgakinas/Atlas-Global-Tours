@@ -1,9 +1,9 @@
 /**
- * The photo-led tour page: signature experiences, and a photo and place for
- * each day. Tours listed here (and in tourCardStories.ts) get that page; the
- * others keep the standard one. The day texts stay in toursData.ts.
+ * The photo-led tour page: the route, signature experiences, and a photo and
+ * place for each day. Tours listed here get that page; the others keep the
+ * standard one. The day texts stay in toursData.ts.
  */
-import type { ExperienceIcon } from './tourCardStories';
+export type ExperienceIcon = 'samurai' | 'sushi' | 'mountain' | 'tea' | 'sumo';
 
 export interface TourExperience {
   icon: ExperienceIcon;
@@ -16,6 +16,7 @@ export interface TourExperience {
 }
 
 export interface TourStory {
+  route: Array<{ place: string; nights: number }>;
   experiencesTitle: string;
   experiencesIntro: string;
   experiences: TourExperience[];
@@ -27,6 +28,13 @@ const P = '/images/japan/';
 
 const TOUR_STORIES: Record<string, TourStory> = {
   'immersive-japan': {
+    route: [
+      { place: 'Tokyo', nights: 3 },
+      { place: 'Hakone', nights: 1 },
+      { place: 'Kyoto', nights: 3 },
+      { place: 'Hiroshima', nights: 1 },
+      { place: 'Osaka', nights: 1 },
+    ],
     experiencesTitle: 'Five experiences to take home',
     experiencesIntro: 'All five are part of the tour, led by local instructors, chefs and hosts.',
     experiences: [

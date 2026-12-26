@@ -20,8 +20,7 @@ import { getTourFallbackImage } from '../utils/tourImageFallback';
 import { tourHeroAlt } from '../utils/imageAlt';
 import { getTourPriceRange } from '../utils/departurePricing';
 import { getTourDeal } from '../utils/tourDeals';
-import { tourCardStory } from '../data/tourCardStories';
-import { ExperienceIcon } from './ExperienceIcon';
+import { TOUR_CARD_PHOTOS } from '../data/tourCardPhotos';
 
 interface TourCardProps {
   tour: Tour;
@@ -74,9 +73,8 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onSelect }) => {
 
   const maxGuestsLabel = `Max ${tour.max_pax || 10} guests`;
 
-  const story = tourCardStory(tour.slug);
-  // A hero photo changed by staff shows on the card too.
-  const ownPhoto = story && (!tour.hero_image || tour.hero_image === story.hero) ? story : undefined;
+  const photo = TOUR_CARD_PHOTOS[tour.slug];
+  const ownPhoto = photo && (!tour.hero_image || tour.hero_image === photo.hero) ? photo : undefined;
 
   const tourHref = `/tours/${tour.slug}`;
 
@@ -98,8 +96,8 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onSelect }) => {
       {/* 16:10 Editorial Photo with Clean Icon Overlays */}
       <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-muted">
         <img
-          src={ownPhoto?.cardImage || tour.hero_image || getTourFallbackImage(tour)}
-          alt={ownPhoto?.cardImageAlt || tourHeroAlt(tour)}
+          src={ownPhoto?.image || tour.hero_image || getTourFallbackImage(tour)}
+          alt={ownPhoto?.alt || tourHeroAlt(tour)}
           loading="lazy"
           referrerPolicy="no-referrer"
           onError={(e) => {
@@ -201,67 +199,38 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onSelect }) => {
           {tour.summary || ''}
         </p>
 
-        {/* The route and what travelers do, for tours that have a story; key facts for the rest */}
-        {story ? (
-          <div className="mt-4 border-t border-border/80 pb-4 pt-3.5">
-            <ol aria-label="Route" className="flex">
-              {story.route.map((stop, i) => (
-                <li
-                  key={stop.place}
-                  className={`relative min-w-0 ${i < story.route.length - 1 ? 'flex-1' : 'shrink-0'}`}
-                >
-                  {i < story.route.length - 1 && (
-                    <span aria-hidden="true" className="absolute left-2 right-0 top-[3px] h-px bg-sand" />
-                  )}
-                  <span aria-hidden="true" className="relative block size-[7px] rounded-full bg-primary ring-2 ring-card" />
-                  <span className="mt-1.5 block whitespace-nowrap text-[0.6875rem] font-semibold text-ink">
-                    {stop.place}
-                  </span>
-                </li>
-              ))}
-            </ol>
-            <ul aria-label="Experiences included" className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5">
-              {story.experiences.map((x) => (
-                <li key={x.label} className="inline-flex items-center gap-1.5 text-xs text-ink/85">
-                  <ExperienceIcon name={x.icon} className="size-3.5 shrink-0 text-primary" />
-                  {x.label}
-                </li>
-              ))}
-            </ul>
+        {/* Structured 2x2 Key-Facts Icon Grid */}
+        <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2.5 border-t border-border/80 pt-3.5 pb-4 text-xs">
+          <div className="flex min-w-0 items-center gap-2">
+            <dt className="sr-only">Group size</dt>
+            <Users className="size-3.5 shrink-0 text-primary/80" aria-hidden="true" />
+            <dd className="truncate font-semibold text-ink tabular-nums">{maxGuestsLabel}</dd>
           </div>
-        ) : (
-          <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2.5 border-t border-border/80 pt-3.5 pb-4 text-xs">
-            <div className="flex min-w-0 items-center gap-2">
-              <dt className="sr-only">Group size</dt>
-              <Users className="size-3.5 shrink-0 text-primary/80" aria-hidden="true" />
-              <dd className="truncate font-semibold text-ink tabular-nums">{maxGuestsLabel}</dd>
-            </div>
 
-            <div className="flex min-w-0 items-center gap-2">
-              <dt className="sr-only">Activity pace</dt>
-              <Footprints className="size-3.5 shrink-0 text-primary/80" aria-hidden="true" />
-              <dd className="truncate capitalize text-ink/85">{paceLabel}</dd>
-            </div>
+          <div className="flex min-w-0 items-center gap-2">
+            <dt className="sr-only">Activity pace</dt>
+            <Footprints className="size-3.5 shrink-0 text-primary/80" aria-hidden="true" />
+            <dd className="truncate capitalize text-ink/85">{paceLabel}</dd>
+          </div>
 
-            <div className="flex min-w-0 items-center gap-2">
-              <dt className="sr-only">Duration</dt>
-              {isDayTour ? (
-                <Clock className="size-3.5 shrink-0 text-primary/80" aria-hidden="true" />
-              ) : (
-                <Calendar className="size-3.5 shrink-0 text-primary/80" aria-hidden="true" />
-              )}
-              <dd className="truncate text-muted-foreground tabular-nums">{durationDetailLabel}</dd>
-            </div>
+          <div className="flex min-w-0 items-center gap-2">
+            <dt className="sr-only">Duration</dt>
+            {isDayTour ? (
+              <Clock className="size-3.5 shrink-0 text-primary/80" aria-hidden="true" />
+            ) : (
+              <Calendar className="size-3.5 shrink-0 text-primary/80" aria-hidden="true" />
+            )}
+            <dd className="truncate text-muted-foreground tabular-nums">{durationDetailLabel}</dd>
+          </div>
 
-            <div className="flex min-w-0 items-center gap-2">
-              <dt className="sr-only">Highlight</dt>
-              <Compass className="size-3.5 shrink-0 text-primary/80" aria-hidden="true" />
-              <dd className="truncate text-muted-foreground" title={focusLabel}>
-                {focusLabel}
-              </dd>
-            </div>
-          </dl>
-        )}
+          <div className="flex min-w-0 items-center gap-2">
+            <dt className="sr-only">Highlight</dt>
+            <Compass className="size-3.5 shrink-0 text-primary/80" aria-hidden="true" />
+            <dd className="truncate text-muted-foreground" title={focusLabel}>
+              {focusLabel}
+            </dd>
+          </div>
+        </dl>
 
         {/* Bottom Pricing & Always-Visible Solid Brand CTA */}
         <div className="mt-auto flex items-end justify-between gap-2.5 border-t border-border pt-4">

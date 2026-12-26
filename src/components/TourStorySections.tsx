@@ -1,7 +1,6 @@
 import React from 'react';
 import { BedDouble, CalendarDays, ChevronDown, Compass, Footprints, MapPin, Share2, SlidersHorizontal, TrainFront, Users, Utensils } from 'lucide-react';
 import type { Tour } from '../data/toursData';
-import type { TourCardStory } from '../data/tourCardStories';
 import { splitDayBody, type TourStory } from '../data/tourStories';
 import { tourHeroAlt } from '../utils/imageAlt';
 import { getTourFallbackImage } from '../utils/tourImageFallback';
@@ -9,7 +8,7 @@ import { ExperienceIcon } from './ExperienceIcon';
 
 interface HeroProps {
   tour: Tour;
-  route: TourCardStory['route'];
+  route: TourStory['route'];
   isCompared: boolean;
   onCompare: () => void;
   onShare: () => void;

@@ -49,7 +49,6 @@ import { TourJournalLinks } from '../components/TourJournalLinks';
 import { DayTourGuideSection } from '../components/DayTourGuideSection';
 import { SultanahmetComparison } from '../components/SultanahmetComparison';
 import { TourExperiences, TourStoryDay, TourStoryHero } from '../components/TourStorySections';
-import { tourCardStory } from '../data/tourCardStories';
 import { tourStory } from '../data/tourStories';
 import { DepartureDropdown } from '../components/DepartureDropdown';
 import { RoomingSelector } from '../components/RoomingSelector';
@@ -222,9 +221,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
   };
 
   // Tours with a story get the photo-led page.
-  const cardStory = tourCardStory(tour.slug);
-  const pageStory = tourStory(tour.slug);
-  const story = cardStory && pageStory ? { ...pageStory, route: cardStory.route } : null;
+  const story = tourStory(tour.slug);
 
   const openDay = (dayNum: number) => {
     setExpandedDays((prev) => ({ ...prev, [dayNum]: true }));
