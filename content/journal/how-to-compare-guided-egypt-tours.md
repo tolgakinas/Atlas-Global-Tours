@@ -54,7 +54,7 @@ Look at each itinerary and ask:
 | Atmosphere | Busier, with more facilities on board | Quieter and more personal |
 | Best for | Travelers who like entertainment and a choice of public areas | Travelers who want calm and a small group |
 
-Neither is better for everyone. What matters is that you know which one you are booking. Our multi-day Egypt tours use a dahabia for four nights. For more on life on the river, read our guide to [the best Nile experiences in Egypt](/blog/best-egypt-nile-experiences).
+Neither is better for everyone. Just make sure you know which one you are booking. Our multi-day Egypt tours use a dahabia for four nights. For more on life on the river, read our guide to [the best Nile experiences in Egypt](/blog/best-egypt-nile-experiences).
 
 ## 3. Compare the maximum group size
 
@@ -64,13 +64,13 @@ Ask for the maximum, not the average. Every Atlas Global Tours departure is capp
 
 ## 4. Compare the guide
 
-Egyptian temples are covered in writing and images that mean little without help. The guide matters more here than on almost any other trip.
+Egyptian temples are covered in writing and images that mean little without help. The guide is more important here than on almost any other trip.
 
 Ask whether the guide is licensed, whether they stay with the group between cities, and whether they come into the sites with you. If a company cannot answer, treat that as a warning.
 
 ## 5. Compare the local experiences
 
-The pyramids are on every tour. Time with local people is not. Look for something you will do, on a day you can point to in the itinerary.
+The pyramids are on every tour, but time with local people is not. Look for something you will do, on a day you can point to in the itinerary.
 
 On both our 9-day and 15-day tours, the group visits the pyramids and the Grand Egyptian Museum on day 2, then cooks and eats with a local family in Cairo. That puts the most famous sight in Egypt and an ordinary family kitchen in the same day.
 

@@ -22,11 +22,11 @@ Below are the nine Istanbul day tours we run, what each one really enters, and w
 | [Kick-start tour](/tours/istanbul-kick-start-tour-first-time-visitor-essentials) | 2 hours | | Hagia Sophia, Blue Mosque |
 | [Sunrise walk with breakfast](/tours/sunrise-walking-tour-of-istanbul-with-traditional-breakfast) | 6 hours | | The Sultanahmet landmarks |
 
-An outside visit is not a lesser visit. It is quicker, it costs nothing in tickets, and a good guide can explain a building's whole history from the square in front of it. You just want to know which kind you are paying for.
+There is nothing wrong with an outside visit: it is quicker, it costs nothing in tickets, and a good guide can explain a building's whole history from the square in front of it. You just want to know which kind you are paying for.
 
 ## Is your guide really a historian?
 
-Usually not, in the academic sense, and be a little careful with companies that use the word loosely. What matters in Türkiye is the license.
+Usually not, in the academic sense, and be a little careful with companies that use the word loosely. In Türkiye, look for the license.
 
 Guiding is a regulated profession here. Under the [law on tourist guides](https://www.tureb.org.tr/Sayfa?id=12), only people who hold a license from the Ministry of Culture and Tourism and a current work card may guide. The card is valid for one year, lists the languages the guide may work in, and has to be worn where you can see it.
 
@@ -46,7 +46,7 @@ A company that knows its guides can answer. For more on this, see [how to evalua
 
 Take the Hagia Sophia and Basilica Cistern tour. The two sites are a few minutes apart on foot and both date from the reign of Emperor Justinian in the 6th century, so one building helps explain the other. Above ground you have the emperor's great church. Below it, the columns that held up the city's water supply, two of them resting on carved heads of Medusa.
 
-Hagia Sophia rewards a guide more than most buildings. It was a church for over 900 years, a mosque from 1453, a museum in the 20th century, and a working mosque again since 2020. Christian mosaics and Ottoman calligraphy share the same walls. Without someone to point out what belongs to which period, it can feel like one big, dim, beautiful room.
+A guide is more useful at Hagia Sophia than in most buildings. It was a church for over 900 years, a mosque from 1453, a museum in the 20th century, and a working mosque again since 2020. Christian mosaics and Ottoman calligraphy share the same walls. Without someone to point out what belongs to which period, it can feel like one big, dim, beautiful room.
 
 Two practical notes. Entrance tickets are extra unless you choose the all-inclusive option. And because Hagia Sophia is a place of worship, visits pause for a couple of hours around Friday midday prayer and everyone needs modest clothing. Our [mosque etiquette guide](/blog/how-to-respect-mosque-etiquette) covers what to wear.
 
@@ -98,7 +98,7 @@ Not well in half a day if you want to go inside all three. We split them into tw
 
 ### Are Istanbul day tours worth it if I have a guidebook?
 
-For the Bosphorus or the parks, you may not need one. For Hagia Sophia, Topkapı and Balat, a guide makes the biggest difference, because so much of what matters there has no sign beside it.
+For the Bosphorus or the parks, you may not need one. For Hagia Sophia, Topkapı and Balat, a guide makes the biggest difference, because so much of what you should see there has no sign beside it.
 
 ### Do the tours include hotel pickup?
 
