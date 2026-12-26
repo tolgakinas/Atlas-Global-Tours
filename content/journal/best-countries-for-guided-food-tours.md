@@ -26,7 +26,7 @@ A guided food experience is especially valuable here because Moroccan cuisine is
 
 Japan offers one of the world’s most refined and varied food cultures, from Tokyo’s tiny ramen counters to Kyoto’s seasonal, carefully composed cuisine. Even a casual lunch can reveal an extraordinary attention to texture, temperature, presentation, and ingredient quality.
 
-The trade-off is that Japan can feel intimidating to navigate independently, particularly for first-time visitors. Dining etiquette, reservation systems, regional specialties, and language barriers all shape the experience. With a knowledgeable guide, travelers can order with confidence and understand the distinction between everyday comfort foods and more formal culinary traditions. Market visits, sake tastings, izakaya evenings, and regional dishes such as Osaka-style street food add depth beyond the familiar favorites.
+The trade-off is that Japan can feel intimidating to navigate independently, particularly for first-time visitors. Dining etiquette, reservation systems, regional specialties, and language barriers all shape the experience. With a knowledgeable guide, travelers can order with confidence and understand the distinction between everyday comfort foods and more formal culinary traditions. Market visits, sake tastings, izakaya evenings, and regional dishes such as Osaka-style street food add depth beyond the familiar favorites. On our [Immersive Japan tour](/tours/immersive-japan) you walk the Tsukiji Outer Market and make your own nigiri sushi with a chef.
 
 ### India
 

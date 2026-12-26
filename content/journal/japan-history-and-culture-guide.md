@@ -62,7 +62,7 @@ At shrines and temples, follow posted guidance and observe how others move throu
 
 Tokyo, Kyoto, and Osaka deserve their place on a first journey, but Japan’s character changes quickly beyond the major cities. In Kanazawa, preserved districts and craft traditions reveal the cultural ambitions of a former castle town. In the Japanese Alps, traditional farmhouses and mountain landscapes offer a different sense of scale. Naoshima brings contemporary art into conversation with island life, while Hiroshima encourages reflection alongside excellent regional food.
 
-The right itinerary depends on your interests and travel style. First-time visitors may prefer a balanced route that combines Tokyo’s energy, Kyoto’s historic depth, and a smaller city or countryside stay. Repeat travelers might spend more time in Kyushu, Hokkaido, Shikoku, or the Setouchi islands. There is no prize for seeing the most places. A journey with enough breathing room for a market visit, a neighborhood walk, or a conversation over tea will often stay with you longer.
+The right itinerary depends on your interests and travel style. For a first visit, our [10-day Japan tour](/tours/immersive-japan) links several chapters of this history: Senso-ji in Tokyo, the temples of Kyoto, the Peace Memorial in Hiroshima and Osaka Castle. First-time visitors may prefer a balanced route that combines Tokyo’s energy, Kyoto’s historic depth, and a smaller city or countryside stay. Repeat travelers might spend more time in Kyushu, Hokkaido, Shikoku, or the Setouchi islands. There is no prize for seeing the most places. A journey with enough breathing room for a market visit, a neighborhood walk, or a conversation over tea will often stay with you longer.
 
 For travelers who want that balance of cultural depth and dependable planning, Atlas Global Tours designs small-group experiences around local guidance, meaningful pacing, and the confidence that key details are thoughtfully handled. Come prepared to observe, ask respectful questions, and leave room for the unscripted moments - they are often where Japan becomes most memorable.
 
@@ -71,4 +71,5 @@ For travelers who want that balance of cultural depth and dependable planning, A
 - [Heritage Travel: See History Through Local Eyes](/blog/heritage-travel-local-culture)
 - [Small Group Guided Tours Japan Travelers Want](/blog/small-group-guided-tours-japan)
 - [Best Cultural Travel Experiences Around the World](/blog/best-destinations-for-cultural-travelers)
+- [Japan tours and travel guide](/destinations/japan)
 - Browse all [small-group tours](/tours) with licensed local guides

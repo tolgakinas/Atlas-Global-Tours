@@ -76,7 +76,7 @@ Kyoto was Japan's imperial capital from 794 until the middle of the nineteenth c
 
 **Know before you go:** in Gion, stay off the private alleys and never photograph geiko or maiko without permission. Kyoto also raised its [accommodation tax](https://kyoto.travel/en/news/tax-change/) in March 2026. It now runs from 200 to 10,000 yen per person per night, depending on the room rate.
 
-Our [Japan history and culture guide](/blog/japan-history-and-culture-guide) explains what you are looking at.
+Our [Japan history and culture guide](/blog/japan-history-and-culture-guide) explains what you are looking at, and our [10-day Japan tour](/tours/immersive-japan) spends three nights in Kyoto.
 
 ## 5. Athens, Greece
 

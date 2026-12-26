@@ -14,7 +14,7 @@ The right choice depends on your travel style. Japan may suit travelers who appr
 
 ### 1. Japan
 
-Japan is especially rewarding for solo travelers who want to move through a highly organized, culturally rich destination with confidence. Tokyo offers energy, design, and exceptional food, while Kyoto slows the rhythm with temples, gardens, traditional neighborhoods, and seasonal rituals. The language and etiquette may feel unfamiliar at first, but a local guide can add context that goes far beyond what is visible from the street.
+Japan is especially rewarding for solo travelers who want to move through a highly organized, culturally rich destination with confidence. Tokyo offers energy, design, and exceptional food, while Kyoto slows the rhythm with temples, gardens, traditional neighborhoods, and seasonal rituals. The language and etiquette may feel unfamiliar at first, but a local guide can add context that goes far beyond what is visible from the street. Our [10-day Japan tour](/tours/immersive-japan) leaves every Sunday and runs even if you are the only person booked.
 
 ### 2. Morocco
 

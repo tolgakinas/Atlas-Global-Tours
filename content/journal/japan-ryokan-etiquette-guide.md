@@ -62,6 +62,8 @@ Ryokan stays reward a slower, more attentive style of travel. Keep voices low in
 
 For travelers joining a thoughtfully planned [small-group journey](/blog/benefits-of-small-group-travel), a ryokan night is especially rewarding because the practical details are easier to navigate with trusted local guidance. Atlas Global Tours values these moments not as a performance of “traditional Japan,” but as a genuine chance to participate in its living customs with care.
 
+Our [Immersive Japan tour](/tours/immersive-japan) includes one night in a Hakone ryokan, with a multi-course dinner and hot spring baths, between Tokyo and Kyoto.
+
 When you leave, take a final moment to notice what made the stay feel different: the quiet hallway, the seasonal dish you had never tasted, the warm mineral water, the precision in a folded futon. Ryokan etiquette is ultimately less about getting every rule perfect and more about meeting that care with care of your own.
 
 ## Keep planning
@@ -69,4 +71,5 @@ When you leave, take a final moment to notice what made the stay feel different:
 - [7 Best Desert Camps in Oman for Meaningful Stays](/blog/best-desert-camps-in-oman)
 - [First Time Egypt Travel Guide for Confident Trips](/blog/first-time-egypt-travel-guide)
 - [How to Plan Japan Rail Travel with Confidence](/blog/how-to-plan-japan-rail-travel)
+- [Japan tours and travel guide](/destinations/japan)
 - Browse all [small-group tours](/tours) with licensed local guides

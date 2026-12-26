@@ -1,5 +1,6 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { AlertCircle, RefreshCw } from 'lucide-react';
+import { canReloadForNewVersion, isCodeLoadFailure, reloadForNewVersion } from '../utils/staleVersion';
 import firebaseConfig from '../../firebase-applet-config.json';
 
 interface Props {
@@ -11,6 +12,10 @@ interface State {
   errorMessage: string;
   isQuotaError: boolean;
   isPermissionError: boolean;
+  /** A code file is missing, normally because the site was updated while this page was open. */
+  isLoadError: boolean;
+  /** The page is about to load again by itself. */
+  isReloading: boolean;
 }
 
 export class ErrorBoundary extends Component<Props, State> {
@@ -19,6 +24,8 @@ export class ErrorBoundary extends Component<Props, State> {
     errorMessage: '',
     isQuotaError: false,
     isPermissionError: false,
+    isLoadError: false,
+    isReloading: false,
   };
 
   public static getDerivedStateFromError(error: Error): State {
@@ -34,28 +41,47 @@ export class ErrorBoundary extends Component<Props, State> {
     }
 
     const lower = parsedMsg.toLowerCase();
+    const isLoadError = isCodeLoadFailure(rawMsg);
     return {
       hasError: true,
       errorMessage: parsedMsg,
       isQuotaError: lower.includes('quota exceeded'),
       isPermissionError: lower.includes('missing or insufficient permissions') || lower.includes('permission_denied'),
+      isLoadError,
+      isReloading: isLoadError && canReloadForNewVersion(),
     };
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     console.error('Application ErrorBoundary caught:', error, errorInfo);
+    if (this.state.isReloading) reloadForNewVersion();
   }
 
   private handleReset = () => {
+    // React keeps a failed download, so only a real reload can fix this one.
+    if (this.state.isLoadError) {
+      reloadForNewVersion();
+      return;
+    }
     this.setState({
       hasError: false,
       errorMessage: '',
       isQuotaError: false,
       isPermissionError: false,
+      isLoadError: false,
+      isReloading: false,
     });
   };
 
   public render() {
+    if (this.state.isReloading) {
+      return (
+        <div role="status" className="min-h-screen flex items-center justify-center bg-background px-4 py-16">
+          <p className="text-sm text-muted-foreground">Loading the latest version of the page…</p>
+        </div>
+      );
+    }
+
     if (this.state.hasError) {
       const upgradeUrl = `https://console.firebase.google.com/project/${firebaseConfig.projectId}/firestore/databases/${firebaseConfig.firestoreDatabaseId}/data?openUpgradeDialog=true`;
 
@@ -68,6 +94,8 @@ export class ErrorBoundary extends Component<Props, State> {
                 ? 'Database Usage Quota Reached'
                 : this.state.isPermissionError
                 ? 'Access Permission Required'
+                : this.state.isLoadError
+                ? 'This page did not load'
                 : 'Something went wrong'}
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
@@ -81,13 +109,17 @@ export class ErrorBoundary extends Component<Props, State> {
                   You do not have permission to perform this database action. Please sign in with an authorized
                   verified account and try again.
                 </>
+              ) : this.state.isLoadError ? (
+                'Please check your internet connection, then reload the page.'
               ) : (
                 'We encountered an unexpected application error. You can retry or reload the page.'
               )}
             </p>
-            <div className="rounded-lg bg-muted/60 border border-border px-3 py-2 text-xs font-mono text-muted-foreground break-words text-left">
-              {this.state.errorMessage}
-            </div>
+            {!this.state.isLoadError && (
+              <div className="rounded-lg bg-muted/60 border border-border px-3 py-2 text-xs font-mono text-muted-foreground break-words text-left">
+                {this.state.errorMessage}
+              </div>
+            )}
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               {this.state.isQuotaError && (
                 <a
@@ -105,7 +137,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 className="inline-flex items-center gap-1.5 rounded-md bg-primary px-5 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer"
               >
                 <RefreshCw className="size-3.5" />
-                Try Again
+                {this.state.isLoadError ? 'Reload the page' : 'Try Again'}
               </button>
             </div>
           </div>

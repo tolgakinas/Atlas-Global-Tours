@@ -58,6 +58,8 @@ Ask how much free time is built in and whether it is placed meaningfully. Free t
 
 It is worth looking at the overall travel philosophy, too. Does the itinerary prioritize cultural understanding, or is it mostly a checklist of city names? Does the company communicate clearly and offer the kind of reassurance that matters when you are planning a long-haul international trip? For many U.S. travelers, that peace of mind is part of the value.
 
+Our own trip, the 10-day [Immersive Japan tour](/tours/immersive-japan), takes up to 10 travelers from Tokyo to Osaka by way of Hakone, Kyoto, Hiroshima and Miyajima.
+
 A company like Atlas Global Tours, with a small-group model and a focus on immersive travel, reflects what many travelers now want from Japan: not more movement, but more meaning.
 
 Japan is at its best when you have enough structure to travel smoothly and enough breathing room to notice what makes the country extraordinary. Choose a tour that gives you both, and the trip stays with you long after the flight home.
@@ -68,4 +70,5 @@ Japan is at its best when you have enough structure to travel smoothly and enoug
 - [Egypt Tour Review for Small-Group Travelers](/blog/egypt-tour-review-small-group-travelers)
 - [How to Choose the Best Small Group Guided Tours](/blog/how-to-choose-the-best-small-group-guided-tours)
 - [Japan Tour Review: What a Small-Group Trip Feels Like](/blog/japan-tour-review-small-group-trip)
+- [Japan tours and travel guide](/destinations/japan)
 - Browse all [small-group tours](/tours) with licensed local guides

@@ -62,7 +62,7 @@ A small-group tour is a strong choice for travelers who want to see Japan though
 
 It is also a compelling option for travelers who value companionship without wanting a crowd. Sharing a meal, a scenic train ride, or a local craft experience with a small circle of curious travelers can add warmth to the journey. At the same time, intimate group sizes make it easier to ask questions, receive personal attention, and move through each destination with less friction.
 
-The right tour should feel curated rather than crowded. Look for a measured pace, accommodations with a sense of place, local guides who offer real insight, and an itinerary that balances essential sights with quieter encounters. Atlas Global Tours builds its Japan journeys around that balance, pairing iconic destinations with meaningful local experiences in groups of no more than 10 travelers.
+The right tour should feel curated rather than crowded. Look for a measured pace, accommodations with a sense of place, local guides who offer real insight, and an itinerary that balances essential sights with quieter encounters. Atlas Global Tours builds its [10-day Japan tour](/tours/immersive-japan) around that balance, pairing iconic destinations with meaningful local experiences in groups of no more than 10 travelers.
 
 ## Choose the Trip That Matches How You Want to Feel
 
@@ -77,4 +77,5 @@ Choose the approach that leaves you curious rather than exhausted. Japan has eno
 - [Boutique Tours Versus Package Holidays Compared](/blog/boutique-tours-versus-package-holidays)
 - [Guided Tours vs Independent Travel Compared](/blog/guided-tours-vs-independent-travel)
 - [Guided Travel Versus Independent Planning](/blog/guided-travel-versus-independent-planning)
+- [Japan tours and travel guide](/destinations/japan)
 - Browse all [small-group tours](/tours) with licensed local guides

@@ -52,6 +52,8 @@ Japan offers a refined heritage journey for travelers interested in architecture
 
 Nara’s Buddhist monuments and ancient forests offer another important chapter, while Hiroshima’s Peace Memorial provides a solemn, essential encounter with twentieth-century history. These places call for thoughtful interpretation, not rushed sightseeing. Their emotional impact is often strongest in a small group where travelers have time to reflect.
 
+Our [10-day Japan tour](/tours/immersive-japan) visits five World Heritage temples, shrines and memorials: Kiyomizu-dera, Tenryu-ji and Kinkaku-ji in Kyoto, the Atomic Bomb Dome in Hiroshima and Itsukushima Shrine on Miyajima. It does not go to Nara.
+
 Japan is highly organized for independent travel, but a guided small-group tour can add cultural access and reduce decision fatigue. It is especially valuable for adults who want to understand etiquette, food traditions, and religious customs without worrying over every train connection or reservation.
 
 ## 7. Tunisia: Carthage, El Jem, and the Medina of Tunis

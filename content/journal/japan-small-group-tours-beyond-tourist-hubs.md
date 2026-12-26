@@ -114,3 +114,4 @@ No. Go early in the morning, choose a few temples, and spend the saved time some
 - [Japan history and culture guide](/blog/japan-history-and-culture-guide)
 - [Visiting Japanese temples with meaning](/blog/japan-temple-tours-meaningful-travel)
 - [Small group tours with a maximum of 10 travelers](/blog/tours-with-maximum-10-travelers)
+- [Japan tours and travel guide](/destinations/japan)

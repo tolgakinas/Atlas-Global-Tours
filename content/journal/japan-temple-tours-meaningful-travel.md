@@ -56,6 +56,8 @@ This approach also makes practical travel easier. Japan’s rail network is effi
 
 Temple visits are richer when they are connected to the culture around them. A ceramic workshop can reveal the aesthetics behind a tea bowl seen in a temple setting. A seasonal meal introduces the ingredients and presentation shaped by Buddhist influences. A walk through an old merchant district shows how religious institutions, local businesses, and residential life developed side by side.
 
+Our 10-day [Immersive Japan tour](/tours/immersive-japan) works this way. It visits Senso-ji in Tokyo and Kiyomizu-dera, Tenryu-ji and Kinkaku-ji in Kyoto, with a tea ceremony, a sushi class and a night in a ryokan in between.
+
 It is also wise to avoid overloading every day with sacred sites. Even devoted history lovers can become visually fatigued after several major complexes. A [balanced itinerary](/blog/cultural-tour-planning-guide) may pair a morning temple visit with a market, craft experience, scenic train ride, or relaxed evening meal. The goal is not to see every famous hall. It is to leave with a clearer sense of how Japan’s past and present speak to each other.
 
 Travelers should be realistic about mobility as well. Many temple grounds include stone paths, slopes, stairs, and uneven surfaces. Japan is welcoming to a wide range of visitors, but accessibility varies considerably by site. Discussing comfort level and mobility needs before booking allows a tour planner to recommend the best pace and make appropriate arrangements.
@@ -67,4 +69,5 @@ The finest temple experience may not be the one with the largest gate or the mos
 - [How to Plan Japan Rail Travel with Confidence](/blog/how-to-plan-japan-rail-travel)
 - [A 10-Day Japan Cultural Itinerary Example](/blog/japan-cultural-itinerary-example)
 - [A Japan Guided Itinerary Example for 10 Days](/blog/japan-guided-itinerary-example)
+- [Japan tours and travel guide](/destinations/japan)
 - Browse all [small-group tours](/tours) with licensed local guides

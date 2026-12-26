@@ -46,6 +46,8 @@ Continue to Kyoto for temples, gardens, traditional districts, and an introducti
 
 A day in Nara or a stay in a smaller town adds valuable perspective. This is where an itinerary can shift from famous imagery to a closer understanding of Japanese daily life and regional identity. End back in Tokyo or continue to Hiroshima, depending on interests and available time.
 
+Our own [Immersive Japan tour](/tours/immersive-japan) takes 10 days and ends in Osaka, after Hiroshima and Miyajima.
+
 Japan's excellent rail system makes independent movement possible, but ease of transportation does not automatically create cultural understanding. Travelers who want support with logistics, etiquette, and meaningful local context often find that a small, well-led group creates a more relaxed and rewarding experience.
 
 ## How to Build a Better Cultural Journey

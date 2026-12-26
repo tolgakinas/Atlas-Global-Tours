@@ -74,6 +74,8 @@ Keep the afternoon flexible. Some travelers may want Nishiki Market and a food t
 
 Depart from Kyoto or return to Tokyo depending on flight plans. A well-designed final morning leaves ample time for a calm transfer, especially when international luggage, station navigation, and airport timing are involved.
 
+This itinerary is an example to plan from. The trip we run ourselves, the 10-day [Immersive Japan tour](/tours/immersive-japan), takes a different route: Tokyo, Hakone, Kyoto, Hiroshima, Miyajima and Osaka, with a sushi class, a samurai experience and a tea ceremony.
+
 For travelers who prefer cultural depth without the uncertainty of managing every reservation and transition alone, a [small group](/blog/how-to-choose-the-best-small-group-guided-tours) can make a real difference. Atlas Global Tours approaches journeys like this with intimate group sizes, experienced local guidance, and room for the unexpected moments that often become the stories travelers remember.
 
 Japan asks visitors to pay attention: to the way a meal is presented, the silence within a temple hall, the precision of a craftsperson’s work, and the courtesy built into everyday exchanges. Give those moments enough time, and your itinerary becomes more than a route between landmarks.
@@ -83,4 +85,5 @@ Japan asks visitors to pay attention: to the way a meal is presented, the silenc
 - [A Japan Guided Itinerary Example for 10 Days](/blog/japan-guided-itinerary-example)
 - [A 10-Day Tunisia Itinerary Example for Curious Travelers](/blog/tunisia-itinerary-example-10-days)
 - [Cultural Itinerary Examples for Meaningful Trips](/blog/cultural-itinerary-examples)
+- [Japan tours and travel guide](/destinations/japan)
 - Browse all [small-group tours](/tours) with licensed local guides

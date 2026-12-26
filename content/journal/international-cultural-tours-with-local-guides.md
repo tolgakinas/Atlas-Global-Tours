@@ -105,7 +105,7 @@ A good guide improves any trip, but in some destinations the gap between a guide
 | Armenia & Georgia | Early Christian monasteries, alphabets and feast traditions | [Armenia](/destinations/armenia), [Georgia](/destinations/georgia) |
 | Tunisia | Carthage and some of North Africa's best Roman mosaics | [Tunisia](/destinations/tunisia) |
 | Oman | Forts, mosques and a living Arab culture that rewards local context | [Oman](/destinations/oman) |
-| Japan | Etiquette, religion and craft traditions with many unwritten rules | [Japan](/destinations/japan) |
+| Japan | Etiquette, religion and craft traditions with many unwritten rules | [Immersive Japan](/tours/immersive-japan), [Japan guide](/destinations/japan) |
 
 For a wider list, see our [best destinations for cultural travelers](/blog/best-destinations-for-cultural-travelers).
 

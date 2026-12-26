@@ -18,7 +18,7 @@ The guide also shapes the entire trip. On the best tours, guides do more than re
 
 Not every solo traveler wants the same experience, so the right fit depends on your travel style. Cultural touring is often the strongest choice for adults who want depth without hassle. These itineraries pair major landmarks with local experiences, which gives solo travelers a built-in way to connect both with the destination and with the group.
 
-Multi-day small-group tours are especially appealing because they remove the hardest parts of international travel - transfers, route planning, language barriers, and ticket coordination - while keeping the experience personal. If your goal is to see places like Egypt, Jordan, Morocco, Japan, or [the Balkans](/tours/immersive-balkans) with confidence, this format tends to offer the best mix of comfort and immersion.
+Multi-day small-group tours are especially appealing because they remove the hardest parts of international travel - transfers, route planning, language barriers, and ticket coordination - while keeping the experience personal. If your goal is to see places like Egypt, Jordan, Morocco, [Japan](/tours/immersive-japan), or [the Balkans](/tours/immersive-balkans) with confidence, this format tends to offer the best mix of comfort and immersion.
 
 Adventure-focused tours can also work beautifully for solo travelers, but they depend more on pacing. If the itinerary is physically demanding or constantly moving, social energy can be high but downtime may be limited. Some travelers love that. Others prefer a more measured rhythm with a better balance of guided activity and free time.
 
