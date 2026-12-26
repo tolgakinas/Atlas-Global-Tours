@@ -63,7 +63,7 @@ Neither is wrong, but you should know which one you are paying for. Look for:
 - **Someone to interpret.** Many craftspeople speak little English, so the guide does half the work.
 - **A meal that belongs there.** Mountain vegetables and river fish in the hills, not the same set menu every night.
 
-Ryokan evenings count too. Dinner, bath and futon follow a rhythm of their own, and our [ryokan etiquette guide](/blog/japan-ryokan-etiquette-guide) explains it before you arrive.
+Ryokan evenings count too. Dinner, bath and futon follow a set order, and our [ryokan etiquette guide](/blog/japan-ryokan-etiquette-guide) explains it before you arrive.
 
 ## Ask who the guide is
 

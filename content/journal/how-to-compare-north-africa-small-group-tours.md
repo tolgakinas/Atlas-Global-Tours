@@ -48,7 +48,7 @@ On our own trips, these are the ones in the program:
 - **Morocco:** a home lunch in Rabat, a cooking class and pottery in Fes, dinner with Amazigh hosts near Midelt, and a family lunch in Tinghir.
 - **Egypt:** a cooking class in Cairo.
 
-That list shows a real difference. If daily life matters more to you than monuments, Morocco and Tunisia give you more of it.
+That list shows a real difference. If daily life interests you more than monuments, choose Morocco or Tunisia.
 
 ## How to judge the guide
 

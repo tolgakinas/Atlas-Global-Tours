@@ -4,7 +4,7 @@
 
 The best cultural holidays for solo travelers over 60 are **small-group tours with a local guide, shared meals and few hotel changes**. For good company, we would start with Egypt, where you spend four nights on the same boat with the same people. For a short first trip, Jordan is a good length, but the US government currently says to "reconsider travel" there, so read the warning below first. For comfortable hotels and long dinners, look at Georgia, Armenia and Azerbaijan.
 
-Your age matters less than your answers to three questions. How far do you like to walk? How often are you happy to pack? How many evenings do you want company?
+Your age is less important than your answers to three questions. How far do you like to walk? How often are you happy to pack? How many evenings do you want company?
 
 ## Five cultural tours compared for solo travelers over 60
 

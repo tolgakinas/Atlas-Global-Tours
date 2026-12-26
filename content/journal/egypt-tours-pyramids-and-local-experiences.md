@@ -30,7 +30,7 @@ Short of time? There is a [four-hour Giza tour with a local guide](/tours/cairo-
 
 ![Shoppers walk past clothes and jewelry stalls on a busy market street in Cairo](/journal/egypt-tours-pyramids-and-local-experiences-cairo-market.webp)
 
-Why cooking? Because it gives strangers something to do with their hands. Conversation at a table can be stiff for the first half hour. Ask someone to roll vine leaves and it goes much faster.
+Cooking gives strangers something to do with their hands. Conversation at a table can be stiff for the first half hour. Ask someone to roll vine leaves and it goes much faster.
 
 Home food is also different from what hotels serve. Expect dishes built on beans, rice, greens, garlic and patience. [*Koshary*](/blog/egypt-food-guide), the national plate of lentils, rice, pasta and fried onions, is street food you should try on your own. *Molokhia*, a green soup that divides visitors sharply, belongs to the home.
 
@@ -42,7 +42,7 @@ Historic Cairo fits around this. Our tour leader picks the moment for it, since 
 
 We use a **dahabia**, a traditional type of sailing boat with cabins, for four nights on the Nile. A standard cruise ship is a floating hotel, and that suits plenty of travelers: more facilities, more company, often a pool. A dahabia sits lower on the water and carries far fewer people. You are close enough to the bank to see what is being harvested.
 
-From the deck, Egypt stops being a list of dynasties. It is a strip of green, a boy on a donkey, and desert starting where the water ends.
+From the deck you see a strip of green, a boy on a donkey, and desert starting where the water ends.
 
 One warning about this section. The day at Abu Simbel begins at 4:30 in the morning, and most of it is road. You are back on the boat at about two. Nobody enjoys the alarm, and few people regret the trip. We compare the river options in [seven Nile experiences worth planning for](/blog/best-egypt-nile-experiences).
 

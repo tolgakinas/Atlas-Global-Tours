@@ -2,9 +2,9 @@
 
 > How to choose a small-group guided tour overseas: a 6-point checklist for authentic experiences, local guides, comfort, flexibility and real value.
 
-Choosing a **small-group guided tour overseas** is about finding the right balance of authentic experiences, knowledgeable guides, comfortable travel, flexibility, and good value. A great tour should make traveling easier while still giving you the freedom to experience a destination, rather than feeling like you're following a rigid schedule.
+Choosing a **small-group guided tour overseas** is about finding the right balance of authentic experiences, knowledgeable guides, comfortable travel, flexibility, and good value. A great tour should make traveling easier and still give you the freedom to enjoy a destination, without the feeling that you're following a rigid schedule.
 
-The trouble is that almost every brochure promises all of those things. This guide turns them into a checklist you can actually use: six points to score each tour on, the questions that reveal the answers, and the red flags that tell you to keep looking. If you are still deciding whether group travel suits you at all, start with [what a small-group tour actually is](/blog/what-is-a-small-group-tour) and come back here when you are comparing real options.
+The trouble is that almost every brochure promises all of those things. This guide turns them into a checklist you can actually use: six points to score each tour on, the questions to ask, and the red flags that tell you to keep looking. If you are still deciding whether group travel suits you at all, start with [what a small-group tour actually is](/blog/what-is-a-small-group-tour) and come back here when you are comparing real options.
 
 ## The short answer
 
@@ -21,7 +21,7 @@ Score each tour from 1 to 5 on every point. A tour that scores 4 or more on all 
 
 ## 1. Group size: look for a firm cap, not a promise
 
-"Small group" has no legal definition. Some companies use it for 12 travelers, others for 24 or more. The number matters because it shapes everything else: how long you wait at each stop, whether the group fits into a family-run restaurant, and whether the guide has time for your questions.
+"Small group" has no legal definition. Some companies use it for 12 travelers, others for 24 or more. The number affects everything else: how long you wait at each stop, whether the group fits into a family-run restaurant, and whether the guide has time for your questions.
 
 What to check:
 
@@ -33,7 +33,7 @@ As a rule of thumb, fewer than 12 travelers feels like a group of friends, 12–
 
 ## 2. Authentic experiences: read the itinerary for what is between the sights
 
-Every tour of Istanbul visits Hagia Sophia. What separates a good tour is what happens between the landmarks. When you read an itinerary, look for:
+Every tour of Istanbul visits Hagia Sophia. The difference between a good tour and an ordinary one is what happens between the landmarks. When you read an itinerary, look for:
 
 - **Named local encounters**, such as a cooking class in a family home, a visit to a working artisan's workshop, or a meal in a neighborhood restaurant.
 - **Time in neighborhoods**, not just at monuments: a market walk, a ferry ride with commuters, an evening in a village.
@@ -46,7 +46,7 @@ Food is one of the quickest ways to judge authenticity. A tour that names the re
 
 ## 3. Guides: local, licensed and with you the whole way
 
-A guide can make an ordinary itinerary memorable, and a weak guide can flatten a great one. Before you book, find out:
+A good guide can make an ordinary itinerary memorable, and a weak one can spoil a great one. Before you book, find out:
 
 - **Who guides the tour.** Is it a licensed local guide who grew up in the region, a tour leader from another country, or a different freelance guide at every site?
 - **Whether the guide stays with you.** One guide for the whole trip builds trust and context. Rotating guides can feel like a series of separate excursions.
@@ -59,9 +59,9 @@ Reviews are the best evidence here. Look for guides mentioned by name, and for s
 
 ## 4. Comfort: pacing, hotels and transport
 
-Comfort on a guided tour is less about luxury than about not arriving everywhere exhausted. Check three things.
+On a guided tour, comfort mostly means not arriving everywhere exhausted. Check three things.
 
-**Pacing.** Add up the driving time in the itinerary. More than four or five hours of road travel on several days, or early starts every morning, will wear you down, whatever the hotel. Look for a rest or lighter day roughly every four or five days. Our tips on [preventing travel fatigue](/blog/prevent-travel-fatigue) explain why this matters on longer trips.
+**Pacing.** Add up the driving time in the itinerary. More than four or five hours of road travel on several days, or early starts every morning, will wear you down, whatever the hotel. Look for a rest or lighter day roughly every four or five days. Our tips on [preventing travel fatigue](/blog/prevent-travel-fatigue) explain why this is important on longer trips.
 
 **Hotels.** Ask for the hotel names, or at least the category and location. A well-located boutique hotel in an old town is often more comfortable in practice than a large resort a 30-minute drive from everything.
 
@@ -71,7 +71,7 @@ If you have mobility needs, dietary requirements or a medical condition, raise t
 
 ## 5. Flexibility: free time and room to change
 
-The difference between a tour that gives you freedom and one that feels rigid is usually visible in the itinerary.
+You can usually tell from the itinerary whether a tour gives you freedom or feels rigid.
 
 ![Three travelers studying a paper map together on a city street during free time on a guided tour](/journal/how-to-choose-a-small-group-guided-tour-overseas-free-time.webp)
 
@@ -99,7 +99,7 @@ Check what the price includes:
 | International flights | Rarely | See [do tours include airfare](/blog/do-tours-include-airfare) |
 | Tips and travel insurance | Rarely | Expected tipping amounts |
 
-Two costs catch solo travelers out: the single supplement and shared-room rules. Read [whether single supplements are required](/blog/are-single-supplements-required) and [how solo travelers can join tours](/blog/can-solo-travelers-join-tours). Prices in popular destinations such as Türkiye are rising for 2027, so booking early and comparing what is included matters more than ever. Our guide on [when to book international guided tours](/blog/when-to-book-international-guided-tours) covers timing.
+Two costs catch solo travelers out: the single supplement and shared-room rules. Read [whether single supplements are required](/blog/are-single-supplements-required) and [how solo travelers can join tours](/blog/can-solo-travelers-join-tours). Prices in popular destinations such as Türkiye are rising for 2027, so it is more important than ever to book early and compare what is included. Our guide on [when to book international guided tours](/blog/when-to-book-international-guided-tours) covers timing.
 
 ## Red flags that should make you keep looking
 

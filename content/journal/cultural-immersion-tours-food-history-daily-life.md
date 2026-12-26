@@ -41,7 +41,7 @@ On day 3 you have lunch at home with a Kurdish family near Adıyaman, then drive
 
 Let us be plain. Most days on this tour belong to the pharaohs: Giza, Abu Simbel, Karnak, the Valley of the Kings. Daily life gets a smaller share.
 
-The share it gets is a good one. Day 2 begins at Giza and ends in a Cairo kitchen, where a family teaches you their recipes and everyone eats together. Further south you sleep four nights on a dahabia, an old style of Nile sailing boat, and the river does its own quiet work.
+The share it gets is a good one. Day 2 begins at Giza and ends in a Cairo kitchen, where a family teaches you their recipes and everyone eats together. Further south you sleep four nights on a dahabia, an old style of Nile sailing boat.
 
 **The weak point:** if meeting people is your main reason to travel, one evening may not be enough. See how we [weigh the sights against local life in Egypt](/blog/egypt-tours-pyramids-and-local-experiences).
 

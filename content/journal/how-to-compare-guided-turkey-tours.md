@@ -2,7 +2,7 @@
 
 > How to compare guided Turkey tours by route, group size, culture and food, with real itineraries side by side and a checklist to use before you book.
 
-To compare guided Turkey tours, look at seven things: **the route, the number of days, the maximum group size, the cultural experiences, the food, the guide, and what the price includes**. Two tours can both be called "highlights of Turkey" and give you very different trips. One may spend its days on a coach between famous ruins. The other may visit fewer places and leave time to cook with a local chef or eat in a family home.
+To compare guided Turkey tours, look at seven things: **the route, the number of days, the maximum group size, the cultural experiences, the food, the guide, and what the price includes**. Two tours can both be called "highlights of Turkey" and give you very different trips. One may spend its days on a coach between famous ruins, while the other visits fewer places and leaves time to cook with a local chef or eat in a family home.
 
 This guide shows how to check each point, using our own itineraries as worked examples. Apply the same questions to any company you are considering.
 
@@ -59,7 +59,7 @@ Every Atlas Global Tours departure is capped at 10 travelers, with an average of
 
 ## 4. Compare the cultural experiences
 
-Most tours of Türkiye visit mosques, palaces and ancient cities. The difference is what else you do, and whether it is part of the tour or an optional extra. Look for activities that are named on a specific day. "Meet the locals" is not a plan. "Lunch with a family in Adıyaman on day 3" is.
+Most tours of Türkiye visit mosques, palaces and ancient cities. The difference is what else you do, and whether it is part of the tour or an optional extra. Look for activities that are named on a specific day. "Meet the locals" is not a plan, but "Lunch with a family in Adıyaman on day 3" is.
 
 | Tour | Days | Cultural experiences in the itinerary | Maximum group |
 | --- | --- | --- | --- |
