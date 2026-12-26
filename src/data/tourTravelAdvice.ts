@@ -31,6 +31,14 @@ const UAE_LINKS: TourTravelAdvice['links'] = [
   { label: 'UK travel advice for the UAE', href: 'https://www.gov.uk/foreign-travel-advice/united-arab-emirates' },
 ];
 
+const GEORGIA_LINKS: TourTravelAdvice['links'] = [
+  { label: 'Georgia’s official entry rules', href: 'https://geoconsul.gov.ge/en/entering-georgia' },
+  { label: 'UK entry advice for Georgia', href: 'https://www.gov.uk/foreign-travel-advice/georgia/entry-requirements' },
+];
+
+const GEORGIA_INSURANCE =
+  'Since January 1, 2026, Georgia requires tourists to have health and accident insurance with cover of at least 30,000 lari (GEL). The policy must be in English or Georgian and cover every day of your stay in Georgia, including the days you arrive and leave.';
+
 const KENYA_LINKS: TourTravelAdvice['links'] = [
   { label: 'US travel advice for Kenya', href: 'https://travel.state.gov/en/international-travel/travel-advisories/kenya.html' },
   { label: 'UK travel advice for Kenya', href: 'https://www.gov.uk/foreign-travel-advice/kenya' },
@@ -73,6 +81,14 @@ const TOUR_TRAVEL_ADVICE: Record<string, TourTravelAdvice> = {
       { label: 'Ask us about your dates', href: '/contact' },
     ],
   },
+  'immersive-georgia-armenia-azerbaijan': {
+    title: 'You need insurance to enter Georgia',
+    paragraphs: [
+      `${GEORGIA_INSURANCE} On this tour you enter Georgia by road from Armenia on Day 4 and leave by air on Day 8.`,
+      'Travel insurance is not included in the tour price, so buy it before you travel. Bring the policy on paper or on your phone, because you may be asked for it.',
+    ],
+    links: [...GEORGIA_LINKS, { label: 'Ask us a question', href: '/contact' }],
+  },
   'immersive-kenya-safari': {
     title: 'Check travel advice for Kenya',
     paragraphs: [
@@ -112,6 +128,13 @@ const DESTINATION_TRAVEL_ADVICE: Record<string, TourTravelAdvice> = {
     title: 'Check travel advice for Jordan',
     paragraphs: [`${JORDAN_LEVEL} ${BEFORE_YOU_BOOK}`],
     links: JORDAN_LINKS,
+  },
+  georgia: {
+    title: 'You need insurance to enter Georgia',
+    paragraphs: [
+      `${GEORGIA_INSURANCE} Travel insurance is not included in our tour price. Bring the policy on paper or on your phone, because you may be asked for it.`,
+    ],
+    links: [...GEORGIA_LINKS, { label: 'Our guide to Georgian food and wine', href: '/blog/georgian-food-and-wine-guide' }],
   },
   kenya: {
     title: 'Check travel advice for Kenya',
