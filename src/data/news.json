@@ -1,6 +1,119 @@
 {
-  "updatedAt": "2026-12-25T12:25:04Z",
+  "updatedAt": "2026-12-26T11:48:12Z",
   "items": [
+    {
+      "id": "acbd432208eaf5a3",
+      "sourceId": "breaking-travel-news",
+      "title": "SONO Moon Kyoto Set to Open in March 2027",
+      "url": "https://www.breakingtravelnews.com/news/article/sono-moon-kyoto-set-to-open-in-march-2027/",
+      "summary": "SONO Hotels & Resorts Asia today announced plans to open SONO Moon Kyoto in March 2027. The hotel will bring SONO’s lifestyle brand to central Kyoto in time for the spring travel season, following the opening of SONO Moon Nagoya in June 2026.",
+      "publishedAt": "2026-12-26T08:57:42.000Z",
+      "image": "https://www.breakingtravelnews.com/images/sized/images/uploads/hotel/Screenshot_2026-12-26_at_08.58.29-600x315.png",
+      "loadedAt": "2026-12-26T11:48:12Z",
+      "keywords": [
+        "Hotels",
+        "Kyoto"
+      ],
+      "destinations": [
+        "japan"
+      ],
+      "places": [
+        "Kyoto"
+      ]
+    },
+    {
+      "id": "15c454205eeb23ad",
+      "sourceId": "breaking-travel-news",
+      "title": "Royal Mansour Marrakech Introduces LE CHALET for Winter 2026/27",
+      "url": "https://www.breakingtravelnews.com/news/article/royal-mansour-marrakech-introduces-le-chalet-for-winter-2026-27/",
+      "summary": "Running to 7 February 2027, LE CHALET takes over the terrace adjacent to La Grande Brasserie, transforming it into an intimate alpine-inspired setting for the winter season. Combining the atmosphere of a traditional mountain chalet with Royal Mansour’s signature elegance, the experience centres…",
+      "publishedAt": "2026-12-26T08:51:58.000Z",
+      "image": "https://www.breakingtravelnews.com/images/sized/images/uploads/hotel/le_chalet-600x315.png",
+      "loadedAt": "2026-12-26T11:48:12Z",
+      "keywords": [
+        "Food & Drink",
+        "Marrakech",
+        "Culture",
+        "Nature & Wildlife",
+        "Winter Travel"
+      ],
+      "destinations": [
+        "morocco"
+      ],
+      "places": [
+        "Marrakech"
+      ]
+    },
+    {
+      "id": "ff3eba50aa0624f6",
+      "sourceId": "google-news-turkiye",
+      "title": "Over 2.7M foreign tourists visit Türkiye in November",
+      "url": "https://jen.jiji.com/partners/kazinform/20261226KAZ-bcfd913d-88d5-4a15-8/",
+      "summary": "More than 2.7 million foreign tourists visited Türkiye in November, down 3.5% year-on-year, according to official data released Friday, Anadolu reported. Istanbul, Türkiye's most populous city, was the leading destination for foreign visitors, attracting 1.47 million people, or 54.4% of the total…",
+      "publisher": "jiji press",
+      "publisherUrl": "https://jen.jiji.com",
+      "via": "CBMifkFVX3lxTE00ZDdycmRNWjhLTHQ3Rkd2X0hsUERpbFZieHRRTzFKaHZjdkRzV21XM1J2cXF3WXhkSmstSkZjNnlhSDJXZ2hJQlRVd1A2MGpPenVfQ21IN2wwYnNVT0dqNVprUjR0SERvRWhhVUdsc3ZrSmJlajBJN1dWYm5udw",
+      "publishedAt": "2026-12-25T16:59:17.000Z",
+      "image": "https://jen.jiji.com/wp-content/uploads/partners/2026/12/26015533/KAZ-bcfd913d-88d5-4a15-8_01.jpg",
+      "loadedAt": "2026-12-26T11:48:12Z",
+      "keywords": [
+        "Bulgaria",
+        "Greece",
+        "Türkiye",
+        "Hotels",
+        "Culture"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Istanbul",
+        "Antalya"
+      ]
+    },
+    {
+      "id": "1a702e1c4888a4f6",
+      "sourceId": "google-news-turkiye",
+      "title": "Türkiye remains Russians' top foreign travel destination in 2026",
+      "url": "https://www.turkiyetoday.com/business/turkiye-remains-russians-top-foreign-travel-destination-in-2026-3235236",
+      "summary": "Türkiye maintains its lead among Russian travelers in 2026 with nearly 7 million trips, while China recorded a sharp rise in demand",
+      "publisher": "Türkiye Today",
+      "publisherUrl": "https://www.turkiyetoday.com",
+      "via": "CBMirgFBVV95cUxOTnh4ZEdwNnZ2bVc4TEFQTVU2RW1PUEd2SXV2OVNwaW1fV0FLcmJjallqRW1rUUlSYnBSMU5sN1g5S3o5VkVrVXJvNThCb2JJOGtUWFVTYXg5MUVUZDJRRFdIZXo3d0IzQ1MtcFlLVkFMSVJSTnZuMEM1VTNHSmEzYTY5RzdfeVNxOHpueFBBcHZlaXVhMVdCbTdKODRLSWFMVzVLeWU5VEc2V1lSUUE",
+      "publishedAt": "2026-12-25T12:42:07.000Z",
+      "image": "https://img.turkiyetoday.com/images/2026/12/25/turkiye-remains-russians-top-foreign-travel-destination-in-2026-3235236_20261225150926.jpeg",
+      "imageAlt": "Türkiye remains Russians' top foreign travel destination in 2026",
+      "loadedAt": "2026-12-26T11:48:12Z",
+      "keywords": [
+        "China",
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
+    {
+      "id": "338fd5500fdd893f",
+      "sourceId": "google-news-turkiye",
+      "title": "400 Caretta caretta turtle nests on Turkey's Iztuzu Beach — New Turk Post",
+      "url": "https://newturkpost.com/en/news/2721-400-caretta-caretta-turtle-nests-on-turkeys-iztuzu-beach",
+      "summary": "The number of nests of endangered Caretta caretta turtles on the famous Turkish beach of Iztuzu reached 400 this season, in a positive indication of efforts to...",
+      "publisher": "نيو ترك بوست",
+      "publisherUrl": "https://newturkpost.com",
+      "via": "CBMimAFBVV95cUxPQVdsLThfRUhSbnpSVzFzU1BuUi1QWEFUdDFFclpGZDFTNGE3bjRxV3RSODBHWHZLZmVuRUYxZ3E2b09oSHNnVy1CMGRlQnZwNWdpWUFETVJPOUlVZWxzTXRlSFFFMkZNLXh5WGI1MTY3VFk0NUN5dDdwUFF3NzktbXpKRmxRR3ZBQjVNUzMzeGh0NWZNQ2FfRA",
+      "publishedAt": "2026-12-25T11:25:34.000Z",
+      "image": "https://newturkpost.com/storage/ntp-migrated/01KXAP3YWDD837DV1ZKNWE8S9G.jpg",
+      "loadedAt": "2026-12-26T11:48:12Z",
+      "keywords": [
+        "Türkiye",
+        "Beaches & Islands"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
     {
       "id": "17a680692e961dda",
       "sourceId": "breaking-travel-news",
@@ -64,20 +177,24 @@
       "places": []
     },
     {
-      "id": "efa0585f5c318049",
-      "sourceId": "breaking-travel-news",
-      "title": "KERTEN HOSPITALITY EXPANDS EUROPEAN LIFESTYLE PORTFOLIO",
-      "url": "https://www.breakingtravelnews.com/news/article/kerten-hospitality-expands-european-lifestyle-portfolio/",
-      "summary": "Kerten Hospitality, the global lifestyle hospitality group known for creating purpose-driven, community-centric destinations, will operate the second Casadora by Cloud 7 destination, a lifestyle resort at Peyragudes in the French Pyrenees. It builds on the partnership with Toulouse-based developer…",
-      "publishedAt": "2026-12-24T09:14:31.000Z",
-      "image": "https://www.breakingtravelnews.com/images/sized/images/uploads/hotel/Casadora_by_Cloud_7_Pyreģneģes-600x315.jpg",
-      "loadedAt": "2026-12-25T12:25:04Z",
+      "id": "f54ad5169cbd449f",
+      "sourceId": "google-news-turkiye",
+      "title": "Turkey raises admission fees for popular tourist attractions",
+      "url": "https://en.tengrinews.kz/around-the-world/turkey-raises-admission-fees-for-popular-tourist-attractions-275639/amp/",
+      "summary": "Trips to Turkey could become more expensive for foreign tourists after the country updated admission prices for popular palaces, museums and",
+      "publisher": "TengriNews",
+      "publisherUrl": "https://en.tengrinews.kz",
+      "via": "CBMitAFBVV95cUxQNldsX2Qxd0g2UTFYc283aVU0Yi1vYkdFMG9nZFdETlZlVXBpTDFJa2ZFa3FGWkMtU3RHTlBrT2E4M1RHLUVLbDQ0SFE4em45Ymx6a3RRUHdyQU5yOWx3cmFCbEdNeWxSUEhsV0xCU2gtLU9aazNvOUhkRmJkbEg3aDBrN2Vxb0J4VkVndVVxd1JNUDV3VThFZUtEVEI2NlJFaXpNRThtS1BRM2FEYno2dGY2UDQ",
+      "publishedAt": "2026-12-24T10:41:51.000Z",
+      "image": "https://tengrinews.kz/userdata/news_en/2026/news_275639/thumb_b/photo_561459.jpg.webp",
+      "imageAlt": "Photo:depositphotos.com",
+      "loadedAt": "2026-12-26T11:48:12Z",
       "keywords": [
-        "Hotels",
-        "Morocco"
+        "Türkiye",
+        "Museums & Art"
       ],
       "destinations": [
-        "morocco"
+        "turkiye"
       ],
       "places": []
     },
@@ -529,6 +646,27 @@
       "places": []
     },
     {
+      "id": "9fc391058340796f",
+      "sourceId": "travel-weekly",
+      "title": "JAL to launch Tokyo-Phoenix route",
+      "url": "https://www.travelweekly.com/Travel-News/Airline-News/jal-to-launch-tokyo-phoenix-route",
+      "summary": "",
+      "publisher": "Travel Weekly",
+      "publisherUrl": "https://www.travelweekly.com",
+      "via": "CBMikAFBVV95cUxOYVpoaVVFU1BLVUhXcGxOTzZVY0pDelJMRG5QTnRGcG5nakFOMHBmeHpWeE44dXd1bVhURlRlNks3bkcwaG5lMGliRHAwd1BwY2hOMi11V2c3SHI5TFpBemhMUXpsWUNVT1VSQ2RGY20tR3hvb1o1bWZGTVJOZGdkSFZTbzdaVUtYMEs1VHktbXI",
+      "publishedAt": "2026-12-10T08:00:00.000Z",
+      "loadedAt": "2026-12-26T11:48:12Z",
+      "keywords": [
+        "Tokyo"
+      ],
+      "destinations": [
+        "japan"
+      ],
+      "places": [
+        "Tokyo"
+      ]
+    },
+    {
       "id": "eaa18880134c7798",
       "sourceId": "suitcase",
       "title": "At This Japanese Hotel You Can Meet the Maker Who Designed Your Room",
@@ -884,29 +1022,6 @@
         "montenegro"
       ],
       "places": []
-    },
-    {
-      "id": "b5bddd7274c0f62c",
-      "sourceId": "google-news-turkiye",
-      "title": "Antalya targets year-round tourism with EXPO plan",
-      "url": "https://www.hurriyetdailynews.com/antalya-targets-year-round-tourism-with-expo-plan-229875",
-      "summary": "Culture and Tourism Minister Mehmet Nuri Ersoy has announced the Mediterranean province of Antalya’s EXPO grounds will host international congresses and fairs in winter and spring to boost visitor numbers.",
-      "publisher": "Hürriyet Daily News",
-      "publisherUrl": "https://www.hurriyetdailynews.com",
-      "via": "CBMilAFBVV95cUxOTXg5MWFUOWJfYmNVaVBnbENNTGozdl9Xb0NwbUNxMDF0cXVIcGFNc3dyLXBqWUtubkJWeE1TVjRwczA4LWZSSlVGUzRoNnA2SkRiQ2dLcG92ZmJMb2p3bW8wV2V4TVlicktHemZNRVE3djl4N2UyX0F2SW8zYzZtMVlFVWk1dF93ZGFoQjhINEtPTEVD",
-      "publishedAt": "2026-11-26T08:00:00.000Z",
-      "image": "https://image.hurimg.com/i/hurriyet/75/200x200/6b081211bb1c24f618126d60.jpg",
-      "loadedAt": "2026-12-24T08:48:04Z",
-      "keywords": [
-        "Culture",
-        "Winter Travel"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": [
-        "Antalya"
-      ]
     },
     {
       "id": "a41a754344c9bdad",
