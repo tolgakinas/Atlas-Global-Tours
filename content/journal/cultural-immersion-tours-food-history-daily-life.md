@@ -51,7 +51,7 @@ The share it gets is a good one. Day 2 begins at Giza and ends in a Cairo kitche
 
 Georgia, Armenia and Azerbaijan in 10 days sounds like a rush, and it is quick. What holds it together is the table. In Armenia you take a cooking class in Yerevan on day 2 and have dinner with local families on days 2 and 3, the second one in a Molokan home, with borscht and tea from a samovar.
 
-Then comes Kakheti, Georgia's wine country. The wine here is often made in *qvevri*, big clay jars buried in the ground. UNESCO added the method to its [list of living heritage in 2013](https://ich.unesco.org/en/RL/ancient-georgian-traditional-qvevri-wine-making-method-00870) and says the wine ferments in the sealed jar for five to six months. You visit two wineries and taste at both ends of the scale, from a château to a small organic cellar.
+Then comes Kakheti, Georgia's wine country. The wine here is often made in *qvevri*, big clay jars buried in the ground. UNESCO added the method to its [list of living heritage in 2013](https://ich.unesco.org/en/RL/ancient-georgian-traditional-qvevri-wine-making-method-00870) and says the wine ferments in the sealed jar for five to six months. You visit two wineries and taste at both ends of the scale, from a château to a small organic cellar. See [what to eat and drink in Georgia](/blog/georgian-food-and-wine-guide) for the dishes that go with it.
 
 **The weak point:** three countries means three currencies, border days and a flight to Baku. Baku itself is more about architecture than kitchens.
 

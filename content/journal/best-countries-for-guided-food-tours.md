@@ -70,6 +70,7 @@ Bring curiosity, comfortable shoes, and a willingness to try the dish that was n
 
 ## Keep planning
 
+- [Georgian food: what to eat and drink in Georgia](/blog/georgian-food-and-wine-guide)
 - [Why Guided Food and History Tours Matter](/blog/why-guided-food-and-history-tours-matter)
 - [Are Guided Tours Safe Abroad? What to Know](/blog/are-guided-tours-safe-abroad)
 - [Authentic Food Tours Abroad That Feel Local](/blog/authentic-food-tours-abroad)
