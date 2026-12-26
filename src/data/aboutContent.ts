@@ -74,13 +74,13 @@ export const ABOUT_CULTURE = {
     'To bring together a worldwide community of conscious travellers, and to see the places we visit gain from our coming.',
   valuesHeading: 'What we hold to',
   values: [
-    { name: 'Authenticity', text: 'We introduce you to the people behind a place: its cooks, artists and storytellers.' },
-    { name: 'Immersive Exploration', text: 'You cook, paint, sing and dance alongside the people who live there.' },
-    { name: 'Responsible Travel', text: 'We keep our footprint small and support the communities that host us.' },
-    { name: 'Respect and Understanding', text: 'We arrive as guests, and take time to learn the customs of each home and holy place.' },
-    { name: 'Personal Growth', text: 'A slower pace leaves time for the conversations that change how you see the world.' },
-    { name: 'Quality and Expertise', text: 'Local guides and handpicked places to stay, for groups of no more than 10.' },
-  ],
+    { id: 'authenticity', name: 'Authenticity', text: 'We introduce you to the people behind a place: its cooks, artists and storytellers.' },
+    { id: 'immersive', name: 'Immersive Exploration', text: 'You cook, paint, sing and dance alongside the people who live there.' },
+    { id: 'responsible', name: 'Responsible Travel', text: 'We keep our footprint small and support the communities that host us.' },
+    { id: 'respect', name: 'Respect and Understanding', text: 'We arrive as guests, and take time to learn the customs of each home and holy place.' },
+    { id: 'growth', name: 'Personal Growth', text: 'A slower pace leaves time for the conversations that change how you see the world.' },
+    { id: 'quality', name: 'Quality and Expertise', text: 'Local guides and handpicked places to stay, for groups of no more than 10.' },
+  ] as const,
 };
 
 export const ABOUT_TESTIMONIALS = {

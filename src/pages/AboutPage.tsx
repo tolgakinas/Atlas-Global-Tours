@@ -2,7 +2,15 @@ import React from 'react';
 import {
   Users,
   BedDouble,
-  CalendarCheck2
+  CalendarCheck2,
+  Compass,
+  CookingPot,
+  Earth,
+  Fingerprint,
+  Footprints,
+  HeartHandshake,
+  Sprout,
+  Sunrise
 } from 'lucide-react';
 import { ExternalReviews } from '../components/ExternalReviews';
 import { EXTERNAL_REVIEWS } from '../data/externalReviews';
@@ -22,6 +30,14 @@ interface AboutPageProps {
 }
 
 const PILLAR_ICONS = { accommodations: BedDouble, departures: CalendarCheck2, 'small-groups': Users };
+const VALUE_ICONS = {
+  authenticity: Fingerprint,
+  immersive: CookingPot,
+  responsible: Sprout,
+  respect: HeartHandshake,
+  growth: Sunrise,
+  quality: Compass,
+};
 
 /** Render shared copy; `strong` runs keep the page's emphasis styling. */
 const Rich: React.FC<{ text: RichText; strongClass: string }> = ({ text, strongClass }) => (
@@ -157,12 +173,18 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           <div className="mt-14 lg:mt-20">
             <h3 className="font-display text-2xl font-bold text-foreground sm:text-3xl">{ABOUT_CULTURE.valuesHeading}</h3>
             <dl className="mt-8 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
-              {ABOUT_CULTURE.values.map((value) => (
-                <div key={value.name} className="border-t border-foreground/20 pt-5 pb-9">
-                  <dt className="font-display text-xl font-bold text-foreground">{value.name}</dt>
-                  <dd className="mt-2 max-w-sm text-[0.9375rem] leading-relaxed text-muted-foreground">{value.text}</dd>
-                </div>
-              ))}
+              {ABOUT_CULTURE.values.map((value) => {
+                const Icon = VALUE_ICONS[value.id];
+                return (
+                  <div key={value.id} className="border-t border-foreground/20 pt-6 pb-10">
+                    <dt className="font-display text-xl font-bold text-foreground">
+                      <Icon className="mb-4 size-8 text-primary" strokeWidth={1.25} aria-hidden="true" />
+                      {value.name}
+                    </dt>
+                    <dd className="mt-2 max-w-sm text-[0.9375rem] leading-relaxed text-muted-foreground">{value.text}</dd>
+                  </div>
+                );
+              })}
             </dl>
           </div>
         </div>
@@ -172,10 +194,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
       <section className="bg-ink py-16 text-background lg:py-24">
         <div className="container-page grid gap-12 md:grid-cols-2 md:gap-0">
           <div className="md:pr-12 lg:pr-20">
+            <Footprints className="mb-5 size-9 text-sand" strokeWidth={1.25} aria-hidden="true" />
             <h3 className="text-xl font-bold text-sand">Our mission</h3>
             <p className="mt-4 font-display text-2xl leading-snug text-pretty lg:text-[2rem]">{ABOUT_CULTURE.mission}</p>
           </div>
           <div className="border-t border-background/20 pt-12 md:border-t-0 md:border-l md:pt-0 md:pl-12 lg:pl-20">
+            <Earth className="mb-5 size-9 text-sand" strokeWidth={1.25} aria-hidden="true" />
             <h3 className="text-xl font-bold text-sand">Our vision</h3>
             <p className="mt-4 font-display text-2xl leading-snug text-pretty lg:text-[2rem]">{ABOUT_CULTURE.vision}</p>
           </div>
