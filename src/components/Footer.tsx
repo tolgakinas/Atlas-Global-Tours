@@ -11,6 +11,7 @@ import {
   CreditCard,
 } from 'lucide-react';
 import { useCurrency } from '../context/CurrencyContext';
+import { openCookieSettings } from '../utils/cookieConsent';
 import { useTours } from '../context/ToursContext';
 import { NewsletterSignup } from './NewsletterSignup';
 
@@ -711,6 +712,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 >
                   Privacy Policy
                 </a>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={openCookieSettings}
+                  className="inline-flex items-center text-left hover:text-sidebar-primary hover:translate-x-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:text-sidebar-primary"
+                >
+                  Cookie settings
+                </button>
               </li>
               <li>
                 <a

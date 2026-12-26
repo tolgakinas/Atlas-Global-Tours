@@ -35,6 +35,18 @@ Do **not** paste the snippet into `index.html`, page components or new
 HTML files by hand; the build adds it. A hand-pasted copy with a different
 id makes the build fail on purpose.
 
+## Cookie consent
+
+The snippet starts with an inline script that reads the visitor's cookie
+choice and keeps Google Analytics off (consent denied and `ga-disable-<id>`)
+until they accept; `gtm.js` comes right after it. Never move `gtm.js` above
+it. The banner is `src/components/CookieBanner.tsx`, the choice is saved in
+`src/utils/cookieConsent.ts`, and Metricool in `index.html` follows the same
+choice. If the GA4 measurement id changes, update `GA_MEASUREMENT_ID` in
+`server/googleTag.ts` and `GA_DISABLE` in `cookieConsent.ts`. Before adding
+another tag to the container (ads, pixels), extend the banner and the privacy
+policy, because the banner only asks about statistics.
+
 ## When adding new pages
 
 New routes (`STATIC_ROUTES`, tours, destinations, landing pages, blog
@@ -45,8 +57,8 @@ Static `.html` files in `public/` get it at build time. After adding pages:
    `[google-tag] N page(s) checked` with N covering the new pages, and that
    the build did not fail.
 2. Spot-check one new page:
-   `grep -A2 '<head>' dist/<page>.html` shows the GTM comment and
-   `gtm.js?id=GTM-PLW5W82T` first.
+   `grep -A25 '<head>' dist/<page>.html` shows the GTM comment, the consent
+   script and `gtm.js?id=GTM-PLW5W82T` first.
 3. After the deploy, run the live check below on the new URLs.
 
 ## Changing the container

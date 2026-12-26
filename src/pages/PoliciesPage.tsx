@@ -435,7 +435,7 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({
                   <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground mt-2">
                     <span className="flex items-center gap-1">
                       <Calendar className="size-3.5" />
-                      Last Updated: 10th December 2025
+                      Last Updated: 26th December 2026
                     </span>
                     <span>•</span>
                     <span>AGT Group LLC</span>
@@ -473,7 +473,7 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({
                     <div>
                       <h4 className="font-semibold text-foreground text-sm">1.3 Technical & Telemetry Information</h4>
                       <p>
-                        IP address, browser type, device information, operating system, pages visited, session duration, and cookies.
+                        IP address, browser type, device information, operating system, pages visited, session duration, and cookies. We only collect website statistics if you accept them in our cookie banner. You can change your choice at any time under “Cookie settings” at the bottom of every page. We also save a few settings in your browser that the website needs, such as your currency and your cookie choice.
                       </p>
                     </div>
                     <div>
@@ -512,7 +512,7 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({
                   </h3>
                   <div className="space-y-2 text-sm text-muted-foreground leading-relaxed pl-8">
                     <p>
-                      If you are located in the European Union or the United Kingdom, we process your personal data under the following lawful bases: <strong>Contract Performance</strong> (necessary to provide your booked tour), <strong>Consent</strong> (for newsletter communications), <strong>Legal Obligations</strong> (tax and safety laws), and <strong>Legitimate Interests</strong> (protecting our legal rights and improving services).
+                      If you are located in the European Union or the United Kingdom, we process your personal data under the following lawful bases: <strong>Contract Performance</strong> (necessary to provide your booked tour), <strong>Consent</strong> (for newsletter communications and website statistics), <strong>Legal Obligations</strong> (tax and safety laws), and <strong>Legitimate Interests</strong> (protecting our legal rights and improving services).
                     </p>
                     <p>
                       We <strong>never sell, rent, or trade</strong> your personal information. We share minimal necessary information only with:
@@ -521,6 +521,8 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({
                       <li>Local direct ground suppliers (hotels, licensed guides, private drivers)</li>
                       <li>Encrypted PCI-compliant payment processors</li>
                       <li>Our WhatsApp messaging provider (Zernio) and Meta, to measure our WhatsApp advertising: when you send an enquiry or book, we pass on your phone number, the time, and the booking total. Zernio uses the number to check whether you first contacted us through one of our WhatsApp ads, and tells Meta only if you did</li>
+                      <li>Metricool, if you accept website statistics, to see how many people visit our website and how they found it: when you open a page, it receives the page address, the website that brought you there, the size of your browser window, your IP address and your browser type</li>
+                      <li>Google (Google Analytics, loaded through Google Tag Manager), if you accept website statistics, to see how people find and use our website: it uses cookies and receives the pages you view, what you click, the website that brought you there, your approximate location, your device and browser type, and whether you sent an enquiry or made a booking, with the tour, booking reference and amount. Google Tag Manager itself loads on every page, so Google receives your IP address when you visit</li>
                       <li>Official government authorities and border control when legally mandated</li>
                     </ul>
                   </div>

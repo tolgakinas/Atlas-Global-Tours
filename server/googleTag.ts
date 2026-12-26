@@ -19,17 +19,41 @@ export const GOOGLE_TAG_ID = 'GTM-PLW5W82T';
 
 export const GOOGLE_TAG_SRC = `https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_ID}`;
 
+/** The GA4 property in the container. Analytics is switched off for it until the visitor accepts. */
+export const GA_MEASUREMENT_ID = 'G-GK15LKMN0M';
+
+/**
+ * Runs before the container loads: reads the visitor's cookie choice (saved by
+ * src/utils/cookieConsent.ts, valid for a year) and keeps analytics off
+ * without a yes. Advertising storage is always denied: the site has no ad tags.
+ */
 export const GOOGLE_TAG_INLINE = `
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      (function () {
+        var saved = [];
+        try { saved = (localStorage.getItem('agt_cookie_consent') || '').split(':'); } catch (e) {}
+        var valid = /^(granted|denied)$/.test(saved[0]) && Date.now() - Number(saved[1]) < 31536000000;
+        window.agtConsent = valid ? saved[0] : '';
+        var ok = window.agtConsent === 'granted';
+        window['ga-disable-${GA_MEASUREMENT_ID}'] = !ok;
+        gtag('consent', 'default', {
+          ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+          analytics_storage: ok ? 'granted' : 'denied'
+        });
+        // Stripe returns some customers with their payment's client secret in the address: keep it out of analytics.
+        if (location.search.indexOf('client_secret') >= 0) {
+          gtag('set', { page_location: location.origin + location.pathname });
+        }
+      })();
       gtag('js', new Date());
     `;
 
-/** The snippet as Google gives it, for pages that do not come from index.html. */
+/** Google's snippet. The inline part comes first, because the consent defaults must be set before the container loads. */
 export const GOOGLE_TAG_SNIPPET =
   `<!-- Google tag (Google Tag Manager container ${GOOGLE_TAG_ID}) -->\n` +
-  `    <script async src="${GOOGLE_TAG_SRC}"></script>\n` +
-  `    <script>${GOOGLE_TAG_INLINE}</script>`;
+  `    <script>${GOOGLE_TAG_INLINE}</script>\n` +
+  `    <script async src="${GOOGLE_TAG_SRC}"></script>`;
 
 const ANY_TAG_RE = /googletagmanager\.com\/(?:gtm\.js|gtag\/js)\?id=([A-Z]+-[A-Z0-9-]+)/g;
 const HEAD_OPEN_RE = /<head(\s[^>]*)?>/i;
@@ -50,8 +74,8 @@ export function googleTagProblems(html: string): string[] {
   const head = html.match(HEAD_OPEN_RE);
   if (head && ids.length) {
     const afterHead = html.slice(head.index! + head[0].length).replace(/^\s*(<!--[\s\S]*?-->\s*)*/, '');
-    if (!afterHead.startsWith(`<script async src="${GOOGLE_TAG_SRC}"`)) {
-      problems.push('Google tag is not the first element after <head>');
+    if (!afterHead.startsWith(GOOGLE_TAG_SNIPPET.slice(GOOGLE_TAG_SNIPPET.indexOf('<script>')))) {
+      problems.push('Google tag (with its consent defaults) is not the first element after <head>');
     }
   }
   return problems;

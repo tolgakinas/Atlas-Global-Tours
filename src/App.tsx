@@ -20,6 +20,7 @@ import { StickyInquiryBar } from './components/StickyInquiryBar';
 import type { InstallmentTerms, PaymentPlanType } from './utils/paymentPlans';
 import { armHolidayJingle } from './utils/holidayJingle';
 import { DealsBanner } from './components/DealsBanner';
+import { CookieBanner } from './components/CookieBanner';
 import type { PolicyTab } from './pages/PoliciesPage';
 import { findLandingPage } from './data/landingPages';
 import { RoomingSelection } from './data/toursData';
@@ -238,6 +239,8 @@ const AppLayout: React.FC<{
         onSelectTour={handleSelectTour}
         onBookTour={handleBookTour}
       />
+
+      <CookieBanner onNavigate={navigate} />
     </div>
   );
 };
