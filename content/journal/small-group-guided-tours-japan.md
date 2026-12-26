@@ -64,6 +64,7 @@ Japan is at its best when you have enough structure to travel smoothly and enoug
 
 ## Keep planning
 
+- [Choosing a small-group Japan trip beyond the tourist hubs](/blog/japan-small-group-tours-beyond-tourist-hubs)
 - [Egypt Tour Review for Small-Group Travelers](/blog/egypt-tour-review-small-group-travelers)
 - [How to Choose the Best Small Group Guided Tours](/blog/how-to-choose-the-best-small-group-guided-tours)
 - [Japan Tour Review: What a Small-Group Trip Feels Like](/blog/japan-tour-review-small-group-trip)

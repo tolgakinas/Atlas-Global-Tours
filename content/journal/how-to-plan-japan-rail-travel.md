@@ -66,6 +66,7 @@ As you shape your route, leave one afternoon unassigned. Take the slower train i
 
 ## Keep planning
 
+- [Choosing a small-group Japan trip beyond the tourist hubs](/blog/japan-small-group-tours-beyond-tourist-hubs)
 - [How to Plan a Culturally Immersive Travel Experience](/blog/how-to-plan-a-culturally-immersive-travel-experience)
 - [How to Plan Meaningful Travel That Stays With You](/blog/how-to-plan-meaningful-travel)
 - [How to Prepare for Guided Travel With Confidence](/blog/how-to-prepare-for-guided-travel)

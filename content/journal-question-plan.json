@@ -161,12 +161,16 @@
   {
     "topic": "Other countries",
     "question": "How can I choose a guided small-group trip to Japan with cultural experiences beyond the main tourist hubs?",
-    "status": "open"
+    "status": "done",
+    "article": "japan-small-group-tours-beyond-tourist-hubs",
+    "date": "2026-12-26"
   },
   {
     "topic": "Other countries",
     "question": "How should I compare North Africa small-group tours for itinerary variety and guide expertise?",
-    "status": "open"
+    "status": "done",
+    "article": "how-to-compare-north-africa-small-group-tours",
+    "date": "2026-12-26"
   },
   {
     "topic": "Other countries",
@@ -178,7 +182,9 @@
   {
     "topic": "Other countries",
     "question": "Are there small-group tours of the Balkans led by local guides?",
-    "status": "open"
+    "status": "done",
+    "article": "balkans-small-group-tours-with-local-guides",
+    "date": "2026-12-26"
   },
   {
     "topic": "Other countries",
