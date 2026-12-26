@@ -100,7 +100,7 @@ In the mountains of Montenegro, the hiking season is shorter, roughly June to Se
 
 ## Can you see both on one of our tours?
 
-Yes. Our 10-day [Balkans tour](/tours/immersive-balkans) starts in Budapest and ends in Kotor. On the way it stops in Split and Dubrovnik, as well as Belgrade, Tara National Park in Serbia, Sarajevo and Mostar. Groups have up to 10 travelers and a private minibus, so you do not have to plan the border crossings yourself.
+Yes. Our 10-day [Balkans tour](/tours/immersive-balkans) starts in Budapest and ends in Kotor. On the way it stops in Split and Dubrovnik, as well as Belgrade, Tara National Park in Serbia, [Sarajevo](/blog/sarajevo-travel-guide) and Mostar. Groups have up to 10 travelers and a private minibus, so you do not have to plan the border crossings yourself.
 
 It gives you about a day in each place on the coast. It does not go to Durmitor or the Croatian islands. If those are high on your list, add a few nights on your own after Kotor, or [ask us](/contact) for ideas.
 

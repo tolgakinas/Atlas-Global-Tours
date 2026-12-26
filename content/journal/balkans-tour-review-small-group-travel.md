@@ -26,7 +26,7 @@ Small-group travel also makes the cultural exchange more natural. A local guide 
 
 The strongest Balkans itineraries balance recognizable highlights with experiences that would be harder to arrange on your own. Historic old towns and UNESCO-listed sites deserve their place, but they should not be the entire story.
 
-Look for a journey that includes time to understand cities rather than just pass through them. Sarajevo is more meaningful when its multicultural heritage, wartime resilience, and coffee culture are explored with context. Kotor is more than a beautiful bay when you can appreciate the maritime history behind its stone lanes. In Albania, a visit becomes more memorable when ancient sites, local hospitality, and the country's modern transformation are connected rather than presented as isolated stops.
+Look for a journey that includes time to understand cities rather than just pass through them. [Sarajevo](/blog/sarajevo-travel-guide) is more meaningful when its multicultural heritage, wartime resilience, and coffee culture are explored with context. Kotor is more than a beautiful bay when you can appreciate the maritime history behind its stone lanes. In Albania, a visit becomes more memorable when ancient sites, local hospitality, and the country's modern transformation are connected rather than presented as isolated stops.
 
 Meals are another revealing detail. A good tour does not need to schedule every lunch and dinner. Free time is valuable, especially for travelers who want to follow a local recommendation or choose a quieter evening. At the same time, a few thoughtfully selected shared meals can introduce regional specialties and create the kind of relaxed conversation that travelers remember long after they return home.
 
