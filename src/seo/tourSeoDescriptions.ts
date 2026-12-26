@@ -59,7 +59,7 @@ export const TOUR_SEO_DESCRIPTIONS: Record<string, string> = {
 
   // Multi-day tours beyond Türkiye
   'immersive-japan':
-    'A 10-day small group Japan tour: samurai and sushi experiences in Tokyo, Mount Fuji views, a ryokan night, Kyoto, Hiroshima and Osaka. Max 10.',
+    '10-day Japan small group tour from Tokyo to Osaka: samurai, sushi making, sumo, Mount Fuji views, a ryokan night, Kyoto and Hiroshima. Max 10.',
   'immersive-classic-vietnam':
     'A 10-day Vietnam tour from Hanoi to the Mekong Delta: a Lan Ha Bay cruise, imperial Hue, Hoi An, the Cu Chi tunnels and Ho Chi Minh City. Max 10.',
   'immersive-kenya-safari':

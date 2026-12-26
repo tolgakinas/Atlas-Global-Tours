@@ -38,7 +38,7 @@ export const TOUR_SEO_TITLES: Record<string, string> = {
   'western-turkiye-by-rail': 'Western Türkiye by Train, 10 Days',
 
   // Other countries
-  'immersive-japan': '10-Day Japan Tour: Tokyo, Kyoto & Osaka',
+  'immersive-japan': '10-Day Japan Small Group Tour 2027/28',
   'immersive-classic-vietnam': '10-Day Vietnam Tour: Hanoi to the Mekong',
   'immersive-kenya-safari': '8-Day Kenya Safari: Masai Mara & Nakuru',
   'immersive-sri-lanka-tour': '10-Day Sri Lanka Culture & Wildlife Tour',
