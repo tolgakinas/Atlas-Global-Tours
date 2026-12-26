@@ -1,6 +1,86 @@
 {
-  "updatedAt": "2026-12-25T05:30:00Z",
+  "updatedAt": "2026-12-26T05:30:00Z",
   "items": [
+    {
+      "id": "brief-2026-12-26-russians-top-destination",
+      "title": "Türkiye stays Russians' top foreign destination",
+      "summary": "Russian travellers made about 6.97 million trips to Türkiye in 2026, keeping it their first choice abroad, according to the Association of Tour Operators of Russia. Growth was under 1%, while China rose 54% to second place. Interest also runs the other way: Turkish guests now make up 20 to 30% of some Russian tour bookings.",
+      "sourceTitle": "Türkiye remains Russians' top foreign travel destination in 2026",
+      "publisher": "Türkiye Today",
+      "publisherUrl": "https://www.turkiyetoday.com",
+      "url": "https://www.turkiyetoday.com/business/turkiye-remains-russians-top-foreign-travel-destination-in-2026-3235236",
+      "publishedAt": "2026-12-25T12:42:07Z",
+      "addedAt": "2026-12-26T05:30:00Z",
+      "image": "/images/tours/sunrise-walking-tour-of-istanbul-with-traditional-breakfast/bosphorus-car-ferry-sailing-past-hagia-sophia-and-topkapi-palace.webp",
+      "imageAlt": "Bosphorus car ferry sailing past Hagia Sophia and Topkapı Palace",
+      "keywords": [
+        "Türkiye",
+        "Tourism statistics",
+        "Russia",
+        "Istanbul"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Istanbul"
+      ]
+    },
+    {
+      "id": "brief-2026-12-26-november-arrivals",
+      "title": "Türkiye had 2.7 million foreign visitors in November",
+      "summary": "Just over 2.7 million foreign tourists came to Türkiye in November, 3.5% fewer than a year earlier, Culture and Tourism Ministry data show. Istanbul drew 1.47 million of them, followed by Antalya and Edirne. Iranians, Germans and Russians led the arrivals. From January to November, 49 million foreigners visited, down 2.1%.",
+      "sourceTitle": "Türkiye welcomes over 2.7 million foreign tourists in November",
+      "publisher": "Hürriyet Daily News",
+      "publisherUrl": "https://www.hurriyetdailynews.com",
+      "url": "https://www.hurriyetdailynews.com/turkiye-welcomes-over-2-7-million-foreign-tourists-in-november-231014",
+      "publishedAt": "2026-12-25T09:32:40Z",
+      "addedAt": "2026-12-26T05:30:00Z",
+      "image": "/images/tours/sunrise-walking-tour-of-istanbul-with-traditional-breakfast/sunrise-over-the-blue-mosque-and-the-rooftops-of-istanbuls-old-city.webp",
+      "imageAlt": "Sunrise over the Blue Mosque and the rooftops of Istanbul's old city",
+      "keywords": [
+        "Türkiye",
+        "Tourism statistics",
+        "Istanbul",
+        "Antalya",
+        "Edirne"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Istanbul",
+        "Antalya",
+        "Edirne"
+      ]
+    },
+    {
+      "id": "brief-2026-12-26-eskisehir-odunpazari",
+      "title": "Eskişehir mixes Ottoman streets and modern art",
+      "summary": "Eskişehir pairs the timber Ottoman houses of Odunpazarı, on UNESCO's tentative list since 2012, with the Kengo Kuma-designed Odunpazarı Modern Museum and a Meerschaum Museum. Nearby Sivrihisar adds a 14th-century tomb, the 1881 Red Church and an air and space museum. Local food includes çibörek, balaban kebab and walnut baklava.",
+      "sourceTitle": "Eskişehir pairs historic streets with contemporary art",
+      "publisher": "Hürriyet Daily News",
+      "publisherUrl": "https://www.hurriyetdailynews.com",
+      "url": "https://www.hurriyetdailynews.com/eskisehir-pairs-historic-streets-with-contemporary-art-230976",
+      "publishedAt": "2026-12-24T10:40:00Z",
+      "addedAt": "2026-12-26T05:30:00Z",
+      "image": "/images/tours/immersive-eastern-turkiye/trays-of-pistachio-and-walnut-baklava-at-a-turkish-sweet-shop.webp",
+      "imageAlt": "Trays of pistachio and walnut baklava at a Turkish sweet shop",
+      "keywords": [
+        "Türkiye",
+        "Eskişehir",
+        "Museums",
+        "Food"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Eskişehir",
+        "Odunpazarı",
+        "Sivrihisar"
+      ]
+    },
     {
       "id": "brief-2026-12-25-edirne-holiday-rush",
       "title": "Edirne fills up for Christmas and New Year",
