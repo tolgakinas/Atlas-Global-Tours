@@ -625,8 +625,8 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
     currency: 'Vietnamese đồng (VND)',
     languages: 'Vietnamese; English is common in tourist areas',
     timeZone: 'UTC+7 all year',
-    bestTime: 'February to April and August to October',
-    bestTimeDetail: 'The weather differs a lot by region. Spring is good across the country; the central coast gets heavy rain from about October to December.',
+    bestTime: 'February to April',
+    bestTimeDetail: 'These are the driest months across the whole country. October and November also suit Hanoi and the north, but Hue, Da Nang and Hoi An get heavy rain from about mid-September to December.',
     highlights: [
       { name: 'Ha Long Bay', text: 'An overnight cruise among thousands of limestone islands.' },
       { name: 'Hanoi', text: 'The Old Quarter, Hoan Kiem Lake and street food.' },
