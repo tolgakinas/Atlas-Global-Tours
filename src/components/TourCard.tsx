@@ -20,6 +20,7 @@ import { getTourFallbackImage } from '../utils/tourImageFallback';
 import { tourHeroAlt } from '../utils/imageAlt';
 import { getTourPriceRange } from '../utils/departurePricing';
 import { getTourDeal } from '../utils/tourDeals';
+import { TOUR_CARD_PHOTOS } from '../data/tourCardPhotos';
 
 interface TourCardProps {
   tour: Tour;
@@ -72,6 +73,9 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onSelect }) => {
 
   const maxGuestsLabel = `Max ${tour.max_pax || 10} guests`;
 
+  const photo = TOUR_CARD_PHOTOS[tour.slug];
+  const ownPhoto = photo && (!tour.hero_image || tour.hero_image === photo.hero) ? photo : undefined;
+
   const tourHref = `/tours/${tour.slug}`;
 
   // A real <a href> so search engines can discover every tour page.
@@ -92,8 +96,8 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onSelect }) => {
       {/* 16:10 Editorial Photo with Clean Icon Overlays */}
       <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-muted">
         <img
-          src={tour.hero_image || getTourFallbackImage(tour)}
-          alt={tourHeroAlt(tour)}
+          src={ownPhoto?.image || tour.hero_image || getTourFallbackImage(tour)}
+          alt={ownPhoto?.alt || tourHeroAlt(tour)}
           loading="lazy"
           referrerPolicy="no-referrer"
           onError={(e) => {

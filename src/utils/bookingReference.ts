@@ -12,6 +12,7 @@ export const OFFICIAL_TOUR_CODES_BY_SLUG: Record<string, string> = {
   'immersive-all-turkiye-culinary-cultural-tour': 'IAlT',
   'immersive-balkans': 'IBT',
   'immersive-classic-vietnam': 'ICV',
+  'immersive-japan': 'IJP',
   'immersive-eastern-turkiye': 'IET',
   'immersive-egypt-jordan': 'IEJ',
   'immersive-egypt': 'IEG',

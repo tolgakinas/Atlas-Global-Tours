@@ -677,7 +677,7 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
       {
         question: 'How can I choose a guided small-group trip to Japan with cultural experiences beyond the main tourist hubs?',
         answer:
-          'Look for nights outside Tokyo, Kyoto and Osaka, a stay in a ryokan, and named activities such as a craft workshop or a tea ceremony. Then check the group size. We do not have Japan tours on sale yet; contact us if you would like to hear when we do.',
+          'Look for nights outside Tokyo, Kyoto and Osaka, a stay in a ryokan, and named activities such as a craft workshop or a tea ceremony. Then check the group size. Our 10-day Immersive Japan tour takes no more than 10 travelers and includes a ryokan night, a samurai experience, sushi making, a sumo show and a tea ceremony, with stops in Hakone, Hiroshima and Miyajima.',
       },
     ],
     overview: [

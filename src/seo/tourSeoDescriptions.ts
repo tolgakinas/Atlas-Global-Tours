@@ -58,6 +58,8 @@ export const TOUR_SEO_DESCRIPTIONS: Record<string, string> = {
     'A 10-day rail tour of western Türkiye: Istanbul, high-speed train to Ankara, Cappadocia, an overnight train, Ephesus, Pamukkale and Gallipoli.',
 
   // Multi-day tours beyond Türkiye
+  'immersive-japan':
+    'A 10-day small group Japan tour: samurai and sushi experiences in Tokyo, Mount Fuji views, a ryokan night, Kyoto, Hiroshima and Osaka. Max 10.',
   'immersive-classic-vietnam':
     'A 10-day Vietnam tour from Hanoi to the Mekong Delta: a Lan Ha Bay cruise, imperial Hue, Hoi An, the Cu Chi tunnels and Ho Chi Minh City. Max 10.',
   'immersive-kenya-safari':

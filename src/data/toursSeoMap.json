@@ -167,6 +167,13 @@
     "days": 1,
     "tour_type": "day"
   },
+  "immersive-japan": {
+    "title": "Immersive Japan: Culture, Cuisine & Timeless Traditions",
+    "summary": "Learn the way of the samurai, make your own sushi, sit down to a tea ceremony and cheer at a sumo show. Ten days across Japan by bullet train, from Tokyo and the Mount Fuji region to Kyoto, Hiroshima, Miyajima and Osaka.",
+    "hero_image": "/images/envato/japan-lake-ashi-fuji.webp",
+    "days": 10,
+    "tour_type": "multi_day"
+  },
   "immersive-classic-vietnam": {
     "title": "immersive Classic Vietnam",
     "summary": "Experience the very best of Vietnam on an unforgettable journey from the historic capital of Hanoi to the spectacular limestone islands of Lan Ha Bay, the imperial city of Hue, the lantern-lit streets of Hoi An, and the vibrant energy of Ho Chi Minh City. This carefully designed itinerary combines authentic cultural encounters, UNESCO World Heritage Sites, breathtaking landscapes, delicious cuisine, and immersive local experiences.",

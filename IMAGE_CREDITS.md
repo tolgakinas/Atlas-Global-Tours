@@ -168,6 +168,21 @@ tours and their alt text is in `src/data/galleryAlts.json`.
 | budapest-parliament.webp | [f1f779d9-f1d5-46d6-9a64-9ad214354c60](https://app.envato.com/photos/f1f779d9-f1d5-46d6-9a64-9ad214354c60) | 34aabeba-2cb8-4b3a-82a0-83efad60c3e3 |
 | mint-tea-tiles.webp | [97ebd17a-2268-46ee-b22b-c85fdcf9ce4c](https://app.envato.com/photos/97ebd17a-2268-46ee-b22b-c85fdcf9ce4c) | 0caed15a-64a7-4556-a46d-d2a2b707dcfb |
 | terrace-dinner.webp | [97af6610-c649-48b8-83f1-8ef60adf23fd](https://app.envato.com/photos/97af6610-c649-48b8-83f1-8ef60adf23fd) | b020307f-8aea-4e83-84be-3e91ddc4ef14 |
+| japan-kyoto-parasol.webp | [54b913f3-fcf4-4ff9-b959-091b3f50ec2d](https://app.envato.com/photos/54b913f3-fcf4-4ff9-b959-091b3f50ec2d) | 738c258d-25b8-42a8-a829-677ebd0100bf |
+| japan-lake-ashi-fuji.webp | [dd9e4b2b-f5e2-49c9-9f18-9552881f6bab](https://app.envato.com/photos/dd9e4b2b-f5e2-49c9-9f18-9552881f6bab) | 91612d86-ff6c-4d01-b4b8-a2e36383b09a |
+| japan-sumo.webp | [0281ecf1-4884-4f6b-addd-db28288ebbcd](https://app.envato.com/photos/0281ecf1-4884-4f6b-addd-db28288ebbcd) | 435ef642-c3dd-4847-a7cb-ea5cee2d859b |
+| japan-samurai.webp | [9b853b41-4dcb-4bd7-a587-4769d8a52b66](https://app.envato.com/photos/9b853b41-4dcb-4bd7-a587-4769d8a52b66) | 589460a3-09f1-4612-b416-05843ea80e85 |
+| japan-sushi-making.webp | [7e1ad701-ef16-4fd2-8a29-ca50a481dce9](https://app.envato.com/photos/7e1ad701-ef16-4fd2-8a29-ca50a481dce9) | d0db24a0-cc27-4887-b82f-37e52d37c4b5 |
+| japan-fish-market.webp | [d1940d87-1124-485c-acc2-4f4cd9e17699](https://app.envato.com/photos/d1940d87-1124-485c-acc2-4f4cd9e17699) | 1c241941-6eac-4608-9b34-d8a826cf88e2 |
+| japan-tea-ceremony.webp | [7de8fb13-23c3-47d1-b841-7ba0f8b91d6e](https://app.envato.com/photos/7de8fb13-23c3-47d1-b841-7ba0f8b91d6e) | 4d9b677f-fc5b-43f8-bd46-f0eeb3ef0a86 |
+| japan-kyoto-lane.webp | [349d11a5-789a-48a2-a6f6-67f7e70c9baa](https://app.envato.com/photos/349d11a5-789a-48a2-a6f6-67f7e70c9baa) | 7a116182-f8c6-44f5-bb7f-7e2513d00676 |
+| japan-akihabara.webp | [9079acbc-054f-46f6-bf03-23f3afdea5d5](https://app.envato.com/photos/9079acbc-054f-46f6-bf03-23f3afdea5d5) | 46db7573-fcbf-4b8e-b7f7-e49e303088af |
+| japan-dotonbori.webp | [e2536d34-1596-488b-902b-edd742823d2b](https://app.envato.com/photos/e2536d34-1596-488b-902b-edd742823d2b) | 942293b8-ec6d-48f8-86fa-c8c50ea49834 |
+| japan-fushimi-inari.webp | [d53602d4-75b4-4c9b-a745-6c7e44f79f2a](https://app.envato.com/photos/d53602d4-75b4-4c9b-a745-6c7e44f79f2a) | 7f6d5f42-7fcc-4b5b-ac48-c4c6df315f17 |
+| japan-bamboo-grove.webp | [2e2a8cfb-3cfd-45a3-bfaf-209cbe6b859d](https://app.envato.com/photos/2e2a8cfb-3cfd-45a3-bfaf-209cbe6b859d) | f93841f2-3a22-49c0-857e-955d7f524a12 |
+| japan-hiroshima-dome.webp | [8b9ad065-7ddc-4613-b594-3206dcda106d](https://app.envato.com/photos/8b9ad065-7ddc-4613-b594-3206dcda106d) | d148094c-0042-4300-a474-3dfc588d0384 |
+| japan-sensoji.webp | [61cfcd75-1596-4286-9bbc-fb03bc8e2d45](https://app.envato.com/photos/61cfcd75-1596-4286-9bbc-fb03bc8e2d45) | e0a0ab72-8d69-4e90-93ba-e6ca1e6d6595 |
+| japan-shibuya-crossing.webp | [d1a25216-6b82-4b1a-9d2b-8744fdcc76d2](https://app.envato.com/photos/d1a25216-6b82-4b1a-9d2b-8744fdcc76d2) | 2c1781f3-4ba3-485a-bd12-9bc068c49bd1 |
 
 ## Envato Elements
 
@@ -299,6 +314,11 @@ The photos in `public/images/booking-resources/` are cropped copies of photos al
 | `public/journal/balkans-small-group-tours-with-local-guides.webp` | SeanPavone | https://app.envato.com/photos/f9503034-3baf-481b-8099-0a1d9c98eec7 (licence 2820807b-c7e8-4743-ae03-ffdd7d02b0fa) |
 | `public/journal/balkans-small-group-tours-with-local-guides-belgrade.webp` | a_medvedkov | https://app.envato.com/photos/ffd7bdbe-e367-4b2a-b27a-552272c06823 (licence 7b53aeb2-43a5-4956-9728-f9603c2f2d3b) |
 | `public/journal/balkans-small-group-tours-with-local-guides-kotor.webp` | anita_bonita | https://app.envato.com/photos/754ccdcc-1c22-44e2-9030-99a04ed58cd7 (licence 9a0e633d-6982-4b8b-9511-40619742d6bb) |
+
+## Japan tour page
+
+The `-880.webp` files in `public/images/japan/` are smaller copies of the `japan-*.webp` Envato photos in
+`public/images/envato/`; see their entries above.
 
 ## World map (destinations page)
 

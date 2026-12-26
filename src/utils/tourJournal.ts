@@ -52,16 +52,17 @@ const COUNTRY_TERMS: Record<string, RegExp> = {
   Vietnam: /\b(vietnam|hanoi|hoi an|mekong)/i,
   Kenya: /\b(kenya|masai mara|safari)/i,
   'Sri Lanka': /\bsri lanka/i,
+  Japan: /\b(japan|tokyo|kyoto|osaka|hiroshima)/i,
 };
 
 /** Countries no tour visits: a post about one of them is never picked. */
-const OTHER_COUNTRIES = /\b(japan|india|nepal)/i;
+const OTHER_COUNTRIES = /\b(india|nepal)/i;
 
 /** Wider regions a post may be written for. */
 const REGION_TERMS: Array<{ pattern: RegExp; countries: string[] }> = [
   { pattern: /\bmiddle east/i, countries: ['Jordan', 'Oman', 'United Arab Emirates', 'Egypt'] },
   { pattern: /\bnorth africa/i, countries: ['Morocco', 'Tunisia', 'Egypt'] },
-  { pattern: /\basia\b/i, countries: ['Vietnam', 'Sri Lanka'] },
+  { pattern: /\basia\b/i, countries: ['Vietnam', 'Sri Lanka', 'Japan'] },
 ];
 
 /**

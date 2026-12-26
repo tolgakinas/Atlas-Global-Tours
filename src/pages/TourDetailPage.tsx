@@ -48,6 +48,8 @@ import { TourTravelAdviceNote } from '../components/TourTravelAdviceNote';
 import { TourJournalLinks } from '../components/TourJournalLinks';
 import { DayTourGuideSection } from '../components/DayTourGuideSection';
 import { SultanahmetComparison } from '../components/SultanahmetComparison';
+import { TourExperiences, TourStoryDay, TourStoryHero } from '../components/TourStorySections';
+import { tourStory } from '../data/tourStories';
 import { DepartureDropdown } from '../components/DepartureDropdown';
 import { RoomingSelector } from '../components/RoomingSelector';
 import { FAQAccordion, FAQItem } from '../components/FAQAccordion';
@@ -218,6 +220,18 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
     }
   };
 
+  // Tours with a story get the photo-led page.
+  const story = tourStory(tour.slug);
+
+  const openDay = (dayNum: number) => {
+    setExpandedDays((prev) => ({ ...prev, [dayNum]: true }));
+    // After the day has opened, so its final position is known.
+    requestAnimationFrame(() => {
+      const el = document.getElementById(`itinerary-day-${dayNum}`);
+      if (el) scrollToSection(el);
+    });
+  };
+
   const relatedTours = useMemo(() => {
     const inSamePlace = tours.filter(
       (t) => t.is_published && t.slug !== tour.slug && (t.region === tour.region || t.place === tour.place)
@@ -254,6 +268,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
 
   // Scroll-spy: the section under the bar is highlighted in it. Listed in page order.
   const sectionLinks: Array<{ id: string; label: string }> = [
+    ...(story ? [{ id: 'experiences-section', label: 'Experiences' }] : []),
     { id: 'tour-route-map', label: 'Route Map' },
     { id: 'tour-overview', label: 'Overview' },
     { id: 'itinerary-section', label: 'Itinerary' },
@@ -418,30 +433,63 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
   return (
     <div className="min-h-screen pb-20">
       {/* Hero Banner */}
-      <section className="relative">
-        <div className="relative h-[48vh] min-h-[320px] w-full overflow-hidden bg-ink image-fade sm:h-[58vh]">
-          <img
-            src={tour.hero_image || getTourFallbackImage(tour)}
-            alt={tourHeroAlt(tour)}
-            fetchPriority="high"
-            referrerPolicy="no-referrer"
-            onError={(e) => {
-              const target = e.currentTarget;
-              const fallback = getTourFallbackImage(tour);
-              if (!target.src.endsWith(fallback)) {
-                target.src = fallback;
-              }
-            }}
-            className="absolute inset-0 size-full object-cover object-center"
-          />
-        </div>
-      </section>
+      {story ? (
+        <TourStoryHero
+          tour={tour}
+          route={story.route}
+          isCompared={isTourInComparison(tour.slug)}
+          onCompare={() => toggleTourComparison(tour.slug)}
+          onShare={() => setShareModalOpen(true)}
+          onViewMap={() =>
+            document.getElementById('tour-route-map')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+          }
+        >
+          {ratingStats.totalReviews > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                const el = document.getElementById('reviews-section');
+                if (el) scrollToSection(el);
+              }}
+              className="ml-1 inline-flex items-center gap-1.5 text-sm font-semibold text-white underline decoration-white/50 underline-offset-4 cursor-pointer"
+            >
+              <StarRating rating={ratingStats.averageRating} size="xs" />
+              {ratingStats.averageRating.toFixed(1)} ({ratingStats.totalReviews}{' '}
+              {ratingStats.totalReviews === 1 ? 'review' : 'reviews'})
+            </button>
+          )}
+        </TourStoryHero>
+      ) : (
+        <section className="relative">
+          <div className="relative h-[48vh] min-h-[320px] w-full overflow-hidden bg-ink image-fade sm:h-[58vh]">
+            <img
+              src={tour.hero_image || getTourFallbackImage(tour)}
+              alt={tourHeroAlt(tour)}
+              fetchPriority="high"
+              referrerPolicy="no-referrer"
+              onError={(e) => {
+                const target = e.currentTarget;
+                const fallback = getTourFallbackImage(tour);
+                if (!target.src.endsWith(fallback)) {
+                  target.src = fallback;
+                }
+              }}
+              className="absolute inset-0 size-full object-cover object-center"
+            />
+          </div>
+        </section>
+      )}
 
       {/* Main Content & Floating Summary Box */}
-      <div className="container-page relative z-10 -mt-24 grid gap-8 pb-14 sm:-mt-32 lg:-mt-36 lg:grid-cols-[minmax(0,1fr)_380px]">
+      <div
+        className={`container-page relative z-10 grid gap-8 pb-14 lg:grid-cols-[minmax(0,1fr)_380px] ${
+          story ? 'pt-8' : '-mt-24 sm:-mt-32 lg:-mt-36'
+        }`}
+      >
         {/* Left Column: Overview, Itinerary, Gallery, Inclusions */}
         <div className="min-w-0">
           {/* Header Card */}
+          {!story && (
           <div className="rounded-xl border-t-4 border-primary bg-background p-6 shadow-xl sm:p-8 border-x border-b border-border">
             {/* Breadcrumb / Category & Share */}
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -611,6 +659,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
               </div>
             </div>
           </div>
+          )}
 
           {/* Quick-Jump Section Navigation: the trip name, then the sections. Sticks below the site header. */}
           <nav
@@ -618,7 +667,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
             aria-label="Tour sections"
             style={{ top: sectionNavTop }}
             data-stuck={sectionNavStuck || undefined}
-            className={`sticky z-30 mt-6 flex items-center gap-1 overflow-x-auto rounded-xl border p-1.5 backdrop-blur-md scrollbar-none transition-colors duration-200 ${
+            className={`sticky z-30 ${story ? '' : 'mt-6'} flex items-center gap-1 overflow-x-auto rounded-xl border p-1.5 backdrop-blur-md scrollbar-none transition-colors duration-200 ${
               sectionNavStuck
                 ? 'border-primary/20 bg-secondary/95 shadow-md'
                 : 'border-border/80 bg-card/95 shadow-xs'
@@ -662,6 +711,8 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
               );
             })}
           </nav>
+
+          {story && <TourExperiences story={story} onOpenDay={openDay} />}
 
           {/* Interactive Tour Route Map Visualization (Top Placement with Anchor) */}
           <TourRouteMap
@@ -739,6 +790,23 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                 {tour.daysList.map((day) => {
                   const isOpen = !!expandedDays[day.day_number];
                   const isMapHighlighted = selectedMapDay === day.day_number;
+                  if (story) {
+                    return (
+                      <TourStoryDay
+                        key={day.id}
+                        day={day}
+                        story={story}
+                        isOpen={isOpen}
+                        isHighlighted={isMapHighlighted}
+                        onToggle={() => toggleDay(day.day_number)}
+                        onShowOnMap={() => {
+                          setSelectedMapDay(day.day_number);
+                          const mapEl = document.getElementById('tour-route-map');
+                          if (mapEl) scrollToSection(mapEl);
+                        }}
+                      />
+                    );
+                  }
                   return (
                     <div
                       key={day.id}

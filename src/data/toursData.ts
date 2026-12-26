@@ -4197,6 +4197,183 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "departure_days": "Every Sunday"
   },
   {
+    "id": "tour-b0deaacc",
+    "slug": "immersive-japan",
+    "title": "Immersive Japan: Culture, Cuisine & Timeless Traditions",
+    "code": "IJP",
+    "summary": "Learn the way of the samurai, make your own sushi, sit down to a tea ceremony and cheer at a sumo show. Ten days across Japan by bullet train, from Tokyo and the Mount Fuji region to Kyoto, Hiroshima, Miyajima and Osaka.",
+    "description": "This 10-day journey is built around things you do, not only things you see. In Tokyo you train with a katana, shop the market with a chef's eye, make your own sushi and watch sumo wrestlers up close.\n\nFrom there the route heads to Hakone, for Lake Ashi, views of Mount Fuji on a clear day, and a night in a ryokan with hot spring baths. The bullet train takes you on to three nights in Kyoto, with a tea ceremony, the red gates of Fushimi Inari and the bamboo of Arashiyama.\n\nThe last days bring you to Hiroshima and its Peace Memorial, the island shrine of Miyajima, and the street food of Osaka. You travel in a group of no more than 10.",
+    "hero_image": "/images/envato/japan-lake-ashi-fuji.webp",
+    "gallery": [
+      "/images/envato/japan-lake-ashi-fuji.webp",
+      "/images/envato/japan-samurai.webp",
+      "/images/envato/japan-sushi-making.webp",
+      "/images/envato/japan-tea-ceremony.webp",
+      "/images/envato/japan-sumo.webp",
+      "/images/envato/japan-fushimi-inari.webp",
+      "/images/envato/japan-sensoji.webp",
+      "/images/envato/japan-shibuya-crossing.webp",
+      "/images/envato/japan-kyoto-lane.webp",
+      "/images/envato/japan-bamboo-grove.webp",
+      "/images/envato/japan-hiroshima-dome.webp",
+      "/images/envato/japan-dotonbori.webp",
+      "/images/envato/japan-fish-market.webp",
+      "/images/envato/japan-akihabara.webp"
+    ],
+    "days": 10,
+    "nights": 9,
+    "price_cents": 495000,
+    "deposit_cents": 49500,
+    "currency": "USD",
+    "min_pax": 1,
+    "max_pax": 10,
+    "difficulty": "Moderate",
+    "themes": [
+      "Samurai & Sumo",
+      "Sushi & Food Markets",
+      "Tea Ceremony",
+      "Mount Fuji & Onsen"
+    ],
+    "region": "Asia & Indian Ocean",
+    "continent": "Asia",
+    "place": "Japan",
+    "countries": [
+      "Japan"
+    ],
+    "includes": [
+      "9 nights in hotels as listed or similar, including 1 night in a Hakone ryokan with hot spring baths",
+      "Daily breakfast (9)",
+      "Welcome dinner in Tokyo",
+      "Traditional multi-course dinner at the ryokan",
+      "Traditional dinner in Kyoto",
+      "Arrival airport transfer in Tokyo",
+      "Shinkansen bullet train: Odawara to Kyoto, Kyoto to Hiroshima, Hiroshima to Osaka",
+      "Authentic samurai experience in Tokyo",
+      "Market visit and sushi making experience in Tokyo, with lunch",
+      "Shibuya sumo show with a drink and a photo",
+      "Tea ceremony in Kyoto",
+      "Hakone Ropeway and Lake Ashi",
+      "Ferry to Miyajima Island",
+      "English-speaking local guides",
+      "Entrance fees for the visits in the itinerary"
+    ],
+    "excludes": [
+      "International flights",
+      "Visa fees, if you need one",
+      "Travel insurance (required)",
+      "Meals not listed in the itinerary",
+      "Optional visits and activities",
+      "Personal expenses"
+    ],
+    "adventure_level": 2,
+    "culture_level": 5,
+    "relaxation_level": 3,
+    "is_featured": true,
+    "is_published": true,
+    "tour_type": "multi_day",
+    "duration_hours": null,
+    "meeting_point": "Hamacho Hotel Tokyo or similar",
+    "activity_level": "Moderate",
+    "travel_style": "Small Group Cultural Immersion",
+    "best_time": "March – May, October – November",
+    "meals_breakfasts": 9,
+    "meals_lunches": 1,
+    "meals_dinners": 3,
+    "daysList": [
+      {
+        "id": "day-immersive-japan-1",
+        "tour_id": "tour-b0deaacc",
+        "day_number": 1,
+        "title": "Welcome to Tokyo",
+        "body": "Arrive in Tokyo at any time of day. A driver meets you at the airport and takes you to your hotel in the Nihonbashi area, one of the old merchant quarters of the city.\n\nAfter check-in, take some time to rest. If you land early, stretch your legs in the quiet streets around Ningyocho, lined with small craft shops and family-run sweet makers.\n\nIn the evening, meet your fellow travelers for a welcome dinner and your first taste of Japanese cooking.\n\nMeals: Welcome dinner\n\nOvernight: Hamacho Hotel Tokyo or similar"
+      },
+      {
+        "id": "day-immersive-japan-2",
+        "tour_id": "tour-b0deaacc",
+        "day_number": 2,
+        "title": "Old Tokyo: Market, Sushi Making & Samurai",
+        "body": "Start at the market. Walk the lanes of the Tsukiji Outer Market with your guide, see how the stalls sort and sell seafood, knives, tea and dried goods, and learn how to choose good fish.\n\nThen put on an apron for a hands-on sushi making experience. A sushi chef shows you how to season the rice, slice the fish and press nigiri by hand. Lunch is the sushi you make.\n\nIn the afternoon, cross to Asakusa and visit Senso-ji, Tokyo's oldest Buddhist temple. Browse the Nakamise shopping street for crafts and traditional snacks.\n\nFinish with an authentic samurai experience. Dress in traditional hakama, learn how a katana is held, drawn and respected, and practice the basic movements with an instructor.\n\nThe evening is free. Ueno Park and the bright signs of Akihabara are both a short train ride away.\n\nMeals: Breakfast, sushi lunch\n\nOvernight: Hamacho Hotel Tokyo or similar"
+      },
+      {
+        "id": "day-immersive-japan-3",
+        "tour_id": "tour-b0deaacc",
+        "day_number": 3,
+        "title": "Modern Tokyo: Meiji Shrine, Shibuya & Sumo",
+        "body": "Begin at Meiji Jingu, a Shinto shrine set in a large forest in the middle of Tokyo. Your guide explains how to make an offering and what the shrine means to people today.\n\nContinue on foot to Harajuku, known for its street fashion, independent shops and crêpe stands, then on to Shibuya Crossing, one of the busiest pedestrian crossings in the world.\n\nLater, take your seat at the Shibuya sumo show. Wrestlers demonstrate the rituals and training moves, then face each other in short bouts close to the audience. Your ticket includes a drink and a photo with the wrestlers. This is a live show made for visitors, not an official tournament.\n\nEnd the evening in nearby Shinjuku, with its lit-up towers and small izakaya restaurants, and see the skyline by night.\n\nMeals: Breakfast\n\nOvernight: Hamacho Hotel Tokyo or similar"
+      },
+      {
+        "id": "day-immersive-japan-4",
+        "tour_id": "tour-b0deaacc",
+        "day_number": 4,
+        "title": "Hakone: Mount Fuji Views, Lake Ashi & Onsen",
+        "body": "Leave Tokyo for Hakone, a mountain region of hot springs, forest and volcanic valleys.\n\nRide the Hakone Ropeway over the steaming slopes of Owakudani. On a clear day, Mount Fuji fills the horizon from here. Continue to Lake Ashi and visit Hakone Shrine, with its red torii gate standing in the water and, in good weather, Mount Fuji behind the hills.\n\nMount Fuji is often hidden by cloud, most of all in summer. Your guide watches the forecast and plans the stops for the best chance of seeing it.\n\nSpend the night in a traditional ryokan. Change into a yukata, relax in the natural hot spring bath (onsen) and sit down to a Japanese multi-course dinner.\n\nMeals: Breakfast, ryokan dinner\n\nOvernight: Hakone Kowakien Mikawaya Ryokan or similar"
+      },
+      {
+        "id": "day-immersive-japan-5",
+        "tour_id": "tour-b0deaacc",
+        "day_number": 5,
+        "title": "Bullet Train to Kyoto & an Evening in Gion",
+        "body": "After breakfast, travel down to Odawara Station and board the Shinkansen bullet train to Kyoto, Japan's former imperial capital. The ride takes around two hours.\n\nAfter check-in, walk through Higashiyama, where wooden houses, small shops and teahouses keep the look of the old city.\n\nContinue into Gion, Kyoto's best-known geisha district, as the lanterns come on. Dinner tonight is traditional Kyoto cooking.\n\nMeals: Breakfast, Kyoto dinner\n\nOvernight: Kyoto Hot Spring Hatoya Zuihokaku Hotel or similar"
+      },
+      {
+        "id": "day-immersive-japan-6",
+        "tour_id": "tour-b0deaacc",
+        "day_number": 6,
+        "title": "Fushimi Inari, Kiyomizu-dera & Tea Ceremony",
+        "body": "Start early in Kyoto at Fushimi Inari Taisha, before the crowds. Walk beneath thousands of red torii gates that climb the wooded hillside.\n\nContinue to Kiyomizu-dera, a UNESCO World Heritage temple whose wooden terrace looks out over the city. Walk down through the stone lanes of Sannenzaka and Ninenzaka, known for pottery, sweets and local crafts.\n\nIn the afternoon, take part in a Japanese tea ceremony. Watch the host prepare matcha step by step, learn what each gesture means, and taste the tea with a seasonal sweet.\n\nMeals: Breakfast\n\nOvernight: Kyoto Hot Spring Hatoya Zuihokaku Hotel or similar"
+      },
+      {
+        "id": "day-immersive-japan-7",
+        "tour_id": "tour-b0deaacc",
+        "day_number": 7,
+        "title": "Arashiyama Bamboo Grove & the Golden Pavilion",
+        "body": "Head out early to Arashiyama, on the western edge of Kyoto, and walk through its famous bamboo grove.\n\nVisit Tenryu-ji, a Zen temple with a landscape garden from the 14th century, then stroll to the Togetsukyo Bridge for views of the river and the mountains.\n\nLater, visit Kinkaku-ji, the Golden Pavilion, reflected in its pond.\n\nYour last evening in Kyoto is free.\n\nMeals: Breakfast\n\nOvernight: Kyoto Hot Spring Hatoya Zuihokaku Hotel or similar"
+      },
+      {
+        "id": "day-immersive-japan-8",
+        "tour_id": "tour-b0deaacc",
+        "day_number": 8,
+        "title": "Hiroshima: Peace Park & Museum",
+        "body": "Travel by Shinkansen to Hiroshima.\n\nWalk through the Peace Memorial Park, dedicated to the victims of the atomic bombing, and see the Atomic Bomb Dome, preserved as it stood after the blast. The Peace Memorial Museum tells the story through the belongings and words of the people who lived it. Take the time you need; it is a moving visit.\n\nLater, explore the city center and try Hiroshima-style okonomiyaki, a savory pancake cooked in layers with noodles, cabbage and egg.\n\nMeals: Breakfast\n\nOvernight: Via Inn Prime Hiroshima Shinkansenguchi or similar"
+      },
+      {
+        "id": "day-immersive-japan-9",
+        "tour_id": "tour-b0deaacc",
+        "day_number": 9,
+        "title": "Miyajima Island, then Osaka by Night",
+        "body": "Make an early start for Miyajimaguchi and take the short ferry to Miyajima Island.\n\nVisit Itsukushima Shrine, built over the water, and its great torii gate. At high tide the gate seems to float; at low tide you can walk out to it. Explore the old streets and taste momiji manju, small cakes shaped like maple leaves.\n\nReturn to Hiroshima in the afternoon and take the Shinkansen to Osaka, about an hour and a half away.\n\nAfter check-in, walk over to Dotonbori for neon signs, canal views and street food such as takoyaki. This is a full day, with the evening at your own pace.\n\nMeals: Breakfast\n\nOvernight: Hotel Vista Osaka Namba or similar"
+      },
+      {
+        "id": "day-immersive-japan-10",
+        "tour_id": "tour-b0deaacc",
+        "day_number": 10,
+        "title": "Osaka Castle & Departure",
+        "body": "How much you see today depends on your flight. With an evening departure there is time for both visits; with a morning flight, head straight to the airport after breakfast.\n\nVisit Osaka Castle, surrounded by moats, gardens and huge stone walls.\n\nContinue to Kuromon Ichiba Market, close to your hotel, for fresh seafood, local snacks and last-minute shopping.\n\nTravel on to Kansai International Airport for your flight home. Allow about an hour to get there, and be at the airport three hours before an international flight.\n\nMeals: Breakfast"
+      }
+    ],
+    "departureRuns": [
+      {
+        "run": {
+          "first": "2027-01-03",
+          "count": 105,
+          "everyDays": 7,
+          "lengthDays": 9,
+          "idPrefix": "dep-ijp-"
+        },
+        "tour_id": "tour-b0deaacc",
+        "price_cents": 495000,
+        "deposit_cents": 49500,
+        "capacity": 10,
+        "seats_booked": 0,
+        "status": "guaranteed",
+        "created_at": "2026-12-26T00:00:00.000Z"
+      }
+    ],
+    "departure_days": "Every Sunday",
+    "single_supplement_percent": 15,
+    "updated_at": "2026-12-26T00:00:00.000Z"
+  },
+  {
     "id": "tour-immersive-kenya-safari",
     "slug": "immersive-kenya-safari",
     "title": "Immersive Kenya Safari",
@@ -6626,8 +6803,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     subtitle: "Temples, Bullet Trains & Mount Fuji",
     description: "Kyoto's temples and gardens, the neon streets of Tokyo, Mount Fuji, ryokan stays with hot spring baths, and the shinkansen between them.",
     heroImage: "/countries/japan.webp",
-    places: ["Tokyo", "Kyoto", "Nara", "Mount Fuji & Hakone", "Hiroshima & Miyajima"],
-    listWithoutTours: true
+    places: ["Tokyo", "Kyoto", "Nara", "Mount Fuji & Hakone", "Hiroshima & Miyajima", "Osaka"]
   },
 
   // AFRICA

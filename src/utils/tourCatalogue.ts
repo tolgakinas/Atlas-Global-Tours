@@ -59,7 +59,11 @@ export function mergeTourCatalogue(
     const isStaleRailOverride =
       defaultTour.id === 'tour-turkiye-by-rail' &&
       rawOverride?.title === 'Discover Turkiye By Rail';
-    const dataOverride = isStaleRailOverride ? null : rawOverride;
+    // The Japan tour's first admin draft: replaced by the full tour in toursData.ts.
+    // Anything staff save after that carries the new slug and applies as usual.
+    const isJapanDraft =
+      defaultTour.id === 'tour-b0deaacc' && rawOverride?.slug === 'new-tour-b0deaacc';
+    const dataOverride = isStaleRailOverride || isJapanDraft ? null : rawOverride;
     if (!dataOverride) {
       merged.push({
         ...defaultTour,

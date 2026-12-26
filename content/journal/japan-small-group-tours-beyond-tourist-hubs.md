@@ -4,7 +4,7 @@
 
 Look at where the trip sleeps, not at the list of places it visits. A small-group tour that goes beyond the main hubs should spend at least a third of its nights outside Tokyo, Kyoto and Osaka, stay two nights somewhere small, and name the people who will teach, cook or guide you there. If the countryside appears only as day trips, you will see it at its busiest and leave before dinner.
 
-One thing to say first: we do not run a Japan tour at the moment. This is advice, not a sales page, and you can use the checklist with any trip you are considering.
+One thing to say first: our own [Immersive Japan tour](/tours/immersive-japan) is a first-visit route. Seven of its nine nights are in Tokyo, Kyoto and Osaka, with one in a Hakone ryokan and one in Hiroshima, so by the measure above it is not a trip for the countryside. Use the checklist with any trip you are considering, ours included.
 
 ## Why the hubs feel so full
 
