@@ -228,6 +228,9 @@ Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal
 | `public/journal/bran-castle-guide.webp` | DavePrimov | https://app.envato.com/photos/4f14793c-0d9a-493d-a2df-1de2818fd54a (licence 2e3d3c76-7fb5-4f07-89f2-4f6f45880ce8) |
 | `public/journal/bran-castle-guide-courtyard.webp` | esindeniz | https://app.envato.com/photos/1febeb49-7baa-49bd-8721-32cf3c645054 (licence b98fb484-891c-4fa9-ad6a-3183dddc80ce) |
 | `public/journal/bran-castle-guide-peles.webp` | DC_Studio | https://app.envato.com/photos/44bd9ca5-62c6-4d61-a80f-175856c40cb9 (licence d1978baf-537e-4b11-9c4e-8811a5825407) |
+| `public/journal/sarajevo-travel-guide.webp` | SeanPavone | https://app.envato.com/photos/5668d507-0d31-4fb3-b7d9-3c468dc45433 (licence 6f9a6496-0b80-449d-bb09-43a0a8308681) |
+| `public/journal/sarajevo-travel-guide-latin-bridge.webp` | wirestock | https://app.envato.com/photos/2f17714b-b69e-4f68-9b6d-864ca24975c5 (licence ac5099a1-d181-4bdc-854e-fd5ef3fcd231) |
+| `public/journal/sarajevo-travel-guide-old-town.webp` | Pasanheco | https://app.envato.com/photos/ee987b20-af10-47bf-bc50-e2c8babb3ce1 (licence a47fd61c-1b5b-41ad-bce5-1a98c9dea647) |
 | `public/journal/mount-nemrut-visitor-guide.webp` | emirkoo | https://app.envato.com/photos/a42b8dc7-74b4-4311-b547-4f3c06f7addf (licence 56e26c29-55a9-4bd5-9f8d-f2d40c0868b9) |
 | `public/journal/mount-nemrut-visitor-guide-heads.webp` | wirestock | https://app.envato.com/photos/88d8e419-7c5d-43ad-9e92-322d861c4830 (licence 6d39df28-7b98-408e-ab4d-1f3b1304937f) |
 | `public/journal/best-time-to-visit-egypt.webp` | BeeBonnet | https://app.envato.com/photos/011e6c5a-db9e-4a38-91d5-8a54bc254281 (licence 6777613a-1cd7-46b2-b3a1-1488bf8d739f) |

@@ -142,7 +142,7 @@ In Sarajevo's old town, a mosque, a synagogue, an Orthodox church and a Catholic
 
 **Know before you go:** many local guides lived through the siege. Listen first, and ask before you photograph memorials with people at them.
 
-**Go with us:** our [10-day Balkans tour](/tours/immersive-balkans) stops in Sarajevo on the way from Budapest to the Adriatic.
+**Go with us:** our [10-day Balkans tour](/tours/immersive-balkans) stops in Sarajevo on the way from Budapest to the Adriatic. Our [Sarajevo travel guide](/blog/sarajevo-travel-guide) has hours, prices and safety advice.
 
 ## Which city is right for you?
 

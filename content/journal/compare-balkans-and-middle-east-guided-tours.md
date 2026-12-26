@@ -48,7 +48,7 @@ If a family table is the thing you most want, that points you to the Middle East
 
 ### Room for difficult history
 
-Both regions have some. In Sarajevo you stand by the Latin Bridge, where the shot that led to the First World War was fired, in a city that also lived through a siege in the 1990s. In Jordan the conversation may turn to borders, water and refugees. A good guide does not hide from this and does not lecture either. It is fair to ask a company how its guides handle it.
+Both regions have some. In Sarajevo you stand by the Latin Bridge, where the shot that led to the First World War was fired, in a city that also lived through [a siege in the 1990s](/blog/sarajevo-travel-guide). In Jordan the conversation may turn to borders, water and refugees. A good guide does not hide from this and does not lecture either. It is fair to ask a company how its guides handle it.
 
 ## Pace: where the hours really go
 
