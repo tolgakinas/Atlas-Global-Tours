@@ -50,7 +50,7 @@ You cook with a local chef near Ephesus and spend an evening in a meyhane, a tav
 
 ### Vietnam: the best if you like time to yourself
 
-Only two dinners are included, so many evenings are your own. Some people love that. If you do not want to eat alone, choose Egypt.
+Only two dinners are included, so many evenings are your own. Some people love that. If you do not want to eat alone, choose Egypt. For the weather, see the [best time to visit Vietnam](/blog/best-time-to-visit-vietnam).
 
 ### One to think about first: Morocco
 

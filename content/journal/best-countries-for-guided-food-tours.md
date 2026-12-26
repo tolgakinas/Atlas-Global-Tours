@@ -74,3 +74,4 @@ Bring curiosity, comfortable shoes, and a willingness to try the dish that was n
 - [Are Guided Tours Safe Abroad? What to Know](/blog/are-guided-tours-safe-abroad)
 - [Authentic Food Tours Abroad That Feel Local](/blog/authentic-food-tours-abroad)
 - Browse our [small-group tours in Vietnam](/destinations/vietnam)
+- Check the [best time to visit Vietnam](/blog/best-time-to-visit-vietnam), region by region
