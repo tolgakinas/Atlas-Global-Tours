@@ -4285,7 +4285,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
     "meeting_point": "Hotel pickup or central meeting point",
     "activity_level": "Moderate",
     "travel_style": "Small Group Cultural Immersion",
-    "best_time": "July – October & January – March",
+    "best_time": "July – October & January – February",
     "meals_breakfasts": 7,
     "meals_lunches": 8,
     "meals_dinners": 7,
