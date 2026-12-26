@@ -69,6 +69,6 @@ The best festival moments are often quiet ones: a lamp flickering outside a fami
 ## Keep planning
 
 - [India Festival Travel Guide for Meaningful Trips](/blog/india-festival-travel-guide)
-- [A Guide to Moroccan Riads for Thoughtful Travelers](/blog/guide-to-moroccan-riads)
+- [India's Most Meaningful Heritage Experiences](/blog/indias-most-meaningful-heritage-experiences)
 - [Guided Travel Packing Tips for Cultural Journeys](/blog/guided-travel-packing-tips)
-- See the itinerary: [Immersive Morocco](/tours/immersive-morocco)
+- Browse all [small-group tours](/tours) with licensed local guides

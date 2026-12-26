@@ -77,6 +77,6 @@ Choose a celebration that genuinely interests you, arrive with patience, and tra
 ## Keep planning
 
 - [India Festival Guide for Meaningful Travel](/blog/india-festival-guide-meaningful-travel)
-- [A Guide to Moroccan Riads for Thoughtful Travelers](/blog/guide-to-moroccan-riads)
+- [India Food and History Tours That Go Deeper](/blog/india-food-and-history-tours)
 - [Guided Travel Packing Tips for Cultural Journeys](/blog/guided-travel-packing-tips)
-- See the itinerary: [Immersive Morocco](/tours/immersive-morocco)
+- Browse all [small-group tours](/tours) with licensed local guides

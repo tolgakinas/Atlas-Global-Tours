@@ -70,7 +70,7 @@ At Atlas Global Tours, our groups are small, so you have time to get to know the
 
 ## Keep planning
 
-- [A Guide to Moroccan Riads for Thoughtful Travelers](/blog/guide-to-moroccan-riads)
+- [What Do Tour Guides Handle on a Trip?](/blog/what-do-tour-guides-handle)
 - [Guided Travel Packing Tips for Cultural Journeys](/blog/guided-travel-packing-tips)
 - [How to Choose the Best Small Group Guided Tours](/blog/how-to-choose-the-best-small-group-guided-tours)
-- See the itinerary: [Immersive Morocco](/tours/immersive-morocco)
+- Browse all [small-group tours](/tours) with licensed local guides
