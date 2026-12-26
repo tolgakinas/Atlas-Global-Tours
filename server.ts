@@ -609,7 +609,9 @@ async function resolveAuthoritativeOrder(body: Record<string, unknown>): Promise
         const rawOverride = matchedOverride.dataJson as Partial<(typeof TOURS_DATA)[number]>;
         const isStaleRailOverride =
           tour.id === 'tour-turkiye-by-rail' && rawOverride?.title === 'Discover Turkiye By Rail';
-        if (!isStaleRailOverride) {
+        // The Japan tour's first admin draft (see mergeTourCatalogue).
+        const isJapanDraft = tour.id === 'tour-b0deaacc' && rawOverride?.slug === 'new-tour-b0deaacc';
+        if (!isStaleRailOverride && !isJapanDraft) {
           const baseDeps =
             Array.isArray(rawOverride.departuresList) && rawOverride.departuresList.length > 0
               ? rawOverride.departuresList

@@ -67,6 +67,8 @@ export const TOUR_AT_A_GLANCE: Record<string, string> = {
     'A 10-day rail tour of western Türkiye for 1 to 10 people. It runs from Istanbul by high-speed train to Ankara, then Cappadocia, Konya and an overnight train towards Ephesus, followed by Pamukkale, Troy and Gallipoli before returning to Istanbul. Hotels, breakfasts, some dinners, trains, a private bus, entrance fees and local guides are included.',
 
   // Multi-day tours beyond Türkiye
+  'immersive-japan':
+    'A 10-day tour of Japan for up to 10 people: three nights in Tokyo, a ryokan in Hakone, three nights in Kyoto, then Hiroshima, Miyajima and Osaka. It includes a samurai experience, a market visit with sushi making, a sumo show, a tea ceremony, bullet trains between cities, and breakfast every day.',
   'immersive-classic-vietnam':
     'A 10-day tour of Vietnam from north to south for up to 10 people. It covers Hanoi, an overnight cruise in Lan Ha Bay with sea kayaking, imperial Hue, Da Nang, Hoi An, Ho Chi Minh City with the Cu Chi tunnels, and the Mekong Delta. 4-star hotels, two domestic flights, private transport and an English-speaking guide are included.',
   'immersive-kenya-safari':

@@ -278,6 +278,8 @@ export const LEGACY_POST_SLUGS: ReadonlySet<string> = new Set([
  * and /trip/ URLs 301 to the new ones. Image folders keep their old names.
  */
 export const TOUR_SLUG_RENAMES: Record<string, string> = {
+  // The address the admin panel gave the Japan tour while it was a draft.
+  'new-tour-b0deaacc': 'immersive-japan',
   // "Azarbaijan" was a misspelling of Azerbaijan.
   'immersive-georgia-armenia-azarbaijan': 'immersive-georgia-armenia-azerbaijan',
 };

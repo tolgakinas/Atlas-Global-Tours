@@ -252,6 +252,16 @@ export const GEO_COORDINATES: Record<string, GeoEntry> = {
   'cu chi': { lat: 11.1424, lng: 106.4622, country: 'Vietnam', label: 'Cu Chi Tunnels', defaultActivity: 'monument' },
   'mekong delta': { lat: 10.0452, lng: 105.7469, country: 'Vietnam', label: 'Mekong Delta', defaultActivity: 'boat' },
 
+  // === JAPAN ===
+  'tokyo': { lat: 35.6762, lng: 139.6503, country: 'Japan', label: 'Tokyo', defaultActivity: 'culture' },
+  'hakone': { lat: 35.2324, lng: 139.1069, country: 'Japan', label: 'Hakone & Lake Ashi', defaultActivity: 'hiking' },
+  'kyoto': { lat: 35.0116, lng: 135.7681, country: 'Japan', label: 'Kyoto', defaultActivity: 'culture' },
+  'arashiyama': { lat: 35.0094, lng: 135.6668, country: 'Japan', label: 'Arashiyama', defaultActivity: 'hiking' },
+  'nara': { lat: 34.6851, lng: 135.8048, country: 'Japan', label: 'Nara', defaultActivity: 'culture' },
+  'hiroshima': { lat: 34.3955, lng: 132.4536, country: 'Japan', label: 'Hiroshima', defaultActivity: 'monument' },
+  'miyajima': { lat: 34.2960, lng: 132.3198, country: 'Japan', label: 'Miyajima Island', defaultActivity: 'boat' },
+  'osaka': { lat: 34.6937, lng: 135.5023, country: 'Japan', label: 'Osaka', defaultActivity: 'culinary' },
+
   // === SRI LANKA ===
   'colombo': { lat: 6.9271, lng: 79.8612, country: 'Sri Lanka', label: 'Colombo', defaultActivity: 'culture' },
   'negombo': { lat: 7.2083, lng: 79.8358, country: 'Sri Lanka', label: 'Negombo', defaultActivity: 'boat' },

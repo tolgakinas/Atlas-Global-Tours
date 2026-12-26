@@ -168,6 +168,11 @@ export const TOUR_QUESTIONS: Record<string, TourQuestion[]> = {
     { question: LANDMARKS, answer: 'Yes. You see Muscat, Nizwa Fort, Dubai and Abu Dhabi, and also Qalhat, the ruins of a medieval port, the pools of Wadi Bani Khalid and the old fort at Sohar, which shorter trips often skip.' },
     { question: 'Does the tour go inside the Sultan Qaboos Grand Mosque in Muscat?', answer: 'No, you see it from outside only. We meet at 1 pm on day 1, and the mosque closes to visitors at 11 am. To see the interior, arrive in Muscat a day early and go on your own that morning. It is closed to visitors on Fridays, so check the hours first.' },
   ],
+  'immersive-japan': [
+    { question: UNESCO, answer: 'Yes. You visit Kiyomizu-dera, Tenryu-ji and Kinkaku-ji in Kyoto, the Atomic Bomb Dome in Hiroshima and Itsukushima Shrine on Miyajima, all UNESCO World Heritage sites. The local experiences are hands-on: samurai training, sushi making, a sumo show and a tea ceremony.' },
+    { question: 'Will I see Mount Fuji on this tour?', answer: 'On a clear day, yes, from the Hakone Ropeway and Lake Ashi on day 4. The mountain is often behind cloud, most of all in summer, so nobody can promise it. The colder, drier months usually give the clearest views.' },
+    { question: 'Do I need experience for the samurai and sushi sessions?', answer: 'No. Both are made for beginners and led by an instructor. Tell us before you travel if you do not eat raw fish, so we can ask for another filling.' },
+  ],
   'immersive-classic-vietnam': [
     { question: UNESCO, answer: 'Yes. You visit the Imperial Citadel of Hue and the old town of Hoi An, both UNESCO sites. In Hanoi you taste tea in a traditional tea house and eat your way through the Old Quarter on a street food tour.' },
     { question: 'Is this tour right for travelers who want knowledgeable local guides?', answer: 'Yes. An English-speaking local tour leader travels with the group, and licensed local guides join at the sights, from Hanoi’s Temple of Literature to the Cu Chi Tunnels.' },
