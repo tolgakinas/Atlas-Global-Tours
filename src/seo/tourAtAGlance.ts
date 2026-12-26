@@ -68,7 +68,7 @@ export const TOUR_AT_A_GLANCE: Record<string, string> = {
 
   // Multi-day tours beyond Türkiye
   'immersive-japan':
-    'A 10-day tour of Japan for up to 10 people: three nights in Tokyo, a ryokan in Hakone, three nights in Kyoto, then Hiroshima, Miyajima and Osaka. It includes a samurai experience, a market visit with sushi making, a sumo show, a tea ceremony, bullet trains between cities, and breakfast every day.',
+    'A 10-day small group tour of Japan for up to 10 people, from Tokyo to Hakone, Kyoto, Hiroshima, Miyajima and Osaka. It includes a samurai experience, a market visit with sushi making, a sumo show, a tea ceremony, a ryokan night, bullet train tickets and daily breakfast. It suits first-time visitors and departs every Sunday.',
   'immersive-classic-vietnam':
     'A 10-day tour of Vietnam from north to south for up to 10 people. It covers Hanoi, an overnight cruise in Lan Ha Bay with sea kayaking, imperial Hue, Da Nang, Hoi An, Ho Chi Minh City with the Cu Chi tunnels, and the Mekong Delta. 4-star hotels, two domestic flights, private transport and an English-speaking guide are included.',
   'immersive-kenya-safari':

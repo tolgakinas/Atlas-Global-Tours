@@ -36,6 +36,11 @@ function includesTransfers(tour: Pick<Tour, 'includes'>): boolean {
   return (tour.includes || []).some((item) => /airport|transfer/i.test(item));
 }
 
+/** The tour's own exclusions say that the transfer on departure is not included. */
+function transfersOnArrivalOnly(tour: Pick<Tour, 'excludes'>): boolean {
+  return (tour.excludes || []).some((item) => /airport transfer.*departure/i.test(item));
+}
+
 function isTurkeyOnly(tour: Pick<Tour, 'countries'>): boolean {
   const countries = tour.countries || [];
   return countries.length > 0 && countries.every((c) => /^t[üu]rki?ye$|^turkey$/i.test(c.trim()));
@@ -86,7 +91,7 @@ export function buildTourFaq(tour: Tour, options: TourFaqOptions): TourFaqEntry[
         question: 'Where does the tour start, and are airport transfers included?',
         category: 'Arrival & Logistics',
         answer: includesTransfers(tour)
-          ? `${meetingSentence}You meet your guide and fellow travelers for a welcome briefing on day 1. Airport transfers are included, as listed in the inclusions.`
+          ? `${meetingSentence}You meet your guide and fellow travelers for a welcome briefing on day 1. ${transfersOnArrivalOnly(tour) ? 'The airport transfer on arrival is included; the transfer on departure is not.' : 'Airport transfers are included, as listed in the inclusions.'}`
           : `${meetingSentence}You meet your guide and fellow travelers for a welcome briefing on day 1. Airport transfers are not part of this tour's inclusions; contact us if you would like us to arrange one.`,
       };
 

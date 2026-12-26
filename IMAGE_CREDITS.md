@@ -315,11 +315,6 @@ The photos in `public/images/booking-resources/` are cropped copies of photos al
 | `public/journal/balkans-small-group-tours-with-local-guides-belgrade.webp` | a_medvedkov | https://app.envato.com/photos/ffd7bdbe-e367-4b2a-b27a-552272c06823 (licence 7b53aeb2-43a5-4956-9728-f9603c2f2d3b) |
 | `public/journal/balkans-small-group-tours-with-local-guides-kotor.webp` | anita_bonita | https://app.envato.com/photos/754ccdcc-1c22-44e2-9030-99a04ed58cd7 (licence 9a0e633d-6982-4b8b-9511-40619742d6bb) |
 
-## Japan tour page
-
-The `-880.webp` files in `public/images/japan/` are smaller copies of the `japan-*.webp` Envato photos in
-`public/images/envato/`; see their entries above.
-
 ## World map (destinations page)
 
 `public/images/world-map.svg` is drawn from Natural Earth 1:110m land data (public domain), via the `world-atlas` package.
