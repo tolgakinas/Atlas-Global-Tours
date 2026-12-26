@@ -4,7 +4,7 @@
 
 Yes. Several kinds of small-group tour cross the Balkans with local guides, and ours is one of them: 10 days from Budapest to Kotor, with a maximum of 10 travelers. The useful question is which kind of "local guide" you get. On most multi-country trips, one guide travels with the group, and guided walks explain the main cities. Nobody is local to five countries at once.
 
-That matters here more than in most places. Within a few days you hear about the same empire, the same war or the same coffee from a different side. Who tells the story changes the story.
+This is more important here than in most places. Within a few days you hear about the same empire, the same war or the same coffee from a different side.
 
 ## Three ways a tour can be guided
 

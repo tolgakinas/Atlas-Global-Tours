@@ -2,7 +2,7 @@
 
 > Morocco in February 2027 falls almost entirely in Ramadan. See the weather by city, what stays open, how meals work, and who should choose another month.
 
-**In 2027, most of February falls in Ramadan, which is expected to run from about February 8 to March 9.** You can still have a wonderful trip, but the days follow a different rhythm. If you want the usual lunch stops and long opening hours, travel in the first week of February or wait until the middle of March.
+**In 2027, most of February falls in Ramadan, which is expected to run from about February 8 to March 9.** You can still have a wonderful trip, but the days run on a different schedule. If you want the usual lunch stops and long opening hours, travel in the first week of February or wait until the middle of March.
 
 The weather is kind. Marrakech averages 70°F (21°C) in the afternoon, a little warmer than in January, though nights are still cold.
 

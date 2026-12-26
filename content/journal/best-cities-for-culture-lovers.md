@@ -88,7 +88,7 @@ The Acropolis is the reason to come, and the [Acropolis Museum](https://www.thea
 
 ## 6. Fes, Morocco
 
-Fes is not a museum of a medieval city. It is one, still working. The medina was [founded in the ninth century](https://whc.unesco.org/en/list/170/), and its lanes are too narrow for cars, so goods still move by donkey and handcart.
+Fes is a medieval city that is still working. The medina was [founded in the ninth century](https://whc.unesco.org/en/list/170/), and its lanes are too narrow for cars, so goods still move by donkey and handcart.
 
 ![Round stone vats of dye at a leather tannery in Fes](/images/envato/fes-tannery.webp)
 
@@ -102,7 +102,7 @@ Fes is not a museum of a medieval city. It is one, still working. The medina was
 
 ## 7. Mexico City, Mexico
 
-The Spanish built Mexico City [on the ruins of Tenochtitlan](https://whc.unesco.org/en/list/412/), the Aztec capital, and the older city keeps showing through. The remains of the Templo Mayor sit right beside the cathedral.
+The Spanish built Mexico City [on the ruins of Tenochtitlan](https://whc.unesco.org/en/list/412/), the Aztec capital, and you can still see parts of the older city. The remains of the Templo Mayor sit right beside the cathedral.
 
 **Do not miss:** the National Museum of Anthropology. Allow at least half a day. Then see Diego Rivera's murals, and eat at a market.
 
