@@ -128,7 +128,7 @@ Hanoi's culture is on the pavement. People eat, trade, play chess and drink coff
 
 **Know before you go:** to cross the road, walk slowly and steadily and let the scooters go around you. It feels wrong. It works.
 
-**Go with us:** our [10-day Vietnam tour](/tours/immersive-classic-vietnam) starts here, with the Temple of Literature, a tea house and a guided street food evening.
+**Go with us:** our [10-day Vietnam tour](/tours/immersive-classic-vietnam) starts here, with the Temple of Literature, a tea house and a guided street food evening. See the [best time to visit Vietnam](/blog/best-time-to-visit-vietnam) before you pick a date.
 
 ## 10. Sarajevo, Bosnia and Herzegovina
 

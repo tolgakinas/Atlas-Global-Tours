@@ -385,7 +385,7 @@
   },
   "best-countries-for-guided-food-tours": {
     "publishedAt": "2026-09-10T09:00:00.000Z",
-    "updatedAt": "2026-12-13T09:00:00.000Z"
+    "updatedAt": "2026-12-26T03:25:00.000Z"
   },
   "cultural-travel-guide-for-beginners": {
     "publishedAt": "2026-09-09T09:00:00.000Z",
@@ -729,11 +729,11 @@
   },
   "best-cities-for-culture-lovers": {
     "publishedAt": "2026-12-24T02:40:00.000Z",
-    "updatedAt": "2026-12-24T02:40:00.000Z"
+    "updatedAt": "2026-12-26T03:25:00.000Z"
   },
   "solo-cultural-tours-over-60": {
     "publishedAt": "2026-12-24T03:00:00.000Z",
-    "updatedAt": "2026-12-26T02:47:00.000Z"
+    "updatedAt": "2026-12-26T03:25:00.000Z"
   },
   "karahan-tepe-visitor-guide": {
     "publishedAt": "2026-12-24T04:30:00.000Z",
@@ -838,5 +838,9 @@
   "cultural-tours-by-age": {
     "publishedAt": "2026-12-26T02:45:00.000Z",
     "updatedAt": "2026-12-26T02:45:00.000Z"
+  },
+  "best-time-to-visit-vietnam": {
+    "publishedAt": "2026-12-26T03:25:00.000Z",
+    "updatedAt": "2026-12-26T03:25:00.000Z"
   }
 }
