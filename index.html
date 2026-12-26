@@ -160,6 +160,10 @@
     <script type="module" src="/src/main.tsx"></script>
     <!-- TrustedSite Certified Secure / McAfee SECURE Trustmark Script -->
     <script type="text/javascript" src="https://cdn.ywxi.net/js/1.js" async></script>
+    <!-- Metricool web analytics. Starts only when the visitor has accepted statistics (window.agtConsent is
+         set in server/googleTag.ts; src/utils/cookieConsent.ts calls startMetricool on "Accept"). It sends the
+         full page address, so it is skipped when Stripe returns a customer with the payment's client secret in the URL. -->
+    <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}function startMetricool(){if(window.metricoolStarted||location.search.indexOf("client_secret")>=0)return;window.metricoolStarted=true;loadScript(function(){beTracker.t({hash:"68bf6c0aa40c41346caacf7d0d1df684"})})}if(window.agtConsent==="granted")startMetricool();</script>
   </body>
 </html>
 
