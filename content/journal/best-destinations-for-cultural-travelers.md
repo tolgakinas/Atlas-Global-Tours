@@ -91,7 +91,7 @@ Oman is ideal for travelers who prefer cultural immersion without large crowds. 
 
 [The Balkans](/tours/immersive-balkans) are not a single cultural experience, which is exactly why they are so rewarding. In countries such as Albania, North Macedonia, Kosovo, Montenegro, Bosnia and Herzegovina, Serbia, and Croatia, Ottoman, Austro-Hungarian, Roman, Slavic, Orthodox, Catholic, and Muslim influences meet in food, architecture, and everyday life.
 
-This region suits travelers who enjoy complexity and conversation. A local guide is particularly valuable here, not to simplify the past, but to explain it with care and context. The result is a journey shaped by living cultures rather than a single historical narrative.
+This region suits travelers who enjoy complexity and conversation. A local guide is particularly valuable here, not to simplify the past, but to explain it with care and context. The result is a journey shaped by living cultures rather than a single historical narrative. Farther north, Romania adds Saxon towns and painted monasteries, and our [Bran Castle guide](/blog/bran-castle-guide) separates its real history from the Dracula legend.
 
 ## Choose Cultural Depth, Not Just Famous Sights
 

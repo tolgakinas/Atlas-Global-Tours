@@ -54,7 +54,7 @@ Armenia has a remarkable ability to surprise travelers. [Medieval monasteries](/
 
 ### 11. The Balkans
 
-The Balkans are best approached as a region rather than a quick checklist of capitals. Historic towns, Ottoman and Austro-Hungarian influences, mountain roads, coastal scenery, and distinct culinary traditions create rewarding contrasts from one border to the next. For solo travelers, a [multi-country small-group journey](/blog/balkans-small-group-journeys) removes the friction of coordinating routes, currencies, and crossing points, while leaving plenty of room to savor the places in between.
+The Balkans are best approached as a region rather than a quick checklist of capitals. Historic towns, Ottoman and Austro-Hungarian influences, mountain roads, coastal scenery, and distinct culinary traditions create rewarding contrasts from one border to the next. For solo travelers, a [multi-country small-group journey](/blog/balkans-small-group-journeys) removes the friction of coordinating routes, currencies, and crossing points, while leaving plenty of room to savor the places in between. If Romania is on your list, read [the truth about Bran Castle and Dracula](/blog/bran-castle-guide) first.
 
 ### 12. Greece
 

@@ -225,6 +225,9 @@ Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal
 | `public/journal/georgian-food-and-wine-guide.webp` | LightFieldStudios | https://app.envato.com/photos/1f080d53-0648-4b0c-b91a-fb494aaffca2 (licence 5d44c31e-89c0-4b9b-ba44-f45d4b1d624f) |
 | `public/journal/georgian-food-and-wine-guide-khinkali.webp` | dmitrytph | https://app.envato.com/photos/adf8c782-4671-430e-a10f-407ea55750c1 (licence 164d4631-ae85-4491-a719-2df2527164cb) |
 | `public/journal/georgian-food-and-wine-guide-churchkhela.webp` | akophotography | https://app.envato.com/photos/09808d96-434b-417f-baaf-7b82af10cb74 (licence 29877462-d25e-4e74-9735-00204079560a) |
+| `public/journal/bran-castle-guide.webp` | DavePrimov | https://app.envato.com/photos/4f14793c-0d9a-493d-a2df-1de2818fd54a (licence 2e3d3c76-7fb5-4f07-89f2-4f6f45880ce8) |
+| `public/journal/bran-castle-guide-courtyard.webp` | esindeniz | https://app.envato.com/photos/1febeb49-7baa-49bd-8721-32cf3c645054 (licence b98fb484-891c-4fa9-ad6a-3183dddc80ce) |
+| `public/journal/bran-castle-guide-peles.webp` | DC_Studio | https://app.envato.com/photos/44bd9ca5-62c6-4d61-a80f-175856c40cb9 (licence d1978baf-537e-4b11-9c4e-8811a5825407) |
 | `public/journal/mount-nemrut-visitor-guide.webp` | emirkoo | https://app.envato.com/photos/a42b8dc7-74b4-4311-b547-4f3c06f7addf (licence 56e26c29-55a9-4bd5-9f8d-f2d40c0868b9) |
 | `public/journal/mount-nemrut-visitor-guide-heads.webp` | wirestock | https://app.envato.com/photos/88d8e419-7c5d-43ad-9e92-322d861c4830 (licence 6d39df28-7b98-408e-ab4d-1f3b1304937f) |
 | `public/journal/best-time-to-visit-egypt.webp` | BeeBonnet | https://app.envato.com/photos/011e6c5a-db9e-4a38-91d5-8a54bc254281 (licence 6777613a-1cd7-46b2-b3a1-1488bf8d739f) |

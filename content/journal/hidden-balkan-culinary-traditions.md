@@ -6,7 +6,7 @@ A clay pot lifted from embers, a table set beneath grapevines, a host insisting 
 
 ## Why Balkan Food Is More Than a Checklist of Dishes
 
-The Balkans are not one culinary destination with one neat food identity. Albania, Bosnia and Herzegovina, Bulgaria, Croatia, Montenegro, North Macedonia, Serbia, Slovenia, Kosovo, Romania, and parts of Greece and [Türkiye](/destinations/turkiye) share histories and ingredients, yet each region has its own rhythms. Ottoman, Austro-Hungarian, Venetian, Slavic, Mediterranean, and pastoral influences meet here, often in the same meal.
+The Balkans are not one culinary destination with one neat food identity. Albania, Bosnia and Herzegovina, Bulgaria, Croatia, Montenegro, North Macedonia, Serbia, Slovenia, Kosovo, [Romania](/blog/bran-castle-guide), and parts of Greece and [Türkiye](/destinations/turkiye) share histories and ingredients, yet each region has its own rhythms. Ottoman, Austro-Hungarian, Venetian, Slavic, Mediterranean, and pastoral influences meet here, often in the same meal.
 
 That complexity is exactly what makes the region so rewarding for culturally curious travelers. You may recognize grilled meats, flaky pies, yogurt, peppers, beans, and coffee across borders. But preparation changes from village to village: the cheese may come from a nearby mountain pasture, the pastry may be stretched by hand, and the pepper preserve may carry a family’s preferred balance of smoke, sweetness, and heat.
 
