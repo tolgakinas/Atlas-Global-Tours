@@ -69,7 +69,7 @@
   },
   "/sitemap": {
     "updated": "2026-12-26",
-    "hash": "ad80dc23cba69de9"
+    "hash": "496778f4a97f007a"
   },
   "/tours/istanbul-small-group-city-and-secret-streets-tour-with-guide": {
     "updated": "2026-12-25",
@@ -255,6 +255,10 @@
     "updated": "2026-12-25",
     "hash": "9b21a3ac6ce5a288"
   },
+  "/destinations/japan": {
+    "updated": "2026-12-26",
+    "hash": "1a8e98b011ea0276"
+  },
   "/destinations/jordan": {
     "updated": "2026-12-25",
     "hash": "fd7703ae6b376833"
@@ -286,10 +290,6 @@
   "/destinations/sri-lanka": {
     "updated": "2026-12-26",
     "hash": "490168d36cbe6b9f"
-  },
-  "/destinations/japan": {
-    "updated": "2026-12-26",
-    "hash": "1a8e98b011ea0276"
   },
   "/destinations/egypt": {
     "updated": "2026-12-25",
