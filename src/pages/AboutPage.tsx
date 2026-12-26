@@ -136,15 +136,15 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          {/* Photos of our own groups */}
+          {/* Photos */}
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:mt-16">
             {ABOUT_CULTURE.photos.map((photo) => (
               <figure key={photo.src}>
                 <img
                   src={photo.src}
                   alt={photo.alt}
-                  width={720}
-                  height={480}
+                  width={1600}
+                  height={1067}
                   loading="lazy"
                   className="aspect-[3/2] w-full object-cover"
                 />

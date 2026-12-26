@@ -774,7 +774,7 @@ function aboutBody(): string {
     `<h2>${esc(ABOUT_CULTURE.eyebrow)}: ${esc(ABOUT_CULTURE.heading)}</h2>` +
     `<p><strong>${esc(ABOUT_CULTURE.statement)}</strong></p><p>${esc(ABOUT_CULTURE.text)}</p>` +
     ABOUT_CULTURE.photos
-      .map((p) => `<figure><img src="${p.src}" alt="${esc(p.alt)}" width="720" height="480" loading="lazy"><figcaption>${esc(p.caption)}</figcaption></figure>`)
+      .map((p) => `<figure><img src="${p.src}" alt="${esc(p.alt)}" width="1600" height="1067" loading="lazy"><figcaption>${esc(p.caption)}</figcaption></figure>`)
       .join('') +
     `<h3>${esc(ABOUT_CULTURE.valuesHeading)}</h3><dl>${ABOUT_CULTURE.values.map((v) => `<dt>${esc(v.name)}</dt><dd>${esc(v.text)}</dd>`).join('')}</dl>` +
     `<h3>Our mission</h3><p>${esc(ABOUT_CULTURE.mission)}</p>` +

@@ -55,17 +55,17 @@ export const ABOUT_CULTURE = {
   heading: 'Gathering Moments.',
   statement: 'We plan every route with care, then leave room for the moments nobody can plan.',
   text: "It might be a seat at a family's table, a second glass of tea, or a last dinner where people who arrived as strangers say goodbye as friends. We choose our guides, our pace and the size of our groups to make room for moments like these.",
-  /** Our own groups, not stock photos: keep it that way when changing them. */
+  /** Licensed Envato photos (IMAGE_CREDITS.md): never caption them as our own groups. */
   photos: [
     {
-      src: '/images/tours/immersive-eastern-turkiye/atlas-global-tours-group-celebrating-the-final-day-dinner-together.webp',
-      alt: 'Atlas Global Tours group and their guide smiling around a table at the final-day dinner',
-      caption: 'The final-day dinner on one of our Türkiye tours.',
+      src: '/images/envato/mint-tea-tiles.webp',
+      alt: 'Mint tea poured from a silver teapot into glasses on a blue-tiled table',
+      caption: 'A second glass of tea.',
     },
     {
-      src: '/images/tours/immersive-eastern-turkiye/tour-group-in-headscarves-posing-inside-hagia-sophia-with-their-guide.webp',
-      alt: 'Three travellers in headscarves with their guide under the chandeliers of Hagia Sophia',
-      caption: 'Three of our travellers with their guide inside Hagia Sophia, Istanbul.',
+      src: '/images/envato/terrace-dinner.webp',
+      alt: 'Four people raising their glasses over a candlelit dinner on an arched terrace',
+      caption: 'A long dinner nobody wants to end.',
     },
   ],
   mission:
