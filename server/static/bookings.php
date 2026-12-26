@@ -7,7 +7,7 @@
  *   POST  /api/db/bookings              save a new booking
  *   POST  /api/db/bookings/sync         the bookings this browser or user may see
  *   POST  /api/db/bookings/lookup       open a booking elsewhere, with an emailed code
- *   PATCH /api/db/bookings/<reference>  change a booking
+ *   PATCH /api/db/bookings/<reference>  change a booking, or delete a cancelled one with remove: true (admin)
  *   POST  /api/db/trips                 hotels, meeting point and guide of a departure (staff)
  *   POST  /api/db/desk                  save or remove an enquiry, departure, guide, email template (staff) or advisor (admin)
  *   POST  /api/db/message               email the person of an enquiry or booking (staff)
@@ -78,6 +78,7 @@ function forget_health_notes($file, $record) {
     $booking = $record['booking'];
     if (!empty($record['healthNotesRemoved']) || strtotime($booking['departureDate'] . 'T00:00:00Z') > time() - 60 * 86400) return $record;
     return change_record($file, function ($record) {
+        if ($record === null) return null;
         unset($record['booking']['dietaryNotes']);
         // Travellers write about their health in emails too; those stay in the mailbox only.
         if (isset($record['booking']['staffMessages'])) {
@@ -177,13 +178,16 @@ try {
         }
         $conflict = false;
         $new = false;
-        $record = change_record(booking_file($reference, $booking['leadEmail']), function ($record) use ($booking, $key, $staff, $user, &$conflict, &$new) {
+        $file = booking_file($reference, $booking['leadEmail']);
+        $record = change_record($file, function ($record) use ($file, $booking, $key, $staff, $user, &$conflict, &$new) {
+            if ($record === null && is_file(deleted_file($file))) return null;
             $new = $record === null;
             if ($new) return add_key(array('keys' => array(), 'booking' => $booking), $key);
             // Sending it again changes nothing; only its own browser gets an answer.
             $conflict = !$staff && !has_key($record, $key) && !($user !== null && owned_by($record['booking'], $user));
             return null;
         });
+        if ($record === null) send_json(410, array('ok' => false, 'error' => 'This booking was deleted by our team. Please contact us if you have questions.'));
         if ($conflict) send_json(409, array('ok' => false, 'error' => 'This booking is already saved.'));
         if ($new) queue_booking($record['booking'], true, $cfg['mode']);
         conversions_after_answer();
@@ -194,11 +198,14 @@ try {
         reminders_after_answer();
         $found = array();
         $missing = array();
+        $deleted = array();
         foreach (isset($body['bookings']) && is_array($body['bookings']) ? array_slice($body['bookings'], 0, 50) : array() as $ask) {
             if (!is_array($ask) || !$isRef(isset($ask['reference']) ? $ask['reference'] : null)) continue;
             $file = booking_file($ask['reference'], $text($ask, 'email', 254));
             $record = read_record($file);
-            if ($record === null) {
+            if ($record === null && is_file(deleted_file($file))) {
+                $deleted[] = $ask['reference'];
+            } elseif ($record === null) {
                 $missing[] = $ask['reference'];
             } elseif (has_key($record, isset($ask['accessKey']) ? $ask['accessKey'] : '')) {
                 $found[$file] = $record;
@@ -207,12 +214,13 @@ try {
         if ($user !== null) {
             foreach (all_bookings() as $file => $record) {
                 if ($staff) $record = forget_health_notes($file, $record);
+                if ($record === null) continue;
                 if ($staff || owned_by($record['booking'], $user)) $found[$file] = $record;
             }
         }
         $desk = $staff ? array('inquiries' => array_map(function ($i) { return array_merge($i, array('status' => !empty($i['status']) ? $i['status'] : 'new')); }, desk_records('inquiry')), 'departures' => desk_records('departure'), 'guides' => desk_records('guide'), 'templates' => desk_records('template'),
             'advisors' => $role === 'admin' ? desk_records('advisor') : array()) : null;
-        send_json(200, array('ok' => true, 'role' => $role, 'advisor' => $advisor, 'missing' => $missing, 'trips' => $staff ? desk_records('trip') : array(), 'desk' => $desk,
+        send_json(200, array('ok' => true, 'role' => $role, 'advisor' => $advisor, 'missing' => $missing, 'deleted' => $deleted, 'trips' => $staff ? desk_records('trip') : array(), 'desk' => $desk,
             'bookings' => array_map(function ($record) use ($staff) { return booking_for($record, $staff); }, array_values($found))));
     }
 
@@ -624,6 +632,14 @@ try {
     if (!$owner && !$staff) send_json(403, array('ok' => false, 'error' => 'Please open your booking again to change it.'));
     if ($record === null) send_json(404, array('ok' => false, 'error' => 'This booking could not be found.'));
 
+    if (!empty($body['remove'])) {
+        if ($role !== 'admin') send_json(403, array('ok' => false, 'error' => 'Only an admin can delete a booking.'));
+        $problem = delete_booking($file, !empty($body['evenIfPaid']));
+        if ($problem !== '') send_json(409, array('ok' => false, 'error' => $problem));
+        error_log('[bookings.php] ' . strtoupper($path) . ' was deleted by ' . $user['email']);
+        send_json(200, array('ok' => true, 'deleted' => true));
+    }
+
     $in = clean_tree($body);
     $names = array('dietaryNotes', 'specialRequests', 'emergencyContactName', 'emergencyContactPhone', 'travellers', 'flightDetails');
     if ($staff) array_push($names, 'assignedGuide', 'internalNotes');
@@ -669,9 +685,11 @@ try {
     }
     $before = $record['booking'];
     $record = change_record($file, function ($record) use ($changes, $payment) {
+        if ($record === null) return null;
         $record['booking'] = array_merge($record['booking'], $changes, $payment, array('updatedAt' => gmdate('c')));
         return $record;
     });
+    if ($record === null) send_json(404, array('ok' => false, 'error' => 'This booking could not be found.'));
     // The first payment of a booking makes it a sale.
     if ($payment) {
         queue_booking($record['booking'], false, $cfg['mode']);
