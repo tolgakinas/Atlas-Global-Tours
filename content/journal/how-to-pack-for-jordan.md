@@ -34,7 +34,9 @@ A second pair of sandals is ideal for the Dead Sea, hotel downtime, and warmer e
 
 ## The Essentials That Earn Their Space
 
-A few small items make a noticeable difference in Jordan. Pack a compact daypack for water, sunscreen, a light layer, sunglasses, and your camera or phone. A crossbody bag or secure belt bag can be helpful in busy markets and airports, though Jordan is generally regarded as a comfortable destination for [organized travel](/blog/are-guided-tours-safe-abroad).
+A few small items make a noticeable difference in Jordan. Pack a compact daypack for water, sunscreen, a light layer, sunglasses, and your camera or phone. A crossbody bag or secure belt bag can be helpful in busy markets and airports.
+
+Before you book, read the current travel advice as well. As of December 2026, the US State Department rates Jordan [Level 3, "Reconsider travel"](https://travel.state.gov/en/international-travel/travel-advisories/jordan.html), because of terrorism and armed conflict, and some border areas are Level 4. We explain what that means in [Is Jordan Safe for Couples?](/blog/is-jordan-safe-for-couples), and our guide to [safety on guided tours](/blog/are-guided-tours-safe-abroad) lists what to ask a tour company.
 
 Bring sunscreen with high SPF, lip balm with sun protection, and sunglasses with good UV coverage. The dry air, strong light, and time spent outdoors can catch even experienced travelers off guard. A wide-brimmed hat is useful, but a baseball cap or packable sun hat works well if you prefer something less bulky.
 
