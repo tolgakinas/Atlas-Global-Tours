@@ -32,7 +32,9 @@ If you care about authenticity, this is one of the strongest arguments for choos
 
 ### Comfort matters in a destination with many moving parts
 
-Oman is safe and welcoming, but it still requires practical decisions around transport, timing, regional sequencing, weather, and hotel selection. The right tour makes those decisions for you without over-managing the trip.
+Omanis are known for welcoming guests, but a trip here takes practical decisions about transport, timing, the order of regions, weather, and hotels. The right tour makes those decisions for you without over-managing the trip.
+
+Read the travel advice before you book. As of December 2026, the US State Department rates Oman [Level 3, "Reconsider travel"](https://travel.state.gov/en/international-travel/travel-advisories/oman.html), because of the risk of armed conflict and terrorism. Check your own government's page too, and make sure your insurance covers the trip.
 
 Instead of spending your energy comparing routes, wondering whether a desert camp is worth it, or trying to judge how ambitious to make a mountain day, you can focus on being present. For many travelers, that peace of mind is what makes a more ambitious destination enjoyable.
 
