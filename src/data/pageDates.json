@@ -1,7 +1,7 @@
 {
   "/": {
     "updated": "2026-12-26",
-    "hash": "fde8b4d8bfc0edb0"
+    "hash": "e51b344ded0e81ad"
   },
   "/tours": {
     "updated": "2026-12-25",
@@ -17,11 +17,11 @@
   },
   "/blog": {
     "updated": "2026-12-26",
-    "hash": "a94ee37f190d724e"
+    "hash": "1174711786809652"
   },
   "/pdf": {
     "updated": "2026-12-26",
-    "hash": "a36cac6619f99d15"
+    "hash": "d0fbacfc2263b27a"
   },
   "/booking-resources": {
     "updated": "2026-12-24",
@@ -65,7 +65,7 @@
   },
   "/sitemap": {
     "updated": "2026-12-26",
-    "hash": "1cf7a37809d96969"
+    "hash": "37fedfc1db39f37b"
   },
   "/tours/istanbul-small-group-city-and-secret-streets-tour-with-guide": {
     "updated": "2026-12-25",
@@ -184,8 +184,8 @@
     "hash": "04a48bb3ee7b3b77"
   },
   "/tours/immersive-transylvania": {
-    "updated": "2026-12-25",
-    "hash": "8b8cd5ad31ba1e9e"
+    "updated": "2026-12-26",
+    "hash": "dc14ed414237e324"
   },
   "/tours/immersive-tunisia": {
     "updated": "2026-12-25",
@@ -228,8 +228,8 @@
     "hash": "de438b2cc9879e5a"
   },
   "/destinations/romania": {
-    "updated": "2026-12-25",
-    "hash": "9227b1f635786612"
+    "updated": "2026-12-26",
+    "hash": "e2ca55ba212f4b7b"
   },
   "/destinations/bosnia": {
     "updated": "2026-12-25",

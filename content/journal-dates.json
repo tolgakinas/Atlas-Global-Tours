@@ -137,7 +137,7 @@
   },
   "best-destinations-for-solo-travelers": {
     "publishedAt": "2026-11-11T09:00:00.000Z",
-    "updatedAt": "2026-12-13T09:00:00.000Z"
+    "updatedAt": "2026-12-26T04:00:00.000Z"
   },
   "morocco-tour-reviews": {
     "publishedAt": "2026-11-10T09:00:00.000Z",
@@ -329,7 +329,7 @@
   },
   "hidden-balkan-culinary-traditions": {
     "publishedAt": "2026-09-24T09:00:00.000Z",
-    "updatedAt": "2026-12-13T09:00:00.000Z"
+    "updatedAt": "2026-12-26T04:00:00.000Z"
   },
   "morocco-riad-review": {
     "publishedAt": "2026-09-23T09:00:00.000Z",
@@ -397,7 +397,7 @@
   },
   "best-destinations-for-cultural-travelers": {
     "publishedAt": "2026-09-07T09:00:00.000Z",
-    "updatedAt": "2026-12-26T03:35:00.000Z"
+    "updatedAt": "2026-12-26T04:00:00.000Z"
   },
   "hidden-gems-guided-itineraries": {
     "publishedAt": "2026-09-06T09:00:00.000Z",
@@ -854,5 +854,9 @@
   "georgian-food-and-wine-guide": {
     "publishedAt": "2026-12-26T03:55:00.000Z",
     "updatedAt": "2026-12-26T03:55:00.000Z"
+  },
+  "bran-castle-guide": {
+    "publishedAt": "2026-12-26T04:00:00.000Z",
+    "updatedAt": "2026-12-26T04:00:00.000Z"
   }
 }

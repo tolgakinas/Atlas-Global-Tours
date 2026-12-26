@@ -105,6 +105,14 @@ const TOUR_TRAVEL_ADVICE: Record<string, TourTravelAdvice> = {
     ],
     links: [...OMAN_LINKS, ...UAE_LINKS, { label: 'Ask us about your dates', href: '/contact' }],
   },
+  'immersive-transylvania': {
+    title: 'Peleș Castle is closed on some dates',
+    paragraphs: [
+      'Day 7 of this tour is a Saturday, when Peleș Castle is normally open. According to the museum, it is closed on Saturday, January 2, 2027, which is Day 7 of the December 27, 2026 departure.',
+      'In 2026 the castle also closed from November 2 to December 1 for cleaning. The 2027 dates are not confirmed, but a similar closing would affect the departures from October 31 to November 21, 2027. If Peleș matters to you, ask us about your date before you book.',
+    ],
+    links: [{ label: 'Our guide to Bran and Peleș castles', href: '/blog/bran-castle-guide' }],
+  },
   'immersive-tunisia': {
     title: 'Check travel advice for Day 6',
     paragraphs: [
