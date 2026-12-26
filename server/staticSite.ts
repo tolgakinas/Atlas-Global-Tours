@@ -13,6 +13,7 @@
  * Used only by vite.config.ts. The Express server renders the same meta on
  * request (server/seo.ts), so both deployments answer alike.
  */
+import { ADVISOR_PAGE_COPY } from '../src/data/advisorPageContent.ts';
 import { PDF_PAGE_COPY } from '../src/data/pdfPageContent.ts';
 import { BOOKING_FAQS, BOOKING_FAQ_HEADING, BOOKING_RESOURCES_COPY, RESOURCE_CARDS, RESOURCE_SECTIONS } from '../src/data/bookingResources.ts';
 import { articlePdfPath, byPdfUpdate } from '../src/utils/articlePdf.ts';
@@ -929,6 +930,9 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
     return { heading: titleHeading, content: intro + (items ? `<ul>${items}</ul>` : '') };
   }
   if (path === '/booking-resources') return { heading: BOOKING_RESOURCES_COPY.heading, content: bookingResourcesBody() };
+  if (path === '/advisor') {
+    return { heading: ADVISOR_PAGE_COPY.heading, content: `<p>${esc(ADVISOR_PAGE_COPY.intro)}</p><p>${esc(ADVISOR_PAGE_COPY.register)}</p>` };
+  }
   if (path === '/pdf') {
     const items = [...input.posts].sort(byPdfUpdate)
       .map((p) => {

@@ -39,6 +39,10 @@
     "updated": "2026-12-22",
     "hash": "579fb75e372a2fcc"
   },
+  "/advisor": {
+    "updated": "2026-12-26",
+    "hash": "c98602d37f1874c2"
+  },
   "/terms": {
     "updated": "2026-12-25",
     "hash": "aab96fe7dd0a317d"
@@ -180,8 +184,8 @@
     "hash": "17d03f3557c166c9"
   },
   "/tours/immersive-egypt-jordan": {
-    "updated": "2026-12-25",
-    "hash": "04a48bb3ee7b3b77"
+    "updated": "2026-12-26",
+    "hash": "25e4743d6ad0a429"
   },
   "/tours/immersive-transylvania": {
     "updated": "2026-12-26",
@@ -204,8 +208,8 @@
     "hash": "fe72c6b9e2a3965e"
   },
   "/tours/immersive-egypt": {
-    "updated": "2026-12-25",
-    "hash": "1711a51857573366"
+    "updated": "2026-12-26",
+    "hash": "8f175e8bd0220f6d"
   },
   "/tours/immersive-oman-emirates": {
     "updated": "2026-12-25",

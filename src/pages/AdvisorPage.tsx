@@ -33,6 +33,7 @@ import { AdvisorEarnings } from '../components/advisor/AdvisorEarnings';
 import { ChangePasswordModal } from '../components/advisor/ChangePasswordModal';
 import { ClientFields, emptyClient } from '../components/advisor/ClientFields';
 import { EditClientsModal } from '../components/advisor/EditClientsModal';
+import { ADVISOR_PAGE_COPY } from '../data/advisorPageContent';
 import { AdvisorClientVoucher } from '../components/AdvisorClientVoucher';
 import { AccountRegistrationForm } from '../components/AccountRegistrationForm';
 import { DepartureDropdown } from '../components/DepartureDropdown';
@@ -547,12 +548,12 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
             <div className="mx-auto flex items-center justify-center size-14 rounded-2xl bg-primary/10 text-primary mb-2 shadow-xs border border-primary/20">
               <Briefcase className="size-7" />
             </div>
-            <p className="eyebrow text-primary">For travel agencies</p>
+            <p className="eyebrow text-primary">{ADVISOR_PAGE_COPY.eyebrow}</p>
             <h1 className="font-display text-3xl sm:text-4xl font-bold text-foreground">
-              Travel Consultant & Advisor Panel
+              {ADVISOR_PAGE_COPY.heading}
             </h1>
             <p className="text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed">
-              For approved travel advisors. Book for your clients, choose how much commission you keep, follow your earnings and print vouchers without prices.
+              {ADVISOR_PAGE_COPY.intro}
             </p>
           </div>
 
@@ -643,7 +644,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                     </button>
                   </div>
                   <p className="mt-1 text-[0.7rem] text-muted-foreground">
-                    New here? Register your agency first. When we approve it, we email you your username and password.
+                    {ADVISOR_PAGE_COPY.register}
                   </p>
                   <button
                     type="button"
