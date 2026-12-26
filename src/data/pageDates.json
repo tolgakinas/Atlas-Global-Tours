@@ -1,11 +1,11 @@
 {
   "/": {
     "updated": "2026-12-26",
-    "hash": "4a2161a9c5956e7d"
+    "hash": "32bde18807e7df14"
   },
   "/tours": {
     "updated": "2026-12-26",
-    "hash": "4669dc77dac9f088"
+    "hash": "80bd173567fe0568"
   },
   "/day-tours": {
     "updated": "2026-12-25",
@@ -28,8 +28,8 @@
     "hash": "cc434ed4eac1b568"
   },
   "/deals": {
-    "updated": "2026-12-25",
-    "hash": "eace08507ce74f38"
+    "updated": "2026-12-26",
+    "hash": "f6bf6e7429263f85"
   },
   "/about": {
     "updated": "2026-12-26",
@@ -169,11 +169,11 @@
   },
   "/tours/immersive-classic-vietnam": {
     "updated": "2026-12-26",
-    "hash": "2f33ae1d4480f502"
+    "hash": "0096ae8e30d89bc7"
   },
   "/tours/immersive-japan": {
     "updated": "2026-12-26",
-    "hash": "d300e5791cd1e0ac"
+    "hash": "8f636d5917d6c76c"
   },
   "/tours/immersive-kenya-safari": {
     "updated": "2026-12-26",
@@ -181,7 +181,7 @@
   },
   "/tours/immersive-sri-lanka-tour": {
     "updated": "2026-12-26",
-    "hash": "9c5b6c94baee795f"
+    "hash": "4ea0bf93c603ace4"
   },
   "/tours/immersive-jordan": {
     "updated": "2026-12-25",
@@ -289,7 +289,7 @@
   },
   "/destinations/japan": {
     "updated": "2026-12-26",
-    "hash": "7009aa1da9cdf43e"
+    "hash": "4ff668bcd1fa2035"
   },
   "/destinations/egypt": {
     "updated": "2026-12-25",

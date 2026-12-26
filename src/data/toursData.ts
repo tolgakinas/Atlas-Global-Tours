@@ -4351,7 +4351,25 @@ export const RAW_TOURS_DATA: RawTour[] = [
         "body": "How much you see today depends on your flight. With an evening departure there is time for both visits; with a morning flight, head straight to the airport after breakfast.\n\nVisit Osaka Castle, surrounded by moats, gardens and huge stone walls.\n\nContinue to Kuromon Ichiba Market, close to your hotel, for fresh seafood, local snacks and last-minute shopping.\n\nTravel on to Kansai International Airport for your flight home. Allow about an hour to get there, and be at the airport three hours before an international flight.\n\nMeals: Breakfast"
       }
     ],
-    "departuresList": [],
+    "departureRuns": [
+      {
+        "run": {
+          "first": "2027-01-03",
+          "count": 105,
+          "everyDays": 7,
+          "lengthDays": 9,
+          "idPrefix": "dep-ijp-"
+        },
+        "tour_id": "tour-b0deaacc",
+        "price_cents": 495000,
+        "deposit_cents": 49500,
+        "capacity": 10,
+        "seats_booked": 0,
+        "status": "guaranteed",
+        "created_at": "2026-12-26T00:00:00.000Z"
+      }
+    ],
+    "departure_days": "Every Sunday",
     "single_supplement_percent": 15,
     "updated_at": "2026-12-26T00:00:00.000Z"
   },
