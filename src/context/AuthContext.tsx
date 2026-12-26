@@ -366,6 +366,8 @@ interface AuthContextType {
   updateBooking: (reference: string, updated: Partial<Booking>) => Promise<boolean>;
   /** Resolves to true once the server has cancelled it. */
   cancelBooking: (reference: string) => Promise<boolean>;
+  /** Deletes a cancelled booking for good, on the server and in every browser. For admins. */
+  deleteBooking: (booking: Booking) => Promise<{ ok: boolean; error?: string }>;
   /** Bookings opened with a code in this browser tab, whoever is signed in. */
   openedReferences: string[];
   /** A message from the traveller to the team. It is only ok once the team has it. */
@@ -443,10 +445,30 @@ function mergeBookings(local: Booking[], remote: Booking[]): Booking[] {
   return [...added, ...merged];
 }
 
+/**
+ * The bookings that are still there after a sync. A browser keeps copies of the bookings
+ * made in it, and an open tab keeps everyone's, so without this a deleted one would stay.
+ * Only what was known when the sync began is dropped, never a booking made meanwhile.
+ */
+function withoutDeleted(local: Booking[], known: Booking[], answer: SyncAnswer): Booking[] {
+  const remote = answer.bookings || [];
+  return local.filter((b) => {
+    if (!known.some((k) => sameBooking(k, b)) || remote.some((r) => sameBooking(r, b))) return true;
+    if (b.remoteOnly) return !answer.role || answer.role === 'visitor';
+    if (answer.deleted?.includes(b.reference)) return false;
+    // Cancelled and unknown to the server: there is nothing left to send.
+    return !(b.status === 'cancelled' && answer.missing?.includes(b.reference));
+  });
+}
+
 interface SyncAnswer {
   ok?: boolean;
+  /** How the server knows the sender: 'visitor' without a sign-in it accepts. */
+  role?: string;
   bookings?: Booking[];
   missing?: string[];
+  /** Deleted by the team: this browser must drop its copy and not send it again. */
+  deleted?: string[];
   trips?: TripDetails[];
   /** For staff only. */
   desk?: Pick<OpsDesk, 'inquiries' | 'departures' | 'guides' | 'templates' | 'advisors'> | null;
@@ -563,6 +585,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const res = await apiFetchJson<{ booking?: Booking }>('/api/db/bookings', { method: 'POST', body: booking });
       const saved = res.data.booking;
       // An advisor's bookings hold client passports, so they leave this device once they are saved.
+      if (res.status === 410) setBookings((prev) => prev.filter((b) => !sameBooking(b, booking)));
       if (res.ok && saved) setBookings((prev) => mergeBookings(saved.isAdvisorBooking ? prev.filter((b) => !sameBooking(b, saved)) : prev, [saved]));
     } catch {
       // Sent again by the next refreshBookings().
@@ -660,7 +683,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         for (const b of bookingsRef.current) {
           if (b.unsynced) await sendChanges(b);
         }
-        const mine = bookingsRef.current.filter((b) => !b.remoteOnly);
+        const known = bookingsRef.current;
+        const mine = known.filter((b) => !b.remoteOnly);
         if (mine.length === 0 && !(await getActiveBearerToken())) {
           setDesk({ ...EMPTY_DESK, status: 'denied' });
           return;
@@ -674,7 +698,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           return;
         }
         const remote = res.data.bookings;
-        setBookings((prev) => mergeBookings(prev, remote));
+        setBookings((prev) => mergeBookings(withoutDeleted(prev, known, res.data), remote));
         setAdvisorProfile(res.data.advisor || null);
         if (res.data.trips) setTrips(res.data.trips);
         const shared = res.data.desk;
@@ -1090,6 +1114,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const cancelBooking = (reference: string) => updateBooking(reference, { status: 'cancelled' });
 
+  const deleteBooking: AuthContextType['deleteBooking'] = async (booking) => {
+    const problem = 'The booking could not be deleted. Please check your connection and try again.';
+    try {
+      const res = await apiFetchJson<{ deleted?: boolean; error?: string }>(`/api/db/bookings/${encodeURIComponent(booking.reference)}`, {
+        method: 'PATCH',
+        // The person has seen and confirmed that money was received.
+        body: { leadEmail: booking.leadEmail, remove: true, evenIfPaid: booking.paidAmountCents ? true : undefined },
+      });
+      // Already gone on the server: only this browser still had it.
+      if (!(res.ok && res.data.deleted) && res.status !== 404) return { ok: false, error: res.data.error || problem };
+      setBookings((prev) => prev.filter((b) => !sameBooking(b, booking)));
+      return { ok: true };
+    } catch {
+      return { ok: false, error: problem };
+    }
+  };
+
   /** Asks the server about one booking and takes over its answer. */
   const askAboutBooking = async <T extends object>(path: string, booking: Booking, body: object, problem: string) => {
     try {
@@ -1163,6 +1204,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         addBooking,
         updateBooking,
         cancelBooking,
+        deleteBooking,
         openedReferences,
         sendTravellerMessage,
         downloadFile,

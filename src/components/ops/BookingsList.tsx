@@ -5,7 +5,7 @@ import { useCurrency } from '../../context/CurrencyContext';
 import { localToday } from '../../utils/opsDesk';
 import { openAnswer } from '../../utils/emailTemplates';
 import type { OpsPermissions } from '../OperationsCockpitGate';
-import { CARD, Empty, SECONDARY } from './OpsUi';
+import { CARD, DeleteButton, Empty, SECONDARY } from './OpsUi';
 
 export type BookingAction = 'manifest' | 'trip' | 'voucher' | 'email' | 'files' | 'payments' | 'notes' | 'toggle';
 
@@ -27,10 +27,12 @@ interface BookingsListProps {
   perms: OpsPermissions;
   loading: boolean;
   onAction: (action: BookingAction, booking: Booking) => void;
+  /** Given to admins only. Offered on cancelled bookings. */
+  onDelete?: (booking: Booking) => void;
 }
 
 /** The bookings as cards that wrap to the width of the page, so nothing scrolls sideways. */
-export const BookingsList: React.FC<BookingsListProps> = ({ bookings, departures, perms, loading, onAction }) => {
+export const BookingsList: React.FC<BookingsListProps> = ({ bookings, departures, perms, loading, onAction, onDelete }) => {
   const { formatPrice } = useCurrency();
   if (bookings.length === 0) return <Empty>{loading ? 'Loading…' : 'No bookings match.'}</Empty>;
 
@@ -130,6 +132,13 @@ export const BookingsList: React.FC<BookingsListProps> = ({ bookings, departures
                 <span title="Only an admin can cancel a paid booking" className="inline-flex items-center gap-1 px-2 text-slate-500">
                   <Lock className="size-3" /> Paid
                 </span>
+              )}
+              {onDelete && b.status === 'cancelled' && (
+                <DeleteButton
+                  label="Delete"
+                  confirm={(paid || b.paidAmountCents) && b.paymentStatus !== 'refunded' ? 'Money was received. Delete for good?' : 'Yes, delete for good'}
+                  onDelete={() => onDelete(b)}
+                />
               )}
             </div>
           </li>

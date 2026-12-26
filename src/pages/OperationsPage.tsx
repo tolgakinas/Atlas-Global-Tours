@@ -79,8 +79,10 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
     refreshBookings,
     bookings,
     updateBooking,
+    deleteBooking,
     addBooking,
     refreshFromDatabase,
+    user,
     logout,
   } = useAuth();
   const { tours } = useTours();
@@ -98,6 +100,7 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
   const [depStatusFilter, setDepStatusFilter] = useState('All');
   const [depPeriod, setDepPeriod] = useState<'upcoming' | 'past'>('upcoming');
   const [depError, setDepError] = useState('');
+  const [bookingError, setBookingError] = useState('');
   const [bookingSearch, setBookingSearch] = useState('');
   const [bookingStatusFilter, setBookingStatusFilter] = useState('All');
   const [bookingChannelFilter, setBookingChannelFilter] = useState<'All' | 'advisor' | 'direct'>('All');
@@ -941,12 +944,26 @@ export const OperationsPage: React.FC<OperationsPageProps> = ({ onNavigate, onSe
                 </div>
               </div>
 
+              {bookingError && (
+                <p role="alert" className="text-xs font-medium text-red-600">
+                  {bookingError}
+                </p>
+              )}
+
               <BookingsList
                 bookings={filteredBookings}
                 departures={departures}
                 perms={perms}
                 loading={desk.status === 'loading'}
                 onAction={handleBookingAction}
+                onDelete={
+                  user?.role === 'admin'
+                    ? (b) => {
+                        setBookingError('');
+                        void deleteBooking(b).then((x) => setBookingError(x.error || ''));
+                      }
+                    : undefined
+                }
               />
             </div>
           )}
