@@ -432,7 +432,7 @@ export const StickyInquiryBar: React.FC<StickyInquiryBarProps> = ({ onSuccess })
     <div
       ref={barRef}
       data-sticky-header
-      className={`hidden md:block sticky top-[72px] z-40 w-full transition-all duration-200 pointer-events-auto ${
+      className={`hidden md:block sticky top-[calc(72px+var(--sale-bar))] z-40 w-full transition-all duration-200 pointer-events-auto ${
         isScrolled ? 'opacity-98' : 'opacity-100'
       }`}
     >

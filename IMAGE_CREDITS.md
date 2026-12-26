@@ -264,6 +264,15 @@ Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal
 ## Booking resources page
 
 The photos in `public/images/booking-resources/` are cropped copies of photos already on the site (`public/images/envato/` and `public/images/tours/`); see their entries above.
+| `public/journal/best-turkey-tours-for-first-time-visitors.webp` | fokkebok | https://app.envato.com/photos/15edbcc4-8e93-44c6-b14e-83fa9c5a9838 (licence e11b94f4-6e6e-45d7-b6fe-986a045c0a97) |
+| `public/journal/best-turkey-tours-for-first-time-visitors-istanbul-ferry.webp` | Neirfy007 | https://app.envato.com/photos/70419dc9-d201-4915-b515-c9a80f570765 (licence 8fa2a133-348e-47f0-9bb6-e4cae4ce629f) |
+| `public/journal/best-turkey-tours-for-first-time-visitors-ephesus.webp` | StructuredVision | https://app.envato.com/photos/ef07b513-fe3c-4e76-859a-6ee6f8e53f40 (licence a3095922-b890-4d7f-83e9-bc334c41344a) |
+| `public/journal/jordan-and-oman-small-group-tours.webp` | anatoliy_gleb | https://app.envato.com/photos/819c339f-2dbf-47bc-87f2-b11bd9e6d7d4 (licence 610f9faa-2b9c-4776-b68c-681d78dcd388) |
+| `public/journal/jordan-and-oman-small-group-tours-petra.webp` | 30thte | https://app.envato.com/photos/dd8c199c-8785-4bf9-94a6-e6bfe95482d5 (licence 259f92cb-f97f-426b-8097-1c673ae5894f) |
+| `public/journal/jordan-and-oman-small-group-tours-muscat.webp` | AltrendoImages | https://app.envato.com/photos/b4050302-893b-41db-8671-106c686e7d40 (licence 0d5723f0-b3c2-48c4-9f9f-c34ba96810db) |
+| `public/journal/cultural-immersion-tours-food-history-daily-life.webp` | picturepartners | https://app.envato.com/photos/7a7aa257-e424-4e18-b677-265af15fa4fc (licence 715b77dc-fc3d-4647-a277-d259420367a7) |
+| `public/journal/cultural-immersion-tours-food-history-daily-life-georgia-qvevri.webp` | High-Fliers | https://app.envato.com/photos/94c3b134-90a6-4c83-ad5f-7966cf3ae217 (licence b499ec5f-8ba5-4380-a87d-fccea39c8ab6) |
+| `public/journal/cultural-immersion-tours-food-history-daily-life-marrakech-spices.webp` | melis82 | https://app.envato.com/photos/054b20d2-65c4-45dc-87fe-0f95981752d3 (licence 52c537a3-5b96-4399-9e2b-86c4095b1f41) |
 
 ## World map (destinations page)
 

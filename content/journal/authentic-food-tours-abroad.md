@@ -66,6 +66,7 @@ A well-planned culinary journey should leave you with more than restaurant recom
 
 ## Keep planning
 
+- [Best cultural immersion tours for food, history and daily life](/blog/cultural-immersion-tours-food-history-daily-life)
 - [Local Food Travel Guide for Meaningful Journeys](/blog/local-food-travel-guide)
 - [7 Best UNESCO Sites in Jordan Worth Your Time](/blog/best-unesco-sites-in-jordan)
 - [Cultural Immersion Travel Experiences That Matter](/blog/cultural-immersion-travel-experiences-that-matter)

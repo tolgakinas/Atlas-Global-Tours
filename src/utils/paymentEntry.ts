@@ -6,7 +6,7 @@
 import { filterUpcomingDepartures, type Tour } from '../data/toursData';
 import { evaluateBookingCutoff, resolveDayTourDepartureTime, resolveTourTimezoneOffsetMinutes } from './paymentPlans';
 
-/** Price in cents, free places, and when online booking closes (Unix time). */
+/** Full price in cents, before any sale, free places, and when online booking closes (Unix time). */
 type PaidDeparture = [number, number, number];
 
 export interface PaymentEntry {

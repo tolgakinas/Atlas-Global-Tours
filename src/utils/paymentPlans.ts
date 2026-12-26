@@ -1,4 +1,4 @@
-import { formatWithCode } from './currencyFormat';
+import { formatCentsWithCode, wholeUp } from './currencyFormat';
 export type PaymentPlanType = 'deposit_installments' | 'full_pay';
 export type InstallmentTerms = 1 | 2 | 3 | 4;
 
@@ -582,7 +582,7 @@ export function computePromoDiscountCents(
   let rawDiscount = 0;
   if (promo.discountType === 'percentage') {
     const pct = Math.max(0, Math.min(90, promo.discountValue));
-    rawDiscount = Math.round(grossTotalCents * (pct / 100));
+    rawDiscount = (grossTotalCents * pct) / 100;
   } else {
     const fixedInTourCurrency = convertCentsBetweenCurrencies(
       Math.max(0, promo.discountValue),
@@ -592,7 +592,12 @@ export function computePromoDiscountCents(
     rawDiscount = fixedInTourCurrency;
   }
   // Never reduce order below 100 cents ($1.00) so Stripe charges remain valid
-  return Math.max(0, Math.min(grossTotalCents - 100, rawDiscount));
+  return Math.max(0, Math.min(grossTotalCents - 100, grossTotalCents - wholeUp(grossTotalCents - rawDiscount)));
+}
+
+/** The discount for paying in full, on a total that is rounded up to a whole unit. */
+export function computeFullPayDiscountCents(subtotalCents: number): number {
+  return Math.max(0, subtotalCents - wholeUp((subtotalCents * (100 - MULTI_DAY_FULL_PAY_DISCOUNT_PERCENT)) / 100));
 }
 
 /**
@@ -631,7 +636,7 @@ export function calculatePaymentPlan(params: {
       isMultiDay && (!promoCode || Boolean(params.promo?.stackableWithFullPayDiscount));
     const fullPayDiscountPercent = canApplyFullPayDiscount ? MULTI_DAY_FULL_PAY_DISCOUNT_PERCENT : 0;
     const fullPayDiscountCents = canApplyFullPayDiscount
-      ? Math.round(subtotalAfterPromo * (MULTI_DAY_FULL_PAY_DISCOUNT_PERCENT / 100))
+      ? computeFullPayDiscountCents(subtotalAfterPromo)
       : 0;
     const netTotalCents = Math.max(100, subtotalAfterPromo - fullPayDiscountCents);
 
@@ -660,7 +665,7 @@ export function calculatePaymentPlan(params: {
     Math.max(1, eligibility.maxAllowedTerms)
   );
   const netTotalCents = subtotalAfterPromo;
-  const chargeNowCents = Math.max(50, Math.round(netTotalCents * (DEPOSIT_PERCENT / 100)));
+  const chargeNowCents = wholeUp((netTotalCents * DEPOSIT_PERCENT) / 100);
   const remainingBalanceCents = Math.max(0, netTotalCents - chargeNowCents);
   const dueDates = computeInstallmentDueDates(
     effectiveTerms,
@@ -668,7 +673,8 @@ export function calculatePaymentPlan(params: {
     params.referenceNow
   );
 
-  const baseInstallmentCents = Math.floor(remainingBalanceCents / effectiveTerms);
+  // Whole amounts; the last instalment takes what is left.
+  const baseInstallmentCents = Math.floor(remainingBalanceCents / effectiveTerms / 100) * 100;
   const remainderCents = remainingBalanceCents - baseInstallmentCents * effectiveTerms;
 
   const installmentSchedule: InstallmentItem[] = dueDates.map((dueDate, idx) => {
@@ -703,13 +709,7 @@ export function calculatePaymentPlan(params: {
 }
 
 export function formatExactCurrency(amountCents: number, currency: string = 'USD'): string {
-  const code = (currency || 'USD').toUpperCase();
-  const amount = amountCents / 100;
-  try {
-    return formatWithCode(amount, code, 2);
-  } catch {
-    return `${code} ${amount.toFixed(2)}`;
-  }
+  return formatCentsWithCode(amountCents, currency);
 }
 
 export function formatShortUtcDate(isoDate: string): string {

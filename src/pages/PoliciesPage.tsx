@@ -174,7 +174,7 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({
       {/* Main Content Area */}
       <section className="container-page py-10 lg:py-16">
         {/* Navigation Tabs Bar */}
-        <div className="sticky top-18 z-30 mb-8 rounded-2xl border border-border bg-card/95 p-1.5 shadow-md backdrop-blur-md">
+        <div className="sticky top-[calc(4.5rem+var(--sale-bar))] z-30 mb-8 rounded-2xl border border-border bg-card/95 p-1.5 shadow-md backdrop-blur-md">
           <div className="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
             <div className="flex items-center gap-1 sm:gap-1.5">
               {tabs.map((tab) => {

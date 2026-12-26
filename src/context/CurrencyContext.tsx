@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { formatWithCode } from '../utils/currencyFormat';
+import { formatCentsWithCode, formatWithCode } from '../utils/currencyFormat';
 
 export type Currency = 'USD' | 'EUR' | 'GBP' | 'AUD' | 'CAD' | 'NZD';
 
@@ -248,6 +248,7 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const formatPrice = (amountInCents: number, originalCurrency: string = 'EUR') => {
     const orig = (originalCurrency.toUpperCase() as Currency);
+    if (orig === currency) return formatCentsWithCode(Math.round(amountInCents), currency);
     const baseRate = rates[orig] || (orig === 'USD' ? rates.USD : rates.EUR) || 1.0;
     // Convert to EUR base first
     const eurBase = (amountInCents / 100) / baseRate;

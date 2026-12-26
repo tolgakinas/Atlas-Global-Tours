@@ -207,6 +207,7 @@ export const DepartureDropdown: React.FC<DepartureDropdownProps> = ({
                 </span>
                 {seasonalStats.varies &&
                   !isSelectedSoldOut &&
+                  !selectedDeparture.original_price_cents &&
                   selectedDeparture.price_cents === seasonalStats.minPrice && (
                     <span className="text-[0.6rem] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 px-1.5 py-0.2 rounded">
                       Best Rate
@@ -387,7 +388,7 @@ export const DepartureDropdown: React.FC<DepartureDropdownProps> = ({
                     </span>
                     {seasonalStats.varies && !isSoldOut && dep.price_cents === seasonalStats.minPrice ? (
                       <span className="text-[0.6rem] font-bold text-emerald-700 dark:text-emerald-400 block">
-                        Best seasonal rate
+                        {dep.original_price_cents ? 'Early booking' : 'Best seasonal rate'}
                       </span>
                     ) : (
                       <span className="text-[0.62rem] text-muted-foreground block">per traveler</span>

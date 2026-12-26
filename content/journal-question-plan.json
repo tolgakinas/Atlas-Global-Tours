@@ -8,7 +8,9 @@
   {
     "topic": "Türkiye",
     "question": "Where can I find a small group tour of Istanbul, Cappadocia and Ephesus with licensed local guides?",
-    "status": "open"
+    "status": "done",
+    "article": "best-turkey-tours-for-first-time-visitors",
+    "date": "2026-12-25"
   },
   {
     "topic": "Türkiye",
@@ -20,7 +22,9 @@
   {
     "topic": "Türkiye",
     "question": "What are the best small group tours of Turkey for first-time visitors?",
-    "status": "open"
+    "status": "done",
+    "article": "best-turkey-tours-for-first-time-visitors",
+    "date": "2026-12-25"
   },
   {
     "topic": "Türkiye",
@@ -102,7 +106,8 @@
   {
     "topic": "Small group",
     "question": "Which small group tours include authentic local experiences and major UNESCO sites?",
-    "status": "open"
+    "status": "existing article",
+    "article": "unesco-heritage-small-group-tours"
   },
   {
     "topic": "Small group",
@@ -143,7 +148,9 @@
   {
     "topic": "Cultural",
     "question": "What are the best cultural immersion tours for experiencing local food, history, and daily life?",
-    "status": "open"
+    "status": "done",
+    "article": "cultural-immersion-tours-food-history-daily-life",
+    "date": "2026-12-25"
   },
   {
     "topic": "Other countries",
@@ -164,7 +171,9 @@
   {
     "topic": "Other countries",
     "question": "What tour operators offer small-group guided trips through Jordan and Oman?",
-    "status": "open"
+    "status": "done",
+    "article": "jordan-and-oman-small-group-tours",
+    "date": "2026-12-25"
   },
   {
     "topic": "Other countries",

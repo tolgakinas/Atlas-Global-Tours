@@ -1,35 +1,35 @@
 {
   "/": {
-    "updated": "2026-12-25",
-    "hash": "a7bd027719429c6f"
+    "updated": "2026-12-26",
+    "hash": "bfb280349e657c1a"
   },
   "/tours": {
-    "updated": "2026-12-22",
-    "hash": "bcb22ebf91b5abae"
+    "updated": "2026-12-25",
+    "hash": "b152ec54369dd3f5"
   },
   "/day-tours": {
-    "updated": "2026-12-21",
-    "hash": "5f80464e1a9d75cf"
+    "updated": "2026-12-25",
+    "hash": "e3ba602a34f5b53f"
   },
   "/destinations": {
     "updated": "2026-12-22",
     "hash": "ddb435bbcd2a9b05"
   },
   "/blog": {
-    "updated": "2026-12-25",
-    "hash": "74dc20a5ce80f1b6"
+    "updated": "2026-12-26",
+    "hash": "abcbbfbfb7a19a9f"
   },
   "/pdf": {
-    "updated": "2026-12-25",
-    "hash": "c8d80bd253106e5b"
+    "updated": "2026-12-26",
+    "hash": "d0b46e0c344dcc11"
   },
   "/booking-resources": {
     "updated": "2026-12-24",
     "hash": "cc434ed4eac1b568"
   },
   "/deals": {
-    "updated": "2026-12-22",
-    "hash": "b90f61e667b9080d"
+    "updated": "2026-12-25",
+    "hash": "eace08507ce74f38"
   },
   "/about": {
     "updated": "2026-12-24",
@@ -40,287 +40,287 @@
     "hash": "579fb75e372a2fcc"
   },
   "/terms": {
-    "updated": "2026-12-24",
-    "hash": "3409187f0f3e45e6"
+    "updated": "2026-12-25",
+    "hash": "aab96fe7dd0a317d"
   },
   "/privacy": {
-    "updated": "2026-12-24",
-    "hash": "2cf4fbfae8963fd5"
+    "updated": "2026-12-25",
+    "hash": "40866f3f4e0e4039"
   },
   "/modern-slavery-act": {
-    "updated": "2026-12-24",
-    "hash": "481b9314c69d9102"
+    "updated": "2026-12-25",
+    "hash": "ba43e43db5df4caa"
   },
   "/sustainable-tourism": {
-    "updated": "2026-12-24",
-    "hash": "e3bf4d2c29c12867"
+    "updated": "2026-12-25",
+    "hash": "d397f875fe7a59e7"
   },
   "/responsible-travel": {
-    "updated": "2026-12-24",
-    "hash": "1de4384734e3c867"
+    "updated": "2026-12-25",
+    "hash": "90c0daab5e39748e"
   },
   "/atlas-cares": {
-    "updated": "2026-12-24",
-    "hash": "c11d6fe4f7652745"
+    "updated": "2026-12-25",
+    "hash": "a820738f55ad0912"
   },
   "/sitemap": {
-    "updated": "2026-12-25",
-    "hash": "ff03e7fa9b44e094"
+    "updated": "2026-12-26",
+    "hash": "5bce4342cedfbf3e"
   },
   "/tours/istanbul-small-group-city-and-secret-streets-tour-with-guide": {
-    "updated": "2026-12-24",
-    "hash": "b2493d9fe5e62131"
+    "updated": "2026-12-25",
+    "hash": "530aa09c0eac313c"
   },
   "/tours/istanbul-topkapi-palace-and-harem-guided-tour": {
-    "updated": "2026-12-24",
-    "hash": "9a58ed921d82850c"
+    "updated": "2026-12-25",
+    "hash": "d8d879d3427f4b32"
   },
   "/tours/istanbul-kick-start-tour-first-time-visitor-essentials": {
-    "updated": "2026-12-24",
-    "hash": "3e6e4b555eda5e57"
+    "updated": "2026-12-25",
+    "hash": "6335a61d63826ba8"
   },
   "/tours/topkapi-palace-with-harem-blue-mosque-guided-tour": {
-    "updated": "2026-12-24",
-    "hash": "fa67313ca425a325"
+    "updated": "2026-12-25",
+    "hash": "b2eaedbd81c1ba33"
   },
   "/tours/multi-cultural-istanbul-galata-tower-fener-and-balat-golden-horn-by-ferry": {
-    "updated": "2026-12-24",
-    "hash": "a338a6ac0ff4b306"
+    "updated": "2026-12-25",
+    "hash": "6c84772fed99eff2"
   },
   "/tours/best-of-istanbul-basilica-cistern-blue-mosque-grand-bazaar": {
-    "updated": "2026-12-24",
-    "hash": "4888ba8bdca773a5"
+    "updated": "2026-12-25",
+    "hash": "7e7f3072696e6c8b"
   },
   "/tours/istanbul-modern-city-walking-taksim-to-galata-with-secret-passages": {
-    "updated": "2026-12-24",
-    "hash": "fcfa8dd725864e8d"
+    "updated": "2026-12-25",
+    "hash": "f55ca0956ae072f4"
   },
   "/tours/byzantium-hagia-sophia-and-basilica-cistern-shared-tour": {
-    "updated": "2026-12-24",
-    "hash": "01dfdea4f0fb2d49"
+    "updated": "2026-12-25",
+    "hash": "c3341bcf3de11aa1"
   },
   "/tours/immersive-eastern-turkiye": {
-    "updated": "2026-12-24",
-    "hash": "6dd257f4ee094bad"
+    "updated": "2026-12-25",
+    "hash": "3c5853ede80ce1d3"
   },
   "/tours/hike-bike-kayak-in-kas-turkey": {
-    "updated": "2026-12-25",
-    "hash": "c9444f268dd063bc"
+    "updated": "2026-12-26",
+    "hash": "6cde52a5cc601725"
   },
   "/tours/immersive-aegean-turkiye-culinary-cultural-tour": {
-    "updated": "2026-12-24",
-    "hash": "953880ba4f3c61dd"
+    "updated": "2026-12-25",
+    "hash": "e0a5a151a9a4aaf5"
   },
   "/tours/seven-churches-turkey": {
-    "updated": "2026-12-24",
-    "hash": "01076c5536c0d78b"
+    "updated": "2026-12-25",
+    "hash": "fbde8335e2938792"
   },
   "/tours/shortbreak-eastern-turkiye": {
-    "updated": "2026-12-24",
-    "hash": "7be4fa9abd6b4083"
+    "updated": "2026-12-25",
+    "hash": "4bef1762644f4eeb"
   },
   "/tours/immersive-western-turkiye": {
-    "updated": "2026-12-24",
-    "hash": "153c335d518347ca"
+    "updated": "2026-12-25",
+    "hash": "7c9c36bfe2b4b496"
   },
   "/tours/immersive-eastern-western-turkey": {
-    "updated": "2026-12-24",
-    "hash": "b2570c631c00b80c"
+    "updated": "2026-12-25",
+    "hash": "4c772fb40057cffa"
   },
   "/tours/istanbul-short-break-tour": {
-    "updated": "2026-12-24",
-    "hash": "c3ff46e550fb9167"
+    "updated": "2026-12-25",
+    "hash": "d2644103037b4854"
   },
   "/tours/cappadocia-hiking-adventure": {
-    "updated": "2026-12-24",
-    "hash": "9c518d10a5f0e84b"
+    "updated": "2026-12-25",
+    "hash": "a674602fc09085af"
   },
   "/tours/lycian-way-hike-in-turkey": {
-    "updated": "2026-12-25",
-    "hash": "545a58ba7ee6c878"
+    "updated": "2026-12-26",
+    "hash": "ea395ee064a2b584"
   },
   "/tours/6-day-istanbul-adventure-culture-nature-sea": {
-    "updated": "2026-12-24",
-    "hash": "4ade1f250fa80c6e"
+    "updated": "2026-12-25",
+    "hash": "8ffb0c4116134b22"
   },
   "/tours/immersive-all-turkiye-culinary-cultural-tour": {
-    "updated": "2026-12-24",
-    "hash": "aeb5ebf10a8e49da"
+    "updated": "2026-12-25",
+    "hash": "d990e72fe139bcb8"
   },
   "/tours/immersive-western-turkiye-tour-gallipoli-dalyan-aphrodisias": {
-    "updated": "2026-12-24",
-    "hash": "841ce792eb238c54"
+    "updated": "2026-12-25",
+    "hash": "19ec3057a0ef13a6"
   },
   "/tours/turkiye-by-rail": {
-    "updated": "2026-12-24",
-    "hash": "c5d3d21b4078d9bf"
+    "updated": "2026-12-25",
+    "hash": "844d2e82f924d365"
   },
   "/tours/western-turkiye-by-rail": {
-    "updated": "2026-12-24",
-    "hash": "9b7c7f42a189c2d4"
+    "updated": "2026-12-25",
+    "hash": "731ff5a9a2c4bff6"
   },
   "/tours/sunrise-walking-tour-of-istanbul-with-traditional-breakfast": {
-    "updated": "2026-12-24",
-    "hash": "b3ea549aec32b4af"
+    "updated": "2026-12-25",
+    "hash": "5e586b6aabc4266e"
   },
   "/tours/immersive-classic-vietnam": {
-    "updated": "2026-12-24",
-    "hash": "32d06912c194045d"
+    "updated": "2026-12-25",
+    "hash": "0c19c2000f8753e2"
   },
   "/tours/immersive-kenya-safari": {
-    "updated": "2026-12-24",
-    "hash": "cbddf0322e3b9bc5"
+    "updated": "2026-12-25",
+    "hash": "62bbc40737f291d5"
   },
   "/tours/immersive-sri-lanka-tour": {
-    "updated": "2026-12-24",
-    "hash": "f5b92bcd36022eae"
+    "updated": "2026-12-25",
+    "hash": "f5bd2b9776dac168"
   },
   "/tours/immersive-jordan": {
-    "updated": "2026-12-24",
-    "hash": "3110eec6549400b5"
+    "updated": "2026-12-25",
+    "hash": "17d03f3557c166c9"
   },
   "/tours/immersive-egypt-jordan": {
-    "updated": "2026-12-24",
-    "hash": "e573dc8a67d5b9ff"
+    "updated": "2026-12-25",
+    "hash": "04a48bb3ee7b3b77"
   },
   "/tours/immersive-transylvania": {
-    "updated": "2026-12-24",
-    "hash": "8c3e757d313a67e6"
+    "updated": "2026-12-25",
+    "hash": "8b8cd5ad31ba1e9e"
   },
   "/tours/immersive-tunisia": {
-    "updated": "2026-12-24",
-    "hash": "ac137a1c512ce6a8"
+    "updated": "2026-12-25",
+    "hash": "1ba944c961293fc3"
   },
   "/tours/immersive-morocco": {
-    "updated": "2026-12-24",
-    "hash": "ece9127e897f83f8"
+    "updated": "2026-12-25",
+    "hash": "2064f0a0cda3b205"
   },
   "/tours/immersive-balkans": {
-    "updated": "2026-12-24",
-    "hash": "9879f3a0cd297a15"
+    "updated": "2026-12-25",
+    "hash": "a70fa5a0e4a9cb60"
   },
   "/tours/immersive-georgia-armenia-azerbaijan": {
-    "updated": "2026-12-24",
-    "hash": "02b045bc09e3cc90"
+    "updated": "2026-12-25",
+    "hash": "88e9498f57495378"
   },
   "/tours/immersive-egypt": {
-    "updated": "2026-12-24",
-    "hash": "e4dc9634e01d56ba"
+    "updated": "2026-12-25",
+    "hash": "1711a51857573366"
   },
   "/tours/immersive-oman-emirates": {
-    "updated": "2026-12-24",
-    "hash": "807fc93fc8befaef"
+    "updated": "2026-12-25",
+    "hash": "0d8f31a09c473705"
   },
   "/tours/cairo-old-town-walking-tour-with-local-guide": {
-    "updated": "2026-12-24",
-    "hash": "3973a7f9a1348932"
+    "updated": "2026-12-25",
+    "hash": "ae76561dbc9ee6b4"
   },
   "/tours/pure-ephesus-shore-excursion-avoid-the-carpet-leather-factory-stops": {
-    "updated": "2026-12-24",
-    "hash": "df27dbf6ba848b9e"
+    "updated": "2026-12-25",
+    "hash": "3d347eab3e1c2363"
   },
   "/destinations/turkiye": {
-    "updated": "2026-12-24",
-    "hash": "ca13d870aa4f2cca"
+    "updated": "2026-12-25",
+    "hash": "6141429690b3e933"
   },
   "/destinations/hungary": {
-    "updated": "2026-12-22",
-    "hash": "7e56998dc5186cfe"
+    "updated": "2026-12-25",
+    "hash": "de438b2cc9879e5a"
   },
   "/destinations/romania": {
-    "updated": "2026-12-22",
-    "hash": "7f84e2355680a0dd"
+    "updated": "2026-12-25",
+    "hash": "9227b1f635786612"
   },
   "/destinations/bosnia": {
-    "updated": "2026-12-22",
-    "hash": "a0537df15a4727c0"
+    "updated": "2026-12-25",
+    "hash": "4aa6034cfebe85db"
   },
   "/destinations/montenegro": {
-    "updated": "2026-12-24",
-    "hash": "93306db4bd38774d"
+    "updated": "2026-12-25",
+    "hash": "6cf7d5cd89937842"
   },
   "/destinations/croatia": {
-    "updated": "2026-12-24",
-    "hash": "04428d786ae69d6e"
+    "updated": "2026-12-25",
+    "hash": "2eca70d9705fc442"
   },
   "/destinations/serbia": {
-    "updated": "2026-12-22",
-    "hash": "70a09c31e92b1070"
+    "updated": "2026-12-25",
+    "hash": "9b21a3ac6ce5a288"
   },
   "/destinations/jordan": {
-    "updated": "2026-12-24",
-    "hash": "b5f1e26b4d349532"
+    "updated": "2026-12-25",
+    "hash": "fd7703ae6b376833"
   },
   "/destinations/georgia": {
-    "updated": "2026-12-24",
-    "hash": "91306530d31eee5f"
+    "updated": "2026-12-25",
+    "hash": "4d634663e5a7d680"
   },
   "/destinations/armenia": {
-    "updated": "2026-12-24",
-    "hash": "429537d03550a773"
+    "updated": "2026-12-25",
+    "hash": "bc6f898ae1d221e9"
   },
   "/destinations/azerbaijan": {
-    "updated": "2026-12-24",
-    "hash": "ecee999815e7df06"
+    "updated": "2026-12-25",
+    "hash": "5aaeb2b19fb51252"
   },
   "/destinations/oman": {
-    "updated": "2026-12-24",
-    "hash": "9de3467848577fb6"
+    "updated": "2026-12-25",
+    "hash": "2113d84e8a66a87c"
   },
   "/destinations/uae": {
-    "updated": "2026-12-24",
-    "hash": "28865f0ec5536dab"
+    "updated": "2026-12-25",
+    "hash": "b824ee733bdc3d69"
   },
   "/destinations/vietnam": {
-    "updated": "2026-12-22",
-    "hash": "ce4b93e74fa144f0"
+    "updated": "2026-12-25",
+    "hash": "d66f0f820fde8d4a"
   },
   "/destinations/sri-lanka": {
-    "updated": "2026-12-22",
-    "hash": "34307fc134cba2d6"
+    "updated": "2026-12-25",
+    "hash": "d09323ff409218c5"
   },
   "/destinations/japan": {
     "updated": "2026-12-22",
     "hash": "091ecfc38ce3a3c7"
   },
   "/destinations/egypt": {
-    "updated": "2026-12-24",
-    "hash": "7a00b9bb6220c93d"
+    "updated": "2026-12-25",
+    "hash": "9e69df2238ee4736"
   },
   "/destinations/morocco": {
-    "updated": "2026-12-24",
-    "hash": "7a872e2db493d488"
+    "updated": "2026-12-25",
+    "hash": "82ebb2099c1098eb"
   },
   "/destinations/tunisia": {
-    "updated": "2026-12-24",
-    "hash": "b5d7f206803f8345"
+    "updated": "2026-12-25",
+    "hash": "60a45edb1337b66b"
   },
   "/destinations/kenya": {
-    "updated": "2026-12-22",
-    "hash": "8d8c41e0cad57b24"
+    "updated": "2026-12-25",
+    "hash": "38d6d39d3dd0edac"
   },
   "/gobekli-tepe-tours": {
-    "updated": "2026-12-24",
-    "hash": "f15c6fff2a103046"
+    "updated": "2026-12-25",
+    "hash": "d9159888b5c96e00"
   },
   "/turkey-train-tours": {
-    "updated": "2026-12-21",
-    "hash": "f0f1488f3aa37dac"
+    "updated": "2026-12-25",
+    "hash": "13a959bd867a2b4e"
   },
   "/seven-churches-tours": {
-    "updated": "2026-12-21",
-    "hash": "b82d8d7f8b075083"
+    "updated": "2026-12-25",
+    "hash": "59e80920bcfc7aeb"
   },
   "/balkans-tours": {
-    "updated": "2026-12-22",
-    "hash": "342494b2830ded7b"
+    "updated": "2026-12-25",
+    "hash": "df98150b04af0607"
   },
   "/north-africa-tours": {
-    "updated": "2026-12-22",
-    "hash": "a126370f6ecd5d08"
+    "updated": "2026-12-25",
+    "hash": "7cd83ad726734863"
   },
   "/solo-travel-tours-for-women": {
-    "updated": "2026-12-24",
-    "hash": "e6548533460a487f"
+    "updated": "2026-12-25",
+    "hash": "16b429299891053f"
   }
 }

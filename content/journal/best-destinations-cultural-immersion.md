@@ -86,6 +86,7 @@ The most rewarding journey is rarely the one with the longest list of sights. Ch
 
 ## Keep planning
 
+- [Best cultural immersion tours for food, history and daily life](/blog/cultural-immersion-tours-food-history-daily-life)
 - [10 best cities for culture lovers](/blog/best-cities-for-culture-lovers)
 - [Best Cultural Travel Experiences Around the World](/blog/best-destinations-for-cultural-travelers)
 - [10 Best Cultural Trips in Asia for Meaningful Travel](/blog/best-cultural-trips-in-asia)

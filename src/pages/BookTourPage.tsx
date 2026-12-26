@@ -1,4 +1,5 @@
 import { countSingleOccupancy } from '../utils/rooming';
+import { wholeUp } from '../utils/currencyFormat';
 import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { useCardPayment } from '../utils/cardPayment';
 import {
@@ -121,7 +122,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
   onNavigate,
   onSelectTour,
 }) => {
-  const { tours, siteContent, bookDepartureSeats } = useTours();
+  const { tours, siteContent, bookDepartureSeats, fullPrices } = useTours();
   const { currency: displayCurrency, formatPrice } = useCurrency();
   const { user, addBooking } = useAuth();
 
@@ -309,7 +310,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
   const supplementPerPersonCents =
     typeof tour.single_supplement_cents === 'number' && tour.single_supplement_cents > 0
       ? tour.single_supplement_cents
-      : Math.round(pricePerPersonCents * (singleSupplementPercent / 100));
+      : wholeUp((pricePerPersonCents * singleSupplementPercent) / 100);
 
   const singleRoomsCount = isDayTour
     ? 0
@@ -508,6 +509,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
           singleRoomsCount,
           paymentPlan,
           installmentTerms,
+          fullPrices,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -2481,6 +2483,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                       localBreakdown={activeBreakdown}
                       onBeforeRedirect={savePendingStripeDraft}
                       onPaymentSuccess={(piId) => finalizeStripeBooking(piId)}
+                      fullPrices={fullPrices}
                     />
 
                     <div className="pt-2 border-t border-border">

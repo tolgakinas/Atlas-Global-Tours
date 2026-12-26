@@ -67,6 +67,8 @@ export interface StripePaymentFormProps {
   onPaymentSuccess: (paymentIntentId: string) => Promise<void>;
   /** Set for an advisor booking: the server then charges the net price. */
   advisor?: { applyFullPayDiscount: boolean };
+  /** An advisor is signed in, so the page shows prices without the sale. */
+  fullPrices?: boolean;
 }
 
 interface InnerCheckoutFormProps {
@@ -236,6 +238,7 @@ export const StripePaymentForm: React.FC<StripePaymentFormProps> = ({
   onBeforeRedirect,
   onPaymentSuccess,
   advisor,
+  fullPrices,
 }) => {
   const [publishableKey, setPublishableKey] = useState<string | null>(
     () => (import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY || '').trim() || null
@@ -320,6 +323,7 @@ export const StripePaymentForm: React.FC<StripePaymentFormProps> = ({
             leadPhone,
             advisor: Boolean(advisor),
             applyFullPayDiscount: advisor?.applyFullPayDiscount,
+            fullPrices,
           }),
         });
 
@@ -377,6 +381,7 @@ export const StripePaymentForm: React.FC<StripePaymentFormProps> = ({
     leadPhone,
     Boolean(advisor),
     advisor?.applyFullPayDiscount,
+    fullPrices,
     retryCounter,
   ]);
 

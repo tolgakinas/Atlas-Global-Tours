@@ -1,6 +1,68 @@
 {
-  "updatedAt": "2026-12-24T12:39:13Z",
+  "updatedAt": "2026-12-25T12:25:04Z",
   "items": [
+    {
+      "id": "17a680692e961dda",
+      "sourceId": "breaking-travel-news",
+      "title": "TUI launches new Manchester to Bodrum route for summer 2027",
+      "url": "https://www.breakingtravelnews.com/news/article/tui-launches-new-manchester-to-bodrum-route-for-summer-2027/",
+      "summary": "TUI is expanding its summer 2027 programme with the introduction of a new direct route from Manchester Airport to Bodrum, offering almost 10,000 seats across 52 TUI Airways flights between May and October. Launching on 3 May 2027, the new service will operate twice weekly, every Monday and…",
+      "publishedAt": "2026-12-25T06:39:21.000Z",
+      "image": "https://www.breakingtravelnews.com/images/sized/images/uploads/tourism/Tui-600x315.png",
+      "loadedAt": "2026-12-25T12:25:04Z",
+      "keywords": [
+        "Air Travel"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Bodrum"
+      ]
+    },
+    {
+      "id": "26f35b7338e0803e",
+      "sourceId": "breaking-travel-news",
+      "title": "Unscripted by Hyatt Brand to Debut in Japan with Hotels in Tokyo and Osaka",
+      "url": "https://www.breakingtravelnews.com/news/article/unscripted-by-hyatt-brand-to-debut-in-japan-with-hotels-in-tokyo-and-osaka/",
+      "summary": "Hyatt Hotels Corporation announced that a Hyatt affiliate has entered into strategic franchise agreements with Hotel Keihan Co., Ltd. that will mark the debut of the upscale Unscripted by Hyatt brand in Japan with two upcoming properties – one in Tokyo and one in Osaka.",
+      "publishedAt": "2026-12-25T06:35:43.000Z",
+      "image": "https://www.breakingtravelnews.com/images/sized/images/uploads/hotel/image002-600x315.jpg",
+      "loadedAt": "2026-12-25T12:25:04Z",
+      "keywords": [
+        "Hotels",
+        "Japan",
+        "Tokyo",
+        "Osaka"
+      ],
+      "destinations": [
+        "japan"
+      ],
+      "places": [
+        "Tokyo",
+        "Osaka"
+      ]
+    },
+    {
+      "id": "1eb3e560fc7b8406",
+      "sourceId": "breaking-travel-news",
+      "title": "The Grape Escape: Sail Croatia Raises a Glass to 2027",
+      "url": "https://www.breakingtravelnews.com/news/article/the-grape-escape-sail-croatia-raises-a-glass-to-2027/",
+      "summary": "From sipping wine in a former military tunnel to embarking on a vineyard safari by jeep, Sail Croatia is serving up another opportunity to discover Croatia’s lesser-known wine scene in 2027. Following strong demand, the small-ship cruise specialist has added an extra departure of its popular ‘Wines…",
+      "publishedAt": "2026-12-25T06:25:04.000Z",
+      "image": "https://www.breakingtravelnews.com/images/sized/images/uploads/cruise/Romantic_Star_-600x315.jpg",
+      "loadedAt": "2026-12-25T12:25:04Z",
+      "keywords": [
+        "Cruises",
+        "Croatia",
+        "Food & Drink",
+        "Nature & Wildlife"
+      ],
+      "destinations": [
+        "croatia"
+      ],
+      "places": []
+    },
     {
       "id": "efa0585f5c318049",
       "sourceId": "breaking-travel-news",
@@ -9,7 +71,7 @@
       "summary": "Kerten Hospitality, the global lifestyle hospitality group known for creating purpose-driven, community-centric destinations, will operate the second Casadora by Cloud 7 destination, a lifestyle resort at Peyragudes in the French Pyrenees. It builds on the partnership with Toulouse-based developer…",
       "publishedAt": "2026-12-24T09:14:31.000Z",
       "image": "https://www.breakingtravelnews.com/images/sized/images/uploads/hotel/Casadora_by_Cloud_7_Pyreģneģes-600x315.jpg",
-      "loadedAt": "2026-12-24T12:39:13Z",
+      "loadedAt": "2026-12-25T12:25:04Z",
       "keywords": [
         "Hotels",
         "Morocco"
@@ -845,25 +907,6 @@
       "places": [
         "Antalya"
       ]
-    },
-    {
-      "id": "2bdf3c3d80ea8c68",
-      "sourceId": "google-news-turkiye",
-      "title": "Turkish Tourism Ends October and First Ten Months of 2026 in Negative Territory | Revenue Target Revised Downward",
-      "url": "https://money-tourism.gr/en/turkish-tourism-ends-october-and-first-ten-months-of-2026-in-negative-territory-revenue-target-revised-downward/",
-      "summary": "",
-      "publisher": "money-tourism.gr",
-      "publisherUrl": "https://money-tourism.gr",
-      "via": "CBMi1wFBVV95cUxOT3pDWXNHc25sUW1YeUdKTDBYVGNnZzh1alV4R0lHT1B0Z0pObnBWWEoyUzFlOUlyNGZFRzM5dVF1MXNaZU9ZS3licFVjUy10azFOWWlZb3hjWGdRaHZMUGxKc05wd3pTWGFlSzJ2MUlYWTFXRFNJMU1aWktsdEhUdEdMTW9zMmt4dlN5bVlnVmlSczZMTnc2X1dwaTNETjl4a1Rjelo3QmVRWDB3N2ZCMFhEdG9kc3J0c2QtSnF2UTFjR0hpRlNSOGpVbkFQTzBnZlc4ME9QTQ",
-      "publishedAt": "2026-11-25T08:00:00.000Z",
-      "loadedAt": "2026-12-24T08:48:04Z",
-      "keywords": [
-        "Türkiye"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": []
     },
     {
       "id": "a41a754344c9bdad",

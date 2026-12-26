@@ -92,9 +92,9 @@ All of ours do: 15 multi-day tours and the Istanbul day tours. Outside our own l
 
 Usually six to eight. Ask us about your date and we can tell you how many have booked so far.
 
-### Do small group tours run with only two people?
+### Do small group tours run with only one or two people?
 
-Many of ours are set up to run from two travelers. Check the date you want with us before you buy flights.
+Ours do. Every departure is guaranteed, even if you are the only person booked. A traveler who books alone pays the single supplement. With other companies, ask before you buy flights.
 
 ### Is a group of 10 too small for a solo traveler?
 
@@ -103,6 +103,7 @@ No. It is often easier than a big group, because you learn everyone's name quick
 ## Keep planning
 
 - [What is a small group tour?](/blog/what-is-a-small-group-tour)
+- [Best small group Turkey tours for first-time visitors](/blog/best-turkey-tours-for-first-time-visitors)
 - [How to compare guided Turkey tours](/blog/how-to-compare-guided-turkey-tours)
 - [Cultural tours with a relaxed pace](/blog/relaxed-pace-cultural-tours)
 - [Ask us about a departure date](/contact)

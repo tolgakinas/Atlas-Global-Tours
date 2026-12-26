@@ -1,7 +1,8 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { wholeUp } from '../utils/currencyFormat';
 import { useCardPayment } from '../utils/cardPayment';
 import { useStickyHeaderOffset } from '../hooks/useStickyHeaderOffset';
-import { getTourDeal } from '../utils/tourDeals';
+import { SALE, SALE_TERMS, getTourDeal } from '../utils/tourDeals';
 import {
   MapPin,
   Calendar,
@@ -218,15 +219,15 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
   };
 
   const relatedTours = useMemo(() => {
-    const inSamePlace = TOURS_DATA.filter(
-      (t) => t.slug !== tour.slug && (t.region === tour.region || t.place === tour.place)
+    const inSamePlace = tours.filter(
+      (t) => t.is_published && t.slug !== tour.slug && (t.region === tour.region || t.place === tour.place)
     );
     if (inSamePlace.length >= 3) return inSamePlace.slice(0, 3);
-    const others = TOURS_DATA.filter(
-      (t) => t.slug !== tour.slug && !inSamePlace.includes(t) && t.tour_type === tour.tour_type
+    const others = tours.filter(
+      (t) => t.is_published && t.slug !== tour.slug && !inSamePlace.includes(t) && t.tour_type === tour.tour_type
     );
     return [...inSamePlace, ...others].slice(0, 3);
-  }, [tour]);
+  }, [tour, tours]);
 
   const isDayTour = tour.tour_type === 'day' || tour.days === 1;
 
@@ -313,7 +314,9 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
   const basePricePerPersonCents = selectedDeparture
     ? selectedDeparture.price_cents
     : tour.price_cents;
-  const deal = getTourDeal(tour, basePricePerPersonCents);
+  const deal = getTourDeal(selectedDeparture || tour);
+  // The chosen date is not in the sale, but others are.
+  const saleOnOtherDates = !deal && getTourDeal(tour) !== null;
 
   const dayTourPricing = useMemo(() => {
     return calculateDayTourPricing(basePricePerPersonCents, passengers);
@@ -325,7 +328,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
   const supplementPerPersonCents =
     typeof tour.single_supplement_cents === 'number' && tour.single_supplement_cents > 0
       ? tour.single_supplement_cents
-      : Math.round(basePricePerPersonCents * (singleSupplementPercent / 100));
+      : wholeUp((basePricePerPersonCents * singleSupplementPercent) / 100);
 
   const singleRoomsCount = isDayTour
     ? 0
@@ -936,7 +939,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
         </div>
 
         {/* Right Column: Floating Booking & Departure Selector Card */}
-        <div className="lg:sticky lg:top-24 h-fit min-w-0">
+        <div className="lg:sticky lg:top-[calc(6rem+var(--sale-bar))] h-fit min-w-0">
           <div className="rounded-xl border border-border bg-card p-6 shadow-xl space-y-6 min-w-0">
             <div>
               <span className="eyebrow text-primary">
@@ -971,7 +974,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
 
               {deal && (
                 <p className="mt-2 text-xs font-semibold text-cta">
-                  You save {formatPrice(deal.savingsCents, tour.currency)} per person.{' '}
+                  You save {formatPrice(deal.savingsCents, tour.currency)} per person. Book by {SALE.bookByLabel}.{' '}
                   <a
                     href="/deals"
                     onClick={(e) => {
@@ -982,6 +985,12 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                   >
                     See all deals
                   </a>
+                </p>
+              )}
+
+              {saleOnOtherDates && (
+                <p className="mt-2 text-xs font-semibold text-cta">
+                  This date is at the full price. Get {SALE.percentOff}% off {SALE_TERMS}.
                 </p>
               )}
 

@@ -15,7 +15,7 @@
  */
 import { PDF_PAGE_COPY } from '../src/data/pdfPageContent.ts';
 import { BOOKING_FAQS, BOOKING_FAQ_HEADING, BOOKING_RESOURCES_COPY, RESOURCE_CARDS, RESOURCE_SECTIONS } from '../src/data/bookingResources.ts';
-import { articlePdfPath } from '../src/utils/articlePdf.ts';
+import { articlePdfPath, byPdfUpdate } from '../src/utils/articlePdf.ts';
 import { HERO_POSTER_URL, HERO_SIZES, heroSrcSet } from '../src/data/heroMedia.ts';
 import type { Tour } from '../src/data/toursData.ts';
 import { filterUpcomingDepartures, tourMatchesCountry } from '../src/data/toursData.ts';
@@ -79,7 +79,7 @@ import {
 } from '../src/data/contactContent.ts';
 import { NEWS_ITEMS, NEWS_SOURCES, NEWS_UPDATED_AT, newsCredit, newsDate, newsKeywordCounts } from '../src/data/news.ts';
 import { newsLinks } from '../src/data/newsLinks.ts';
-import { SALE_NAME, getTourDeal, mixedDeals, toursOnSale } from '../src/utils/tourDeals.ts';
+import { SALE, SALE_NAME, SALE_TERMS, getTourDeal, mixedDeals, saleSummary, toursOnSale } from '../src/utils/tourDeals.ts';
 import { journalPostsForTour } from '../src/utils/tourJournal.ts';
 import { tourAtAGlance } from '../src/seo/tourAtAGlance.ts';
 import {
@@ -307,7 +307,7 @@ function tourKeyFacts(tour: Tour): string {
     rows.push([
       'Price',
       deal
-        ? `From ${money(tour.price_cents, tour.currency)} per person, ${deal.percentOff}% off (was ${money(deal.originalCents, tour.currency)})`
+        ? `From ${money(tour.price_cents, tour.currency)} per person, ${deal.percentOff}% off ${SALE_TERMS} (full price ${money(deal.originalCents, tour.currency)})`
         : `From ${money(tour.price_cents, tour.currency)} per person`,
     ]);
   }
@@ -861,11 +861,11 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
           .map((p) => `<li><a href="/blog/${esc(p.slug)}">${esc(p.title)}</a></li>`)
           .join('')}</ul>`
       : '';
-    const deals = toursOnSale(tours).filter(({ tour }) => (tour.countries || []).some((c) => /^t(ü|u)rk/i.test(c)));
-    const dealsHtml = deals.length
-      ? `<h2>Türkiye ${SALE_NAME}: ${Math.max(...deals.map((d) => d.deal.percentOff))}% off small-group tours</h2>` +
-        tourList(mixedDeals(deals, 3).map((d) => d.tour)) +
-        `<p><a href="/deals">See all Türkiye deals</a></p>`
+    const sale = saleSummary(tours);
+    const dealsHtml = sale
+      ? `<h2>${SALE_NAME}: ${sale.label}</h2><p>${SALE.percentOff}% off ${SALE_TERMS}.</p>` +
+        tourList(mixedDeals(toursOnSale(tours), 3).map((d) => d.tour)) +
+        `<p><a href="/deals">See all deals</a></p>`
       : '';
     const faqHtml =
       `<h2>Frequently Asked Questions</h2><dl>` +
@@ -930,8 +930,12 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
   }
   if (path === '/booking-resources') return { heading: BOOKING_RESOURCES_COPY.heading, content: bookingResourcesBody() };
   if (path === '/pdf') {
-    const items = newestFirst(input.posts)
-      .map((p) => `<li><a href="${esc(articlePdfPath(p.slug))}">${esc(p.title)} (PDF)</a> · <a href="/blog/${esc(p.slug)}">Read online</a></li>`)
+    const items = [...input.posts].sort(byPdfUpdate)
+      .map((p) => {
+        const updated = displayDate(p.updated_at || p.published_at);
+        const date = updated ? ` · <time datetime="${esc(p.updated_at || p.published_at || '')}">Updated ${esc(updated)}</time>` : '';
+        return `<li><a href="${esc(articlePdfPath(p.slug))}">${esc(p.title)} (PDF)</a>${date} · <a href="/blog/${esc(p.slug)}">Read online</a></li>`;
+      })
       .join('');
     return { heading: PDF_PAGE_COPY.heading, content: `<p>${esc(PDF_PAGE_COPY.intro)}</p><ul>${items}</ul>` };
   }
@@ -960,12 +964,9 @@ function routeBody(path: string, meta: RouteMeta, input: StaticSiteInput): { hea
     const country = destinationCountriesWithTours(tours).find((c) => c.id === segments[1]);
     if (country) {
       const matching = tours.filter((t) => tourMatchesCountry(t, country.name, country.continent));
-      const sale = toursOnSale(matching);
-      const pcts = sale.map((d) => d.deal.percentOff);
-      const off = sale.length && Math.min(...pcts) !== Math.max(...pcts) ? `Up to ${Math.max(...pcts)}% off` : `${Math.max(0, ...pcts)}% off`;
-      const saleHtml = sale.length
-        ? `<p><strong>${esc(country.name)} ${SALE_NAME}: ${off} ${esc(country.name)} small-group tours.</strong> ` +
-          `Early booking prices on every departure. <a href="/deals">See the ${esc(country.name)} deals</a>.</p>`
+      const saleHtml = toursOnSale(matching).length
+        ? `<p><strong>${esc(country.name)} ${SALE_NAME}: ${SALE.percentOff}% off ${esc(country.name)} tours</strong> ` +
+          `${SALE_TERMS}. <a href="/deals">See all deals</a>.</p>`
         : '';
       const toursHtml = matching.length
         ? saleHtml + tourList(matching)

@@ -12,8 +12,11 @@ export function formatWithCode(amount: number, currency: string = 'USD', fractio
   return `${code} ${number}`;
 }
 
-/** Same, from an amount in cents. */
+/** Prices after a discount are rounded up to a whole unit: 2628 cents becomes 2700. whole_up() in payments.php does the same. */
+export const wholeUp = (cents: number): number => Math.ceil(cents / 100) * 100;
+
+/** Same as formatWithCode, from an amount in cents. */
 export function formatCentsWithCode(cents: number, currency: string = 'USD', fractionDigits = 0): string {
-  const amount = fractionDigits === 0 ? Math.round(cents / 100) : cents / 100;
-  return formatWithCode(amount, currency, fractionDigits);
+  // Prices are whole; an amount that does have cents, such as a commission, shows them.
+  return formatWithCode(cents / 100, currency, cents % 100 === 0 ? fractionDigits : 2);
 }

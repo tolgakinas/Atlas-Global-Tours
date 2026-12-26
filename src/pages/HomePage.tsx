@@ -12,6 +12,8 @@ import {
   BadgePercent,
 } from 'lucide-react';
 import { HeroVideo } from '../components/HeroVideo';
+import { HolidayTouches } from '../components/HolidayTouches';
+import { HeroSale } from '../components/HeroSale';
 import { TourCard } from '../components/TourCard';
 import { ExternalReviews } from '../components/ExternalReviews';
 import { HOME_REVIEWS } from '../data/externalReviews';
@@ -24,7 +26,7 @@ import {
 } from '../data/toursData';
 import { useTours } from '../context/ToursContext';
 import { destinationCountriesWithTours } from '../seo/routeMeta';
-import { SALE_NAME, mixedDeals, toursOnSale } from '../utils/tourDeals';
+import { SALE, SALE_NAME, SALE_TERMS, mixedDeals, saleSummary, toursOnSale } from '../utils/tourDeals';
 
 interface HomePageProps {
   onNavigate: (path: string) => void;
@@ -42,11 +44,8 @@ export const HomePage: React.FC<HomePageProps> = ({
 }) => {
   const { tours, siteContent, setSearchQuery, setSelectedActivityFilter } = useTours();
   const [selectedContinent, setSelectedContinent] = useState<string>('All');
-  const turkiyeDeals = useMemo(
-    () => toursOnSale(tours).filter(({ tour }) => (tour.countries || []).some((c) => /^t(ü|u)rk/i.test(c))),
-    [tours]
-  );
-  const turkiyeDealsPercent = turkiyeDeals.reduce((max, d) => Math.max(max, d.deal.percentOff), 0);
+  const deals = useMemo(() => toursOnSale(tours), [tours]);
+  const sale = saleSummary(tours);
   const [isNewsletterModalOpen, setIsNewsletterModalOpen] = useState<boolean | undefined>(undefined);
 
   // Hero "Find Your Tour" search controls
@@ -184,8 +183,10 @@ export const HomePage: React.FC<HomePageProps> = ({
           className="absolute inset-0 z-[1] bg-gradient-to-t from-[#0B2545]/95 via-[#0B2545]/55 to-[#0B2545]/25"
           aria-hidden="true"
         />
+        <HolidayTouches />
 
         <div className="container-page relative z-10 flex w-full flex-col justify-end pb-14 pt-28 lg:pb-18">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
           <div className="max-w-3xl">
             <p className="eyebrow text-sand">{siteContent.heroTagline}</p>
             <h1 className="mt-3 font-display font-bold text-white text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.08] tracking-tight">
@@ -194,6 +195,8 @@ export const HomePage: React.FC<HomePageProps> = ({
             <p className="mt-4 max-w-2xl text-white/88 text-base sm:text-lg leading-relaxed">
               {siteContent.heroSubtitle}
             </p>
+          </div>
+            {sale && <HeroSale onNavigate={onNavigate} />}
           </div>
 
           {/* Signature Collette "Find Your Tour" Search Bar (Declarative WebMCP enabled) */}
@@ -344,22 +347,22 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* Türkiye deals: the tours on sale, biggest saving first */}
-      {turkiyeDeals.length > 0 && (
+      {/* The sale: the biggest savings, each in another country */}
+      {sale && (
         <section className="bg-background py-16 lg:py-20 border-b border-border" aria-labelledby="home-deals-heading">
           <div className="container-page">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="max-w-2xl">
                 <p className="eyebrow text-cta inline-flex items-center gap-1.5">
                   <BadgePercent className="size-4" aria-hidden="true" />
-                  Türkiye {SALE_NAME}
+                  {SALE_NAME}
                 </p>
                 <h2 id="home-deals-heading" className="mt-2 text-3xl sm:text-4xl font-display font-bold text-ink">
-                  {turkiyeDealsPercent}% off Türkiye small-group tours
+                  {sale.label}
                 </h2>
                 <p className="mt-2.5 text-sm sm:text-base text-muted-foreground leading-relaxed">
-                  Culinary and cultural journeys, Cappadocia and Lycian Way hikes, Kaş adventures and Türkiye by rail, led by
-                  licensed local guides. The early booking price applies to every departure.
+                  Take {SALE.percentOff}% off {SALE_TERMS}. That covers every small-group tour and day tour, all led by licensed
+                  local guides.
                 </p>
               </div>
               <a
@@ -370,13 +373,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                 }}
                 className="inline-flex items-center gap-1.5 rounded-lg bg-cta px-4 py-2.5 text-sm font-bold text-cta-foreground hover:bg-cta/90 transition-colors self-start md:self-auto whitespace-nowrap shadow-sm"
               >
-                <span>See all Türkiye deals</span>
+                <span>See all deals</span>
                 <ArrowRight className="size-4" aria-hidden="true" />
               </a>
             </div>
 
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {mixedDeals(turkiyeDeals, 3).map(({ tour }) => (
+              {mixedDeals(deals, 3).map(({ tour }) => (
                 <TourCard key={tour.id} tour={tour} onSelect={() => onSelectTour(tour.slug)} />
               ))}
             </div>

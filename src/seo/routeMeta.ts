@@ -4,6 +4,7 @@
  * Pure module: no DOM, no Node APIs.
  */
 import { DESTINATION_COUNTRIES, tourMatchesCountry } from '../data/toursData.ts';
+import { wholeUp } from '../utils/currencyFormat.ts';
 import { destinationFaqs, destinationGuide } from '../data/destinationGuides.ts';
 import { TOUR_SEO_TITLES } from './tourSeoTitles.ts';
 import { findLandingPage, landingTours, type LandingPage } from '../data/landingPages.ts';
@@ -11,7 +12,7 @@ import type { DestinationCountry, Tour } from '../data/toursData.ts';
 import type { Post } from '../data/postsData.ts';
 import { NEWS_SOURCES } from '../data/news.ts';
 import { BOOKING_FAQS, BOOKING_RESOURCES_COPY } from '../data/bookingResources.ts';
-import { getTourDeal, saleSummary, toursOnSale } from '../utils/tourDeals.ts';
+import { SALE, getTourDeal, saleSummary, toursOnSale } from '../utils/tourDeals.ts';
 import { tourGalleryAlt, tourHeroAlt } from '../utils/imageAlt.ts';
 import { buildTourFaq } from '../utils/tourFaq.ts';
 import { DESTINATIONS_HUB_FAQS, TOURS_HUB_FAQS, type HubFaq } from '../data/hubFaqs.ts';
@@ -99,9 +100,9 @@ export const STATIC_ROUTES: Record<string, StaticRoute> = {
     sitemap: true,
   },
   '/deals': {
-    title: "Early Booking Sale: 25% Off Türkiye Tours | Atlas Global Tours",
+    title: `Early Booking Sale: ${SALE.percentOff}% Off ${SALE.year} Tours | Atlas Global Tours`,
     description:
-      "Early Booking Sale: 25% off small-group Türkiye tours. Culinary and cultural journeys, Cappadocia and Lycian Way hikes, and rail trips with licensed guides.",
+      `Early Booking Sale: ${SALE.percentOff}% off all small-group tours and day tours departing in ${SALE.year} when you book by ${SALE.bookByLabel}. Led by licensed local guides.`,
     sitemap: true,
   },
   '/news': {
@@ -476,6 +477,7 @@ function strikethroughPrice(tour: Tour): Record<string, unknown> {
   const deal = getTourDeal(tour);
   if (!deal) return {};
   return {
+    priceValidUntil: SALE.bookBy,
     priceSpecification: [
       {
         '@type': 'UnitPriceSpecification',
@@ -653,7 +655,7 @@ function tourFaqJsonLd(tour: Tour): object | null {
       : undefined;
   const knownSupplement = typeof ownPercent === 'number' || ownCents !== undefined;
   const percent = ownPercent ?? 15;
-  const cents = ownCents ?? Math.round(tour.price_cents * (percent / 100));
+  const cents = ownCents ?? wholeUp((tour.price_cents * percent) / 100);
   const currency = tour.currency || 'USD';
   const entries = buildTourFaq(tour, {
     singleSupplementPercent: percent,

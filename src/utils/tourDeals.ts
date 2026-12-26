@@ -1,37 +1,75 @@
 /**
- * Tour deals: a tour is on sale when its data carries an `original_price_cents`
- * above the price it is sold at. The sale price is always the real price
- * (`price_cents` and each departure's `price_cents`); the original price is
- * only shown struck through next to it.
+ * The Early Booking Sale. The tour data holds the full prices; withSale() takes
+ * the percentage off the dates that are in the sale, for as long as it runs.
+ * Everything a traveller sees is built from that, so the sale starts and ends
+ * by itself. payments.php charges by the same rules (sale_price).
  *
  * Pure module: shared by the website, the prerendered HTML and the agent files.
  */
-import type { Tour } from '../data/toursData';
+import type { Tour, TourDeparture } from '../data/toursData';
+import { wholeUp } from './currencyFormat';
+
+/** The name of the current sale, used wherever the site announces it. */
+export const SALE_NAME = 'Early Booking Sale';
+
+export const SALE = {
+  percentOff: 27,
+  /** The last day to book at the sale price, and when it ends: midnight in Istanbul. */
+  bookBy: '2027-03-31',
+  bookByLabel: 'March 31, 2027',
+  endsAt: '2027-03-31T21:00:00Z',
+  /** Departures in the sale, first and last start date. */
+  from: '2027-01-01',
+  to: '2027-12-31',
+  year: '2027',
+};
+
+/** What the sale is, in one sentence part: "on 2027 departures when you book by March 31, 2027". */
+export const SALE_TERMS = `on ${SALE.year} departures when you book by ${SALE.bookByLabel}`;
 
 export interface TourDeal {
   /** The price before the discount, in cents. */
   originalCents: number;
   /** The price the tour is sold at, in cents. */
   priceCents: number;
-  /** Whole-number percentage off, e.g. 25. */
+  /** Whole-number percentage off, e.g. 27. */
   percentOff: number;
   savingsCents: number;
 }
 
-/**
- * The deal for a tour, or null when it is not discounted. Pass a departure's
- * price to get the original price for that departure (seasonal prices are
- * discounted by the same percentage as the tour's base price).
- */
-export function getTourDeal(tour: Tour, priceCents: number = tour.price_cents): TourDeal | null {
-  const original = Number(tour.original_price_cents);
-  const base = Number(tour.price_cents);
-  if (!Number.isFinite(original) || !(base > 0) || original <= base || !(priceCents > 0)) return null;
-  const ratio = base / original;
-  const originalCents = priceCents === base ? original : Math.round(priceCents / ratio / 100) * 100;
-  const percentOff = Math.round((1 - priceCents / originalCents) * 100);
-  if (percentOff < 1) return null;
-  return { originalCents, priceCents, percentOff, savingsCents: originalCents - priceCents };
+const isOpen = (d: TourDeparture) => d.status !== 'sold_out' && d.status !== 'cancelled' && d.capacity > d.seats_booked;
+const reduced = (cents: number) => wholeUp((cents * (100 - SALE.percentOff)) / 100);
+
+/** The tour as travellers get it while the sale runs. Its "from" price is the sale price when a date in the sale is open. */
+export function withSale(tour: Tour, now: Date = new Date()): Tour {
+  if (now.getTime() >= Date.parse(SALE.endsAt) || !(tour.price_cents > 0)) return tour;
+  const today = now.toISOString().slice(0, 10);
+  const inSale = (d: TourDeparture) => d.start_date >= SALE.from && d.start_date <= SALE.to && d.start_date >= today;
+  if (!tour.departuresList?.some((d) => inSale(d) && isOpen(d))) return tour;
+  return {
+    ...tour,
+    price_cents: reduced(tour.price_cents),
+    original_price_cents: tour.price_cents,
+    deposit_cents: reduced(tour.deposit_cents || 0),
+    departuresList: tour.departuresList.map((d) => {
+      if (!inSale(d)) return d;
+      const full = d.price_cents || tour.price_cents;
+      return { ...d, price_cents: reduced(full), original_price_cents: full, deposit_cents: reduced(d.deposit_cents || 0) };
+    }),
+  };
+}
+
+/** The deal on a tour's "from" price, or on one departure; null when it is not in the sale. */
+export function getTourDeal(on: Pick<Tour | TourDeparture, 'price_cents' | 'original_price_cents'>): TourDeal | null {
+  const originalCents = Number(on.original_price_cents);
+  const priceCents = Number(on.price_cents);
+  if (!(priceCents > 0) || !(originalCents > priceCents)) return null;
+  return {
+    originalCents,
+    priceCents,
+    percentOff: Math.round((1 - priceCents / originalCents) * 100),
+    savingsCents: originalCents - priceCents,
+  };
 }
 
 /** Published tours on sale, biggest saving first. */
@@ -40,60 +78,39 @@ export function toursOnSale(tours: Tour[]): Array<{ tour: Tour; deal: TourDeal }
     .filter((t) => t.is_published !== false)
     .map((tour) => ({ tour, deal: getTourDeal(tour) }))
     .filter((x): x is { tour: Tour; deal: TourDeal } => x.deal !== null)
-    .sort(
-      (a, b) =>
-        b.deal.percentOff - a.deal.percentOff ||
-        b.deal.savingsCents - a.deal.savingsCents ||
-        a.tour.title.localeCompare(b.tour.title)
-    );
+    .sort((a, b) => b.deal.savingsCents - a.deal.savingsCents || a.tour.title.localeCompare(b.tour.title));
 }
 
-/** The name of the current sale, used wherever the site announces it. */
-export const SALE_NAME = 'Early Booking Sale';
-
-/** The headline for the current sale, built from the tours on sale. `shortLabel` is for narrow screens. */
-export function saleSummary(
-  tours: Tour[]
-): { count: number; maxPercent: number; label: string; shortLabel: string } | null {
-  const list = toursOnSale(tours);
-  if (list.length === 0) return null;
-  const maxPercent = Math.max(...list.map((x) => x.deal.percentOff));
-  const minPercent = Math.min(...list.map((x) => x.deal.percentOff));
-  const countries = new Set(list.flatMap((x) => x.tour.countries || []));
-  const where = countries.size === 1 ? `${[...countries][0]} ` : '';
-  const off = minPercent === maxPercent ? `${maxPercent}% off` : `Up to ${maxPercent}% off`;
+/** The headline for the sale, or null when no tour is in it. */
+export function saleSummary(tours: Tour[]): { label: string; deadline: string; shortDeadline: string } | null {
+  const count = toursOnSale(tours).length;
+  if (count === 0) return null;
+  const all = count === tours.filter((t) => t.is_published !== false).length;
   return {
-    count: list.length,
-    maxPercent,
-    label: `${off} ${where}small-group tours`,
-    shortLabel: `${off} ${where}tours`,
+    label: `${SALE.percentOff}% off ${all ? 'all ' : ''}${SALE.year} tours`,
+    deadline: `Book by ${SALE.bookByLabel}`,
+    shortDeadline: 'Book by March 31',
   };
 }
 
-export type DealStyle = 'culture' | 'active' | 'rail';
-
-/** The kind of trip, for picking a varied set of deals. */
-export function dealStyle(tour: Tour): DealStyle {
-  const text = `${tour.title} ${(tour.themes || []).join(' ')} ${tour.travel_style || ''}`.toLowerCase();
-  if (/\brail\b|\btrain\b/.test(text)) return 'rail';
-  if (/hik|trek|kayak|\bbik|adventure|\bdive\b/.test(text)) return 'active';
-  return 'culture';
+/** Time left to book at the sale price, for the countdown; null when the sale has ended. */
+export function saleTimeLeft(now: Date = new Date()): { days: number; hours: number; minutes: number; seconds: number } | null {
+  const total = Math.ceil((Date.parse(SALE.endsAt) - now.getTime()) / 1000);
+  if (total <= 0) return null;
+  return {
+    days: Math.floor(total / 86_400),
+    hours: Math.floor(total / 3600) % 24,
+    minutes: Math.floor(total / 60) % 60,
+    seconds: total % 60,
+  };
 }
 
-/**
- * Up to `count` deals that mix trip kinds: the biggest saving of each kind
- * first (culture, active, rail), then the next biggest savings to fill up.
- * Keeps the input order (biggest saving first) within each kind.
- */
+/** Up to `count` deals from different countries, biggest saving first, for a varied selection. */
 export function mixedDeals<T extends { tour: Tour }>(deals: T[], count: number): T[] {
   const picked: T[] = [];
-  for (const style of ['culture', 'active', 'rail'] as DealStyle[]) {
-    const first = deals.find((d) => dealStyle(d.tour) === style);
-    if (first && picked.length < count) picked.push(first);
-  }
   for (const d of deals) {
     if (picked.length >= count) break;
-    if (!picked.includes(d)) picked.push(d);
+    if (!picked.some((p) => (p.tour.countries || []).some((c) => d.tour.countries?.includes(c)))) picked.push(d);
   }
   return picked;
 }

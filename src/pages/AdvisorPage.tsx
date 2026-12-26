@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { wholeUp } from '../utils/currencyFormat';
 import { PanelNav, usePanelSections } from '../components/PanelNav';
 import { finalizeCardPayment, StripePaymentForm } from '../components/StripePaymentForm';
 import { useCardPayment } from '../utils/cardPayment';
@@ -39,7 +40,7 @@ import { calculateDayTourPricing } from '../utils/dayTourPricing';
 import {
   computePromoDiscountCents,
   formatExactCurrency,
-  MULTI_DAY_FULL_PAY_DISCOUNT_PERCENT,
+  computeFullPayDiscountCents,
   type AppliedPromoInput,
   calculatePaymentPlan,
   evaluateBookingCutoff,
@@ -79,7 +80,8 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
     cancelBooking,
   } = useAuth();
 
-  const { tours, siteContent, bookDepartureSeats } = useTours();
+  // Always the full prices, also for an admin who opens this page.
+  const { fullPriceTours: tours, siteContent, bookDepartureSeats } = useTours();
 
   // Login & Registration state
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
@@ -185,7 +187,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
   const singleSupplementAmountPerPersonCents =
     typeof selectedTour?.single_supplement_cents === 'number' && selectedTour.single_supplement_cents > 0
       ? selectedTour.single_supplement_cents
-      : Math.round(pricePerPersonCents * (singleSupplementPercent / 100));
+      : wholeUp((pricePerPersonCents * singleSupplementPercent) / 100);
   const singlePaxCount = isDayTour
     ? 0
     : clients.slice(0, guestCount).filter((c) => c.roomPreference === 'Single').length;
@@ -230,7 +232,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
     (!activePromoCode || Boolean(appliedPromoInput?.stackableWithFullPayDiscount));
 
   const fullPayDiscountCents = canApplyFullPayDiscount
-    ? Math.round(subtotalAfterPromoCents * (MULTI_DAY_FULL_PAY_DISCOUNT_PERCENT / 100))
+    ? computeFullPayDiscountCents(subtotalAfterPromoCents)
     : 0;
 
   const publishedWebsiteRetailCents = Math.max(100, subtotalAfterPromoCents - fullPayDiscountCents);
@@ -294,6 +296,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
           singleRoomsCount: singlePaxCount,
           paymentPlan: applyFullPayDiscount ? 'full_pay' : 'deposit_installments',
           installmentTerms: 1,
+          fullPrices: true,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -483,7 +486,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
       isAdvisorBooking: true,
       advisorName: currentAdvisor!.name,
       agencyName: currentAdvisor!.agencyName,
-      advisorTerms: `Website price ${exact(terms.publishedRetailCents || 0)}. Client pays ${exact(newBooking.totalPriceCents)}. Commission ${terms.commissionRatePercent}%: ${exact(terms.commissionAmountCents)}. Net price to us: ${exact(terms.netOperatorAmountCents)}.`,
+      advisorTerms: `Full tour price ${exact(terms.publishedRetailCents || 0)}. Client pays ${exact(newBooking.totalPriceCents)}. Commission ${terms.commissionRatePercent}%: ${exact(terms.commissionAmountCents)}. Net price to us: ${exact(terms.netOperatorAmountCents)}.`,
     });
 
     if (!notifyResult.delivered && !paid) {
@@ -770,7 +773,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
 
         <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {[
-            { label: 'Your commission', values: [`${currentAdvisor.commissionRate}%`], note: 'Of the website price' },
+            { label: 'Your commission', values: [`${currentAdvisor.commissionRate}%`], note: 'Of the full tour price' },
             {
               label: 'Bookings',
               values: [String(totals.reduce((sum, t) => sum + t.bookings, 0))],
@@ -955,11 +958,11 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                 )}
               </div>
 
-              {/* Published Website Rate Sync Strip */}
+              {/* Full tour price, without website sales */}
               <div className="rounded-xl border border-border/80 bg-muted/30 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div className="flex items-center gap-2 text-muted-foreground">
                   <span className="font-bold uppercase tracking-wider text-[0.68rem] text-foreground">
-                    Published Website Rate:
+                    Full tour price:
                   </span>
                   <span className="font-mono font-bold text-primary">
                     {formatExactCurrency(pricePerPersonCents, tourCurrency)} / person
@@ -971,7 +974,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                   )}
                 </div>
                 <span className="text-[0.68rem] text-muted-foreground">
-                  Synced directly from live website tour & seasonal departure rates ({tourCurrency})
+                  Sale prices on the website do not apply to advisor bookings
                 </span>
               </div>
             </div>
@@ -994,7 +997,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
 
               <div className="space-y-4">
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  Your commission is <strong>{fullRate}%</strong> of the website price. You can keep less of it to give your client a lower price. The net price you pay us stays the same.
+                  Your commission is <strong>{fullRate}%</strong> of the full tour price. You can keep less of it to give your client a lower price. The net price you pay us stays the same.
                 </p>
 
                 {/* Slider Input */}
@@ -1037,10 +1040,10 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[0.7rem] font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5">
                       <Tag className="size-3.5 text-primary" />
-                      Website discounts
+                      Discounts
                     </span>
                     <span className="text-[0.68rem] text-muted-foreground">
-                      Any applied promo or website discount lowers the client price
+                      Any promo or pay-in-full discount lowers the client price
                     </span>
                   </div>
 
@@ -1149,7 +1152,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                           <span className="text-[0.66rem] text-muted-foreground">
                             {dayTourGroupDiscountCents > 0
                               ? `Group discount (-${dayTourPricing?.discountPercent}%): -${formatExactCurrency(dayTourGroupDiscountCents, tourCurrency)} applied`
-                              : '4+ guests automatically unlock 10%–20% tiered website discounts'}
+                              : '4+ guests automatically unlock 10%–20% group discounts'}
                           </span>
                         </div>
                       </div>
@@ -1163,7 +1166,7 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
                     <span className="text-muted-foreground block text-[0.7rem] uppercase font-bold">
                       {advisorClientDiscountCents > 0
                         ? 'Client price, with your discount'
-                        : 'Client price, same as the website'}
+                        : 'Client price, full tour price'}
                     </span>
                     <div className="flex items-baseline gap-2 mt-0.5">
                       <span className="font-display text-xl font-bold text-foreground">
@@ -1513,9 +1516,10 @@ export const AdvisorPage: React.FC<AdvisorPageProps> = ({ onNavigate, onSelectTo
             <h2 className="font-display text-2xl font-bold text-foreground">How it works</h2>
             <ol className="max-w-2xl list-decimal space-y-3 pl-5 text-sm leading-relaxed text-muted-foreground">
               <li>
-                Your commission is <strong className="text-foreground">{currentAdvisor.commissionRate}%</strong> of the website price. You can keep less of it to give your client a lower price.
+                Your commission is <strong className="text-foreground">{currentAdvisor.commissionRate}%</strong> of the full tour price. You can keep less of it to give your client a lower price.
               </li>
-              <li>Your client pays you. You pay us the net price, which is the website price less your {currentAdvisor.commissionRate}%.</li>
+              <li>Your prices are our full tour prices. Sale prices on the website are for travelers who book directly.</li>
+              <li>Your client pays you. You pay us the net price, which is the full tour price less your {currentAdvisor.commissionRate}%.</li>
               <li>After you send a booking request, we check the places and email you the payment details within 24 hours.</li>
               <li>Your commission counts as earned once we have received the net price. A cancelled booking earns no commission.</li>
               <li>You can add or correct client details until departure. The client voucher never shows a price or your commission.</li>

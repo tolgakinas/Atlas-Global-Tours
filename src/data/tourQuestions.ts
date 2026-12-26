@@ -166,6 +166,7 @@ export const TOUR_QUESTIONS: Record<string, TourQuestion[]> = {
   'immersive-oman-emirates': [
     { question: 'Is this Oman tour a good choice for travelers interested in local culture?', answer: 'Yes. Seven of the 10 days are in Oman, where you have dinner with a family in Nizwa, walk through mountain villages on Jebel Akhdar, watch a potter at work and spend a night in the Wahiba Sands.' },
     { question: LANDMARKS, answer: 'Yes. You see Muscat, Nizwa Fort, Dubai and Abu Dhabi, and also Qalhat, the ruins of a medieval port, the pools of Wadi Bani Khalid and the old fort at Sohar, which shorter trips often skip.' },
+    { question: 'Does the tour go inside the Sultan Qaboos Grand Mosque in Muscat?', answer: 'No, you see it from outside only. We meet at 1 pm on day 1, and the mosque closes to visitors at 11 am. To see the interior, arrive in Muscat a day early and go on your own that morning. It is closed to visitors on Fridays, so check the hours first.' },
   ],
   'immersive-classic-vietnam': [
     { question: UNESCO, answer: 'Yes. You visit the Imperial Citadel of Hue and the old town of Hoi An, both UNESCO sites. In Hanoi you taste tea in a traditional tea house and eat your way through the Old Quarter on a street food tour.' },

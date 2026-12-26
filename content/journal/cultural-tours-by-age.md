@@ -23,13 +23,15 @@ Vacation days are often harder to find than money, so count both. The table show
 
 | Tour | Price | Own room | Days off |
 | --- | --- | --- | --- |
-| Istanbul Adventure | $1,350 | +$620 | 5 |
-| [Lycian Way hike](/tours/lycian-way-hike-in-turkey) | $1,575 | +$350 | 5 |
-| Kaş by land and sea | $2,100 | +$460 | 5 |
-| Aegean Türkiye | $2,100 | +$460 | 5 |
+| Istanbul Adventure | $1,800 | +$830 | 5 |
+| [Lycian Way hike](/tours/lycian-way-hike-in-turkey) | $2,100 | +$460 | 5 |
+| Kaş by land and sea | $2,800 | +$620 | 5 |
+| Aegean Türkiye | $2,800 | +$620 | 5 |
 | Egypt | $5,500 | +$990 | 7 |
 
-Prices are per person, as of December 2026, and do not include international flights. "Own room" is about what you add for a private room. The tour page always shows the current price.
+These are full prices per person, as of December 2026, without international flights. "Own room" is about what you add for a private room.
+
+Book by March 31, 2027 and [2027 departures are 27% off](/deals). The Istanbul Adventure, for example, is then $1,314. The tour page always shows the current price.
 
 ## How to choose a cultural tour in your 20s
 

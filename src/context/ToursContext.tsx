@@ -8,7 +8,9 @@ import {
 import { loadTourDetails, onTourDetails, tourDetailsVersion } from '../data/tourDetails';
 import { mergeTourCatalogue } from '../utils/tourCatalogue';
 import { extractDepartureDeltas, followBasePrice } from '../utils/departurePricing';
+import { withSale } from '../utils/tourDeals';
 import { paymentChanges } from '../utils/paymentEntry';
+import { useAuth } from './AuthContext';
 import { loadSiteData, saveSite, type AdminSiteData, type SaveResult, type SiteData, type TourChange } from '../utils/siteData';
 
 export interface SiteContent {
@@ -105,6 +107,10 @@ export type FilterCategory = 'all' | 'name' | 'destination' | 'activity';
 
 interface ToursContextType {
   tours: Tour[];
+  /** An advisor is signed in: `tours` has the full prices and no sales. */
+  fullPrices: boolean;
+  /** The tours without the sale, whoever is signed in. */
+  fullPriceTours: Tour[];
   siteContent: SiteContent;
   getTourBySlug: (slug: string) => Tour | undefined;
   /** The tours as saved, without closed dates and this browser's own bookings: what the admin panel edits. */
@@ -142,6 +148,9 @@ interface ToursContextType {
 }
 
 const ToursContext = createContext<ToursContextType | undefined>(undefined);
+
+/** Set while an advisor is signed in, so the next page does not start with sale prices. */
+const FULL_PRICES_KEY = 'agt_full_prices';
 
 const SEAT_BOOKINGS_KEY = 'agt_seat_bookings_v1';
 
@@ -212,7 +221,26 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const editableTours = useMemo(() => mergeTourCatalogue(TOURS_DATA, tourChanges, []), [tourChanges, details]);
 
-  const tours = useMemo(() => {
+  const { user, authLoading } = useAuth();
+  const [startedFull] = useState(() => {
+    try {
+      return localStorage.getItem(FULL_PRICES_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+  const fullPrices = user ? user.role === 'advisor' : authLoading && startedFull;
+  useEffect(() => {
+    if (authLoading) return;
+    try {
+      if (fullPrices) localStorage.setItem(FULL_PRICES_KEY, '1');
+      else localStorage.removeItem(FULL_PRICES_KEY);
+    } catch {
+      // Without storage the full prices show once the sign-in has loaded.
+    }
+  }, [authLoading, fullPrices]);
+
+  const fullPriceTours = useMemo(() => {
     const byId = new Map(tourChanges.map((c) => [c.tourId, c]));
     const withSeats = Object.entries(seatBookings).map(([tourId, seats]) => ({ ...byId.get(tourId), tourId, seatOverridesJson: seats }));
     const merged =
@@ -227,6 +255,7 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         : t
     );
   }, [editableTours, tourChanges, seatBookings, closedDates]);
+  const tours = useMemo(() => (fullPrices ? fullPriceTours : fullPriceTours.map((t) => withSale(t))), [fullPriceTours, fullPrices]);
 
   const showAdminSite = useCallback((data: AdminSiteData) => {
     setTourChanges(data.tours.map((t) => ({ tourId: t.id, deleted: t.deleted, dataJson: t.data })));
@@ -420,6 +449,8 @@ export const ToursProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     <ToursContext.Provider
       value={{
         tours,
+        fullPrices,
+        fullPriceTours,
         siteContent,
         getTourBySlug,
         editableTours,

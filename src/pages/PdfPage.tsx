@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { FileDown, FileText, Loader2, Search, X } from 'lucide-react';
 import { PDF_PAGE_COPY } from '../data/pdfPageContent';
-import { articlePdfPath } from '../utils/articlePdf';
+import { articlePdfPath, byPdfUpdate } from '../utils/articlePdf';
 import { fetchJournalPosts } from '../utils/journalData';
 import type { JournalPostSummary } from '../utils/journalPosts';
 
@@ -12,6 +12,11 @@ function topicLabel(tag: string): string {
     .split(/[-_]/g)
     .map((part) => (part ? part[0].toUpperCase() + part.slice(1) : ''))
     .join(' ');
+}
+
+/** Same day in every time zone, and the same as the date printed in the PDF. */
+function longDate(iso: string): string {
+  return new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 }
 
 /** /pdf: every journal article as a PDF file (built by server/articlePdf.ts). */
@@ -26,7 +31,7 @@ export const PdfPage: React.FC<{ onNavigate: (path: string) => void }> = ({ onNa
     void fetchJournalPosts<{ posts?: JournalPostSummary[] }>().then((data) => {
       if (cancelled) return;
       if (data?.posts?.length) {
-        setPosts(data.posts);
+        setPosts([...data.posts].sort(byPdfUpdate));
         setStatus('ready');
       } else setStatus('failed');
     });
@@ -125,7 +130,7 @@ export const PdfPage: React.FC<{ onNavigate: (path: string) => void }> = ({ onNa
             </div>
 
             <p className="mt-6 text-sm text-muted-foreground" aria-live="polite">
-              {shown.length === posts.length ? `${posts.length} guides, newest first` : `${shown.length} of ${posts.length} guides`}
+              {shown.length === posts.length ? `${posts.length} guides, last updated first` : `${shown.length} of ${posts.length} guides`}
             </p>
 
             {shown.length === 0 ? (
@@ -148,6 +153,9 @@ export const PdfPage: React.FC<{ onNavigate: (path: string) => void }> = ({ onNa
                     <div className="flex min-w-0 flex-1 flex-col">
                       <h2 className="font-display text-base font-bold leading-snug text-foreground">{post.title}</h2>
                       <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p>
+                      <p className="mt-2 text-xs font-medium text-muted-foreground">
+                        <time dateTime={post.updated_at || post.published_at}>Updated {longDate(post.updated_at || post.published_at)}</time>
+                      </p>
                       {/* Phones: reading online is the main action, since a PDF page does not fit a small screen. */}
                       <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 text-sm font-semibold text-primary">
                         <a
