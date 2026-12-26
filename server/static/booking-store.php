@@ -149,6 +149,11 @@ function payment_fields($pi) {
         'stripePaymentIntentId' => $pi['id'],
         'installments' => stored_installments($meta, $currency),
     ));
+    // Kept by note_refund() as the number of instalments paid by then; one paid later is new money.
+    if (isset($meta['refunded_installments']) && $meta['refunded_installments'] !== '') {
+        $paid = count(array_filter($fields['installments'], function ($item) { return $item['status'] === 'paid'; }));
+        if ($paid <= (int) $meta['refunded_installments']) $fields['paymentStatus'] = 'refunded';
+    }
     // An advisor pays the net price; the client's price stays as advisor_money() worked it out.
     if ($advisor) unset($fields['totalPriceCents']);
     return $fields;

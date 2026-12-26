@@ -22,6 +22,9 @@
  *       'webhook_secret' => 'whsec_...',
  *   ];
  *
+ * The webhook needs the events payment_intent.succeeded, checkout.session.completed
+ * and charge.refunded.
+ *
  * Card payment stays off until all three keys and the mail login are there. With
  * test keys the pages offer it only after opening them with ?stripe_test=1.
  * Approved advisors pay their net price once they are signed in.
@@ -385,6 +388,40 @@ function mark_installments($cfg, $pi, $paid) {
     return save_installments($cfg, $pi, $items, $plan);
 }
 
+/**
+ * After a refund in Stripe: marks the booking as refunded once every payment for
+ * it has gone back in full. Partial refunds change nothing, and neither do
+ * refunds while other money is still with us, such as an instalment paid by bank.
+ */
+function note_refund($cfg, $id) {
+    $expand = array('expand' => array('latest_charge'));
+    $pi = stripe_api($cfg, 'GET', "payment_intents/$id", $expand);
+    if (empty($pi['metadata']['tour_slug'])) {
+        // An instalment: its payment link names the first payment of the booking.
+        $sessions = stripe_api($cfg, 'GET', 'checkout/sessions', array('payment_intent' => $id, 'limit' => 1))['data'];
+        $parent = isset($sessions[0]['metadata']['parent_payment_intent_id']) ? $sessions[0]['metadata']['parent_payment_intent_id'] : '';
+        // Not a payment of this website.
+        if (preg_match('/^pi_[A-Za-z0-9_]+$/', $parent) !== 1) return;
+        $pi = stripe_api($cfg, 'GET', "payment_intents/$parent", $expand);
+        if (empty($pi['metadata']['tour_slug'])) return;
+    }
+    if (empty($pi['latest_charge']['refunded'])) return;
+    $count = 0;
+    foreach (stored_installments($pi['metadata'], strtoupper($pi['currency'])) as $item) {
+        if ($item['status'] !== 'paid') continue;
+        $count++;
+        $back = false;
+        if (isset($item['stripePaymentLinkId'])) {
+            $sessions = stripe_api($cfg, 'GET', 'checkout/sessions', array('payment_link' => $item['stripePaymentLinkId'], 'limit' => 100, 'expand' => array('data.payment_intent.latest_charge')))['data'];
+            foreach ($sessions as $session) {
+                if ($session['payment_status'] === 'paid') $back = !empty($session['payment_intent']['latest_charge']['refunded']);
+            }
+        }
+        if (!$back) return;
+    }
+    refresh_payment(stripe_api($cfg, 'POST', "payment_intents/{$pi['id']}", array('metadata' => array('refunded_installments' => $count))));
+}
+
 /** A payment made on this site that has gone through, or null. Used by notify.php. */
 function verified_payment($cfg, $id, $reference) {
     if (preg_match('/^pi_[A-Za-z0-9_]{5,100}$/', $id) !== 1) return null;
@@ -471,10 +508,12 @@ function handle_webhook($cfg) {
                 'Tour' => $value('tour_title'),
                 'Please check' => $current ? '' : 'This was paid with a link of an earlier payment plan, so the booking does not show it yet. Please compare it in Stripe.',
             ), $value('lead_email'));
+        } elseif ($event['type'] === 'charge.refunded' && !empty($object['refunded']) && !empty($object['payment_intent'])) {
+            note_refund($cfg, $object['payment_intent']);
         }
     } catch (Exception $e) {
-        error_log('[payments.php] Webhook email failed: ' . $e->getMessage());
-        send_json(500, array('ok' => false, 'error' => 'The notification could not be sent.'));
+        error_log('[payments.php] Webhook failed: ' . $e->getMessage());
+        send_json(500, array('ok' => false, 'error' => 'The event could not be handled.'));
     }
     send_json(200, array('received' => true));
 }
