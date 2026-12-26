@@ -828,7 +828,7 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
           leadEmail: activeLeadEmail,
           leadPhone: activeLeadPhone,
           leadNationality: activeLeadNationality,
-          paymentMethod: 'Stripe (Card / Apple Pay / Google Pay / Klarna)',
+          paymentMethod: `Stripe (Card / Apple Pay / Google Pay${verifiedCurrency === 'USD' ? ' / Klarna' : ''})`,
           roomSummary: activeRoomSummary,
           specialRequests: fullSpecialRequests,
           travellerManifestSummary: manifestSummary,
@@ -2403,7 +2403,8 @@ export const BookTourPage: React.FC<BookTourPageProps> = ({
                               Stripe Instant Pay
                             </span>
                             <span className="text-[0.7rem] text-muted-foreground">
-                              Cards, Apple Pay, Google Pay, Klarna
+                              {/* Stripe offers a US business Klarna in USD and to US customers only. */}
+                              Cards, Apple Pay, Google Pay{tour.currency === 'USD' && ', Klarna (US only)'}
                             </span>
                           </div>
                         </div>
