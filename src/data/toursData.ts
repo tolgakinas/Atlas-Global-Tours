@@ -4828,14 +4828,14 @@ export const RAW_TOURS_DATA: RawTour[] = [
         "tour_id": "immersive-egypt-jordan",
         "day_number": 5,
         "title": "NILE CRUISE - Kom Ombo and Edfu Temples",
-        "body": "Start your day with a delicious breakfast on board, then set sail to Edfu, home to one of the best-preserved cult temples in Egypt, the magnificent Temple of Horus at Edfu. Later, sail onward to Kom Ombo Temple to explore the unique double temple dedicated to the gods Sobek and Haroeris. Continue your journey sailing toward Edfu temple.\n\n\n\nMeals : Breakfast, Lunch and Dinner\n\n\n\nAccommodation : LUXURY DAHABIA BOAT"
+        "body": "Start your day with a delicious breakfast on board, then set sail to Kom Ombo Temple to explore the unique double temple dedicated to the gods Sobek and Haroeris. Later, sail onward to Edfu, home to one of the best-preserved cult temples in Egypt, the magnificent Temple of Horus.\n\n\n\nMeals : Breakfast, Lunch and Dinner\n\n\n\nAccommodation : LUXURY DAHABIA BOAT"
       },
       {
         "id": "day-immersive-egypt-jordan-6",
         "tour_id": "immersive-egypt-jordan",
         "day_number": 6,
         "title": "NILE CRUISE -  Karnak Temple",
-        "body": "After breakfast, Begin exploring the legendary West Bank. Explore the grand Karnak Temple Complex.\n\n\n\nAccommodation : LUXURY DAHABIA BOAT\n\n\n\nMeal : Breakfast - Lunch - Dinner"
+        "body": "After breakfast, explore Luxor on both sides of the Nile: the legendary West Bank and, on the East Bank, the grand Karnak Temple Complex.\n\n\n\nAccommodation : LUXURY DAHABIA BOAT\n\n\n\nMeal : Breakfast - Lunch - Dinner"
       },
       {
         "id": "day-immersive-egypt-jordan-7",
@@ -5897,14 +5897,14 @@ export const RAW_TOURS_DATA: RawTour[] = [
         "tour_id": "immersive-egypt",
         "day_number": 5,
         "title": "NILE CRUISE - Kom Ombo and Edfu Temples",
-        "body": "Start your day with a delicious breakfast on board, then set sail to Edfu, home to one of the best-preserved cult temples in Egypt, the magnificent Temple of Horus at Edfu. Later, sail onward to Kom Ombo Temple to explore the unique double temple dedicated to the gods Sobek and Haroeris. Continue your journey sailing toward Edfu temple. \n\n\n\nMeals : Breakfast, Lunch and Dinner\n\n\n\nAccommodation : LUXURY DAHABIA BOAT"
+        "body": "Start your day with a delicious breakfast on board, then set sail to Kom Ombo Temple to explore the unique double temple dedicated to the gods Sobek and Haroeris. Later, sail onward to Edfu, home to one of the best-preserved cult temples in Egypt, the magnificent Temple of Horus. \n\n\n\nMeals : Breakfast, Lunch and Dinner\n\n\n\nAccommodation : LUXURY DAHABIA BOAT"
       },
       {
         "id": "day-immersive-egypt-6",
         "tour_id": "immersive-egypt",
         "day_number": 6,
         "title": "NILE CRUISE -  Karnak Temple",
-        "body": "After breakfast, Begin exploring the legendary West Bank. Explore the grand Karnak Temple Complex. \n\n\n\nAccommodation : LUXURY DAHABIA BOAT\n\n\n\nMeal : Breakfast - Lunch - Dinner"
+        "body": "After breakfast, explore Luxor on both sides of the Nile: the legendary West Bank and, on the East Bank, the grand Karnak Temple Complex. \n\n\n\nAccommodation : LUXURY DAHABIA BOAT\n\n\n\nMeal : Breakfast - Lunch - Dinner"
       },
       {
         "id": "day-immersive-egypt-7",
