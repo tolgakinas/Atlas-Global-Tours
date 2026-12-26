@@ -385,7 +385,7 @@
   },
   "best-countries-for-guided-food-tours": {
     "publishedAt": "2026-09-10T09:00:00.000Z",
-    "updatedAt": "2026-12-26T03:25:00.000Z"
+    "updatedAt": "2026-12-26T03:55:00.000Z"
   },
   "cultural-travel-guide-for-beginners": {
     "publishedAt": "2026-09-09T09:00:00.000Z",
@@ -701,7 +701,7 @@
   },
   "georgia-cultural-itinerary-landmarks-hidden-places": {
     "publishedAt": "2026-12-22T12:10:00.000Z",
-    "updatedAt": "2026-12-22T12:10:00.000Z"
+    "updatedAt": "2026-12-26T03:55:00.000Z"
   },
   "compare-balkans-and-middle-east-guided-tours": {
     "publishedAt": "2026-12-22T12:20:00.000Z",
@@ -833,7 +833,7 @@
   },
   "cultural-immersion-tours-food-history-daily-life": {
     "publishedAt": "2026-12-25T08:02:00.000Z",
-    "updatedAt": "2026-12-26T03:35:00.000Z"
+    "updatedAt": "2026-12-26T03:55:00.000Z"
   },
   "cultural-tours-by-age": {
     "publishedAt": "2026-12-26T02:45:00.000Z",
@@ -850,5 +850,9 @@
   "best-time-to-visit-kenya": {
     "publishedAt": "2026-12-26T03:40:15.000Z",
     "updatedAt": "2026-12-26T03:40:15.000Z"
+  },
+  "georgian-food-and-wine-guide": {
+    "publishedAt": "2026-12-26T03:55:00.000Z",
+    "updatedAt": "2026-12-26T03:55:00.000Z"
   }
 }

@@ -222,6 +222,9 @@ Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal
 | `public/journal/best-time-to-visit-sri-lanka-nine-arches-bridge.webp` | GreensandBlues | https://app.envato.com/photos/5bd14be1-12d7-426e-8a61-1ff6b861aadb (licence 8b7bef7b-f1d4-4df4-b6e5-1f837f0c47ba) |
 | `public/journal/best-time-to-visit-kenya.webp` | byrdyak | https://app.envato.com/photos/8364a509-150a-4df5-9e6b-f01dc51f8159 (licence e27bfdb9-1c75-469e-9a19-70cad8fc285c) |
 | `public/journal/best-time-to-visit-kenya-mara-river-crossing.webp` | Image-Source | https://app.envato.com/photos/1b674505-a645-4ac1-a34e-4480ce26cd3f (licence 82b9688e-0e3f-4d0a-9a8d-ba8a226aba1f) |
+| `public/journal/georgian-food-and-wine-guide.webp` | LightFieldStudios | https://app.envato.com/photos/1f080d53-0648-4b0c-b91a-fb494aaffca2 (licence 5d44c31e-89c0-4b9b-ba44-f45d4b1d624f) |
+| `public/journal/georgian-food-and-wine-guide-khinkali.webp` | dmitrytph | https://app.envato.com/photos/adf8c782-4671-430e-a10f-407ea55750c1 (licence 164d4631-ae85-4491-a719-2df2527164cb) |
+| `public/journal/georgian-food-and-wine-guide-churchkhela.webp` | akophotography | https://app.envato.com/photos/09808d96-434b-417f-baaf-7b82af10cb74 (licence 29877462-d25e-4e74-9735-00204079560a) |
 | `public/journal/mount-nemrut-visitor-guide.webp` | emirkoo | https://app.envato.com/photos/a42b8dc7-74b4-4311-b547-4f3c06f7addf (licence 56e26c29-55a9-4bd5-9f8d-f2d40c0868b9) |
 | `public/journal/mount-nemrut-visitor-guide-heads.webp` | wirestock | https://app.envato.com/photos/88d8e419-7c5d-43ad-9e92-322d861c4830 (licence 6d39df28-7b98-408e-ab4d-1f3b1304937f) |
 | `public/journal/best-time-to-visit-egypt.webp` | BeeBonnet | https://app.envato.com/photos/011e6c5a-db9e-4a38-91d5-8a54bc254281 (licence 6777613a-1cd7-46b2-b3a1-1488bf8d739f) |

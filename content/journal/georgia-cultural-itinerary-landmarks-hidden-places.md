@@ -104,7 +104,7 @@ Moderately. Expect cobbled streets, steps, and rough rock at Uplistsikhe. You do
 
 ### What should I eat?
 
-Start with khachapuri, the cheese-filled bread, and khinkali, the soup dumplings you eat by hand. Hold khinkali by the twisted top, and leave that knot on the plate.
+Start with khachapuri, the cheese-filled bread, and khinkali, the soup dumplings you eat by hand. Hold khinkali by the twisted top, and leave that knot on the plate. Our [guide to Georgian food and wine](/blog/georgian-food-and-wine-guide) has more dishes and explains how a feast works.
 
 ### Can the Georgia part be arranged privately?
 
@@ -114,5 +114,6 @@ Yes, we can plan [a private or custom trip](/contact), including more days in Ge
 
 - [Georgia destination guide](/destinations/georgia)
 - [Armenia's monasteries, explained](/blog/armenia-monastery-travel-guide)
+- [What to eat and drink in Georgia](/blog/georgian-food-and-wine-guide)
 - [Best countries for guided food tours](/blog/best-countries-for-guided-food-tours)
 - [Balkans or Middle East?](/blog/compare-balkans-and-middle-east-guided-tours) A comparison for travelers still choosing a region
