@@ -347,17 +347,20 @@ function save_installments($cfg, $pi, $installments, $plan) {
     return $save ? stripe_api($cfg, 'POST', "payment_intents/$id", array('metadata' => $save)) : $pi;
 }
 
+/** The id of an instalment's payment link. */
+function link_id($cfg, $item) {
+    if (isset($item['stripePaymentLinkId'])) return $item['stripePaymentLinkId'];
+    // Links made before their id was kept.
+    foreach (stripe_api($cfg, 'GET', 'payment_links', array('limit' => 100))['data'] as $link) {
+        if ($link['url'] === $item['paymentLinkUrl']) return $link['id'];
+    }
+    throw new StripeError('The payment link was not found.');
+}
+
 /** Closes a payment link and says whether it had already been paid. */
 function close_link($cfg, $item) {
     if ($item['paymentLinkUrl'] === null) return false;
-    $id = isset($item['stripePaymentLinkId']) ? $item['stripePaymentLinkId'] : '';
-    if ($id === '') {
-        // Links made before their id was kept.
-        foreach (stripe_api($cfg, 'GET', 'payment_links', array('limit' => 100))['data'] as $link) {
-            if ($link['url'] === $item['paymentLinkUrl']) $id = $link['id'];
-        }
-        if ($id === '') throw new StripeError('The payment link was not found.');
-    }
+    $id = link_id($cfg, $item);
     stripe_api($cfg, 'POST', "payment_links/$id", array('active' => 'false'));
     foreach (stripe_api($cfg, 'GET', 'checkout/sessions', array('payment_link' => $id, 'limit' => 100))['data'] as $session) {
         if ($session['payment_status'] === 'paid') return true;
@@ -365,6 +368,26 @@ function close_link($cfg, $item) {
         if ($session['status'] === 'open') stripe_api($cfg, 'POST', "checkout/sessions/{$session['id']}/expire");
     }
     return false;
+}
+
+/**
+ * Closes the unpaid payment links of a cancelled booking, or opens them again.
+ * Returns the numbers of the instalments where that did not work.
+ */
+function switch_links($cfg, $paymentId, $open) {
+    $failed = array();
+    $pi = stripe_api($cfg, 'GET', "payment_intents/$paymentId");
+    foreach (stored_installments($pi['metadata'], strtoupper($pi['currency'])) as $item) {
+        if ($item['status'] === 'paid' || $item['paymentLinkUrl'] === null) continue;
+        try {
+            if ($open) stripe_api($cfg, 'POST', 'payment_links/' . link_id($cfg, $item), array('active' => 'true'));
+            else close_link($cfg, $item);
+        } catch (StripeError $e) {
+            error_log("[payments.php] Payment link {$item['installmentNumber']} of $paymentId: " . $e->getMessage());
+            $failed[] = $item['installmentNumber'];
+        }
+    }
+    return $failed;
 }
 
 /** Marks instalments as paid or not paid, by number, and closes the links of paid ones. */
