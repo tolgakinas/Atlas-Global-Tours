@@ -31,6 +31,18 @@ const UAE_LINKS: TourTravelAdvice['links'] = [
   { label: 'UK travel advice for the UAE', href: 'https://www.gov.uk/foreign-travel-advice/united-arab-emirates' },
 ];
 
+const KENYA_LINKS: TourTravelAdvice['links'] = [
+  { label: 'US travel advice for Kenya', href: 'https://travel.state.gov/en/international-travel/travel-advisories/kenya.html' },
+  { label: 'UK travel advice for Kenya', href: 'https://www.gov.uk/foreign-travel-advice/kenya' },
+  { label: 'Our guide to the best time to visit Kenya', href: '/blog/best-time-to-visit-kenya' },
+];
+
+const KENYA_LEVEL =
+  'As of December 2026, the US State Department rates Kenya Level 3, “Reconsider travel”, because of health, crime, kidnapping, terrorism, unrest and road safety. It advises against all travel to some areas, including Eastleigh and Kibera in Nairobi, several counties near Somalia and parts of the northern coast.';
+
+const KENYA_ELECTION =
+  'Kenya holds a general election on August 10, 2027, and demonstrations have often happened around past elections.';
+
 const OMAN_AREAS =
   'In Oman, it advises against all travel to the Yemen border area, the city of Duqm and the Musandam province.';
 
@@ -60,6 +72,14 @@ const TOUR_TRAVEL_ADVICE: Record<string, TourTravelAdvice> = {
       { label: 'US travel advice for Egypt', href: 'https://travel.state.gov/en/international-travel/travel-advisories/egypt.html' },
       { label: 'Ask us about your dates', href: '/contact' },
     ],
+  },
+  'immersive-kenya-safari': {
+    title: 'Check travel advice for Kenya',
+    paragraphs: [
+      `${KENYA_LEVEL} The day-by-day itinerary below does not visit these areas.`,
+      `${KENYA_ELECTION} ${BEFORE_YOU_BOOK} Ask us about the current plan for your dates.`,
+    ],
+    links: [...KENYA_LINKS, { label: 'Ask us about your dates', href: '/contact' }],
   },
   'immersive-oman-emirates': {
     title: 'Check travel advice for Oman and the Emirates',
@@ -92,6 +112,11 @@ const DESTINATION_TRAVEL_ADVICE: Record<string, TourTravelAdvice> = {
     title: 'Check travel advice for Jordan',
     paragraphs: [`${JORDAN_LEVEL} ${BEFORE_YOU_BOOK}`],
     links: JORDAN_LINKS,
+  },
+  kenya: {
+    title: 'Check travel advice for Kenya',
+    paragraphs: [`${KENYA_LEVEL} ${KENYA_ELECTION} ${BEFORE_YOU_BOOK}`],
+    links: KENYA_LINKS,
   },
   oman: {
     title: 'Check travel advice for Oman',
