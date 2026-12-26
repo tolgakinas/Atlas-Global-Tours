@@ -53,33 +53,35 @@ export const ABOUT_PILLARS = [
 export const ABOUT_CULTURE = {
   eyebrow: 'Our Culture',
   heading: 'Gathering Moments.',
-  quote: [
-    "At Atlas Global Tours, we're driven by a set of core values that shape everything we do. We believe in ",
-    { strong: 'authenticity' },
-    ", bringing you face-to-face with the true heart of each destination. We're committed to ",
-    { strong: 'responsible travel' },
-    ', minimizing our footprint and supporting local communities. Our mission is to provide immersive experiences that connect you with diverse cultures, fostering personal growth and positive impact. Our vision is to be the leading provider of responsible travel worldwide, inspiring a global community of conscious explorers.',
-  ] as RichText,
+  statement: 'We plan every route with care, then leave room for the moments nobody can plan.',
+  text: "It might be a seat at a family's table, a second glass of tea, or a last dinner where people who arrived as strangers say goodbye as friends. We choose our guides, our pace and the size of our groups to make room for moments like these.",
+  /** Our own groups, not stock photos: keep it that way when changing them. */
+  photos: [
+    {
+      src: '/images/tours/immersive-eastern-turkiye/atlas-global-tours-group-celebrating-the-final-day-dinner-together.webp',
+      alt: 'Atlas Global Tours group and their guide smiling around a table at the final-day dinner',
+      caption: 'The final-day dinner on one of our Türkiye tours.',
+    },
+    {
+      src: '/images/tours/immersive-eastern-turkiye/tour-group-in-headscarves-posing-inside-hagia-sophia-with-their-guide.webp',
+      alt: 'Three travellers in headscarves with their guide under the chandeliers of Hagia Sophia',
+      caption: 'Three of our travellers with their guide inside Hagia Sophia, Istanbul.',
+    },
+  ],
   mission:
-    'To offer expertly crafted tours in diverse destinations, led by passionate local guides, ensuring enriching and transformative travel experiences.',
+    'To take small groups beyond the sights, with passionate local guides who bring you into the everyday life of a place.',
   vision:
-    'To be the leading provider of immersive and responsible travel experiences worldwide, recognized for our commitment to authenticity, sustainability, and cultural exchange.',
+    'To bring together a worldwide community of conscious travellers, and to see the places we visit gain from our coming.',
+  valuesHeading: 'What we hold to',
   values: [
-    'Authenticity',
-    'Immersive Exploration',
-    'Responsible Travel',
-    'Respect and Understanding',
-    'Personal Growth',
-    'Quality and Expertise',
+    { name: 'Authenticity', text: 'We introduce you to the people behind a place: its cooks, artists and storytellers.' },
+    { name: 'Immersive Exploration', text: 'You cook, paint, sing and dance alongside the people who live there.' },
+    { name: 'Responsible Travel', text: 'We keep our footprint small and support the communities that host us.' },
+    { name: 'Respect and Understanding', text: 'We arrive as guests, and take time to learn the customs of each home and holy place.' },
+    { name: 'Personal Growth', text: 'A slower pace leaves time for the conversations that change how you see the world.' },
+    { name: 'Quality and Expertise', text: 'Local guides and handpicked places to stay, for groups of no more than 10.' },
   ],
 };
-
-export const ABOUT_IMPACT_STATS = [
-  { value: '500+', label: 'Trips and Tours' },
-  { value: '30+', label: 'Countries' },
-  { value: '50+', label: 'Outdoor Activities' },
-  { value: '50K+', label: 'Happy Nomads' },
-] as const;
 
 export const ABOUT_TESTIMONIALS = {
   eyebrow: 'Client Testimonials',
