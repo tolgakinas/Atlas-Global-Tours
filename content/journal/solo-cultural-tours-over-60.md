@@ -2,7 +2,7 @@
 
 > Solo cultural tours after 60: which trips have the best company, how much walking to expect, what a private room costs, and what to ask before you book.
 
-The best cultural holidays for solo travelers over 60 are **small-group tours with a local guide, shared meals and few hotel changes**. For good company, we would start with Egypt, where you spend four nights on the same boat with the same people. For a short first trip, look at Jordan. For comfortable hotels and long dinners, look at Georgia, Armenia and Azerbaijan.
+The best cultural holidays for solo travelers over 60 are **small-group tours with a local guide, shared meals and few hotel changes**. For good company, we would start with Egypt, where you spend four nights on the same boat with the same people. For a short first trip, Jordan is a good length, but the US government currently says to "reconsider travel" there, so read the warning below first. For comfortable hotels and long dinners, look at Georgia, Armenia and Azerbaijan.
 
 Your age matters less than your answers to three questions. How far do you like to walk? How often are you happy to pack? How many evenings do you want company?
 
@@ -26,11 +26,15 @@ You meet over a welcome dinner in Cairo and cook with a local family on day two.
 
 **Be ready for:** heat, steps inside some tombs, and a 4:30 am departure for Abu Simbel. You are back at the boat by about 2 pm.
 
-### Jordan: the best short first trip
+### Jordan: a good short first trip, with a warning
 
 It lasts one week in one country, with airport transfers both ways. There is a cooking class in Amman, dinner by the fire in Wadi Rum, and a free day near the end to rest or explore alone.
 
 **Be ready for:** Petra. The paths are long, with sand, stone and slopes. The climb to the Monastery is optional, and there is no shame in choosing a glass of tea instead. Electric carts run between the visitor center and the Treasury for an extra fee, so ask your guide if you would like one.
+
+**Check the travel advice first.** As of December 2026, the [US State Department rates Jordan Level 3, "Reconsider travel"](https://travel.state.gov/en/international-travel/travel-advisories/jordan.html), because of terrorism and armed conflict in the region. It also reports a higher risk along parts of the Desert Highway, the usual road between Amman, Wadi Rum and Petra. The UK has [its own advice for Jordan](https://www.gov.uk/foreign-travel-advice/jordan). Read your government's page before you book, and again before you fly.
+
+Ask your insurer in writing whether your policy covers a country at this level, including medical evacuation. Our [Jordan safety guide](/blog/is-jordan-safe-for-couples) explains more. If this worries you, choose the week in Aegean Türkiye below instead. It is the same length.
 
 ### Georgia, Armenia and Azerbaijan: the best for long dinners
 
@@ -119,7 +123,7 @@ And if you have never eaten alone in a restaurant, practice at home first. Go fo
 
 ### What are the best cultural holidays for solo travelers over 60?
 
-Small-group tours with a local guide and shared meals. From our own tours, we suggest Egypt for company, Jordan for a short first trip, and Georgia, Armenia and Azerbaijan for food and family dinners.
+Small-group tours with a local guide and shared meals. From our own tours, we suggest Egypt for company, Aegean Türkiye for a short first trip, and Georgia, Armenia and Azerbaijan for food and family dinners. Jordan is also a good length, but check the current travel advice first.
 
 ### What solo senior vacations offer the best social atmosphere?
 
