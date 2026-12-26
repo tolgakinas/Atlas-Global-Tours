@@ -82,6 +82,7 @@ And that is usually the clearest test. If a travel style helps you be more prese
 
 ## Keep planning
 
+- [Guided cultural tours by age: 20s to 50s](/blog/cultural-tours-by-age)
 - [Are Single Supplements Required on Small-Group Tours?](/blog/are-single-supplements-required)
 - [Why Balkans Small Group Journeys Feel Different](/blog/balkans-small-group-journeys)
 - [Balkans Tour Review: Is Small-Group Travel Worth It?](/blog/balkans-tour-review-small-group-travel)

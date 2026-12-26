@@ -143,6 +143,7 @@ It depends on the day more than the tour. Expect several hours on your feet at l
 
 ## Keep planning
 
+- [Guided cultural tours by age: 20s to 50s](/blog/cultural-tours-by-age)
 - [Guided tours for older travelers](/blog/guided-tours-for-older-travelers)
 - [Can solo travelers join tours?](/blog/can-solo-travelers-join-tours)
 - [Best destinations for solo travelers](/blog/best-destinations-for-solo-travelers)

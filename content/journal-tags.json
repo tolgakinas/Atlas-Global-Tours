@@ -229,5 +229,11 @@
     "turkey",
     "egypt",
     "unesco"
+  ],
+  "cultural-tours-by-age": [
+    "culture",
+    "small group",
+    "solo travel",
+    "planning"
   ]
 }
