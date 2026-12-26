@@ -288,6 +288,15 @@ The photos in `public/images/booking-resources/` are cropped copies of photos al
 | `public/journal/cultural-immersion-tours-food-history-daily-life.webp` | picturepartners | https://app.envato.com/photos/7a7aa257-e424-4e18-b677-265af15fa4fc (licence 715b77dc-fc3d-4647-a277-d259420367a7) |
 | `public/journal/cultural-immersion-tours-food-history-daily-life-georgia-qvevri.webp` | High-Fliers | https://app.envato.com/photos/94c3b134-90a6-4c83-ad5f-7966cf3ae217 (licence b499ec5f-8ba5-4380-a87d-fccea39c8ab6) |
 | `public/journal/cultural-immersion-tours-food-history-daily-life-marrakech-spices.webp` | melis82 | https://app.envato.com/photos/054b20d2-65c4-45dc-87fe-0f95981752d3 (licence 52c537a3-5b96-4399-9e2b-86c4095b1f41) |
+| `public/journal/japan-small-group-tours-beyond-tourist-hubs.webp` | SeanPavone | https://app.envato.com/photos/d2007daa-0ff9-4c58-b356-8b8c8ffe3872 (licence 0cd2ef72-58bb-4dcd-93f6-14d48ed9a9df) |
+| `public/journal/japan-small-group-tours-beyond-tourist-hubs-tsumago.webp` | FiledIMAGE | https://app.envato.com/photos/1f12208d-5afe-485f-8c9c-2486f6b0989e (licence 82b64bf4-c45e-4e00-9214-4a582be5f773) |
+| `public/journal/japan-small-group-tours-beyond-tourist-hubs-nachi.webp` | lkunl | https://app.envato.com/photos/a76edf26-fe4d-4d05-bd5f-67b491cfcfeb (licence 0c926205-b31a-4b9d-a716-7c422380a784) |
+| `public/journal/how-to-compare-north-africa-small-group-tours.webp` | jkraft5 | https://app.envato.com/photos/7f83b1a8-2dc6-4738-9a49-fd0087891ebc (licence 8bfd0d1c-eaf0-48a4-8836-90f6fe6f9721) |
+| `public/journal/how-to-compare-north-africa-small-group-tours-dades.webp` | petero31 | https://app.envato.com/photos/997446ba-24e3-449d-a717-b53b86a2028b (licence 73d9e1fb-5351-46a9-b4f9-cb7db9afdd9c) |
+| `public/journal/how-to-compare-north-africa-small-group-tours-philae.webp` | Unai82 | https://app.envato.com/photos/5804a098-ec7d-4fde-98b9-07a29ae5c78b (licence aa5b73fe-2e36-455b-81dd-a4604617d8f8) |
+| `public/journal/balkans-small-group-tours-with-local-guides.webp` | SeanPavone | https://app.envato.com/photos/f9503034-3baf-481b-8099-0a1d9c98eec7 (licence 2820807b-c7e8-4743-ae03-ffdd7d02b0fa) |
+| `public/journal/balkans-small-group-tours-with-local-guides-belgrade.webp` | a_medvedkov | https://app.envato.com/photos/ffd7bdbe-e367-4b2a-b27a-552272c06823 (licence 7b53aeb2-43a5-4956-9728-f9603c2f2d3b) |
+| `public/journal/balkans-small-group-tours-with-local-guides-kotor.webp` | anita_bonita | https://app.envato.com/photos/754ccdcc-1c22-44e2-9030-99a04ed58cd7 (licence 9a0e633d-6982-4b8b-9511-40619742d6bb) |
 
 ## World map (destinations page)
 

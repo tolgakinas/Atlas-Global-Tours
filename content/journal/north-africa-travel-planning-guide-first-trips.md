@@ -76,6 +76,7 @@ Give North Africa the time and attention it asks for. Travel with curiosity, pac
 
 ## Keep planning
 
+- [How to compare North Africa small-group tours](/blog/how-to-compare-north-africa-small-group-tours)
 - [Small Group North Africa Tours: Egypt, Morocco and Tunisia compared](/north-africa-tours)
 - [A Guide to Moroccan Riads for Thoughtful Travelers](/blog/guide-to-moroccan-riads)
 - [Guided Travel Packing Tips for Cultural Journeys](/blog/guided-travel-packing-tips)

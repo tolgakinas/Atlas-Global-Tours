@@ -147,6 +147,7 @@ Hotels and many restaurants take cards. Small shops, cafés and the Tunnel of Ho
 
 ## Keep planning
 
+- [Balkans small-group tours led by local guides](/blog/balkans-small-group-tours-with-local-guides)
 - [Bosnia and Herzegovina tours and highlights](/destinations/bosnia)
 - [Croatia or Montenegro: which one to choose](/blog/croatia-or-montenegro)
 - [The best cities for culture lovers](/blog/best-cities-for-culture-lovers)

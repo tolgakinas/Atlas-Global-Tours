@@ -82,6 +82,7 @@ Japan is not a place to rush through in search of proof that you were there. Let
 
 ## Keep planning
 
+- [Choosing a small-group Japan trip beyond the tourist hubs](/blog/japan-small-group-tours-beyond-tourist-hubs)
 - [Egypt and Jordan Itinerary Example: 12 Days](/blog/egypt-and-jordan-itinerary-example)
 - [A 10-Day Japan Cultural Itinerary Example](/blog/japan-cultural-itinerary-example)
 - [A 10-Day Tunisia Itinerary Example for Curious Travelers](/blog/tunisia-itinerary-example-10-days)

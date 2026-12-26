@@ -68,6 +68,7 @@ Tunisia leaves a lasting impression when you have the time, context, and comfort
 
 ## Keep planning
 
+- [How to compare North Africa small-group tours](/blog/how-to-compare-north-africa-small-group-tours)
 - [Tunisia food guide: what to eat](/blog/tunisia-food-guide)
 - [Tunisia itinerary: 14 days from Carthage to the Sahara](/blog/tunisia-itinerary-14-days)
 - [Small Group North Africa Tours: Egypt, Morocco and Tunisia compared](/north-africa-tours)
