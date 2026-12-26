@@ -65,7 +65,7 @@ A week in the west, without Cappadocia. You see Gallipoli, Troy, Ephesus and Pam
 
 On day 2 you visit a village near Sigiriya, ride in a bullock cart, watch lunch being cooked the traditional way and then eat it. Later come a spice garden, a tea factory and the train to Ella through the plantations.
 
-**The weak point:** the culture sits mostly in the first half. The second half is wildlife and beach, which may be exactly what you want.
+**The weak point:** the culture sits mostly in the first half. The second half is wildlife and beach, which may be exactly what you want. The weather differs by coast, so check the [best time to visit Sri Lanka](/blog/best-time-to-visit-sri-lanka).
 
 ## How to spot real daily life in an itinerary
 
