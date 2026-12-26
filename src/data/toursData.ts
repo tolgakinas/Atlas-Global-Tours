@@ -1475,14 +1475,14 @@ export const RAW_TOURS_DATA: RawTour[] = [
         "tour_id": "6437435b-4c98-4077-bb5d-6dbacfcfaf53",
         "day_number": 1,
         "title": "istanbul Old Town & Traditional Ottoman Tastes",
-        "body": "Merhaba ( Hello ) and Hoşgeldiniz ( Welcome ) to istanbul. Today we are looking forward to see you in the lobby at 1 pm. Your Guide will meet you with full of energy.\n\nAfter, you will starts old town City Tour With Your Professional Tour Guide. Your guide will show you historic city's hidden gems, including the amazing Blue Mosque, Hippodrome and listen amazing stories and myths...\n\nYou will learn lots about Ottoman life in TOPKAPI PALACE...\n\nYou will enjoy a traditional welcome dinner, where your guide will introduce you to some of the region’s most famous local dishes, including one of the finest specialties from Ottoman cuisine.\n\nOvernight in Istanbul\n\nAccomodation : Wyndham Istanbul old town or Similar"
+        "body": "Merhaba ( Hello ) and Hoşgeldiniz ( Welcome ) to istanbul. Today we are looking forward to see you in the lobby at 1 pm. Your Guide will meet you with full of energy.\n\nAfter, you will starts old town City Tour With Your Professional Tour Guide. Your guide will show you historic city's hidden gems, including the amazing Blue Mosque, Hippodrome and listen amazing stories and myths...\n\nYou will learn lots about Ottoman life in TOPKAPI PALACE...\n\nYou will enjoy a traditional welcome dinner, where your guide will introduce you to some of the region’s most famous local dishes, including one of the finest specialties from Ottoman cuisine.\n\nOvernight in Istanbul\n\nAccommodation : Wyndham Istanbul old town or Similar"
       },
       {
         "id": "603368ed-78ab-4d4f-97ad-58ff7a0b826d",
         "tour_id": "6437435b-4c98-4077-bb5d-6dbacfcfaf53",
         "day_number": 2,
         "title": "Gaziantep & Famous Antep Baklava",
-        "body": "This Morning we fly to Gaziantep city where the most famous baklava invented. Visit the world-renowned Zeugma Mosaic Museum, home to some of the most stunning Roman mosaics ever discovered, including the iconic “Gypsy Girl.” This museum offers a fascinating glimpse into the region’s ancient past. Wander through the charming alleys of the old bazaar area, including Bakırcılar Çarşısı (Coppersmith Bazaar), where you can watch artisans at work and shop for handcrafted souvenirs. For dinner, indulge in Gaziantep’s legendary cuisine at İmam Çağdaş, one of the most famous kebab restaurants in the country. Try local specialties such as Ali Nazik kebab, lamb skewers, and freshly baked lahmacun.\n\nOvernight in Gaziantep\n\nAccomodation : Hilton Garden inn or Similar"
+        "body": "This Morning we fly to Gaziantep city where the most famous baklava invented. Visit the world-renowned Zeugma Mosaic Museum, home to some of the most stunning Roman mosaics ever discovered, including the iconic “Gypsy Girl.” This museum offers a fascinating glimpse into the region’s ancient past. Wander through the charming alleys of the old bazaar area, including Bakırcılar Çarşısı (Coppersmith Bazaar), where you can watch artisans at work and shop for handcrafted souvenirs. For dinner, indulge in Gaziantep’s legendary cuisine at İmam Çağdaş, one of the most famous kebab restaurants in the country. Try local specialties such as Ali Nazik kebab, lamb skewers, and freshly baked lahmacun.\n\nOvernight in Gaziantep\n\nAccommodation : Hilton Garden inn or Similar"
       },
       {
         "id": "d811f296-26d2-4293-9f7f-2db08bb77c4d",
@@ -1819,7 +1819,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
         "tour_id": "1e90f326-7aec-4c07-9ebe-56787e59a3b7",
         "day_number": 1,
         "title": "Old Town Visit & Traditional Ottoman Tastes",
-        "body": "Merhaba ( Hello ) and Hoşgeldiniz ( Welcome ) to istanbul. Today we are looking forward to see you in the lobby at 1 pm. Your Guide will meet you with full of energy.\n\nAfter, you will starts old town City Tour With Your Professional Tour Guide. Your guide will show you historic city's hidden gems, including the amazing Blue Mosque, Hippodrome and listen amazing stories and myths...\n\nYou will learn lots about Ottoman life in TOPKAPI PALACE...\n\nYou will enjoy a traditional welcome dinner, where your guide will introduce you to some of the region’s most famous local dishes, including one of the finest specialties from Ottoman cuisine.\n\nAccomodation : Wyndham Istanbul old town or Similar"
+        "body": "Merhaba ( Hello ) and Hoşgeldiniz ( Welcome ) to istanbul. Today we are looking forward to see you in the lobby at 1 pm. Your Guide will meet you with full of energy.\n\nAfter, you will starts old town City Tour With Your Professional Tour Guide. Your guide will show you historic city's hidden gems, including the amazing Blue Mosque, Hippodrome and listen amazing stories and myths...\n\nYou will learn lots about Ottoman life in TOPKAPI PALACE...\n\nYou will enjoy a traditional welcome dinner, where your guide will introduce you to some of the region’s most famous local dishes, including one of the finest specialties from Ottoman cuisine.\n\nAccommodation : Wyndham Istanbul old town or Similar"
       },
       {
         "id": "b89a49bc-6851-44c2-89f1-b41b3e8fc78f",
@@ -1833,7 +1833,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
         "tour_id": "1e90f326-7aec-4c07-9ebe-56787e59a3b7",
         "day_number": 3,
         "title": "Legendary Troy & Famous Turkish Cheese Taste",
-        "body": "Today we will depart from Çanakkale and head to Ephesus. Our first stop will be the historic site of Troy and Archeologican Museum, where you will explore the legendary ruins of this ancient city. \n\nToday at lunch , We will try Ezine cheese (Ezine peyniri) is one of Türkiye’s most famous and protected cheeses. Ezine cheese , some bread and Traditional Turkish tea is one of the best.\n\nOvernight in Selcuk.\n\nAccomodation : Celsus Boutique Hotel or Similar"
+        "body": "Today we will depart from Çanakkale and head to Ephesus. Our first stop will be the historic site of Troy and Archeologican Museum, where you will explore the legendary ruins of this ancient city. \n\nToday at lunch , We will try Ezine cheese (Ezine peyniri) is one of Türkiye’s most famous and protected cheeses. Ezine cheese , some bread and Traditional Turkish tea is one of the best.\n\nOvernight in Selcuk.\n\nAccommodation : Celsus Boutique Hotel or Similar"
       },
       {
         "id": "13d196aa-9621-47e5-9e44-45fce4c0fd16",
@@ -1854,7 +1854,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
         "tour_id": "1e90f326-7aec-4c07-9ebe-56787e59a3b7",
         "day_number": 6,
         "title": "Antalya & Mediterranian Sea Food Experience",
-        "body": "This morning, we begin our exploration of the Old Town with a guided city tour. Our first stop is Hadrian’s Gate, one of the most iconic landmarks of the city. From there, we take a pleasant walk to the Roman Necropolis Museum, where you will gain insight into ancient burial traditions and local history.\n\nAlong the way, we’ll enjoy a taste of delicious Turkish ice cream before continuing to discover the remains of the Old Seljuk civilization settlements. After the guided visits, you will have some free time to wander through the charming streets and enjoy shopping at your own pace.\n\nIn the evening, get ready for a memorable sunset dinner, the perfect way to end a day full of history and culture.\n\nOvernight in Antalya\n\nAccomodation : Ruin Adalia Boutique Hotel or Similar"
+        "body": "This morning, we begin our exploration of the Old Town with a guided city tour. Our first stop is Hadrian’s Gate, one of the most iconic landmarks of the city. From there, we take a pleasant walk to the Roman Necropolis Museum, where you will gain insight into ancient burial traditions and local history.\n\nAlong the way, we’ll enjoy a taste of delicious Turkish ice cream before continuing to discover the remains of the Old Seljuk civilization settlements. After the guided visits, you will have some free time to wander through the charming streets and enjoy shopping at your own pace.\n\nIn the evening, get ready for a memorable sunset dinner, the perfect way to end a day full of history and culture.\n\nOvernight in Antalya\n\nAccommodation : Ruin Adalia Boutique Hotel or Similar"
       },
       {
         "id": "94403bf2-d3fb-46eb-bc6d-f0f5bd7bb7ab",
@@ -2141,7 +2141,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
         "tour_id": "25d9f18c-e79f-4e38-a9a3-4761533869d6",
         "day_number": 2,
         "title": "Gaziantep & Famous Antep Baklava",
-        "body": "This Morning we fly to Gaziantep city where the most famous baklava invented. Visit the world-renowned Zeugma Mosaic Museum, home to some of the most stunning Roman mosaics ever discovered, including the iconic “Gypsy Girl.” This museum offers a fascinating glimpse into the region’s ancient past. Wander through the charming alleys of the old bazaar area, including Bakırcılar Çarşısı (Coppersmith Bazaar), where you can watch artisans at work and shop for handcrafted souvenirs. For dinner, indulge in Gaziantep’s legendary cuisine at İmam Çağdaş, one of the most famous kebab restaurants in the country. Try local specialties such as Ali Nazik kebab, lamb skewers, and freshly baked lahmacun.\n\nOvernight in Gaziantep\n\nAccomodation : Hilton Garden inn or Similar"
+        "body": "This Morning we fly to Gaziantep city where the most famous baklava invented. Visit the world-renowned Zeugma Mosaic Museum, home to some of the most stunning Roman mosaics ever discovered, including the iconic “Gypsy Girl.” This museum offers a fascinating glimpse into the region’s ancient past. Wander through the charming alleys of the old bazaar area, including Bakırcılar Çarşısı (Coppersmith Bazaar), where you can watch artisans at work and shop for handcrafted souvenirs. For dinner, indulge in Gaziantep’s legendary cuisine at İmam Çağdaş, one of the most famous kebab restaurants in the country. Try local specialties such as Ali Nazik kebab, lamb skewers, and freshly baked lahmacun.\n\nOvernight in Gaziantep\n\nAccommodation : Hilton Garden inn or Similar"
       },
       {
         "id": "46580a67-e923-44b2-b086-e5f27a942031",
@@ -2472,21 +2472,21 @@ export const RAW_TOURS_DATA: RawTour[] = [
         "tour_id": "eed03f9d-2940-48eb-b2da-32d0925f81a0",
         "day_number": 1,
         "title": "istanbul Old Town & Traditional Ottoman Tastes",
-        "body": "Merhaba ( Hello ) and Hoşgeldiniz ( Welcome ) to istanbul. Today we are looking forward to see you in the lobby at 1 pm. Your Guide will meet you with full of energy.\n\nAfter, you will starts old town City Tour With Your Professional Tour Guide. Your guide will show you historic city's hidden gems, including the amazing Blue Mosque, Hippodrome and listen amazing stories and myths...\n\nYou will learn lots about Ottoman life in TOPKAPI PALACE...\n\nYou will enjoy a traditional welcome dinner, where your guide will introduce you to some of the region’s most famous local dishes, including one of the finest specialties from Ottoman cuisine.\n\nOvernight in Istanbul\n\nAccomodation : Wyndham Istanbul old town or Similar"
+        "body": "Merhaba ( Hello ) and Hoşgeldiniz ( Welcome ) to istanbul. Today we are looking forward to see you in the lobby at 1 pm. Your Guide will meet you with full of energy.\n\nAfter, you will starts old town City Tour With Your Professional Tour Guide. Your guide will show you historic city's hidden gems, including the amazing Blue Mosque, Hippodrome and listen amazing stories and myths...\n\nYou will learn lots about Ottoman life in TOPKAPI PALACE...\n\nYou will enjoy a traditional welcome dinner, where your guide will introduce you to some of the region’s most famous local dishes, including one of the finest specialties from Ottoman cuisine.\n\nOvernight in Istanbul\n\nAccommodation : Wyndham Istanbul old town or Similar"
       },
       {
         "id": "f4540473-47a4-4749-b79e-b8ade60c3990",
         "tour_id": "eed03f9d-2940-48eb-b2da-32d0925f81a0",
         "day_number": 2,
         "title": "Gallipoli & Meyhane Food Culture",
-        "body": "Today we sett off from istanbul to visit famous Gallipoli Anzac site. After a 4 hours short driving, We reach the site of Gallipoli's key Battlefields, Memorials and cemeteries. Reflect at an Anzac cove, Lone Pine cemetery and ChunukBair, while gaining deep insights into bravery and sacrifice of Anzac troops through expert commentary. This journey offers a respectful  and moving tribute to a significant chapter in history.\n\nToday you will experience Meyhane culture which is a central part of traditional Ottoman and modern Turkish social life, especially in Istanbul and coastal cities.\n\nOvernight in Canakkale\n\nAccomodation : DoubleTree by Hilton or Similar"
+        "body": "Today we sett off from istanbul to visit famous Gallipoli Anzac site. After a 4 hours short driving, We reach the site of Gallipoli's key Battlefields, Memorials and cemeteries. Reflect at an Anzac cove, Lone Pine cemetery and ChunukBair, while gaining deep insights into bravery and sacrifice of Anzac troops through expert commentary. This journey offers a respectful  and moving tribute to a significant chapter in history.\n\nToday you will experience Meyhane culture which is a central part of traditional Ottoman and modern Turkish social life, especially in Istanbul and coastal cities.\n\nOvernight in Canakkale\n\nAccommodation : DoubleTree by Hilton or Similar"
       },
       {
         "id": "70fdead9-e32a-40be-8b36-02ab41c43f0b",
         "tour_id": "eed03f9d-2940-48eb-b2da-32d0925f81a0",
         "day_number": 3,
         "title": "Legendary Troy & Famous Turkish Cheese Taste",
-        "body": "Today we will depart from Çanakkale and head to Ephesus. Our first stop will be the historic site of Troy and Archeologican Museum, where you will explore the legendary ruins of this ancient city.\n\nToday at lunch , We will try Ezine cheese (Ezine peyniri) is one of Türkiye’s most famous and protected cheeses. Ezine cheese , some bread and Traditional Turkish tea is one of the best.\n\nOvernight in Selcuk\n\nAccomodation : Celsus Boutique Hotel or Similar"
+        "body": "Today we will depart from Çanakkale and head to Ephesus. Our first stop will be the historic site of Troy and Archeologican Museum, where you will explore the legendary ruins of this ancient city.\n\nToday at lunch , We will try Ezine cheese (Ezine peyniri) is one of Türkiye’s most famous and protected cheeses. Ezine cheese , some bread and Traditional Turkish tea is one of the best.\n\nOvernight in Selcuk\n\nAccommodation : Celsus Boutique Hotel or Similar"
       },
       {
         "id": "bcd8cb9f-d3ef-4615-b62d-2eb6c5b9e8fd",
@@ -2507,7 +2507,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
         "tour_id": "eed03f9d-2940-48eb-b2da-32d0925f81a0",
         "day_number": 6,
         "title": "Antalya & Mediterranian Sea Food Experience",
-        "body": "This morning, we begin our exploration of the Old Town with a guided city tour. Our first stop is Hadrian’s Gate, one of the most iconic landmarks of the city. From there, we take a pleasant walk to the Roman Necropolis Museum, where you will gain insight into ancient burial traditions and local history.\n\nAlong the way, we’ll enjoy a taste of delicious Turkish ice cream before continuing to discover the remains of the Old Seljuk civilization settlements. After the guided visits, you will have some free time to wander through the charming streets and enjoy shopping at your own pace.\n\nIn the evening, get ready for a memorable sunset dinner, the perfect way to end a day full of history and culture.\n\nOvernight in Antalya\n\nAccomodation : Ruin Adalia Boutique Hotel or Similar"
+        "body": "This morning, we begin our exploration of the Old Town with a guided city tour. Our first stop is Hadrian’s Gate, one of the most iconic landmarks of the city. From there, we take a pleasant walk to the Roman Necropolis Museum, where you will gain insight into ancient burial traditions and local history.\n\nAlong the way, we’ll enjoy a taste of delicious Turkish ice cream before continuing to discover the remains of the Old Seljuk civilization settlements. After the guided visits, you will have some free time to wander through the charming streets and enjoy shopping at your own pace.\n\nIn the evening, get ready for a memorable sunset dinner, the perfect way to end a day full of history and culture.\n\nOvernight in Antalya\n\nAccommodation : Ruin Adalia Boutique Hotel or Similar"
       },
       {
         "id": "352abd94-1d87-4315-b841-5bff9110fa66",
@@ -2528,14 +2528,14 @@ export const RAW_TOURS_DATA: RawTour[] = [
         "tour_id": "eed03f9d-2940-48eb-b2da-32d0925f81a0",
         "day_number": 9,
         "title": "Cappadocia & Local Family Dinner",
-        "body": "Begin the day with a Sunrise Hot Air Balloon Ride ( optional ), offering panoramic views of the region's surreal rock formations and fairy chimneys. after landing, enjoy a traditional Turkish breakfast . Next, explore the grime Open-Air Museum, a UNESCO World Heritage Site with its rock-cut churches and frescoes. we drive 30 min. to Derinkuyu underground city is another highlight to discover. Today You eat home-cooked food in a real family house, not a restaurant. You will learn Local recipes, daily life traditions, Table etiquette and family Stories.\n\nOvernight in Cappadocia\n\nAccomodation : Barceló Cappadocia or Similar"
+        "body": "Begin the day with a Sunrise Hot Air Balloon Ride ( optional ), offering panoramic views of the region's surreal rock formations and fairy chimneys. after landing, enjoy a traditional Turkish breakfast . Next, explore the grime Open-Air Museum, a UNESCO World Heritage Site with its rock-cut churches and frescoes. we drive 30 min. to Derinkuyu underground city is another highlight to discover. Today You eat home-cooked food in a real family house, not a restaurant. You will learn Local recipes, daily life traditions, Table etiquette and family Stories.\n\nOvernight in Cappadocia\n\nAccommodation : Barceló Cappadocia or Similar"
       },
       {
         "id": "95a01616-dd49-44a3-954f-1ee9fcad4016",
         "tour_id": "eed03f9d-2940-48eb-b2da-32d0925f81a0",
         "day_number": 10,
         "title": "Gaziantep & Famous Antep Baklava",
-        "body": "Visit the world-renowned Zeugma Mosaic Museum, home to some of the most stunning Roman mosaics ever discovered, including the iconic “Gypsy Girl.” This museum offers a fascinating glimpse into the region’s ancient past. Wander through the charming alleys of the old bazaar area, including Bakırcılar Çarşısı (Coppersmith Bazaar), where you can watch artisans at work and shop for handcrafted souvenirs. For dinner, indulge in Gaziantep’s legendary cuisine at İmam Çağdaş, one of the most famous kebab restaurants in the country. Try local specialties such as Ali Nazik kebab, lamb skewers, and freshly baked lahmacun.\n\nOvernight in Gaziantep\n\nAccomodation : Hilton Garden inn or Similar"
+        "body": "Visit the world-renowned Zeugma Mosaic Museum, home to some of the most stunning Roman mosaics ever discovered, including the iconic “Gypsy Girl.” This museum offers a fascinating glimpse into the region’s ancient past. Wander through the charming alleys of the old bazaar area, including Bakırcılar Çarşısı (Coppersmith Bazaar), where you can watch artisans at work and shop for handcrafted souvenirs. For dinner, indulge in Gaziantep’s legendary cuisine at İmam Çağdaş, one of the most famous kebab restaurants in the country. Try local specialties such as Ali Nazik kebab, lamb skewers, and freshly baked lahmacun.\n\nOvernight in Gaziantep\n\nAccommodation : Hilton Garden inn or Similar"
       },
       {
         "id": "42ba251b-2d50-4e36-9170-1512c7fcf0f4",
@@ -2654,7 +2654,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
         "tour_id": "ac731593-1f57-4a2f-940e-9b5036ec0202",
         "day_number": 1,
         "title": "ISTANBUL - Topkapı Palace, Blue Mosque,  Hippodrome",
-        "body": "Welcome to Türkiye. Your adventure will start in istanbul city, known for its rich history and unique geographical location. Meet your leader and fellow travelers at 9  am  Welcome Meeting and after, We are heading to old town. Discover Topkapı Palace, Blue Mosque, Hippodrome and Grand Bazaar. Learn about Famous Ottoman Life and Constantinapol roman city. Maybe head out together to seek out some tasty Turkish cuisine in a local popular restaurant.\n\nAccomodation : N/A\n\nMeeting Point :  Caferağa Medresesi\n\nCaferiye Sokak, Soğukkuyu Çk. No:5, 34122 Fatih"
+        "body": "Welcome to Türkiye. Your adventure will start in istanbul city, known for its rich history and unique geographical location. Meet your leader and fellow travelers at 9  am  Welcome Meeting and after, We are heading to old town. Discover Topkapı Palace, Blue Mosque, Hippodrome and Grand Bazaar. Learn about Famous Ottoman Life and Constantinapol roman city. Maybe head out together to seek out some tasty Turkish cuisine in a local popular restaurant.\n\nAccommodation : N/A\n\nMeeting Point :  Caferağa Medresesi\n\nCaferiye Sokak, Soğukkuyu Çk. No:5, 34122 Fatih"
       },
       {
         "id": "440ab2fa-b743-4793-9704-a48e5176c4f3",
@@ -3241,21 +3241,21 @@ export const RAW_TOURS_DATA: RawTour[] = [
         "tour_id": "9bb28adf-7540-458a-a7d1-e25dbf23790d",
         "day_number": 1,
         "title": "istanbul Old Town & Traditional Ottoman Tastes",
-        "body": "Merhaba ( Hello ) and Hoşgeldiniz ( Welcome ) to istanbul. Today we are looking forward to see you in the lobby at 1 pm. Your Guide will meet you with full of energy.\n\nAfter, you will starts old town City Tour With Your Professional Tour Guide. Your guide will show you historic city's hidden gems, including the amazing Blue Mosque, Hippodrome and listen amazing stories and myths...\n\nYou will learn lots about Ottoman life in TOPKAPI PALACE...\n\nYou will enjoy a traditional welcome dinner, where your guide will introduce you to some of the region’s most famous local dishes, including one of the finest specialties from Ottoman cuisine.\n\nOvernight in Istanbul\n\nAccomodation : Wyndham Istanbul old town or Similar"
+        "body": "Merhaba ( Hello ) and Hoşgeldiniz ( Welcome ) to istanbul. Today we are looking forward to see you in the lobby at 1 pm. Your Guide will meet you with full of energy.\n\nAfter, you will starts old town City Tour With Your Professional Tour Guide. Your guide will show you historic city's hidden gems, including the amazing Blue Mosque, Hippodrome and listen amazing stories and myths...\n\nYou will learn lots about Ottoman life in TOPKAPI PALACE...\n\nYou will enjoy a traditional welcome dinner, where your guide will introduce you to some of the region’s most famous local dishes, including one of the finest specialties from Ottoman cuisine.\n\nOvernight in Istanbul\n\nAccommodation : Wyndham Istanbul old town or Similar"
       },
       {
         "id": "e580f0e4-afe5-40c8-a207-da23009d3886",
         "tour_id": "9bb28adf-7540-458a-a7d1-e25dbf23790d",
         "day_number": 2,
         "title": "Gallipoli & Meyhane Food Culture",
-        "body": "Today we sett off from istanbul to visit famous Gallipoli Anzac site. After a 4 hours short driving, We reach the site of Gallipoli's key Battlefields, Memorials and cemeteries. Reflect at an Anzac cove, Lone Pine cemetery and ChunukBair, while gaining deep insights into bravery and sacrifice of Anzac troops through expert commentary. This journey offers a respectful  and moving tribute to a significant chapter in history.\n\nToday you will experience Meyhane culture which is a central part of traditional Ottoman and modern Turkish social life, especially in Istanbul and coastal cities.\n\nOvernight in Canakkale\n\nAccomodation : DoubleTree by Hilton or Similar"
+        "body": "Today we sett off from istanbul to visit famous Gallipoli Anzac site. After a 4 hours short driving, We reach the site of Gallipoli's key Battlefields, Memorials and cemeteries. Reflect at an Anzac cove, Lone Pine cemetery and ChunukBair, while gaining deep insights into bravery and sacrifice of Anzac troops through expert commentary. This journey offers a respectful  and moving tribute to a significant chapter in history.\n\nToday you will experience Meyhane culture which is a central part of traditional Ottoman and modern Turkish social life, especially in Istanbul and coastal cities.\n\nOvernight in Canakkale\n\nAccommodation : DoubleTree by Hilton or Similar"
       },
       {
         "id": "3edeaa3c-d937-416a-9e36-4300bc02b982",
         "tour_id": "9bb28adf-7540-458a-a7d1-e25dbf23790d",
         "day_number": 3,
         "title": "Legendary Troy & Famous Turkish Cheese Taste",
-        "body": "Today we will depart from Çanakkale and head to Ephesus. Our first stop will be the historic site of Troy and Archeologican Museum, where you will explore the legendary ruins of this ancient city.\n\nToday at lunch , We will try Ezine cheese (Ezine peyniri) is one of Türkiye’s most famous and protected cheeses. Ezine cheese , some bread and Traditional Turkish tea is one of the best.\n\nOvernight in Selcuk\n\nAccomodation : Celsus Boutique Hotel or Similar"
+        "body": "Today we will depart from Çanakkale and head to Ephesus. Our first stop will be the historic site of Troy and Archeologican Museum, where you will explore the legendary ruins of this ancient city.\n\nToday at lunch , We will try Ezine cheese (Ezine peyniri) is one of Türkiye’s most famous and protected cheeses. Ezine cheese , some bread and Traditional Turkish tea is one of the best.\n\nOvernight in Selcuk\n\nAccommodation : Celsus Boutique Hotel or Similar"
       },
       {
         "id": "9b0d2782-fbfa-4b09-ae93-4fcbaf261d22",
@@ -3276,7 +3276,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
         "tour_id": "9bb28adf-7540-458a-a7d1-e25dbf23790d",
         "day_number": 6,
         "title": "Antalya & Mediterranian Sea Food Experience",
-        "body": "This morning, we begin our exploration of the Old Town with a guided city tour. Our first stop is Hadrian’s Gate, one of the most iconic landmarks of the city. From there, we take a pleasant walk to the Roman Necropolis Museum, where you will gain insight into ancient burial traditions and local history.\n\nAlong the way, we’ll enjoy a taste of delicious Turkish ice cream before continuing to discover the remains of the Old Seljuk civilization settlements. After the guided visits, you will have some free time to wander through the charming streets and enjoy shopping at your own pace.\n\nIn the evening, get ready for a memorable sunset dinner, the perfect way to end a day full of history and culture.\n\nOvernight in Antalya\n\nAccomodation : Ruin Adalia Boutique Hotel or Similar"
+        "body": "This morning, we begin our exploration of the Old Town with a guided city tour. Our first stop is Hadrian’s Gate, one of the most iconic landmarks of the city. From there, we take a pleasant walk to the Roman Necropolis Museum, where you will gain insight into ancient burial traditions and local history.\n\nAlong the way, we’ll enjoy a taste of delicious Turkish ice cream before continuing to discover the remains of the Old Seljuk civilization settlements. After the guided visits, you will have some free time to wander through the charming streets and enjoy shopping at your own pace.\n\nIn the evening, get ready for a memorable sunset dinner, the perfect way to end a day full of history and culture.\n\nOvernight in Antalya\n\nAccommodation : Ruin Adalia Boutique Hotel or Similar"
       },
       {
         "id": "a1dd3342-0bc4-47ba-9893-f6c1093536ec",
@@ -3297,14 +3297,14 @@ export const RAW_TOURS_DATA: RawTour[] = [
         "tour_id": "9bb28adf-7540-458a-a7d1-e25dbf23790d",
         "day_number": 9,
         "title": "Cappadocia & Local Family Dinner",
-        "body": "Begin the day with a Sunrise Hot Air Balloon Ride ( optional ), offering panoramic views of the region's surreal rock formations and fairy chimneys. after landing, enjoy a traditional Turkish breakfast . Next, explore the grime Open-Air Museum, a UNESCO World Heritage Site with its rock-cut churches and frescoes. we drive 30 min. to Derinkuyu underground city is another highlight to discover. Today You eat home-cooked food in a real family house, not a restaurant. You will learn Local recipes, daily life traditions, Table etiquette and family Stories.\n\nOvernight in Cappadocia\n\nAccomodation : Barceló Cappadocia or Similar"
+        "body": "Begin the day with a Sunrise Hot Air Balloon Ride ( optional ), offering panoramic views of the region's surreal rock formations and fairy chimneys. after landing, enjoy a traditional Turkish breakfast . Next, explore the grime Open-Air Museum, a UNESCO World Heritage Site with its rock-cut churches and frescoes. we drive 30 min. to Derinkuyu underground city is another highlight to discover. Today You eat home-cooked food in a real family house, not a restaurant. You will learn Local recipes, daily life traditions, Table etiquette and family Stories.\n\nOvernight in Cappadocia\n\nAccommodation : Barceló Cappadocia or Similar"
       },
       {
         "id": "706fa757-d92f-4441-b782-f71cbe91bed2",
         "tour_id": "9bb28adf-7540-458a-a7d1-e25dbf23790d",
         "day_number": 10,
         "title": "Gaziantep & Famous Antep Baklava",
-        "body": "Visit the world-renowned Zeugma Mosaic Museum, home to some of the most stunning Roman mosaics ever discovered, including the iconic “Gypsy Girl.” This museum offers a fascinating glimpse into the region’s ancient past. Wander through the charming alleys of the old bazaar area, including Bakırcılar Çarşısı (Coppersmith Bazaar), where you can watch artisans at work and shop for handcrafted souvenirs. For dinner, indulge in Gaziantep’s legendary cuisine at İmam Çağdaş, one of the most famous kebab restaurants in the country. Try local specialties such as Ali Nazik kebab, lamb skewers, and freshly baked lahmacun.\n\nOvernight in Gaziantep\n\nAccomodation : Hilton Garden inn or Similar"
+        "body": "Visit the world-renowned Zeugma Mosaic Museum, home to some of the most stunning Roman mosaics ever discovered, including the iconic “Gypsy Girl.” This museum offers a fascinating glimpse into the region’s ancient past. Wander through the charming alleys of the old bazaar area, including Bakırcılar Çarşısı (Coppersmith Bazaar), where you can watch artisans at work and shop for handcrafted souvenirs. For dinner, indulge in Gaziantep’s legendary cuisine at İmam Çağdaş, one of the most famous kebab restaurants in the country. Try local specialties such as Ali Nazik kebab, lamb skewers, and freshly baked lahmacun.\n\nOvernight in Gaziantep\n\nAccommodation : Hilton Garden inn or Similar"
       },
       {
         "id": "27d3b1a1-0788-498e-afde-d469328d89e8",
@@ -3474,7 +3474,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
         "tour_id": "6ecdb054-9388-4ddc-8818-4b4c5bab5ebd",
         "day_number": 1,
         "title": "Old Town Visit & Traditional Ottoman Tastes",
-        "body": "Merhaba ( Hello ) and Hoşgeldiniz ( Welcome ) to istanbul. Today we are looking forward to see you in the lobby at 1 pm. Your Guide will meet you with full of energy.\n\nAfter, you will starts old town City Tour With Your Professional Tour Guide. Your guide will show you historic city's hidden gems, including the amazing Blue Mosque, Hippodrome and listen amazing stories and myths...\n\nYou will learn lots about Ottoman life in TOPKAPI PALACE...\n\nYou will enjoy a traditional welcome dinner, where your guide will introduce you to some of the region’s most famous local dishes, including one of the finest specialties from Ottoman cuisine.\n\nAccomodation : Wyndham Istanbul old town or Similar"
+        "body": "Merhaba ( Hello ) and Hoşgeldiniz ( Welcome ) to istanbul. Today we are looking forward to see you in the lobby at 1 pm. Your Guide will meet you with full of energy.\n\nAfter, you will starts old town City Tour With Your Professional Tour Guide. Your guide will show you historic city's hidden gems, including the amazing Blue Mosque, Hippodrome and listen amazing stories and myths...\n\nYou will learn lots about Ottoman life in TOPKAPI PALACE...\n\nYou will enjoy a traditional welcome dinner, where your guide will introduce you to some of the region’s most famous local dishes, including one of the finest specialties from Ottoman cuisine.\n\nAccommodation : Wyndham Istanbul old town or Similar"
       },
       {
         "id": "b48fedc3-28f1-426b-8e42-383455868418",
@@ -3488,7 +3488,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
         "tour_id": "6ecdb054-9388-4ddc-8818-4b4c5bab5ebd",
         "day_number": 3,
         "title": "Legendary Troy & Famous Turkish Cheese Taste",
-        "body": "Today we will depart from Çanakkale and head to Ephesus. Our first stop will be the historic site of Troy and Archeologican Museum, where you will explore the legendary ruins of this ancient city. \n\nToday at lunch , We will try Ezine cheese (Ezine peyniri) is one of Türkiye’s most famous and protected cheeses. Ezine cheese , some bread and Traditional Turkish tea is one of the best.\n\nOvernight in Selcuk.\n\nAccomodation : Celsus Boutique Hotel or Similar"
+        "body": "Today we will depart from Çanakkale and head to Ephesus. Our first stop will be the historic site of Troy and Archeologican Museum, where you will explore the legendary ruins of this ancient city. \n\nToday at lunch , We will try Ezine cheese (Ezine peyniri) is one of Türkiye’s most famous and protected cheeses. Ezine cheese , some bread and Traditional Turkish tea is one of the best.\n\nOvernight in Selcuk.\n\nAccommodation : Celsus Boutique Hotel or Similar"
       },
       {
         "id": "95428c24-f3a7-4391-966b-b589037267b4",
@@ -3509,7 +3509,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
         "tour_id": "6ecdb054-9388-4ddc-8818-4b4c5bab5ebd",
         "day_number": 6,
         "title": "Antalya & Mediterranian Sea Food Experience",
-        "body": "This morning, we begin our exploration of the Old Town with a guided city tour. Our first stop is Hadrian’s Gate, one of the most iconic landmarks of the city. From there, we take a pleasant walk to the Roman Necropolis Museum, where you will gain insight into ancient burial traditions and local history.\n\nAlong the way, we’ll enjoy a taste of delicious Turkish ice cream before continuing to discover the remains of the Old Seljuk civilization settlements. After the guided visits, you will have some free time to wander through the charming streets and enjoy shopping at your own pace.\n\nIn the evening, get ready for a memorable sunset dinner, the perfect way to end a day full of history and culture.\n\nOvernight in Antalya\n\nAccomodation : Ruin Adalia Boutique Hotel or Similar"
+        "body": "This morning, we begin our exploration of the Old Town with a guided city tour. Our first stop is Hadrian’s Gate, one of the most iconic landmarks of the city. From there, we take a pleasant walk to the Roman Necropolis Museum, where you will gain insight into ancient burial traditions and local history.\n\nAlong the way, we’ll enjoy a taste of delicious Turkish ice cream before continuing to discover the remains of the Old Seljuk civilization settlements. After the guided visits, you will have some free time to wander through the charming streets and enjoy shopping at your own pace.\n\nIn the evening, get ready for a memorable sunset dinner, the perfect way to end a day full of history and culture.\n\nOvernight in Antalya\n\nAccommodation : Ruin Adalia Boutique Hotel or Similar"
       },
       {
         "id": "a15c4e5c-30ba-4dd4-bb92-4dbd9cea1e9d",
@@ -3530,7 +3530,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
         "tour_id": "6ecdb054-9388-4ddc-8818-4b4c5bab5ebd",
         "day_number": 9,
         "title": "Cappadocia & Local Family Dinner",
-        "body": "Begin the day with a Sunrise Hot Air Balloon Ride ( optional ), offering panoramic views of the region's surreal rock formations and fairy chimneys. after landing, enjoy a traditional Turkish breakfast . Next, explore the grime Open-Air Museum, a UNESCO World Heritage Site with its rock-cut churches and frescoes. we drive 30 min. to Derinkuyu underground city is another highlight to discover. Today You eat home-cooked food in a real family house, not a restaurant. You will learn Local recipes, daily life traditions, Table etiquette and family Stories.\n\nOvernight in Cappadocia\n\nAccomodation : Barceló Cappadocia or Similar"
+        "body": "Begin the day with a Sunrise Hot Air Balloon Ride ( optional ), offering panoramic views of the region's surreal rock formations and fairy chimneys. after landing, enjoy a traditional Turkish breakfast . Next, explore the grime Open-Air Museum, a UNESCO World Heritage Site with its rock-cut churches and frescoes. we drive 30 min. to Derinkuyu underground city is another highlight to discover. Today You eat home-cooked food in a real family house, not a restaurant. You will learn Local recipes, daily life traditions, Table etiquette and family Stories.\n\nOvernight in Cappadocia\n\nAccommodation : Barceló Cappadocia or Similar"
       },
       {
         "id": "3c055637-ea61-443e-9902-63e148faf3e3",
@@ -4042,7 +4042,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
       "Vietnam"
     ],
     "includes": [
-      "8 Nights 4* Accomodations",
+      "8 Nights 4* Accommodations",
       "1 overnight premium cruise in Lan Ha Bay",
       "Daily breakfast (9)",
       "1 Welcome Dinner in Hanoi",
@@ -4763,7 +4763,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
       "Jordan"
     ],
     "includes": [
-      "Accomodation - Unique Boutique Hotels or Brand Hotels",
+      "Accommodation - Unique Boutique Hotels or Brand Hotels",
       "Transportations - Private Mini Bus with A/C. & Nile River Cruise Ship & Domestic Flight",
       "Meals - All Breakfasts & 9 Lunches & 7 Dinners",
       "Entrance Fees",
@@ -5995,7 +5995,7 @@ export const RAW_TOURS_DATA: RawTour[] = [
     ],
     "includes": [
       "Complimentary Pick-up service from Airport (in our own vehicle)",
-      "Accomodations : Unique Boutique Hotels or Brand Hotels",
+      "Accommodations : Unique Boutique Hotels or Brand Hotels",
       "Meals : All Breakfasts & 1 Lunch & 3 Dinners",
       "Transportation : Private Mini Bus with A/C.",
       "Officially licensed local guide with 5+ years of experience",
