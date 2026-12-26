@@ -51,7 +51,7 @@ Two extras cost more: the **Torture Rooms**, a display of old instruments, and t
 
 ## How much are tickets, and when is it open?
 
-These are the adult prices on the [official website](https://bran-castle.com/pages/plan-your-visit) for November and December 2026. 100 lei is about $23.
+These are the prices on the [official website](https://bran-castle.com/pages/plan-your-visit) for November and December 2026. 100 lei is about $23.
 
 | Ticket | Price |
 | --- | --- |
