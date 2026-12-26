@@ -397,7 +397,7 @@
   },
   "best-destinations-for-cultural-travelers": {
     "publishedAt": "2026-09-07T09:00:00.000Z",
-    "updatedAt": "2026-12-21T22:00:00.000Z"
+    "updatedAt": "2026-12-26T03:35:00.000Z"
   },
   "hidden-gems-guided-itineraries": {
     "publishedAt": "2026-09-06T09:00:00.000Z",
@@ -833,7 +833,7 @@
   },
   "cultural-immersion-tours-food-history-daily-life": {
     "publishedAt": "2026-12-25T08:02:00.000Z",
-    "updatedAt": "2026-12-25T08:02:00.000Z"
+    "updatedAt": "2026-12-26T03:35:00.000Z"
   },
   "cultural-tours-by-age": {
     "publishedAt": "2026-12-26T02:45:00.000Z",
@@ -841,6 +841,10 @@
   },
   "best-time-to-visit-vietnam": {
     "publishedAt": "2026-12-26T03:25:00.000Z",
-    "updatedAt": "2026-12-26T03:25:00.000Z"
+    "updatedAt": "2026-12-26T03:35:00.000Z"
+  },
+  "best-time-to-visit-sri-lanka": {
+    "publishedAt": "2026-12-26T03:35:00.000Z",
+    "updatedAt": "2026-12-26T03:35:00.000Z"
   }
 }

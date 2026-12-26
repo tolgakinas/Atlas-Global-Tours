@@ -17,7 +17,7 @@ Each of these is part of a real Atlas Global Tours itinerary, with no more than 
 - **Oman:** dinner with an Omani family in Nizwa, on our [Oman and Emirates tour](/tours/immersive-oman-emirates).
 - **Armenia:** dinner with a Molokan family, with tea from a samovar, on our [Georgia, Armenia and Azerbaijan tour](/tours/immersive-georgia-armenia-azerbaijan).
 - **Tunisia:** a pastry workshop in Kairouan, where artisans show how makroudh is made, on our [Tunisia tour](/tours/immersive-tunisia).
-- **Sri Lanka:** the Temple of the Tooth Relic and an evening of Kandyan performance in Kandy, on our [Sri Lanka tour](/tours/immersive-sri-lanka-tour).
+- **Sri Lanka:** the Temple of the Tooth Relic and an evening of Kandyan performance in Kandy, on our [Sri Lanka tour](/tours/immersive-sri-lanka-tour). See the [best time to visit Sri Lanka](/blog/best-time-to-visit-sri-lanka) before you pick a date.
 
 ## What Makes a Destination Good for Cultural Travelers?
 

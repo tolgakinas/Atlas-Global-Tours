@@ -218,6 +218,8 @@ Licensed to Atlas Global Tours under project license "Atlas Global Tours Journal
 | `public/journal/cultural-tours-by-age.webp` | YuriArcursPeopleimages | https://app.envato.com/photos/2fb76668-9a6e-41eb-bd0a-ba5b9f47c3a2 (licence 34e2174e-cbce-42f4-8ff3-a4b66f654606) |
 | `public/journal/best-time-to-visit-vietnam.webp` | wirestock | https://app.envato.com/photos/c290fa09-4538-43ef-b0c0-c8c1d9314883 (licence ec5fa007-38a6-4650-ac53-9705c9204b5c) |
 | `public/journal/best-time-to-visit-vietnam-hoi-an.webp` | Netfalls | https://app.envato.com/photos/c314c213-ed32-4786-98c6-8f2496a21662 (licence 07ccf2cc-5d6a-45a5-902b-12b12074779e) |
+| `public/journal/best-time-to-visit-sri-lanka.webp` | Dmitry_Rukhlenko | https://app.envato.com/photos/376916a2-f17c-4e9b-b12d-09708841f37c (licence 31dc0f06-fb78-472d-b104-3c70963cdac1) |
+| `public/journal/best-time-to-visit-sri-lanka-nine-arches-bridge.webp` | GreensandBlues | https://app.envato.com/photos/5bd14be1-12d7-426e-8a61-1ff6b861aadb (licence 8b7bef7b-f1d4-4df4-b6e5-1f837f0c47ba) |
 | `public/journal/mount-nemrut-visitor-guide.webp` | emirkoo | https://app.envato.com/photos/a42b8dc7-74b4-4311-b547-4f3c06f7addf (licence 56e26c29-55a9-4bd5-9f8d-f2d40c0868b9) |
 | `public/journal/mount-nemrut-visitor-guide-heads.webp` | wirestock | https://app.envato.com/photos/88d8e419-7c5d-43ad-9e92-322d861c4830 (licence 6d39df28-7b98-408e-ab4d-1f3b1304937f) |
 | `public/journal/best-time-to-visit-egypt.webp` | BeeBonnet | https://app.envato.com/photos/011e6c5a-db9e-4a38-91d5-8a54bc254281 (licence 6777613a-1cd7-46b2-b3a1-1488bf8d739f) |

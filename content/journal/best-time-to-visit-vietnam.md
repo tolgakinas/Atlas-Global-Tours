@@ -145,5 +145,6 @@ In December 2026 the US rated Vietnam Level 1, "exercise normal precautions", it
 
 - [Best cities for culture lovers, including Hanoi](/blog/best-cities-for-culture-lovers)
 - [Best countries for guided food tours](/blog/best-countries-for-guided-food-tours)
+- [Best time to visit Sri Lanka, by region](/blog/best-time-to-visit-sri-lanka)
 - [How to handle jet lag](/blog/how-to-handle-jet-lag)
 - [Vietnam tours and highlights](/destinations/vietnam)
