@@ -27,6 +27,39 @@ function booking_file($reference, $email) {
     return booking_dir() . '/' . strtoupper($reference) . '_' . substr(hash('sha256', strtolower($email)), 0, 16) . '.json';
 }
 
+/**
+ * Left behind when a booking is deleted, without any personal details, so that a
+ * browser that still holds the booking drops it instead of sending it again.
+ */
+function deleted_file($file) {
+    return dirname($file) . '/deleted_' . basename($file);
+}
+
+/** Deletes a cancelled booking and its documents. Returns '' or why it was not deleted. */
+function delete_booking($file, $evenIfPaid) {
+    $files = array();
+    $problem = '';
+    // Under the same lock as every change, so nothing can write the booking back meanwhile.
+    change_record($file, function ($record) use ($file, $evenIfPaid, &$files, &$problem) {
+        if ($record === null) return null;
+        $booking = $record['booking'];
+        if ($booking['status'] !== 'cancelled') {
+            $problem = 'Only a cancelled booking can be deleted. Please cancel it first.';
+        } elseif (!$evenIfPaid && !empty($booking['paidAmountCents']) && $booking['paymentStatus'] !== 'refunded') {
+            $problem = 'Money was received for this booking. Please check that it was refunded before you delete it.';
+        } else {
+            if (@file_put_contents(deleted_file($file), json_encode(array('at' => gmdate('c')))) === false || !@unlink($file)) {
+                @unlink(deleted_file($file));
+                throw new Exception('The booking could not be deleted.');
+            }
+            $files = isset($record['files']) ? $record['files'] : array();
+        }
+        return null;
+    });
+    foreach ($files as $f) @unlink(booking_dir() . '/files/' . basename($f['id']));
+    return $problem;
+}
+
 function trip_file($slug, $date) {
     return booking_dir() . '/trip_' . $slug . '_' . $date . '.json';
 }
