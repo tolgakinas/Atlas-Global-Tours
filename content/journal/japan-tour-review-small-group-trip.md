@@ -50,6 +50,8 @@ Before choosing a guided Japan trip, ask how many travelers will be in the group
 
 It is also wise to review what is included and what remains flexible. Meals, entry fees, rail travel, [airport transfers](/blog/do-tours-provide-airport-transfers), gratuities, and single-room options can vary widely among operators. A lower headline price may be appealing, but it is only a good value if the itinerary, accommodations, and on-tour support match the experience you want.
 
+You can put these questions to our own trip. The [Immersive Japan tour](/tours/immersive-japan) page lists the route day by day, the hotels, the meals and what is not included.
+
 Finally, consider your own travel style. If you enjoy independent planning and have weeks to explore, self-guided Japan can be deeply satisfying. If you would rather spend your energy on the country itself while experienced planners coordinate the details, a small-group tour offers a different kind of freedom: the freedom to be present.
 
 ## A Japan Tour Review Is About More Than the Highlights
@@ -63,4 +65,5 @@ That is the standard worth seeking. Choose a trip that gives you the iconic plac
 - [Balkans Tour Review: Is Small-Group Travel Worth It?](/blog/balkans-tour-review-small-group-travel)
 - [Egypt Tour Review for Small-Group Travelers](/blog/egypt-tour-review-small-group-travelers)
 - [Small Group Guided Tours Japan Travelers Want](/blog/small-group-guided-tours-japan)
+- [Japan tours and travel guide](/destinations/japan)
 - Browse all [small-group tours](/tours) with licensed local guides

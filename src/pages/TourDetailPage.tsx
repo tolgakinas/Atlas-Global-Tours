@@ -32,6 +32,8 @@ import {
 import {
   Tour,
   TOURS_DATA,
+  DESTINATION_COUNTRIES,
+  tourMatchesCountry,
   RoomingSelection,
   filterUpcomingDepartures,
   isPastDepartureDate,
@@ -217,6 +219,12 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
       el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
   };
+
+  // The country page, for tours that stay in one country.
+  const tourDestination =
+    tour?.countries?.length === 1
+      ? DESTINATION_COUNTRIES.find((c) => tourMatchesCountry(tour, c.name, c.continent))
+      : undefined;
 
   const relatedTours = useMemo(() => {
     const inSamePlace = tours.filter(
@@ -691,21 +699,29 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
             </div>
           </section>
 
-          {landingPagesForTour(tour.slug).length > 0 && (
+          {(tourDestination || landingPagesForTour(tour.slug).length > 0) && (
             <nav aria-label="Travel guides for this tour" className="mt-4 flex flex-wrap gap-3">
-              {landingPagesForTour(tour.slug).map((page) => (
+              {[
+                ...landingPagesForTour(tour.slug).map((page) => ({
+                  path: `/${page.slug}`,
+                  label: `${page.heading}: travel guide & FAQ`,
+                })),
+                ...(tourDestination
+                  ? [{ path: `/destinations/${tourDestination.id}`, label: `${tourDestination.name} tours and travel guide` }]
+                  : []),
+              ].map((link) => (
                 <a
-                  key={page.slug}
-                  href={`/${page.slug}`}
+                  key={link.path}
+                  href={link.path}
                   onClick={(e) => {
                     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
                     e.preventDefault();
-                    onNavigate(`/${page.slug}`);
+                    onNavigate(link.path);
                   }}
                   className="inline-flex items-center gap-2 rounded-lg border border-primary/30 bg-primary/5 px-4 py-2.5 text-sm font-medium text-primary hover:bg-primary/10"
                 >
                   <BookOpen className="size-4 shrink-0" aria-hidden="true" />
-                  {page.heading}: travel guide &amp; FAQ
+                  {link.label}
                   <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
                 </a>
               ))}

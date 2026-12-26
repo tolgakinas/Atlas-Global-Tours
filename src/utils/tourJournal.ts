@@ -28,6 +28,8 @@ export interface TourJournalLink {
 }
 
 const MAX_LINKS = 4;
+/** Tours whose country has many guides of its own: show only those, up to this many. */
+const COUNTRY_GUIDES: Record<string, number> = { 'immersive-japan': 8 };
 const MIN_LINKS = 3;
 const MIN_SCORE = 3;
 
@@ -158,7 +160,7 @@ function newestFirst(a: TourJournalPost, b: TourJournalPost): number {
   return (b.published_at || '').localeCompare(a.published_at || '');
 }
 
-/** Up to four journal posts for one tour, best match first. */
+/** Up to four journal posts for one tour (more for COUNTRY_GUIDES), best match first. */
 export function journalPostsForTour(tour: Tour, posts: TourJournalPost[]): TourJournalLink[] {
   const text = tourText(tour);
   const topics = TOPICS.filter((t) => t.tour.test(text)).map((t) => t.post);
@@ -171,7 +173,9 @@ export function journalPostsForTour(tour: Tour, posts: TourJournalPost[]): TourJ
     .map((r) => r.post);
 
   const picked: TourJournalPost[] = [];
-  pickVaried(ranked, picked, MAX_LINKS);
+  const guideLimit = COUNTRY_GUIDES[tour.slug];
+  const pool = guideLimit ? ranked.filter((p) => countries.some((c) => COUNTRY_TERMS[c]?.test(p.title))) : ranked;
+  pickVaried(pool, picked, guideLimit || MAX_LINKS);
   if (picked.length < MIN_LINKS) {
     const general = posts
       .filter((p) => GENERAL_POST.test(p.title) && !namesOtherCountry(p.title, []))

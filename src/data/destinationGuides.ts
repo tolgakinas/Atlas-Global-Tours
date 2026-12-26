@@ -673,7 +673,23 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
   },
 
   japan: {
+    seoTitle: 'Small Group Japan Tours: 10 Days, Max 10 Guests',
+    heading: 'Small group Japan tours',
+    intro: [
+      'Our small group Japan tour takes up to 10 travelers from Tokyo to Osaka in 10 days, with local guides and bullet train tickets included. You learn to handle a katana, make your own sushi, watch a sumo show and join a tea ceremony.',
+      'The route visits Tokyo, Hakone, Kyoto, Hiroshima, Miyajima and Osaka, with one night in a ryokan with hot spring baths. It leaves every Sunday, and every departure is guaranteed.',
+    ],
     faqs: [
+      {
+        question: 'How many days do you need for a first trip to Japan?',
+        answer:
+          'Ten days is enough for the classic route: three nights in Tokyo, one in Hakone, three in Kyoto, one in Hiroshima and one in Osaka. That is how our Immersive Japan tour is planned. With two weeks you could add Nara, Kanazawa or the Japanese Alps.',
+      },
+      {
+        question: 'Is a guided tour of Japan worth it?',
+        answer:
+          'It depends on how you like to travel. Japan is safe and easy to get around alone if you enjoy planning trains, hotels and reservations. A guided small-group tour suits you better if you want that arranged, and someone to explain the temples, food and customs as you go.',
+      },
       {
         question: 'How can I choose a guided small-group trip to Japan with cultural experiences beyond the main tourist hubs?',
         answer:

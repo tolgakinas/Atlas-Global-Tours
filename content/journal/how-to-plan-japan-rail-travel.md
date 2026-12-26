@@ -22,6 +22,8 @@ For a first visit of seven to 10 days, Tokyo, Hakone or the Fuji area, Kyoto, an
 
 With 12 to 14 days, consider adding Kanazawa for preserved samurai and geisha districts, Takayama for an intimate mountain-town setting, or Hiroshima and Miyajima for history and reflection. These additions should serve your interests, rather than simply fill available days. A traveler drawn to architecture and gardens may linger in Kyoto and Kanazawa; someone interested in food culture may give Osaka and Fukuoka more time.
 
+For a worked example, our 10-day [Immersive Japan tour](/tours/immersive-japan) runs one way from Tokyo to Hakone, Kyoto, Hiroshima, Miyajima and Osaka, with the Shinkansen tickets included. Flying home from Osaka saves the ride back to Tokyo.
+
 The key trade-off is simple: every additional destination offers variety, but it also costs you check-in time, station navigation, luggage handling, and the chance to settle into a place. For most travelers, depth is more memorable than a crowded checklist.
 
 ## Understand the Train Types Before You Book
@@ -70,4 +72,5 @@ As you shape your route, leave one afternoon unassigned. Take the slower train i
 - [How to Plan a Culturally Immersive Travel Experience](/blog/how-to-plan-a-culturally-immersive-travel-experience)
 - [How to Plan Meaningful Travel That Stays With You](/blog/how-to-plan-meaningful-travel)
 - [How to Prepare for Guided Travel With Confidence](/blog/how-to-prepare-for-guided-travel)
+- [Japan tours and travel guide](/destinations/japan)
 - Browse all [small-group tours](/tours) with licensed local guides

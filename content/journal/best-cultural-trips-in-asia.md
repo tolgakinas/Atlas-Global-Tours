@@ -16,6 +16,8 @@ Local guidance matters just as much. A great guide can explain why shoes come of
 
 [Japan offers an extraordinary](/blog/small-group-guided-tours-japan) balance of ancient practice and forward-looking city life. In Kyoto, quiet temple gardens, tea traditions, and preserved wooden districts reveal a culture shaped by attention to detail. Nara adds monumental Buddhist art and sacred landscapes, while Tokyo shows how contemporary design, food culture, and centuries-old shrines can coexist within one electrifying city.
 
+Our 10-day [Japan tour](/tours/immersive-japan) covers Tokyo, Hakone, Kyoto, Hiroshima and Osaka, with a ryokan night and a tea ceremony.
+
 The cultural reward comes from slowing down. A carefully paced Japan itinerary may include a traditional inn stay, a market visit, a regional meal, and time in smaller historic towns alongside the better-known cities. Spring and fall are especially appealing, but they are also busy. Winter can be a compelling alternative for travelers who prefer fewer crowds and do not mind colder weather.
 
 ## India: A Journey Through Living History

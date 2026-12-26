@@ -12,6 +12,8 @@ Japan rewards careful pacing. Tokyo, Kyoto, and Osaka are all compelling, but th
 
 This itinerary focuses on the classic first-time route with a more personal feel: Tokyo, Hakone, Kyoto, Nara, and Osaka. It balances major highlights with time in smaller districts, local markets, and traditional settings. The order also limits backtracking, which matters when every transfer involves luggage, train platforms, and a new hotel check-in.
 
+Our own 10-day [Immersive Japan tour](/tours/immersive-japan) starts the same way, with Tokyo, a ryokan night in Hakone and three nights in Kyoto. It then goes to Hiroshima and Miyajima instead of Nara, and ends in Osaka.
+
 The exact activities can change with the season. Cherry blossom travel demands advance planning and patience with crowds. Summer calls for earlier starts and lighter afternoons. Autumn is ideal for gardens and temple grounds, while winter can offer clearer views and a calmer pace. A guided tour should adapt its daily flow to weather, local festivals, and the interests of the group rather than following a rigid script.
 
 ## Japan Guided Itinerary Example: 10 Days of Culture and Connection
@@ -86,4 +88,5 @@ Japan is not a place to rush through in search of proof that you were there. Let
 - [Egypt and Jordan Itinerary Example: 12 Days](/blog/egypt-and-jordan-itinerary-example)
 - [A 10-Day Japan Cultural Itinerary Example](/blog/japan-cultural-itinerary-example)
 - [A 10-Day Tunisia Itinerary Example for Curious Travelers](/blog/tunisia-itinerary-example-10-days)
+- [Japan tours and travel guide](/destinations/japan)
 - Browse all [small-group tours](/tours) with licensed local guides
