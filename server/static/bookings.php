@@ -678,6 +678,30 @@ try {
         conversions_after_answer();
     }
 
+    // Nobody should pay for a cancelled trip. Confirmed again, its payment links work again.
+    $now = $record['booking'];
+    $close = $now['status'] === 'cancelled' && (isset($changes['status']) || $payment);
+    $reopen = $before['status'] === 'cancelled' && $now['status'] === 'confirmed' && $now['paymentStatus'] !== 'refunded';
+    if (($close || $reopen) && !empty($now['stripePaymentIntentId'])) {
+        try {
+            $failed = switch_links($cfg, $now['stripePaymentIntentId'], $reopen);
+        } catch (StripeError $e) {
+            error_log('[bookings.php] Payment links: ' . $e->getMessage());
+            $failed = array('all');
+        }
+        if ($failed) {
+            try {
+                mail_team("[Please check] [{$now['reference']}] Payment links are not " . ($reopen ? 'open' : 'closed'), 'Payment links need a check', array(
+                    'Booking Ref' => $now['reference'], 'Tour' => $now['tourTitle'], 'Name' => $text($now, 'leadName', 120), 'Payments' => implode(', ', $failed),
+                    'Next' => 'The booking is ' . ($reopen ? 'confirmed again' : 'cancelled') . ', but Stripe did not ' . ($reopen ? 'open' : 'close')
+                        . ' these payment links. Please ' . ($reopen ? 'activate' : 'deactivate') . ' them in Stripe under Payment Links.',
+                ), '', 'Sent automatically by the operations desk.');
+            } catch (Exception $e) {
+                error_log('[bookings.php] Payment link email failed: ' . $e->getMessage());
+            }
+        }
+    }
+
     // The team hears about what the traveller changed; the details are in the operations desk.
     if (!$staff) {
         $labels = array('dietaryNotes' => 'Dietary notes', 'specialRequests' => 'Requests', 'emergencyContactName' => 'Emergency contact', 'emergencyContactPhone' => 'Emergency contact',
