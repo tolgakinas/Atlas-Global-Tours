@@ -841,10 +841,14 @@
   },
   "best-time-to-visit-vietnam": {
     "publishedAt": "2026-12-26T03:25:00.000Z",
-    "updatedAt": "2026-12-26T03:35:00.000Z"
+    "updatedAt": "2026-12-26T03:40:15.000Z"
   },
   "best-time-to-visit-sri-lanka": {
     "publishedAt": "2026-12-26T03:35:00.000Z",
-    "updatedAt": "2026-12-26T03:35:00.000Z"
+    "updatedAt": "2026-12-26T03:40:15.000Z"
+  },
+  "best-time-to-visit-kenya": {
+    "publishedAt": "2026-12-26T03:40:15.000Z",
+    "updatedAt": "2026-12-26T03:40:15.000Z"
   }
 }

@@ -151,5 +151,6 @@ In December 2026 the US rated Sri Lanka [Level 2, "exercise increased caution"](
 
 - [Best destinations for cultural travelers](/blog/best-destinations-for-cultural-travelers)
 - [Best time to visit Vietnam, by region](/blog/best-time-to-visit-vietnam)
+- [Best time to visit Kenya for a safari](/blog/best-time-to-visit-kenya)
 - [How to handle jet lag](/blog/how-to-handle-jet-lag)
 - [Sri Lanka tours and highlights](/destinations/sri-lanka)
