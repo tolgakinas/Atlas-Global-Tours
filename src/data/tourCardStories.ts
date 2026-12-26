@@ -8,9 +8,10 @@
 export type ExperienceIcon = 'samurai' | 'sushi' | 'mountain' | 'tea' | 'sumo';
 
 export interface TourCardStory {
-  /** The hero photo this entry was made for, and a lighter copy for the card. */
+  /** The card's own photo, shown while the tour keeps the hero photo named here. */
   hero: string;
-  heroSmall: string;
+  cardImage: string;
+  cardImageAlt: string;
   route: Array<{ place: string; nights: number }>;
   experiences: Array<{ icon: ExperienceIcon; label: string }>;
 }
@@ -18,7 +19,8 @@ export interface TourCardStory {
 export const TOUR_CARD_STORIES: Record<string, TourCardStory> = {
   'immersive-japan': {
     hero: '/images/envato/japan-lake-ashi-fuji.webp',
-    heroSmall: '/images/japan/lake-ashi-fuji-880.webp',
+    cardImage: '/images/envato/japan-kyoto-parasol.webp',
+    cardImageAlt: 'Woman in a kimono with a red and cream parasol on Sannenzaka street, Kyoto',
     route: [
       { place: 'Tokyo', nights: 3 },
       { place: 'Hakone', nights: 1 },

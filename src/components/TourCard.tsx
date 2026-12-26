@@ -75,7 +75,8 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onSelect }) => {
   const maxGuestsLabel = `Max ${tour.max_pax || 10} guests`;
 
   const story = tourCardStory(tour.slug);
-  const heroImage = story && tour.hero_image === story.hero ? story.heroSmall : tour.hero_image;
+  // A hero photo changed by staff shows on the card too.
+  const ownPhoto = story && (!tour.hero_image || tour.hero_image === story.hero) ? story : undefined;
 
   const tourHref = `/tours/${tour.slug}`;
 
@@ -97,8 +98,8 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onSelect }) => {
       {/* 16:10 Editorial Photo with Clean Icon Overlays */}
       <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-muted">
         <img
-          src={heroImage || getTourFallbackImage(tour)}
-          alt={tourHeroAlt(tour)}
+          src={ownPhoto?.cardImage || tour.hero_image || getTourFallbackImage(tour)}
+          alt={ownPhoto?.cardImageAlt || tourHeroAlt(tour)}
           loading="lazy"
           referrerPolicy="no-referrer"
           onError={(e) => {

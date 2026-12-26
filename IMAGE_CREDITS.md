@@ -168,6 +168,7 @@ tours and their alt text is in `src/data/galleryAlts.json`.
 | budapest-parliament.webp | [f1f779d9-f1d5-46d6-9a64-9ad214354c60](https://app.envato.com/photos/f1f779d9-f1d5-46d6-9a64-9ad214354c60) | 34aabeba-2cb8-4b3a-82a0-83efad60c3e3 |
 | mint-tea-tiles.webp | [97ebd17a-2268-46ee-b22b-c85fdcf9ce4c](https://app.envato.com/photos/97ebd17a-2268-46ee-b22b-c85fdcf9ce4c) | 0caed15a-64a7-4556-a46d-d2a2b707dcfb |
 | terrace-dinner.webp | [97af6610-c649-48b8-83f1-8ef60adf23fd](https://app.envato.com/photos/97af6610-c649-48b8-83f1-8ef60adf23fd) | b020307f-8aea-4e83-84be-3e91ddc4ef14 |
+| japan-kyoto-parasol.webp | [54b913f3-fcf4-4ff9-b959-091b3f50ec2d](https://app.envato.com/photos/54b913f3-fcf4-4ff9-b959-091b3f50ec2d) | 738c258d-25b8-42a8-a829-677ebd0100bf |
 | japan-lake-ashi-fuji.webp | [dd9e4b2b-f5e2-49c9-9f18-9552881f6bab](https://app.envato.com/photos/dd9e4b2b-f5e2-49c9-9f18-9552881f6bab) | 91612d86-ff6c-4d01-b4b8-a2e36383b09a |
 | japan-sumo.webp | [0281ecf1-4884-4f6b-addd-db28288ebbcd](https://app.envato.com/photos/0281ecf1-4884-4f6b-addd-db28288ebbcd) | 435ef642-c3dd-4847-a7cb-ea5cee2d859b |
 | japan-samurai.webp | [9b853b41-4dcb-4bd7-a587-4769d8a52b66](https://app.envato.com/photos/9b853b41-4dcb-4bd7-a587-4769d8a52b66) | 589460a3-09f1-4612-b416-05843ea80e85 |
