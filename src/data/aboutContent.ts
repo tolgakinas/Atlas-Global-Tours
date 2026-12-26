@@ -53,33 +53,35 @@ export const ABOUT_PILLARS = [
 export const ABOUT_CULTURE = {
   eyebrow: 'Our Culture',
   heading: 'Gathering Moments.',
-  quote: [
-    "At Atlas Global Tours, we're driven by a set of core values that shape everything we do. We believe in ",
-    { strong: 'authenticity' },
-    ", bringing you face-to-face with the true heart of each destination. We're committed to ",
-    { strong: 'responsible travel' },
-    ', minimizing our footprint and supporting local communities. Our mission is to provide immersive experiences that connect you with diverse cultures, fostering personal growth and positive impact. Our vision is to be the leading provider of responsible travel worldwide, inspiring a global community of conscious explorers.',
-  ] as RichText,
-  mission:
-    'To offer expertly crafted tours in diverse destinations, led by passionate local guides, ensuring enriching and transformative travel experiences.',
-  vision:
-    'To be the leading provider of immersive and responsible travel experiences worldwide, recognized for our commitment to authenticity, sustainability, and cultural exchange.',
-  values: [
-    'Authenticity',
-    'Immersive Exploration',
-    'Responsible Travel',
-    'Respect and Understanding',
-    'Personal Growth',
-    'Quality and Expertise',
+  statement: 'We plan every route with care, then leave room for the moments nobody can plan.',
+  text: "It might be a seat at a family's table, a second glass of tea, or a last dinner where people who arrived as strangers say goodbye as friends. We choose our guides, our pace and the size of our groups to make room for moments like these.",
+  /** Licensed Envato photos (IMAGE_CREDITS.md): never caption them as our own groups. */
+  photos: [
+    {
+      src: '/images/envato/mint-tea-tiles.webp',
+      alt: 'Mint tea poured from a silver teapot into glasses on a blue-tiled table',
+      caption: 'A second glass of tea.',
+    },
+    {
+      src: '/images/envato/terrace-dinner.webp',
+      alt: 'Four people raising their glasses over a candlelit dinner on an arched terrace',
+      caption: 'A long dinner nobody wants to end.',
+    },
   ],
+  mission:
+    'To take small groups beyond the sights, with passionate local guides who bring you into the everyday life of a place.',
+  vision:
+    'To bring together a worldwide community of conscious travellers, and to see the places we visit gain from our coming.',
+  valuesHeading: 'What we hold to',
+  values: [
+    { id: 'authenticity', name: 'Authenticity', text: 'We introduce you to the people behind a place: its cooks, artists and storytellers.' },
+    { id: 'immersive', name: 'Immersive Exploration', text: 'You cook, paint, sing and dance alongside the people who live there.' },
+    { id: 'responsible', name: 'Responsible Travel', text: 'We keep our footprint small and support the communities that host us.' },
+    { id: 'respect', name: 'Respect and Understanding', text: 'We arrive as guests, and take time to learn the customs of each home and holy place.' },
+    { id: 'growth', name: 'Personal Growth', text: 'A slower pace leaves time for the conversations that change how you see the world.' },
+    { id: 'quality', name: 'Quality and Expertise', text: 'Local guides and handpicked places to stay, for groups of no more than 10.' },
+  ] as const,
 };
-
-export const ABOUT_IMPACT_STATS = [
-  { value: '500+', label: 'Trips and Tours' },
-  { value: '30+', label: 'Countries' },
-  { value: '50+', label: 'Outdoor Activities' },
-  { value: '50K+', label: 'Happy Nomads' },
-] as const;
 
 export const ABOUT_TESTIMONIALS = {
   eyebrow: 'Client Testimonials',

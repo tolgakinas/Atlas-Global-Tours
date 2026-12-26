@@ -54,7 +54,6 @@ import { CONTACT_EMAIL, CONTACT_PHONE, POSTAL_ADDRESS, SITE_NAME, SOCIAL_PROFILE
 import {
   ABOUT_CULTURE,
   ABOUT_HERO,
-  ABOUT_IMPACT_STATS,
   ABOUT_PILLARS,
   ABOUT_RESPONSIBLE,
   ABOUT_STORY,
@@ -773,14 +772,13 @@ function aboutBody(): string {
     ABOUT_PILLARS.map((p) => `<h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>`).join('');
   const culture =
     `<h2>${esc(ABOUT_CULTURE.eyebrow)}: ${esc(ABOUT_CULTURE.heading)}</h2>` +
-    `<blockquote><p>${richText(ABOUT_CULTURE.quote)}</p></blockquote>` +
-    `<h3>Mission</h3><p>${esc(ABOUT_CULTURE.mission)}</p>` +
-    `<h3>Vision</h3><p>${esc(ABOUT_CULTURE.vision)}</p>` +
-    `<h3>Values</h3><ul>${ABOUT_CULTURE.values.map((v) => `<li>${esc(v)}</li>`).join('')}</ul>`;
-  const stats =
-    '<h2>Atlas Global Tours in numbers</h2><ul>' +
-    ABOUT_IMPACT_STATS.map((s) => `<li><strong>${esc(s.value)}</strong> ${esc(s.label)}</li>`).join('') +
-    '</ul>';
+    `<p><strong>${esc(ABOUT_CULTURE.statement)}</strong></p><p>${esc(ABOUT_CULTURE.text)}</p>` +
+    ABOUT_CULTURE.photos
+      .map((p) => `<figure><img src="${p.src}" alt="${esc(p.alt)}" width="1600" height="1067" loading="lazy"><figcaption>${esc(p.caption)}</figcaption></figure>`)
+      .join('') +
+    `<h3>${esc(ABOUT_CULTURE.valuesHeading)}</h3><dl>${ABOUT_CULTURE.values.map((v) => `<dt>${esc(v.name)}</dt><dd>${esc(v.text)}</dd>`).join('')}</dl>` +
+    `<h3>Our mission</h3><p>${esc(ABOUT_CULTURE.mission)}</p>` +
+    `<h3>Our vision</h3><p>${esc(ABOUT_CULTURE.vision)}</p>`;
   const testimonials =
     `<h2>${esc(ABOUT_TESTIMONIALS.eyebrow)}: ${esc(ABOUT_TESTIMONIALS.heading)}</h2><p>${esc(ABOUT_TESTIMONIALS.intro)}</p>` +
     externalReviewList(EXTERNAL_REVIEWS);
@@ -791,7 +789,7 @@ function aboutBody(): string {
     '<h2>Follow our community</h2><ul>' +
     SOCIAL_PROFILES.map((url) => `<li><a href="${esc(url)}" rel="noopener">${esc(profileLabel(url))}</a></li>`).join('') +
     '</ul>';
-  return story + pillars + culture + stats + testimonials + responsible + follow;
+  return story + pillars + culture + testimonials + responsible + follow;
 }
 
 function newsBody(intro: string, tours: Tour[]): string {

@@ -3,14 +3,14 @@ import {
   Users,
   BedDouble,
   CalendarCheck2,
-  Target,
-  Eye,
-  Sparkles,
-  CheckCircle2,
-  Globe,
-  Mountain,
-  Smile,
-  Map
+  Compass,
+  CookingPot,
+  Earth,
+  Fingerprint,
+  Footprints,
+  HeartHandshake,
+  Sprout,
+  Sunrise
 } from 'lucide-react';
 import { ExternalReviews } from '../components/ExternalReviews';
 import { EXTERNAL_REVIEWS } from '../data/externalReviews';
@@ -18,7 +18,6 @@ import { SocialLinksCard } from '../components/SocialLinksCard';
 import {
   ABOUT_CULTURE,
   ABOUT_HERO,
-  ABOUT_IMPACT_STATS,
   ABOUT_PILLARS,
   ABOUT_RESPONSIBLE,
   ABOUT_STORY,
@@ -30,8 +29,15 @@ interface AboutPageProps {
   onNavigate: (path: string) => void;
 }
 
-const STAT_ICONS = [Map, Globe, Mountain, Smile];
 const PILLAR_ICONS = { accommodations: BedDouble, departures: CalendarCheck2, 'small-groups': Users };
+const VALUE_ICONS = {
+  authenticity: Fingerprint,
+  immersive: CookingPot,
+  responsible: Sprout,
+  respect: HeartHandshake,
+  growth: Sunrise,
+  quality: Compass,
+};
 
 /** Render shared copy; `strong` runs keep the page's emphasis styling. */
 const Rich: React.FC<{ text: RichText; strongClass: string }> = ({ text, strongClass }) => (
@@ -127,82 +133,75 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
       </section>
 
       {/* Our Culture — Gathering Moments */}
-      <section className="border-y border-border bg-paper py-16 lg:py-24">
+      <section className="border-t border-border bg-paper pt-16 pb-8 lg:pt-24 lg:pb-16">
         <div className="container-page">
-          <div className="max-w-3xl">
-            <p className="eyebrow text-primary">{ABOUT_CULTURE.eyebrow}</p>
-            <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-foreground">
-              {ABOUT_CULTURE.heading}
-            </h2>
-            <blockquote className="mt-6 border-l-2 border-primary pl-5 text-sm sm:text-base text-muted-foreground leading-relaxed italic">
-              &ldquo;<Rich text={ABOUT_CULTURE.quote} strongClass="not-italic text-foreground" />&rdquo;
-            </blockquote>
+          <div className="grid gap-8 lg:grid-cols-2">
+            <div>
+              <p className="eyebrow text-primary">{ABOUT_CULTURE.eyebrow}</p>
+              <h2 className="mt-3 text-4xl font-display font-bold leading-[1.05] text-foreground sm:text-5xl lg:text-6xl">
+                {ABOUT_CULTURE.heading}
+              </h2>
+            </div>
+            <div className="lg:pt-7">
+              <p className="font-display text-xl leading-snug text-foreground text-pretty sm:text-2xl lg:text-[1.75rem]">
+                {ABOUT_CULTURE.statement}
+              </p>
+              <p className="mt-5 max-w-prose text-base leading-relaxed text-muted-foreground">
+                {ABOUT_CULTURE.text}
+              </p>
+            </div>
           </div>
 
-          {/* Mission, Vision, Values Grid */}
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {/* Mission */}
-            <div className="rounded-xl border border-border bg-card p-7 shadow-xs flex flex-col">
-              <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary mb-4">
-                <Target className="size-5" />
-              </div>
-              <h3 className="font-display text-xl font-bold text-foreground">Mission</h3>
-              <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                {ABOUT_CULTURE.mission}
-              </p>
-            </div>
+          {/* Photos */}
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:mt-16">
+            {ABOUT_CULTURE.photos.map((photo) => (
+              <figure key={photo.src}>
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={1600}
+                  height={1067}
+                  loading="lazy"
+                  className="aspect-[3/2] w-full object-cover"
+                />
+                <figcaption className="mt-3 text-sm text-muted-foreground">{photo.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
 
-            {/* Vision */}
-            <div className="rounded-xl border border-border bg-card p-7 shadow-xs flex flex-col">
-              <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary mb-4">
-                <Eye className="size-5" />
-              </div>
-              <h3 className="font-display text-xl font-bold text-foreground">Vision</h3>
-              <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                {ABOUT_CULTURE.vision}
-              </p>
-            </div>
-
-            {/* Core Values */}
-            <div className="rounded-xl border border-border bg-card p-7 shadow-xs flex flex-col">
-              <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary mb-4">
-                <Sparkles className="size-5" />
-              </div>
-              <h3 className="font-display text-xl font-bold text-foreground">Values</h3>
-              <ul className="mt-3 grid grid-cols-1 gap-2">
-                {ABOUT_CULTURE.values.map((val) => (
-                  <li key={val} className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <CheckCircle2 className="size-4 text-primary shrink-0" />
-                    <span>{val}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          {/* Values */}
+          <div className="mt-14 lg:mt-20">
+            <h3 className="font-display text-2xl font-bold text-foreground sm:text-3xl">{ABOUT_CULTURE.valuesHeading}</h3>
+            <dl className="mt-8 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
+              {ABOUT_CULTURE.values.map((value) => {
+                const Icon = VALUE_ICONS[value.id];
+                return (
+                  <div key={value.id} className="border-t border-foreground/20 pt-6 pb-10">
+                    <dt className="font-display text-xl font-bold text-foreground">
+                      <Icon className="mb-4 size-8 text-primary" strokeWidth={1.25} aria-hidden="true" />
+                      {value.name}
+                    </dt>
+                    <dd className="mt-2 max-w-sm text-[0.9375rem] leading-relaxed text-muted-foreground">{value.text}</dd>
+                  </div>
+                );
+              })}
+            </dl>
           </div>
         </div>
       </section>
 
-      {/* Global Impact Counters */}
-      <section className="bg-ink text-background py-14 lg:py-16">
-        <div className="container-page">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-            {ABOUT_IMPACT_STATS.map(({ value, label }, i) => {
-              const Icon = STAT_ICONS[i];
-              return (
-              <div
-                key={label}
-                className="flex flex-col items-center text-center p-4 rounded-xl border border-background/10 bg-background/5"
-              >
-                <Icon className="size-5 text-sand mb-2.5" />
-                <span className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-background tracking-tight">
-                  {value}
-                </span>
-                <span className="mt-1.5 text-[0.7rem] uppercase tracking-[0.2em] font-semibold text-sand">
-                  {label}
-                </span>
-              </div>
-              );
-            })}
+      {/* Mission & Vision */}
+      <section className="bg-ink py-16 text-background lg:py-24">
+        <div className="container-page grid gap-12 md:grid-cols-2 md:gap-0">
+          <div className="md:pr-12 lg:pr-20">
+            <Footprints className="mb-5 size-9 text-sand" strokeWidth={1.25} aria-hidden="true" />
+            <h3 className="text-xl font-bold text-sand">Our mission</h3>
+            <p className="mt-4 font-display text-2xl leading-snug text-pretty lg:text-[2rem]">{ABOUT_CULTURE.mission}</p>
+          </div>
+          <div className="border-t border-background/20 pt-12 md:border-t-0 md:border-l md:pt-0 md:pl-12 lg:pl-20">
+            <Earth className="mb-5 size-9 text-sand" strokeWidth={1.25} aria-hidden="true" />
+            <h3 className="text-xl font-bold text-sand">Our vision</h3>
+            <p className="mt-4 font-display text-2xl leading-snug text-pretty lg:text-[2rem]">{ABOUT_CULTURE.vision}</p>
           </div>
         </div>
       </section>

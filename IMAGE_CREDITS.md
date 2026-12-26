@@ -166,6 +166,8 @@ tours and their alt text is in `src/data/galleryAlts.json`.
 | sheikh-zayed-mosque.webp | [1cb14922-67b8-4617-952b-3e68d8a47ccc](https://app.envato.com/photos/1cb14922-67b8-4617-952b-3e68d8a47ccc) | 9336bb11-0cd7-4e80-a220-5d50e2409683 |
 | baku-flame-towers.webp | [dd78d951-4f9b-4dca-8c45-1ae9a5b60148](https://app.envato.com/photos/dd78d951-4f9b-4dca-8c45-1ae9a5b60148) | 9dc94715-b704-4a62-a5af-20d582f829af |
 | budapest-parliament.webp | [f1f779d9-f1d5-46d6-9a64-9ad214354c60](https://app.envato.com/photos/f1f779d9-f1d5-46d6-9a64-9ad214354c60) | 34aabeba-2cb8-4b3a-82a0-83efad60c3e3 |
+| mint-tea-tiles.webp | [97ebd17a-2268-46ee-b22b-c85fdcf9ce4c](https://app.envato.com/photos/97ebd17a-2268-46ee-b22b-c85fdcf9ce4c) | 0caed15a-64a7-4556-a46d-d2a2b707dcfb |
+| terrace-dinner.webp | [97af6610-c649-48b8-83f1-8ef60adf23fd](https://app.envato.com/photos/97af6610-c649-48b8-83f1-8ef60adf23fd) | b020307f-8aea-4e83-84be-3e91ddc4ef14 |
 
 ## Envato Elements
 
