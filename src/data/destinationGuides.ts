@@ -879,7 +879,7 @@ export const DESTINATION_GUIDES: Record<string, DestinationGuide> = {
     currency: 'Kenyan shilling (KES)',
     languages: 'Swahili and English',
     timeZone: 'UTC+3 all year',
-    bestTime: 'July to October and January to March',
+    bestTime: 'July to October, or January and February',
     bestTimeDetail: 'The dry seasons are best for game viewing; the Great Migration is usually in the Masai Mara from July to October.',
     highlights: [
       { name: 'Masai Mara', text: 'Lions, cheetahs, leopards and the Great Migration.' },
