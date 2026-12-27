@@ -1,6 +1,88 @@
 {
-  "updatedAt": "2026-12-26T11:48:12Z",
+  "updatedAt": "2026-12-27T11:55:28Z",
   "items": [
+    {
+      "id": "724ccda58bf7544d",
+      "sourceId": "google-news-turkiye",
+      "title": "Istanbul–Ercan Ticket Hits 17,000 Lira: Northern Cyprus Tourism Sector Sounds the Alarm — New Turk Post",
+      "url": "https://newturkpost.com/en/news/219058-istanbul-ercan-ticket-hits-17000-lira-northern-cyprus-tourism-sector-sounds-the--219045",
+      "summary": "Reha Arar, a board member of Net Holding, warns that rising airfares to the Turkish Republic of Northern Cyprus threaten the tourism sector. He calls on Turkish...",
+      "publisher": "نيو ترك بوست",
+      "publisherUrl": "https://newturkpost.com",
+      "via": "CBMixAFBVV95cUxQRnZva3FqUk9Dd203aGNUVlBZenYyc0p3NnJtWENHUEVWRWNMOXJGaE1oNko0b0IwVVNqeTZKbEx4VUdHSVp5cHVQWGVvX3lMVGt6QVZaX2dYMm84aXhfeXJ4SEk5YUdZRGgzbUNncDVmNEtCbkV1M1JpWG9MeHJkdDVOblctUzhIcTk5elcwR2otcWRoVjJCR05DMnFna25aOTk3d1hLZlllZm80UGxwdmk3VEpEMUVpb0Uzb1FQM0puVzY2",
+      "publishedAt": "2026-12-27T09:00:21.000Z",
+      "image": "https://newturkpost.com/storage/newsroom/y9rLm6SnHSpfEFDxov31SkX3M7Zpjr2ymYzy3OgQ.jpg",
+      "loadedAt": "2026-12-27T11:55:28Z",
+      "keywords": [
+        "Cyprus",
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Istanbul"
+      ]
+    },
+    {
+      "id": "9ed9f32f2e9f36d4",
+      "sourceId": "breaking-travel-news",
+      "title": "Istanbul Celebrates 35 Years of Ceramic Artist Günhan Bozkurt’s Artistic Journey",
+      "url": "https://www.breakingtravelnews.com/news/article/istanbul-celebrates-35-years-of-ceramic-artist-guenhan-bozkurts-artistic-jo/",
+      "summary": "Turkish ceramic artist Günhan Bozkurt marked 35 years of artistic practice with the opening of One Work, One Wish (Bir Eser, Bir Dilek), an exhibition hosted by Zeynep Dayıoğlu with the support of BeSky on 24 December 2026 at No1 Culinaria in Zekeriyaköy, Istanbul. The occasion brought together…",
+      "publishedAt": "2026-12-27T08:08:14.000Z",
+      "image": "https://www.breakingtravelnews.com/images/sized/images/uploads/airline/01-BeSky-One-Work-One-Wish-600x315.jpg",
+      "loadedAt": "2026-12-27T11:55:28Z",
+      "keywords": [
+        "Air Travel",
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Istanbul"
+      ]
+    },
+    {
+      "id": "10e25bd2fb85021f",
+      "sourceId": "google-news-turkiye",
+      "title": "Travel: Christmas in Muslim Turkey, the heartland of ancient Christianity",
+      "url": "https://www.christianpost.com/news/christmas-in-turkey-the-heartland-of-ancient-christianity.html",
+      "summary": "Why would a Christian travel to a Muslim country to celebrate Christmas",
+      "publisher": "Christian Post",
+      "publisherUrl": "https://www.christianpost.com",
+      "via": "CBMingFBVV95cUxOWGdQR1dNOHBWRWhDU0lZX2hxYmlKM1pxVm5WOXItYmQ2a1pCOXNOZHg5bUFaZHN0WXcxbEJyeGN0dXZqOG9sMDZDNjlsa2JDekNlNmNLY2RBM2ltWTZiMzJQVjdxSl8zcVVpRE5zdnljVVIyTDl2cE5xSWZqYXNIWU4wSkRaS1F2QUlKbzNSc1RJcjlaaVZDQlNJVEptZw",
+      "publishedAt": "2026-12-27T05:01:18.000Z",
+      "image": "https://cdn.christianpost.com/files/original/thumbnail/27/32/273257.jpg?v=20261226234123",
+      "loadedAt": "2026-12-27T11:55:28Z",
+      "keywords": [
+        "Türkiye",
+        "History",
+        "Culture"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
+    {
+      "id": "e71f67aa396f5029",
+      "sourceId": "bbc-travel",
+      "title": "How to make the most of your trip to Japan",
+      "url": "https://www.bbc.com/travel/article/20261218-how-to-make-the-most-of-your-trip-to-japan",
+      "summary": "Break out of the Golden Route rut with our insider's tips for travellers",
+      "publishedAt": "2026-12-26T14:00:00.000Z",
+      "image": "https://ychef.files.bbci.co.uk/624x351/p0ptx4g2.jpg",
+      "loadedAt": "2026-12-27T11:55:28Z",
+      "keywords": [
+        "Japan"
+      ],
+      "destinations": [
+        "japan"
+      ],
+      "places": []
+    },
     {
       "id": "acbd432208eaf5a3",
       "sourceId": "breaking-travel-news",
@@ -56,19 +138,15 @@
       "publishedAt": "2026-12-25T16:59:17.000Z",
       "image": "https://jen.jiji.com/wp-content/uploads/partners/2026/12/26015533/KAZ-bcfd913d-88d5-4a15-8_01.jpg",
       "loadedAt": "2026-12-26T11:48:12Z",
+      "updatedAt": "2026-12-27T11:55:28Z",
       "keywords": [
-        "Bulgaria",
-        "Greece",
-        "Türkiye",
-        "Hotels",
-        "Culture"
+        "Türkiye"
       ],
       "destinations": [
         "turkiye"
       ],
       "places": [
-        "Istanbul",
-        "Antalya"
+        "Istanbul"
       ]
     },
     {
@@ -953,73 +1031,21 @@
       ]
     },
     {
-      "id": "947fa123777cf346",
-      "sourceId": "google-news-turkiye",
-      "title": "8 Best Things to do in Ephesus, Turkey",
-      "url": "https://destinationlesstravel.com/things-to-do-in-ephesus-turkey/",
-      "summary": "Explore the best of Ephesus with our guide to ancient ruins, fascinating history, traditional Turkish experiences, and nearby hidden gems.",
-      "publisher": "Destinationless Travel",
-      "publisherUrl": "https://destinationlesstravel.com",
-      "via": "CBMic0FVX3lxTE1ZN3QtZXZnbV9UTHJvNG5kUTR0SzlaMnVFR0FlRTBRY0hJOUNfRzVFb251emlXeTFRMHp0N0Znd2hhMWVpdHNJakZWSm44bk9zb3psRG9UWm9hNFBEOEM1M3ZzeC1JaHNyNDU5MFdrRFlIcFU",
-      "publishedAt": "2026-11-27T08:00:00.000Z",
-      "image": "https://destinationlesstravel.com/wp-content/uploads/2026/11/Celsius-Library-in-Ephesus-Turkey.webp",
-      "loadedAt": "2026-12-15T08:28:53Z",
+      "id": "6acd4cca71d7814a",
+      "sourceId": "travel-weekly",
+      "title": "The less-touristed Sri Lanka spots that are worth visiting",
+      "url": "https://www.travelweekly.com/Asia-Travel/the-less-touristed-sri-lanka-spots-that-are-worth-visiting",
+      "summary": "",
+      "publisher": "Travel Weekly",
+      "publisherUrl": "https://www.travelweekly.com",
+      "via": "CBMioAFBVV95cUxQa1NSR0V5SktWNHM4Mzk3Y2lIQTY4Sm5mcWU5Sy1OUDZjVEpGWXVzYk9acXFJTjFpSlAtdWl1LU9FRkVZcXFEX1poTktDV2JJUnJGNjIzby1QWUtWTDhUWS1uNl9xVU5kRTgwc2JMVzIxY2VkT24yVzVTZ29TV0dNNzUtMmNZT2hwY3FuSkpHanZxd3gxdG0yNy1TY0RIZm0z",
+      "publishedAt": "2026-11-28T08:00:00.000Z",
+      "loadedAt": "2026-12-27T11:55:28Z",
       "keywords": [
-        "Türkiye",
-        "History",
-        "Culture"
+        "Sri Lanka"
       ],
       "destinations": [
-        "turkiye"
-      ],
-      "places": [
-        "Ephesus"
-      ]
-    },
-    {
-      "id": "cb8689160bf37ae0",
-      "sourceId": "google-news-turkiye",
-      "title": "12 Best Things to do in Antalya, Turkey",
-      "url": "https://destinationlesstravel.com/things-to-do-in-antalya-turkey/",
-      "summary": "From turquoise beaches to ancient Roman ruins, discover 12 incredible things to do in Antalya for an unforgettable Turkish getaway!",
-      "publisher": "Destinationless Travel",
-      "publisherUrl": "https://destinationlesstravel.com",
-      "via": "CBMic0FVX3lxTE5GUnFOU25GTE5XampwZ21WYVR4LXVVTGJQaU80M1JxeWFTZVR1WGtoZk05dWxuZjF5MnJjaXBGNkNUOXR0Y1JjT3dPNlFEMWVxc014RE9PR0NXY0JwNExHQlQyMTA5WFMxOFpKZm1yUmtoZmc",
-      "publishedAt": "2026-11-27T08:00:00.000Z",
-      "image": "https://destinationlesstravel.com/wp-content/uploads/2026/10/Cityscape-of-Antalya-Turkey.webp",
-      "loadedAt": "2026-12-15T08:28:53Z",
-      "keywords": [
-        "Türkiye",
-        "History",
-        "Beaches & Islands"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": [
-        "Antalya"
-      ]
-    },
-    {
-      "id": "ee63e3949989d309",
-      "sourceId": "google-news-turkiye",
-      "title": "Türkiye suspends visa exemption for Montenegrin citizens holding ordinary passports",
-      "url": "https://www.aa.com.tr/en/turkiye/turkiye-suspends-visa-exemption-for-montenegrin-citizens-holding-ordinary-passports/4140039",
-      "summary": "Presidential decision suspends implementation of 2008 agreement, as Montenegro imposes visa requirements on Turkish nationals | Anadolu",
-      "publisher": "Anadolu Ajansı",
-      "publisherUrl": "https://www.aa.com.tr",
-      "via": "CBMiwgFBVV95cUxNY0hVZTQ5bWszYWY4NzRlNVI0SXBGN2R2bnljYWg2Q0kxczVOOFNVUlA5cXBTQUNHdlVSZDBNSlZCeE04ejZGYlpfZG5CZ1hOR2cxejFndEZyVDdfeFV2ZDMtbFBHRWpQb0VoZ185U2pydmlUcFJYRm44Y2M1b1dWSTE1UTlSSWt5T0VEblhhbl9pdmNKdHVCeGRENGlpVENScWhvTUQ2d1RkcUJyMzlwN0syc2xUQlZvZEFDVkZuMEpXUQ",
-      "publishedAt": "2026-11-27T08:00:00.000Z",
-      "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/11/27/thumbs_b_c_e2ff4cfc04344e5b872eba92fa47821d.jpg",
-      "imageAlt": "Türkiye suspends visa exemption for Montenegrin citizens holding ordinary passports",
-      "loadedAt": "2026-12-15T08:28:53Z",
-      "keywords": [
-        "Montenegro",
-        "Türkiye"
-      ],
-      "destinations": [
-        "turkiye",
-        "montenegro"
+        "sri-lanka"
       ],
       "places": []
     },
