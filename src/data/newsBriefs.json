@@ -1,6 +1,33 @@
 {
-  "updatedAt": "2026-12-26T05:30:00Z",
+  "updatedAt": "2026-12-27T05:30:00Z",
   "items": [
+    {
+      "id": "brief-2026-12-27-uludag-chairlift",
+      "title": "Chairlift stops at Uludağ ski resort",
+      "summary": "A chairlift in the First Hotels Zone at Uludağ, Bursa's main ski resort, stopped on 26 December after a power fault in its gearbox, leaving dozens of holidaymakers in the air at about minus 1°C. Gendarmerie, AFAD, firefighters and medical teams brought passengers down by rope, and no injuries were reported.",
+      "sourceTitle": "Chairlift malfunction leaves 72 holidaymakers stranded at Türkiye's Uludag ski resort",
+      "publisher": "Türkiye Today",
+      "publisherUrl": "https://www.turkiyetoday.com",
+      "url": "https://www.turkiyetoday.com/nation/chairlift-malfunction-leaves-72-holidaymakers-stranded-at-turkiyes-uludag-ski-resort-3235280",
+      "publishedAt": "2026-12-26T10:01:15Z",
+      "addedAt": "2026-12-27T05:30:00Z",
+      "image": "/images/tours/immersive-all-turkiye-culinary-cultural-tour/sunlit-rocky-mountain-slope-under-a-clear-sky.webp",
+      "imageAlt": "Sunlit rocky mountain slope under a clear sky",
+      "keywords": [
+        "Türkiye",
+        "Uludağ",
+        "Skiing",
+        "Winter travel",
+        "Safety"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Uludağ",
+        "Bursa"
+      ]
+    },
     {
       "id": "brief-2026-12-26-russians-top-destination",
       "title": "Türkiye stays Russians' top foreign destination",
