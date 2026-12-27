@@ -21,13 +21,13 @@ It does not turn the trip into a private tour. The route, the hotels and the dep
 
 ## Five tours compared
 
-| Tour | Length | Where you feel the small group | Worth knowing first |
+| Tour | Days | Where it shows | Worth knowing first |
 | --- | --- | --- | --- |
-| [Kenya safari](/tours/immersive-kenya-safari) | 8 days | Game drives, a boat on Lake Naivasha, a walk on Crescent Island | Level 3 US travel advisory, long drives |
-| [Vietnam](/tours/immersive-classic-vietnam) | 10 days | Kayaking in Lan Ha Bay, street food in Hanoi | Some stops are very busy |
-| [Georgia, Armenia and Azerbaijan](/tours/immersive-georgia-armenia-azerbaijan) | 10 days | Cooking class, meals with local families | Three countries, many hotels |
-| [Sri Lanka](/tours/immersive-sri-lanka-tour) | 10 days | One guide from the airport to the last day | Most entrance tickets are extra |
-| [Balkans](/tours/immersive-balkans) | 10 days | Guided walks in Belgrade, Split, Dubrovnik and Kotor | Several borders, full days |
+| [Kenya safari](/tours/immersive-kenya-safari) | 8 | Game drives, a boat on Lake Naivasha, a walk on Crescent Island | Level 3 US travel advisory, long drives |
+| [Vietnam](/tours/immersive-classic-vietnam) | 10 | Kayaking in Lan Ha Bay, street food in Hanoi | Some stops are very busy |
+| [Georgia, Armenia and Azerbaijan](/tours/immersive-georgia-armenia-azerbaijan) | 10 | Cooking class, meals with local families | Three countries, many hotels |
+| [Sri Lanka](/tours/immersive-sri-lanka-tour) | 10 | One guide from the airport to the last day | Most entrance tickets are extra |
+| [Balkans](/tours/immersive-balkans) | 10 | Guided walks in Belgrade, Split, Dubrovnik and Kotor | Several borders, full days |
 
 ## Kenya: the guide sits in front of you
 

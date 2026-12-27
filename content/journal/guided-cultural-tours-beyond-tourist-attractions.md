@@ -8,15 +8,15 @@ None of them skips the big sights. You will probably want to see Bran Castle and
 
 ## Five tours, and the days that go further
 
-| Tour | Days | Away from the main sights | Famous stops it still makes |
-| --- | --- | --- | --- |
-| [Transylvania](/tours/immersive-transylvania) | 10 | Maramureș village museum and wooden church, painted monasteries of Bucovina | Budapest, Bran Castle, Peleș Castle |
-| [Georgia, Armenia and Azerbaijan](/tours/immersive-georgia-armenia-azerbaijan) | 10 | Lavash with a family in Yerevan, supper with a Molokan family, two days in Kakheti | Old Tbilisi, Gergeti Trinity Church, Baku old city |
-| [Vietnam](/tours/immersive-classic-vietnam) | 10 | A full day in the Mekong Delta, a Hanoi tea house | Golden Bridge, Hoi An, Cu Chi Tunnels |
-| [Sri Lanka](/tours/immersive-sri-lanka-tour) | 10 | Village visit and lunch near Sigiriya, Matale spice garden, tea country | Sigiriya Rock, Temple of the Tooth |
-| [Japan](/tours/immersive-japan) | 10 | Sushi making after a market walk, tea ceremony, a night in a Hakone inn | Fushimi Inari, Arashiyama, Miyajima |
+| Tour | Away from the main sights | Famous stops it still makes |
+| --- | --- | --- |
+| [Transylvania](/tours/immersive-transylvania) | Maramureș village museum and wooden church, painted monasteries of Bucovina | Budapest, Bran Castle, Peleș Castle |
+| [Georgia, Armenia and Azerbaijan](/tours/immersive-georgia-armenia-azerbaijan) | Lavash with a family in Yerevan, supper with a Molokan family, two days in Kakheti | Old Tbilisi, Gergeti Trinity Church, Baku old city |
+| [Vietnam](/tours/immersive-classic-vietnam) | A full day in the Mekong Delta, a Hanoi tea house | Golden Bridge, Hoi An, Cu Chi Tunnels |
+| [Sri Lanka](/tours/immersive-sri-lanka-tour) | Village visit and lunch near Sigiriya, Matale spice garden, tea country | Sigiriya Rock, Temple of the Tooth |
+| [Japan](/tours/immersive-japan) | Sushi making after a market walk, tea ceremony, a night in a Hakone inn | Fushimi Inari, Arashiyama, Miyajima |
 
-All five have a maximum of 10 travelers.
+All five last 10 days and have a maximum of 10 travelers.
 
 ## Romania: churches in small villages
 

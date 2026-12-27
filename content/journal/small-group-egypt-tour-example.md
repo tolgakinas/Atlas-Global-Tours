@@ -12,12 +12,12 @@ Use it as it is, or as a yardstick for other plans. After the day-by-day part yo
 | --- | --- | --- | --- |
 | 1 | Cairo | Welcome meeting, short walk, dinner | Cairo |
 | 2 | Giza and Cairo | Pyramids, Sphinx, Grand Egyptian Museum, cooking with a family | Cairo |
-| 3 | Aswan | Flight south, Philae Temple | Dahabia |
-| 4 | Abu Simbel | Temples of Ramses II and Nefertari | Dahabia |
-| 5 | On the Nile | Kom Ombo and Edfu | Dahabia |
-| 6 | Luxor | Both banks, Karnak | Dahabia |
-| 7 | Luxor to Hurghada | Valley of the Kings, Hatshepsut's temple, Colossi of Memnon | Hurghada |
-| 8 | Red Sea | Full day by boat | Hurghada |
+| 3 | Aswan | Flight south, Philae Temple | Boat |
+| 4 | Abu Simbel | Temples of Ramses II and Nefertari | Boat |
+| 5 | On the Nile | Kom Ombo and Edfu | Boat |
+| 6 | Luxor | Both banks, Karnak | Boat |
+| 7 | Luxor to Hurghada | Valley of the Kings, Hatshepsut's temple, Colossi of Memnon | Beach hotel |
+| 8 | Red Sea | Full day by boat | Beach hotel |
 | 9 | Cairo airport | Morning flight, tour ends | None |
 
 That is two nights in Cairo, four on the river and two at the sea.
