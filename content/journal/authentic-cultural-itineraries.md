@@ -60,6 +60,7 @@ You may remember a trip for a famous monument, but leave room in the itinerary f
 
 ## Keep planning
 
+- [Guided cultural tours beyond the tourist attractions](/blog/guided-cultural-tours-beyond-tourist-attractions)
 - [Adult Cultural Travel Packages Worth Taking](/blog/adult-cultural-travel-packages)
 - [Hidden Gems Guided Itineraries That Feel Local](/blog/hidden-gems-guided-itineraries)
 - [Egypt Tour Review for Small-Group Travelers](/blog/egypt-tour-review-small-group-travelers)

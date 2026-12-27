@@ -10,7 +10,7 @@ A strong itinerary balances the landmark you have dreamed of seeing with the hum
 
 UNESCO recognition protects places of outstanding cultural or natural value. It does not automatically tell you what it feels like to visit them, how crowded they may be, or whether a tour approaches them thoughtfully. Two itineraries can include the same heritage site and be entirely different trips.
 
-Ask yourself what draws you in. Are you fascinated by ancient civilizations and monumental architecture? A route through [Egypt and Jordan](/blog/small-group-egypt-tour-example) connects temples, tombs, Petra, and Wadi Rum in one historical arc. Are living traditions more appealing? Consider itineraries where heritage is part of active neighborhoods, crafts, food, faith, and daily life, such as [Morocco](/destinations/morocco)’s historic cities or the cultural landscapes of Japan.
+Ask yourself what draws you in. Are you fascinated by ancient civilizations and monumental architecture? A route through [Egypt and Jordan](/blog/egypt-and-jordan-itinerary-example) connects temples, tombs, Petra, and Wadi Rum in one historical arc. Are living traditions more appealing? Consider itineraries where heritage is part of active neighborhoods, crafts, food, faith, and daily life, such as [Morocco](/destinations/morocco)’s historic cities or the cultural landscapes of Japan.
 
 The best fit is often an itinerary whose sites tell a coherent story, and not the one with the most UNESCO names. A journey through Armenia’s monasteries, for example, can be more memorable when it also includes mountain villages, regional cuisine, and time to learn about the country.
 

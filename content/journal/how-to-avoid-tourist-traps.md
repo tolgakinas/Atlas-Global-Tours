@@ -72,4 +72,5 @@ Stay open, and give yourself permission to step away from anything that feels ru
 
 ## Keep planning
 
+- [Guided cultural tours beyond the tourist attractions](/blog/guided-cultural-tours-beyond-tourist-attractions)
 - Browse all [small-group tours](/tours) with licensed local guides

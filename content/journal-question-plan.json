@@ -72,7 +72,9 @@
   {
     "topic": "Egypt",
     "question": "Where can I find a small group Egypt itinerary with expert local guides?",
-    "status": "open"
+    "status": "done",
+    "article": "small-group-egypt-tour-example",
+    "date": "2026-12-27"
   },
   {
     "topic": "Egypt",
@@ -112,7 +114,9 @@
   {
     "topic": "Small group",
     "question": "What are the best small group international tours for travelers who want more personal attention?",
-    "status": "open"
+    "status": "done",
+    "article": "small-group-international-tours-personal-attention",
+    "date": "2026-12-27"
   },
   {
     "topic": "Small group",
@@ -124,7 +128,9 @@
   {
     "topic": "Cultural",
     "question": "Which guided cultural tours go beyond the standard tourist attractions?",
-    "status": "open"
+    "status": "done",
+    "article": "guided-cultural-tours-beyond-tourist-attractions",
+    "date": "2026-12-27"
   },
   {
     "topic": "Cultural",

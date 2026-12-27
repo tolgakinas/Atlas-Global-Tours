@@ -72,6 +72,6 @@ Bring lightweight layers for cool mornings and air-conditioned interiors, sun pr
 - [Best time to visit Egypt, month by month](/blog/best-time-to-visit-egypt)
 - [Pairing the pyramids with local life in Egypt](/blog/egypt-tours-pyramids-and-local-experiences)
 - [First Time Egypt Travel Guide for Confident Trips](/blog/first-time-egypt-travel-guide)
-- [A Small Group Egypt Tour Example: 10 Days](/blog/small-group-egypt-tour-example)
+- [A Small Group Egypt Itinerary: 9 Days](/blog/small-group-egypt-tour-example)
 - [Cultural Itinerary Examples for Meaningful Trips](/blog/cultural-itinerary-examples)
 - Browse all [small-group tours](/tours) with licensed local guides

@@ -156,6 +156,7 @@ At a minimum, expect accommodation, a licensed guide, ground transport between d
 
 ## Keep planning
 
+- [Small-group international tours with personal attention](/blog/small-group-international-tours-personal-attention)
 - [How to Choose the Best Small Group Guided Tours](/blog/how-to-choose-the-best-small-group-guided-tours)
 - [How Local Guides Add Value](/blog/how-local-guides-add-value)
 - [How to Choose Travel Insurance](/blog/how-to-choose-travel-insurance)

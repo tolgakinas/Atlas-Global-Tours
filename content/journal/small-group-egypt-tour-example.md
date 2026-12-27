@@ -1,94 +1,112 @@
-# A Small Group Egypt Tour Example: 10 Days
+# A Small Group Egypt Itinerary With a Licensed Guide: 9 Days
 
-> See a small group Egypt tour example that balances Cairo, Luxor, Aswan, a Nile cruise, and meaningful local encounters, with room to breathe and connect.
+> A real small group Egypt itinerary, day by day: Cairo, four nights on a Nile dahabia, Abu Simbel, Luxor and the Red Sea, with a licensed guide.
 
-This **small group Egypt tour example** is paced to give the Great Pyramids their proper sense of scale, leave time for an unhurried conversation over Egyptian coffee, and pair the iconic sites with everyday culture.
+You can follow one here from start to finish. This is our own [nine-day Egypt tour](/tours/immersive-egypt), with a licensed tour guide and no more than 10 travelers. It begins in Cairo, sails down the Nile from Aswan to Luxor on a traditional boat, and ends by the Red Sea. It leaves every Wednesday.
 
-There is more to [Egypt](/destinations/egypt) than a checklist. Its ancient monuments are extraordinary, but the strongest memories often come from the moments between them: watching feluccas cross the Nile at sunset, hearing a local guide explain the meaning behind a family tradition, or sharing a meal with fellow travelers after a full day in Luxor. For travelers who want cultural depth without the stress of arranging every transfer, ticket, and hotel, a small group offers a reassuring balance of structure and personal space.
+Use it as it is, or as a yardstick for other plans. After the day-by-day part you will find what is included, which days are hard, and who should pick something else.
 
-## What a Well-Designed Small Group Egypt Tour Looks Like
+## The nine days at a glance
 
-A [10-day itinerary](/tours/immersive-egypt) is often an ideal first introduction to Egypt. It gives travelers enough time to experience Cairo, Upper Egypt, and the Nile without spending every day packing and unpacking. With a group capped at 10 travelers, guests can ask questions easily, adjust around a slower moment when possible, and enjoy more personal attention from their tour leader and local guides.
+| Day | Where | Main visits | Night |
+| --- | --- | --- | --- |
+| 1 | Cairo | Welcome meeting, short walk, dinner | Cairo |
+| 2 | Giza and Cairo | Pyramids, Sphinx, Grand Egyptian Museum, cooking with a family | Cairo |
+| 3 | Aswan | Flight south, Philae Temple | Dahabia |
+| 4 | Abu Simbel | Temples of Ramses II and Nefertari | Dahabia |
+| 5 | On the Nile | Kom Ombo and Edfu | Dahabia |
+| 6 | Luxor | Both banks, Karnak | Dahabia |
+| 7 | Luxor to Hurghada | Valley of the Kings, Hatshepsut's temple, Colossi of Memnon | Hurghada |
+| 8 | Red Sea | Full day by boat | Hurghada |
+| 9 | Cairo airport | Morning flight, tour ends | None |
 
-The itinerary below is a practical example, not a rule. Travelers with a particular interest in archaeology may want additional time in Luxor. Those drawn to Nubian culture may prefer a longer stay in Aswan. A good trip design leaves room for these priorities while protecting the essentials: reliable logistics, comfortable accommodations, knowledgeable local guidance, and time to absorb what you are seeing.
+That is two nights in Cairo, four on the river and two at the sea.
 
-## A 10-Day Small Group Egypt Tour Example
+## Days 1 and 2: Cairo and Giza
 
-### Days 1 and 2: Arrive in Cairo and Meet Ancient Egypt Face to Face
+Our representative meets you at Cairo airport, and a transfer takes you to the hotel. The group gets together at 6 pm. After a short walk near the hotel, you have the welcome dinner. If you can, fly in a day early. A late landing means you miss the first evening.
 
-Most [international flights](/blog/do-tours-include-airfare) arrive in Cairo late in the day, so the first evening should be deliberately easy. A pre-arranged airport welcome and transfer can make a major difference after a long flight. Travelers settle into their hotel, receive a clear overview of the days ahead, and rest before the journey begins in earnest.
+Day 2 is the big one. You start at Giza with the three pyramids, the Sphinx and the Valley Temple of Khafre. Then you go to the Grand Egyptian Museum, where the treasures of Tutankhamun are. It is a lot for one day, and this is where the guide earns the fee, by choosing which rooms to see properly and which to walk past.
 
-The following morning is for Giza. Standing before the Great Pyramids and the Sphinx is unforgettable, and an expert guide can explain how the pyramids were built, what remains debated, and why these monuments still inspire such wonder more than 4,000 years later. A well-paced day may also include time at the Grand Egyptian Museum, depending on current access and scheduling, to see Egypt's artistic and archaeological legacy up close.
+Later you cook with a Cairo family and eat what you made. If you want to know the dishes first, see our [Egypt food guide](/blog/egypt-food-guide).
 
-That evening, a welcome dinner gives a small group the chance to get acquainted before the itinerary moves south.
+## Days 3 and 4: Aswan and Abu Simbel
 
-### Day 3: Cairo Beyond the Pyramids
+![Seated statues of Ramses II cut into the rock at Abu Simbel, Egypt](/journal/small-group-egypt-tour-example-abu-simbel.webp)
 
-Cairo is much more than the gateway to ancient Egypt: it is a living capital where medieval mosques, busy markets, elegant old neighborhoods, and contemporary city life exist side by side. A fuller day might include Islamic Cairo, the historic streets around Khan el-Khalili, and time to meet people as well as see monuments.
+A morning flight takes you to Aswan, and you are on the boat before lunch. A dahabia is a traditional sailing boat with cabins, much smaller than the usual cruise ship. In the afternoon you visit Philae, the island temple of Isis.
 
-This is where [small-group travel](/blog/small-group-travel-guide) has an advantage. Large groups tend to move quickly through crowded areas on fixed schedules. A smaller party can move around more easily, pause for a tea break, spend more time with a guide, and enjoy the sights, sounds, and smells of the city. You still get all of Cairo's energy, with support close by.
+The next day starts at 4:30 am. You drive south through the desert to Abu Simbel, have about two hours at the two temples, and are back on the boat at around 2 pm. That means more than seven hours on the road for two hours at the site. Bring a pillow or a jacket to sleep on. If the drive is too much for you, ask your guide the day before about staying on board.
 
-### Day 4: Fly to Luxor, Ancient Thebes
+The temples were cut apart and moved to higher ground in the 1960s, when the new dam at Aswan flooded the valley. Ask to see where the pieces were joined.
 
-A domestic flight from Cairo to Luxor saves substantial travel time and brings travelers to what was once ancient Thebes, one of the great capitals of the pharaonic world. Luxor is unusually rich in monuments, with the Nile dividing the East Bank and West Bank into landscapes of temples, tombs, fields, and villages.
+## Days 5 and 6: down the Nile to Luxor
 
-After checking in, the afternoon can begin with Karnak Temple. Its monumental columns, sacred lake, and processional avenues are impressive in photographs, but they mean far more when a guide can explain how generations of rulers shaped the complex. A visit around late afternoon can also offer gentler light and a less hurried feeling than the busiest midday hours.
+![Visitor walking toward the high entrance walls of the Temple of Horus at Edfu, Egypt](/journal/small-group-egypt-tour-example-edfu.webp)
 
-### Day 5: Valley of the Kings and Luxor's West Bank
+These are the calm days. You sail to Kom Ombo, where one temple is shared by two gods, Sobek and Haroeris, and then on to Edfu and its Temple of Horus. The roof and walls at Edfu are still standing, so it is the easiest place on the tour to understand how a temple was used.
 
-The West Bank is where Egypt's rulers were buried. A carefully planned visit to the Valley of the Kings introduces the painted tombs of pharaohs, including tomb access selected according to availability and preservation needs. These interiors can be hot and crowded, so good timing, clear guidance, and a sensible pace all help.
+Between the two there is not much to do except watch the banks go by.
 
-The day may also include the Temple of Hatshepsut and the Colossi of Memnon. Hatshepsut's story is especially compelling because her reign challenges simple assumptions about power in the ancient world. A good guide helps travelers notice the politics, beliefs, artistry, and ambition behind the stone.
+On day 6 you are in Luxor. You see both sides of the river, with Karnak on the east bank.
 
-A quieter evening in Luxor is a good idea. Travelers benefit from time to reflect, perhaps over dinner overlooking the Nile, before moving on to the next major site.
+## Day 7: the Valley of the Kings, then the sea
 
-### Days 6 and 7: Travel the Nile Toward Aswan
+Early risers can add a balloon flight over the west bank. It is optional, costs extra and depends on the wind.
 
-A Nile cruise is not required for every Egypt itinerary, but it can be one of the most relaxing ways to connect Luxor and Aswan. The river was ancient Egypt's lifeline, and seeing temple landscapes emerge along its banks offers a perspective that road or air travel cannot match.
+After that come the Valley of the Kings, the temple of Queen Hatshepsut and the Colossi of Memnon. The tombs are warm and some have steep steps. Go into two or three and look carefully, instead of trying to see as many as you can. Then it is a four-hour drive to Hurghada.
 
-As the boat sails south, stops may include the Temple of Horus at Edfu and the dual temple at Kom Ombo. Edfu is remarkably well preserved and offers a vivid sense of temple ritual and mythology. Kom Ombo, set close to the river, is known for its unusual dedication to two gods and its connections to ancient medicine.
+## Days 8 and 9: the Red Sea and home
 
-Cruise accommodations vary, so travelers should look closely at what is included. A smaller vessel or carefully chosen ship may feel more intimate, while a larger ship may offer more facilities. Choose a cruise that fits the itinerary and leaves time to enjoy the river, not just sleep beside it.
+Day 8 is a full day on a boat, with stops to swim and snorkel over the reef. You can also stay dry and read a book. On day 9 a morning flight takes you back to Cairo airport, where the tour ends. Leave plenty of time before your flight home, or stay one more night in Cairo.
 
-## Why Aswan Deserves More Than a Quick Stop
+## What the price includes
 
-### Day 8: Temples, Nubian Heritage, and the Nile at Dusk
+- Eight nights, four of them on the dahabia
+- Breakfast every day, plus the lunches and dinners named in the plan
+- Flights from Cairo to Aswan and from Hurghada to Cairo
+- Entrance fees and a licensed tour guide
+- An airport transfer when you arrive, and a private minibus with air conditioning
 
-Aswan is calmer and warmer than Cairo and Luxor. Here the Nile is framed by desert hills, islands, and sailing boats. At Philae Temple, relocated stone by stone to protect it from flooding, you can see both ancient religious devotion and a remarkable modern preservation effort.
+International flights, the visa, travel insurance, tips and the balloon are not included.
 
-This is also the right place to seek a respectful introduction to Nubian culture. Depending on the itinerary, travelers may visit a Nubian community, learn about [local customs](/blog/how-to-plan-a-culturally-immersive-travel-experience), or enjoy a home-hosted meal. These experiences should never feel staged or rushed, so they need care, respect for hosts, and enough time for genuine exchange.
+## How to tell if a guide is an expert
 
-A sunset felucca ride is a fitting way to end the day. It is simple and quiet, with wind in the sail and soft light on the water.
+"Expert local guide" is easy to write on a page. Ask three things. Is the guide licensed to work in Egypt? Will the same person stay with the group from Cairo to Luxor? And what did they study? Many good guides have a degree in Egyptology or history, and they will be glad you asked.
 
-### Day 9: Abu Simbel and a Final Evening in Cairo
+Then ask about numbers. In a tomb corridor, 10 people can stand close enough to look at the same painting. Our article on [why small groups work better in Egypt](/blog/why-small-group-egypt-tours-work-better) explains where else it shows.
 
-An early excursion to Abu Simbel is often the most demanding day of the trip, but it is worth it. The temples of Ramses II and Nefertari stand near Lake Nasser, close to the Sudanese border. Their rescue and relocation in the 1960s remain one of the world's great heritage preservation achievements.
+## Who should choose a different plan
 
-After returning to Aswan, travelers typically fly back to Cairo for a final night. This is a sensible place in the itinerary for a farewell dinner and a chance to share favorite discoveries. By this point, the group has often moved beyond polite introductions, because everyone has shared something remarkable.
+- **You want more of Cairo.** Two nights is short. Add days before the tour for the old city and the Coptic quarter.
+- **You do not like beaches.** The last two days are at the Red Sea. You could look for a tour that spends them in Luxor.
+- **You need lifts and level floors.** Tombs, boats and temples have steps, and they are difficult with limited mobility. Write to us first.
+- **You also want Petra.** Our [Egypt and Jordan tour](/tours/immersive-egypt-jordan) takes 15 days. Read the current advice for Jordan before you book.
 
-### Day 10: Departure With the Details Handled
+## Before you book
 
-A final [airport transfer](/blog/do-tours-provide-airport-transfers) may seem like a small detail, but it is one less thing to arrange. Egypt is rich, busy, and occasionally complex to navigate, and having the major arrangements handled lets travelers focus on the trip.
+October to April is cooler and busier. Summer in Luxor and Aswan is very hot. Our page on the [best time to visit Egypt](/blog/best-time-to-visit-egypt) has the temperatures.
 
-## The Difference a Small Group Makes in Egypt
+Read the official travel advice too. In December 2026 the [US State Department](https://travel.state.gov/en/international-travel/travel-advisories/egypt.html) put Egypt at Level 2 of 4. Some areas are higher, including the border regions with Libya and Sudan. Abu Simbel is in the far south, so check how your government and your insurer treat it. The [UK advice](https://www.gov.uk/foreign-travel-advice/egypt) names Luxor, Aswan and Abu Simbel among the exceptions to its warning for the Western Desert.
 
-Egypt's major sites are popular for good reason, and no itinerary can make the Pyramids or Valley of the Kings private. Still, group size affects nearly every part of the experience. With 10 travelers or fewer, it is easier to hear your guide, move through hotel check-ins, choose a comfortable restaurant table, and tailor the pace around the group's interests.
+## Frequently asked questions
 
-Small groups also make local interactions feel more natural. A guide can answer individual questions, explain cultural etiquette before a market visit, and help travelers feel comfortable when trying unfamiliar food or navigating a lively street. [Solo travelers](/blog/best-tours-for-solo-travelers) get built-in companionship without the impersonality of a large tour. Couples and friends get some of the ease of independent travel with more support behind the scenes.
+### Is nine days enough for a first trip to Egypt?
 
-At Atlas Global Tours, we design journeys around this balance: local access, iconic landmarks, and the reassurance of a carefully managed itinerary.
+Yes, for the main sites between Giza and Abu Simbel. You will not see Alexandria, the oases or Sinai.
 
-## Choosing the Right Version of This Itinerary
+### Why sail from Aswan to Luxor?
 
-Before booking, consider what you want from Egypt beyond the headline sites. If you have mobility concerns, ask about walking distances, uneven ground, stairs inside tombs, and the pace of early-morning excursions. If your priority is photography, ask whether there is time at sites when light is best. If food and local life are your main interest, look for an itinerary that includes more than hotel buffets and quick shopping stops.
+It is the direction the river flows. It also puts Abu Simbel early in the trip and leaves Karnak and the Valley of the Kings for later, when you know the gods and kings by name.
 
-Also consider the season. October through April generally brings milder temperatures and high demand. Summer can be much hotter, particularly in Luxor and Aswan, yet it may suit travelers who prefer fewer visitors and are comfortable with early starts. There is no perfect month for everyone, only the season that best matches your comfort level and travel style.
+### Does the tour run with only a few people?
 
-Choose a journey with enough time to look up, ask another question, and linger over the Nile.
+Yes. Departures are guaranteed. If you are the only one who booked, it still goes, and you pay the single supplement.
 
 ## Keep planning
 
-- [Egypt and Jordan Itinerary Example: 12 Days](/blog/egypt-and-jordan-itinerary-example)
-- [Egypt Tour Review for Small-Group Travelers](/blog/egypt-tour-review-small-group-travelers)
-- [Why Small Group Egypt Tours Work Better](/blog/why-small-group-egypt-tours-work-better)
-- Browse all [small-group tours](/tours) with licensed local guides
+- [How to compare guided Egypt tours](/blog/how-to-compare-guided-egypt-tours)
+- [Egypt for first-time visitors](/blog/first-time-egypt-travel-guide)
+- [What to wear in Egypt](/blog/what-should-egypt-travelers-wear)
+- [Egypt and Jordan itinerary example](/blog/egypt-and-jordan-itinerary-example)
+- See the [Egypt destination page](/destinations/egypt) for all our tours there

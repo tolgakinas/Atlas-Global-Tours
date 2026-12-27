@@ -95,6 +95,7 @@ When you picture your next journey, think about more than the number of destinat
 
 ## Keep planning
 
+- [Small-group international tours with personal attention](/blog/small-group-international-tours-personal-attention)
 - [Small group tours with a maximum of 10 travelers](/blog/tours-with-maximum-10-travelers)
 - [Are Single Supplements Required on Small-Group Tours?](/blog/are-single-supplements-required)
 - [Are Small Group Tours Worth It?](/blog/are-small-group-tours-worth-it)
