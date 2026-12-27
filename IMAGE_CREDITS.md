@@ -314,6 +314,14 @@ The photos in `public/images/booking-resources/` are cropped copies of photos al
 | `public/journal/balkans-small-group-tours-with-local-guides.webp` | SeanPavone | https://app.envato.com/photos/f9503034-3baf-481b-8099-0a1d9c98eec7 (licence 2820807b-c7e8-4743-ae03-ffdd7d02b0fa) |
 | `public/journal/balkans-small-group-tours-with-local-guides-belgrade.webp` | a_medvedkov | https://app.envato.com/photos/ffd7bdbe-e367-4b2a-b27a-552272c06823 (licence 7b53aeb2-43a5-4956-9728-f9603c2f2d3b) |
 | `public/journal/balkans-small-group-tours-with-local-guides-kotor.webp` | anita_bonita | https://app.envato.com/photos/754ccdcc-1c22-44e2-9030-99a04ed58cd7 (licence 9a0e633d-6982-4b8b-9511-40619742d6bb) |
+| `public/journal/guided-cultural-tours-beyond-tourist-attractions.webp` | Unai82 | https://app.envato.com/photos/cd7569bc-481d-40ed-b010-cc43028835ab (licence 31ee37f7-907c-4c40-bdc7-2d75ba9838cf) |
+| `public/journal/guided-cultural-tours-beyond-tourist-attractions-bucovina.webp` | merc67 | https://app.envato.com/photos/534b4695-6aaf-4511-9983-d6a4eb560570 (licence 381d7dca-327c-4a15-bb33-707b24ac2cd7) |
+| `public/journal/guided-cultural-tours-beyond-tourist-attractions-tea.webp` | Mint_Images | https://app.envato.com/photos/b8762f86-6625-4d10-8d59-e16cdcd6baaf (licence 154af5c4-e25e-4234-aa0d-afef6c4dab1b) |
+| `public/journal/small-group-international-tours-personal-attention.webp` | Mint_Images | https://app.envato.com/photos/54148e50-71ed-4a1f-ac07-7a0b8b18b835 (licence 66a1d736-87f4-4345-aaf6-f414e368d312) |
+| `public/journal/small-group-international-tours-personal-attention-safari.webp` | wirestock | https://app.envato.com/photos/dda4e739-d0ba-4fc3-a32f-46e6c24f7cd5 (licence eb41a328-632b-4735-8b8a-1ce88533ecb8) |
+| `public/journal/small-group-international-tours-personal-attention-gergeti.webp` | martinm303 | https://app.envato.com/photos/8ae4ee96-76f4-42f9-8eaa-700d599a686c (licence 3a33cfd6-0210-4167-92aa-1e507caed077) |
+| `public/journal/small-group-egypt-tour-example-abu-simbel.webp` | rubenchase | https://app.envato.com/photos/0a2a020d-e399-4c4d-adf8-196183b0eac7 (licence 1e0884c6-967e-45aa-b35c-9fd2ebf8e442) |
+| `public/journal/small-group-egypt-tour-example-edfu.webp` | Unai82 | https://app.envato.com/photos/1507f660-5d2d-4827-ae61-0edf4121b8cf (licence 309ca842-7f5d-44db-b4b4-59663c6a84bf) |
 
 ## World map (destinations page)
 

@@ -66,6 +66,7 @@ The most personal guided journeys have a manageable group, a trusted local guide
 
 ## Keep planning
 
+- [Small-group international tours with personal attention](/blog/small-group-international-tours-personal-attention)
 - [Experiential Travel That Feels Truly Personal](/blog/experiential-travel)
 - [The Future of Guided Travel Is More Personal](/blog/future-of-guided-travel)
 - [Solo Traveler Tours That Feel Personal, Not Packed](/blog/solo-traveler-tours-personal-not-packed)

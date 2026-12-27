@@ -294,5 +294,28 @@
     "small group",
     "local guides",
     "planning"
+  ],
+  "guided-cultural-tours-beyond-tourist-attractions": [
+    "romania",
+    "georgia",
+    "vietnam",
+    "culture",
+    "small group",
+    "local guides"
+  ],
+  "small-group-international-tours-personal-attention": [
+    "kenya",
+    "vietnam",
+    "georgia",
+    "small group",
+    "local guides",
+    "planning"
+  ],
+  "small-group-egypt-tour-example": [
+    "egypt",
+    "small group",
+    "local guides",
+    "nile",
+    "planning"
   ]
 }

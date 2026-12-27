@@ -1,7 +1,7 @@
 {
   "/": {
-    "updated": "2026-12-26",
-    "hash": "32bde18807e7df14"
+    "updated": "2026-12-27",
+    "hash": "93a8f1a8c219e1e8"
   },
   "/tours": {
     "updated": "2026-12-26",
@@ -16,12 +16,12 @@
     "hash": "8f9104aa7f30acbc"
   },
   "/blog": {
-    "updated": "2026-12-26",
-    "hash": "d460e86c57d2de8e"
+    "updated": "2026-12-27",
+    "hash": "2fcf30386f218f9c"
   },
   "/pdf": {
     "updated": "2026-12-27",
-    "hash": "c0b1f669c5331dd0"
+    "hash": "1765e00b4743ef2c"
   },
   "/booking-resources": {
     "updated": "2026-12-24",
@@ -68,8 +68,8 @@
     "hash": "1990d19ccf856b4a"
   },
   "/sitemap": {
-    "updated": "2026-12-26",
-    "hash": "496778f4a97f007a"
+    "updated": "2026-12-27",
+    "hash": "728a6134b9369541"
   },
   "/tours/istanbul-small-group-city-and-secret-streets-tour-with-guide": {
     "updated": "2026-12-25",
@@ -168,32 +168,32 @@
     "hash": "5e586b6aabc4266e"
   },
   "/tours/immersive-classic-vietnam": {
-    "updated": "2026-12-26",
-    "hash": "0096ae8e30d89bc7"
+    "updated": "2026-12-27",
+    "hash": "be9120c0923bcc96"
   },
   "/tours/immersive-japan": {
     "updated": "2026-12-26",
     "hash": "65bf28e154cbd8ab"
   },
   "/tours/immersive-kenya-safari": {
-    "updated": "2026-12-26",
-    "hash": "529e740cdc4010ba"
+    "updated": "2026-12-27",
+    "hash": "6881075d91efe138"
   },
   "/tours/immersive-sri-lanka-tour": {
-    "updated": "2026-12-26",
-    "hash": "4ea0bf93c603ace4"
+    "updated": "2026-12-27",
+    "hash": "5750b6dbdf5d3d87"
   },
   "/tours/immersive-jordan": {
     "updated": "2026-12-25",
     "hash": "17d03f3557c166c9"
   },
   "/tours/immersive-egypt-jordan": {
-    "updated": "2026-12-26",
-    "hash": "4f244ef9506737ed"
+    "updated": "2026-12-27",
+    "hash": "fa8e518e11e3d6f6"
   },
   "/tours/immersive-transylvania": {
-    "updated": "2026-12-26",
-    "hash": "35b8b4e4a62c2aad"
+    "updated": "2026-12-27",
+    "hash": "f28d89388850bb3d"
   },
   "/tours/immersive-tunisia": {
     "updated": "2026-12-26",
@@ -208,8 +208,8 @@
     "hash": "e81ea647e713b8a9"
   },
   "/tours/immersive-georgia-armenia-azerbaijan": {
-    "updated": "2026-12-26",
-    "hash": "fe72c6b9e2a3965e"
+    "updated": "2026-12-27",
+    "hash": "365e0528c6fb9cd9"
   },
   "/tours/immersive-egypt": {
     "updated": "2026-12-26",
@@ -236,8 +236,8 @@
     "hash": "de438b2cc9879e5a"
   },
   "/destinations/romania": {
-    "updated": "2026-12-26",
-    "hash": "e2ca55ba212f4b7b"
+    "updated": "2026-12-27",
+    "hash": "bcaff5ffef42d270"
   },
   "/destinations/bosnia": {
     "updated": "2026-12-26",
@@ -264,8 +264,8 @@
     "hash": "fd7703ae6b376833"
   },
   "/destinations/georgia": {
-    "updated": "2026-12-26",
-    "hash": "0ad7cf4c565b85c2"
+    "updated": "2026-12-27",
+    "hash": "f52200902239f026"
   },
   "/destinations/armenia": {
     "updated": "2026-12-25",
@@ -284,16 +284,16 @@
     "hash": "b824ee733bdc3d69"
   },
   "/destinations/vietnam": {
-    "updated": "2026-12-26",
-    "hash": "febafcf0f5c5e314"
+    "updated": "2026-12-27",
+    "hash": "43837520fc5dafff"
   },
   "/destinations/sri-lanka": {
     "updated": "2026-12-26",
     "hash": "490168d36cbe6b9f"
   },
   "/destinations/egypt": {
-    "updated": "2026-12-25",
-    "hash": "9e69df2238ee4736"
+    "updated": "2026-12-27",
+    "hash": "dc755b844d12f272"
   },
   "/destinations/morocco": {
     "updated": "2026-12-25",
@@ -304,8 +304,8 @@
     "hash": "d9d344802f776b07"
   },
   "/destinations/kenya": {
-    "updated": "2026-12-26",
-    "hash": "f03f08c2968b10e3"
+    "updated": "2026-12-27",
+    "hash": "2c7abb86e027e90d"
   },
   "/gobekli-tepe-tours": {
     "updated": "2026-12-25",

@@ -66,6 +66,7 @@ No itinerary can show you everything about a culture in a week or two, but the r
 
 ## Keep planning
 
+- [Guided cultural tours beyond the tourist attractions](/blog/guided-cultural-tours-beyond-tourist-attractions)
 - [Best cultural immersion tours for food, history and daily life](/blog/cultural-immersion-tours-food-history-daily-life)
 - [Six checks for an immersive Armenia trip](/blog/how-to-choose-an-immersive-armenia-trip)
 - [How to Plan a Culturally Immersive Travel Experience](/blog/how-to-plan-a-culturally-immersive-travel-experience)

@@ -64,6 +64,7 @@ Before choosing any Egypt journey, read the itinerary slowly. Notice the group c
 
 ## Keep planning
 
+- [A nine-day small group Egypt itinerary](/blog/small-group-egypt-tour-example)
 - [Why Small Group Egypt Tours Work Better](/blog/why-small-group-egypt-tours-work-better)
 - [Egypt Tours for Travelers Who Want More Than Photos](/blog/egypt-tours-for-meaningful-travel)
 - [What Should Egypt Travelers Wear? Smart Packing](/blog/what-should-egypt-travelers-wear)

@@ -102,6 +102,7 @@ No. It is often easier than a big group, because you learn everyone's name quick
 
 ## Keep planning
 
+- [Small-group international tours with personal attention](/blog/small-group-international-tours-personal-attention)
 - [What is a small group tour?](/blog/what-is-a-small-group-tour)
 - [Best small group Turkey tours for first-time visitors](/blog/best-turkey-tours-for-first-time-visitors)
 - [How to compare guided Turkey tours](/blog/how-to-compare-guided-turkey-tours)
