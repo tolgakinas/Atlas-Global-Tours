@@ -73,4 +73,4 @@ Finally, think about what kind of memories you want to come home with. If your g
 - [How to Choose Small Group Tour Companies](/blog/how-to-choose-small-group-tour-companies)
 - [Why Small-Group Guided Vacations Feel Different](/blog/why-small-group-guided-vacations-feel-different)
 - [Guided Travel Packing Tips for Cultural Journeys](/blog/guided-travel-packing-tips)
-- See the itinerary: [Immersive Morocco](/tours/immersive-morocco)
+- Browse all [small-group tours](/tours) with licensed local guides
