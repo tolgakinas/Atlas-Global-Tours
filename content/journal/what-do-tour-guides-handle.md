@@ -89,4 +89,4 @@ If you are deciding whether guided travel is worth it, ask whether you want a tr
 - [How to Evaluate Local Guides Before You Travel](/blog/how-to-evaluate-local-guides)
 - [A Guide to Moroccan Riads for Thoughtful Travelers](/blog/guide-to-moroccan-riads)
 - [Guided Travel Packing Tips for Cultural Journeys](/blog/guided-travel-packing-tips)
-- See the itinerary: [Immersive Morocco](/tours/immersive-morocco)
+- Browse all [small-group tours](/tours) with licensed local guides
