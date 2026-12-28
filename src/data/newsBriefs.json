@@ -1,6 +1,31 @@
 {
-  "updatedAt": "2026-12-27T05:30:00Z",
+  "updatedAt": "2026-12-28T05:30:00Z",
   "items": [
+    {
+      "id": "brief-2026-12-28-sanliurfa-grand-mosque",
+      "title": "Şanlıurfa's Grand Mosque nears reopening",
+      "summary": "Restoration of Şanlıurfa's 12th-century Grand Mosque (Ulu Cami), damaged in the February 2023 earthquakes, is in its final stage, the regional foundations directorate says. Its rare Umayyad-style minaret, once the city's first clock tower, has been restored for the first time in about 900 years. The adjoining İbrahimiyye Madrasa is still being repaired.",
+      "sourceTitle": "Şanlıurfa’s historic Grand Mosque nears reopening after quake restoration",
+      "publisher": "Hürriyet Daily News",
+      "publisherUrl": "https://www.hurriyetdailynews.com",
+      "url": "https://www.hurriyetdailynews.com/sanliurfas-historic-grand-mosque-nears-reopening-after-quake-restoration-231080",
+      "publishedAt": "2026-12-27T11:16:00Z",
+      "addedAt": "2026-12-28T05:30:00Z",
+      "image": "/images/envato/balikligol-sanliurfa.webp",
+      "imageAlt": "Balıklıgöl sacred fish pool in Şanlıurfa",
+      "keywords": [
+        "Türkiye",
+        "Şanlıurfa",
+        "Restoration",
+        "Heritage"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Şanlıurfa"
+      ]
+    },
     {
       "id": "brief-2026-12-27-uludag-chairlift",
       "title": "Chairlift stops at Uludağ ski resort",
