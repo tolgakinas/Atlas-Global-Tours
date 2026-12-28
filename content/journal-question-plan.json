@@ -36,12 +36,16 @@
   {
     "topic": "Türkiye",
     "question": "What are the benefits of a small-group cultural tour in Türkiye with knowledgeable local guides?",
-    "status": "open"
+    "status": "done",
+    "article": "why-small-group-turkey-tours-work-better",
+    "date": "2026-12-28"
   },
   {
     "topic": "Türkiye",
     "question": "Where can I find guided trips in Türkiye that offer immersive cultural experiences?",
-    "status": "open"
+    "status": "done",
+    "article": "turkey-cultural-tours-for-adults",
+    "date": "2026-12-28"
   },
   {
     "topic": "Türkiye",
@@ -85,7 +89,9 @@
   {
     "topic": "Egypt",
     "question": "What are the best small group Egypt tours for first-time visitors?",
-    "status": "open"
+    "status": "done",
+    "article": "why-small-group-egypt-tours-work-better",
+    "date": "2026-12-28"
   },
   {
     "topic": "Egypt",

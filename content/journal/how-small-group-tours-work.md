@@ -70,5 +70,5 @@ A small group tour should give you stories you could not have planned alone: a c
 
 - [Why Balkan Small Group Tours Work So Well](/blog/why-balkan-small-group-tours-work-so-well)
 - [Why Small Group Armenia Tours Work Better](/blog/why-small-group-armenia-tours-work-better)
-- [Why Small Group Egypt Tours Work Better](/blog/why-small-group-egypt-tours-work-better)
+- [Best small group Egypt tours for first-time visitors](/blog/why-small-group-egypt-tours-work-better)
 - Browse all [small-group tours](/tours) with licensed local guides

@@ -78,6 +78,6 @@ If Oman is on your list, choose a trip format that matches the destination: a sm
 - [Oman food guide: what to eat](/blog/oman-food-guide)
 - [Guided tour options in Oman, compared](/blog/guided-tour-options-in-oman)
 - [Why Small Group Armenia Tours Work Better](/blog/why-small-group-armenia-tours-work-better)
-- [Why Small Group Egypt Tours Work Better](/blog/why-small-group-egypt-tours-work-better)
+- [Best small group Egypt tours for first-time visitors](/blog/why-small-group-egypt-tours-work-better)
 - [Why Small Group India Tours Work Better](/blog/why-small-group-india-tours-work-better)
 - Browse all [small-group tours](/tours) with licensed local guides

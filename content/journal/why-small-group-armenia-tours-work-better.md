@@ -65,7 +65,7 @@ When an Armenia itinerary is built with care, the monuments connect, and you see
 ## Keep planning
 
 - [How to choose an immersive trip to Armenia](/blog/how-to-choose-an-immersive-armenia-trip)
-- [Why Small Group Egypt Tours Work Better](/blog/why-small-group-egypt-tours-work-better)
+- [Best small group Egypt tours for first-time visitors](/blog/why-small-group-egypt-tours-work-better)
 - [Why Small Group India Tours Work Better](/blog/why-small-group-india-tours-work-better)
 - [Why Small Group Jordan Tours Work Better](/blog/why-small-group-jordan-tours-work-better)
 - Browse all [small-group tours](/tours) with licensed local guides
