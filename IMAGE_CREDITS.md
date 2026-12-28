@@ -322,6 +322,9 @@ The photos in `public/images/booking-resources/` are cropped copies of photos al
 | `public/journal/small-group-international-tours-personal-attention-gergeti.webp` | martinm303 | https://app.envato.com/photos/8ae4ee96-76f4-42f9-8eaa-700d599a686c (licence 3a33cfd6-0210-4167-92aa-1e507caed077) |
 | `public/journal/small-group-egypt-tour-example-abu-simbel.webp` | rubenchase | https://app.envato.com/photos/0a2a020d-e399-4c4d-adf8-196183b0eac7 (licence 1e0884c6-967e-45aa-b35c-9fd2ebf8e442) |
 | `public/journal/small-group-egypt-tour-example-edfu.webp` | Unai82 | https://app.envato.com/photos/1507f660-5d2d-4827-ae61-0edf4121b8cf (licence 309ca842-7f5d-44db-b4b4-59663c6a84bf) |
+| `public/journal/why-small-group-turkey-tours-work-better-fresco.webp` | PedaltotheStock | https://app.envato.com/photos/df5f4468-f576-47e6-8c26-1f3ed8db8055 (licence 3b79c30f-eddd-4244-8f14-076bdd760450) |
+| `public/journal/turkey-cultural-tours-for-adults-baklava.webp` | esindeniz | https://app.envato.com/photos/3a789613-6d5f-48d1-ba92-270c06980e2c (licence 49390ddd-a3ac-42e9-8447-6cfd206eaac2) |
+| `public/journal/why-small-group-egypt-tours-work-better-sphinx.webp` | BeeBonnet | https://app.envato.com/photos/7ea3e5ff-c8ae-4ae5-8b11-2f9ba5e383eb (licence be26fdac-a60b-4c47-ae96-bfaa5c57b5e3) |
 
 ## World map (destinations page)
 

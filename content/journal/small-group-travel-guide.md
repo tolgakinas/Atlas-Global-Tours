@@ -63,6 +63,6 @@ For travelers who want more than a skim across the surface, small group travel k
 ## Keep planning
 
 - [Why Small Group Armenia Tours Work Better](/blog/why-small-group-armenia-tours-work-better)
-- [Why Small Group Egypt Tours Work Better](/blog/why-small-group-egypt-tours-work-better)
+- [Best small group Egypt tours for first-time visitors](/blog/why-small-group-egypt-tours-work-better)
 - [Why Small Group India Tours Work Better](/blog/why-small-group-india-tours-work-better)
 - Browse all [small-group tours](/tours) with licensed local guides

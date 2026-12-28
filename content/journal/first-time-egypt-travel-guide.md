@@ -76,6 +76,7 @@ Leave some time in your itinerary for a sunset felucca ride in Aswan, a conversa
 
 ## Keep planning
 
+- [Best small group Egypt tours for first-time visitors](/blog/why-small-group-egypt-tours-work-better)
 - [Egypt food guide: what to eat](/blog/egypt-food-guide)
 - [How to Compare Guided Egypt Tours](/blog/how-to-compare-guided-egypt-tours)
 - [A Small Group Egypt Itinerary: 9 Days](/blog/small-group-egypt-tour-example)

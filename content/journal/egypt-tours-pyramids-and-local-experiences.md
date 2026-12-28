@@ -100,6 +100,7 @@ You can. Many people do it by taxi. A guide is worth more at Giza than at most p
 
 ## Keep planning
 
+- [Which small group Egypt tour suits a first visit?](/blog/why-small-group-egypt-tours-work-better)
 - [Egypt tours and destination guide](/destinations/egypt)
 - [What to wear in Egypt](/blog/what-should-egypt-travelers-wear)
 - [Egypt, Morocco and Tunisia side by side](/north-africa-tours)

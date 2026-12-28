@@ -80,5 +80,5 @@ However many photographs you take in Egypt, give yourself enough time to stand b
 - [How to Compare Guided Egypt Tours](/blog/how-to-compare-guided-egypt-tours)
 - [Egypt Tour Review for Small-Group Travelers](/blog/egypt-tour-review-small-group-travelers)
 - [What Should Egypt Travelers Wear? Smart Packing](/blog/what-should-egypt-travelers-wear)
-- [Why Small Group Egypt Tours Work Better](/blog/why-small-group-egypt-tours-work-better)
+- [Best small group Egypt tours for first-time visitors](/blog/why-small-group-egypt-tours-work-better)
 - Browse all [small-group tours](/tours) with licensed local guides

@@ -65,6 +65,6 @@ Accept the tea, listen to the story behind the craft, and leave a little space i
 - [Sefertepe and the oldest known staircase](/blog/sefertepe-oldest-staircase-turkiye)
 - [Six Türkiye routes beyond the usual landmarks](/blog/turkiye-tours-landmarks-and-lesser-known-places)
 - [Turkiye Cultural Etiquette Guide for Travelers](/blog/turkiye-cultural-etiquette-guide)
-- [Turkey Cultural Tours for Adults That Go Deeper](/blog/turkey-cultural-tours-for-adults)
+- [Turkey cultural tours for adults: trips you take part in](/blog/turkey-cultural-tours-for-adults)
 - [Cultural Immersion Travel Experiences That Matter](/blog/cultural-immersion-travel-experiences-that-matter)
 - Browse our [small-group tours in Türkiye](/destinations/turkiye)

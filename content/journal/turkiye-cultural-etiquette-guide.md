@@ -70,6 +70,6 @@ Bring your patience to the tea table, your appetite to the shared meal, and your
 - [Is Istanbul safe? An honest guide](/blog/is-istanbul-safe)
 - [Istanbul to Cappadocia: how to get there](/blog/istanbul-to-cappadocia)
 - [Five Unforgettable Turkiye Cultural Experiences](/blog/five-unforgettable-turkiye-cultural-experiences)
-- [Turkey Cultural Tours for Adults That Go Deeper](/blog/turkey-cultural-tours-for-adults)
+- [Turkey cultural tours for adults: trips you take part in](/blog/turkey-cultural-tours-for-adults)
 - [Best Cultural Travel Experiences Around the World](/blog/best-destinations-for-cultural-travelers)
 - Browse all [small-group tours](/tours) with licensed local guides

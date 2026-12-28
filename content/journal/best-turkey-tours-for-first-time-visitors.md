@@ -96,6 +96,8 @@ On the Premium tour it is. On the others it is optional, so ask for the current 
 
 ## Keep planning
 
+- [Turkey cultural tours you take part in](/blog/turkey-cultural-tours-for-adults)
+- [Seven benefits of a small group in Türkiye](/blog/why-small-group-turkey-tours-work-better)
 - [How to compare guided Turkey tours](/blog/how-to-compare-guided-turkey-tours)
 - [Getting from Istanbul to Cappadocia](/blog/istanbul-to-cappadocia)
 - [Turkish customs and etiquette](/blog/turkiye-cultural-etiquette-guide)
