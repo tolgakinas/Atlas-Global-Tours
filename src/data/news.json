@@ -1,6 +1,130 @@
 {
-  "updatedAt": "2026-12-28T14:36:08Z",
+  "updatedAt": "2026-12-29T13:45:05Z",
   "items": [
+    {
+      "id": "d30cb6433f9c460c",
+      "sourceId": "google-news-turkiye",
+      "title": "Türkiye's tourism sector contributes $71.45B in direct value to economy in 2025",
+      "url": "https://www.trtworld.com/article/f6fe50328b67",
+      "summary": "Total tourism consumption rises to $130.65 billion, while the sector's share of national economic output stands at 5 percent.",
+      "publisher": "TRT World",
+      "publisherUrl": "https://www.trtworld.com",
+      "via": "CBMiWEFVX3lxTE5rSlRpY3QzWXhJdDl1eDJ4YXZxTWh0RFpTZDZ4VTJ3cWZqNl9EMElheVR0TkZjQUMyNnJ4MWM3R281UnhuYzRsWGdjb0JLMjU5a3Q5czZRWGM",
+      "publishedAt": "2026-12-29T09:34:45.000Z",
+      "image": "https://d341l694dl30ad.cloudfront.net/images/aa/2026/09/23/6ab3a3e7f67b0e4cec5eb042/original/4168a91e-a8ff-4c51-9635-86a1f6457e27-1790157799160.jpg?width=1080&format=jpg&quality=80",
+      "imageAlt": "11,811 tourists arrived in Turkiye's Kusadasi by cruise ship",
+      "loadedAt": "2026-12-29T13:45:05Z",
+      "keywords": [
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
+    {
+      "id": "7368e13175fd2b48",
+      "sourceId": "breaking-travel-news",
+      "title": "Agoda Reveals Bangkok is Asia’s Top New Year’s Eve Getaway",
+      "url": "https://www.breakingtravelnews.com/news/article/agoda-reveals-bangkok-is-asias-top-new-years-eve-getaway/",
+      "summary": "Digital travel platform Agoda reveals Bangkok as Asia’s most-searched destination for a New Year’s Eve stay this year. The ranking is based on accommodation searches made from October 1 to December 23, 2026, for stays that begin on December 30 or 31. Pattaya and Tokyo take second and third place…",
+      "publishedAt": "2026-12-29T09:11:27.000Z",
+      "image": "https://www.breakingtravelnews.com/images/sized/images/uploads/operator/pexels-sai-zainalin-zn-547935324-30063742-600x315.jpg",
+      "loadedAt": "2026-12-29T13:45:05Z",
+      "keywords": [
+        "Tokyo",
+        "Bangkok",
+        "Hotels"
+      ],
+      "destinations": [
+        "japan"
+      ],
+      "places": [
+        "Tokyo"
+      ]
+    },
+    {
+      "id": "1a9041d315c56ce7",
+      "sourceId": "breaking-travel-news",
+      "title": "IXORA GRAND HO TRAM BY FUSION NOW OPEN",
+      "url": "https://www.breakingtravelnews.com/news/article/ixora-grand-ho-tram-by-fusion-now-open/",
+      "summary": "Fusion Hotel Group celebrated the official grand opening of Ixora Grand Ho Tram by Fusion on 11 December 2026. The newest addition to the Fusion Hotel Group portfolio, it is the group’s second Ixora resort at The Grand Ho Tram, one of Vietnam’s leading integrated resort destinations.",
+      "publishedAt": "2026-12-29T08:52:57.000Z",
+      "image": "https://www.breakingtravelnews.com/images/sized/images/uploads/hotel/image001-600x315.jpg",
+      "loadedAt": "2026-12-29T13:45:05Z",
+      "keywords": [
+        "Hotels",
+        "Vietnam"
+      ],
+      "destinations": [
+        "vietnam"
+      ],
+      "places": []
+    },
+    {
+      "id": "d8546d934d056034",
+      "sourceId": "breaking-travel-news",
+      "title": "Great Rail Journeys Unveils New Year Sale with Up to £300pp Off Rail, River and Winter Escapes",
+      "url": "https://www.breakingtravelnews.com/news/article/great-rail-journeys-unveils-new-year-sale-with-up-to-300pp-off-rail-river-a/",
+      "summary": "With the new year on the horizon, Great Rail Journeys is giving travellers a compelling reason to lock in their next big adventure, with the launch of a New Year sale across rail holidays, luxury river cruises and cosy winter getaways. Whether it’s catching a first glimpse of the Taj Mahal, gliding…",
+      "publishedAt": "2026-12-29T08:39:32.000Z",
+      "image": "https://www.breakingtravelnews.com/images/sized/images/uploads/rail/cover_585x585-600x315.png",
+      "loadedAt": "2026-12-29T13:45:05Z",
+      "keywords": [
+        "Rail & Coach",
+        "Norway",
+        "Nature & Wildlife",
+        "Outdoors",
+        "Beaches & Islands",
+        "Winter Travel"
+      ],
+      "destinations": [
+        "japan"
+      ],
+      "places": [
+        "Mount Fuji"
+      ]
+    },
+    {
+      "id": "e05b1d50e6bd1ee9",
+      "sourceId": "google-news-turkiye",
+      "title": "Rising spending drives Türkiye’s tourism economy as its share of GDP slips",
+      "url": "https://qazinform.com/news/rising-spending-drives-trkiyes-tourism-economy-as-its-share-of-gdp-slips-335ec1",
+      "summary": "Türkiye’s tourism sector generated 2.82 trillion Turkish liras (approximately $71.45 billion) in direct gross value added in 2025, up from 2.08 trillion liras ($63.3 billion) in the previous year, according to data released by the Turkish Statistical Institute (TurkStat) on Tuesday, Qazinform News…",
+      "publisher": "Qazinform",
+      "publisherUrl": "https://qazinform.com",
+      "via": "CBMiqgFBVV95cUxPRHZZdV9rUHdJc2pDc2VSZUxMTzJ3UEM2UmhEOFVCbGVPNVdVVHk1dm9OSEFjYTY1VkJETWJQUjhCbk1YVEo3ZlJxaFh1T2g0OU11ZnVUZ1l4WTl6YWVlVWhYRkpQdjdyWTlXbmRtX25wcGhnWTRoZkdvUVQwRUt3UmFOeXRwcGVnNWZDVVF0UkUtcGswMFQtanBjemF4b1NNWEwtNE9obFJOUdIBqgFBVV95cUxOZkRTWkpsXzdjU0xJZTRmb3VLNUlrd1E1Zk1VcC1Nc0RVSEozZ09RLXVELWJoQmQ0OGNqT3U5VEVaQUhXRnFHZ0xUOW1JYnlOMHdpeGVOWVZXT2k1T1RqYTI0RHNCc1ppZWYyanhWR2FIbUlGV1lTZy10Y2ZqbjVwR3BhMnpGcW43cm1kZWZOb3J6RklCU1BkWl81Wm15NmdfbVlIT1NacXhJdw",
+      "publishedAt": "2026-12-29T08:18:46.000Z",
+      "image": "https://img.inform.kz/kazinform-photobank/media/2026-12-29/3d4c11a9-e9c9-44a6-a8de-cd5a4742acef.jpeg",
+      "loadedAt": "2026-12-29T13:45:05Z",
+      "keywords": [
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
+    {
+      "id": "deb1ca812b1682df",
+      "sourceId": "google-news-turkiye",
+      "title": "Türkiye’s tourism consumption tops 5 trillion liras in 2025",
+      "url": "https://www.hurriyetdailynews.com/turkiyes-tourism-consumption-tops-5-trillion-liras-in-2025-231135",
+      "summary": "Türkiye’s total tourism consumption reached 5.17 trillion Turkish Liras in 2025, accounting for 3.7 percent of total domestic supply, according to data provided by the Turkish Statistical Institute (TÜİK) on Dec. 29.",
+      "publisher": "Hürriyet Daily News",
+      "publisherUrl": "https://www.hurriyetdailynews.com",
+      "via": "CBMioAFBVV95cUxOaUp6c0E4VkRyY0xqRmFnUjZBZGJteVRmcUh2d3I3ajQzd1Y0R2NUSThaSVdJMUNtdnQ3RzRYUkt3UGhROEJ6a1VNN1FyRmg2Nm14ank3OTh2N2t2UXJmWkdZYWwzX2JrS3ZKNmg3N2JjUDJaenhYQW1MNER3ZDBJSktkUWhIbU52b1JYd2hMVjM4WjNkYXJtRC1DVVgyanpk",
+      "publishedAt": "2026-12-29T04:39:17.000Z",
+      "image": "https://image.hurimg.com/i/hurriyet/75/200x200/6b33639d9a08a601f67d78b4.jpg",
+      "loadedAt": "2026-12-29T13:45:05Z",
+      "keywords": [
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
     {
       "id": "b6073aea619bdc82",
       "sourceId": "breaking-travel-news",
@@ -10,6 +134,7 @@
       "publishedAt": "2026-12-28T09:16:35.000Z",
       "image": "https://www.breakingtravelnews.com/images/sized/images/uploads/airline/Screenshot_2026-12-28_at_09.16.22-600x315.png",
       "loadedAt": "2026-12-28T14:36:08Z",
+      "updatedAt": "2026-12-29T13:45:05Z",
       "keywords": [
         "Air Travel",
         "United Arab Emirates",
@@ -32,6 +157,7 @@
       "publishedAt": "2026-12-28T08:57:32.000Z",
       "image": "https://www.breakingtravelnews.com/images/sized/images/uploads/hotel/Screenshot_2026-12-28_at_08.59.41-600x315.png",
       "loadedAt": "2026-12-28T14:36:08Z",
+      "updatedAt": "2026-12-29T13:45:05Z",
       "keywords": [
         "Hotels",
         "Türkiye",
@@ -68,28 +194,24 @@
       ]
     },
     {
-      "id": "1d78650b65c980fe",
-      "sourceId": "breaking-travel-news",
-      "title": "Ready to make a move? Atmos™ Rewards will match your status",
-      "url": "https://www.breakingtravelnews.com/news/article/ready-to-make-a-move-atmos-rewards-will-match-your-status/",
-      "summary": "Thinking about making Alaska Airlines and Hawaiian Airlines your go-to airlines? With Atmos™ Rewards, you don’t have to leave your hard-earned status behind to make it happen. Effective now, eligible Southwest, Delta and United frequent flyers can match their current status with Atmos Rewards and…",
-      "publishedAt": "2026-12-28T06:27:31.000Z",
-      "image": "https://www.breakingtravelnews.com/images/sized/images/uploads/airline/Screenshot_2026-12-27_at_08.27.42-600x315.png",
-      "loadedAt": "2026-12-28T14:36:08Z",
+      "id": "d064aeb623d26c26",
+      "sourceId": "travel-weekly",
+      "title": "Kenya's Segera Retreat opens an observatory",
+      "url": "https://www.travelweekly.com/Middle-East-Africa-Travel/kenyas-segera-retreat-opens-an-observatory",
+      "summary": "",
+      "publisher": "Travel Weekly",
+      "publisherUrl": "https://www.travelweekly.com",
+      "via": "CBMingFBVV95cUxOSGp6cURMR2ZhaVFQSUpWQVl2REdSLXRybElCTndmcmgyQzJJaEM2N2RvUzNnQlhHSF85N1Y2OVRYWGc2dzRuWkx6YXBDN2dlZXdGZlJDOXpHamtCem0zNVNiZWVJZThIdnJDcmhCWmIxVVBHcWZCS2o0VS14LVI5TVI3VGtEQ2JVdVMtenlENnZGWTdzU01TeURMbDNNZw",
+      "publishedAt": "2026-12-28T00:15:57.000Z",
+      "loadedAt": "2026-12-29T13:45:05Z",
       "keywords": [
-        "Air Travel",
-        "Iceland",
-        "Athens",
-        "Rome",
-        "Paris",
-        "London"
+        "Kenya",
+        "Wellness"
       ],
       "destinations": [
-        "japan"
+        "kenya"
       ],
-      "places": [
-        "Osaka"
-      ]
+      "places": []
     },
     {
       "id": "9011b4e2f04c778b",
@@ -260,27 +382,24 @@
       ]
     },
     {
-      "id": "ff3eba50aa0624f6",
+      "id": "53cb4e87a6bc6746",
       "sourceId": "google-news-turkiye",
       "title": "Over 2.7M foreign tourists visit Türkiye in November",
-      "url": "https://jen.jiji.com/partners/kazinform/20261226KAZ-bcfd913d-88d5-4a15-8/",
-      "summary": "More than 2.7 million foreign tourists visited Türkiye in November, down 3.5% year-on-year, according to official data released Friday, Anadolu reported. Istanbul, Türkiye's most populous city, was the leading destination for foreign visitors, attracting 1.47 million people, or 54.4% of the total…",
-      "publisher": "jiji press",
-      "publisherUrl": "https://jen.jiji.com",
-      "via": "CBMifkFVX3lxTE00ZDdycmRNWjhLTHQ3Rkd2X0hsUERpbFZieHRRTzFKaHZjdkRzV21XM1J2cXF3WXhkSmstSkZjNnlhSDJXZ2hJQlRVd1A2MGpPenVfQ21IN2wwYnNVT0dqNVprUjR0SERvRWhhVUdsc3ZrSmJlajBJN1dWYm5udw",
-      "publishedAt": "2026-12-25T16:59:17.000Z",
-      "image": "https://jen.jiji.com/wp-content/uploads/partners/2026/12/26015533/KAZ-bcfd913d-88d5-4a15-8_01.jpg",
-      "loadedAt": "2026-12-26T11:48:12Z",
-      "updatedAt": "2026-12-27T11:55:28Z",
+      "url": "https://qazinform.com/news/over-27m-foreign-tourists-visit-trkiye-in-november-42b307",
+      "summary": "More than 2.7 million foreign tourists visited Türkiye in November, down 3.5% year-on-year, according to official data released Friday, Anadolu reported.",
+      "publisher": "Qazinform",
+      "publisherUrl": "https://qazinform.com",
+      "via": "CBMijAFBVV95cUxQdWhmejNPYmdobGdaSkRoODlaWExmaTc4RUttOC1XMmszX1VaS05zaDFOWWJaNlI3Y1d5N2RkU1o2ekFGMlFMcC1IdjU0TzVSa0VIZmk3d1FCVTJNSlBmZjZGNUREMi1jeFp5ZWhlVG54Slg4SW5SaFAxc1hCaE9OaUV6d3daMTVTalVzUtIBjAFBVV95cUxQVmNOR2FIWVJxTzFlYlZ5Rld5S2JwWExTVWNfcjQ2SE5yV1I4UGJpVlRtY21qSlRLTzI5VWs3UlZZaXFGOFZvUjFYLXlhaEphM01SV1lJcWdHYm9PYlA2Uk5sMjJfTHlERFpBcmNlSjZxektmREItRjA2cHM0WjVCWTF5aHJtNnJmbl8yZw",
+      "publishedAt": "2026-12-25T16:49:53.000Z",
+      "image": "https://img.inform.kz/kazinform-photobank/media/2026-12-25/a7495f6e-5e91-473e-9444-0ed7c8dbf458.jpeg",
+      "loadedAt": "2026-12-29T13:45:05Z",
       "keywords": [
         "Türkiye"
       ],
       "destinations": [
         "turkiye"
       ],
-      "places": [
-        "Istanbul"
-      ]
+      "places": []
     },
     {
       "id": "338fd5500fdd893f",
@@ -614,9 +733,10 @@
       "publisher": "CNN",
       "publisherUrl": "https://www.cnn.com",
       "via": "CBMikgFBVV95cUxNckNpQ3MyTTVWeFhraWthYzdxR2ZwYUtXMEJsY0xvaEthYnVqMWd1UFdmTTdCbGZ5eDJNb1FReDE3OW0tZi1Pa2Y2RFE5X0tMM2Z4c3hNelc4dnBGNDlfWXFxOEhvWmM4VVFtazhFak0yNDIyR1ZfWnRHR3NaZUVwdERzcjRMQk1zTmdfbnJvTXRPQQ",
-      "publishedAt": "2026-12-21T08:34:00.000Z",
+      "publishedAt": "2026-12-21T08:00:00.000Z",
       "image": "https://media.cnn.com/api/v1/images/stellar/prod/derinkuyu-still-3.jpg?c=16x9&q=w_800,c_fill",
       "loadedAt": "2026-12-24T08:37:57Z",
+      "updatedAt": "2026-12-29T13:45:05Z",
       "keywords": [
         "Türkiye",
         "History"
