@@ -1,6 +1,92 @@
 {
-  "updatedAt": "2026-12-30T12:58:16Z",
+  "updatedAt": "2026-12-31T13:17:42Z",
   "items": [
+    {
+      "id": "0d2166f7002993b7",
+      "sourceId": "breaking-travel-news",
+      "title": "Manchester Airport reveals its forecasts for the fastest-growing holiday hotspots of 2027",
+      "url": "https://www.breakingtravelnews.com/news/article/manchester-airport-reveals-its-forecasts-for-the-fastest-growing-holiday-ho/",
+      "summary": "The North’s hub airport has highlighted extra seat capacity and flight frequencies to a number of destinations between April and September next year, from city break favourites to bucket-and-spade resorts – with the additional capacity reflecting heightened demand for what these locations have to…",
+      "publishedAt": "2026-12-31T08:00:35.000Z",
+      "image": "https://www.breakingtravelnews.com/images/sized/images/uploads/operator/Torre_SantAndrea,_Puglia,_Italy._Credi_t_-_Massimo_Virgilio_on_Unsplash.com-600x315.jpg",
+      "loadedAt": "2026-12-31T13:17:42Z",
+      "keywords": [
+        "Egypt",
+        "Greece",
+        "Italy",
+        "Morocco",
+        "Hotels",
+        "Culture"
+      ],
+      "destinations": [
+        "egypt",
+        "morocco"
+      ],
+      "places": []
+    },
+    {
+      "id": "88bf50249f3814da",
+      "sourceId": "google-news-turkiye",
+      "title": "Türkiye Tourism Revenue Hits Record Levels Despite Declining Foreign Arrivals",
+      "url": "https://www.travelandtourworld.com/news/article/turkiye-tourism-revenue-hits-high-despite-declining-foreign-arrivals/",
+      "summary": "In spite of the drop in the number of foreigners visiting Turkey in Nov 2026, Turkey has posted a record amount of money from its tourist industry.",
+      "publisher": "Travel And Tour World",
+      "publisherUrl": "https://www.travelandtourworld.com",
+      "via": "CBMiuAFBVV95cUxNTnlnMzlJaHZHUDJOeG5iOVE0cGhUNUJrbjByYnVWOXRTMG5UZ180SXAwVlV2RkVDZUwxOWdFR3Nna2pHX2d1MFpsQmtzSTR1LXg4dmtfZlVqakFqT3laN2RGX1k5OVlabDBRMkcwQ0tpQ1kxZFBkSnpNWEhkZ0p0R005Nmc5b2loMW9sWVhiUmtEalFBQUIxa3U0RnVLaF8wQTE1cUxyOG9lOVpOVG9EVHpvdTE1eE10",
+      "publishedAt": "2026-12-31T08:00:26.000Z",
+      "image": "https://www.travelandtourworld.com/wp-content/uploads/2026/12/Sunny-Istanbul-Waterfront-with-O.jpg",
+      "loadedAt": "2026-12-31T13:17:42Z",
+      "keywords": [
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
+    {
+      "id": "d95d1ca0eed81aba",
+      "sourceId": "breaking-travel-news",
+      "title": "Istanbul, Moscow and London Lead Winter Travel Searches Among Saudi Travellers",
+      "url": "https://www.breakingtravelnews.com/news/article/istanbul-moscow-and-london-lead-winter-travel-searches-among-saudi-travelle/",
+      "summary": "Istanbul, Moscow and London topped the list of the most searched winter destinations among travellers from Saudi Arabia, coinciding with the mid-year school holiday, which begins on 8 January 2027. Meanwhile, Tashkent recorded some of the fastest growth at 94% year on year, according to the latest…",
+      "publishedAt": "2026-12-31T07:36:39.000Z",
+      "image": "https://www.breakingtravelnews.com/images/sized/images/uploads/tourism/images-600x315.jpg",
+      "loadedAt": "2026-12-31T13:17:42Z",
+      "keywords": [
+        "Saudi Arabia",
+        "Türkiye",
+        "London",
+        "Culture",
+        "Winter Travel"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Istanbul"
+      ]
+    },
+    {
+      "id": "242a71769cbd4898",
+      "sourceId": "google-news-turkiye",
+      "title": "Türkiye’s Nemrut Caldera National Park Prepares Bitlis Reserve for Regulated Tourism",
+      "url": "https://www.travelandtourworld.com/news/article/turkiyes-nemrut-caldera-national-park-prepares-bitlis-reserve-for-regulated-tourism/",
+      "summary": "Nemrut Caldera National Park remains closed during planning. Review official status, lakes, and rules. Read the full guide here.",
+      "publisher": "Travel And Tour World",
+      "publisherUrl": "https://www.travelandtourworld.com",
+      "via": "CBMizAFBVV95cUxNWWk4dUVoZXFvaDFmcEJONGhRZl93Q2tiLUhrQzJNZ2dtU0ZabTBVVVBTb2VYbzZ1MUZ2a3JPN3AxNEt4bWFMVE5fUmJZQjZEaHlyc0ZNSHFMQmNEZGUyNmNVQjRFZko2U0pmaV9XWDNLUkI4dzV4OUhvck94VWJJU3BOQ0hHd2g1U3A3T2xXeHgyN2IzQ1RrVGUwdEwwc0hBZWVTRzN1NzYwYVNlQ2JGUVdHZXRDekM5bml6WER0N3M2OVpiR002aV9fekw",
+      "publishedAt": "2026-12-30T15:07:45.000Z",
+      "image": "https://www.travelandtourworld.com/wp-content/uploads/2026/12/Nemrut-Caldera-National-Park.jpg",
+      "loadedAt": "2026-12-31T13:17:42Z",
+      "keywords": [
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
     {
       "id": "167df89284d88b27",
       "sourceId": "google-news-turkiye",
@@ -961,8 +1047,9 @@
       "publisher": "Travel Weekly",
       "publisherUrl": "https://www.travelweekly.com",
       "via": "CBMiqwFBVV95cUxQSWY2bG0ycWg2ZF9reXZRdE1FSW0tRzAzRzhlNjdBVDhYQ3hYRXVUMVRiN0loZlR6WW1aaHU5NHFlRG9lNXJ3c1daZTNCT19UNVY3cEh1QmpiWnJ4VHhrZmY0WmpJaDNaUHlocHVKTlpnNGM0eFdPaXVLdDZjU3JvNHlSLU9EeDJvQXhmNk1PLXdtbnk1UzNDSG9meDNoLU5aZElrOW9EdkdrTWc",
-      "publishedAt": "2026-12-15T04:11:00.000Z",
+      "publishedAt": "2026-12-14T08:00:00.000Z",
       "loadedAt": "2026-12-24T08:37:57Z",
+      "updatedAt": "2026-12-31T13:17:42Z",
       "keywords": [
         "Morocco",
         "Hotels"
