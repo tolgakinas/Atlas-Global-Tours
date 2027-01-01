@@ -1,6 +1,48 @@
 {
-  "updatedAt": "2026-12-31T13:17:42Z",
+  "updatedAt": "2027-01-01T13:48:46Z",
   "items": [
+    {
+      "id": "e99d1d10dc96b2fc",
+      "sourceId": "breaking-travel-news",
+      "title": "IAAPA Expo Middle East to debut in Abu Dhabi",
+      "url": "https://www.breakingtravelnews.com/news/article/iaapa-expo-middle-east-to-debut-in-abu-dhabi/",
+      "summary": "Growing investment in theme parks, water parks, family entertainment centres, and other visitor attractions is transforming the Middle East’s leisure and tourism landscape, driving demand for specialised expertise, innovative technologies, and skilled talent. Against this backdrop, IAAPA, the…",
+      "publishedAt": "2027-01-01T06:51:31.000Z",
+      "image": "https://www.breakingtravelnews.com/images/sized/images/uploads/operator/WhatsApp-Image-2026-12-28-at-09-05-53-2-600x315.jpg",
+      "loadedAt": "2027-01-01T13:48:46Z",
+      "keywords": [
+        "Abu Dhabi",
+        "Culture",
+        "Family Travel"
+      ],
+      "destinations": [
+        "uae"
+      ],
+      "places": [
+        "Abu Dhabi"
+      ]
+    },
+    {
+      "id": "0b470845f498964c",
+      "sourceId": "google-news-turkiye",
+      "title": "Turkiye-Nigeria Food Corridor Opens Opportunities For Imports, Supply Line",
+      "url": "https://leadership.ng/turkiye-nigeria-food-corridor-opens-opportunities-for-imports-supply-line/",
+      "summary": "",
+      "publisher": "LEADERSHIP Newspapers",
+      "publisherUrl": "https://leadership.ng",
+      "via": "CBMinAFBVV95cUxPNU9JeVFYaVFsZWtsb2NrTzkzN1ozVnJRb2lxeFBRNzU2ZkRKNEF6alBGbDVuZFJ3cDdfUTZCM0VnUGlyVEFnYm44dGpCdFdEYVBiVFNiRElwMUJJeEY3blJLbDdtU2t4MXVXZE5pdmY5MGxxVmkxbkZpVF9SX3V4TFB3eXh2N3NicWw1aWlxOWVvMXI0M1hxaTJCVWI",
+      "publishedAt": "2026-12-31T22:15:40.000Z",
+      "loadedAt": "2027-01-01T13:48:46Z",
+      "keywords": [
+        "Nigeria",
+        "Türkiye",
+        "Food & Drink"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
     {
       "id": "0d2166f7002993b7",
       "sourceId": "breaking-travel-news",
@@ -9,7 +51,7 @@
       "summary": "The North’s hub airport has highlighted extra seat capacity and flight frequencies to a number of destinations between April and September next year, from city break favourites to bucket-and-spade resorts – with the additional capacity reflecting heightened demand for what these locations have to…",
       "publishedAt": "2026-12-31T08:00:35.000Z",
       "image": "https://www.breakingtravelnews.com/images/sized/images/uploads/operator/Torre_SantAndrea,_Puglia,_Italy._Credi_t_-_Massimo_Virgilio_on_Unsplash.com-600x315.jpg",
-      "loadedAt": "2026-12-31T13:17:42Z",
+      "loadedAt": "2027-01-01T13:48:46Z",
       "keywords": [
         "Egypt",
         "Greece",
@@ -66,6 +108,28 @@
       "places": [
         "Istanbul"
       ]
+    },
+    {
+      "id": "2669fdc3b99d7a47",
+      "sourceId": "google-news-turkiye",
+      "title": "Turkiye taps digital platforms to draw Chinese tourists",
+      "url": "https://www.chinadaily.com.cn/a/202612/31/WS6b35b4d0e4b03ebf851a55ff.html",
+      "summary": "Turkiye is stepping up efforts to attract Chinese tourists through digital promotion, cultural tourism initiatives and improved travel services, as visitor numbers from China continue to rise.",
+      "publisher": "China Daily",
+      "publisherUrl": "https://www.chinadaily.com.cn",
+      "via": "CBMifkFVX3lxTE9ULTFUOW9jSFhOWkdzWnhQLTN1YUpiYmZfMEFlc0JiVkhjTl9NWnV3cXBQVkdnbGJfcjdfc0tCUTR1emRYZmNqQ2hCNWhiMGd2UndSMzVDR0I4d3FQQllPamQydURXZUdCcHdMUGxlSXpoNVY2enlJRHZIMDBFZw",
+      "publishedAt": "2026-12-31T01:50:08.000Z",
+      "image": "https://img2.chinadaily.com.cn/images/202612/31/6b35b4d0e4b03ebf7466b3e6.jpeg",
+      "loadedAt": "2027-01-01T13:48:46Z",
+      "keywords": [
+        "China",
+        "Türkiye",
+        "Culture"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
     },
     {
       "id": "242a71769cbd4898",
@@ -216,27 +280,6 @@
       "places": []
     },
     {
-      "id": "d30cb6433f9c460c",
-      "sourceId": "google-news-turkiye",
-      "title": "Türkiye's tourism sector contributes $71.45B in direct value to economy in 2025",
-      "url": "https://www.trtworld.com/article/f6fe50328b67",
-      "summary": "Total tourism consumption rises to $130.65 billion, while the sector's share of national economic output stands at 5 percent.",
-      "publisher": "TRT World",
-      "publisherUrl": "https://www.trtworld.com",
-      "via": "CBMiWEFVX3lxTE5rSlRpY3QzWXhJdDl1eDJ4YXZxTWh0RFpTZDZ4VTJ3cWZqNl9EMElheVR0TkZjQUMyNnJ4MWM3R281UnhuYzRsWGdjb0JLMjU5a3Q5czZRWGM",
-      "publishedAt": "2026-12-29T09:34:45.000Z",
-      "image": "https://d341l694dl30ad.cloudfront.net/images/aa/2026/09/23/6ab3a3e7f67b0e4cec5eb042/original/4168a91e-a8ff-4c51-9635-86a1f6457e27-1790157799160.jpg?width=1080&format=jpg&quality=80",
-      "imageAlt": "11,811 tourists arrived in Turkiye's Kusadasi by cruise ship",
-      "loadedAt": "2026-12-29T13:45:05Z",
-      "keywords": [
-        "Türkiye"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": []
-    },
-    {
       "id": "7368e13175fd2b48",
       "sourceId": "breaking-travel-news",
       "title": "Agoda Reveals Bangkok is Asia’s Top New Year’s Eve Getaway",
@@ -286,26 +329,6 @@
       "via": "CBMiqgFBVV95cUxPRHZZdV9rUHdJc2pDc2VSZUxMTzJ3UEM2UmhEOFVCbGVPNVdVVHk1dm9OSEFjYTY1VkJETWJQUjhCbk1YVEo3ZlJxaFh1T2g0OU11ZnVUZ1l4WTl6YWVlVWhYRkpQdjdyWTlXbmRtX25wcGhnWTRoZkdvUVQwRUt3UmFOeXRwcGVnNWZDVVF0UkUtcGswMFQtanBjemF4b1NNWEwtNE9obFJOUdIBqgFBVV95cUxOZkRTWkpsXzdjU0xJZTRmb3VLNUlrd1E1Zk1VcC1Nc0RVSEozZ09RLXVELWJoQmQ0OGNqT3U5VEVaQUhXRnFHZ0xUOW1JYnlOMHdpeGVOWVZXT2k1T1RqYTI0RHNCc1ppZWYyanhWR2FIbUlGV1lTZy10Y2ZqbjVwR3BhMnpGcW43cm1kZWZOb3J6RklCU1BkWl81Wm15NmdfbVlIT1NacXhJdw",
       "publishedAt": "2026-12-29T08:18:46.000Z",
       "image": "https://img.inform.kz/kazinform-photobank/media/2026-12-29/3d4c11a9-e9c9-44a6-a8de-cd5a4742acef.jpeg",
-      "loadedAt": "2026-12-29T13:45:05Z",
-      "keywords": [
-        "Türkiye"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": []
-    },
-    {
-      "id": "deb1ca812b1682df",
-      "sourceId": "google-news-turkiye",
-      "title": "Türkiye’s tourism consumption tops 5 trillion liras in 2025",
-      "url": "https://www.hurriyetdailynews.com/turkiyes-tourism-consumption-tops-5-trillion-liras-in-2025-231135",
-      "summary": "Türkiye’s total tourism consumption reached 5.17 trillion Turkish Liras in 2025, accounting for 3.7 percent of total domestic supply, according to data provided by the Turkish Statistical Institute (TÜİK) on Dec. 29.",
-      "publisher": "Hürriyet Daily News",
-      "publisherUrl": "https://www.hurriyetdailynews.com",
-      "via": "CBMioAFBVV95cUxOaUp6c0E4VkRyY0xqRmFnUjZBZGJteVRmcUh2d3I3ajQzd1Y0R2NUSThaSVdJMUNtdnQ3RzRYUkt3UGhROEJ6a1VNN1FyRmg2Nm14ank3OTh2N2t2UXJmWkdZYWwzX2JrS3ZKNmg3N2JjUDJaenhYQW1MNER3ZDBJSktkUWhIbU52b1JYd2hMVjM4WjNkYXJtRC1DVVgyanpk",
-      "publishedAt": "2026-12-29T04:39:17.000Z",
-      "image": "https://image.hurimg.com/i/hurriyet/75/200x200/6b33639d9a08a601f67d78b4.jpg",
       "loadedAt": "2026-12-29T13:45:05Z",
       "keywords": [
         "Türkiye"
@@ -1437,27 +1460,6 @@
       "keywords": [
         "Türkiye",
         "History"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": []
-    },
-    {
-      "id": "03ce2f00b29bb0c1",
-      "sourceId": "google-news-turkiye",
-      "title": "Yağcı: Türkiye is getting the price its tourism deserves",
-      "url": "https://www.turizmekonomi.com/yagci-turkiye-is-getting-the-price-its-tourism-deserves",
-      "summary": "TÜROFED President Erkan Yağcı said Türkiye was increasingly receiving prices that reflect its tourism service quality, while highlighting costs and competitiveness.",
-      "publisher": "Turizm Ekonomi",
-      "publisherUrl": "https://www.turizmekonomi.com",
-      "via": "CBMijgFBVV95cUxPSWtNR19SZ0phbnhFb29pWVhhWl85MTloVEk4OHBzSk8xeFFITWNYdTd1eU9naUprUTJDaGhwVFUtMWxYZ1JtNTY5aWVlZlF0Mkl2VXZsUWJsZTR0WXB1WWNRQWdwNjZORFRLdGViQmd6SUxEVjFBalpreEVsZjYwRDlUV1F1ZUw1eWVHUjNn",
-      "publishedAt": "2026-12-02T08:00:00.000Z",
-      "image": "https://turizmekonomicom.teimg.com/crop/1280x720/turizmekonomi-com/uploads/2026/12/te-2026/2026-aralik/erkan-yagci-ttn.jpg",
-      "imageAlt": "Yağcı: Türkiye is getting the price its tourism deserves",
-      "loadedAt": "2026-12-20T10:56:48Z",
-      "keywords": [
-        "Türkiye"
       ],
       "destinations": [
         "turkiye"
