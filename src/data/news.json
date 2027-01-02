@@ -1,6 +1,137 @@
 {
-  "updatedAt": "2027-01-01T13:48:46Z",
+  "updatedAt": "2027-01-02T12:26:31Z",
   "items": [
+    {
+      "id": "684ca5a9e2bb2cd9",
+      "sourceId": "google-news-turkiye",
+      "title": "Brits travelling to Dubai, Turkey, Egypt and Cyprus warned of potential cancellations over Iran strikes",
+      "url": "https://www.ladbible.com/travel/brits-travelling-dubai-egypt-turkey-cyprus-warning-iran-strikes-506583-20270102",
+      "summary": "People have been told to expect last minute changes or air traffic shut downs over the renewed strikes",
+      "publisher": "LADbible",
+      "publisherUrl": "https://www.ladbible.com",
+      "via": "CBMisAFBVV95cUxQS1huSnR2VkNqNTVZd0xxMWJGWTZuSnZyUUh0emZGSDdUVzVKTjVDWWlpclpsZ0NUeVo5anVUaUFJRUp3Uy01Y1JMeXVad19yTkpDenVUbjB2S1BRc2xsaGVuR2t0U1VlaFRQRUIxR05ET1NWb3A2eW13Z1hYdmxYTWNHMzlZUTVoN3hpTjl0RmllZHVlSThhUFI3LUdUX28teW5nOFJVZEhHTE1iS1ZQNQ",
+      "publishedAt": "2027-01-02T09:44:20.000Z",
+      "image": "https://resizer.ladbiblegroup.com/ogimage/v3/assets/bltcd74acc1d0a99f3a/bltef66313bf05d33df/6b38c3c83dced9480e0925ae/plane_UK.jpg",
+      "loadedAt": "2027-01-02T12:26:31Z",
+      "keywords": [
+        "Cyprus",
+        "Egypt",
+        "Iran",
+        "Türkiye",
+        "Dubai"
+      ],
+      "destinations": [
+        "turkiye",
+        "uae",
+        "egypt"
+      ],
+      "places": [
+        "Dubai"
+      ]
+    },
+    {
+      "id": "75e0682927714d63",
+      "sourceId": "breaking-travel-news",
+      "title": "Dubai Calendar kicks off 2027 with sport, entertainment and culture",
+      "url": "https://www.breakingtravelnews.com/news/article/dubai-calendar-kicks-off-2027-with-sport-entertainment-and-culture/",
+      "summary": "The opening weeks of 2027 will see Dubai’s streets, stages and cultural districts host some of the most anticipated events on the city’s annual calendar. Dubai Calendar, the city’s official events listings platform, has unveiled its January programme, with the final weeks of the 32nd edition of…",
+      "publishedAt": "2027-01-02T09:13:33.000Z",
+      "image": "https://www.breakingtravelnews.com/images/sized/images/uploads/tourism/Screenshot_2027-01-02_at_09.18.39-600x315.png",
+      "loadedAt": "2027-01-02T12:26:31Z",
+      "keywords": [
+        "Dubai",
+        "Culture",
+        "Festivals"
+      ],
+      "destinations": [
+        "uae"
+      ],
+      "places": [
+        "Dubai"
+      ]
+    },
+    {
+      "id": "dd827d50b56ab798",
+      "sourceId": "google-news-turkiye",
+      "title": "Is it safe to travel to Turkey right now? Latest advice",
+      "url": "https://www.thetimes.com/travel/advice/is-it-safe-to-visit-turkey-now-latest-istanbul-fvchkgj5v",
+      "summary": "While tensions remain elevated elsewhere in the Middle East, Turkey is still considered safe for travel",
+      "publisher": "The Times",
+      "publisherUrl": "https://www.thetimes.com",
+      "via": "CBMimwFBVV95cUxOeDZJeTJTaXNxNHJGc21RUEhCMTNtYkIxZXdONWxPLTkybkpMUG1LeDlaUDNNWldJUHBZVlRBMGZFc3AzeU5vNS10ZEE5ZzRzcS0zdnVJWnVXUHdUZlJ6WnY5RlRJNEdDQzhzNVJtU2czcWd1aHhabWJGbWtKd3VNemdweDlBTDBKaFNYbUc1Mk16eUp3OGtpdzBIRQ",
+      "publishedAt": "2027-01-02T09:00:00.000Z",
+      "image": "https://www.thetimes.com/imageserver/image/821243a3-e354-485b-9e51-01ca18ab0135.jpg?strip=all&format=webp&crop=5826px%2C3277px%2C0px%2C303px&resize=1200",
+      "loadedAt": "2027-01-02T12:26:31Z",
+      "keywords": [
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
+    {
+      "id": "29888b3a5578ad32",
+      "sourceId": "breaking-travel-news",
+      "title": "flydubai becomes the first UAE airline to fly to Aktau, opening Kazakhstan’s Caspian Coast",
+      "url": "https://www.breakingtravelnews.com/news/article/flydubai-becomes-the-first-uae-airline-to-fly-to-aktau-opening-kazakhstans/",
+      "summary": "flydubai has inaugurated its service to Aktau, becoming the first and only UAE airline to offer nonstop flights to the destination. The inaugural flight arrived at Aktau International Airport (SCO) on 31 December, where it was welcomed by local airport and government officials.",
+      "publishedAt": "2027-01-02T08:55:20.000Z",
+      "image": "https://www.breakingtravelnews.com/images/sized/images/uploads/airline/Screenshot_2027-01-02_at_08.54.58-600x315.png",
+      "loadedAt": "2027-01-02T12:26:31Z",
+      "keywords": [
+        "Air Travel",
+        "Kazakhstan",
+        "Beaches & Islands"
+      ],
+      "destinations": [
+        "uae"
+      ],
+      "places": []
+    },
+    {
+      "id": "02e6453fe518cc20",
+      "sourceId": "breaking-travel-news",
+      "title": "Etihad Airways welcomes A350-1000 marking record fleet expansion in 2026, growing fleet to 150",
+      "url": "https://www.breakingtravelnews.com/news/article/etihad-airways-welcomes-a350-1000-marking-record-fleet-expansion-in-2026-gr/",
+      "summary": "Etihad Airways, the national airline of the UAE, has welcomed its latest A350-1000, bringing its total fleet to 150 aircraft at the end of 2026. The arrival marks the largest annual fleet expansion in its history, delivering another record year of growth with 27 aircraft joining the fleet in 2026…",
+      "publishedAt": "2027-01-02T08:49:19.000Z",
+      "image": "https://www.breakingtravelnews.com/images/sized/images/uploads/airline/Screenshot_2027-01-02_at_08.52.06-600x315.png",
+      "loadedAt": "2027-01-02T12:26:31Z",
+      "keywords": [
+        "Air Travel",
+        "Abu Dhabi",
+        "History"
+      ],
+      "destinations": [
+        "uae"
+      ],
+      "places": [
+        "Abu Dhabi"
+      ]
+    },
+    {
+      "id": "bbf773af71d69048",
+      "sourceId": "breaking-travel-news",
+      "title": "Air Arabia Dammam operates its first flight to Cairo",
+      "url": "https://www.breakingtravelnews.com/news/article/air-arabia-dammam-operates-its-first-flight-to-cairo/",
+      "summary": "Air Arabia Dammam “DMM”, the Kingdom’s new national carrier, has commenced non-stop flights between King Fahd International Airport in Dammam and Cairo International Airport in Egypt. The inaugural flight took off from Dammam on 24 December 2026, marking a further expansion of the airline’s…",
+      "publishedAt": "2027-01-02T08:47:27.000Z",
+      "image": "https://www.breakingtravelnews.com/images/sized/images/uploads/airline/Screenshot_2027-01-02_at_08.48.21-600x315.png",
+      "loadedAt": "2027-01-02T12:26:31Z",
+      "keywords": [
+        "Air Travel",
+        "Egypt",
+        "Saudi Arabia",
+        "Cairo"
+      ],
+      "destinations": [
+        "egypt"
+      ],
+      "places": [
+        "Cairo"
+      ]
+    },
     {
       "id": "e99d1d10dc96b2fc",
       "sourceId": "breaking-travel-news",
@@ -23,46 +154,23 @@
       ]
     },
     {
-      "id": "0b470845f498964c",
+      "id": "9f5aa9b97f3cf765",
       "sourceId": "google-news-turkiye",
-      "title": "Turkiye-Nigeria Food Corridor Opens Opportunities For Imports, Supply Line",
-      "url": "https://leadership.ng/turkiye-nigeria-food-corridor-opens-opportunities-for-imports-supply-line/",
-      "summary": "",
-      "publisher": "LEADERSHIP Newspapers",
-      "publisherUrl": "https://leadership.ng",
-      "via": "CBMinAFBVV95cUxPNU9JeVFYaVFsZWtsb2NrTzkzN1ozVnJRb2lxeFBRNzU2ZkRKNEF6alBGbDVuZFJ3cDdfUTZCM0VnUGlyVEFnYm44dGpCdFdEYVBiVFNiRElwMUJJeEY3blJLbDdtU2t4MXVXZE5pdmY5MGxxVmkxbkZpVF9SX3V4TFB3eXh2N3NicWw1aWlxOWVvMXI0M1hxaTJCVWI",
-      "publishedAt": "2026-12-31T22:15:40.000Z",
-      "loadedAt": "2027-01-01T13:48:46Z",
+      "title": "Turkish Airlines Reworks Airbus Deal: New Model for 25 Aircraft, Firm Order for 10 — New Turk Post",
+      "url": "https://newturkpost.com/en/news/223099-turkish-airlines-reworks-airbus-deal-new-model-for-25-aircraft-firm-order-for-10-223089",
+      "summary": "Turkish Airlines has decided to change the model of 25 aircraft it ordered from Airbus and convert purchase rights for 10 aircraft into a firm order. The decisi...",
+      "publisher": "نيو ترك بوست",
+      "publisherUrl": "https://newturkpost.com",
+      "via": "CBMixAFBVV95cUxQMkpVSmc3dWl0YjlsaFkyV0RDZjZ0TXFaWHVMX2tIdnpjVFNvN0N1UjdjVUxSUktXUkYxbWhTZUgydlBzWm9QQXdaa1hRYmpRY3MwWDBwaVhpM2o3M0YtelpjVWtkU1c5M3dfa2hsY181RlhXRmc3amtmQTQzR2Y3UFhTZ2N1Wm52VkNmWVl5UjRTQ1NFZnBkV0VRZ0dJMFZQdC10bmphSkFVX3lrdkNzRDZnSklJWmdlcmhEc3Q2TlNoY0JQ",
+      "publishedAt": "2026-12-31T11:17:06.000Z",
+      "image": "https://newturkpost.com/storage/newsroom/N5qCbFKdEMXkDzrd4vLqwg0h8qrJABVehY8hNYH7.jpg",
+      "loadedAt": "2027-01-02T12:26:31Z",
       "keywords": [
-        "Nigeria",
         "Türkiye",
-        "Food & Drink"
+        "Air Travel"
       ],
       "destinations": [
         "turkiye"
-      ],
-      "places": []
-    },
-    {
-      "id": "0d2166f7002993b7",
-      "sourceId": "breaking-travel-news",
-      "title": "Manchester Airport reveals its forecasts for the fastest-growing holiday hotspots of 2027",
-      "url": "https://www.breakingtravelnews.com/news/article/manchester-airport-reveals-its-forecasts-for-the-fastest-growing-holiday-ho/",
-      "summary": "The North’s hub airport has highlighted extra seat capacity and flight frequencies to a number of destinations between April and September next year, from city break favourites to bucket-and-spade resorts – with the additional capacity reflecting heightened demand for what these locations have to…",
-      "publishedAt": "2026-12-31T08:00:35.000Z",
-      "image": "https://www.breakingtravelnews.com/images/sized/images/uploads/operator/Torre_SantAndrea,_Puglia,_Italy._Credi_t_-_Massimo_Virgilio_on_Unsplash.com-600x315.jpg",
-      "loadedAt": "2027-01-01T13:48:46Z",
-      "keywords": [
-        "Egypt",
-        "Greece",
-        "Italy",
-        "Morocco",
-        "Hotels",
-        "Culture"
-      ],
-      "destinations": [
-        "egypt",
-        "morocco"
       ],
       "places": []
     },
@@ -231,6 +339,30 @@
       ],
       "destinations": [
         "uae"
+      ],
+      "places": []
+    },
+    {
+      "id": "e872076082979bcc",
+      "sourceId": "google-news-turkiye",
+      "title": "Beyond Mugla's beaches: A 3-day journey through ancient Lycia and Caria",
+      "url": "https://www.turkiyetoday.com/lifestyle/beyond-muglas-beaches-a-3-day-journey-through-ancient-lycia-and-caria-3235443",
+      "summary": "Discover Mugla beyond its beaches on a three-day journey through ancient Lycia, Caria, traditional villages and Türkiye's living cultural heritage",
+      "publisher": "Türkiye Today",
+      "publisherUrl": "https://www.turkiyetoday.com",
+      "via": "CBMitwFBVV95cUxPb3pYMkV4cGxRR2xkWnVhNHpaSkNlOHNpcjdrTU5RS29VUWZtT3RpN05BYkowM3ZCaWQ0WUVWN0RjT2QyUXJWTnR4UkwxenlfWUJ0TVowRjFGZ3dNMDN5NXo0MUNxSTRsWVlCcjRZNWlObFl1cHkwdTB3OERqNDhWRl9pNEJmN1JMeWxTYTByRVI5NUZUQ195NWZRckpRMko4LUlZN3hTSFVJYV9XWUQ3bDg5QnVpQU0",
+      "publishedAt": "2026-12-30T06:15:52.000Z",
+      "image": "https://img.turkiyetoday.com/images/2026/12/29/beyond-muglas-beaches-a-3-day-journey-through-ancient-lycia-and-caria-3235443_20261229160250_20261229160250.webp",
+      "imageAlt": "Beyond Mugla's beaches: A 3-day journey through ancient Lycia and Caria",
+      "loadedAt": "2027-01-02T12:26:31Z",
+      "keywords": [
+        "Türkiye",
+        "History",
+        "Culture",
+        "Beaches & Islands"
+      ],
+      "destinations": [
+        "turkiye"
       ],
       "places": []
     },
@@ -890,27 +1022,6 @@
       ]
     },
     {
-      "id": "9a3ae2e65de39608",
-      "sourceId": "google-news-turkiye",
-      "title": "Beyond Istanbul: Why Konya Should Be on Your Türkiye Travel Bucket List",
-      "url": "https://propakistani.pk/2026/12/21/beyond-istanbul-why-konya-should-be-on-your-turkiye-travel-bucket-list/",
-      "summary": "",
-      "publisher": "ProPakistani",
-      "publisherUrl": "https://propakistani.pk",
-      "via": "CBMiqgFBVV95cUxNeTlvUW16WGxNdTAwMUlyc0JKZ3N6bWozWWlJLWdRZ05Eek92OUQtWnJGOHF0NWE4ekZfTHN0V0pVV2RqMzFtbHZKYktiSmJYWEhrSlQ4aG41LTZZRXBjdTB6V3lpWUxwV05NTDUwOG8zRnVrUGYzMUU3djdzdlNfSG5QdTltdWU1NDBhZWtCcUlOd0FGeWdEMnRpTFVCbmkyZVh3Qjd1RXNaQdIBrwFBVV95cUxPZmNXUGlYVWQwQ2pRczIwZWZGeW1NeDVxWWFtLVhoNnFYeUdBWE1qWTl2UlVTMlNTdnE5V0RVZlZpUU5VVUxMUklxZ0xBU2ZTUFBmaEZ6YzJmd3FoVUMzbTBoZ3lPVWdTZVhhNFQ5TU9YSmtja0xORmIzR0pvOEdSZXZ3NkNfbXFTQ3MtN3lGR25BU3lJNmpDWVdKMDZFM2gyUm14OFVqWHIzZ09lU1FB",
-      "publishedAt": "2026-12-21T14:04:53.000Z",
-      "loadedAt": "2026-12-22T12:50:53Z",
-      "keywords": [
-        "Türkiye"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": [
-        "Istanbul"
-      ]
-    },
-    {
       "id": "bb55643361b4628c",
       "sourceId": "euronews-travel",
       "title": "‘The slopes were great’: High hopes for a strong ski season in Bosnia and Herzegovina",
@@ -931,6 +1042,28 @@
       ],
       "places": [
         "Sarajevo"
+      ]
+    },
+    {
+      "id": "9a3ae2e65de39608",
+      "sourceId": "google-news-turkiye",
+      "title": "Beyond Istanbul: Why Konya Should Be on Your Türkiye Travel Bucket List",
+      "url": "https://propakistani.pk/2026/12/21/beyond-istanbul-why-konya-should-be-on-your-turkiye-travel-bucket-list/",
+      "summary": "",
+      "publisher": "ProPakistani",
+      "publisherUrl": "https://propakistani.pk",
+      "via": "CBMiqgFBVV95cUxNeTlvUW16WGxNdTAwMUlyc0JKZ3N6bWozWWlJLWdRZ05Eek92OUQtWnJGOHF0NWE4ekZfTHN0V0pVV2RqMzFtbHZKYktiSmJYWEhrSlQ4aG41LTZZRXBjdTB6V3lpWUxwV05NTDUwOG8zRnVrUGYzMUU3djdzdlNfSG5QdTltdWU1NDBhZWtCcUlOd0FGeWdEMnRpTFVCbmkyZVh3Qjd1RXNaQdIBrwFBVV95cUxPZmNXUGlYVWQwQ2pRczIwZWZGeW1NeDVxWWFtLVhoNnFYeUdBWE1qWTl2UlVTMlNTdnE5V0RVZlZpUU5VVUxMUklxZ0xBU2ZTUFBmaEZ6YzJmd3FoVUMzbTBoZ3lPVWdTZVhhNFQ5TU9YSmtja0xORmIzR0pvOEdSZXZ3NkNfbXFTQ3MtN3lGR25BU3lJNmpDWVdKMDZFM2gyUm14OFVqWHIzZ09lU1FB",
+      "publishedAt": "2026-12-21T08:00:00.000Z",
+      "loadedAt": "2026-12-22T12:50:53Z",
+      "updatedAt": "2027-01-02T12:26:31Z",
+      "keywords": [
+        "Türkiye"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": [
+        "Istanbul"
       ]
     },
     {
@@ -1337,6 +1470,28 @@
       ]
     },
     {
+      "id": "0b470845f498964c",
+      "sourceId": "google-news-turkiye",
+      "title": "Turkiye-Nigeria Food Corridor Opens Opportunities For Imports, Supply Line",
+      "url": "https://leadership.ng/turkiye-nigeria-food-corridor-opens-opportunities-for-imports-supply-line/",
+      "summary": "",
+      "publisher": "LEADERSHIP Newspapers",
+      "publisherUrl": "https://leadership.ng",
+      "via": "CBMinAFBVV95cUxPNU9JeVFYaVFsZWtsb2NrTzkzN1ozVnJRb2lxeFBRNzU2ZkRKNEF6alBGbDVuZFJ3cDdfUTZCM0VnUGlyVEFnYm44dGpCdFdEYVBiVFNiRElwMUJJeEY3blJLbDdtU2t4MXVXZE5pdmY5MGxxVmkxbkZpVF9SX3V4TFB3eXh2N3NicWw1aWlxOWVvMXI0M1hxaTJCVWI",
+      "publishedAt": "2026-12-06T08:00:00.000Z",
+      "loadedAt": "2027-01-01T13:48:46Z",
+      "updatedAt": "2027-01-02T12:26:31Z",
+      "keywords": [
+        "Nigeria",
+        "Türkiye",
+        "Food & Drink"
+      ],
+      "destinations": [
+        "turkiye"
+      ],
+      "places": []
+    },
+    {
       "id": "ea117ce9df229e56",
       "sourceId": "google-news-turkiye",
       "title": "Ömer Karaca calls on Türkiye to subsidize Germany flights",
@@ -1400,71 +1555,6 @@
       "places": [
         "Tokyo"
       ]
-    },
-    {
-      "id": "d591f39feb6d0208",
-      "sourceId": "google-news-turkiye",
-      "title": "Türkiye officially suspends 18-year visa-free entry for citizens of 1 country",
-      "url": "https://yen.com.gh/world/316824-turkey-halts-visa-free-entry-citizens-1-country-18-years/",
-      "summary": "Türkiye will end visa-free entry for Montenegrin ordinary passport holders on 7 December 2026. Learn about e-Visas, application routes and new passport rules.",
-      "publisher": "Yen News",
-      "publisherUrl": "https://yen.com.gh",
-      "via": "CBMikwFBVV95cUxQUnA2c1diM2xsVjZfNnhkdEFYZGp3OUlEeVhFYWRlUGRadmxfV2V4M2hLVGtuRldZS2s1NjhaN2pQTi1YNHFSbHgwb2JMREZpTXhFX1M2OTFiT1ZGZ2VGbGwwTlQwWHdHMEtNRlNIdy1hdk9WdTIyN0htcTVmM1VEN1Y0d1JIa3ltWFhPdDd2WlVjN1U",
-      "publishedAt": "2026-12-03T08:56:09.000Z",
-      "image": "https://cdn.yen.com.gh/images/1200x675/fff2fde5d53c42e1.jpeg?v=1",
-      "imageAlt": "Türkiye officially suspends 18-year visa-free entry for citizens of 1 country",
-      "loadedAt": "2026-12-28T14:36:08Z",
-      "keywords": [
-        "Türkiye"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": []
-    },
-    {
-      "id": "7ae6155c75dfdfaf",
-      "sourceId": "google-news-turkiye",
-      "title": "I took the train to Turkey and found the ticket to low-emission travel",
-      "url": "https://www.irishtimes.com/environment/climate-crisis/2026/12/03/i-took-the-train-to-turkey-and-found-the-ticket-to-low-emission-travel/",
-      "summary": "It took six days, 13 trains, a ferry, bus and taxi to avoid a few hours of flying, but Diarmuid Torney says it was a privilege ",
-      "publisher": "The Irish Times",
-      "publisherUrl": "https://www.irishtimes.com",
-      "via": "CBMi0gFBVV95cUxQcndtMkVFMzhxWDl4SlFQNnplYktLbThKTmRFNjlFZVZDNUJ0X0VLdGdOY1FiYjNlLTdvM2tIODJRVkh2b3ZKTjBCVG54SlVqVjBGWGIzQ050ZjZ2OVNnT19obkZ6WS1CMmlrVmoyT3BqTXVNZEcyTHB2X203OHVRMTJYblBJWE1XUXAtSmwwLXhtMG15bGFySUtWdEx2bEx2QV9VQ1ZqMEVrbm5laVZyejVMOHJQcS1CaDNUTkFnNk5LUTJSNFhCZm85d1kzamN6d0E",
-      "publishedAt": "2026-12-03T08:00:00.000Z",
-      "image": "https://www.irishtimes.com/resizer/v2/GV2VWKTUZ5DNHPFMVXES3XTUB4.jpg?smart=true&auth=fcb22aed7cd0c4e195575731e6c8071e51d7bbe627864882fc163411bfa95114&width=1200&height=630",
-      "imageAlt": "Diarmuid Torney made it to Cop31 after a six-day, no-fly journey",
-      "loadedAt": "2026-12-15T08:28:53Z",
-      "keywords": [
-        "Türkiye",
-        "Train Travel"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": []
-    },
-    {
-      "id": "38bfb5b42ddedb9c",
-      "sourceId": "google-news-turkiye",
-      "title": "How Much Does It Cost to Travel to Turkey in 2026? A Budget Guide for Archaeology Lovers",
-      "url": "https://popular-archaeology.com/article/how-much-does-it-cost-to-travel-to-turkey-in-2026-a-budget-guide-for-archaeology-lovers/",
-      "summary": "",
-      "publisher": "Popular Archaeology",
-      "publisherUrl": "https://popular-archaeology.com",
-      "via": "CBMixwFBVV95cUxQd01BeWNlS3lXLXNRWVQxUDFEYjRnbWhwZnd1QkhhaS1Fdjd0VkFKZUM2Nk56QkdVM01qQ0FqQ2UtS280bnkzSmZZWktzSjFsNUx2T1JlbkNTMUp3UEdONjFacFpycFVxNGswdnJoSlRfa3pvTnhIQlljcEFiX05GNklwRjB5WXppMXJ6Y3doRHNvTWZ3ZFJadHR2aTR3eU9oaWVRekhqajNoeUt5akVFeEZhSDBHajZvV3hrSTNhc2k1NEVrNVZB",
-      "publishedAt": "2026-12-02T16:56:18.000Z",
-      "image": "https://popular-archaeology.com/wp-content/uploads/2026/12/ephesussite.jpg",
-      "loadedAt": "2026-12-15T08:28:53Z",
-      "updatedAt": "2026-12-20T10:56:48Z",
-      "keywords": [
-        "Türkiye",
-        "History"
-      ],
-      "destinations": [
-        "turkiye"
-      ],
-      "places": []
     },
     {
       "id": "a41a754344c9bdad",
